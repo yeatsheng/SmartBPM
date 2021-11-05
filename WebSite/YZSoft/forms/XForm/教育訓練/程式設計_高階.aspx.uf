@@ -1,0 +1,422 @@
+﻿{
+  "generateAt": "2021-08-10T14:04:00.3200451+08:00",
+  "docVersion": 1,
+  "src": {
+    "funcs": {
+      "discount": "function (level, num, price){\r\n            var endPrice=\"\";\r\n            var params = {}; // 宣告陣列\r\n            params.level = level;\r\n            params.num = num;\r\n            params.price = price;\r\n\r\n            YZSoft.Ajax.request({\r\n                url:'../../../../../YZSoft/WebService/Process.ashx',\r\n                async: false,\r\n                dataType: \"html\",\r\n                params: params, // 參數\r\n                success: function (action) {\r\n                console.log(action.responseText);\r\n                    var json = Ext.decode(action.responseText);\r\n                    endPrice = json.EndPrice;\r\n                },\r\n                failure: function (action) {\r\n                    //console.log(action);\r\n                    YZSoft.alert(action.result.errorMessage);\r\n\r\n                }\r\n            });\r\n                return endPrice;\r\n\r\n        }",
+      "checkNum": "function (sn,num){\r\n            if(sn != \"\"){\r\n                var nowNum = 0;\r\n                var params = {}; // 宣告陣列\r\n                params.sn = sn;\r\n                params.keyNum = num;\r\n                debugger;\r\n                //透過ASHX取得庫存量\r\n                YZSoft.Ajax.request({\r\n                    //url:'./getNowNum.ashx',\r\n                    url:'../../../../../YZSoft/WebService/getNowNum.ashx',\r\n                    async: false,\r\n                    dataType: \"html\",\r\n                    params: params, // 參數\r\n                    success: function (action) {\r\n                        var json = Ext.decode(action.responseText);\r\n                        result = json.msg;\r\n                        nowNum=result;\r\n                    },\r\n                    failure: function (action) {\r\n                        YZSoft.alert(action.result.errorMessage);\r\n                    }\r\n                });\r\n                if(nowNum < num) {\r\n                    return '庫存量不足';\r\n                }else if(nowNum == \"查無此商品!!\"){\r\n                    return nowNum;\r\n                }else{\r\n                    return \"\";\r\n                }\r\n            }\r\n        }"
+    },
+    "components": {
+      "XTextBox1": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox1",
+          "runat": "server",
+          "disableexpress": "1",
+          "forecolor": "Red",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.報價單編號",
+          "innerhtml": "系統自動產生"
+        }
+      },
+      "XDateTimePicker2": {
+        "ctype": "aspxform:xdatetimepicker",
+        "attrs": {
+          "id": "XDateTimePicker2",
+          "runat": "server",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.填寫日期"
+        }
+      },
+      "XDateTimePicker1": {
+        "ctype": "aspxform:xdatetimepicker",
+        "attrs": {
+          "id": "XDateTimePicker1",
+          "runat": "server",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.報價日期"
+        }
+      },
+      "XDateTimePicker3": {
+        "ctype": "aspxform:xdatetimepicker",
+        "attrs": {
+          "id": "XDateTimePicker3",
+          "runat": "server",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.有效日期"
+        }
+      },
+      "XTextBox2": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox2",
+          "runat": "server",
+          "width": "40%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.報價人"
+        }
+      },
+      "XTextBox3": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox3",
+          "runat": "server",
+          "width": "40%",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "xdatabind": "示範_報價單主檔.報價人名稱",
+          "max": "0",
+          "min": "0",
+          "valuetodisplaytext": "",
+          "hiddeninput": "False",
+          "placeholder": ""
+        }
+      },
+      "XSelectUserButton1": {
+        "ctype": "aspxform:xselectuserbutton",
+        "attrs": {
+          "id": "XSelectUserButton1",
+          "runat": "server",
+          "datamap": "Account->示範_報價單主檔.報價人;DisplayName->示範_報價單主檔.報價人名稱",
+          "width": "21px"
+        }
+      },
+      "XTextBox14": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox14",
+          "runat": "server",
+          "width": "80%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.報價人部門"
+        }
+      },
+      "XSelectOUButton1": {
+        "ctype": "aspxform:xselectoubutton",
+        "attrs": {
+          "id": "XSelectOUButton1",
+          "runat": "server",
+          "datamap": "OUName->示範_報價單主檔.報價人部門",
+          "width": "21px"
+        }
+      },
+      "XTextBox15": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox15",
+          "runat": "server",
+          "width": "40%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.客戶編號"
+        }
+      },
+      "XTextBox16": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox16",
+          "runat": "server",
+          "width": "40%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.客戶名稱"
+        }
+      },
+      "XDataBrowserButton3": {
+        "ctype": "aspxform:xdatabrowserbutton",
+        "attrs": {
+          "id": "XDataBrowserButton3",
+          "runat": "server",
+          "datamap": "客戶編號->示範_報價單主檔.客戶編號;客戶名稱->示範_報價單主檔.客戶名稱;客戶等級->示範_報價單主檔.客戶等級",
+          "width": "21px",
+          "displaycolumns": "客戶編號:;客戶名稱:;客戶等級:",
+          "xdatasource": "TableName:示範_客戶主檔"
+        }
+      },
+      "XRadioButtonList1": {
+        "ctype": "aspxform:xradiobuttonlist",
+        "attrs": {
+          "id": "XRadioButtonList1",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.客戶等級",
+          "width": "100%",
+          "repeatdirection": "Horizontal"
+        },
+        "childNodes": [
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "A"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "B"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "C"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "D"
+            }
+          }
+        ]
+      },
+      "XExcelDataImportButton1": {
+        "ctype": "aspxform:xexceldataimportbutton",
+        "attrs": {
+          "id": "XExcelDataImportButton1",
+          "runat": "server",
+          "datamap": "A->示範_報價單明細表.產品編碼;B->示範_報價單明細表.產品名稱;C->示範_報價單明細表.數量;D->示範_報價單明細表.單位;E->示範_報價單明細表.單價;F->示範_報價單明細表.規格",
+          "width": "60px",
+          "text": "Import",
+          "columncount": "6",
+          "hiddenexpress": "1"
+        }
+      },
+      "XExcelDataExportButton1": {
+        "ctype": "aspxform:xexceldataexportbutton",
+        "attrs": {
+          "id": "XExcelDataExportButton1",
+          "runat": "server",
+          "hiddenexpress": "1",
+          "text": "Export",
+          "exporttableid": "Detail"
+        }
+      },
+      "XDataBrowserButton1": {
+        "ctype": "aspxform:xdatabrowserbutton",
+        "attrs": {
+          "id": "XDataBrowserButton1",
+          "runat": "server",
+          "datamap": "產品編碼->示範_報價單明細表.產品編碼;產品名稱->示範_報價單明細表.產品名稱;初期單價->示範_報價單明細表.單價;單位->示範_報價單明細表.單位;規格->示範_報價單明細表.規格",
+          "width": "21px",
+          "displaycolumns": "產品編碼:;產品名稱:;初期單價:;單位:;規格:",
+          "xdatasource": "TableName:示範_產品主檔",
+          "multiselect": "True"
+        }
+      },
+      "XTextBox4": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox4",
+          "runat": "server",
+          "width": "40%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單明細表.產品編碼"
+        }
+      },
+      "XTextBox5": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox5",
+          "runat": "server",
+          "width": "40%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單明細表.產品名稱"
+        }
+      },
+      "XDataBrowserButton2": {
+        "ctype": "aspxform:xdatabrowserbutton",
+        "attrs": {
+          "id": "XDataBrowserButton2",
+          "runat": "server",
+          "datamap": "產品編碼->示範_報價單明細表.產品編碼;產品名稱->示範_報價單明細表.產品名稱;初期單價->示範_報價單明細表.單價;單位->示範_報價單明細表.單位;規格->示範_報價單明細表.規格",
+          "width": "21px",
+          "displaycolumns": "產品編碼:;產品名稱:;初期單價:;單位:;規格:",
+          "xdatasource": "TableName:示範_產品主檔"
+        }
+      },
+      "XTextBox6": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox6",
+          "runat": "server",
+          "width": "80%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單明細表.數量"
+        }
+      },
+      "XCustomBrowserButton1": {
+        "ctype": "aspxform:xcustombrowserbutton",
+        "attrs": {
+          "id": "XCustomBrowserButton1",
+          "runat": "server",
+          "xclass": "Demo.CustomDataBrowserButton.DemoAspxBrowserButton",
+          "datamap": "Price->示範_報價單明細表.單價;Qty->示範_報價單明細表.數量",
+          "width": "21px",
+          "hiddenexpress": "1",
+          "filter": "ProductCode->示範_報價單明細表.產品編碼"
+        }
+      },
+      "XLabel1": {
+        "ctype": "aspxform:xlabel",
+        "attrs": {
+          "id": "XLabel1",
+          "runat": "server",
+          "forecolor": "Red",
+          "hiddenexpress": "示範_報價單明細表.數量 == \"\"",
+          "express": "javascript('checkNum',示範_報價單明細表.產品編碼,示範_報價單明細表.數量)",
+          "font-bold": "True"
+        }
+      },
+      "XTextBox7": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox7",
+          "runat": "server",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單明細表.單位"
+        }
+      },
+      "XTextBox8": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox8",
+          "runat": "server",
+          "disableexpress": "示範_報價單明細表.數量 > 0",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單明細表.單價",
+          "format": "type:currency;pfx:$;.0"
+        }
+      },
+      "XTextBox9": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox9",
+          "runat": "server",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單明細表.小計",
+          "express": "javascript('discount',示範_報價單主檔.客戶等級,示範_報價單明細表.數量,示範_報價單明細表.單價)",
+          "format": "type:currency;pfx:$;.2"
+        }
+      },
+      "XTextBox10": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox10",
+          "runat": "server",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單明細表.規格",
+          "textmode": "MultiLine"
+        }
+      },
+      "Detail": {
+        "ctype": "grid",
+        "attrs": {
+          "width": "800",
+          "id": "Detail",
+          "style": "BORDER-TOP: medium none; BORDER-RIGHT: medium none; BORDER-BOTTOM: medium none; BORDER-LEFT: medium none",
+          "border": "0",
+          "cellspacing": "0",
+          "cellpadding": "0",
+          "dynamicarea": "2,2"
+        },
+        "ctypeorg": "table",
+        "items": [
+          "XTextBox4",
+          "XTextBox5",
+          "XDataBrowserButton2",
+          "XTextBox6",
+          "XCustomBrowserButton1",
+          "XLabel1",
+          "XTextBox7",
+          "XTextBox8",
+          "XTextBox9",
+          "XTextBox10"
+        ],
+        "dynamicArea": {
+          "startRowIndex": 2,
+          "rows": 2
+        }
+      },
+      "XTextBox11": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox11",
+          "runat": "server",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.報價未稅金額",
+          "express": "sum(示範_報價單明細表.小計)",
+          "format": "type:currency;pfx:$;.2"
+        }
+      },
+      "XTextBox12": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox12",
+          "runat": "server",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.報價稅額",
+          "express": "示範_報價單主檔.報價未稅金額*0.05",
+          "format": "type:currency;pfx:$;.2"
+        }
+      },
+      "XTextBox13": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox13",
+          "runat": "server",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC",
+          "xdatabind": "示範_報價單主檔.報價總金額",
+          "express": "示範_報價單主檔.報價未稅金額+示範_報價單主檔.報價稅額",
+          "format": "type:currency;pfx:$;.2"
+        }
+      }
+    },
+    "validators": {},
+    "items": [
+      "XTextBox1",
+      "XDateTimePicker2",
+      "XDateTimePicker1",
+      "XDateTimePicker3",
+      "XTextBox2",
+      "XTextBox3",
+      "XSelectUserButton1",
+      "XTextBox14",
+      "XSelectOUButton1",
+      "XTextBox15",
+      "XTextBox16",
+      "XDataBrowserButton3",
+      "XRadioButtonList1",
+      "XExcelDataImportButton1",
+      "XExcelDataExportButton1",
+      "XDataBrowserButton1",
+      "Detail",
+      "XTextBox11",
+      "XTextBox12",
+      "XTextBox13"
+    ]
+  }
+}

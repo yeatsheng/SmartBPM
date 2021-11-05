@@ -1,0 +1,106 @@
+﻿{
+  "generateAt": "2021-10-20T17:56:17.188569+08:00",
+  "docVersion": 1,
+  "src": {
+    "funcs": {},
+    "components": {
+      "XDataBrowserButton1": {
+        "ctype": "aspxform:xdatabrowserbutton",
+        "attrs": {
+          "id": "XDataBrowserButton1",
+          "runat": "server",
+          "width": "21px",
+          "xdatasource": "TableName:示範_產品主檔",
+          "displaycolumns": "產品編碼:;產品名稱:;初期單價:;單位:;規格:;目前庫存量:",
+          "datamap": "產品編碼->示範_產品主檔.產品編碼;產品名稱->示範_產品主檔.產品名稱;初期單價->示範_產品主檔.初期單價;單位->示範_產品主檔.單位;規格->示範_產品主檔.規格;目前庫存量->示範_產品主檔.目前庫存量",
+          "multiselect": "True"
+        }
+      },
+      "XLabel1": {
+        "ctype": "aspxform:xlabel",
+        "attrs": {
+          "id": "XLabel1",
+          "runat": "server",
+          "text": "Label",
+          "xdatabind": "示範_產品主檔.產品編碼"
+        }
+      },
+      "XLabel5": {
+        "ctype": "aspxform:xlabel",
+        "attrs": {
+          "id": "XLabel5",
+          "runat": "server",
+          "text": "Label",
+          "xdatabind": "示範_產品主檔.產品名稱"
+        }
+      },
+      "XLabel2": {
+        "ctype": "aspxform:xlabel",
+        "attrs": {
+          "id": "XLabel2",
+          "runat": "server",
+          "text": "Label",
+          "xdatabind": "示範_產品主檔.目前庫存量"
+        }
+      },
+      "XLabel6": {
+        "ctype": "aspxform:xlabel",
+        "attrs": {
+          "id": "XLabel6",
+          "runat": "server",
+          "text": "Label",
+          "xdatabind": "示範_產品主檔.單位"
+        }
+      },
+      "XLabel3": {
+        "ctype": "aspxform:xlabel",
+        "attrs": {
+          "id": "XLabel3",
+          "runat": "server",
+          "text": "Label",
+          "xdatabind": "示範_產品主檔.初期單價"
+        }
+      },
+      "XLabel4": {
+        "ctype": "aspxform:xlabel",
+        "attrs": {
+          "id": "XLabel4",
+          "runat": "server",
+          "text": "Label",
+          "xdatabind": "示範_產品主檔.規格"
+        }
+      },
+      "table1": {
+        "ctype": "grid",
+        "attrs": {
+          "width": "800",
+          "align": "center",
+          "style": "BORDER-TOP: medium none; BORDER-RIGHT: medium none; BORDER-BOTTOM: medium none; BORDER-LEFT: medium none",
+          "border": "0",
+          "cellspacing": "0",
+          "cellpadding": "0",
+          "dynamicarea": "2,2",
+          "id": "table1"
+        },
+        "ctypeorg": "table",
+        "items": [
+          "XLabel1",
+          "XLabel5",
+          "XLabel2",
+          "XLabel6",
+          "XLabel3",
+          "XLabel4"
+        ],
+        "dynamicArea": {
+          "startRowIndex": 2,
+          "rows": 2
+        }
+      }
+    },
+    "validators": {},
+    "items": [
+      "XDataBrowserButton1",
+      "table1"
+    ]
+  }
+}

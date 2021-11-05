@@ -1,0 +1,918 @@
+﻿{
+  "categories": [
+    "EVC",
+    "General"
+  ],
+  "Property": {
+    "LastChange": "2016-10-08T14:16:26.3270987+08:00",
+    "ChangeBy": "99199",
+    "ChangeByShortName": "全茂林",
+    "Code": "",
+    "Responsible": [
+      {
+        "isBPAReference": true,
+        "LinkType": "SpriteToSprite",
+        "FileID": "201606270002",
+        "SpriteID": "Organization2",
+        "FileName": "產品部組織架構",
+        "SpriteName": "文檔管理員"
+      }
+    ],
+    "Status": "InProcess",
+    "Since": "2016-08-17",
+    "Description": "",
+    "Remark": "",
+    "Milestone": "Launch",
+    "Color": "Yellow",
+    "Execute": "PartialOnlineExecute"
+  },
+  "Nodes": [
+    {
+      "Id": "Rectangle",
+      "Name": "戰略流程",
+      "xclass": "YZSoft.bpa.sprite.General.Rectangle",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 138,
+        "translationY": 58,
+        "x": 0,
+        "y": 0,
+        "width": 696,
+        "height": 86,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#000000",
+        "fillStyle": "#f5f5f5",
+        "sprites": {
+          "text": {
+            "text": "戰略流程",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "start",
+            "textBaseline": "top",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain3",
+      "Name": "戰略規劃",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 227,
+        "translationY": 79.5,
+        "x": 0,
+        "y": 0,
+        "width": 118,
+        "height": 43,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#faa533",
+        "fillStyle": {
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#fbe490"
+            },
+            {
+              "offset": 0.8,
+              "color": "#efaf1e"
+            },
+            {
+              "offset": 1,
+              "color": "#efaf1e"
+            }
+          ],
+          "type": "linear",
+          "degrees": 270,
+          "radians": 0
+        },
+        "sprites": {
+          "text": {
+            "text": "戰略規劃",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain1",
+      "Name": "流程管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 377,
+        "translationY": 79.5,
+        "x": 0,
+        "y": 0,
+        "width": 118,
+        "height": 43,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#faa533",
+        "fillStyle": {
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#fbe490"
+            },
+            {
+              "offset": 0.8,
+              "color": "#efaf1e"
+            },
+            {
+              "offset": 1,
+              "color": "#efaf1e"
+            }
+          ],
+          "type": "linear",
+          "degrees": 270,
+          "radians": 0
+        },
+        "sprites": {
+          "text": {
+            "text": "流程管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain2",
+      "Name": "運營管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 522,
+        "translationY": 79.5,
+        "x": 0,
+        "y": 0,
+        "width": 118,
+        "height": 43,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#faa533",
+        "fillStyle": {
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#fbe490"
+            },
+            {
+              "offset": 0.8,
+              "color": "#efaf1e"
+            },
+            {
+              "offset": 1,
+              "color": "#efaf1e"
+            }
+          ],
+          "type": "linear",
+          "degrees": 270,
+          "radians": 0
+        },
+        "sprites": {
+          "text": {
+            "text": "運營管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain4",
+      "Name": "研發管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 672,
+        "translationY": 79.5,
+        "x": 0,
+        "y": 0,
+        "width": 118,
+        "height": 43,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#faa533",
+        "fillStyle": {
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#fbe490"
+            },
+            {
+              "offset": 0.8,
+              "color": "#efaf1e"
+            },
+            {
+              "offset": 1,
+              "color": "#efaf1e"
+            }
+          ],
+          "type": "linear",
+          "degrees": 270,
+          "radians": 0
+        },
+        "sprites": {
+          "text": {
+            "text": "研發管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "Rectangle1",
+      "Name": "業務流程",
+      "xclass": "YZSoft.bpa.sprite.General.Rectangle",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 138,
+        "translationY": 162,
+        "x": 0,
+        "y": 0,
+        "width": 696,
+        "height": 226,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#000000",
+        "fillStyle": "#cce5ff",
+        "sprites": {
+          "text": {
+            "text": "業務流程",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "start",
+            "textBaseline": "top",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain11",
+      "Name": "客戶關係管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain1",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 241,
+        "translationY": 191,
+        "x": 0,
+        "y": 0,
+        "width": 490,
+        "height": 47,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": {
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#d5e7b7"
+            },
+            {
+              "offset": 0.8,
+              "color": "#7cc05a"
+            },
+            {
+              "offset": 1,
+              "color": "#7cc05a"
+            }
+          ],
+          "type": "linear",
+          "degrees": 270,
+          "radians": 0
+        },
+        "sprites": {
+          "text": {
+            "text": "客戶關係管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain5",
+      "Name": "供應鏈管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain1",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 241,
+        "translationY": 248,
+        "x": 0,
+        "y": 0,
+        "width": 490,
+        "height": 47,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": {
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#d5e7b7"
+            },
+            {
+              "offset": 0.8,
+              "color": "#7cc05a"
+            },
+            {
+              "offset": 1,
+              "color": "#7cc05a"
+            }
+          ],
+          "type": "linear",
+          "degrees": 270,
+          "radians": 0
+        },
+        "sprites": {
+          "text": {
+            "text": "供應鏈管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain6",
+      "Name": "產品生命週期管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain1",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 241,
+        "translationY": 305,
+        "x": 0,
+        "y": 0,
+        "width": 490,
+        "height": 47,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": {
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#d5e7b7"
+            },
+            {
+              "offset": 0.8,
+              "color": "#7cc05a"
+            },
+            {
+              "offset": 1,
+              "color": "#7cc05a"
+            }
+          ],
+          "type": "linear",
+          "degrees": 270,
+          "radians": 0
+        },
+        "sprites": {
+          "text": {
+            "text": "產品生命週期管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "Rectangle2",
+      "Name": "支持流程",
+      "xclass": "YZSoft.bpa.sprite.General.Rectangle",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 138,
+        "translationY": 406,
+        "x": 0,
+        "y": 0,
+        "width": 696,
+        "height": 129,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#000000",
+        "fillStyle": "#cfcfcf",
+        "sprites": {
+          "text": {
+            "text": "支持流程",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "start",
+            "textBaseline": "top",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain31",
+      "Name": "品牌與媒體",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 223,
+        "translationY": 434,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "品牌與媒體",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain7",
+      "Name": "溝通管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 333,
+        "translationY": 434,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "溝通管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain8",
+      "Name": "會計與財務",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 443,
+        "translationY": 434,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "會計與財務",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain9",
+      "Name": "審計管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 553,
+        "translationY": 434,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "審計管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain10",
+      "Name": "投資管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 663,
+        "translationY": 434,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "投資管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain12",
+      "Name": "質量管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 663,
+        "translationY": 478,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "質量管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain13",
+      "Name": "法務管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 223,
+        "translationY": 478,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "法務管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain14",
+      "Name": "人力資源",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 333,
+        "translationY": 478,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "人力資源",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain15",
+      "Name": "行政管理",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 443,
+        "translationY": 478,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "行政管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "ValueChain16",
+      "Name": "訊息技術",
+      "xclass": "YZSoft.bpa.sprite.EVC.ValueChain3",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 553,
+        "translationY": 478,
+        "x": 0,
+        "y": 0,
+        "width": 93,
+        "height": 32,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#14ae67",
+        "fillStyle": "#7cc05a",
+        "sprites": {
+          "text": {
+            "text": "訊息技術",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    }
+  ],
+  "Links": []
+}

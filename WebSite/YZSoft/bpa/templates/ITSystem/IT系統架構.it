@@ -1,0 +1,672 @@
+﻿{
+  "categories": [
+    "ITSystem",
+    "General"
+  ],
+  "Property": {
+    "LastChange": "2016-09-12T13:37:53.4147859+08:00",
+    "ChangeBy": "99199",
+    "ChangeByShortName": "全茂林"
+  },
+  "Nodes": [
+    {
+      "Id": "Rectangle",
+      "Name": "",
+      "xclass": "YZSoft.bpa.sprite.General.Rectangle",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 88,
+        "translationY": 76,
+        "x": 0,
+        "y": 0,
+        "width": 626,
+        "height": 178,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#000000",
+        "fillStyle": "#ffe6cc",
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#ffcc99",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "#FFE6CC"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "RoundRectangle",
+      "Name": "應\n用\n系\n統",
+      "xclass": "YZSoft.bpa.sprite.General.RoundRectangle",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 117,
+        "translationY": 96,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 138,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#000000",
+        "fillStyle": "#ffb366",
+        "sprites": {
+          "text": {
+            "text": "應\n用\n系\n統",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Activity",
+        "reportType": "Activity"
+      }
+    },
+    {
+      "Id": "AppSystem7",
+      "Name": "財務管理",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.AppSystem",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 190,
+        "translationY": 96,
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 65,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "財務管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "AppSystem",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "Database",
+      "Name": "資料庫服務器",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.Database",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 159,
+        "translationY": 349,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 70,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "資料庫服務器",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Database",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "Device",
+      "Name": "IT設備",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.Device",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 545,
+        "translationY": 354,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 70,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "IT設備",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Device",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "CloudServer",
+      "Name": "網絡服務",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.CloudServer",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 351,
+        "translationY": 354,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 60,
+        "lineWidth": 4,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "網絡服務",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "CloudServer",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "AppSystem1",
+      "Name": "ERP",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.AppSystem",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 190,
+        "translationY": 169,
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 65,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "ERP",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "AppSystem",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "AppSystem2",
+      "Name": "採購管理",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.AppSystem",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 325,
+        "translationY": 96,
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 65,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "採購管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "PS001",
+        "Description": "電子子化企業採購系統，是我公司結合企業採購流程優化再造理念開發的一體化電子招標採購平台，對於集中採購項目從採購項目立項及審批，計劃安排、招標文件編製、招標公告發佈、標書網上下載、投標文件製作、網上投標到開標、評標、監督實現全流程的電子化、程序化、規範化管理，對於自采項目提供詢比價、網上競價採購模式方便需求單位快速、高效採購。平台整體利用先進的計算機網絡和平台技術，為採購需求方、採購執行人、投標人、專家、監管機構提供一個一體化的操作平台，實現企業採購工作的訊息化和規範化。\n基於J2EE的B/S模式全瀏覽器操作;\n適用Oracle、DB2、SQL SERVER、MYSQL等各類關係型資料庫；\n適用WebLogic、Websphere、GlassFish、JBoss等主流J2EE應用中間件；\n適用WebLogic、Websphere、GlassFish、JBoss等主流J2EE應用中間件；\n支持在阿里雲、騰訊雲、百度雲等國內主流雲平台上部署。",
+        "Remark": "",
+        "spriteType": "AppSystem",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "AppSystem3",
+      "Name": "HR",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.AppSystem",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 325,
+        "translationY": 169,
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 65,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "HR",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "AppSystem",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "AppSystem4",
+      "Name": "BPM",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.AppSystem",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 460,
+        "translationY": 96,
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 65,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "BPM",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "AppSystem",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "AppSystem5",
+      "Name": "PLM",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.AppSystem",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 460,
+        "translationY": 169,
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 65,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "PLM",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "AppSystem",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "AppSystem6",
+      "Name": "MES",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.AppSystem",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 595,
+        "translationY": 96,
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 65,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "MES",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "AppSystem",
+        "reportType": "ITSystem"
+      }
+    },
+    {
+      "Id": "AppSystem8",
+      "Name": "CRM",
+      "xclass": "YZSoft.bpa.sprite.ITSystem.AppSystem",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 595,
+        "translationY": 169,
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 65,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffffff",
+        "sprites": {
+          "text": {
+            "text": "CRM",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "AppSystem",
+        "reportType": "ITSystem"
+      }
+    }
+  ],
+  "Links": [
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Database",
+      "FromPoint": "ActivityMiddleTop",
+      "ToNodeId": "Rectangle",
+      "ToPoint": "ActivityMiddleBottom",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 209,
+            "y": 349
+          },
+          {
+            "x": 209,
+            "y": 309
+          },
+          {
+            "x": 401,
+            "y": 309
+          },
+          {
+            "x": 401,
+            "y": 254
+          }
+        ],
+        "startArrowType": "solidArrow",
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "solidArrow"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "CloudServer",
+      "FromPoint": "ActivityMiddleTop",
+      "ToNodeId": "Rectangle",
+      "ToPoint": "ActivityMiddleBottom",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 1,
+        "points": [
+          {
+            "x": 401,
+            "y": 354
+          },
+          {
+            "x": 401,
+            "y": 254
+          }
+        ],
+        "startArrowType": "solidArrow",
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "solidArrow"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Device",
+      "FromPoint": "ActivityMiddleTop",
+      "ToNodeId": "Rectangle",
+      "ToPoint": "ActivityMiddleBottom",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 595,
+            "y": 354
+          },
+          {
+            "x": 595,
+            "y": 309
+          },
+          {
+            "x": 401,
+            "y": 309
+          },
+          {
+            "x": 401,
+            "y": 254
+          }
+        ],
+        "startArrowType": "solidArrow",
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "solidArrow"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    }
+  ]
+}

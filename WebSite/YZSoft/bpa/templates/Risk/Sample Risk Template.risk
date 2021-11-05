@@ -1,0 +1,1339 @@
+﻿{
+  "categories": [
+    "Risk",
+    "General"
+  ],
+  "Property": {
+    "CreateAt": "2016-08-24T14:14:55",
+    "Creator": "99199",
+    "LastChange": "2016-09-12T13:38:30.8409265+08:00",
+    "ChangeBy": "99199",
+    "CreatorShortName": "全茂林",
+    "ChangeByShortName": "全茂林"
+  },
+  "Nodes": [
+    {
+      "Id": "Risk",
+      "Name": "採購計劃編製",
+      "xclass": "YZSoft.bpa.sprite.Risk.Risk",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 31,
+        "translationY": 184,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ff9999",
+        "sprites": {
+          "text": {
+            "text": "採購計劃編製",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP101",
+        "Description": "具體流程：企業實務中，需求部門一般根據生產經營需要向採購部門提出物資需求計劃，採購部門根據該需求計劃歸類匯總平衡現有庫存物資後，統籌安排採購計劃，並按規定的權限和程序審批後執行。\n該環節的主要風險：三個「不」\n1.需求或採購計劃不合理\n2.不按實際需求安排採購或隨意超計劃採購\n3.與企業生產經營計劃不協調",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Control",
+      "Name": "採購\n計劃\n編製控制",
+      "xclass": "YZSoft.bpa.sprite.Risk.Control",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 31,
+        "translationY": 352,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 70,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#66cc00",
+        "sprites": {
+          "text": {
+            "text": "採購\n計劃\n編製控制",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP1011",
+        "Description": "1.根據實際需要編製需求計劃\n生產、經營、項目建設等部門，應當根據實際需求準確、及時編製需求計劃。需求部門提出需求計劃時，不能指定或變相指定供應商。對獨家代理、專有、專利等特殊產品應提供相應的獨家、專有資料，經專業技術部門研討後，經具備相應審批權限的部門或人員審批。\n2.科學安排採購買計劃\n採購計劃是企業年度生產經營計劃的一部分，在制定年度生產經營計劃過程中，企業應當根據發展目標實際需要，結合庫存和在途情況，科學安排採購計劃，防止採購過高或過低。\n3.採購計劃應納入預算管理\n採購計劃應納入採購預算管理，經相關負責人審批後，作為企業剛性指令嚴格執行。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Risk1",
+      "Name": "請購",
+      "xclass": "YZSoft.bpa.sprite.Risk.Risk",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 173,
+        "translationY": 184,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ff9999",
+        "sprites": {
+          "text": {
+            "text": "請購",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP102",
+        "Description": "請購是指企業生產經營部門根據採購計劃和實際需要，提出的採購申請。\n該環節的主要風險：\n1.缺乏採購申請制度\n2.請購未經適當審批或超越授權審批\n後果：可能導致採購物資過量或短缺，影響企業正常生產經營。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Risk2",
+      "Name": "供應商選擇",
+      "xclass": "YZSoft.bpa.sprite.Risk.Risk",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 315,
+        "translationY": 184,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ff9999",
+        "sprites": {
+          "text": {
+            "text": "供應商選擇",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP103",
+        "Description": "該環節的主要風險：\n供應商選擇不當。\n後果：可能導致採購物資質次價高，甚至出現舞弊行為。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Risk3",
+      "Name": "採購價格風險",
+      "xclass": "YZSoft.bpa.sprite.Risk.Risk",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 457,
+        "translationY": 184,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ff9999",
+        "sprites": {
+          "text": {
+            "text": "採購價格風險",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP104",
+        "Description": "如何以最優「性價比」採購到符合需求的物資，是採購部門的永恆主題。\n該環節的主要風險：三個「不」\n1.採購定價機制不科學\n2.採購定價方式選擇不當\n3.缺乏對重要物資品種價格跟蹤監控，引起採購價格不合理\n後果：可能造成企業資金損失。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Risk4",
+      "Name": "採購合同簽訂",
+      "xclass": "YZSoft.bpa.sprite.Risk.Risk",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 599,
+        "translationY": 184,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ff9999",
+        "sprites": {
+          "text": {
+            "text": "採購合同簽訂",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP105",
+        "Description": "採購合同是指企業根據採購需要、確定的供應商、採購方式、採購價格等情況與供應商簽訂的具有法律約束力的協議，該協議對雙方的權利、義務和違約責任等情況作出了明確規定（企業向供應商支付合同規定的金額、履行規定的結算方式，供應商按照約定時間、期限、數量與質量、規格交付物資給採購方）。\n該環節的主要風險：\n1.框架協議簽訂不當，可能導致物資採購不順暢\n2.未經授權對外訂立採購合同\n3.合同對方主體資格、履約能力等未達要求\n4.合同內容存在重大疏漏和欺詐\n後果：可能導致企業合法權益受到侵害。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Risk5",
+      "Name": "付款",
+      "xclass": "YZSoft.bpa.sprite.Risk.Risk",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 883,
+        "translationY": 184,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ff9999",
+        "sprites": {
+          "text": {
+            "text": "付款",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP107",
+        "Description": "付款是指企業在對採購預算、合同、相關單據憑證、審批程序等內容審核無誤後，按照採購合同規定及時向供應商辦理支付款項的過程。\n該環節的主要風險：三個「不」\n1.付款審核不嚴格\n2.付款方式不恰當\n3.付款金額控制不嚴\n後果：可能導致企業資金損失或信用受損。　　",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Risk6",
+      "Name": "驗收",
+      "xclass": "YZSoft.bpa.sprite.Risk.Risk",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 741,
+        "translationY": 184,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ff9999",
+        "sprites": {
+          "text": {
+            "text": "驗收",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP106",
+        "Description": "驗收是指企業對採購物資和勞務的檢驗接收，以確保其符合合同相關規定或產品質量要求。\n該環節的主要風險：三個「不」\n1.驗收標準不明確\n2.驗收程序不規範\n3.對驗收中存在的異常情況不作處理\n後果：可能造成賬實不符、採購物資損失。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Risk7",
+      "Name": "採購風險",
+      "xclass": "YZSoft.bpa.sprite.Risk.Risk",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 457,
+        "translationY": 18,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffff66",
+        "sprites": {
+          "text": {
+            "text": "採購風險",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP100",
+        "Description": "物資採購是企業經營的一個核心環節,是企業降低成本、讀取利潤的重要來源。企業的物資採購包括了採購計劃制訂、採購審批、供應商選擇、價格咨詢、採購招標、合同簽訂與執行、貨物驗收、核算、付款等諸多環節,由於受各種因素的影響,採購的各個環節中都存在各種不同的風險,如果對這些風險認識不足、控制不力,企業採購過程也就最容易滋生「暗箱操作」、以權謀私、弄虛作假、捨賤求貴、以次充好、收受回扣等現象,容易出現積壓浪費。提高對企業物資採購風險的認識,加強對風險的控制與管理,可以為提高企業產品質量和經濟效益提供有力保證。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Control1",
+      "Name": "請購\n控制",
+      "xclass": "YZSoft.bpa.sprite.Risk.Control",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 173,
+        "translationY": 352,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 70,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#66cc00",
+        "sprites": {
+          "text": {
+            "text": "請購\n控制",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP1021",
+        "Description": "1.建立採購申請制度\n依據購買物資或接受勞務的類型，確定歸口管理部門，授予相應的請購權，明確相關部門或人員的職責權限及相應的請購程序。\n企業可以根據實際需要設置專門的請購部門，對需求部門提出的採購需求進行審核，並進行歸類匯總，統籌安排企業的採購計劃。\n2.嚴格按照預算進度辦理請購手續\n具有請購權的部門對於預算內採購項目，應當嚴格按照預算執行進度辦理請購手續，並根據市場變化提出合理採購申請。\n對於超預算和預算外採購項目，應先履行預算調整程序，由具備相應審批權限的部門或人員審批後，再行辦理請購手續。\n3.嚴格審核採購申請\n具備相應審批權限的部門或人員審批採購申請時，應重點關注採購申請內容：\n（1）.是否準確、完整\n（2）.是否符合生產經營需要\n（3）.是否符合採購計劃\n（4）.是否在採購預算範圍內\n對不符合規定的採購申請，應要求請購部門調整請購內容或拒絕批准。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Control2",
+      "Name": "供應\n商選控制",
+      "xclass": "YZSoft.bpa.sprite.Risk.Control",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 315,
+        "translationY": 352,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 70,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#66cc00",
+        "sprites": {
+          "text": {
+            "text": "供應\n商選控制",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP1031",
+        "Description": "1.建立科學的供應商評估和准入制度\n1.1 對供應商資質信譽情況的真實性和合法性進行審查，確定合格的供應商清單，健全供應商網絡。\n1.2 企業新增供應商的市場准入、供應商新增服務關係以及調整供應商物資目錄，都要由採購部門根據需要提出申請，並按規定的權限和程序審核批准後，納入供應商網絡。\n1.3 企業可委託具有相應資質的中介機構對供應商進行資信調查。\n2.擇優確定供應商\n採購部門應當按照公平、公正和競爭的原則，在切實防範舞弊風險的基礎上，與供應商簽訂質量保證協議。\n3.建立供應商管理訊息系統和供應商淘汰制度\n3.1 對供應商提供物資或勞務的質量、價格、交貨及時性、供貨條件及其資信、經營狀況等進行實時管理和考核評價。\n3.2 根據考核評價結果，提出供應商淘汰和更換名單，經審批後對供應商進行合理選擇和調整，並在供應商管理系統中作出相應記錄。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Control3",
+      "Name": "採購\n價格控制",
+      "xclass": "YZSoft.bpa.sprite.Risk.Control",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 457,
+        "translationY": 352,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 70,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#66cc00",
+        "sprites": {
+          "text": {
+            "text": "採購\n價格控制",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP1041",
+        "Description": "1.健全採購定價機制\n採取協議採購、招標採購、詢比價採購、動態競價採購等多種方式，科學合理地確定採購價格。\n對標準化程度高、需求計劃性強、價格相對穩定的物資，通過招標、聯合談判等公開、競爭方式簽訂框架協議。\n2.確定採購執行價格或參考價格\n採購部門應當定期研究大宗通用重要物資的成本構成與市場價格變動趨勢,確定重要物資品種的採購執行價格或參考價格。\n建立採購價格資料庫，定期開展重要物資的市場供求形勢及價格走勢商情分析併合理利用。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Control4",
+      "Name": "合同\n簽訂控制",
+      "xclass": "YZSoft.bpa.sprite.Risk.Control",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 599,
+        "translationY": 352,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 70,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#66cc00",
+        "sprites": {
+          "text": {
+            "text": "合同\n簽訂控制",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP1051",
+        "Description": "1.進行風險評估和引入競爭制度\n1.1 對擬簽訂框架協議的供應商的主體資格、信用狀況等進行風險評估；\n1.2 框架協議的簽訂應引入競爭制度，確保供應商具備履約能力。\n2.按照規定權限簽署採購合同\n根據確定的供應商、採購方式、採購價格等情況，擬訂採購合同，準確描述合同條款，明確雙方權利、義務和違約責任，按照規定權限簽署採購合同。\n對於影響重大、涉及較高專業技術或法律關係複雜的合同，應當組織法律、技術、財會等專業人員參與談判，必要時可聘請外部專家參與相關工作。\n3.統一規定量差允許度（合理損耗量）\n對重要物資驗收量與合同量之間允許的差異，應當作出統一規定。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Control5",
+      "Name": "付款\n控制",
+      "xclass": "YZSoft.bpa.sprite.Risk.Control",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 883,
+        "translationY": 352,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 70,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#66cc00",
+        "sprites": {
+          "text": {
+            "text": "付款\n控制",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP1071",
+        "Description": "1.嚴審票據的真實性、合法性和有效性\n嚴格審查採購發票等票據的真實性、合法性和有效性，判斷採購款項是否確實應予支付。\n1.1 審查發票填制的內容是否與發票種類相符合、發票加蓋的印章是否與票據的種類相符合等。\n1.2 企業應當重視採購付款的過程控制和跟蹤管理，如果發現異常情況，應當拒絕向供應商付款，避免出現資金損失和信用受損。\n2.合理選擇付款方式\n根據國家有關支付結算的相關規定和企業生產經營的實際，合理選擇付款方式，並嚴格遵循合同規定，防範付款方式不當帶來的法律風險，保證資金安全。\n除了不足轉賬起點金額的採購可以支付現金外，採購價款應通過銀行辦理轉賬。\n3.加強預付款和定金的管理\n加強預付賬款和定金的管理，涉及大額或長期的預付款項，應當定期進行追蹤核查，綜合分析預付賬款的期限、佔用款項的合理性、不可收回風險等情況，發現有疑問的預付款項，應當及時採取措施，盡快收回款項。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    },
+    {
+      "Id": "Control6",
+      "Name": "驗收\n控制",
+      "xclass": "YZSoft.bpa.sprite.Risk.Control",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 741,
+        "translationY": 352,
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 70,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#66cc00",
+        "sprites": {
+          "text": {
+            "text": "驗收\n控制",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "RiskP1061",
+        "Description": "1.制定採購驗收標準\n制定明確的採購驗收標準，結合物資特性確定必檢物資目錄，規定此類物資出具質量檢驗報告後方可入庫。\n2.各部門各司其職\n驗收機構或人員應當根據採購合同及質量檢驗部門出具的質量檢驗證明，重點關注採購合同、發票等原始單據與採購物資的數量、質量、規格型號等核對一致。對驗收合格的物資，填制入庫憑證，加蓋物資「收訖章」，登記實物賬，及時將入庫憑證傳遞給財會部門。物資入庫前，採購部門須檢查質量保證書、商檢證書或合格證等證明文件。驗收時涉及技術性強、大宗和新、特物資，應進行專業測試，必要時可委託具有檢驗資質的機構或聘請外部專家協助驗收。\n3.按規定處理異常情況、不合格物資和遲交貨\n對於驗收過程中發現的異常情況，比如無採購合同或大額超採購合同的物資、超採購預算採購的物資、毀損的物資等，驗收機構或人員應當立即向企業有權管理的相關機構報告，相關機構應當查明原因並及時處理。\n對於不合格物資，採購部門依據檢驗結果辦理讓步接收、退貨、索賠等事宜。\n對延遲交貨造成生產建設損失的，採購部門要按照合同約定索賠。",
+        "Remark": "",
+        "spriteType": "Risk",
+        "reportType": "Risk"
+      }
+    }
+  ],
+  "Links": [
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk7",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Risk",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 497,
+            "y": 98
+          },
+          {
+            "x": 497,
+            "y": 127
+          },
+          {
+            "x": 71,
+            "y": 127
+          },
+          {
+            "x": 71,
+            "y": 184
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk7",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Risk1",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 497,
+            "y": 98
+          },
+          {
+            "x": 497,
+            "y": 127
+          },
+          {
+            "x": 213,
+            "y": 127
+          },
+          {
+            "x": 213,
+            "y": 184
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk7",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Risk2",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 497,
+            "y": 98
+          },
+          {
+            "x": 497,
+            "y": 127
+          },
+          {
+            "x": 355,
+            "y": 127
+          },
+          {
+            "x": 355,
+            "y": 184
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk7",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Risk3",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 1,
+        "points": [
+          {
+            "x": 497,
+            "y": 98
+          },
+          {
+            "x": 497,
+            "y": 184
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk7",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Risk4",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 497,
+            "y": 98
+          },
+          {
+            "x": 497,
+            "y": 127
+          },
+          {
+            "x": 639,
+            "y": 127
+          },
+          {
+            "x": 639,
+            "y": 184
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk7",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Risk5",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 497,
+            "y": 98
+          },
+          {
+            "x": 497,
+            "y": 127
+          },
+          {
+            "x": 923,
+            "y": 127
+          },
+          {
+            "x": 923,
+            "y": 184
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk7",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Risk6",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 497,
+            "y": 98
+          },
+          {
+            "x": 497,
+            "y": 127
+          },
+          {
+            "x": 781,
+            "y": 127
+          },
+          {
+            "x": 781,
+            "y": 184
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Control",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 1,
+        "points": [
+          {
+            "x": 71,
+            "y": 264
+          },
+          {
+            "x": 71,
+            "y": 352
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk1",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Control1",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 1,
+        "points": [
+          {
+            "x": 213,
+            "y": 264
+          },
+          {
+            "x": 213,
+            "y": 352
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk2",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Control2",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 1,
+        "points": [
+          {
+            "x": 355,
+            "y": 264
+          },
+          {
+            "x": 355,
+            "y": 352
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk3",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Control3",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 1,
+        "points": [
+          {
+            "x": 497,
+            "y": 264
+          },
+          {
+            "x": 497,
+            "y": 352
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk4",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Control4",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 1,
+        "points": [
+          {
+            "x": 639,
+            "y": 264
+          },
+          {
+            "x": 639,
+            "y": 352
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk5",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Control5",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 1,
+        "points": [
+          {
+            "x": 923,
+            "y": 264
+          },
+          {
+            "x": 923,
+            "y": 352
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk6",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Control6",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 0,
+        "translationY": 0,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 1,
+        "points": [
+          {
+            "x": 781,
+            "y": 264
+          },
+          {
+            "x": 781,
+            "y": 352
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    }
+  ]
+}

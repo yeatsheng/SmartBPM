@@ -1,0 +1,37 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Collections;
+using System.IO;
+using System.Drawing;
+using System.Reflection;
+using BPM;
+using YZNPOI.HSSF.Util;
+using YZNPOI.HSSF.UserModel;
+using YZNPOI.HSSF.Model;
+using YZNPOI.HSSF.Record;
+using YZNPOI.HSSF.Record.Aggregates;
+using YZNPOI.HSSF.Record.Chart;
+using YZNPOI.POIFS.FileSystem;
+using YZNPOI.SS.UserModel;
+using YZNPOI.SS.Util;
+using YZNPOI.SS.Formula;
+using YZNPOI.SS.Formula.PTG;
+using System.Data;
+using System.Data.SqlClient;
+using Newtonsoft.Json.Linq;
+
+/// <summary>
+///用戶自定義顯示函數(Render)
+///產品發佈、升級時，不會覆蓋此文件
+/// </summary>
+partial class YZExcelGenerate
+{
+    protected static void TimeSpanRender1(HSSFCell cell, string varName, DataSet dataset, object value, string emptyText)
+    {
+        value = YZStringHelper.MinutesToStringDHM(Convert.ToInt32(value));
+        DefaultRender(cell, varName, dataset, value, emptyText);
+    }
+}

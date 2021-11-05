@@ -1,0 +1,73 @@
+﻿{
+  "generateAt": "2020-09-24T13:34:13.6675039+08:00",
+  "docVersion": 1,
+  "src": {
+    "funcs": {},
+    "components": {
+      "XRadioButtonList1": {
+        "ctype": "aspxform:xradiobuttonlist",
+        "attrs": {
+          "id": "XRadioButtonList1",
+          "runat": "server",
+          "repeatdirection": "Horizontal",
+          "xdatabind": "aa",
+          "forecolor": "#6BB6AE"
+        },
+        "childNodes": [
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "公司章"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "負責人章"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "合約專用章"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "騎縫章"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "支票章"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "其他"
+            }
+          }
+        ]
+      },
+      "XTextBox6": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox6",
+          "runat": "server",
+          "bordercolor": "#DCDCDC",
+          "borderwidth": "1",
+          "width": "100%",
+          "hiddenexpress": "aa != \"其他\""
+        }
+      }
+    },
+    "validators": {},
+    "items": [
+      "XRadioButtonList1",
+      "XTextBox6"
+    ]
+  }
+}

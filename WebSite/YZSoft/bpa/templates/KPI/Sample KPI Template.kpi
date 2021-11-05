@@ -1,0 +1,437 @@
+﻿{
+  "categories": [
+    "KPI",
+    "General"
+  ],
+  "Property": {
+    "LastChange": "2016-09-12T13:38:38.5953701+08:00",
+    "ChangeBy": "99199",
+    "ChangeByShortName": "全茂林"
+  },
+  "Nodes": [
+    {
+      "Id": "KPI",
+      "Name": "採購經理KPI",
+      "xclass": "YZSoft.bpa.sprite.KPI.KPI",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 123,
+        "translationY": 191,
+        "x": 0,
+        "y": 0,
+        "width": 120,
+        "height": 60,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#99ccff",
+        "sprites": {
+          "text": {
+            "text": "採購經理KPI",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "KPI",
+        "reportType": "KPI"
+      }
+    },
+    {
+      "Id": "KPI1",
+      "Name": "採購成本降低達成率",
+      "xclass": "YZSoft.bpa.sprite.KPI.KPI",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 392,
+        "translationY": 39,
+        "x": 0,
+        "y": 0,
+        "width": 120,
+        "height": 60,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#99ccff",
+        "sprites": {
+          "text": {
+            "text": "採購成本降低達成率",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "PP001",
+        "Description": "指標定義：本職務實際達成降低的採購成本與計劃降低的採購成本的比值\n考核權重：50%\n計算方法：實際降低成本/計劃降低成本；可增加分值，最高150分\nKPI值：必達：100； 挑戰1：120；挑戰2: 150 \n\n",
+        "Remark": "",
+        "spriteType": "KPI",
+        "reportType": "KPI"
+      }
+    },
+    {
+      "Id": "KPI2",
+      "Name": "進料批次不合格率",
+      "xclass": "YZSoft.bpa.sprite.KPI.KPI",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 392,
+        "translationY": 141,
+        "x": 0,
+        "y": 0,
+        "width": 120,
+        "height": 60,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#99ccff",
+        "sprites": {
+          "text": {
+            "text": "進料批次不合格率",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "PP002",
+        "Description": "指標定義：經品質部確認不合格批次/收貨批次\n考核權重：20%\n計算方法：每增加1%扣10分；\nKPI值：必達：100； 挑戰1：120；挑戰2: 150 ",
+        "Remark": "",
+        "spriteType": "KPI",
+        "reportType": "KPI"
+      }
+    },
+    {
+      "Id": "KPI3",
+      "Name": "採購不及時次數",
+      "xclass": "YZSoft.bpa.sprite.KPI.KPI",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 392,
+        "translationY": 245,
+        "x": 0,
+        "y": 0,
+        "width": 120,
+        "height": 60,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#99ccff",
+        "sprites": {
+          "text": {
+            "text": "採購不及時次數",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "PP003",
+        "Description": "指標定義：未在規定時間內完成採購次數\n考核權重：20%\n計算方法：每發生一次不按時交貨或規格數量不符的採購批次扣10分\nKPI值：必達：100； 挑戰1：120；挑戰2: 150 ",
+        "Remark": "",
+        "spriteType": "KPI",
+        "reportType": "KPI"
+      }
+    },
+    {
+      "Id": "KPI4",
+      "Name": "供應商評估管理",
+      "xclass": "YZSoft.bpa.sprite.KPI.KPI",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 392,
+        "translationY": 348,
+        "x": 0,
+        "y": 0,
+        "width": 120,
+        "height": 60,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#99ccff",
+        "sprites": {
+          "text": {
+            "text": "供應商評估管理",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "PP004",
+        "Description": "指標定義：及時瞭解供應商狀況，評估供應商達成能力\n考核權重：10%\n計算方法：負責供應商評估報告質量，經理評分，最高可達120分\nKPI值：必達：100； 挑戰1：120；挑戰2: 150 ",
+        "Remark": "",
+        "spriteType": "KPI",
+        "reportType": "KPI"
+      }
+    }
+  ],
+  "Links": [
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "KPI",
+      "FromPoint": "ActivityRightMiddle",
+      "ToNodeId": "KPI1",
+      "ToPoint": "ActivityLeftMiddle",
+      "sprite": {
+        "translationX": -69,
+        "translationY": -3,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 312,
+            "y": 224
+          },
+          {
+            "x": 373,
+            "y": 224
+          },
+          {
+            "x": 373,
+            "y": 72
+          },
+          {
+            "x": 461,
+            "y": 72
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "KPI",
+      "FromPoint": "ActivityRightMiddle",
+      "ToNodeId": "KPI2",
+      "ToPoint": "ActivityLeftMiddle",
+      "sprite": {
+        "translationX": -69,
+        "translationY": -3,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 5,
+        "points": [
+          {
+            "x": 312,
+            "y": 224
+          },
+          {
+            "x": 373,
+            "y": 224
+          },
+          {
+            "x": 373,
+            "y": 174
+          },
+          {
+            "x": 461,
+            "y": 174
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "KPI",
+      "FromPoint": "ActivityRightMiddle",
+      "ToNodeId": "KPI3",
+      "ToPoint": "ActivityLeftMiddle",
+      "sprite": {
+        "translationX": -69,
+        "translationY": -3,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 5,
+        "points": [
+          {
+            "x": 312,
+            "y": 224
+          },
+          {
+            "x": 373,
+            "y": 224
+          },
+          {
+            "x": 373,
+            "y": 278
+          },
+          {
+            "x": 461,
+            "y": 278
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "KPI",
+      "FromPoint": "ActivityRightMiddle",
+      "ToNodeId": "KPI4",
+      "ToPoint": "ActivityLeftMiddle",
+      "sprite": {
+        "translationX": -69,
+        "translationY": -3,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 312,
+            "y": 224
+          },
+          {
+            "x": 373,
+            "y": 224
+          },
+          {
+            "x": 373,
+            "y": 381
+          },
+          {
+            "x": 461,
+            "y": 381
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    }
+  ]
+}

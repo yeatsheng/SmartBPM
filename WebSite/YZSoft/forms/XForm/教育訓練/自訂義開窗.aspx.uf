@@ -1,0 +1,113 @@
+﻿{
+  "generateAt": "2020-06-24T18:04:23.7018198+08:00",
+  "docVersion": 1,
+  "src": {
+    "funcs": {},
+    "components": {
+      "XCustomBrowserButton1": {
+        "ctype": "aspxform:xcustombrowserbutton",
+        "attrs": {
+          "id": "XCustomBrowserButton1",
+          "runat": "server",
+          "datamap": "Account->Account;DisplayName->DisplayName;HRID->HRID",
+          "filter": "UserAccs->Filter",
+          "xclass": "Demo.CustomDataBrowserButton.Exercise",
+          "width": "21px"
+        }
+      },
+      "XTextBox1": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox1",
+          "runat": "server",
+          "bordercolor": "Gainsboro",
+          "borderwidth": "1px",
+          "width": "267px",
+          "max": "0",
+          "min": "0",
+          "valuetodisplaytext": "",
+          "hiddeninput": "False",
+          "placeholder": "",
+          "xdatabind": "Filter",
+          "innerhtml": "篩選值"
+        }
+      },
+      "XTextBox2": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox2",
+          "runat": "server",
+          "bordercolor": "Gainsboro",
+          "borderwidth": "1px",
+          "width": "134px",
+          "max": "0",
+          "min": "0",
+          "valuetodisplaytext": "",
+          "hiddeninput": "False",
+          "placeholder": "",
+          "xdatabind": "Account"
+        }
+      },
+      "XTextBox3": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox3",
+          "runat": "server",
+          "bordercolor": "Gainsboro",
+          "borderwidth": "1px",
+          "width": "212px",
+          "max": "0",
+          "min": "0",
+          "valuetodisplaytext": "",
+          "hiddeninput": "False",
+          "placeholder": "",
+          "xdatabind": "DisplayName"
+        }
+      },
+      "XTextBox4": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox4",
+          "runat": "server",
+          "bordercolor": "Gainsboro",
+          "borderwidth": "1px",
+          "width": "180px",
+          "max": "0",
+          "min": "0",
+          "valuetodisplaytext": "",
+          "hiddeninput": "False",
+          "placeholder": "",
+          "xdatabind": "HRID"
+        }
+      },
+      "table1": {
+        "ctype": "grid",
+        "attrs": {
+          "width": "800",
+          "style": "BORDER-TOP: medium none; BORDER-RIGHT: medium none; BORDER-BOTTOM: medium none; BORDER-LEFT: medium none",
+          "border": "0",
+          "cellspacing": "0",
+          "cellpadding": "0",
+          "dynamicarea": "1,1",
+          "id": "table1"
+        },
+        "ctypeorg": "table",
+        "items": [
+          "XTextBox2",
+          "XTextBox3",
+          "XTextBox4"
+        ],
+        "dynamicArea": {
+          "startRowIndex": 1,
+          "rows": 1
+        }
+      }
+    },
+    "validators": {},
+    "items": [
+      "XCustomBrowserButton1",
+      "XTextBox1",
+      "table1"
+    ]
+  }
+}

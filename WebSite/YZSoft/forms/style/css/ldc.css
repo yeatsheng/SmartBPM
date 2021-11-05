@@ -1,0 +1,146 @@
+﻿/*20191212rong*/
+input{font-family: '微軟正黑體',Arial !important;}
+textarea{font-family: '微軟正黑體',Arial !important;}
+select{font-family: '微軟正黑體',Arial !important;}
+
+/*base*/
+.ldc-body {FONT-FAMILY: '微軟正黑體',Arial !important;font-size:14px;background-color:#f9f9f9!important;text-align: left;}
+.ldc-body table{border-collapse:collapse;border-spacing:0} 
+.ldc-body  .yz-xform-field-wrap{background:none;}
+/*input[type=text]{height:30px !important}*/
+
+/*提示訊息*/
+.ldc-body-cform{    width: 95%;margin: 0 auto;FONT-FAMILY: '微軟正黑體',Arial !important;font-size:14px;}
+.ldc-body-cform-tit{text-align:center;font-size:20px;border-bottom:1px solid #37b599;padding: 10px;}
+
+/*表單標題*/
+.ldc-tit{ font-weight: 400; font-style: normal; font-size: 24px; color: #DF6033;}
+
+
+/*表單頭部（日期、申請人）*/
+.ldc-top{font-weight: 400;font-size: 16px;}
+.ldc-top .ldc-label{ border-radius:5px 0px 0px 5px; background-color:#8F8681;  text-align:center;color: #FFFFFF;}
+.ldc-top .ldc-label-2{font-size: 16px;  font-weight:bold; text-align:center;color:#6BB6AE;}
+.ldc-top .ldc-label-1{  background-color:#6BB6AE;  text-align:center;color: #FFFFFF;}
+.ldc-top .ldc-label .yz-xform-label-cnt {padding:2px 8px;}
+.ldc-top .ldc-input{border-radius:0px 5px 5px 0px;color: #616673;border-left:none;background-color:#E1DCD9;/*border:1px solid #d7d7d7*/}
+
+
+
+
+/*導航切換欄*/
+.ldc-nav-tabs{} 
+.ldc-nav-tabs td{font-size: 16px; color: #37B599;    font-weight: 400;border:1px solid #d7d7d7;border-bottom:4px solid #37B599;text-align:center;padding:10px 0;background-color:#fff;}
+.ldc-nav-tabs td.active{background-color: #37B599;color:#fff;}
+
+/*面板背景*/
+.ldc-panel {background-color:#fff;border-top:2px solid #8F8681;padding:15px; box-shadow: 5px 5px 5px #999;}
+.ldc-panel table td{padding:5px 0;font-size:14px;}
+
+/*標籤*/
+.ldc-panel .ldc-label{font-size: 16px; border-radius:5px 0px 0px 5px; ; font-weight:bold; text-align:center;color:#6BB6AE;}
+.ldc-panel .ldc-label-1{background-color:#6BB6AE; font-size: 16px; border-radius:0px 0px 0px 0px; font-weight:bold; text-align:center;color:#fff;}
+.ldc-panel .ldc-label-r{font-size: 16px; border-radius:5px 0px 0px 5px; ; font-weight:bold; text-align:right;color:#6BB6AE;}
+.ldc-panel .ldc-label-l{font-size: 16px; border-radius:5px 0px 0px 5px; ; font-weight:bold; text-align:left;color:#6BB6AE;}
+
+/*簽核記錄面板*/
+.checkhistory {background-color:#DDAA00; border-top:2px solid #747a8b; padding:15px; box-shadow: 5px 5px 5px #999;}
+
+/*面板標題*/
+
+.ldc-panel-tit{height:18px;border-bottom:1px solid #f2f2f2;}
+.ldc-panel-tit td:first-child{text-align:center;vertical-align:middle;}
+.ldc-panel-tit td:first-child span{display:inline-block;width:10px;height:10px;border-radius:100%;background-color:#37B599;}
+.ldc-panel-tit td:nth-child(2){    font-weight: 400;font-size: 16px; color: #616673;}
+
+/*輸入框(Textbox)*/
+.ldc-input-padding  {padding-right:15px!important;}
+.ldc-input-normal .yz-xform-input-cnt,.ldc-input-disabled .yz-xform-input-cnt,.ldc-input-normal-disabled .yz-xform-input-cnt .ldc-input-normal-list{width:100%!important;height:30px;}
+.ldc-input-disabled input{background-color:#f0f0f0;    color: #000000;padding: 3px 5px 3px 5px;border-radius:5px; height:30px}
+.ldc-input-normal input{padding: 3px 5px 3px 5px;border-radius:5px;border:1px solid #6BB6AE}
+.ldc-input-normal input-1{padding: 3px 5px 3px 5px;border-radius:5px;border:1px solid  #028C6A}
+.ldc-input-normal-disabled input{height:30px;padding: 3px 5px 3px 5px;border-radius:5px;border:1px solid #427fef; background-color:#f0f0f0;}
+.ldc-input-normal-list input{padding: 3px 5px 3px 5px; border-radius:5px; border:1px solid #d7d7d7;}
+
+
+
+/*輸入框+按鈕組合 70%*/
+.ldc-input-btn-disabled .yz-xform-input-cnt{width:70%!important;height:30px;}
+.ldc-input-btn-disabled input{height:30px;padding: 3px 5px 3px 5px;border-radius:5px;border:1px solid #427fef;}
+/*輸入框+按鈕組合 80%*/
+.ldc-input-btn-disabled-3 .yz-xform-input-cnt{width:80%!important;height:30px;}
+.ldc-input-btn-disabled-3 input{height:30px;padding: 3px 5px 3px 5px;border-radius:5px;border:1px solid #427fef;background-color:#f0f0f0;}
+/*輸入框+按鈕組合(白色) 60%*/
+.ldc-input-btn-disabled-2 .yz-xform-input-cnt{width:65%!important;height:30px;}
+.ldc-input-btn-disabled-2 input{height:30px;padding: 3px 5px 3px 5px;border-radius:5px;border:1px solid #427fef;background-color:#FFFFFF;}
+
+
+
+.ldc-input-btn-disabled-rel { position:relative;}
+.ldc-input-btn-disabled-abs{ position:absolute; right:0; bottom:0px;}
+
+
+
+
+/*日期輸入框*/
+.ldc-input-date {padding:0px 3px}
+.ldc-input-date .yz-xform-datetime-cnt{width:170px!important;height:25px;border:1px solid #6BB6AE;border-radius:5px;}
+.ldc-input-date-1 .yz-xform-datetime-cnt{width:120px!important;height:25px;border:1px solid #6BB6AE;border-radius:5px;}
+.ldc-input-date input{padding: 3px 5px 3px 5px;}
+
+/*textarea輸入框*/
+.ldc-input-textarea textarea{border:1px solid #427fef;border-radius:5px;}
+
+/*下拉選單*/
+.ldc-input-select {padding-left:3px;}
+.ldc-input-select .yz-xform-select-cnt{width:100px!important;height:25px;border-radius:5px;border:1px solid  #6BB6AE;}
+.ldc-input-select-1 .yz-xform-select-cnt{width:120px!important;height:30px;border-radius:5px;border:1px solid #6BB6AE;}
+.ldc-input-select .yz-xform-field-wrap {border:none;background:none;}
+
+/*紅色星號*/
+.ldc-star-red{color:red;padding:5px;vertical-align:middle;padding:10px;}
+
+/*字體顏色*/
+.ldc-color-green{color:#37B599}
+.ldc-color-red{color:#FF7373;}
+.ldc-color-999{color:#999;}
+.ldc-color-white{color:#AA7700;}
+
+/*btn*/
+.ldc-btn input[type="button"]{background-color:#007bff;color:#fff;  padding:0px 10px; height: 30px;border:none;border-radius:5px;}
+
+/*表格填寫*/
+.ldc-table-write tr td{border:1px solid #d7d7d7;padding:10px;}
+.ldc-table-write-tit td{background-color:#37B599;color:#fff;text-align:center;}
+
+/*新增按鈕*/
+.ldc-btn-add .yz-xform-field-button{background:url(/yzsoft/forms/style/ui/u424.png) no-repeat center center ;border:none;background-size:15px;}
+.ldc-btn-addbtn .yz-xform-field-button{background:url(/yzsoft/forms/style/ui/u688.png) no-repeat center center ;border:none;background-size:15px;}
+.ldc-btn-addbtn {text-align:center;}
+
+.ldc-xform-add .yz-xform-childformlink-cnt{background:url(/yzsoft/forms/style/ui/u688.png) no-repeat left center ;border:none;background-size:15px;    padding-left: 18px;margin-right:10px;}
+
+/*移除按鈕*/
+.ldc-btn-remove .yz-xform-field-button{background:url(/yzsoft/forms/style/ui/u177.png) no-repeat center center ;border:none;background-size:15px; }
+.ldc-btn-remove{text-align:center;vertical-align: middle;}
+
+/*文本居中*/
+.ldc-text-center{text-align:center;}
+
+
+/*上傳按鈕*/
+.ldc-btn-upload .yz-xform-field-attachments-opt-add{background:url(/yzsoft/forms/style/ui/u374.png) no-repeat 8px 7px #007bff;border:none;background-size:15px;border-radius:5px;height:30px;line-height:30px;}
+
+/*下載按鈕*/
+.ldc-btn-download input[type="button"]{background:url(/yzsoft/forms/style/ui/u377.png) no-repeat 8px 7px #ffa500;border:none;background-size:15px;border-radius:5px;height:30px;line-height:30px;padding-left: 25px;
+    color: white;
+    font-size: 13px;
+    width: 90px;}
+
+.formedit {cursor:pointer;width: 50px;height:25px;background-color:#f0f4f5;border:1px solid #aaaaaa;border-radius:5px;text-align: right !important;padding: 0px 5px;background: #f0f4f5 url(/yzsoft/forms/style/ui/u119.png);background-size: 15px 15px;background-repeat:no-repeat;background-position: 5px;}
+.formedit a {text-align:right;color:#404040}
+.formdelete {cursor:pointer;width: 60px;height:27px;background-color:#f0f4f5;border:1px solid #aaaaaa;border-radius:5px;text-align: right !important;padding: 0px 5px;background: #f0f4f5 url(/yzsoft/forms/style/ui/delete.png);background-size: 13px 13px;background-repeat:no-repeat;background-position: 5px;}
+.formview {cursor:pointer;width: 50px;height:25px;background-color:#f0f4f5;border:1px solid #aaaaaa;border-radius:5px;text-align: right !important;padding: 0px 5px;background: #f0f4f5 url(/yzsoft/forms/style/ui/u116.png);background-size: 15px 15px;background-repeat:no-repeat;background-position: 5px;}
+.formview a {text-align:right;color:#404040}
+.search-btn {color:black !important;cursor:pointer;width: 50px !important;height:30px !important;background-color:#f0f4f5 !important;border:1px solid #aaaaaa !important;border-radius:5px !important;text-align: center !important ;padding: 0px 5px !important;}
+

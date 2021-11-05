@@ -1,0 +1,127 @@
+﻿{
+  "generateAt": "2020-09-24T15:40:59.7718916+08:00",
+  "docVersion": 1,
+  "src": {
+    "funcs": {},
+    "components": {
+      "XRadioButtonList1": {
+        "ctype": "aspxform:xradiobuttonlist",
+        "attrs": {
+          "id": "XRadioButtonList1",
+          "runat": "server",
+          "forecolor": "#6BB6AE",
+          "width": "487px",
+          "font-size": "Small",
+          "xdatabind": "aa",
+          "repeatdirection": "Horizontal"
+        },
+        "childNodes": [
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "心得報告"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "心得分享"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "工作改善計畫"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "證書"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "成績單"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "其他"
+            }
+          }
+        ]
+      },
+      "XTextBox11": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox11",
+          "runat": "server",
+          "borderstyle": "None",
+          "width": "108px",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "max": "0",
+          "min": "0",
+          "placeholder": "",
+          "hiddeninput": "False",
+          "valuetodisplaytext": "",
+          "cssclass": "ldc-input-normal",
+          "hiddenexpress": "aa !=\"其他\""
+        }
+      },
+      "XRadioButtonList2": {
+        "ctype": "aspxform:xradiobuttonlist",
+        "attrs": {
+          "id": "XRadioButtonList2",
+          "runat": "server",
+          "forecolor": "#6BB6AE",
+          "font-size": "Small",
+          "xdatabind": "bb",
+          "repeatdirection": "Horizontal"
+        },
+        "childNodes": [
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "內部員工"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "外聘講師"
+            }
+          }
+        ]
+      },
+      "XTextBox17": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox17",
+          "runat": "server",
+          "borderstyle": "None",
+          "width": "250px",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "max": "0",
+          "min": "0",
+          "placeholder": "",
+          "hiddeninput": "False",
+          "valuetodisplaytext": "",
+          "cssclass": "ldc-input-normal",
+          "hiddenexpress": "bb !=\"外聘講師\""
+        }
+      }
+    },
+    "validators": {},
+    "items": [
+      "XRadioButtonList1",
+      "XTextBox11",
+      "XRadioButtonList2",
+      "XTextBox17"
+    ]
+  }
+}

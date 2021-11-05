@@ -1,0 +1,255 @@
+﻿<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ChnCharInfo</name>
+    </assembly>
+    <members>
+        <member name="T:Microsoft.International.Converters.PinYinConverter.ChineseChar">
+            <summary>
+            封裝了簡體中文的讀音和筆畫等基本訊息。
+            </summary>
+            <example>
+              以下代碼演示了返回給出字符的筆劃數。
+              <code source = "../../Example_CS/Program.cs" lang = "cs"></code>
+            <code source = "../../Example_VB/Main.vb" lang = "vbnet"></code>
+            <code source = "../../Example_CPP/Example_CPP.cpp" lang = "cpp"></code>
+            </example>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.#ctor(System.Char)">
+            <summary>
+            ChineseChar類的構造函數。
+            </summary>
+            <param name="ch">指定的漢字字符。</param>
+          <exception cref="T:System.NotSupportedException">
+            字符不在簡體中文擴展字符集中。
+          </exception>
+            <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.HasSound(System.String)">
+            <summary>
+            識別字符是否有指定的讀音。
+            </summary>
+            <param name="pinyin">指定的需要被識別的拼音。</param>
+            <returns>
+             如果指定的拼音文字在實例字符的拼音集合中則返回ture，否則返回false。
+            </returns>
+            <remarks>
+             請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+            <exception cref="T:System.ArgumentNullException">
+            拼音是一個空引用。
+            </exception>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.IsHomophone(System.Char)">
+            <summary>
+            識別給出的字符是否是實例字符的同音字。
+            </summary>
+            <param name="ch">指出需要識別的字符。</param>
+            <returns>
+              如果給出的實例字符是同音字則返回ture，否則返回false。
+            </returns>
+            <remarks>
+          請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.IsHomophone(System.Char,System.Char)">
+            <summary>
+            識別給出的兩個字符是否是同音字。
+            </summary>
+            <param name="ch1">指出第一個字符</param>
+            <param name="ch2">指出第二個字符</param>
+            <returns>
+            如果給出的字符是同音字返回ture，否則返回false。
+          </returns>
+            <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.CompareStrokeNumber(System.Char)">
+            <summary>
+            將給出的字符和實例字符的筆畫數進行比較。
+               </summary>
+            <param name="ch">顯示給出的字符</param>
+            
+            <returns>
+            說明比較操作的結果。
+            如果給出字符和實例字符的筆畫數相同，返回值為 0。
+            如果實例字符比給出字符的筆畫多，返回值為&gt; 0。
+            如果實例字符比給出字符的筆畫少，返回值為&lt; 0。 
+            </returns>
+            <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.GetChars(System.String)">
+            <summary>
+            讀取給定拼音的所有同音字。                                                              
+            </summary>
+            <param name="pinyin">指出讀音。</param>
+           
+            <returns>
+             返回具有相同的指定拼音的文字列表。
+             如果拼音不是有效值則返回空。
+            </returns>
+          <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+          </remarks>
+            <exception cref="T:System.ArgumentNullException">
+            拼音是一個空引用。
+            </exception>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.IsValidPinyin(System.String)">
+            <summary> 
+            識別給出的拼音是否是一個有效的拼音文字。
+            </summary>
+            <param name="pinyin">指出需要識別的文字。</param>
+
+            <returns>
+              如果指定的文字是一個有效的拼音文字則返回ture，否則返回false。
+            </returns>
+            <remarks>
+           請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar。
+            </remarks>
+            <exception cref="T:System.ArgumentNullException">
+            拼音是一個空引用。
+            </exception>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.IsValidChar(System.Char)">
+            <summary>
+           識別給出的文字是否是一個有效的漢字字符。
+            </summary>
+            <param name="ch">指出需要識別的字符。</param>
+            <returns>
+              如果指定的字符是一個有效的漢字字符則返回ture，否則返回false。
+            </returns>
+<remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+</remarks>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.IsValidStrokeNumber(System.Int16)">
+            <summary>
+            識別給出的筆畫數是否是一個有效的筆畫數。
+            </summary>
+            <param name="strokeNumber">指出需要識別的筆畫數。</param>
+            <returns>
+            如果指定的筆畫數是一個有效的筆畫數則返回ture，否則返回false。
+            </returns>
+           <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.GetHomophoneCount(System.String)">
+            <summary>
+            檢索具有指定拼音的字符數。
+            </summary>
+            <param name="pinyin">顯示需要被識別的拼音文字。</param>             
+          <returns>
+            返回具有指定拼音的字符數。
+            如果拼音不是有效值則返回-1。
+            </returns>
+            <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+            <exception cref="T:System.ArgumentNullException">
+            拼音是一個空引用。
+            </exception>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.GetStrokeNumber(System.Char)">
+            <summary>
+            檢索指定字符的筆畫數。
+            </summary>
+            <param name="ch">指出需要識別的字符。</param>
+            <returns>
+            返回指定字符的筆畫數。
+            如果字符不是有效值則返回-1。
+            </returns>
+            <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.GetChars(System.Int16)">
+            <summary>
+             檢索具有指定筆畫數的所有文字。
+            </summary>
+            <param name="strokeNumber">指出需要被識別的筆畫數。</param>
+            <returns>
+            返回具有指定筆畫數的字符列表。
+            如果筆畫數是無效值返回空。
+            </returns>
+            <remarks>
+          請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+        <member name="M:Microsoft.International.Converters.PinYinConverter.ChineseChar.GetCharCount(System.Int16)">
+            <summary>
+            檢索具有指定筆畫數的字符個數。
+            </summary>
+            <param name="strokeNumber">顯示需要被識別的筆畫數。</param>
+            <returns>
+            返回具有指定筆畫數的字符數。
+            如果筆畫數是無效值返回-1。
+            </returns>
+             <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用 ChineseChar的實例。
+             </remarks>
+        </member>
+        <member name="P:Microsoft.International.Converters.PinYinConverter.ChineseChar.PinyinCount">
+            <summary>
+             讀取這個字符的拼音個數。
+            </summary>
+            <value>
+            這個字符的拼音數。
+            </value>
+            <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+        <member name="P:Microsoft.International.Converters.PinYinConverter.ChineseChar.StrokeNumber">
+            <summary>
+            讀取這個字符的筆畫數。
+            </summary>
+            <value>
+            這個字符的筆畫數。
+            </value>
+            <remarks>
+            請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+          </member>
+          <member name="P:Microsoft.International.Converters.PinYinConverter.ChineseChar.IsPolyphone">
+            <summary>
+            讀取這個字符是否是多音字。
+            </summary>
+            <value>
+            這個布爾型的字符是否是多音字。
+            </value>
+            <remarks>
+              請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+        <member name="P:Microsoft.International.Converters.PinYinConverter.ChineseChar.Pinyins">
+            <summary>
+            讀取這個字符的拼音。 
+            </summary>
+            <value>
+            這個字符的拼音。
+            </value>
+            <remarks>
+           請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+          </member>
+          <member name="P:Microsoft.International.Converters.PinYinConverter.ChineseChar.ChineseCharacter">
+            <summary>
+          讀取這個漢字字符。
+            </summary>
+            <value>
+           漢字字符。
+            </value>
+            <remarks>
+              請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
+            </remarks>
+        </member>
+    </members>
+</doc>
+

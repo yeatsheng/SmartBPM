@@ -1,0 +1,614 @@
+﻿{
+  "categories": [
+    "Regulation",
+    "General"
+  ],
+  "Property": {
+    "LastChange": "2016-09-12T13:38:23.2924948+08:00",
+    "ChangeBy": "99199",
+    "ChangeByShortName": "全茂林"
+  },
+  "Nodes": [
+    {
+      "Id": "Risk1",
+      "Name": "申購制度",
+      "xclass": "YZSoft.bpa.sprite.Regulation.Regulation",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 425,
+        "translationY": 90,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 70,
+        "lineWidth": 1,
+        "lineDash": [],
+        "strokeStyle": "#330000",
+        "fillStyle": "#ff9933",
+        "sprites": {
+          "text": {
+            "text": "申購制度",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "Regulation",
+        "reportType": "Regulation"
+      }
+    },
+    {
+      "Id": "Item6",
+      "Name": "原材料申購",
+      "xclass": "YZSoft.bpa.sprite.Regulation.Item",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 46,
+        "translationY": 240,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 52,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffcc99",
+        "sprites": {
+          "text": {
+            "text": "原材料申購",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "Code": "",
+        "Description": "1. 物料申購部門根據生產、銷售計劃，庫存情況及實際需要編製原材料、輔料需求清單（物料申購單），報請部門經理（負責人）審核，呈請廠長或經理簽字審批，採購部門根據審批的申購單進行採購。 申購單一式四份：採購部門、倉庫、財務、申購單位各執一份 \n2. 不按規定程序、未經廠長或經理簽字審批的採購項目，由經辦部門或經辦當事人自行負責處理，倉庫有權拒絕入庫，財務有義務拒絕報銷相關款項。  \n3. 生產用品由生產部負責申購，辦公用品及辦公耗材由行政部負責申購。 ",
+        "Remark": "",
+        "spriteType": "RegulationItem",
+        "reportType": "Regulation"
+      }
+    },
+    {
+      "Id": "Item7",
+      "Name": "輔料\n申購",
+      "xclass": "YZSoft.bpa.sprite.Regulation.Item",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 197,
+        "translationY": 240,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 52,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffcc99",
+        "sprites": {
+          "text": {
+            "text": "輔料\n申購",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "RegulationItem",
+        "reportType": "Regulation"
+      }
+    },
+    {
+      "Id": "Item8",
+      "Name": "辦公用品\n申購",
+      "xclass": "YZSoft.bpa.sprite.Regulation.Item",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 348,
+        "translationY": 240,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 52,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffcc99",
+        "sprites": {
+          "text": {
+            "text": "辦公用品\n申購",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "RegulationItem",
+        "reportType": "Regulation"
+      }
+    },
+    {
+      "Id": "Item9",
+      "Name": "備品備件\n申購",
+      "xclass": "YZSoft.bpa.sprite.Regulation.Item",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 499,
+        "translationY": 240,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 52,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffcc99",
+        "sprites": {
+          "text": {
+            "text": "備品備件\n申購",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "RegulationItem",
+        "reportType": "Regulation"
+      }
+    },
+    {
+      "Id": "Item10",
+      "Name": "固定資產\n申購",
+      "xclass": "YZSoft.bpa.sprite.Regulation.Item",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 801,
+        "translationY": 240,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 52,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffcc99",
+        "sprites": {
+          "text": {
+            "text": "固定資產\n申購",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "RegulationItem",
+        "reportType": "Regulation"
+      }
+    },
+    {
+      "Id": "Item11",
+      "Name": "臨時急需\n用品申購",
+      "xclass": "YZSoft.bpa.sprite.Regulation.Item",
+      "surface": "shape",
+      "sprite": {
+        "translationX": 650,
+        "translationY": 240,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 52,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#333333",
+        "fillStyle": "#ffcc99",
+        "sprites": {
+          "text": {
+            "text": "臨時急需\n用品申購",
+            "fillStyle": "#000000",
+            "fontFamily": "微軟雅黑",
+            "fontSize": "13px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false,
+            "textAlign": "center",
+            "textBaseline": "middle",
+            "background": {
+              "fillStyle": "none"
+            }
+          }
+        }
+      },
+      "property": {
+        "spriteType": "RegulationItem",
+        "reportType": "Regulation"
+      }
+    }
+  ],
+  "Links": [
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk1",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Item6",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 6,
+        "translationY": 59,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 469,
+            "y": 92.666666666666657
+          },
+          {
+            "x": 469,
+            "y": 130
+          },
+          {
+            "x": 90,
+            "y": 130
+          },
+          {
+            "x": 90,
+            "y": 181
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk1",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Item7",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 6,
+        "translationY": 59,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 469,
+            "y": 92.666666666666657
+          },
+          {
+            "x": 469,
+            "y": 130
+          },
+          {
+            "x": 241,
+            "y": 130
+          },
+          {
+            "x": 241,
+            "y": 181
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk1",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Item8",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 6,
+        "translationY": 59,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 469,
+            "y": 92.666666666666657
+          },
+          {
+            "x": 469,
+            "y": 130
+          },
+          {
+            "x": 392,
+            "y": 130
+          },
+          {
+            "x": 392,
+            "y": 181
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk1",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Item9",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 6,
+        "translationY": 59,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 469,
+            "y": 92.666666666666657
+          },
+          {
+            "x": 469,
+            "y": 130
+          },
+          {
+            "x": 543,
+            "y": 130
+          },
+          {
+            "x": 543,
+            "y": 181
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk1",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Item11",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 6,
+        "translationY": 59,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 469,
+            "y": 92.666666666666657
+          },
+          {
+            "x": 469,
+            "y": 130
+          },
+          {
+            "x": 694,
+            "y": 130
+          },
+          {
+            "x": 694,
+            "y": 181
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    },
+    {
+      "xclass": "YZSoft.src.flowchart.link.ZigZag",
+      "surface": "shape",
+      "FromNodeId": "Risk1",
+      "FromPoint": "ActivityMiddleBottom",
+      "ToNodeId": "Item10",
+      "ToPoint": "ActivityMiddleTop",
+      "sprite": {
+        "translationX": 6,
+        "translationY": 59,
+        "lineWidth": 2,
+        "lineDash": [],
+        "strokeStyle": "#323232",
+        "dockIndex": 3,
+        "points": [
+          {
+            "x": 469,
+            "y": 92.666666666666657
+          },
+          {
+            "x": 469,
+            "y": 130
+          },
+          {
+            "x": 845,
+            "y": 130
+          },
+          {
+            "x": 845,
+            "y": 181
+          }
+        ],
+        "sprites": {
+          "text": {
+            "text": "",
+            "fillStyle": "#000000",
+            "fontFamily": "sans-serif",
+            "fontSize": "12px",
+            "fontWeight": "",
+            "fontStyle": "",
+            "underline": false
+          },
+          "startArrow": {
+            "type": "none"
+          },
+          "endArrow": {
+            "type": "solidArrow"
+          }
+        }
+      },
+      "property": {
+        "ProcessConfirmType": "None",
+        "ConditionType": "True"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+﻿{
+  "generateAt": "2021-10-20T15:42:29.1907572+08:00",
+  "docVersion": 1,
+  "src": {
+    "funcs": {},
+    "components": {
+      "XTextBox1": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox1",
+          "runat": "server",
+          "bordercolor": "#DCDCDC",
+          "borderwidth": "1",
+          "width": "100%",
+          "xdatabind": "示範_報價單主檔.報價單編號"
+        }
+      },
+      "XDateTimePicker1": {
+        "ctype": "aspxform:xdatetimepicker",
+        "attrs": {
+          "id": "XDateTimePicker1",
+          "runat": "server",
+          "bordercolor": "#DCDCDC",
+          "borderwidth": "1",
+          "xdatabind": "示範_報價單主檔.報價日期"
+        }
+      },
+      "XDateTimePicker2": {
+        "ctype": "aspxform:xdatetimepicker",
+        "attrs": {
+          "id": "XDateTimePicker2",
+          "runat": "server",
+          "bordercolor": "#DCDCDC",
+          "borderwidth": "1",
+          "xdatabind": "示範_報價單主檔.有效日期"
+        }
+      },
+      "XLabel1": {
+        "ctype": "aspxform:xlabel",
+        "attrs": {
+          "id": "XLabel1",
+          "runat": "server",
+          "text": "Label",
+          "xdatabind": "示範_報價單主檔.報價人"
+        }
+      },
+      "XTextBox2": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox2",
+          "runat": "server",
+          "bordercolor": "#DCDCDC",
+          "borderwidth": "1",
+          "width": "100%",
+          "xdatabind": "示範_報價單主檔.報價人部門"
+        }
+      }
+    },
+    "validators": {},
+    "items": [
+      "XTextBox1",
+      "XDateTimePicker1",
+      "XDateTimePicker2",
+      "XLabel1",
+      "XTextBox2"
+    ]
+  }
+}

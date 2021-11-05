@@ -1,0 +1,320 @@
+﻿{
+  "generateAt": "2021-10-20T17:10:22.494119+08:00",
+  "docVersion": 1,
+  "src": {
+    "funcs": {},
+    "components": {
+      "XTextBox1": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox1",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.報價單編號",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC"
+        }
+      },
+      "XTextBox2": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox2",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.報價人",
+          "width": "82px",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "max": "0",
+          "min": "0",
+          "placeholder": "",
+          "hiddeninput": "False",
+          "valuetodisplaytext": ""
+        }
+      },
+      "XTextBox3": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox3",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.報價人名稱",
+          "width": "114px",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "max": "0",
+          "min": "0",
+          "placeholder": "",
+          "hiddeninput": "False",
+          "valuetodisplaytext": ""
+        }
+      },
+      "XTextBox4": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox4",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.報價人部門",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC"
+        }
+      },
+      "XTextBox12": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox12",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.客戶編號",
+          "width": "72px",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "max": "0",
+          "min": "0",
+          "placeholder": "",
+          "hiddeninput": "False",
+          "valuetodisplaytext": ""
+        }
+      },
+      "XTextBox13": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox13",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.客戶名稱",
+          "width": "101px",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "max": "0",
+          "min": "0",
+          "placeholder": "",
+          "hiddeninput": "False",
+          "valuetodisplaytext": ""
+        }
+      },
+      "XDataBrowserButton3": {
+        "ctype": "aspxform:xdatabrowserbutton",
+        "attrs": {
+          "id": "XDataBrowserButton3",
+          "runat": "server",
+          "width": "21px",
+          "xdatasource": "TableName:示範_客戶主檔",
+          "displaycolumns": "客戶編號:;客戶名稱:;客戶等級:",
+          "datamap": "客戶編號->示範_報價單主檔.客戶編號;客戶名稱->示範_報價單主檔.客戶名稱;客戶等級->示範_報價單主檔.客戶等級"
+        }
+      },
+      "XCheckBoxList1": {
+        "ctype": "aspxform:xcheckboxlist",
+        "attrs": {
+          "id": "XCheckBoxList1",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.客戶等級",
+          "repeatdirection": "Horizontal"
+        },
+        "childNodes": [
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "A"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "B"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "C"
+            }
+          },
+          {
+            "ctype": "asp:listitem",
+            "attrs": {
+              "innerhtml": "D"
+            }
+          }
+        ]
+      },
+      "XDropDownList1": {
+        "ctype": "aspxform:xdropdownlist",
+        "attrs": {
+          "id": "XDropDownList1",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.客戶連絡人",
+          "xdatasource": "TableName:示範_客戶聯絡人;Filter:客戶編號->示範_報價單主檔.客戶編號",
+          "datamap": "聯絡人預設電子郵件->示範_報價單主檔.客戶聯絡信箱",
+          "valuecolumn": "聯絡人名稱",
+          "displaycolumn": "聯絡人名稱"
+        }
+      },
+      "XTextBox14": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox14",
+          "runat": "server",
+          "xdatabind": "示範_報價單主檔.客戶聯絡信箱",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC"
+        }
+      },
+      "XDataBrowserButton2": {
+        "ctype": "aspxform:xdatabrowserbutton",
+        "attrs": {
+          "id": "XDataBrowserButton2",
+          "runat": "server",
+          "width": "21px",
+          "xdatasource": "TableName:示範_產品主檔",
+          "displaycolumns": "產品編號:;產品編碼:;產品名稱:",
+          "datamap": "產品編碼->示範_報價單明細表.產品編碼;產品名稱->v1"
+        }
+      },
+      "XTextBox5": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox5",
+          "runat": "server",
+          "xdatabind": "示範_報價單明細表.產品編碼",
+          "width": "40%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC"
+        }
+      },
+      "XTextBox6": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox6",
+          "runat": "server",
+          "xdatabind": "v1",
+          "width": "94px",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "max": "0",
+          "min": "0",
+          "placeholder": "",
+          "hiddeninput": "False",
+          "valuetodisplaytext": ""
+        }
+      },
+      "XDataBrowserButton1": {
+        "ctype": "aspxform:xdatabrowserbutton",
+        "attrs": {
+          "id": "XDataBrowserButton1",
+          "runat": "server",
+          "width": "21px",
+          "xdatasource": "TableName:示範_產品主檔",
+          "displaycolumns": "產品編號:;產品編碼:;產品名稱:",
+          "datamap": "產品編碼->示範_報價單明細表.產品編碼;產品名稱->v1"
+        }
+      },
+      "XTextBox7": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox7",
+          "runat": "server",
+          "xdatabind": "示範_報價單明細表.數量",
+          "width": "60px",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "max": "0",
+          "min": "0",
+          "placeholder": "",
+          "hiddeninput": "False",
+          "valuetodisplaytext": ""
+        }
+      },
+      "XTextBox8": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox8",
+          "runat": "server",
+          "xdatabind": "示範_報價單明細表.單位",
+          "width": "57px",
+          "borderwidth": "1px",
+          "bordercolor": "Gainsboro",
+          "max": "0",
+          "min": "0",
+          "placeholder": "",
+          "hiddeninput": "False",
+          "valuetodisplaytext": ""
+        }
+      },
+      "XTextBox9": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox9",
+          "runat": "server",
+          "xdatabind": "示範_報價單明細表.單價",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC"
+        }
+      },
+      "XTextBox10": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox10",
+          "runat": "server",
+          "xdatabind": "示範_報價單明細表.小計",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC"
+        }
+      },
+      "XTextBox11": {
+        "ctype": "aspxform:xtextbox",
+        "attrs": {
+          "id": "XTextBox11",
+          "runat": "server",
+          "xdatabind": "示範_報價單明細表.規格",
+          "width": "100%",
+          "borderwidth": "1",
+          "bordercolor": "#DCDCDC"
+        }
+      },
+      "table1": {
+        "ctype": "grid",
+        "attrs": {
+          "width": "800",
+          "border": "0",
+          "cellspacing": "0",
+          "cellpadding": "0",
+          "xdatasource": "TableName:示範_報價單明細表",
+          "dynamicarea": "2,2",
+          "id": "table1"
+        },
+        "ctypeorg": "table",
+        "items": [
+          "XTextBox5",
+          "XTextBox6",
+          "XDataBrowserButton1",
+          "XTextBox7",
+          "XTextBox8",
+          "XTextBox9",
+          "XTextBox10",
+          "XTextBox11"
+        ],
+        "dynamicArea": {
+          "startRowIndex": 2,
+          "rows": 2
+        }
+      }
+    },
+    "validators": {},
+    "items": [
+      "XTextBox1",
+      "XTextBox2",
+      "XTextBox3",
+      "XTextBox4",
+      "XTextBox12",
+      "XTextBox13",
+      "XDataBrowserButton3",
+      "XCheckBoxList1",
+      "XDropDownList1",
+      "XTextBox14",
+      "XDataBrowserButton2",
+      "table1"
+    ]
+  }
+}

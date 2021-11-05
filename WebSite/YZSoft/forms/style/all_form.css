@@ -1,0 +1,132 @@
+UNKNOWN {
+	FONT-SIZE: 8pt
+}
+.s9 {
+	FONT-SIZE: 9pt
+}
+.s9_123 {
+	FONT-SIZE: 9pt; FONT-FAMILY: "Arial", "Helvetica", "sans-serif"
+}
+.s8_123 {
+	FONT-SIZE: 8pt; FONT-FAMILY: "Arial", "Helvetica", "sans-serif"
+}
+.s11 {
+	FONT-SIZE: 11pt
+}
+.s9b {
+	FONT-WEIGHT: bold; FONT-SIZE: 9pt
+}
+.s11b {
+	FONT-WEIGHT: bold; FONT-SIZE: 11pt
+}
+.s9lh14ls1 {
+	FONT-SIZE: 9pt; LINE-HEIGHT: 14pt; LETTER-SPACING: 1pt
+}
+.s9lh18ls1 {
+	FONT-SIZE: 9pt; LINE-HEIGHT: 20px; LETTER-SPACING: 1pt
+}
+.s9lh14ls1_red {
+	FONT-SIZE: 9pt; LINE-HEIGHT: 14pt; LETTER-SPACING: 1pt
+}
+.s9lh14ls1_gprice {
+	FONT-SIZE: 8pt; COLOR: MAROON; LINE-HEIGHT: 14pt; LETTER-SPACING: 1pt
+}
+.s9lh14ls1_rprice {
+	FONT-SIZE: 9pt; COLOR: #990000; LINE-HEIGHT: 14pt; LETTER-SPACING: 1pt
+}
+.s10lh14 {
+	FONT-SIZE: 10pt; LINE-HEIGHT: 14pt; FONT-FAMILY: "Arial", "細明體"
+}
+.s10lh14ls1 {
+	FONT-SIZE: 10pt; COLOR: #333333; LINE-HEIGHT: 15pt; FONT-FAMILY: "Arial", "細明體"; LETTER-SPACING: 1pt
+}
+.s10lh15ls1 {
+	FONT-SIZE: 10pt; COLOR: #333333; LINE-HEIGHT: 15pt; FONT-FAMILY: "細明體", "細明體"; LETTER-SPACING: 1pt
+}
+.s11lh14ls1 {
+	FONT-SIZE: 11pt; LINE-HEIGHT: 14pt; LETTER-SPACING: 2px
+}
+.s9lh14 {
+	FONT-SIZE: 9pt; LINE-HEIGHT: 14pt
+}
+.s11lh14 {
+	FONT-SIZE: 11pt; LINE-HEIGHT: 14pt
+}
+.s9lh14ls1b {
+	FONT-WEIGHT: bold; FONT-SIZE: 9pt; LINE-HEIGHT: 14pt; LETTER-SPACING: 1pt
+}
+.s10 {
+	FONT-SIZE: 10pt
+}
+.s10lh14ls1b {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; COLOR: #000000; LINE-HEIGHT: 14pt; LETTER-SPACING: 1pt
+}
+.s11lh14ls1b {
+	FONT-WEIGHT: bold; FONT-SIZE: 11pt; LINE-HEIGHT: 14pt; LETTER-SPACING: 1pt
+}
+.s11lh14b {
+	FONT-WEIGHT: bold; FONT-SIZE: 11pt; LINE-HEIGHT: 14pt
+}
+.s8 {
+	FONT-SIZE: 8pt; COLOR: #ffffff
+}
+.s8lh14 {
+	FONT-SIZE: 8pt; LINE-HEIGHT: 12pt
+}
+.s8lh14ls1 {
+	FONT-SIZE: 8pt; COLOR: #333333; LINE-HEIGHT: 12pt; LETTER-SPACING: 1pt
+}
+.s8lh14ls1b {
+	FONT-WEIGHT: bold; FONT-SIZE: 8pt; LINE-HEIGHT: 12pt; LETTER-SPACING: 1pt
+}
+.lh14 {
+	LINE-HEIGHT: 14pt
+}
+.lh16 {
+	LINE-HEIGHT: 16pt
+}
+A:link {
+	CURSOR: hand; COLOR: #666666; FONT-STYLE: normal; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #666666; FONT-STYLE: normal; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #333333; FONT-STYLE: normal; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #ff0000; FONT-STYLE: normal
+}
+.ls1 {
+	LETTER-SPACING: 1pt
+}
+.menu_word {
+	FONT-SIZE: 9pt; COLOR: #cc3300; FONT-FAMILY: "細明體", "Arial"
+}
+.Input_2_none {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 2px; BORDER-TOP: 0px; PADDING-LEFT: 4px; FONT-SIZE: 9pt; PADDING-BOTTOM: 3px; BORDER-LEFT: 0px; COLOR: #cc0000; PADDING-TOP: 1px; BORDER-BOTTOM: 0px; FONT-FAMILY: "Tahoma", "Verdana", "Arial"; BACKGROUND-COLOR: #ffffff
+}
+.Input_2_gray {
+	BORDER-RIGHT: #999999 1px ridge; PADDING-RIGHT: 0px; BORDER-TOP: #999999 1px ridge; PADDING-LEFT: 3px; FONT-SIZE: 9pt; PADDING-BOTTOM: 2px; BORDER-LEFT: #999999 1px ridge; COLOR: #333333; PADDING-TOP: 2px; BORDER-BOTTOM: #999999 1px ridge; FONT-FAMILY: "Tahoma", "Verdana", "Arial"; HEIGHT: 20px; BACKGROUND-COLOR: #f1f1f1
+}
+.Input_2_yellow {
+	BORDER-RIGHT: #999999 1px ridge; PADDING-RIGHT: 0px; BORDER-TOP: #999999 1px ridge; PADDING-LEFT: 3px; FONT-SIZE: 9pt; PADDING-BOTTOM: 2px; BORDER-LEFT: #999999 1px ridge; COLOR: #333333; PADDING-TOP: 2px; BORDER-BOTTOM: #999999 1px ridge; FONT-FAMILY: "Tahoma", "Verdana", "Arial"; HEIGHT: 20px; BACKGROUND-COLOR: #ffffee
+}
+.Input_comment {
+	BORDER-RIGHT: #999999 1px ridge; PADDING-RIGHT: 2px; BORDER-TOP: #999999 1px ridge; PADDING-LEFT: 3px; FONT-SIZE: 9pt; PADDING-BOTTOM: 0px; BORDER-LEFT: #999999 1px ridge; COLOR: #000000; PADDING-TOP: 2px; BORDER-BOTTOM: #999999 1px ridge; FONT-FAMILY: "Tahoma", "Verdana", "Arial"; BACKGROUND-COLOR: #ffffec
+}
+.button {
+	BORDER-RIGHT: #838383 1px double; PADDING-RIGHT: 0px; BORDER-TOP: #838383 1px double; PADDING-LEFT: 0px; FONT-SIZE: 9pt; PADDING-BOTTOM: 0px; MARGIN: 9px; BORDER-LEFT: #838383 1px double; COLOR: #333333; PADDING-TOP: 0px; BORDER-BOTTOM: #838383 1px double; FONT-FAMILY: "Tahoma", "Verdana", "Arial"; LETTER-SPACING: 2px; HEIGHT: 23px; BACKGROUND-COLOR: #f1f1f1
+}
+.button_line {
+	BORDER-RIGHT: #838383 1px dotted; PADDING-RIGHT: 0px; BORDER-TOP: #838383 1px dotted; PADDING-LEFT: 0px; FONT-SIZE: 12pt; PADDING-BOTTOM: 0px; BORDER-LEFT: #838383 1px dotted; WIDTH: 60px; COLOR: #000000; PADDING-TOP: 0px; BORDER-BOTTOM: #838383 1px dotted; HEIGHT: 24px; BACKGROUND-COLOR: #cccccc
+}
+.table_dot {
+	BORDER-RIGHT: #999999 1px dotted; BORDER-TOP: #999999 1px dotted; BORDER-LEFT: #999999 1px dotted; BORDER-BOTTOM: #999999 1px dotted
+}
+.table_style_1 {
+	PADDING-RIGHT: 60px; PADDING-LEFT: 60px; FONT-SIZE: 10pt; PADDING-BOTTOM: 60px; MARGIN: 30px; PADDING-TOP: 60px
+}
+.table_border_1 {
+	BORDER-RIGHT: #999999 1px double; BORDER-TOP: #999999 1px double; FONT-SIZE: 9pt; BORDER-LEFT: #999999 1px double; COLOR: #333333; LINE-HEIGHT: 18px; BORDER-BOTTOM: #999999 1px double; LIST-STYLE-TYPE: circle; LETTER-SPACING: 1px
+}
