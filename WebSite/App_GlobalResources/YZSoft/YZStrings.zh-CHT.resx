@@ -1010,7 +1010,7 @@
     <value>處理成功！單號：{0}\n任務已直送到：{1}\n視窗將被關閉。</value>
   </data>
   <data name="All_DirectSubordinates" xml:space="preserve">
-    <value>直屬主管</value>
+    <value>直屬成員</value>
   </data>
   <data name="All_DirectSupervisor" xml:space="preserve">
     <value>直屬主管</value>
