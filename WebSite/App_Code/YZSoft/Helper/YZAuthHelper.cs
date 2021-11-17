@@ -27,12 +27,12 @@ public class YZAuthHelper
             HttpContext context = HttpContext.Current;
 
             //1.與第三方系統集成驗證檢測（應在檢測通過後，設置認證Cookie）
-            //string token = context.Request.Params["token"];
-            //if (!String.IsNullOrEmpty(token))       //檢測驗證訊息
-            //{
-            //    string uid = token;               //解密token或使用token到認證中心認證讀取uid
-            //    YZAuthHelper.SetAuthCookie(uid);  //設置Cookie
-            //}
+            var token = HttpContext.Current.Request.Headers.Get("wwwuser.empno");
+            if (!String.IsNullOrEmpty(token))       //檢測驗證訊息
+            {
+                string uid = token;               //解密token或使用token到認證中心認證讀取uid
+                YZAuthHelper.SetAuthCookie(uid);  //設置Cookie
+            }
 
             //2.檢查Windows認證
             if (context.User.Identity.IsAuthenticated)
