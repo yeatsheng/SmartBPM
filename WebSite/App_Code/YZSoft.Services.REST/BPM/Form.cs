@@ -235,7 +235,7 @@ namespace YZSoft.Services.REST.BPM
                     if (String.IsNullOrEmpty(selectPosition) && positions.Count != 0)
                     {
                         var tamSrv = new TAMService(context);//預設抓EIP的公司別為預設職位
-                        var position = positions.FirstOrDefault(x => x.FullName.Contains(string.Format("({0})", tamSrv.CoCode))) ?? positions[0];
+                        var position = positions.FirstOrDefault(x => x.FullName.Contains(string.Format("({0})", tamSrv.LoginUser.CoCode))) ?? positions[0];
                         selectPosition = position.FullName;
                     }
                 }
@@ -276,13 +276,16 @@ namespace YZSoft.Services.REST.BPM
                 rv["delagation"] = delagation;
                 rv["selectPosition"] = selectPosition;
                 JArray jPoss = new JArray();
-                rv["positions"] = jPoss;
+                rv["positions"] = jPoss;                
+
                 foreach (Member position in positions)
                 {
+                    if (position.FullName.Contains("停用")) continue;
+
                     JObject jPos = new JObject();
                     jPoss.Add(jPos);
 
-                    string name = position.GetParentOU(cn).Name + "\\" + position.UserAccount;
+                    var name = position.FullName.Replace("BPMOU://", "").Split('/').FirstOrDefault() +"\\" + position.UserAccount;
 
                     if (position.IsLeader)
                         name += "(" + position.LeaderTitle + ")";

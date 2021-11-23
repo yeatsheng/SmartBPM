@@ -81,6 +81,7 @@ Ext.define('YZSoft.bpm.src.dialogs.SelUserDlg', {
                 member0: user.MemberFullName
             },
             success: function (action) {
+                debugger;
                 me.closeDialog(user);
             },
             failure: function (action) {

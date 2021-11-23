@@ -1,12 +1,34 @@
-<%@ Page Language="C#" %>
+Ôªø<%@ Page Language="C#" Inherits="BaseForm" %>
 
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <%@ Register Src="../CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
+<%@ Register Src="../CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
+<%@ Register Src="../CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
+<%@ Register Src="../CommonUILibrary/ucUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        UceFormHeader1.FormName = "§∫≥°≥q™æ≥Ê";
+        var sourceName = "TOPCO_BPM";
+        var tableName = "FRM006";
+
+        txtTopic.XDataBind = txtTopic.GetBPMBindingString(sourceName, tableName);
+        txtDescContent.XDataBind = txtDescContent.GetBPMBindingString(sourceName, tableName);
     }
+
+</script>
+<script src="../scripts/jquery-3.5.1.min.js"></script>
+<script>
+    function send() {
+        window.frameElement.containerPanel.ownerCt.ownerCt.post(window.frameElement.containerPanel.ownerCt.ownerCt.toolbar.items.items[0].link);
+    }
+    $(document).ready(function (e) {
+        agent.on({
+            ready: function () {
+                //debugger;
+            }
+        });
+    });
 
 </script>
 <html>
@@ -14,300 +36,199 @@
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <title></title>
 </head>
-<body style="background-color: #ffffff; color: #333333; margin-left: 1px; margin-top: 1px; text-align: center;">
-    <div style="margin: 0 auto; width: 626px;">
-        <form runat="server">
-            <table border="0" cellpadding="0" cellspacing="0" width="626">
-                <!-- fwtable fwsrc="™Ì≥Ê√‰Æÿ.png" fwbase="paper_border.gif" fwstyle="Dreamweaver" fwdocid = "742308039" fwnested="0" -->
-                <tr>
-                    <td valign="top" style="background: url(../images/eform/paper_left_bg.gif);">
-                        <img id="paper_left" src="../images/eform/paper_left.gif" width="10" height="5" alt=""
-                            style="border: 0px;" />
-                    </td>
-                    <td rowspan="3" valign="top" class="table_border_1">
-                        <!-- EForm Header & LOGO -->
-                        <uc3:uceFormHeader ID="UceFormHeader1" runat="server" />
-                        <!-- EForm Header & LOGO -->
-                        <table cellspacing="0" cellpadding="9" width="600px">
-                            <tr>
-                                <td align="center" valign="top" class="subtitle" style="height: 42px; width: 612px;">
-
-                                    <table width="95%" border="0" cellspacing="1" cellpadding="5" bgcolor="#CCCCCC"
-                                        class="s9lh14ls1" style="line-height: 20px">
-                                        <tr bgcolor="#FFFFFF">
-                                            <td align="center" width="16%" bgcolor="#f1f1f1">•”Ω–§H≠˚
-                                            </td>
-                                            <td align="center" width="34%">
-                                                <span id="uceFormApplyInfo_HR1_lblApplyEmpName">™L¶–</span>
-                                                <span id="uceFormApplyInfo_HR1_lblApplyEmpNo_Left">(</span>
-                                                <span id="uceFormApplyInfo_HR1_lblApplyEmpNo">04077</span>
-                                                <span id="uceFormApplyInfo_HR1_lblApplyEmpNo_Right">)</span>
-                                            </td>
-                                            <td align="center" width="16%" bgcolor="#f1f1f1">•”Ω–≥Ê∏π
-                                            </td>
-                                            <td align="center" width="34%">
-                                                <span id="uceFormApplyInfo_HR1_lblEFormSN"></span></td>
-                                        </tr>
-                                        <tr id="uceFormApplyInfo_HR1_trEmpInfo3" bgcolor="#FFFFFF">
-                                            <td align="center" bgcolor="#f1f1f1">•”Ω–≥°™˘
-                                            </td>
-                                            <td align="center">
-                                                <span id="uceFormApplyInfo_HR1_lblDeptName">±MÆ◊®t≤Œ≥°</span></td>
-                                            <td align="center" bgcolor="#f1f1f1">•”Ω–§È¥¡
-                                            </td>
-                                            <td align="center">
-                                                <span id="uceFormApplyInfo_HR1_lblApplyDate">2021/11/17</span></td>
-                                        </tr>
-
-
-
-
-                                        <tr id="uceFormApplyInfo_HR1_trPriority" bgcolor="#FFFFFF">
-                                            <td align="center" colspan="4">
-                                                <div align="left">
-                                                    <font color="maroon">
-                    <img src="../images/eform/form_icon_time2.gif" alt='∫Ú´Êµ{´◊' align="absmiddle"
-                        height="33" width="35" />
-                    ≥B≤z¿u•˝µ•Ø≈°G
-                    <select name="uceFormApplyInfo_HR1$ucPriority$DropDownList1" id="uceFormApplyInfo_HR1_ucPriority_DropDownList1" style="width:100px;">
-		<option selected="selected" value="0">§@ØÎ</option>
-		<option value="1">∫Ú´Ê</option>
-
-	</select>
-                </font>
-                                                </div>
-                                            </td>
-                                        </tr>
-
-                                    </table>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td valign="top" align="center" style="width: 612px; height: 93px;">
-                                    <div style="text-align: center;">
-                                        <table cellspacing="0" cellpadding="5" width="95%" class="s9lh14ls1">
-                                            <tr>
-                                                <td style="height: 16px;" colspan="2">°Ω •D¶Æ
-                                                    &nbsp; &nbsp;<input name="txtTopic_Name" type="text" maxlength="100" id="txtTopic_Name" title="lblTopic_Title,notnull," style="width: 448px;" /></td>
-                                            </tr>
-                                            <tr>
-                                                <td style="height: 19px;" colspan="2">°Ω ∑N®£
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="2" style="height: 48px">
-                                                    <div style="text-align: center;">
-                                                        <textarea name="txtDescContent_Name" rows="2" cols="20" id="txtDescContent_Name" title="lblDescContent_Title,notnull," style="height: 180px; width: 535px;"></textarea>&nbsp;
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td valign="top" style="width: 612px">
-                                    <table cellspacing="0" cellpadding="5" class="s9lh14ls1">
-                                        <tr>
-                                            <td>&nbsp;&nbsp;
-                                                °Ω ∑|√±§H≠˚
-                                            </td>
-                                            <td>
-
-                                                <table border="0" cellspacing="0" cellpadding="0">
-                                                    <tr>
-                                                        <td>
-                                                            <textarea id="UcSelectCoSign1_macCoSign" title="txtCoSign_Title,notnull," name="UcSelectCoSign1$macCoSign$txt_Text" rows="2" cols="20" id="UcSelectCoSign1_macCoSign_txt_Text" style="display: inline-block; height: 54px; width: 391px; word-break: break-all"></textarea>
-
-                                                            <input type="submit" name="UcSelectCoSign1$btnSing" value="øÔæ‹" onclick="return coSignHelper.OpenCoSign('A', 'UcSelectCoSign1_macCoSign','UcSelectCoSign1_cbUserSorting');" id="UcSelectCoSign1_btnSing" />
-                                                        </td>
-                                                    </tr>
-
-                                                    <tr id="UcSelectCoSign1_trRemarkTitle">
-                                                        <td>
-                                                            <span id="UcSelectCoSign1_lblRemarkTitle" class="s9lh14ls1" style="color: Maroon;">•i™Ω±µøÈ§J≠˚§uΩs∏π©Œ§§≠^§Â©m¶W°A®√©Ûµ¯µ°§§øÔæ‹±z±˝∑|√±§H≠˚°C</span>
-                                                        </td>
-                                                    </tr>
-
-                                                </table>
-
-
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="width: 612px; text-align: center;">
-                                    <table style="border: 0px; width: 95%;">
-                                        <tr>
-                                            <td style="vertical-align: top; width: 13%;" class="s9lh14ls1">°Ω ™˛•[¿…Æ◊
-                                            </td>
-                                            <td>
-                                                <input type="file" name="fup$FileUpload1" id="fup_FileUpload1" class="multi" maxlength="5" denied="§£§‰¥©°i$ext°j¿…Æ◊ÆÊ¶°" selected="¿…Æ◊: $file" duplicate="§W∂«¿…Æ◊≠´¬–$file" style="width: 100%;" />
-                                                <div id="fup_reptUdp">
-
-                                                    <input type="hidden" name="fup$hfTempForminstid" id="fup_hfTempForminstid" />
-                                                    <!-- ΩsøËº“¶° -->
-
-                                                    <div style="padding-top: 2px;">
-                                                    </div>
-
-
-                                                </div>
-
-
-
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                            <tr style="height: 35px;">
-                                <td style="width: 612px; padding-left: 22px;">
-                                    <table>
-                                        <tr>
-                                            <td style="vertical-align: top; width: 13%;" class="s9lh14ls1">°Ω ™˛•[™Ì≥Ê
-                                            </td>
-                                            <td style="padding-left: 4px;">
-                                                <table id="UcUsereFormHistory1_acUsereFormHist" class="s9lh14ls1" width="476px" height="22" style="display: inline-block; background-color: White; border-width: 1px; border-style: Solid; border-color: #7F9DB9; margin: 0; border-collapse: collapse;">
-                                                    <tr>
-                                                        <td style="padding: 0; border-width: 0;">
-                                                            <input name="UcUsereFormHistory1$acUsereFormHist$txt_Text" type="text" id="UcUsereFormHistory1_acUsereFormHist_txt_Text" style="background-color: transparent; padding: 0 0 0 1px; border: 0 none; height: 18px; width: 457px;" /><input type="hidden" name="UcUsereFormHistory1$acUsereFormHist$txt_Value" id="UcUsereFormHistory1_acUsereFormHist_txt_Value" /></td>
-                                                        <td style="cursor: pointer; padding: 1px 1px 1px 0px; border-width: 0;"><span class="ac-DropDownSpanStyle-Normal" id="span_UcUsereFormHistory1_acUsereFormHist_txt_Text" style="display: block; width: 15px; height: 18px; cursor: pointer;"></span></td>
-                                                    </tr>
-                                                </table>
-
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td valign="top" class="s10lh14ls1" style="width: 612px; height: 4px;">
-                                    <div style="text-align: center;">
-                                        ..............................................................................................................
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td align="center" class="s9lh14ls1" colspan="3" style="height: 3px; width: 592px;">
-                                    <div id="divStatus">
-                                        <img alt="" height="7" src="../images/eform/form_icon_bluedot_left.gif" width="92" />
-                                        •ÿ´e™¨∫A°Gµo∞_
-                                        <img alt="" height="7" src="../images/eform/form_icon_bluedot_right.gif" width="92" />
-                                        <br />
-                                    </div>
-
-                                </td>
-                            </tr>
-                            <tr>
-                                <td valign="top" style="width: 612px; height: 8px;">
-                                    <table width="574" border="0" cellspacing="0" cellpadding="5" class="s9lh14ls1">
-                                        <tr>
-                                            <td style="width: 191px; height: 6px;" align="center">
-
-
-                                                <script type="text/javascript">
-                                                    function setBlock() {
-                                                        divBlock.style.display = '';
-                                                    }
-
-                                                    function disBlock() {
-                                                        divBlock.style.display = 'none';
-                                                    }
-                                                </script>
-
-                                                <table border="0" cellpadding="5" cellspacing="0" class="s9lh14ls1" height="12" width="574">
-                                                    <tr>
-                                                        <td style="height: 10px; text-align: center;" colspan="3"></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td align="center" height="6" width="191">
-                                                            <input type="image" name="UceFormApply1$ibtnSend" id="UceFormApply1_ibtnSend" src="../images/eform/form_icon_send.gif" onclick="send();" style="border-width: 0px;" /></td>
-                                                        <td align="center" height="6" width="191">
-                                                            <input type="image" name="UceFormApply1$ibtnSaveAsTemp" id="UceFormApply1_ibtnSaveAsTemp" src="../images/eform/form_icon_temp.gif" onclick="if(check()){setBlock();return true;}else{return false;};" style="border-width: 0px;" />&nbsp;</td>
-                                                        <td align="center" height="6" width="192">
-                                                            <input type="image" name="UceFormApply1$ibtnBack" id="UceFormApply1_ibtnBack" src="../images/eform/form_icon_back.gif" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;UceFormApply1$ibtnBack&quot;, &quot;&quot;, false, &quot;&quot;, &quot;javascript:location.replace(\'/TopcoEIP/Common/Showbox2.aspx\')&quot;, false, false))" style="border-width: 0px;" /></td>
-                                                    </tr>
-                                                </table>
-                                                <div id="divBlock" style="border-style: solid; border-width: 1px; z-index: 5; position: fixed; opacity: 0.50; top: 0px; left: 0px; background-color: #999; background-position: center; overflow: hidden; filter: Alpha(Opacity=50); width: 100%; height: 100%; display: none;">
-                                                    <table style="width: 100%; height: 100%; background-color: Silver; overflow: hidden;">
-                                                        <tr height="75%">
-                                                            <td>&nbsp;</td>
-                                                        </tr>
-                                                        <tr height="25%">
-                                                            <td valign="middle">
-                                                                <table border="0" cellpadding="5" cellspacing="0" style="width: 100%;">
-                                                                    <tr style="background-color: White; font-family: ∑L≥n•ø∂¬≈È">
-                                                                        <td style="text-align: right !important; width: 45%">
-                                                                            <div id="ProgressImage" style="text-align: right;">
-                                                                                <img id="oriImages" src="../images/eform/ajax-loader2.gif" alt='∏ÍÆ∆≥B≤z§§°AΩ–µy≠‘...' />
-                                                                            </div>
-                                                                        </td>
-                                                                        <td valign="middle" style="text-align: left !important; width: 55%">
-                                                                            <span id="UceFormApply1_ProcWords" style="color: Blue; font-weight: bold;">∏ÍÆ∆≥B≤z§§°AΩ–µy≠‘...</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                </table>
+<body style="margin-top: 1px; color: #333333; text-align: center; margin-left: 1px; background-color: #ffffff">
+    <form runat="server">
+        <div style="width: 626px; margin: 0px auto">
+            <table cellspacing="0" cellpadding="0" width="626" border="0">
+                <!-- fwtable fwsrc="Ë°®ÂñÆÈÇäÊ°Ü.png" fwbase="paper_border.gif" fwstyle="Dreamweaver" fwdocid = "742308039" fwnested="0" -->
+                <tbody>
+                    <tr>
+                        <td style="background: url(../images/eform/paper_left_bg.gif)" valign="top">
+                            <img id="paper_left" style="border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px" alt="" src="../images/eform/paper_left.gif" width="10" height="5" />
+                        </td>
+                        <td class="table_border_1" valign="top" rowspan="3">
+                            <!-- EForm Header & LOGO -->
+                            <uc3:uceFormHeader ID="uceFormHeader" runat="server" FormName="ÂÖßÈÉ®ÈÄöÁü•ÂñÆ"></uc3:uceFormHeader>
+                            <!-- EForm Header & LOGO -->
+                            <table cellspacing="0" cellpadding="9" width="600">
+                                <tbody>
+                                    <tr>
+                                        <td class="subtitle" style="height: 42px; width: 612px" valign="top" align="center">
+                                            <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 93px; width: 612px" valign="top" align="center">
+                                            <div style="text-align: center">
+                                                <table class="s9lh14ls1" cellspacing="0" cellpadding="5" width="95%">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="height: 16px" colspan="2">‚ñ† ‰∏ªÊó® 
+                                                                <aspxform:XTextBox ID="txtTopic" runat="server" Max="100" BorderColor="#DCDCDC" BorderWidth="1" Width="448" XDataBind="TOPCO_BPM:FRM006.Topic"></aspxform:XTextBox>
                                                             </td>
                                                         </tr>
-                                                    </table>
-                                                </div>
+                                                        <tr>
+                                                            <td style="height: 19px" colspan="2">‚ñ† ÊÑèË¶ã 
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="height: 48px" colspan="2">
+                                                                <div style="text-align: center">
+                                                                    <aspxform:XTextBox ID="txtDescContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Width="535" Height="180" TextMode="MultiLine" XDataBind="TOPCO_BPM:FRM006.DescContent"></aspxform:XTextBox>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 612px" valign="top">
+                                            <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 612px; text-align: center">
+                                            <table style="border-top: 0px; border-right: 0px; width: 95%; border-bottom: 0px; border-left: 0px">
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="s9lh14ls1" style="width: 13%; vertical-align: top">‚ñ† ÈôÑÂä†Ê™îÊ°à 
+                                                        </td>
+                                                        <td>
+                                                            <input id="fup_FileUpload1" class="multi" style="width: 100%" maxlength="5" type="file" name="fup$FileUpload1" denied="‰∏çÊîØÊè¥„Äê$ext„ÄëÊ™îÊ°àÊ†ºÂºè" selected="Ê™îÊ°à: $file" duplicate="‰∏äÂÇ≥Ê™îÊ°àÈáçË¶Ü$file" />
+                                                            <div id="fup_reptUdp">
+                                                                <input id="fup_hfTempForminstid" type="hidden" name="fup$hfTempForminstid" />
+                                                                <!-- Á∑®ËºØÊ®°Âºè -->
+                                                                <div style="padding-top: 2px">
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr style="height: 35px">
+                                        <td style="width: 612px; padding-left: 22px">
+                                            <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" />                                            
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="s10lh14ls1" style="height: 4px; width: 612px" valign="top">
+                                            <div style="text-align: center">
+                                                .............................................................................................................. 
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="s9lh14ls1" style="height: 3px; width: 592px" colspan="3" align="center">
+                                            <div id="divStatus">
+                                                <img alt="" src="../images/eform/form_icon_bluedot_left.gif" width="92" height="7" />
+                                                ÁõÆÂâçÁãÄÊÖãÔºöÁôºËµ∑
+                                                <img alt="" src="../images/eform/form_icon_bluedot_right.gif" width="92" height="7" />
+                                                <br />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 8px; width: 612px" valign="top">
+                                            <table class="s9lh14ls1" cellspacing="0" cellpadding="5" width="574" border="0">
+                                                <tbody>
+                                                    <tr>
+                                                        <td style="height: 6px; width: 191px" align="center">
+                                                            <script type="text/javascript">
+                                                                function setBlock() {
+                                                                    divBlock.style.display = '';
+                                                                }
 
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="width: 562px; height: 6px;" align="center" colspan="3"></td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td valign="top" style="width: 612px; height: 50px; background-color: #b9b9b9;">&nbsp;</td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td valign="top" style="background: url(../images/eform/paper_right_bg.gif);">
-                        <img alt="" id="paper_right" src="../images/eform/paper_right.gif" width="16" height="5" />
-                    </td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td valign="top" rowspan="2" style="background: url(../images/eform/paper_left_bg.gif);">&nbsp;</td>
-                    <td style="background: url(../images/eform/paper_right_bg.gif);" valign="top" rowspan="2">&nbsp;</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td colspan="3">
-                        <img id="paper_bottom" src="../images/eform/paper_bottom.gif" width="626" height="16"
-                            alt="" />
-                    </td>
-                    <td></td>
-                </tr>
+                                                                function disBlock() {
+                                                                    divBlock.style.display = 'none';
+                                                                }
+                                                            </script>
+                                                            <table class="s9lh14ls1" height="12" cellspacing="0" cellpadding="5" width="574" border="0">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td style="height: 10px; text-align: center" colspan="3"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td height="6" width="191" align="center">
+                                                                            <button type="button" onclick="send();">test</button>
+                                                                            <input onclick="send();" id="UceFormApply1_ibtnSend" style="border-left-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-top-width: 0px" src="../images/eform/form_icon_send.gif" type="image" name="UceFormApply1$ibtnSend" />
+                                                                        </td>
+                                                                        <td height="6" width="191" align="center">
+                                                                            <input onclick="if(check()){setBlock();return true;}else{return false;};" id="UceFormApply1_ibtnSaveAsTemp" style="border-left-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-top-width: 0px" src="../images/eform/form_icon_temp.gif" type="image" name="UceFormApply1$ibtnSaveAsTemp" />&nbsp;</td>
+                                                                        <td height="6" width="192" align="center">
+                                                                            <input onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;UceFormApply1$ibtnBack&quot;, &quot;&quot;, false, &quot;&quot;, &quot;javascript:location.replace(\'/TopcoEIP/Common/Showbox2.aspx\')&quot;, false, false))" id="UceFormApply1_ibtnBack" style="border-left-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-top-width: 0px" src="../images/eform/form_icon_back.gif" type="image" name="UceFormApply1$ibtnBack" /></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                            <div id="divBlock" style="overflow: hidden; border-top: 1px solid; height: 100%; border-right: 1px solid; width: 100%; border-bottom: 1px solid; position: fixed; background-position: center 50%; left: 0px; filter: Alpha(Opacity=50); border-left: 1px solid; z-index: 5; display: none; top: 0px; background-color: #999; opacity: 0.50">
+                                                                <table style="overflow: hidden; height: 100%; width: 100%; background-color: silver">
+                                                                    <tbody>
+                                                                        <tr height="75%">
+                                                                            <td>&nbsp;</td>
+                                                                        </tr>
+                                                                        <tr height="25%">
+                                                                            <td valign="middle">
+                                                                                <table style="width: 100%" cellspacing="0" cellpadding="5" border="0">
+                                                                                    <tbody>
+                                                                                        <tr style="font-family: ÂæÆËªüÊ≠£ÈªëÈ´î; background-color: white">
+                                                                                            <td style="width: 45%; text-align: right !important">
+                                                                                                <div id="ProgressImage" style="text-align: right">
+                                                                                                    <img id="oriImages" alt="Ë≥áÊñôËôïÁêÜ‰∏≠ÔºåË´ãÁ®çÂÄô..." src="../images/eform/ajax-loader2.gif" />
+                                                                                                </div>
+                                                                                            </td>
+                                                                                            <td style="width: 55%; text-align: left !important" valign="middle">
+                                                                                                <span id="UceFormApply1_ProcWords" style="font-weight: bold; color: blue">Ë≥áÊñôËôïÁêÜ‰∏≠ÔºåË´ãÁ®çÂÄô...</span>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    </tbody>
+                                                                                </table>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="height: 6px; width: 562px" colspan="3" align="center"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 50px; width: 612px; background-color: #b9b9b9" valign="top">&nbsp;</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                        <td style="background: url(../images/eform/paper_right_bg.gif)" valign="top">
+                            <img id="paper_right" alt="" src="../images/eform/paper_right.gif" width="16" height="5" />
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="background: url(../images/eform/paper_left_bg.gif)" valign="top" rowspan="2">&nbsp;</td>
+                        <td style="background: url(../images/eform/paper_right_bg.gif)" valign="top" rowspan="2">&nbsp;</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            <img id="paper_bottom" alt="" src="../images/eform/paper_bottom.gif" width="626" height="16" />
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
             </table>
             <br />
-
-            <span id="Msg1" style="display: none;">Ω–∂Ò§J°i•D¶Æ°j</span>
-            <span id="Msg2" style="display: none;">Ω–∂Ò§J°i∑N®£°j</span>
-            <span id="Msg3" style="display: none;">Ω–∂Ò§J°i∑|√±§H≠˚°j</span>
-
-            &nbsp;
-
-          <button type="button" onclick="send();">test</button>
-        </form>
-    </div>
-    <script src="../scripts/jquery-3.5.1.min.js"></script>
-    <script>
-        function send() {            
-            var $target = $('body', parent.document).find('span[role="presentation"]:contains("∞eºf")').closest('a');
-            debugger;
-            $target.click();
-        }
-    </script>
+            <span id="Msg1" style="display: none">Ë´ãÂ°´ÂÖ•„Äê‰∏ªÊó®„Äë</span> <span id="Msg2" style="display: none">Ë´ãÂ°´ÂÖ•„ÄêÊÑèË¶ã„Äë</span> <span id="Msg3" style="display: none">Ë´ãÂ°´ÂÖ•„ÄêÊúÉÁ∞Ω‰∫∫Âì°„Äë</span> &nbsp;
+        </div>
+    </form>
 </body>
 </html>

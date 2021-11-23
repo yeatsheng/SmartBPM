@@ -135,7 +135,6 @@ Ext.define('YZSoft.bpm.src.panel.SelUserPanel', {
         }
         else {
             me.setTitle(me.tree.getPath(record));
-
             var extparams = me.store.getProxy().getExtraParams();
             Ext.apply(extparams, {
                 method: 'GetUsersInPath',
