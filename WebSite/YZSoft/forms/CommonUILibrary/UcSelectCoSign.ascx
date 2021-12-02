@@ -4,7 +4,7 @@
 <table class="s9lh14ls1" cellspacing="0" cellpadding="5">
     <tbody>
         <tr>
-            <td>■ 會簽人員</td>
+            <td>■ <%= PageLangs.Get("EForm_CoSign","會簽人員") %></td>
             <td>
                 <table cellspacing="0" cellpadding="0" border="0" id="tbCoSign">
                     <tbody>

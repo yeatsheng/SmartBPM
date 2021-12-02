@@ -5,6 +5,7 @@
 <%@ Register Src="../CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/ucUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
+<%@ Register Src="../CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -90,23 +91,7 @@
                                     </tr>
                                     <tr>
                                         <td style="width: 612px; text-align: center">
-                                            <table style="border-top: 0px; border-right: 0px; width: 95%; border-bottom: 0px; border-left: 0px">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="s9lh14ls1" style="width: 13%; vertical-align: top">■ 附加檔案 
-                                                        </td>
-                                                        <td>
-                                                            <input id="fup_FileUpload1" class="multi" style="width: 100%" maxlength="5" type="file" name="fup$FileUpload1" denied="不支援【$ext】檔案格式" selected="檔案: $file" duplicate="上傳檔案重覆$file" />
-                                                            <div id="fup_reptUdp">
-                                                                <input id="fup_hfTempForminstid" type="hidden" name="fup$hfTempForminstid" />
-                                                                <!-- 編輯模式 -->
-                                                                <div style="padding-top: 2px">
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                           <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" />
                                         </td>
                                     </tr>
                                     <tr style="height: 35px">

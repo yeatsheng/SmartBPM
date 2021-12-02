@@ -7,7 +7,7 @@
             <td class="s9lh14ls1" style="vertical-align: top">■ <%=PageLangs.Get("EForm_EFormHistory", "附加表單")%> 
             </td>
             <td style="padding-left: 4px">
-                <cc1:AutoComplete ID="atcAttachList" ValueField="FormInstID" Width="450px" TextField="Folio" CssClass="s9lh14ls1" SearchField="FormInstID,Folio" runat="server">
+                <cc1:AutoComplete ID="atcAttachForm" ValueField="FormInstID" Width="450px" TextField="Folio" CssClass="s9lh14ls1" SearchField="FormInstID,Folio" runat="server">
                 </cc1:AutoComplete>                
             </td>
         </tr>

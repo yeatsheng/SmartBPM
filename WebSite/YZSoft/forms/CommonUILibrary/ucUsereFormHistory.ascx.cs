@@ -21,21 +21,21 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
 
     private void InitControl()
     {
-        atcAttachList.XDataBindText = atcAttachList.GetBPMBindingString(BindDB, BindTable, "AttachListName");
-        atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(BindDB, BindTable, "AttachList");
-        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
-        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 150 });
-        atcAttachList.BackColor = Color.White;
+        atcAttachForm.XDataBindText = atcAttachForm.GetBPMBindingString(BindDB, BindTable, "AttachFormName");
+        atcAttachForm.XDataBindValue = atcAttachForm.GetBPMBindingString(BindDB, BindTable, "AttachForm");
+        atcAttachForm.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
+        atcAttachForm.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 150 });
+        atcAttachForm.BackColor = Color.White;
 
         if (ReadOnly)
         {
-            if (Colorable) atcAttachList.BackColor = Color.WhiteSmoke;
-            atcAttachList.Enabled = false;
+            if (Colorable) atcAttachForm.BackColor = Color.WhiteSmoke;
+            atcAttachForm.Enabled = false;
             return;
         }
 
-        if (Colorable) atcAttachList.BackColor = Color.LightGoldenrodYellow;
-        atcAttachList.Enabled = true;
+        if (Colorable) atcAttachForm.BackColor = Color.LightGoldenrodYellow;
+        atcAttachForm.Enabled = true;
     }
 
     private void BindingData()
@@ -63,7 +63,7 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
         {
-            atcAttachList.DataSource = ee.ExecuteDataTable(sql, sqlParams);
+            atcAttachForm.DataSource = ee.ExecuteDataTable(sql, sqlParams);
         }
     }
 
