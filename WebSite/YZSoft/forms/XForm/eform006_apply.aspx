@@ -4,8 +4,9 @@
 <%@ Register Src="../CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
-<%@ Register Src="../CommonUILibrary/ucUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
+<%@ Register Src="../CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="../CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -91,29 +92,22 @@
                                     </tr>
                                     <tr>
                                         <td style="width: 612px; text-align: center">
-                                           <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" />
+                                            <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" />
                                         </td>
                                     </tr>
                                     <tr style="height: 35px">
                                         <td style="width: 612px; padding-left: 22px">
-                                            <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" />                                            
+                                            <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" />
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td class="s10lh14ls1" style="height: 4px; width: 612px" valign="top">
-                                            <div style="text-align: center">
-                                                .............................................................................................................. 
-                                            </div>
+                                        <td valign="middle" align="center" height="12">
+                                            <span class="s10lh14ls1">..............................................................................................................</span>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td class="s9lh14ls1" style="height: 3px; width: 592px" colspan="3" align="center">
-                                            <div id="divStatus">
-                                                <img alt="" src="../images/eform/form_icon_bluedot_left.gif" width="92" height="7" />
-                                                目前狀態：發起
-                                                <img alt="" src="../images/eform/form_icon_bluedot_right.gif" width="92" height="7" />
-                                                <br />
-                                            </div>
+                                            <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                                         </td>
                                     </tr>
                                     <tr>

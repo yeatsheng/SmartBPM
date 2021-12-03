@@ -4,7 +4,7 @@ Ext.define('YZSoft.forms.field.SignHistory', {
 
     getEleTypeConfig: function () {
         var me = this;
-
+        debugger;
         return {
             HiddenExpress: me.getHiddenExp()
         };
