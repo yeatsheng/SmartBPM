@@ -7,6 +7,7 @@
 <%@ Register Src="../CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="../CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -19,24 +20,22 @@
     }
 
 </script>
-<script src="../scripts/jquery-3.5.1.min.js"></script>
-<script>
-    function send() {
-        window.frameElement.containerPanel.ownerCt.ownerCt.post(window.frameElement.containerPanel.ownerCt.ownerCt.toolbar.items.items[0].link);
-    }
-    $(document).ready(function (e) {
-        agent.on({
-            ready: function () {
-                //debugger;
-            }
-        });
-    });
-
-</script>
 <html>
 <head runat="server">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <title></title>
+    <script src="../scripts/jquery-3.5.1.min.js"></script>
+    <script src="../scripts/eForm/Base.min.js"></script>
+    <script>
+        $(document).ready(function (e) {
+            agent.on({
+                ready: function () {
+                    //debugger;
+                }
+            });
+        });
+
+    </script>
 </head>
 <body style="margin-top: 1px; color: #333333; text-align: center; margin-left: 1px; background-color: #ffffff">
     <form runat="server">
@@ -112,70 +111,7 @@
                                     </tr>
                                     <tr>
                                         <td style="height: 8px; width: 612px" valign="top">
-                                            <table class="s9lh14ls1" cellspacing="0" cellpadding="5" width="574" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td style="height: 6px; width: 191px" align="center">
-                                                            <script type="text/javascript">
-                                                                function setBlock() {
-                                                                    divBlock.style.display = '';
-                                                                }
-
-                                                                function disBlock() {
-                                                                    divBlock.style.display = 'none';
-                                                                }
-                                                            </script>
-                                                            <table class="s9lh14ls1" height="12" cellspacing="0" cellpadding="5" width="574" border="0">
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td style="height: 10px; text-align: center" colspan="3"></td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td height="6" width="191" align="center">
-                                                                            <button type="button" onclick="send();">test</button>
-                                                                            <input onclick="send();" id="UceFormApply1_ibtnSend" style="border-left-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-top-width: 0px" src="../images/eform/form_icon_send.gif" type="image" name="UceFormApply1$ibtnSend" />
-                                                                        </td>
-                                                                        <td height="6" width="191" align="center">
-                                                                            <input onclick="if(check()){setBlock();return true;}else{return false;};" id="UceFormApply1_ibtnSaveAsTemp" style="border-left-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-top-width: 0px" src="../images/eform/form_icon_temp.gif" type="image" name="UceFormApply1$ibtnSaveAsTemp" />&nbsp;</td>
-                                                                        <td height="6" width="192" align="center">
-                                                                            <input onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;UceFormApply1$ibtnBack&quot;, &quot;&quot;, false, &quot;&quot;, &quot;javascript:location.replace(\'/TopcoEIP/Common/Showbox2.aspx\')&quot;, false, false))" id="UceFormApply1_ibtnBack" style="border-left-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-top-width: 0px" src="../images/eform/form_icon_back.gif" type="image" name="UceFormApply1$ibtnBack" /></td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            </table>
-                                                            <div id="divBlock" style="overflow: hidden; border-top: 1px solid; height: 100%; border-right: 1px solid; width: 100%; border-bottom: 1px solid; position: fixed; background-position: center 50%; left: 0px; filter: Alpha(Opacity=50); border-left: 1px solid; z-index: 5; display: none; top: 0px; background-color: #999; opacity: 0.50">
-                                                                <table style="overflow: hidden; height: 100%; width: 100%; background-color: silver">
-                                                                    <tbody>
-                                                                        <tr height="75%">
-                                                                            <td>&nbsp;</td>
-                                                                        </tr>
-                                                                        <tr height="25%">
-                                                                            <td valign="middle">
-                                                                                <table style="width: 100%" cellspacing="0" cellpadding="5" border="0">
-                                                                                    <tbody>
-                                                                                        <tr style="font-family: 微軟正黑體; background-color: white">
-                                                                                            <td style="width: 45%; text-align: right !important">
-                                                                                                <div id="ProgressImage" style="text-align: right">
-                                                                                                    <img id="oriImages" alt="資料處理中，請稍候..." src="../images/eform/ajax-loader2.gif" />
-                                                                                                </div>
-                                                                                            </td>
-                                                                                            <td style="width: 55%; text-align: left !important" valign="middle">
-                                                                                                <span id="UceFormApply1_ProcWords" style="font-weight: bold; color: blue">資料處理中，請稍候...</span>
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                    </tbody>
-                                                                                </table>
-                                                                            </td>
-                                                                        </tr>
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td style="height: 6px; width: 562px" colspan="3" align="center"></td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                            <uc3:uceFormApply ID="uceFormApply" runat="server" />
                                         </td>
                                     </tr>
                                     <tr>
