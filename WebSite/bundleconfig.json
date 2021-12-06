@@ -4,5 +4,11 @@
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/Base.js"
     ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/eform006.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/eform006.js"
+    ]
   }
 ]

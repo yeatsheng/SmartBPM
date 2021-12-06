@@ -14,7 +14,7 @@
     {
         var sourceName = "TOPCO_BPM";
         var tableName = "FRM006";
-
+        
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(sourceName, tableName);
         txtDescContent.XDataBind = txtDescContent.GetBPMBindingString(sourceName, tableName);
     }
@@ -23,19 +23,11 @@
 <html>
 <head runat="server">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <title></title>
+    <title>apply</title>
+    <link href="../style/eForm/all_form.css" rel="stylesheet" />
+    <link href="../style/eForm/eForm.css" rel="stylesheet" />
     <script src="../scripts/jquery-3.5.1.min.js"></script>
     <script src="../scripts/eForm/Base.min.js"></script>
-    <script>
-        $(document).ready(function (e) {
-            agent.on({
-                ready: function () {
-                    //debugger;
-                }
-            });
-        });
-
-    </script>
 </head>
 <body style="margin-top: 1px; color: #333333; text-align: center; margin-left: 1px; background-color: #ffffff">
     <form runat="server">
@@ -141,9 +133,40 @@
                     </tr>
                 </tbody>
             </table>
-            <br />
-            <span id="Msg1" style="display: none">請填入【主旨】</span> <span id="Msg2" style="display: none">請填入【意見】</span> <span id="Msg3" style="display: none">請填入【會簽人員】</span> &nbsp;
         </div>
     </form>
+    <script type="text/javascript">
+        $(document).ready(function (e) {
+            agent.on({
+                beforeSubmit: function (event, action, validationGroup, params) {
+
+                    if (action !== '送件') return true;
+
+                    if ($('#txtTopic input').val() === '') {
+                        alert('請輸入主旨!');
+                        return false;
+                    }
+
+                    var desc = $('#txtDescContent textarea').val()
+                    if (desc === '') {
+                        alert('請輸入意見!');
+                        return false;
+                    }
+
+                    if (desc.length > 1000) {
+                        alert('意見不得超過1000個字!');
+                        return false;
+                    }
+
+                    if ($('#ucSelectCoSign_macCoSign').val() === '') {
+                        alert('請選擇會簽人員');
+                        return false;
+                    }
+
+                    return true;
+                }
+            });
+        });
+    </script>
 </body>
 </html>

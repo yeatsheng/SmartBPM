@@ -9,6 +9,7 @@ using Topco.DAL.Services.DB;
 
 public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserControl
 {
+    public bool ReadOnly { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         macCoSign.DataSource = GetCoSigns(LoginUser.CoCode);
@@ -18,6 +19,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
         {
             Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../scripts/eForm/CommonUILibrary/SelectCoSign.js");
         }
+
+        macCoSign.ReadOnly = ReadOnly;
     }
 
     private DataTable GetCoSigns(string cocode)

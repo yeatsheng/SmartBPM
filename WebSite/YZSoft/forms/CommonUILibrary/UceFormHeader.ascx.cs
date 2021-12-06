@@ -2,6 +2,9 @@
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserControl
 {
+    private const string BindDB = "TOPCO_BPM";
+    private const string BindTable = "APP_EFORM_COMMON";
+
     public string FormName { get; set; }
 
     public YZSoft_forms_CommonUILibrary_UceFormHeader()
@@ -12,8 +15,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
     {
         var cocode = _tamSrv.LoginUser.CoCode ?? "A";
 
-        lblFormName.Text = FormName;
+        lblFolio.Text = FormName;
         imgLogo.Src = string.Format("../images/eform/form_logo_{0}.gif", cocode.ToLower());
+
+        lblFolio.XDataBind = lblFolio.GetBPMBindingString(BindDB, BindTable);
 
     }
 }

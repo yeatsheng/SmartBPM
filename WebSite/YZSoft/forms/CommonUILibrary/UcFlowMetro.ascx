@@ -21,30 +21,41 @@
     $(document).ready(function (e) {
         agent.on({
             ready: function () {
-                var $trHistory = $('table.SignHistoryDefault tr');
-                var isStart = true;
-                var isFinish = false;
-                var userName = YZSoft.LoginUser.DisplayName;
+                var $trHistory = $('table.SignTraceDefault tr.DataRow');
                 var $lblStats = $('#<%= lblStats.ClientID %>');
                 var $divFlow = $('#<%= divFlow.ClientID %>');
                 var $imgFlow = $('#<%= imgFlow.ClientID %>');
                 var $tdUsers = $('#<%= tdUsers.ClientID %>');
-                if (isStart) $lblStats.html($lblStats.html() + ": 發起");
+                if ($trHistory.length === 0) $lblStats.html($lblStats.html() + ": 發起");
 
-                if ($trHistory.lenth > 0) {
-                    var length = $trHistory.length;
+                if ($trHistory.length > 0) {
+
                     var preWord = '  ＞';
+                    var lastUser = '';
                     var appendUsers = '';
-                    for (var i = 0; i < length; i++) {
+                    var coSignName = '會簽中';
+                    var length = $trHistory.length;
+
+                    for (var i = 0; i < $trHistory.length; i++) {
+                        var user = $($trHistory[i]).find('td.SignCell').html();
+                        var stepName = $($trHistory[i]).find('td.StepNameCell').html();
+                        if ($($trHistory[i]).attr('class').indexOf('Running') >= 0) {
+                            lastUser = user;
+
+                            if (lastUser == coSignName) length -= 1;
+
+                            if (stepName.indexOf('會簽') >= 0) {
+                                lastUser = coSignName;
+                            }
+                            continue;
+                        }
+
                         if (i != 0) appendUsers += preWord;
-                        appendUsers += $($trHistory[i]).find('td.Col2').html();
+                        appendUsers += user;
                     }
 
-                    if (isFinish === false) {
-                        appendUsers += preWord + userName;
-                        length++;
-                    }
-
+                    appendUsers += preWord + lastUser;
+                  
                     $imgFlow.attr('src', '../images/eForm/nodepic' + length + '_' + length + '.gif');
                     $tdUsers.html(appendUsers);
 

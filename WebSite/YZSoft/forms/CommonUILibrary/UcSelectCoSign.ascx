@@ -1,10 +1,10 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UcSelectCoSign.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UcSelectCoSign" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.MultiAutoComplete" TagPrefix="cc1" %>
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
-<table class="s9lh14ls1" cellspacing="0" cellpadding="5">
+<table class="s9lh14ls1" cellspacing="0" cellpadding="5" style="width:100%;">
     <tbody>
         <tr>
-            <td>■ <%= PageLangs.Get("EForm_CoSign","會簽人員") %></td>
+            <td style="width:80px;">■ <%= PageLangs.Get("EForm_CoSign","會簽人員") %></td>
             <td>
                 <table cellspacing="0" cellpadding="0" border="0" id="tbCoSign">
                     <tbody>

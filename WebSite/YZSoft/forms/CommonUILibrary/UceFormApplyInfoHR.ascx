@@ -24,7 +24,9 @@
             <%=PageLangs.Get("EForm_ApplyInfo_Dept", "申請部門")%>
         </td>
         <td align="center">
-            <aspxform:XLabel ID="lblApplyDeptName" runat="server"></aspxform:XLabel></td>
+            <aspxform:XLabel ID="lblApplyDeptName" runat="server"></aspxform:XLabel>
+            <aspxform:XTextBox ID="hidApplyDeptNO" runat="server" HiddenInput="true"></aspxform:XTextBox>
+        </td>
         <td align="center" bgcolor="#f1f1f1">
             <%=PageLangs.Get("EForm_ApplyInfo_ApplyDate", "申請日期")%>
         </td>

@@ -9,8 +9,11 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
 {
     private const string BindDB = "TOPCO_BPM";
     private const string BindTable = "APP_EFORM_COMMON";
+
+    public bool ReadOnly { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         attAttachFiles.XDataBind = attAttachFiles.GetBPMBindingString(BindDB, BindTable);
+        attAttachFiles.Enabled = !ReadOnly;
     }
 }

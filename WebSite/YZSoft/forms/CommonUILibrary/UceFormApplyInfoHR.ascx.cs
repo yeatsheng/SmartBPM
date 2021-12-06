@@ -12,6 +12,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     private const string BindDB = "TOPCO_BPM";
     private const string BindTable = "APP_EFORM_COMMON";
 
+    public bool ReadOnly { get; set; }
     public string Width { get; set; }
     /// <summary>
     /// 顯示樣式
@@ -40,6 +41,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         lblApplyEmpName.XDataBind = lblApplyEmpName.GetBPMBindingString(BindDB, BindTable);
         lblApplyEmpNo.XDataBind = lblApplyEmpNo.GetBPMBindingString(BindDB, BindTable);
         lblFormInstID.XDataBind = lblFormInstID.GetBPMBindingString(BindDB, BindTable);
+        hidApplyDeptNO.XDataBind = hidApplyDeptNO.GetBPMBindingString(BindDB, BindTable);
         lblApplyDeptName.XDataBind = lblApplyDeptName.GetBPMBindingString(BindDB, BindTable);
         hidApplyDate.XDataBind = hidApplyDate.GetBPMBindingString(BindDB, BindTable);
         hidHireDate.XDataBind = hidHireDate.GetBPMBindingString(BindDB, BindTable);
@@ -53,6 +55,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     {
         var userInfo = LoginUser;
         var applyDate = DateTime.Now;
+        hidApplyDeptNO.Text = userInfo.UserDeptNo;
         lblApplyDeptName.Text = userInfo.UserDeptName;
         lblApplyDate.Text = applyDate.FormatString();
         hidApplyDate.Text = applyDate.ToString("yyyy-mm-dd HH:mm:ss.fff");
@@ -64,6 +67,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         hidDclass.Text = userInfo.Dclass;
         lblGrpHireDate.Text = userInfo.GHireDate;
         lblGrpWorkYears.Text = userInfo.WorkYears;
+        hidCoCode.Text = userInfo.CoCode;
 
         switch (DisplayStyle)
         {
@@ -94,5 +98,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
                 trEmpInfo1.Visible = trEmpInfo2.Visible = trEmpInfo4.Visible = false;
                 break;
         }
+
+        ddlPriority.Enabled = !ReadOnly;
     }
 }

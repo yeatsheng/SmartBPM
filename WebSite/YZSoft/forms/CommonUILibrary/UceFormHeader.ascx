@@ -1,12 +1,13 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UceFormHeader.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UceFormHeader" %>
-
+<%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 <table border="0" cellpadding="0" cellspacing="0" style="width: 100%">
     <tr>
         <td width="80%" background="../images/eform/eFormTop_bg2.gif" style="padding: 0px;">
             <table width="100%">
                 <tr>
                     <td class="eformheadername" style="padding: 0px; width: 99%;" align="center">
-                        <asp:Label ID="lblFormName" runat="server" Text="表單名稱"></asp:Label></td>
+                        <aspxform:XLabel ID="lblFolio" runat="server" Text="表單名稱"></aspxform:XLabel>
+                    </td>
                 </tr>
             </table>
         </td>

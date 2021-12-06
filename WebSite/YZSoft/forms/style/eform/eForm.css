@@ -42,3 +42,7 @@ TABLE {
 	font-family: ·L³n¥¿¶ÂÅé;
 	text-align: center;
 }
+
+.hidden{
+	display:none;
+}
