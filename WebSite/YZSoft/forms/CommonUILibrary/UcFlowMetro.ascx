@@ -20,7 +20,6 @@
 <script>
     agent.on({
         ready: function () {
-            console.log('UcFlowMetro');
             var $trHistory = $('table.SignTraceDefault tr.DataRow');
             var $lblStats = $('#<%= lblStats.ClientID %>');
                 var $divFlow = $('#<%= divFlow.ClientID %>');

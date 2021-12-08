@@ -48,7 +48,17 @@ namespace BPMApp
                         leafOnly = true,
                         activeNode = "NotificationSetting"
                     }
-                }
+                },
+                new {
+                    id = "Product",
+                    title = "產品主檔",
+                    modulePerm = new YZModulePermision("e98e2489-6cf5-4d13-a309-596ee252d014", YZModuleDeniedBehavior.Hide),
+		            navigator = new {
+                        dataURL = this.ResolveUrl(context,"../../SF_AppForm/Portal/Product.ashx"),
+                        leafOnly = true,
+                        activeNode = "Maintain"
+		            }
+		        }
             };
 
             return YZSecurityManager.ApplayPermision(modules);

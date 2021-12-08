@@ -20,3 +20,15 @@
         </td>
     </tr>
 </table>
+<aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<script>
+    agent.on({
+        ready: function () {
+            var cocode = $('#<%= hidCoCode.ClientID %> input').val();
+            if (cocode !== '') {
+                var $imgLogo = $('#<%= imgLogo.ClientID %>');
+                $imgLogo.attr('src', '../images/eform/form_logo_' + cocode + '.gif')
+            }
+        }
+    })
+</script>

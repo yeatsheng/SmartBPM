@@ -20,6 +20,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
         imgLogo.Src = string.Format("../images/eform/form_logo_{0}.gif", cocode.ToLower());
 
         hidFolio.XDataBind = hidFolio.GetBPMBindingString(BindDB, BindTable);
-
+        hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindDB, BindTable);
     }
 }
