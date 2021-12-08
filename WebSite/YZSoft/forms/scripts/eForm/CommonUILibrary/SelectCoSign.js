@@ -61,17 +61,15 @@ function getEmpnosFromText(sourceText) {
     return empnos;
 }
 
-agent.on({
-    ready: function () {
-        var rows = agent.FormTablesByName['APP_EFORM_COSIGN'].Rows;
-        var emps = '';
-        rows.forEach(function (row) {
-            var cosignUser = row['CosignUser'];
-            var cosignUserName = row['CosignUserName'];
-            if (cosignUser == '') return;
-            emps += ('"' + cosignUser + '"(' + cosignUserName + ');');
-        });
+FnsReady.push(function () {
+    var rows = agent.FormTablesByName['APP_EFORM_COSIGN'].Rows;
+    var emps = '';
+    rows.forEach(function (row) {
+        var cosignUser = row['CosignUser'];
+        var cosignUserName = row['CosignUserName'];
+        if (cosignUser == '') return;
+        emps += ('"' + cosignUser + '"(' + cosignUserName + ');');
+    });
 
-        $('#tbCoSign textarea').val(emps);
-    }
+    $('#tbCoSign textarea').val(emps);
 });

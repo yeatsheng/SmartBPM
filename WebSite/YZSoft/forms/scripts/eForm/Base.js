@@ -1,4 +1,9 @@
 ﻿var INBOX_URL = '/TopcoWebCore/InBox'
+var FnsReady = [];
+var FnsBeforeSubmit = [];
+var FnsSubmit = [];
+var FnsAfterSubmit = [];
+var FnsBeforeSave = [];
 
 //取得BPM表單工具列物件
 function GetOwnerCt() {
@@ -39,4 +44,32 @@ function getToolBarItmeIndex(name) {
 $(document).ready(function (e) {
     //表單送件時轉址位置設定
     parent.yzfuncbuffer_windowclose = gotoInBox;
+});
+
+agent.on({
+    ready: function () {
+        FnsReady.forEach(function (f) {
+            f();
+        });
+    },
+    beforeSubmit: function (event, action, validationGroup, params) {
+        FnsBeforeSubmit.forEach(function (f) {
+            f(event, action, validationGroup, params);
+        });
+    },
+    Submit: function (event, action, validationGroup, data, params_data, params) {
+        FnsSubmit.forEach(function (f) {
+            f(event, action, validationGroup, data, params_data, params);
+        });
+    },
+    afterSubmit: function (event, params) {
+        FnsAfterSubmit.forEach(function (f) {
+            f(event, params);
+        });
+    },
+    beforeSave: function (event) {
+        FnsBeforeSave.forEach(function (f) {
+            f(event);
+        });
+    }
 });

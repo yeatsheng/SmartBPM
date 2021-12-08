@@ -28,42 +28,40 @@
     </tr>
 </table>
 <script>
-    agent.on({
-        ready: function () {
-            var $ibtnSend = $('#<%= ibtnSend.ClientID %>');
-                var $ibtnUnderstand = $('#<%= ibtnUnderstand.ClientID %>');
-                var $ibtnReportTo = $('#<%= ibtnReportTo.ClientID %>');
-                var $ibtnReject = $('#<%= ibtnReject.ClientID %>');
-                var $ibtnSaveAsTemp = $('#<%= ibtnSaveAsTemp.ClientID %>');
-                var items = GetOwnerCtItems();
-                var index = 0;
-                items.forEach(function (x) {
-                    switch (x.text) {
-                        case "送件":
-                        case "歸檔":
-                            $ibtnSend.show();
-                            $ibtnSend.attr('onclick', 'return triggerClick(' + index + ')');
-                            break;
-                        case "存為草稿":
-                        case "更新草稿":
-                            $ibtnSaveAsTemp.show();
-                            $ibtnSaveAsTemp.attr('onclick', 'return triggerClick(' + index + ')');
-                            break;
-                        case "瞭解":
-                            $ibtnUnderstand.show();
-                            $ibtnUnderstand.attr('onclick', 'return triggerClick(' + index + ')');
-                            break;
-                        case "上呈":
-                            $ibtnReportTo.show();
-                            $ibtnReportTo.attr('onclick', 'return triggerClick(' + index + ')');
-                            break;
-                        case "退回申請人":
-                            $ibtnReject.show();
-                            $ibtnReject.attr('onclick', 'return triggerClick(' + index + ')');
-                            break;
-                    }
-                    index++;
-                });
+    FnsReady.push(function () {
+        var $ibtnSend = $('#<%= ibtnSend.ClientID %>');
+        var $ibtnUnderstand = $('#<%= ibtnUnderstand.ClientID %>');
+        var $ibtnReportTo = $('#<%= ibtnReportTo.ClientID %>');
+        var $ibtnReject = $('#<%= ibtnReject.ClientID %>');
+        var $ibtnSaveAsTemp = $('#<%= ibtnSaveAsTemp.ClientID %>');
+        var items = GetOwnerCtItems();
+        var index = 0;
+        items.forEach(function (x) {
+            switch (x.text) {
+                case "送件":
+                case "歸檔":
+                    $ibtnSend.show();
+                    $ibtnSend.attr('onclick', 'return triggerClick(' + index + ')');
+                    break;
+                case "存為草稿":
+                case "更新草稿":
+                    $ibtnSaveAsTemp.show();
+                    $ibtnSaveAsTemp.attr('onclick', 'return triggerClick(' + index + ')');
+                    break;
+                case "瞭解":
+                    $ibtnUnderstand.show();
+                    $ibtnUnderstand.attr('onclick', 'return triggerClick(' + index + ')');
+                    break;
+                case "上呈":
+                    $ibtnReportTo.show();
+                    $ibtnReportTo.attr('onclick', 'return triggerClick(' + index + ')');
+                    break;
+                case "退回申請人":
+                    $ibtnReject.show();
+                    $ibtnReject.attr('onclick', 'return triggerClick(' + index + ')');
+                    break;
             }
+            index++;
         });
+    });
 </script>

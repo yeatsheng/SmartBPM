@@ -17,7 +17,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "SelectCoSign")) // 嵌入js
         {
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../scripts/eForm/CommonUILibrary/SelectCoSign.js");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../scripts/eForm/CommonUILibrary/SelectCoSign.min.js");
         }
 
         macCoSign.ReadOnly = ReadOnly;

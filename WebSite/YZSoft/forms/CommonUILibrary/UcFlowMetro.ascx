@@ -18,57 +18,56 @@
 </table>
 
 <script>
-    agent.on({
-        ready: function () {
-            var $trHistory = $('table.SignTraceDefault tr.DataRow');
-            var $lblStats = $('#<%= lblStats.ClientID %>');
-                var $divFlow = $('#<%= divFlow.ClientID %>');
-                var $imgFlow = $('#<%= imgFlow.ClientID %>');
-                var $tdUsers = $('#<%= tdUsers.ClientID %>');
-                if ($trHistory.length === 0) $lblStats.html($lblStats.html() + ": 發起");
+    FnsReady.push(function () {
+        var $trHistory = $('table.SignTraceDefault tr.DataRow');
+        var $lblStats = $('#<%= lblStats.ClientID %>');
+        var $divFlow = $('#<%= divFlow.ClientID %>');
+        var $imgFlow = $('#<%= imgFlow.ClientID %>');
+        var $tdUsers = $('#<%= tdUsers.ClientID %>');
+        if ($trHistory.length === 0) $lblStats.html($lblStats.html() + ": 發起");
 
-                if ($trHistory.length > 0) {
+        if ($trHistory.length > 0) {
 
-                    var preWord = '  ＞';
-                    var lastUser = '';
-                    var appendUsers = '';
-                    var coSignName = '會簽中';
-                    var length = $trHistory.length;
+            var preWord = '  ＞';
+            var lastUser = '';
+            var appendUsers = '';
+            var coSignName = '會簽中';
+            var length = $trHistory.length;
 
-                    for (var i = 0; i < $trHistory.length; i++) {
-                        var user = $($trHistory[i]).find('td.SignCell').html();
-                        var stepName = $($trHistory[i]).find('td.StepNameCell').html();
+            for (var i = 0; i < $trHistory.length; i++) {
+                var user = $($trHistory[i]).find('td.SignCell').html();
+                var stepName = $($trHistory[i]).find('td.StepNameCell').html();
 
-                        if (user == '&nbsp;') {
-                            length -= 1;
-                            continue;
-                        }
+                if (user == '&nbsp;') {
+                    length -= 1;
+                    continue;
+                }
 
-                        if ($($trHistory[i]).attr('class').indexOf('Running') >= 0) {
+                if ($($trHistory[i]).attr('class').indexOf('Running') >= 0) {
 
-                            if (stepName.indexOf('會簽') >= 0) {
-                                length -= 1;
-                                lastUser = coSignName;
-                            }
-
-                            lastUser = user;
-                            continue;
-                        }
-
-                        if (i != 0) appendUsers += preWord;
-                        appendUsers += user;
+                    if (stepName.indexOf('會簽') >= 0) {
+                        length -= 1;
+                        lastUser = coSignName;
+                        continue;
                     }
 
-                    if (lastUser != '') appendUsers += preWord + lastUser;
-                    if (lastUser == coSignName) length += 1;
-
-                    $imgFlow.attr('src', '../images/eForm/nodepic' + length + '_' + length + '.gif');
-                    $tdUsers.html(appendUsers);
-
-                    $divFlow.show();
-                    $imgFlow.show();
-                    $tdUsers.show();
+                    lastUser = user;
+                    continue;
                 }
+
+                if (i != 0) appendUsers += preWord;
+                appendUsers += user;
             }
-        });
+
+            if (lastUser != '') appendUsers += preWord + lastUser;
+            if (lastUser == coSignName) length += 1;
+
+            $imgFlow.attr('src', '../images/eForm/nodepic' + length + '_' + length + '.gif');
+            $tdUsers.html(appendUsers);
+
+            $divFlow.show();
+            $imgFlow.show();
+            $tdUsers.show();
+        }
+    });
 </script>
