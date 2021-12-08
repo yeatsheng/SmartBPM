@@ -28,10 +28,9 @@
     </tr>
 </table>
 <script>
-    $(document).ready(function (e) {
-        agent.on({
-            ready: function () {
-                var $ibtnSend = $('#<%= ibtnSend.ClientID %>');
+    agent.on({
+        ready: function () {
+            var $ibtnSend = $('#<%= ibtnSend.ClientID %>');
                 var $ibtnUnderstand = $('#<%= ibtnUnderstand.ClientID %>');
                 var $ibtnReportTo = $('#<%= ibtnReportTo.ClientID %>');
                 var $ibtnReject = $('#<%= ibtnReject.ClientID %>');
@@ -67,5 +66,4 @@
                 });
             }
         });
-    });
 </script>

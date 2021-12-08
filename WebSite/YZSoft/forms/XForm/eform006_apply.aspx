@@ -14,7 +14,7 @@
     {
         var sourceName = "TOPCO_BPM";
         var tableName = "FRM006";
-        
+
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(sourceName, tableName);
         txtDescContent.XDataBind = txtDescContent.GetBPMBindingString(sourceName, tableName);
     }
@@ -136,36 +136,34 @@
         </div>
     </form>
     <script type="text/javascript">
-        $(document).ready(function (e) {
-            agent.on({
-                beforeSubmit: function (event, action, validationGroup, params) {
+        agent.on({
+            beforeSubmit: function (event, action, validationGroup, params) {
 
-                    if (action !== '送件') return true;
+                if (action !== '送件') return true;
 
-                    if ($('#txtTopic input').val() === '') {
-                        alert('請輸入主旨!');
-                        return false;
-                    }
-
-                    var desc = $('#txtDescContent textarea').val()
-                    if (desc === '') {
-                        alert('請輸入意見!');
-                        return false;
-                    }
-
-                    if (desc.length > 1000) {
-                        alert('意見不得超過1000個字!');
-                        return false;
-                    }
-
-                    if ($('#ucSelectCoSign_macCoSign').val() === '') {
-                        alert('請選擇會簽人員');
-                        return false;
-                    }
-
-                    return true;
+                if ($('#txtTopic input').val() === '') {
+                    alert('請輸入主旨!');
+                    return false;
                 }
-            });
+
+                var desc = $('#txtDescContent textarea').val()
+                if (desc === '') {
+                    alert('請輸入意見!');
+                    return false;
+                }
+
+                if (desc.length > 1000) {
+                    alert('意見不得超過1000個字!');
+                    return false;
+                }
+
+                if ($('#ucSelectCoSign_macCoSign').val() === '') {
+                    alert('請選擇會簽人員');
+                    return false;
+                }
+
+                return true;
+            }
         });
     </script>
 </body>

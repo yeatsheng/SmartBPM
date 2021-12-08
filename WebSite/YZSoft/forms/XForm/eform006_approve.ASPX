@@ -1,4 +1,5 @@
 <%@ Page Language="C#" Inherits="BaseForm" %>
+
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 <%@ Register Src="../CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
@@ -73,27 +74,27 @@
                                     </tr>
                                     <tr>
                                         <td style="width: 612px" valign="top">
-                                            <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"/>
+                                            <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                                         </td>
                                     </tr>
                                     <tr>
                                         <td style="width: 612px; text-align: center">
-                                            <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"/>
+                                            <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                                         </td>
                                     </tr>
                                     <tr style="height: 35px">
                                         <td style="width: 612px; padding-left: 22px">
-                                            <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"/>
+                                            <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
                                         </td>
                                     </tr>
-                                     <tr style="height: 35px">
+                                    <tr style="height: 35px">
                                         <td style="width: 612px; padding-left: 22px">
-                                            <uc3:uceSignHis ID="uceSignHis" runat="server"/>
+                                            <uc3:uceSignHis ID="uceSignHis" runat="server" />
                                         </td>
                                     </tr>
-                                     <tr style="height: 35px">
+                                    <tr style="height: 35px">
                                         <td style="width: 612px; padding-left: 22px">
-                                            <uc3:uceFormComment ID="uceFormComment" runat="server"/>
+                                            <uc3:uceFormComment ID="uceFormComment" runat="server" />
                                         </td>
                                     </tr>
                                     <tr>
@@ -108,7 +109,7 @@
                                     </tr>
                                     <tr>
                                         <td style="height: 8px; width: 612px" valign="top">
-                                            <uc3:uceFormApply ID="uceFormApply" runat="server"/>
+                                            <uc3:uceFormApply ID="uceFormApply" runat="server" />
                                         </td>
                                     </tr>
                                     <tr>

@@ -18,11 +18,11 @@
 </table>
 
 <script>
-    $(document).ready(function (e) {
-        agent.on({
-            ready: function () {
-                var $trHistory = $('table.SignTraceDefault tr.DataRow');
-                var $lblStats = $('#<%= lblStats.ClientID %>');
+    agent.on({
+        ready: function () {
+            console.log('UcFlowMetro');
+            var $trHistory = $('table.SignTraceDefault tr.DataRow');
+            var $lblStats = $('#<%= lblStats.ClientID %>');
                 var $divFlow = $('#<%= divFlow.ClientID %>');
                 var $imgFlow = $('#<%= imgFlow.ClientID %>');
                 var $tdUsers = $('#<%= tdUsers.ClientID %>');
@@ -72,5 +72,4 @@
                 }
             }
         });
-    });
 </script>

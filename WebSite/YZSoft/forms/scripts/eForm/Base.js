@@ -37,10 +37,6 @@ function getToolBarItmeIndex(name) {
 }
 
 $(document).ready(function (e) {
-    agent.on({
-        ready: function () {
-            //表單送件時轉址位置設定
-            parent.yzfuncbuffer_windowclose = gotoInBox;
-        }
-    })
+    //表單送件時轉址位置設定
+    parent.yzfuncbuffer_windowclose = gotoInBox;
 });
