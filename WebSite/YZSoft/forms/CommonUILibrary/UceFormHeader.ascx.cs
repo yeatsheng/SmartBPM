@@ -16,9 +16,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
         var cocode = _tamSrv.LoginUser.CoCode ?? "A";
 
         lblFolio.Text = FormName;
+        hidFolio.Text = FormName;
         imgLogo.Src = string.Format("../images/eform/form_logo_{0}.gif", cocode.ToLower());
 
-        lblFolio.XDataBind = lblFolio.GetBPMBindingString(BindDB, BindTable);
+        hidFolio.XDataBind = hidFolio.GetBPMBindingString(BindDB, BindTable);
 
     }
 }

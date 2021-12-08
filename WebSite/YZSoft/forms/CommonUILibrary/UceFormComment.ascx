@@ -5,13 +5,13 @@
         <tr>           
             <td>
                 <p>■ <%= PageLangs.Get("EForm_Comment","意見") %></p>
-                <asp:TextBox ID="TextBox_Comment" runat="server" Height="104px" TextMode="MultiLine" Width="91%" meta:resourcekey="TextBox_CommentResource2"></asp:TextBox>
+                <aspxform:XTextBox ID="TextBox_Comment" runat="server" Height="104px" Width="91%" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
             </td>
         </tr>
     </tbody>
 </table>
 <script type="text/javascript">
-    $('#<%= TextBox_Comment.ClientID %>').on('change', function (e) {
+    $('#<%= TextBox_Comment.ClientID %> textarea').on('change', function (e) {
         var doms = window.parent.document.getElementsByTagName('textarea');
         if (doms.length > 0) {
             doms[doms.length - 1].value = $(this).val();

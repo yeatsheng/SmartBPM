@@ -46,6 +46,7 @@
                             $ibtnSend.attr('onclick', 'return triggerClick(' + index + ')');
                             break;
                         case "存為草稿":
+                        case "更新草稿":
                             $ibtnSaveAsTemp.show();
                             $ibtnSaveAsTemp.attr('onclick', 'return triggerClick(' + index + ')');
                             break;

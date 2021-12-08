@@ -6,7 +6,8 @@
             <table width="100%">
                 <tr>
                     <td class="eformheadername" style="padding: 0px; width: 99%;" align="center">
-                        <aspxform:XLabel ID="lblFolio" runat="server" Text="表單名稱"></aspxform:XLabel>
+                        <asp:Label ID="lblFolio" runat="server"></asp:Label>
+                        <aspxform:XTextBox ID="hidFolio" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </td>
                 </tr>
             </table>

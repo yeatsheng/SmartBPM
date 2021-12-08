@@ -39,14 +39,20 @@
                     for (var i = 0; i < $trHistory.length; i++) {
                         var user = $($trHistory[i]).find('td.SignCell').html();
                         var stepName = $($trHistory[i]).find('td.StepNameCell').html();
-                        if ($($trHistory[i]).attr('class').indexOf('Running') >= 0) {
-                            lastUser = user;
 
-                            if (lastUser == coSignName) length -= 1;
+                        if (user == '&nbsp;') {
+                            length -= 1;
+                            continue;
+                        }
+
+                        if ($($trHistory[i]).attr('class').indexOf('Running') >= 0) {
 
                             if (stepName.indexOf('會簽') >= 0) {
+                                length -= 1;
                                 lastUser = coSignName;
                             }
+
+                            lastUser = user;
                             continue;
                         }
 
@@ -54,8 +60,9 @@
                         appendUsers += user;
                     }
 
-                    appendUsers += preWord + lastUser;
-                  
+                    if (lastUser != '') appendUsers += preWord + lastUser;
+                    if (lastUser == coSignName) length += 1;
+
                     $imgFlow.attr('src', '../images/eForm/nodepic' + length + '_' + length + '.gif');
                     $tdUsers.html(appendUsers);
 

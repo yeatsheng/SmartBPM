@@ -64,11 +64,13 @@ function getEmpnosFromText(sourceText) {
 $(document).ready(function (e) {
     agent.on({
         ready: function () {
-            var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
+            var rows = agent.FormTablesByName['APP_EFORM_COSIGN'].Rows;
             var emps = '';
-            grid.Blocks.forEach(function (b) {
-                if (b.Eles[1].getValue() == '') return;
-                emps += ('"' + b.Eles[2].getValue() + '"(' + b.Eles[1].getValue() + ');');
+            rows.forEach(function (row) {
+                var cosignUser = row['CosignUser'];
+                var cosignUserName = row['CosignUserName'];
+                if (cosignUser == '') return;
+                emps += ('"' + cosignUser + '"(' + cosignUserName + ');');
             });
 
             $('#tbCoSign textarea').val(emps);
