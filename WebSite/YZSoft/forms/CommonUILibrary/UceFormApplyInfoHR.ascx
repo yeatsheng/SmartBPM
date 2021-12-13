@@ -81,7 +81,7 @@
     <tr id="trPriority" runat="server" bgcolor="#FFFFFF">
         <td align="center" colspan="4">
             <div align="left">
-                <font color="maroon">
+                <font color="maroon" id="fontHint">
                     <img src="../images/eform/form_icon_time2.gif" alt='<%=PageLangs.Get("EForm_ApplyInfo_Urgency", "緊急程度")%>' align="absmiddle"
                         height="33" width="35" />
                     <%=PageLangs.Get("EForm_ApplyInfo_Priority", "處理優先等級")%>
@@ -95,3 +95,13 @@
     </tr>
 </table>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<script>
+    FnsReady.push(function () {
+        var $divPriority = $('#<%= ddlPriority.ClientID %>');;
+        var $ddlPriority = $divPriority.find('select');
+        if ($ddlPriority.is(':disabled') === true) {
+            $divPriority.hide();
+            $('#fontHint').append(': ' + $ddlPriority.find("option:selected").text());
+        }
+    });
+</script>
