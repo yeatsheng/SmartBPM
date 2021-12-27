@@ -38,7 +38,7 @@
                         </td>
                         <td class="table_border_1" valign="top" rowspan="3">
                             <!-- EForm Header & LOGO -->
-                            <uc3:uceFormHeader ID="uceFormHeader" runat="server" FormName="內部通知單"></uc3:uceFormHeader>
+                            <uc3:uceFormHeader ID="uceFormHeader" runat="server" FormName="員工匯款明細"></uc3:uceFormHeader>
                             <!-- EForm Header & LOGO -->
                             <table cellspacing="0" cellpadding="9" width="600">
                                 <tbody>

@@ -97,11 +97,15 @@
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <script>
     FnsReady.push(function () {
-        var $divPriority = $('#<%= ddlPriority.ClientID %>');;
+        var $divPriority = $('#<%= ddlPriority.ClientID %>');
         var $ddlPriority = $divPriority.find('select');
         if ($ddlPriority.is(':disabled') === true) {
             $divPriority.hide();
             $('#fontHint').append(': ' + $ddlPriority.find("option:selected").text());
         }
+
+        var hidApplyDate = $('#<%= hidApplyDate.ClientID %> input');
+        var lblApplyDate = $('#<%= lblApplyDate.ClientID %>');
+        lblApplyDate.html(hidApplyDate.val().substring(0, 10).replace(/[-]/gm, '/'));
     });
 </script>

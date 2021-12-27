@@ -32,7 +32,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     {
         BindingControl();
         InitControlData();
-
         //Page.ClientScript.RegisterClientScriptInclude("uceFormApplyInfoHR", "../scripts/eform/applyInfoHR.js");
     }
 
@@ -57,10 +56,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         var applyDate = DateTime.Now;
         hidApplyDeptNO.Text = userInfo.UserDeptNo;
         lblApplyDeptName.Text = userInfo.UserDeptName;
-        lblApplyDate.Text = applyDate.FormatString();
-        hidApplyDate.Text = applyDate.ToString("yyyy-mm-dd HH:mm:ss.fff");
         lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
-        hidApplyDate.Text = userInfo.HireDate.ToDatetime().ToString("yyyy-mm-dd HH:mm:ss.fff");
         lblTitle.Text = userInfo.UserDutyScript;
         lblEStatus.Text = userInfo.EstatusName;
         lblDclass.Text = userInfo.DclassName;
