@@ -12,14 +12,30 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UceFormQuitEmpInfo : 
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        //lblSrcFormInstID.XDataBind = lblSrcFormInstID.GetBPMBindingString(BindDB, BindTable);
-        //ucSelectEmp.XDataBindValue = ucSelectEmp.GetBPMBindingString(BindDB, BindTable, "QuitEmpno");
-        //ucSelectEmp.XDataBindText = ucSelectEmp.GetBPMBindingString(BindDB, BindTable, "QuitEmpName");
+        #region XDataBind
+        lblSrcFormInstID.XDataBind = lblSrcFormInstID.GetBPMBindingString(BindDB, BindTable);
+        ucSelectEmp.XDataBindText = ucSelectEmp.GetBPMBindingString(BindDB, BindTable, "QuitEmpName");
+        ucSelectEmp.XDataBindValue = ucSelectEmp.GetBPMBindingString(BindDB, BindTable, "QuitEmpno");
+        lblQuitDeptName.XDataBind = lblQuitDeptName.GetBPMBindingString(BindDB, BindTable);
+        hidQuitDeptNo.XDataBind = hidQuitDeptNo.GetBPMBindingString(BindDB, BindTable);
+        lblQuitTitle.XDataBind = lblQuitTitle.GetBPMBindingString(BindDB, BindTable);
+        lblQuitDClass.XDataBind = lblQuitDClass.GetBPMBindingString(BindDB, BindTable);
+        lblQuitHireDate.XDataBind = lblQuitHireDate.GetBPMBindingString(BindDB, BindTable);
+        dtpQuitLeaveDate.XDataBind = dtpQuitLeaveDate.GetBPMBindingString(BindDB, BindTable);
+        rblQuitType.XDataBind = rblQuitType.GetBPMBindingString(BindDB, BindTable);
+        chkHasPassLeaver.XDataBind = chkHasPassLeaver.GetBPMBindingString(BindDB, BindTable);
+        ddlSiteDirectorEmpo.XDataBind = ddlSiteDirectorEmpo.GetBPMBindingString(BindDB, BindTable);
+        ddlRegionManagerEmpno.XDataBind = ddlRegionManagerEmpno.GetBPMBindingString(BindDB, BindTable);
+        dtpSstopDate.XDataBind = dtpSstopDate.GetBPMBindingString(BindDB, BindTable);
+        dtpEstopDate.XDataBind = dtpEstopDate.GetBPMBindingString(BindDB, BindTable);
+        #endregion
 
-        //dtpQuitLeaveDate.Express = "javascript('test')";
+        #region DataBind
+        rblQuitType.Items.Add(new ListItem { Value = "1", Text = "辭職" });
+        rblQuitType.Items.Add(new ListItem { Value = "2", Text = "退休" });
+        rblQuitType.Items.Add(new ListItem { Value = "3", Text = "留職停薪" });
 
-        //rblQuitType.Items.Add(new ListItem { Value = "1", Text = "辭職", Selected = true });
-        //rblQuitType.Items.Add(new ListItem { Value = "2", Text = "退休" });
-        //rblQuitType.Items.Add(new ListItem { Value = "3", Text = "留職停薪" });
+        dtpSstopDate.Express = string.Format("javascript('quitTypeChange',{0})", rblQuitType.XDataBind);
+        #endregion
     }
 }

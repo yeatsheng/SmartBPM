@@ -4,6 +4,7 @@
 <%@ Register Src="../CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
 <%@ Register Src="../CommonUILibrary/eform141/UceFormQuitEmpInfo.ascx" TagName="uceFormQuitEmpInfo" TagPrefix="uc3" %>
+<%@ Register Src="../CommonUILibrary/eform141/UceFormHandler.ascx" TagName="uceFormHandler" TagPrefix="uc3" %>
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -18,6 +19,8 @@
     <link href="../style/eForm/all_form.css" rel="stylesheet" />
     <link href="../style/eForm/eForm.css" rel="stylesheet" />
     <script src="../scripts/jquery-3.5.1.min.js"></script>
+    <script src="../scripts/eForm/CommonUILibrary/fullDiv.js"></script>
+    <script src="../scripts/eForm/CommonUILibrary/ucDynamicControls.js"></script>
     <script src="../scripts/eForm/Base.min.js"></script>
 </head>
 <body style="margin-top: 1px; color: #333333; text-align: center; margin-left: 1px; background-color: #ffffff">
@@ -48,7 +51,9 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td style="width: 612px" valign="top"></td>
+                                        <td style="width: 612px" valign="top">
+                                            <uc3:uceFormHandler runat="server" ID="uceFormHandler" />
+                                        </td>
                                     </tr>
                                     <tr>
                                         <td style="width: 612px; text-align: center"></td>

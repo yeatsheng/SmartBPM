@@ -35,19 +35,19 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectEmp : BaseUserControl
         var quitFilter = IsShowQuitEmp ? string.Empty : "and quitdate is null";
         var sql = string.Format(@"
             with m3 as (
-            select cocode, empno,deptno, empnamec,empnamee,quitdate 
+            select cocode, empno,deptno, empnamec,empnamee,quitdate,dclass,DUTYSCRIPT,hiredate
             from dcd003$master  a
             where  a.cocode=:cocode and (a.empno not like '?%' and a.empno ! = '*' and a.empno not like '#%' and a.empno not like '@%')
             {0} {1}
             )
-            select distinct a.cocode, a.empno, a.empnamec,a.empnamee, b.g_deptno, b.deptno, b.deptabbv,quitdate 
+            select distinct a.cocode, a.empno, a.empnamec,a.empnamee, b.g_deptno, b.deptno, b.deptabbv,quitdate,dclass,DUTYSCRIPT, TO_CHAR(TO_DATE(hiredate,'yyyymmdd'),'yyyy/mm/dd') hiredate
             from m3  a
             inner join dcd002$master b on a.cocode=b.cocode and a.deptno = b.deptno
             order by cocode,empno
         ", vitrualFilter, quitFilter);
         var sqlParams = new
         {
-            cocode = CoCode
+            cocode = CoCode ?? LoginUser.CoCode
         };
 
         using (var _ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
