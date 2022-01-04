@@ -13,6 +13,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UceFormHandler : Base
     private readonly List<UceFormHandlerModel> RptData;
 
     public string CoCode { get; set; }
+    public bool ChkAccess { get; set; }
 
     public DynamicControlVisibleType VisibleType { get; set; }
 
@@ -29,16 +30,17 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UceFormHandler : Base
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        var draftID = Context.Request.QueryString["did"];
         var sql = "select * from FRM141_R1 where cocode = @cocode order by Unit,ItemID,ItemType";
         var sqlParams = new
         {
             cocode = CoCode ?? LoginUser.CoCode
         };
 
-        IEnumerable<FRM141_R1> R1s;
+        IEnumerable<UcDynamicControlModel> R1s;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            R1s = ee.Query<FRM141_R1>(sql, sqlParams);
+            R1s = ee.Query<UcDynamicControlModel>(sql, sqlParams);
         }
 
         foreach (var item in RptData)

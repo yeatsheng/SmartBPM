@@ -7,8 +7,9 @@ using System.Web.UI.WebControls;
 using Topco.DAL.Services.DB;
 using Topco.WebUserControls.AutoComplete;
 
-public partial class YZSoft_forms_CommonUILibrary_UcSelectEmp : BaseUserControl
+public partial class YZSoft_forms_CommonUILibrary_UcSelectEmp : System.Web.UI.UserControl
 {
+    private readonly BaseUserControl BaseUC;
     public string CoCode { get; set; }
     public bool IsShowQuitEmp { get; set; }
     public bool IsShowVirtualEmp { get; set; }
@@ -19,6 +20,11 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectEmp : BaseUserControl
     public string XDataBindValue { get; set; }
     public string OnClientSelectedValueChanged { get; set; }
 
+    public YZSoft_forms_CommonUILibrary_UcSelectEmp()
+    {
+        BaseUC = new BaseUserControl(Context);
+    }
+
     protected void Page_Load(object sender, EventArgs e)
     {
         atcEmp.XDataBindText = XDataBindText;
@@ -27,9 +33,9 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectEmp : BaseUserControl
         atcEmp.ValueField = ValueField ?? "empno";
         atcEmp.SearchField = SearchField ?? "empno,empnamec,deptabbv";
         atcEmp.OnClientSelectedValueChanged = OnClientSelectedValueChanged ?? string.Empty;
-        atcEmp.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("empno", "員工編號"), Width = 150 });
-        atcEmp.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("empnamec", "員工姓名"), Width = 150 });
-        atcEmp.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("deptabbv", "部門名稱"), Width = 150 });
+        atcEmp.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = BaseUC.PageLangs.Get("empno", "員工編號"), Width = 150 });
+        atcEmp.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = BaseUC.PageLangs.Get("empnamec", "員工姓名"), Width = 150 });
+        atcEmp.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = BaseUC.PageLangs.Get("deptabbv", "部門名稱"), Width = 150 });
 
         var vitrualFilter = IsShowVirtualEmp ? string.Empty : "and a.estatus<>'3'";
         var quitFilter = IsShowQuitEmp ? string.Empty : "and quitdate is null";
@@ -47,10 +53,10 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectEmp : BaseUserControl
         ", vitrualFilter, quitFilter);
         var sqlParams = new
         {
-            cocode = CoCode ?? LoginUser.CoCode
+            cocode = CoCode ?? BaseUC.LoginUser.CoCode
         };
 
-        using (var _ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        using (var _ee = BaseUC._dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             atcEmp.DataSource = _ee.ExecuteDataTable(sql,sqlParams);
         }

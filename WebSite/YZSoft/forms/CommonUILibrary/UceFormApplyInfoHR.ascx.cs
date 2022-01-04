@@ -96,5 +96,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         }
 
         ddlPriority.Enabled = !ReadOnly;
+        
     }
 }

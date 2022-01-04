@@ -51,8 +51,8 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td style="width: 612px" valign="top">
-                                            <uc3:uceFormHandler runat="server" ID="uceFormHandler" />
+                                        <td valign="top" align="center">
+                                            <uc3:uceFormHandler runat="server" ID="uceFormHandler" VisibleType="Show"/>
                                         </td>
                                     </tr>
                                     <tr>

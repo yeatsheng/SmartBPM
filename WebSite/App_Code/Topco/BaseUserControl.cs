@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services.Common;
@@ -35,14 +36,14 @@ public class BaseUserControl : System.Web.UI.UserControl
         set { _pageLangs = value; }
     }
 
-    public BaseUserControl()
+    public BaseUserControl(HttpContext context = null)
     {
-        _tamSrv = new TAMService(Context);
+        _tamSrv = new TAMService(context ?? Context);
         _dbSrv = new DbService();
     }
 
     private void SetLoginUser()
-    {        
+    {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             _tamSrv.IsAuthenticated(ee);

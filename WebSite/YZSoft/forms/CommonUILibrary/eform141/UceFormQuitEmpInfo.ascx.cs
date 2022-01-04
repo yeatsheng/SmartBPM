@@ -9,7 +9,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UceFormQuitEmpInfo : 
 {
     private const string BindDB = "TOPCO_BPM";
     private const string BindTable = "FRM141";
-
+    public string CoCode { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         #region XDataBind
@@ -36,6 +36,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UceFormQuitEmpInfo : 
         rblQuitType.Items.Add(new ListItem { Value = "3", Text = "留職停薪" });
 
         dtpSstopDate.Express = string.Format("javascript('quitTypeChange',{0})", rblQuitType.XDataBind);
+        ucSelectEmp.CoCode = CoCode ?? LoginUser.CoCode;
         #endregion
     }
 }

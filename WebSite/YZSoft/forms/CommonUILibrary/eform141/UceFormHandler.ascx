@@ -2,14 +2,14 @@
 <%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <%@ Register Src="UcDynamicControls.ascx" TagName="ucDynamicControls" TagPrefix="uc3" %>
 
-<table border="0" cellspacing="1" cellpadding="2" width="97%" class="s9lh14ls1" bgcolor="#CCCCCC">
+<table border="0" cellspacing="1" cellpadding="2" width="95%" class="s9lh14ls1" bgcolor="#CCCCCC" id="tbDynamic">
     <tbody>
         <asp:Repeater ID="rp" runat="server" OnItemDataBound="rp_ItemDataBound">
             <ItemTemplate>
                 <tr>
                     <td bgcolor="#f1f1f1" align="center" style="height: 24px; width: 9%;">
                         <span style="color: Blue;">
-                            <aspxform:XCheckBox runat="server" ID="chkIsPassedTo" Text="<%# ((UceFormHandlerModel)Container.DataItem).Text %>" XDataBind="<%# ((UceFormHandlerModel)Container.DataItem).XDataBind %>" Visible="<%# !((UceFormHandlerModel)Container.DataItem).NoCheckBox %>"/>
+                            <aspxform:XCheckBox runat="server" ID="chkIsPassedTo" Text="<%# ((UceFormHandlerModel)Container.DataItem).Text %>" XDataBind="<%# ((UceFormHandlerModel)Container.DataItem).XDataBind %>" Visible="<%# !((UceFormHandlerModel)Container.DataItem).NoCheckBox %>" Enabled="false"/>
                             <asp:Label runat="server" ID="lblIsPassedTo" Visible="<%# ((UceFormHandlerModel)Container.DataItem).NoCheckBox %>"><%# ((UceFormHandlerModel)Container.DataItem).Text %></asp:Label>
                         </span>
                     </td>
@@ -21,11 +21,17 @@
                 <tr id="<%# ((UceFormHandlerModel)Container.DataItem).TrId %>">
                     <td bgcolor="#FFFFFF"></td>
                     <td colspan="3" bgcolor="#FFFFFF" style="text-align: left;">
-                        <asp:Repeater ID="rpChild" runat="server">
-                            <ItemTemplate>
-                                <uc3:ucDynamicControls ID="dyCtl" runat="server"  VisibleType="<%# VisibleType %>" model="<%# ((FRM141_R1)Container.DataItem) %>" />
-                            </ItemTemplate>
-                        </asp:Repeater>
+                        <table cellspacing="0" cellpadding="0" dynamicarea="0,1" class="s9lh14ls1" style="width:100%;" disabledfunction="Insertup;Insertdown;Newrowcopy;copy;Paste;delete;">
+                            <asp:Repeater ID="rpChild" runat="server">
+                                <ItemTemplate>
+                                    <tr>
+                                        <td>
+                                            <uc3:ucDynamicControls ID="dyCtl" runat="server" ChkAccess="<%# ChkAccess %>" VisibleType="<%# VisibleType %>" model="<%# ((UcDynamicControlModel)Container.DataItem) %>" />
+                                        </td>
+                                    </tr>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                        </table>
                     </td>
                 </tr>
             </ItemTemplate>

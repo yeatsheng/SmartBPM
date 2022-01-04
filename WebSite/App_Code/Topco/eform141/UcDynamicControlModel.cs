@@ -1,7 +1,7 @@
 ﻿/// <summary>
 /// FRM141_R1 的摘要描述
 /// </summary>
-public class FRM141_R1
+public class UcDynamicControlModel
 {
     public int ID { get; set; }
     public string CoCode { get; set; }
@@ -80,12 +80,15 @@ public class FRM141_R1
     public string UserControl1Desc { get; set; }
     public string UserControl1Type { get; set; }
     public string UserControl1Value { get; set; }
+    public string UserControl1Text { get; set; }
     public string UserControl2Desc { get; set; }
     public string UserControl2Type { get; set; }
     public string UserControl2Value { get; set; }
+    public string UserControl2Text { get; set; }
     public string UserControl3Desc { get; set; }
     public string UserControl3Type { get; set; }
     public string UserControl3Value { get; set; }
+    public string UserControl3Text { get; set; }
     public string DataUpdateTiming { get; set; }
     public string UpdateLinkDesc { get; set; }
     public string UpdateLinkUrl { get; set; }
