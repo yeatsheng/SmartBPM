@@ -1,6 +1,7 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UceFormQuitEmpInfo.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_eform141_UceFormQuitEmpInfo" %>
 <%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <%@ Register Src="../UcSelectEmp.ascx" TagName="ucSelectEmp" TagPrefix="uc3" %>
+<%@ Register Src="./UceFormHandler.ascx" TagName="uceFormHandler" TagPrefix="uc3" %>
 
 <table border="0" cellspacing="1" cellpadding="2" width="95%" class="s9lh14ls1" bgcolor="#CCCCCC">
     <tr id="trSrcFormInstID" runat="server">
@@ -16,7 +17,7 @@
             <%= PageLangs.Get("QuitEmpName", "離職人") %>
         </td>
         <td bgcolor="#FFFFFF" width="35%" style="height: 23px">
-            <uc3:ucSelectEmp runat="server" ID="ucSelectEmp" OnClientSelectedValueChanged="quitEmpChange" />
+            <uc3:ucSelectEmp runat="server" ID="ucSelectEmp" AutoPostBack="true" OnSelectedValueChanged="ucSelectEmp_SelectedValueChanged"/>
         </td>
         <td bgcolor="#F1F1F1" width="15%" style="height: 23px">
             <%= PageLangs.Get("QuitDept", "部門") %>
@@ -81,7 +82,7 @@
             &nbsp;<span style="color: #920000;"><%= PageLangs.Get("StopDateLimit", "(一年為限)") %></span>
         </td>
     </tr>
-    <tr id="trSM" style="display: none;">
+    <tr id="trSM" runat="server" visible="false">
         <td bgcolor="#f1f1f1" width="15%">
             <%= PageLangs.Get("SiteDirector", "工地主任") %>
         </td>
@@ -99,44 +100,6 @@
     </tr>
 </table>
 <script type="text/javascript">
-    function quitEmpChange(event, row, selectedText) {
-        agent.setEleValue('<%= lblQuitDeptName.ClientID %>', row['DEPTABBV']);
-        agent.setEleValue('<%= hidQuitDeptNo.ClientID %>', row['DEPTNO']);
-        agent.setEleValue('<%= lblQuitTitle.ClientID %>', row['DUTYSCRIPT']);
-        agent.setEleValue('<%= lblQuitDClass.ClientID %>', row['DCLASS']);
-        agent.setEleValue('<%= lblQuitHireDate.ClientID %>', row['HIREDATE']);
-
-        var data = {};
-        data.cocode = row['COCODE'];
-        data.empno = row['EMPNO'];
-        data.method = "GetQuitData";
-
-        $.ajax({
-            url: '../Handlers/eForm141.ashx',
-            data: data,
-            type: 'GET',
-            contentType: 'application/json; charset=utf-8',
-            dataType: 'json',
-            success: function (result) {
-                result = JSON.parse(result);
-                var $sdOptions = $('#uceFormQuitEmpInfo_ddlSiteDirectorEmpo select');
-                var $trSM = $('#trSM');
-
-                $sdOptions.find('option').remove();
-                $trSM.hide();
-
-                if (result["SD"] !== undefined && result["SD"].length > 0) {
-                    result["SD"].forEach(function (x) {
-                        $sdOptions.append("<option value='" + x['empno'] + "'>" + x['empnamec'] + "</option>");
-                    });
-                    $trSM.show();
-                }
-            },
-            error: function () {
-                alert('error');
-            }
-        });
-    }
 
     function quitTypeChange(value) {
         var $stopBlock = $('#<%= stopBlock.ClientID %>');

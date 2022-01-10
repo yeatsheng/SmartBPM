@@ -9,7 +9,7 @@
                 <tr>
                     <td bgcolor="#f1f1f1" align="center" style="height: 24px; width: 9%;">
                         <span style="color: Blue;">
-                            <aspxform:XCheckBox runat="server" ID="chkIsPassedTo" Text="<%# ((UceFormHandlerModel)Container.DataItem).Text %>" XDataBind="<%# ((UceFormHandlerModel)Container.DataItem).XDataBind %>" Visible="<%# !((UceFormHandlerModel)Container.DataItem).NoCheckBox %>" Enabled="false"/>
+                            <aspxform:XCheckBox runat="server" ID="chkIsPassedTo" Text="<%# ((UceFormHandlerModel)Container.DataItem).Text %>" XDataBind="<%# ((UceFormHandlerModel)Container.DataItem).XDataBind %>" Visible="<%# !((UceFormHandlerModel)Container.DataItem).NoCheckBox %>" Enabled="false" />
                             <asp:Label runat="server" ID="lblIsPassedTo" Visible="<%# ((UceFormHandlerModel)Container.DataItem).NoCheckBox %>"><%# ((UceFormHandlerModel)Container.DataItem).Text %></asp:Label>
                         </span>
                     </td>
@@ -21,12 +21,15 @@
                 <tr id="<%# ((UceFormHandlerModel)Container.DataItem).TrId %>">
                     <td bgcolor="#FFFFFF"></td>
                     <td colspan="3" bgcolor="#FFFFFF" style="text-align: left;">
-                        <table cellspacing="0" cellpadding="0" dynamicarea="0,1" class="s9lh14ls1" style="width:100%;" disabledfunction="Insertup;Insertdown;Newrowcopy;copy;Paste;delete;">
-                            <asp:Repeater ID="rpChild" runat="server">
+                        <table cellspacing="0" cellpadding="0" dynamicarea="0,1" class="s9lh14ls1" style="width: 100%;" disabledfunction="Insertup;Insertdown;Newrowcopy;copy;Paste;delete;">
+                            <tr style="display: none;">
+                                <td></td>
+                            </tr>
+                            <asp:Repeater ID="rpChild" runat="server" OnItemDataBound="rpChild_ItemDataBound">
                                 <ItemTemplate>
                                     <tr>
                                         <td>
-                                            <uc3:ucDynamicControls ID="dyCtl" runat="server" ChkAccess="<%# ChkAccess %>" VisibleType="<%# VisibleType %>" model="<%# ((UcDynamicControlModel)Container.DataItem) %>" />
+                                            <uc3:ucDynamicControls ID="dyCtl" runat="server" ChkAccess="<%# ChkAccess %>" VisibleType="<%# VisibleType %>" />
                                         </td>
                                     </tr>
                                 </ItemTemplate>

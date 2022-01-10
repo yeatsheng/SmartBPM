@@ -6,6 +6,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
     private const string BindTable = "APP_EFORM_COMMON";
 
     public string FormName { get; set; }
+    public string CoCode { get; set; }
 
     public YZSoft_forms_CommonUILibrary_UceFormHeader()
     {
@@ -14,6 +15,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
     protected void Page_Load(object sender, EventArgs e)
     {
         var cocode = _tamSrv.LoginUser.CoCode ?? "A";
+        if (!string.IsNullOrEmpty(CoCode)) cocode = CoCode;
 
         lblFolio.Text = FormName;
         hidFolio.Text = FormName;

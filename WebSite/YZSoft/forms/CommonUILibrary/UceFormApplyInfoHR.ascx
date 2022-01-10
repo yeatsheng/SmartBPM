@@ -105,7 +105,7 @@
         }
 
         var hidApplyDate = $('#<%= hidApplyDate.ClientID %> input');
-        var lblApplyDate = $('#<%= lblApplyDate.ClientID %>');
-        lblApplyDate.html(hidApplyDate.val().substring(0, 10).replace(/[-]/gm, '/'));
+        <%--var lblApplyDate = $('#<%= lblApplyDate.ClientID %>');
+        lblApplyDate.html(hidApplyDate.val().substring(0, 10).replace(/[-]/gm, '/'));--%>
     });
 </script>

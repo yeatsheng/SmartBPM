@@ -32,7 +32,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     {
         BindingControl();
         InitControlData();
-        //Page.ClientScript.RegisterClientScriptInclude("uceFormApplyInfoHR", "../scripts/eform/applyInfoHR.js");
     }
 
     private void BindingControl()
@@ -54,6 +53,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     {
         var userInfo = LoginUser;
         var applyDate = DateTime.Now;
+        lblApplyEmpNo.Text = userInfo.UserID;
+        lblApplyEmpName.Text = userInfo.UserName;
+        lblApplyDate.Text = applyDate.FormatString();
+        hidApplyDate.Text = applyDate.ToString();
         hidApplyDeptNO.Text = userInfo.UserDeptNo;
         lblApplyDeptName.Text = userInfo.UserDeptName;
         lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
@@ -96,6 +99,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         }
 
         ddlPriority.Enabled = !ReadOnly;
-        
+
     }
 }

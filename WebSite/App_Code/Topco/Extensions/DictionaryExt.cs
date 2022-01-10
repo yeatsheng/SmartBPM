@@ -37,7 +37,7 @@ public static class DictionaryExt
     /// <returns></returns>
     public static V Get<K, V>(this Dictionary<K, V> target, K key, V defValue)
     {
-        if (target.ContainsKey(key)) return target[key];
+        if (target != null && target.ContainsKey(key)) return target[key];
 
         return defValue;
     }

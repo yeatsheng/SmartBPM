@@ -7,27 +7,31 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using XFormDesigner.Framework.Web.UI;
 
-public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : BaseUserControl
+public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : System.Web.UI.UserControl
 {
-    private const string BindDB = "TOPCO_BPM";
-    private const string BindTable = "FRM141_D1";
     private Literal BRControl { get { return new Literal { Text = "<br/>&nbsp;&nbsp;&nbsp;&nbsp;" }; } }
-    public UcDynamicControlModel model { get; set; }
+    public UcDynamicControlModel Model { get; set; }
     public string CoCode { get; set; }
     public bool ChkAccess { get; set; }
     public DynamicControlVisibleType VisibleType { get; set; }
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        var chk = new XCheckBox();
-        chk.ID = string.Format("{0}_CheckBox_0", model.ItemID.Value);
-        chk.Text = model.ItemName;
-        chk.XDataBind = chk.GetBPMBindingString(BindDB, BindTable, "ItemResult");
-        chk.Checked = model.ItemResult.HasValue ? model.ItemResult.Value : false;
+        
+    }
+
+    public void Bind()
+    {
+        if (Model == null) return;
+
+        var chk = new CheckBox();
+        chk.ID = string.Format("{0}_CheckBox_0", Model.ItemID.Value);
+        chk.Text = Model.ItemName;
+        chk.Checked = Model.ItemResult.HasValue ? Model.ItemResult.Value : false;
         chk.Enabled = false;
         Panel.Controls.Add(chk);
 
-        var itemTypes = model.ItemType.ToUpper().Split(',');
+        var itemTypes = Model.ItemType.ToUpper().Split(',');
         foreach (var item in itemTypes)
         {
             if (item.StartsWith("LABEL"))
@@ -60,20 +64,18 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
 
     private void AddLabel()
     {
-        var labelCount = Convert.ToInt32(model.LabelCount);
+        var labelCount = Convert.ToInt32(Model.LabelCount);
 
         #region LabelCount
-        var hf = new XTextBox();
-        hf.HiddenInput = true;
-        hf.Text = model.LabelCount.ToString();
-        hf.XDataBind = hf.GetBPMBindingString(BindDB, BindTable, "LabelCount");
+        var hf = new HiddenField();
+        hf.Value = Model.LabelCount.ToString();
         Panel.Controls.Add(hf);
         #endregion
 
         for (int i = 1; i <= labelCount; i++)
         {
             var descColName = string.Format("Label{0}Desc", i);
-            var desc = Convert.ToString(model.GetType().GetProperty(descColName).GetValue(model, null));
+            var desc = Convert.ToString(Model.GetType().GetProperty(descColName).GetValue(Model, null));
             var labelInfo = GetControlInfo(desc);
 
             if (!string.IsNullOrEmpty(labelInfo.LeftOutStr))
@@ -84,19 +86,17 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
             }
 
             #region Label{0}Desc
-            var labelDesc = new XLabel();
+            var labelDesc = new Label();
             labelDesc.ID = string.Format("{0}_{1}", descColName, i);
             labelDesc.Text = desc;
-            labelDesc.XDataBind = labelDesc.GetBPMBindingString(BindDB, BindTable, descColName);
             labelDesc.Text += string.IsNullOrEmpty(labelDesc.Text) ? string.Empty : ":";
             Panel.Controls.Add(labelDesc);
             #endregion
 
             #region Label{0}Value
-            var labelValue = new XLabel();
+            var labelValue = new Label();
             var valueColName = string.Format("Label{0}Value", i);
             labelValue.ID = string.Format("{0}_{1}", valueColName, i);
-            labelValue.XDataBind = labelValue.GetBPMBindingString(BindDB, BindTable, valueColName);
             Panel.Controls.Add(labelValue);
             #endregion
 
@@ -116,39 +116,35 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
         var countName = string.Format("SingleSelectCount{0}", suffix);
         var descName = string.Format("SingleSelectDesc{0}", suffix);
         var valueName = string.Format("SelectValue{0}", suffix);
-        var count = Convert.ToInt32(model.GetType().GetProperty(countName).GetValue(model, null));
-        var desc = Convert.ToString(model.GetType().GetProperty(descName).GetValue(model, null));
-        var value = Convert.ToInt32(model.GetType().GetProperty(valueName).GetValue(model, null));
+        var count = Convert.ToInt32(Model.GetType().GetProperty(countName).GetValue(Model, null));
+        var desc = Convert.ToString(Model.GetType().GetProperty(descName).GetValue(Model, null));
+        var value = Convert.ToInt32(Model.GetType().GetProperty(valueName).GetValue(Model, null));
 
         #region SingleSelectCount{0}
-        var hfCount = new XTextBox();
-        hfCount.HiddenInput = true;
-        hfCount.Text = count.ToString();
-        hfCount.XDataBind = hfCount.GetBPMBindingString(BindDB, BindTable, countName);
+        var hfCount = new HiddenField();
+        hfCount.Value = count.ToString();
         #endregion
 
         #region SingleSelectDesc{0}
         if (count > 0 && !string.IsNullOrEmpty(desc))
         {
-            var label = new XLabel();
+            var label = new Label();
             label.Text = desc;
-            label.XDataBind = label.GetBPMBindingString(BindDB, BindTable, descName);
             Panel.Controls.Add(label);
         }
         #endregion
 
         #region SelectValue{0}
-        var rbl = new XRadioButtonList();
+        var rbl = new RadioButtonList();
         rbl.RepeatDirection = RepeatDirection.Horizontal;
         rbl.CssClass = "s9lh14ls1";
-        rbl.XDataBind = rbl.GetBPMBindingString(BindDB, BindTable, valueName);
         rbl.Enabled = false;
         #endregion
 
         for (int i = 0; i < count; i++)
         {
             var textName = string.Format("SingleSelect{0}Desc{1}", (i + 1), suffix);
-            var text = Convert.ToString(model.GetType().GetProperty(textName).GetValue(model, null));
+            var text = Convert.ToString(Model.GetType().GetProperty(textName).GetValue(Model, null));
             rbl.Items.Add(new ListItem
             {
                 Text = text,
@@ -157,10 +153,8 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
             });
 
             #region SingleSelect{0}Desc{1}{0}
-            var hfDesc = new XTextBox();
-            hfDesc.HiddenInput = true;
-            hfDesc.Text = text;
-            hfDesc.XDataBind = hfDesc.GetBPMBindingString(BindDB, BindTable, textName);
+            var hfDesc = new HiddenField();
+            hfDesc.Value = text;
             #endregion
         }
 
@@ -172,13 +166,11 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
         if (!string.IsNullOrEmpty(suffix)) suffix = "_" + suffix;
 
         var countName = string.Format("InputCount{0}", suffix);
-        var count = Convert.ToInt32(model.GetType().GetProperty(countName).GetValue(model, null));
+        var count = Convert.ToInt32(Model.GetType().GetProperty(countName).GetValue(Model, null));
 
         #region InputCount{0}
-        var hfCount = new XTextBox();
-        hfCount.HiddenInput = true;
-        hfCount.Text = count.ToString();
-        hfCount.XDataBind = hfCount.GetBPMBindingString(BindDB, BindTable, countName);
+        var hfCount = new HiddenField();
+        hfCount.Value = count.ToString();
         Panel.Controls.Add(hfCount);
         #endregion
 
@@ -187,32 +179,27 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
             var sizeName = string.Format("Input{0}Size{1}", (i + 1), suffix);
             var descName = string.Format("Input{0}Desc{1}", (i + 1), suffix);
             var valueName = string.Format("Input{0}Value{1}", (i + 1), suffix);
-            var desc = Convert.ToString(model.GetType().GetProperty(descName).GetValue(model, null));
-            var size = Convert.ToString(model.GetType().GetProperty(sizeName).GetValue(model, null));
+            var desc = Convert.ToString(Model.GetType().GetProperty(descName).GetValue(Model, null));
+            var size = Convert.ToString(Model.GetType().GetProperty(sizeName).GetValue(Model, null));
             var tbInfo = GetControlInfo(desc);
 
             #region Input{0}Size{1}
-            var hfSize = new XTextBox();
-            hfSize.HiddenInput = true;
-            hfSize.Text = size;
-            hfSize.XDataBind = hfSize.GetBPMBindingString(BindDB, BindTable, sizeName);
+            var hfSize = new HiddenField();
+            hfSize.Value = size;
             Panel.Controls.Add(hfSize);
             #endregion
 
             #region Input{0}Desc{1}
-            var hfDesc = new XTextBox();
-            hfDesc.HiddenInput = true;
-            hfDesc.Text = desc;
-            hfDesc.XDataBind = hfDesc.GetBPMBindingString(BindDB, BindTable, descName);
+            var hfDesc = new HiddenField();
+            hfDesc.Value = desc;
             Panel.Controls.Add(hfDesc);
             #endregion
 
             #region Input{0}Value{1}
-            var tb = new XTextBox();
-            tb.ID = string.Format("{0}_TextBox{1}_{2}", model.ItemID.Value, suffix, i);
+            var tb = new TextBox();
+            tb.ID = string.Format("{0}_TextBox{1}_{2}", Model.ItemID.Value, suffix, i);
             tb.Enabled = false;
             tb.TextMode = TextBoxMode.SingleLine;
-            tb.XDataBind = tb.GetBPMBindingString(BindDB, BindTable, valueName);
             #endregion
 
             switch (size)
@@ -241,7 +228,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
                 Panel.Controls.Add(dp);
             }
 
-            var lblDesc = new XLabel();
+            var lblDesc = new Label();
             lblDesc.Text = tbInfo.Title == "~" ? tbInfo.Title : tbInfo.Title + ":";
 
             if (tbInfo.NewLine) Panel.Controls.Add(BRControl);
@@ -253,25 +240,22 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
     private void AddUserControl()
     {
         #region UserControlCount
-        var hfCount = new XTextBox();
-        hfCount.HiddenInput = true;
-        hfCount.Text = model.UserControlCount.ToString();
-        hfCount.XDataBind = hfCount.GetBPMBindingString(BindDB, BindTable, "UserControlCount");
+        var hfCount = new HiddenField();
+        hfCount.Value = Model.UserControlCount.ToString();
         Panel.Controls.Add(hfCount);
         #endregion
 
-        for (int i = 1; i <= model.UserControlCount; i++)
+        for (int i = 1; i <= Model.UserControlCount; i++)
         {
 
             var descName = string.Format("UserControl{0}Desc", i);
-            var desc = Convert.ToString(model.GetType().GetProperty(descName).GetValue(model, null));
+            var desc = Convert.ToString(Model.GetType().GetProperty(descName).GetValue(Model, null));
             var info = GetControlInfo(desc);
 
             if (info.NewLine) Panel.Controls.Add(BRControl);
 
             #region UserControl{0}Desc
-            var lbl = new XLabel();
-            lbl.XDataBind = lbl.GetBPMBindingString(BindDB, BindTable, descName);
+            var lbl = new Label();
             lbl.ID = "lblTitle_" + i;
             lbl.Text = info.Title + ":";
             Panel.Controls.Add(lbl);
@@ -279,11 +263,9 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
 
             #region UserControl{0}Type
             var typeName = string.Format("UserControl{0}Type", i);
-            var type = Convert.ToString(model.GetType().GetProperty(typeName).GetValue(model, null));
-            var hfType = new XTextBox();
-            hfType.HiddenInput = true;
-            hfType.Text = type;
-            hfType.XDataBind = hfType.GetBPMBindingString(BindDB, BindTable, typeName);
+            var type = Convert.ToString(Model.GetType().GetProperty(typeName).GetValue(Model, null));
+            var hfType = new HiddenField();
+            hfType.Value = type;
             Panel.Controls.Add(hfType);
             #endregion
 
@@ -293,9 +275,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
                 var uc = LoadControl("../UcSelectEmp.ascx") as YZSoft_forms_CommonUILibrary_UcSelectEmp;
                 var valueName = string.Format("UserControl{0}Value", i);
                 var textName = string.Format("UserControl{0}Text", i);
-                uc.ID = string.Format("{0}_ucSelectEmp_Frm141_{1}", model.ItemID, i);
-                uc.XDataBindText = lbl.GetBPMBindingString(BindDB, BindTable, textName);
-                uc.XDataBindValue = lbl.GetBPMBindingString(BindDB, BindTable, valueName);
+                uc.ID = string.Format("{0}_ucSelectEmp_Frm141_{1}", Model.ItemID, i);
                 Panel.Controls.Add(uc);
             }
             #endregion
@@ -303,28 +283,24 @@ public partial class YZSoft_forms_CommonUILibrary_eform141_UcDynamicControls : B
     }
     private void AddLink()
     {
-        var isDetaulLink = !string.IsNullOrEmpty(model.DetailLinkUrl);
-        var link = new XHyperLink();
+        var isDetaulLink = !string.IsNullOrEmpty(Model.DetailLinkUrl);
+        var link = new HyperLink();
         link.ID = isDetaulLink ? "DetailLink" : "UpdateLink";
-        link.Text = isDetaulLink ? model.DetailLinkDesc : model.UpdateLinkDesc;
+        link.Text = isDetaulLink ? Model.DetailLinkDesc : Model.UpdateLinkDesc;
         link.Style.Add("color", "blue");
         Panel.Controls.Add(link);
 
         #region Link Desc
-        var hfDesc = new XTextBox();
+        var hfDesc = new HiddenField();
         var descName = isDetaulLink ? "DetailLinkDesc" : "UpdateLinkDesc";
-        hfDesc.HiddenInput = true;
-        hfDesc.Text = link.Text;
-        hfDesc.XDataBind = hfDesc.GetBPMBindingString(BindDB, BindTable, descName);
+        hfDesc.Value = link.Text;
         Panel.Controls.Add(hfDesc);
         #endregion
 
         #region Link URL
-        var hfURL = new XTextBox();
+        var hfURL = new HiddenField();
         var urlName = isDetaulLink ? "DetailLinkUrl" : "UpdateLinkUrl";
-        hfURL.HiddenInput = true;
-        hfURL.Text = isDetaulLink ? model.DetailLinkUrl : model.UpdateLinkUrl;
-        hfURL.XDataBind = hfURL.GetBPMBindingString(BindDB, BindTable, urlName);
+        hfURL.Value = isDetaulLink ? Model.DetailLinkUrl : Model.UpdateLinkUrl;
         Panel.Controls.Add(hfURL);
         #endregion
     }
