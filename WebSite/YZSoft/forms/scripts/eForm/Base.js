@@ -4,6 +4,7 @@ var FnsBeforeSubmit = [];
 var FnsSubmit = [];
 var FnsAfterSubmit = [];
 var FnsBeforeSave = [];
+var FnsAfterSaveDraft = [];
 
 //取得BPM表單工具列物件
 function GetOwnerCt() {
@@ -70,6 +71,11 @@ agent.on({
     beforeSave: function (event) {
         FnsBeforeSave.forEach(function (f) {
             f(event);
+        });
+    },
+    afterSaveDraft: function (params, success, fail) {
+        FnsAfterSaveDraft.forEach(function (f) {
+            f(params, success, fail);
         });
     }
 });
