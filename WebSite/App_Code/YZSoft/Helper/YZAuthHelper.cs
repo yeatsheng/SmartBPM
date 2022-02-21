@@ -11,6 +11,7 @@ using System.Web.Configuration;
 using Newtonsoft.Json.Linq;
 using BPM;
 using BPM.Client;
+using System.Linq;
 
 public class YZAuthHelper
 {
@@ -23,7 +24,7 @@ public class YZAuthHelper
             //網站維護模式
             if (String.Compare(System.Web.Configuration.WebConfigurationManager.AppSettings["ShowMaintenancePage"], "true", true) == 0)
                 return false;
-            
+
             HttpContext context = HttpContext.Current;
 
             //1.與第三方系統集成驗證檢測（應在檢測通過後，設置認證Cookie）

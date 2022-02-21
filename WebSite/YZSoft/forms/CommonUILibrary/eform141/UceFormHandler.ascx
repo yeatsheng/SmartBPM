@@ -9,7 +9,7 @@
                 <tr>
                     <td bgcolor="#f1f1f1" align="center" style="height: 24px; width: 9%;">
                         <span style="color: Blue;">
-                            <aspxform:XCheckBox runat="server" ID="chkIsPassedTo" Text="<%# ((UceFormHandlerModel)Container.DataItem).Text %>" XDataBind="<%# ((UceFormHandlerModel)Container.DataItem).XDataBind %>" Visible="<%# !((UceFormHandlerModel)Container.DataItem).NoCheckBox %>" Enabled="false" />
+                            <aspxform:XCheckBox runat="server" ID="chkIsPassedTo" Text="<%# ((UceFormHandlerModel)Container.DataItem).Text %>" XDataBind="<%# ((UceFormHandlerModel)Container.DataItem).XDataBind %>" Visible="<%# !((UceFormHandlerModel)Container.DataItem).NoCheckBox %>" Checked="true" />
                             <asp:Label runat="server" ID="lblIsPassedTo" Visible="<%# ((UceFormHandlerModel)Container.DataItem).NoCheckBox %>"><%# ((UceFormHandlerModel)Container.DataItem).Text %></asp:Label>
                         </span>
                     </td>

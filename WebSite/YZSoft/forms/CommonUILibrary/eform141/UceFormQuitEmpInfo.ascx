@@ -24,7 +24,7 @@
         </td>
         <td bgcolor="#FFFFFF" width="35%" style="height: 23px">
             <aspxform:XLabel runat="server" ID="lblQuitDeptName"></aspxform:XLabel>
-            <aspxform:XTextBox runat="server" ID="hidQuitDeptNo" HiddenInput="true"></aspxform:XTextBox>
+            <aspxform:XTextBox runat="server" ID="hidQuitDeptNo"></aspxform:XTextBox>
         </td>
     </tr>
     <tr>
