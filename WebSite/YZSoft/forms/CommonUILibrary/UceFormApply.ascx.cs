@@ -10,34 +10,23 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     protected void Page_Load(object sender, EventArgs e)
     {
         chkReminds.Text = PageLangs.Get("EForm_FormApply_Msg_1", "表單歸檔後，請通知我。");
-    }
 
-    /// <summary>
-    /// 送審按鈕點擊JS事件
-    /// </summary>
-    public string SendClientClick
-    {
-        get
+        var imgSuffix = string.Empty;
+        switch (LoginUser.Language)
         {
-            return ibtnSend.OnClientClick;
+            case "zh_CN":
+                imgSuffix = "_CN";
+                break;
+            case "en_US":
+                imgSuffix = "_US";
+                break;
         }
-        set
-        {
-            ibtnSend.OnClientClick = value;
-        }
-    }
-    /// <summary>
-    /// 暫存按鈕點擊JS事件
-    /// </summary>
-    public string TempClientClick
-    {
-        get
-        {
-            return ibtnSaveAsTemp.OnClientClick;
-        }
-        set
-        {
-            ibtnSaveAsTemp.OnClientClick = value;
-        }
+
+        Custom_Approve_XButton.ImageUrl = string.Format("../images/eform/form_icon_send{0}.gif", imgSuffix);
+        Custom_Understand_XButton.ImageUrl = string.Format("../images/eform/form_icon_agree3{0}.gif", imgSuffix);
+        Custom_ReportTo_XButton.ImageUrl = string.Format("../images/eform/form_icon_mboupto{0}.gif", imgSuffix);
+        Custom_RecedeBack_XButton.ImageUrl = string.Format("../images/eform/form_icon_reject{0}.gif", imgSuffix);
+        Custom_PostSaveDraft_XButton.ImageUrl = string.Format("../images/eform/form_icon_temp{0}.gif", imgSuffix);
+        ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back.gif", imgSuffix); ;
     }
 }

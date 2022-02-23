@@ -156,6 +156,7 @@ Ext.define('YZSoft.bpm.form.Read', {
 
         me.toolbar = Ext.create('Ext.toolbar.Toolbar', {
             cls: ['yz-tbar-module', 'yz-tbar-bpmform', 'yz-tbar-bpmform-loading'],
+            hidden: true, //隱藏上排工具列
             items: [me.btnInform, me.btnInviteIndicate, '|', me.btnTrace, '|', me.btnMore, '->', me.btnRemind, me.btnPrint, '|', me.btnRefresh]
         });
 

@@ -21,7 +21,7 @@ YZSoft.XForm.xtypeNames = {
 YZSoft.XForm.DSType = {
     Table: 1,
     Procedure: 2,
-    ESB:3
+    ESB: 3
 };
 
 YZSoft.XForm.NodeType = {
@@ -692,7 +692,7 @@ Ext.define('YZSoft.XForm.Agent', {
                     }
 
                     var tpath = ettag.getPath();
-                    me.createAffect({ prop: 'map', path: elPath, elType: elType, vr: vr }, { prop: 'value', path: tpath, elType: ettag, ext: { selType: elType} }, nof);
+                    me.createAffect({ prop: 'map', path: elPath, elType: elType, vr: vr }, { prop: 'value', path: tpath, elType: ettag, ext: { selType: elType } }, nof);
 
                     if (elType.filterNoAffect) {
                         elType.MaptoGrids = elType.MaptoGrids || [];
@@ -1139,7 +1139,7 @@ Ext.define('YZSoft.XForm.Agent', {
         //var timebegin1 = (new Date()).getTime();
         var me = this;
 
-        for (var cidx = 0; cidx < ups.length; ) {
+        for (var cidx = 0; cidx < ups.length;) {
             var u = ups[cidx++]; //shift IE上效率很低
             if (!u.xel.dom)
                 continue;
@@ -1630,7 +1630,7 @@ Ext.define('YZSoft.XForm.Agent', {
                 et = xel.getEleType(),
                 af = et.affectFrom || {},
                 vflag = false,
-                elups = [{ xel: xel, src: 'none', tag: 'value'}];
+                elups = [{ xel: xel, src: 'none', tag: 'value' }];
 
             if (et.HiddenExpress)
                 elups.push({ xel: xel, src: 'value', tag: 'hide' });
@@ -1913,6 +1913,9 @@ Ext.define('YZSoft.XForm.Agent', {
         dinfos.push('Total:' + tts + ms);
         dinfos.push('Load Data:' + lds + ms);
         dinfos.push('JS:' + (tts - lds) + ms);
+
+        // 崇越 表單客製按鈕初始化
+        YZSoft.TOPCO.Custom_init();
 
         //YZSoft.Error.ShowResponseError('Message','Form Load Time:',dinfos.join('<br/>'));
         //window.status = 'Total:' + tts + '毫秒；' + 'Load Data:' + lds + '毫秒；'+ 'JS:' + (tts-lds) + ms;
@@ -3062,3 +3065,270 @@ if (window.addEventListener)
     window.addEventListener('message', function (e) { agent.onmessage(e) }, false);
 else if (window.attachEvent)
     window.attachEvent('onmessage', function (e) { agent.onmessage(e) });
+
+
+// S 崇越 客製表單按鈕
+// 崇越客製
+YZSoft.TOPCO = YZSoft.TOPCO || {};
+YZSoft.TOPCO.PREFIX = "";
+// 初始化是否完成
+YZSoft.TOPCO.Custom_initComplete = false;
+YZSoft.TOPCO.Custom_init = function () {
+
+    var namePrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "$";
+    var idPrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "_";
+
+    //// 代申請(按鈕)
+    YZSoft.TOPCO.Custom_Delegation_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Delegation_XButton');
+    // 簽核(按鈕)
+    YZSoft.TOPCO.Custom_Approve_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Approve_XButton');
+    // 流程線清單(選單)
+    YZSoft.TOPCO.Custom_PostButtonList_XDropDownList = YZSoft.TOPCO.getElementById(idPrefix + 'Custom_PostButtonList_XDropDownList');
+    // 開單時儲存草稿(按鈕)
+    YZSoft.TOPCO.Custom_PostSaveDraft_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_PostSaveDraft_XButton');
+    // 存檔(按鈕)
+    YZSoft.TOPCO.Custom_Save_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Save_XButton');
+    // 退回某節點(按鈕)
+    YZSoft.TOPCO.Custom_RecedeBack_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_RecedeBack_XButton');
+    // 列印(按鈕)
+    YZSoft.TOPCO.Custom_Print_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Print_XButton');
+    // 意見欄(按鈕)
+    YZSoft.TOPCO.Custom_Comments_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Comments_XButton');
+    // 撤回(按鈕)
+    YZSoft.TOPCO.Custom_Pickback_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Pickback_XButton');
+    // 瞭解(按鈕)
+    YZSoft.TOPCO.Custom_Understand_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Understand_XButton');
+    // 上呈(按鈕)
+    YZSoft.TOPCO.Custom_ReportTo_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_ReportTo_XButton');
+
+    // 隱藏所有控件
+    if (YZSoft.TOPCO.Custom_Delegation_XButton !== undefined) YZSoft.TOPCO.Custom_Delegation_XButton.style.display = 'none';
+    //if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.style.display = 'none';
+    //if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.style.display = 'none';
+    //if (YZSoft.TOPCO.Custom_PostSaveDraft_XButton !== undefined) YZSoft.TOPCO.Custom_PostSaveDraft_XButton.style.display = 'none';
+    if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = 'none';
+    if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = 'none';
+    if (YZSoft.TOPCO.Custom_Save_XButton !== undefined) YZSoft.TOPCO.Custom_Save_XButton.style.display = 'none';
+    //if (YZSoft.TOPCO.Custom_RecedeBack_XButton !== undefined) YZSoft.TOPCO.Custom_RecedeBack_XButton.style.display = 'none';
+    if (YZSoft.TOPCO.Custom_Pickback_XButton !== undefined) YZSoft.TOPCO.Custom_Pickback_XButton.style.display = 'none';
+
+    // 表單參數    
+    YZSoft.TOPCO.params = window.frameElement.containerPanel.config.params;
+
+    // 流程線清單初始化
+    YZSoft.TOPCO.PostButtonList_init(YZSoft.TOPCO.Custom_PostButtonList_XDropDownList);
+
+    // 開單時儲存草稿按鈕初始名稱
+    if (YZSoft.TOPCO.params.did && YZSoft.TOPCO.Custom_PostSaveDraft_XButton !== undefined)
+        YZSoft.TOPCO.Custom_PostSaveDraft_XButton.value = '更新草稿';
+    else
+        YZSoft.TOPCO.Custom_PostSaveDraft_XButton.value = '存為草稿';
+
+    // 依模式顯示按鈕
+    if (YZSoft.TOPCO.params.pid) {
+        // 簽核模式
+        if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.classList.remove('hidden');
+        if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('hidden');
+        if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = '';
+        if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = '';
+        if (YZSoft.TOPCO.Custom_Save_XButton !== undefined) YZSoft.TOPCO.Custom_Save_XButton.style.display = '';
+        if (YZSoft.TOPCO.Custom_RecedeRestart_XButton !== undefined) YZSoft.TOPCO.Custom_RecedeRestart_XButton.style.display = '';
+        if (YZSoft.TOPCO.Custom_RecedeBack_XButton !== undefined
+            && (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled || !window.frameElement.containerPanel.ownerCt.ownerCt.btnRecedeRestart.disabled)) YZSoft.TOPCO.Custom_RecedeBack_XButton.classList.remove('hidden');
+    }
+    else if (YZSoft.TOPCO.params.tid) {
+        // 閱讀模式
+        if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = '';
+        if (YZSoft.TOPCO.Custom_Pickback_XButton !== undefined) YZSoft.TOPCO.Custom_Pickback_XButton.style.display = '';
+
+        // 停用控件
+        if (window.frameElement.containerPanel.ownerCt.ownerCt.menuPickback.disabled && YZSoft.TOPCO.Custom_Pickback_XButton !== undefined)
+            YZSoft.TOPCO.Custom_Pickback_XButton.disabled = true;
+    }
+    else if (YZSoft.TOPCO.params.pn) {
+        // 起單模式
+        if (YZSoft.TOPCO.Custom_Delegation_XButton !== undefined) YZSoft.TOPCO.Custom_Delegation_XButton.style.display = '';
+        if (YZSoft.TOPCO.Custom_PostSaveDraft_XButton !== undefined) YZSoft.TOPCO.Custom_PostSaveDraft_XButton.classList.remove('hidden');
+        if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.classList.remove('hidden');
+        if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('hidden');
+        if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = '';
+        if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = '';
+    }
+
+    if (YZSoft.TOPCO.Custom_Approve_XButton.alt != '') YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.add('hidden');
+
+    YZSoft.TOPCO.Custom_initComplete = true;
+}
+
+// 取得元素用Name
+YZSoft.TOPCO.getElementsByName = function (eleName) {
+    if (document.getElementsByName(eleName)[0] != undefined)
+        return document.getElementsByName(eleName)[0];
+}
+
+// 取得元素用Id
+YZSoft.TOPCO.getElementById = function (eleName) {
+    if (document.getElementById(eleName) != undefined)
+        return document.getElementById(eleName);
+}
+
+// 取得開單時儲存草稿
+YZSoft.TOPCO.getPostSaveDraftButton = function () {
+
+    var PostSaveDraftButton;
+    Ext.each(window.frameElement.containerPanel.ownerCt.ownerCt.toolbar.items.items, function (btn, index, countriesItSelf) {
+        if (btn.config.glyph == 60168 || btn.config.glyph == 58902) {
+            PostSaveDraftButton = btn;
+            return false;;
+        }
+    });
+    return PostSaveDraftButton;
+}
+
+// 流程線清單初始值設定
+YZSoft.TOPCO.PostButtonList_init = function (Custom_PostButtonList_XDropDownList) {
+
+    if (Custom_PostButtonList_XDropDownList == undefined)
+        return;
+
+    agent.tryGetChechedEle(Custom_PostButtonList_XDropDownList).clearOptions();
+    var count = 0;
+    var tempIndex = -1;
+    Ext.each(window.frameElement.containerPanel.ownerCt.ownerCt.optButtons, function (btn, index, countriesItSelf) {
+        if (btn.link) {
+            if (typeof btn.link == 'object') {
+                var btnName = btn.link.DisplayString;
+
+                if (btnName == '瞭解' && YZSoft.TOPCO.Custom_Understand_XButton != undefined) {
+                    YZSoft.TOPCO.Custom_Understand_XButton.alt = index;
+                    YZSoft.TOPCO.Custom_Understand_XButton.classList.remove('hidden');
+                    return;
+                }
+
+                if (btnName == '上呈' && YZSoft.TOPCO.Custom_ReportTo_XButton != undefined) {
+                    YZSoft.TOPCO.Custom_ReportTo_XButton.alt = index;
+                    YZSoft.TOPCO.Custom_ReportTo_XButton.classList.remove('hidden');
+                    return;
+                }
+
+                var newOp = agent.tryGetChechedEle(Custom_PostButtonList_XDropDownList).createOption(btnName, index);
+                agent.tryGetChechedEle(Custom_PostButtonList_XDropDownList).addOption(newOp);
+
+                tempIndex = index;
+                count++;
+            }
+        }
+    });
+
+    if (count == 1) YZSoft.TOPCO.Custom_Approve_XButton.alt = tempIndex;
+}
+
+// 選擇代申請人員
+YZSoft.TOPCO.Custom_Delegation_dlg;
+// 初始申請人
+YZSoft.TOPCO.InitiatorPosition;
+// 代申請按鈕
+YZSoft.TOPCO.Custom_Delegation_Function = function (btn_ele) {
+
+    if (!YZSoft.TOPCO.Custom_initComplete) return;
+    if (window.frameElement.containerPanel.ownerCt.ownerCt.cmbInitiatorPosition == undefined) return;
+
+    if (!YZSoft.TOPCO.InitiatorPosition)
+        YZSoft.TOPCO.InitiatorPosition = window.frameElement.containerPanel.ownerCt.ownerCt.cmbInitiatorPosition.value;
+
+    if (!YZSoft.TOPCO.Custom_Delegation_dlg)
+        YZSoft.TOPCO.Custom_Delegation_dlg = Ext.create('YZSoft.bpm.src.dialogs.SelMemberDlg', {
+            closeAction: 'hide',
+            title: RS.$('All_DelegationPost_SelUser'),
+            fn: function (user) {
+                if (user != null) {
+                    btn_ele.value = '取消代申請\\' + user.Account;
+                    window.frameElement.containerPanel.ownerCt.ownerCt.cmbInitiatorPosition.value = user.MemberFullName;
+                } else {
+                    return;
+                }
+            }
+        });
+
+    if (btn_ele.value.indexOf('取消代申請') == 0) {
+        btn_ele.value = '選擇被代申請人';
+        window.frameElement.containerPanel.ownerCt.ownerCt.cmbInitiatorPosition.value = YZSoft.TOPCO.InitiatorPosition;
+    } else {
+        YZSoft.TOPCO.Custom_Delegation_dlg.show();
+    }
+
+}
+
+// 簽核按鈕
+YZSoft.TOPCO.Custom_Approve_Function = function (btn_ele) {
+
+    if (!YZSoft.TOPCO.Custom_initComplete) return;
+
+    // 流程線清單(選單)
+    var postBtnIndex = agent.tryGetChechedEle(YZSoft.TOPCO.Custom_PostButtonList_XDropDownList).getValue();
+    if (postBtnIndex == '') return;
+
+    window.frameElement.containerPanel.ownerCt.ownerCt.optButtons[postBtnIndex].click();
+
+}
+
+// 開單時儲存草稿按鈕
+YZSoft.TOPCO.Custom_PostSaveDraft_Function = function (btn_ele) {
+
+    if (!YZSoft.TOPCO.Custom_initComplete) return;
+
+    var btn = YZSoft.TOPCO.getPostSaveDraftButton();
+    if (btn) {
+        btn.click();
+        btn_ele.value = '更新草稿';
+    }
+}
+
+// 列印按鈕
+YZSoft.TOPCO.Custom_Print_Function = function (btn_ele) {
+
+    if (!YZSoft.TOPCO.Custom_initComplete) return;
+    window.frameElement.containerPanel.ownerCt.ownerCt.btnPrint.click();
+
+}
+
+// 意見欄按鈕
+YZSoft.TOPCO.Custom_Comments_Function = function (btn_ele) {
+
+    if (!YZSoft.TOPCO.Custom_initComplete) return;
+    window.frameElement.containerPanel.ownerCt.ownerCt.btnComments.click();
+
+}
+
+// 存檔按鈕
+YZSoft.TOPCO.Custom_Save_Function = function (btn_ele) {
+
+    if (!YZSoft.TOPCO.Custom_initComplete) return;
+    window.frameElement.containerPanel.ownerCt.ownerCt.btnSave.click();
+
+}
+
+// 退回申請人按鈕
+YZSoft.TOPCO.Custom_RecedeRestart_Function = function (btn_ele) {
+
+    if (!YZSoft.TOPCO.Custom_initComplete) return;
+    window.frameElement.containerPanel.ownerCt.ownerCt.btnRecedeRestart.click();
+
+}
+
+// 退回某節點按鈕
+YZSoft.TOPCO.Custom_RecedeBack_Function = function (btn_ele) {
+
+    if (!YZSoft.TOPCO.Custom_initComplete) return;
+    window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.handler();
+
+}
+
+// 撤回按鈕
+YZSoft.TOPCO.Custom_Pickback_Function = function (btn_ele) {
+
+    if (!YZSoft.TOPCO.Custom_initComplete) return;
+    window.frameElement.containerPanel.ownerCt.ownerCt.menuPickback.handler();
+
+}
+// E 崇越 客製表單按鈕

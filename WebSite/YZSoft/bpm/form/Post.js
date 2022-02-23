@@ -80,6 +80,7 @@ Ext.define('YZSoft.bpm.form.Post', {
         me.toolbar = Ext.create('Ext.toolbar.Toolbar', {
             //disabled: true 不能用disable後面enable時，所有控件都會亮
             cls: ['yz-tbar-module', 'yz-tbar-bpmform', 'yz-tbar-bpmform-loading'],
+            hidden: true, //隱藏上排工具列
             items: []
         });
 
