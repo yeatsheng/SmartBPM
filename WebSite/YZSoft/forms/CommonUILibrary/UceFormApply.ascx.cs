@@ -15,7 +15,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         switch (LoginUser.Language)
         {
             case "zh_CN":
-                imgSuffix = "_CN";
+                imgSuffix = "_CH";
                 break;
             case "en_US":
                 imgSuffix = "_US";
@@ -27,6 +27,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         Custom_ReportTo_XButton.ImageUrl = string.Format("../images/eform/form_icon_mboupto{0}.gif", imgSuffix);
         Custom_RecedeBack_XButton.ImageUrl = string.Format("../images/eform/form_icon_reject{0}.gif", imgSuffix);
         Custom_PostSaveDraft_XButton.ImageUrl = string.Format("../images/eform/form_icon_temp{0}.gif", imgSuffix);
-        ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back.gif", imgSuffix); ;
+        ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back{0}.gif", imgSuffix); ;
     }
 }

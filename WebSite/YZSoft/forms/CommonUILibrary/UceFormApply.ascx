@@ -66,11 +66,20 @@
     }
 
     Approve = function (btn_ele, ext) {
+
+        if (!YZSoft.TOPCO.Custom_initComplete) return false;
+
         var postBtnIndex = btn_ele.alt;
         if (postBtnIndex == '') {
             if (ext === true) postBtnIndex = agent.tryGetChechedEle(YZSoft.TOPCO.Custom_PostButtonList_XDropDownList).getValue();
             else return false;
         }
+
+        if (postBtnIndex == 'DirectSend') {
+            window.frameElement.containerPanel.ownerCt.ownerCt.btnDirectSend.click();
+            return false;
+        }
+
         window.frameElement.containerPanel.ownerCt.ownerCt.optButtons[postBtnIndex].click();
         return false;
     }

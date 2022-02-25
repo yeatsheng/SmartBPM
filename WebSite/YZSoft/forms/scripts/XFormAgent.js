@@ -3220,6 +3220,14 @@ YZSoft.TOPCO.PostButtonList_init = function (Custom_PostButtonList_XDropDownList
         }
     });
 
+    //增加直送選項
+    if (YZSoft.TOPCO.params.pid && window.frameElement.containerPanel.ownerCt.ownerCt.btnDirectSend) {
+        var btnName = window.frameElement.containerPanel.ownerCt.ownerCt.btnDirectSend.config.text;
+        var newOp = agent.tryGetChechedEle(Custom_PostButtonList_XDropDownList).createOption(btnName, 'DirectSend');
+        agent.tryGetChechedEle(Custom_PostButtonList_XDropDownList).addOption(newOp);
+        count++;
+    }
+
     if (count == 1) YZSoft.TOPCO.Custom_Approve_XButton.alt = tempIndex;
 }
 
