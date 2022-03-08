@@ -25,6 +25,8 @@
         // 讀取BPMException 或頂層Exception(最原始的Exception)
         Exception exp = Server.GetLastError();
 
+        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, "Application_Error");
+
         while (exp != null)
         {
             if (exp is BPMException)

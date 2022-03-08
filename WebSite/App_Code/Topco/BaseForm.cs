@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
 
 /// <summary>
@@ -14,6 +15,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly ITAMService _tamSrv;
     public readonly ICommonService _commSrv;
     public readonly IDbService _dbSrv;
+    public readonly ILogService _logSrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
 
@@ -41,6 +43,7 @@ public class BaseForm : System.Web.UI.Page
     {
         _tamSrv = new TAMService(Context);
         _dbSrv = new DbService();
+        _logSrv = new LogService();
     }
 
     private void SetLoginUser()
