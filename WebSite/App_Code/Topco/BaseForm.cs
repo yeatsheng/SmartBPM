@@ -39,11 +39,27 @@ public class BaseForm : System.Web.UI.Page
         }
         set { _pageLangs = value; }
     }
+    public string PageName
+    {
+        get
+        {
+            return this.GetType().Name.Replace("yzsoft_forms_xform_", "").Split('_').FirstOrDefault();
+        }
+    }
     public BaseForm()
     {
         _tamSrv = new TAMService(Context);
         _dbSrv = new DbService();
         _logSrv = new LogService();
+        _commSrv = new CommonService();
+
+        PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        {
+            ProjName = "BPM",
+            PageName = PageName,
+            Lang = LoginUser.Language,
+        });
+
     }
 
     private void SetLoginUser()
