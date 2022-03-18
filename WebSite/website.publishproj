@@ -42,17 +42,9 @@ Copyright (C) Microsoft Corporation. 著作權所有，並保留一切權利。
     </AssemblyAttributes>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Topco.DAL\Topco.DAL\Topco.DAL.csproj">
-      <Project>{FCB82135-3688-4844-978E-F0134E743F5E}</Project>
-      <Name>Topco.DAL</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\Topco.Utility\Topco.Utility\Topco.Utility.csproj">
       <Project>{4E8FD774-9247-46FE-8E47-8A1F3F331915}</Project>
       <Name>Topco.Utility</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Topco.WebUserControls\Topco.WebUserControls\Topco.WebUserControls.csproj">
-      <Project>{115BFBF1-0DF7-4332-A3B7-8D65C0C1190A}</Project>
-      <Name>Topco.WebUserControls</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(_WebPublishTargetsPath)\Web\Microsoft.WebSite.Publishing.targets" />  

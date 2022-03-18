@@ -1,1 +1,10 @@
 WebSite/.vs/
+Topco.Process/packages/
+Topco.Process/bin/
+Topco.Process/obj/
+Topco.Process/.vs/
+*.refresh
+WebSite/Bin/Topco.DAL.dll
+WebSite/Bin/Topco.Utility.dll
+WebSite/Bin/Topco.WebUserControls.dll
+WebSite/dll/XFormDesigner.Framework.dll
