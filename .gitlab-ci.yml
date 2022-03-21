@@ -1,0 +1,52 @@
+stages:
+  - publish
+  
+variables:
+  API_KEY: "e0ca35d5-7c63-44fc-9a47-3c17d3e6ebce"
+  PROJECT_NAME: "Topco.Utility"
+  NUGET_PATH: "C:\\Tools\\nuget.exe"
+  MSBUILD_PATH: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\MSBuild\\Current\\Bin\\msbuild.exe"
+  NUGET_SOURCE: "topco"
+
+dev publish:
+  before_script: 
+    - chcp 65001
+  stage: publish
+  only:
+    - /^dev.*$/
+  tags:
+    - bpm
+    - dev 
+    - web
+    - win
+  variables:
+    URL: "http://10.129.8.62:5010/v3/index.json"  
+  script:    
+    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)      
+    - '& "$env:NUGET_PATH" restore'
+    - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
+    - '&  cd "$env:PROJECT_NAME" '
+    - '& "$env:NUGET_PATH" pack "$env:PROJECT_NAME".csproj -Properties Configuration=Release -Build'
+    - '& "$env:NUGET_PATH" push *.nupkg "$env:API_KEY" -Source "$env:URL"'
+    
+prod publish:
+  before_script: 
+    - chcp 65001
+  stage: publish
+  only:
+    - tags
+  tags:
+    - bpm
+    - stage 
+    - web
+    - win
+  variables:
+    URL: "http://microservice.topco-global.com:5010/v3/index.json"  
+  when: manual
+  script:    
+    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
+    - '& "$env:NUGET_PATH" restore'
+    - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
+    - cd "$env:PROJECT_NAME"
+    - '& "$env:NUGET_PATH" pack "$env:PROJECT_NAME".csproj -Properties Configuration=Release -Build'
+    - dotnet nuget push *.nupkg -s $env:URL -k $env:API_KEY
