@@ -41,11 +41,5 @@ Copyright (C) Microsoft Corporation. 著作權所有，並保留一切權利。
       <Value>$(AssemblyVersion)</Value>
     </AssemblyAttributes>
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\Topco.Utility\Topco.Utility\Topco.Utility.csproj">
-      <Project>{4E8FD774-9247-46FE-8E47-8A1F3F331915}</Project>
-      <Name>Topco.Utility</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <Import Project="$(_WebPublishTargetsPath)\Web\Microsoft.WebSite.Publishing.targets" />  
+  <Import Project="$(_WebPublishTargetsPath)\Web\Microsoft.WebSite.Publishing.targets" />
 </Project>

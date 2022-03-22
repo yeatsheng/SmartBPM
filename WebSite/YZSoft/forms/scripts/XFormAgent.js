@@ -3121,7 +3121,7 @@ YZSoft.TOPCO.Custom_init = function () {
     // 開單時儲存草稿按鈕初始名稱
     if (YZSoft.TOPCO.params.did && YZSoft.TOPCO.Custom_PostSaveDraft_XButton !== undefined)
         YZSoft.TOPCO.Custom_PostSaveDraft_XButton.value = '更新草稿';
-    else
+    else if (YZSoft.TOPCO.Custom_PostSaveDraft_XButton !== undefined)
         YZSoft.TOPCO.Custom_PostSaveDraft_XButton.value = '存為草稿';
 
     // 依模式顯示按鈕
@@ -3155,7 +3155,7 @@ YZSoft.TOPCO.Custom_init = function () {
         if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = '';
     }
 
-    if (YZSoft.TOPCO.Custom_Approve_XButton.alt != '') YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.add('hidden');
+    if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined && YZSoft.TOPCO.Custom_Approve_XButton.alt != '') YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.add('hidden');
 
     YZSoft.TOPCO.Custom_initComplete = true;
 }
