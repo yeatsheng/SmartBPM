@@ -43,7 +43,78 @@ dev publish:
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
-    
+  
+uat publish:
+  before_script: 
+    - chcp 65001
+  stage: publish
+  only:
+    - /^uat.*$/
+  tags:
+    - bpm
+    - uat 
+    - web
+    - win 
+  variables:
+    URL: "http://10.129.8.62:5010/v3/index.json" 
+  script:    
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
+    - Start-Sleep -Seconds 20
+    - echo "==================================== website deploy ===================================="
+    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\\WebSite\\App_Code\\Topco" -Recurse -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
+    - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
+    - echo "==================================== process dll build ===================================="
+    - cd Topco.Process
+    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
+    - '& "$env:NUGET_PATH" restore'
+    - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
+    - cd ..
+    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server" -Recurse -Force
+    - echo "==================================== process deploy ===================================="
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
+    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
+    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
+
+stage publish:
+  before_script: 
+    - chcp 65001
+  stage: stage
+  only:
+    - /^stage.*$/
+  tags:
+    - bpm
+    - stage 
+    - web
+    - win 
+  variables:
+    URL: "http://microservice.topco-global.com:5010/v3/index.json" 
+  when: manual    
+  script:    
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
+    - Start-Sleep -Seconds 20
+    - echo "==================================== website deploy ===================================="
+    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\\WebSite\\App_Code\\Topco" -Recurse -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
+    - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
+    - echo "==================================== process dll build ===================================="
+    - cd Topco.Process
+    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
+    - '& "$env:NUGET_PATH" restore'
+    - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
+    - cd ..
+    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server" -Recurse -Force
+    - echo "==================================== process deploy ===================================="
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
+    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
+    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
+  
 prod publish:
   before_script: 
     - chcp 65001
@@ -52,16 +123,30 @@ prod publish:
     - tags
   tags:
     - bpm
-    - stage 
+    - prod 
     - web
     - win
   variables:
     URL: "http://microservice.topco-global.com:5010/v3/index.json"  
   when: manual
   script:    
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
+    - Start-Sleep -Seconds 20
+    - echo "==================================== website deploy ===================================="
+    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\\WebSite\\App_Code\\Topco" -Recurse -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
+    - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
+    - echo "==================================== process dll build ===================================="
+    - cd Topco.Process
     - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
     - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
-    - cd "$env:PROJECT_NAME"
-    - '& "$env:NUGET_PATH" pack "$env:PROJECT_NAME".csproj -Properties Configuration=Release -Build'
-    - dotnet nuget push *.nupkg -s $env:URL -k $env:API_KEY
+    - cd ..
+    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server" -Recurse -Force
+    - echo "==================================== process deploy ===================================="
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
+    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
+    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
