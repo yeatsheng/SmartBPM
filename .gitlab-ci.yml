@@ -82,7 +82,7 @@ uat publish:
 stage publish:
   before_script: 
     - chcp 65001
-  stage: stage
+  stage: publish
   only:
     - /^stage.*$/
   tags:
