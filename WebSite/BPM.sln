@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31112.23
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "WebSite", ".", "{E3B2A909-4BB1-4257-BD56-02F2766FBDE4}"
+	ProjectSection(WebsiteProperties) = preProject
+		UseIISExpress = "false"
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/BPM"
+		Debug.AspNetCompiler.PhysicalPath = "..\WebSite\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\BPM\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/BPM"
+		Release.AspNetCompiler.PhysicalPath = "..\WebSite\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\BPM\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "58593"
+		SlnRelativePath = "..\WebSite\"
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Topco.Process", "..\Topco.Process\Topco.Process.csproj", "{AD11297A-1E32-4C4D-94DA-A0C200AF8671}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E3B2A909-4BB1-4257-BD56-02F2766FBDE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3B2A909-4BB1-4257-BD56-02F2766FBDE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3B2A909-4BB1-4257-BD56-02F2766FBDE4}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3B2A909-4BB1-4257-BD56-02F2766FBDE4}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{AD11297A-1E32-4C4D-94DA-A0C200AF8671}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD11297A-1E32-4C4D-94DA-A0C200AF8671}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD11297A-1E32-4C4D-94DA-A0C200AF8671}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD11297A-1E32-4C4D-94DA-A0C200AF8671}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {603FB46C-8C3A-4E63-82C3-5AED6B16CDCA}
+	EndGlobalSection
+EndGlobal

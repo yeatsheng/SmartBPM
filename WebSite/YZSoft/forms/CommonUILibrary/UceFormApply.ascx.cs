@@ -1,0 +1,32 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
+{
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        chkReminds.Text = PageLangs.Get("EForm_FormApply_Msg_1", "表單歸檔後，請通知我。");
+
+        var imgSuffix = string.Empty;
+        switch (LoginUser.Language)
+        {
+            case "zh_CN":
+                imgSuffix = "_CH";
+                break;
+            case "en_US":
+                imgSuffix = "_US";
+                break;
+        }
+
+        Custom_Approve_XButton.ImageUrl = string.Format("../images/eform/form_icon_send{0}.gif", imgSuffix);
+        Custom_Understand_XButton.ImageUrl = string.Format("../images/eform/form_icon_agree3{0}.gif", imgSuffix);
+        Custom_ReportTo_XButton.ImageUrl = string.Format("../images/eform/form_icon_mboupto{0}.gif", imgSuffix);
+        Custom_RecedeBack_XButton.ImageUrl = string.Format("../images/eform/form_icon_reject{0}.gif", imgSuffix);
+        Custom_PostSaveDraft_XButton.ImageUrl = string.Format("../images/eform/form_icon_temp{0}.gif", imgSuffix);
+        ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back{0}.gif", imgSuffix); ;
+    }
+}

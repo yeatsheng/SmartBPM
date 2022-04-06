@@ -426,6 +426,22 @@ Ext.define('YZSoft.forms.field.GridBase', {
         items.getAt(5).setDisabled(!et.CopyTable);
         items.getAt(7).setDisabled((bc <= 0) || (bc == 1 && et.GridDefine.ShowOneBlockAlways));
 
+        var item = args.grid.dom.getAttribute('disabledfunction');
+        if (item !== undefined) {
+            if (item.indexOf("Insertup") > -1)
+                items.getAt(0).setDisabled(item);
+            if (item.indexOf("Insertdown") > -1)
+                items.getAt(1).setDisabled(true);
+            if (item.indexOf("Newrowcopy") > -1)
+                items.getAt(2).setDisabled(true);
+            if (item.indexOf("copy") > -1)
+                items.getAt(4).setDisabled(true);
+            if (item.indexOf("Paste") > -1)
+                items.getAt(5).setDisabled(true);
+            if (item.indexOf("delete") > -1)
+                items.getAt(7).setDisabled(true);
+        }
+
         me.blockMenu.showBy(btn);
         me.blockMenu.focus();
     },

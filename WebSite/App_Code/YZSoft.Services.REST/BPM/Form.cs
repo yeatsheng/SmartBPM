@@ -2,6 +2,7 @@
 using System.Web;
 using System.Collections.Generic;
 using System.Text;
+using System.Linq;
 using System.Web.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -9,6 +10,7 @@ using BPM;
 using BPM.Client;
 using BPM.Client.Security;
 using ProcessInfo = BPM.Client.ProcessInfo;
+using Topco.Utility.Service.Authentication;
 
 namespace YZSoft.Services.REST.BPM
 {
@@ -18,7 +20,7 @@ namespace YZSoft.Services.REST.BPM
         {
             YZRequest request = new YZRequest(context);
             int taskid = request.GetInt32("tid");
-            string permisions = request.GetString("Permisions",null);
+            string permisions = request.GetString("Permisions", null);
 
             BPMTask task;
             string formFile;
@@ -33,7 +35,7 @@ namespace YZSoft.Services.REST.BPM
             }
 
             JObject rv = new JObject();
-            
+
             rv[YZJsonProperty.success] = true;
             rv["sn"] = task.SerialNum;
             rv["url"] = YZUtility.GetFormRedirectUrl(formFile).ToString();
@@ -47,7 +49,7 @@ namespace YZSoft.Services.REST.BPM
         {
             YZRequest request = new YZRequest(context);
             int stepid = request.GetInt32("pid");
-            string permisions = request.GetString("Permisions",null);
+            string permisions = request.GetString("Permisions", null);
 
             using (BPMConnection cn = new BPMConnection())
             {
@@ -89,7 +91,7 @@ namespace YZSoft.Services.REST.BPM
                     perm = new JObject();
 
                 if (String.IsNullOrEmpty(processInfo.FormFile))
-                    throw new Exception(String.Format(Resources.YZStrings.Aspx_Process_MissForm,step.NodeName));
+                    throw new Exception(String.Format(Resources.YZStrings.Aspx_Process_MissForm, step.NodeName));
 
                 JObject rv = new JObject();
                 rv[YZJsonProperty.success] = true;
@@ -134,7 +136,7 @@ namespace YZSoft.Services.REST.BPM
                 return null;
 
             int idx = systemLinks.Find(SystemLinkType.DirectSend);
-            SystemLink directSendLink = idx == -1 ? null:systemLinks[idx];
+            SystemLink directSendLink = idx == -1 ? null : systemLinks[idx];
             if (directSendLink != null && !directSendLink.Enabled)
                 return null;
 
@@ -164,11 +166,11 @@ namespace YZSoft.Services.REST.BPM
         public virtual JObject GetPostInfo(HttpContext context)
         {
             YZRequest request = new YZRequest(context);
-            string processName = request.GetString("pn",null);
+            string processName = request.GetString("pn", null);
             int restartTaskID = request.GetInt32("restartTaskID", -1);
-            string owner = request.GetString("owner",null);
-            string permisions = request.GetString("Permisions",null);
-            string did = request.GetString("did",null);
+            string owner = request.GetString("owner", null);
+            string permisions = request.GetString("Permisions", null);
+            string did = request.GetString("did", null);
 
             Version processVersion = null;
             PostInfo postInfo;
@@ -231,7 +233,11 @@ namespace YZSoft.Services.REST.BPM
                 {
                     positions = OrgSvr.GetUserPositions(cn, cn.UID);
                     if (String.IsNullOrEmpty(selectPosition) && positions.Count != 0)
-                        selectPosition = positions[0].FullName;
+                    {
+                        var tamSrv = new TAMService(context);//預設抓EIP的公司別為預設職位
+                        var position = positions.FirstOrDefault(x => x.FullName.Contains(string.Format("({0})", tamSrv.LoginUser.CoCode))) ?? positions[0];
+                        selectPosition = position.FullName;
+                    }
                 }
                 else
                 {
@@ -270,13 +276,16 @@ namespace YZSoft.Services.REST.BPM
                 rv["delagation"] = delagation;
                 rv["selectPosition"] = selectPosition;
                 JArray jPoss = new JArray();
-                rv["positions"] = jPoss;
+                rv["positions"] = jPoss;                
+
                 foreach (Member position in positions)
                 {
+                    if (position.FullName.Contains("停用")) continue;
+
                     JObject jPos = new JObject();
                     jPoss.Add(jPos);
 
-                    string name = position.GetParentOU(cn).Name + "\\" + position.UserAccount;
+                    var name = position.FullName.Replace("BPMOU://", "").Split('/').FirstOrDefault() +"\\" + position.UserAccount;
 
                     if (position.IsLeader)
                         name += "(" + position.LeaderTitle + ")";
@@ -295,8 +304,8 @@ namespace YZSoft.Services.REST.BPM
         {
             YZRequest request = new YZRequest(context);
             string app = request.GetString("app");
-            string key = request.GetString("key",null);
-            string formstate = request.GetString("formstate",null);
+            string key = request.GetString("key", null);
+            string formstate = request.GetString("formstate", null);
 
             FormApplication formApplication;
             FormState formState;
@@ -323,8 +332,8 @@ namespace YZSoft.Services.REST.BPM
         public virtual JObject SubmitAuth(HttpContext context)
         {
             YZRequest request = new YZRequest(context);
-            int stepid = request.GetInt32("StepID",-1);
-            string pwd = request.GetString("Password",null);
+            int stepid = request.GetInt32("StepID", -1);
+            string pwd = request.GetString("Password", null);
 
             using (BPMConnection cn = new BPMConnection())
             {
@@ -357,8 +366,8 @@ namespace YZSoft.Services.REST.BPM
         public virtual JObject SignAuth(HttpContext context)
         {
             YZRequest request = new YZRequest(context);
-            string account = request.GetString("Account",null);
-            string pwd = request.GetString("Password",null);
+            string account = request.GetString("Account", null);
+            string pwd = request.GetString("Password", null);
 
             using (BPMConnection cn = new BPMConnection())
             {
@@ -371,7 +380,7 @@ namespace YZSoft.Services.REST.BPM
                 rv[YZJsonProperty.success] = true;
 
                 string token;
-                if (BPMConnection.Authenticate(YZAuthHelper.BPMServerName, YZAuthHelper.BPMServerPort, account, pwd, out account,out token))
+                if (BPMConnection.Authenticate(YZAuthHelper.BPMServerName, YZAuthHelper.BPMServerPort, account, pwd, out account, out token))
                     rv["pass"] = true;
                 else
                     rv["pass"] = false;
@@ -397,7 +406,7 @@ namespace YZSoft.Services.REST.BPM
             YZRequest request = new YZRequest(context);
             string app = request.GetString("app");
             string key = request.GetString("key");
-            string formstate = request.GetString("formstate",null);
+            string formstate = request.GetString("formstate", null);
             string token = YZSecurityHelper.GenFormApplicationToken(app, key, formstate);
 
             JObject rv = new JObject();
@@ -464,10 +473,10 @@ namespace YZSoft.Services.REST.BPM
         public virtual JArray GetFieldModifies(HttpContext context)
         {
             YZRequest request = new YZRequest(context);
-            string DataSource = request.GetString("DataSource","");
+            string DataSource = request.GetString("DataSource", "");
             string TableName = request.GetString("TableName");
             string ColumnName = request.GetString("ColumnName");
-            string CKeyName = request.GetString("CKeyName","");
+            string CKeyName = request.GetString("CKeyName", "");
             string CKeyValue = request.GetString("CKeyValue");
 
             JArray rv = new JArray();
