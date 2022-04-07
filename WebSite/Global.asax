@@ -1,13 +1,13 @@
-﻿<%@ Application Language="C#" ClassName="BPMApplication"%>
-<%@ Import namespace="BPM" %>
-<%@ Import namespace="BPM.Client" %>
-<%@ Import namespace="System.Web.Configuration" %>
-<%@ Import namespace="System.IO" %>
-<%@ Import namespace="System.Collections.Generic" %>
-<%@ Import namespace="System.Globalization" %>
-<%@ Import namespace="YZSoft" %>
+﻿<%@ Application Language="C#" ClassName="BPMApplication" %>
+<%@ Import Namespace="BPM" %>
+<%@ Import Namespace="BPM.Client" %>
+<%@ Import Namespace="System.Web.Configuration" %>
+<%@ Import Namespace="System.IO" %>
+<%@ Import Namespace="System.Collections.Generic" %>
+<%@ Import Namespace="System.Globalization" %>
+<%@ Import Namespace="YZSoft" %>
 
-<script runat="server">
+<script RunAt="server">
 
     void Application_Start(object sender, EventArgs e)
     {
@@ -25,7 +25,8 @@
         // 讀取BPMException 或頂層Exception(最原始的Exception)
         Exception exp = Server.GetLastError();
 
-        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, "Application_Error");
+        //套用GrayLog
+        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, exp, "Application_Error");
 
         while (exp != null)
         {
@@ -73,12 +74,15 @@
     {
         //Response.StatusCode = 200;
 
+        //套用GrayLog         
+        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, new Exception(errmsg), string.Format("WriteJsonException:{0}", stacktrace));
+
         JsonItem rv = new JsonItem();
         rv.Attributes.Add("success", false);
         rv.Attributes.Add("errorMessage", errmsg);
 
         if (YZSetting.Debug)
-            rv.Attributes.Add("stackTrace",stacktrace);
+            rv.Attributes.Add("stackTrace", stacktrace);
 
         Response.Clear();
         Response.Write(rv.ToString());
@@ -87,6 +91,9 @@
 
     private void WriteAspxException(string errmsg, string stacktrace)
     {
+        //套用GrayLog         
+        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, new Exception(errmsg), string.Format("WriteAspxException:{0}", stacktrace));
+
         StringBuilder sb = new StringBuilder();
 
         errmsg = this.Server.HtmlEncode(errmsg);
@@ -96,7 +103,7 @@
         sb.AppendLine(String.Format("<tr><td colspan=2 style=\"border-bottom:solid 1px #ded0c8;background-color:#eee8aa;color:#9900ff;padding-left:6px;padding-top:2px;padding-bottom:2px;font-family:Tahoma;font-size:12px;letter-spacing:2px\">{0}</td></tr>", Resources.YZStrings.Aspx_Global_ErrorTitle));
         sb.AppendLine("<tr>");
         sb.AppendLine(String.Format("<td style=\"padding:12px;\"><img src=\"{0}\" /></td>", VirtualPathUtility.ToAbsolute("~/YZSoft/theme/core/ui/com_stop.gif")));
-        sb.AppendLine("<td style=\"padding-top:8px;padding-bottom:8px;padding-left:0px;padding-right:8px;color:#660000;font-family:Tahoma;font-size:12px;letter-spacing:0px\">" +  errmsg.Replace("\n", "<br>") + "</td>");
+        sb.AppendLine("<td style=\"padding-top:8px;padding-bottom:8px;padding-left:0px;padding-right:8px;color:#660000;font-family:Tahoma;font-size:12px;letter-spacing:0px\">" + errmsg.Replace("\n", "<br>") + "</td>");
         sb.AppendLine("</tr>");
         sb.AppendLine("</table>");
         sb.AppendLine("</td></tr></table>");

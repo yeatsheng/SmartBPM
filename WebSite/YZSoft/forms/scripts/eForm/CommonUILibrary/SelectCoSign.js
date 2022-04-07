@@ -1,5 +1,4 @@
-﻿
-function onChange(target, row, text) {
+﻿function onChange(target, row, text) {
     var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
     var index = grid.Blocks.length - 1;
 
@@ -61,6 +60,86 @@ function getEmpnosFromText(sourceText) {
     return empnos;
 }
 
+function chooseCosign() {
+    var $lbSource = $('#ucSelectCoSign_lbSource');
+    var $lbSelected = $('#ucSelectCoSign_lbSelected');
+    var blanks = agent.findGridFromTableName('', 'APP_EFORM_COSIGN').Blocks;
+    var empnos = [];
+    for (var i = 0; i < blanks.length; i++) {
+        var empno = blanks[i].Eles[1].getValue();
+        if (empno == '') continue;
+        empnos.push(empno);
+    }
+
+    $lbSelected.find('option').remove();
+    if (empnos.length == 0) return;
+
+    var options = $lbSource.find('option');
+    var matchOptions = options.filter(function (index, option) { return empnos.indexOf(option.value) >= 0 });
+
+    for (var i = 0; i < matchOptions.length; i++) {
+        $lbSelected.append(new Option(matchOptions[i].text, matchOptions[i].value));
+    }
+}
+
+function filter(obj) {
+    var $lbSource = $('#ucSelectCoSign_lbSource');
+    var $target = $(obj);
+    $lbSource.find('option').hide();
+
+    if ($target.val() == "") {
+        $lbSource.find('option').show();
+        return;
+    }
+    var matchOptions = $lbSource.find('option').filter(function (index, option) { return option.text.indexOf($target.val()) >= 0 });
+
+    $(matchOptions).show();
+}
+
+function addCoSign(obj) {
+    var $lbSource = $('#ucSelectCoSign_lbSource');
+    var $lbSelected = $('#ucSelectCoSign_lbSelected');
+    var selectedOptions = $lbSource.find('option:selected');
+    for (var i = 0; i < selectedOptions.length; i++) {
+        $lbSelected.append(new Option(selectedOptions[i].text, selectedOptions[i].value));
+    }
+}
+
+function removeCoSign(obj) {
+    var $lbSelected = $('#ucSelectCoSign_lbSelected');
+    $lbSelected.find('option:selected').remove();
+}
+
+function chkSelect() {
+    var $modal = $('#coSignModal');
+    var $lbSelected = $('#ucSelectCoSign_lbSelected');
+    var $macCoSign = $('#ucSelectCoSign_macCoSign');
+    var selectedOptions = $lbSelected.find('option');
+    var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
+    var macCosignValue = '';
+
+    grid.clearBlocks();
+    $macCoSign.val(macCosignValue);
+
+    for (var i = 0; i < selectedOptions.length; i++) {
+        var option = selectedOptions[i];
+        var data = option.text.split(' ');
+        var empno = data[2];
+        var empname = data[3];
+
+        grid.appendBlock(0);
+        grid.Blocks[i].Eles[0].setValue(i + 1);
+        grid.Blocks[i].Eles[1].setValue(empno);
+        grid.Blocks[i].Eles[2].setValue(empname);
+
+
+        macCosignValue += '"' + empname + '"(' + empno + ');';
+    }
+
+    $macCoSign.val(macCosignValue);
+    $modal.modal('hide');
+}
+
 FnsReady.push(function () {
     var rows = agent.FormTablesByName['APP_EFORM_COSIGN'].Rows;
     var emps = '';
@@ -71,5 +150,13 @@ FnsReady.push(function () {
         emps += ('"' + cosignUser + '"(' + cosignUserName + ');');
     });
 
-    $('#tbCoSign textarea').val(emps);
+    var $divCoSign = $('#divCoSign');
+    var $textarea = $divCoSign.find('textarea');
+
+    if ($textarea.length > 0) {
+        $('#divCoSign textarea').val(emps);
+        return;
+    }
+
+    $divCoSign.html(emps);
 });

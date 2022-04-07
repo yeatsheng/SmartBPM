@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
+using Topco.DAL.Services.Encrypt;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
@@ -16,9 +17,32 @@ public class BaseForm : System.Web.UI.Page
     public readonly ICommonService _commSrv;
     public readonly IDbService _dbSrv;
     public readonly ILogService _logSrv;
+    public readonly IBPMClientService _bpmSrv;
+    public readonly IEncryptService _encrySrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
+    private bool _permission = true;
+    private string _permissionMsg = "您沒有該表單的使用權限";
 
+    /// <summary>
+    /// 是否有表單權限
+    /// </summary>
+    public bool HasPermission
+    {
+        get { return _permission; }
+        set { _permission = value; }
+    }
+    /// <summary>
+    /// 沒有表單權限時，彈跳的訊息內容
+    /// </summary>
+    public string PermissionMsg
+    {
+        get { return _permissionMsg; }
+        set { _permissionMsg = value; }
+    }
+    /// <summary>
+    /// 登入人員資訊
+    /// </summary>
     public UserInfoModel LoginUser
     {
         get
@@ -52,6 +76,8 @@ public class BaseForm : System.Web.UI.Page
         _dbSrv = new DbService();
         _logSrv = new LogService();
         _commSrv = new CommonService();
+        _bpmSrv = new BPMClientService();
+        _encrySrv = new EncryptService();
 
         PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
         {
@@ -60,6 +86,20 @@ public class BaseForm : System.Web.UI.Page
             Lang = LoginUser.Language,
         });
 
+    }
+
+    protected override void OnPreRenderComplete(EventArgs e)
+    {
+        if (!HasPermission)
+        {
+            ClientScript.RegisterStartupScript(this.GetType(), "validePermission",
+                string.Format(@"
+                <script>
+                    alert('{0}');
+                    $('form').remove();
+                </script>
+                ", PermissionMsg));
+        }
     }
 
     private void SetLoginUser()

@@ -12,15 +12,26 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
     public bool ReadOnly { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "SelectCoSign")) // 嵌入js
+        {
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../../scripts/eForm/CommonUILibrary/SelectCoSign.min.js");
+        }
+
+        if (ReadOnly)
+        {
+            macCoSign.ReadOnly = ReadOnly;
+            btnShowModal.Visible = false;
+            pHint.Visible = false;
+            macCoSign.Visible = false;
+            macCoSign.Width = Unit.Parse(Convert.ToString(macCoSign.Width.Value + 20));
+            return;
+        }
+
         macCoSign.DataSource = GetCoSigns(LoginUser.CoCode);
         macCoSign.OnClientValueChanged = "onChange";
 
-        if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "SelectCoSign")) // 嵌入js
-        {
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../scripts/eForm/CommonUILibrary/SelectCoSign.min.js");
-        }
-
-        macCoSign.ReadOnly = ReadOnly;
+        lbSource.DataSource = GetSelectFilterData(LoginUser.CoCode);
+        lbSource.DataBind();
     }
 
     private DataTable GetCoSigns(string cocode)
@@ -49,6 +60,26 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    private DataTable GetSelectFilterData(string cocode)
+    {
+        var sql = @"
+            select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec empdata, A.empno, A.empnamec,A.cocode,A.deptno
+            from dcd003$master A,dcd002$master B
+            where A.cocode=B.cocode and A.deptno=B.deptno and A.quitdate is null and A.estatus in ('1','2')
+            and A.cocode=:cocode
+            order by cocode,deptno,empno
+        ";
+        var sqlParams = new
+        {
+            cocode = cocode
+        };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
 

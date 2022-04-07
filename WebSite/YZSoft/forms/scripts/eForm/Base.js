@@ -32,6 +32,10 @@ function triggerClickByName(name) {
 function gotoInBox() {
     window.parent.location.href = INBOX_URL;
 }
+function showLoading(isShow) {
+    if (isShow == undefined) isShow = true;
+    console.log('todo js showLoading');
+}
 //依照BPM工具列按鈕名稱取得索引位置
 function getToolBarItmeIndex(name) {
     var items = GetOwnerCtItems();
