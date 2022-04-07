@@ -9,7 +9,7 @@ using Topco.Utility.Service.Authentication;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserControl
 {
-    private const string BindDB = "TOPCO_BPM";
+    private const string BindDB = "BPMFORMDBConnString";
     private const string BindTable = "APP_EFORM_COMMON";
 
     public bool ReadOnly { get; set; }
@@ -26,6 +26,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
     public YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR()
     {
+       
     }
 
     protected void Page_Load(object sender, EventArgs e)
@@ -47,6 +48,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         hidDclass.XDataBind = hidDclass.GetBPMBindingString(BindDB, BindTable);
         hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindDB, BindTable);
         ddlPriority.XDataBind = ddlPriority.GetBPMBindingString(BindDB, BindTable);
+        hidTaskID.XDataBind = hidTaskID.GetBPMBindingString(BindDB, BindTable);
     }
 
     private void InitControlData()
@@ -67,7 +69,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         lblGrpHireDate.Text = userInfo.GHireDate;
         lblGrpWorkYears.Text = userInfo.WorkYears;
         hidCoCode.Text = userInfo.CoCode;
-
+        
         switch (DisplayStyle)
         {
             case "A":

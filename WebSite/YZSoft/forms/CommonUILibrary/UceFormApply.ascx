@@ -1,36 +1,26 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UceFormApply.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UceFormApply" ClientIDMode="Static" %>
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
-<table border="0" cellpadding="5" cellspacing="0" class="s9lh14ls1" style="width: 100%;">
-    <tr>
-        <td style="height: 10px; text-align: center;" colspan="3">
-            <asp:CheckBox ID="chkReminds" runat="server" AutoPostBack="false" CssClass="s9lh14ls1"
-                Visible="false" Text="表單歸檔後，請通知我。" />
-        </td>
-    </tr>
-    <tr>
-        <td align="center">
-            <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="hidden" />
-            <div>
-                <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="hidden"></aspxform:XDropDownList>
-            </div>
-        </td>
-        <td align="center">
-            <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
-        </td>
-        <td align="center">
-            <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif"  OnClientClick="return Approve(this);" CssClass="hidden" />
-        </td>
-        <td align="center">
-            <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="hidden" />
-        </td>
-        <td align="center">
-            <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="hidden" />
-        </td>
-        <td align="center">
-            <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="gotoInBox();" />
-        </td>
-    </tr>
-</table>
+<style type="text/css">
+    .hidden {
+        display: none;
+    }
+</style>
+
+<div class="row" runat="server" id="dibRemind" visible="false">
+    <div class="col-12">
+        <asp:CheckBox ID="chkReminds" runat="server" AutoPostBack="false" CssClass="s9lh14ls1" Text="表單歸檔後，請通知我。" />
+    </div>
+</div>
+<div class="action-buttons">
+    <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="hidden"></aspxform:XDropDownList>
+    <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="hidden" />
+    <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
+    <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
+    <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="hidden" />
+    <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="hidden" />
+    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="gotoInBox();" />
+</div>
+
 <script>
     agent.on({
         ready: function () {
