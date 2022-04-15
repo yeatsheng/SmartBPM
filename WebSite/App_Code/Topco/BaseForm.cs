@@ -105,12 +105,7 @@ public class BaseForm : System.Web.UI.Page
         _encrySrv = new EncryptService();
         _wamSrv = new WAMService(Context);
 
-        PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
-        {
-            ProjName = "BPM",
-            PageName = PageName,
-            Lang = LoginUser.Language,
-        });
+        SetPageLangs();
 
     }
 
@@ -166,8 +161,11 @@ public class BaseForm : System.Web.UI.Page
 
     private void SetPageLangs()
     {
-        var uid = LoginUser.UserID;
-        //TODO 透過API抓語系資料
-        _pageLangs = new Dictionary<string, string>();
+        PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        {
+            ProjName = "BPM",
+            PageName = PageName,
+            Lang = LoginUser.Language,
+        });
     }
 }
