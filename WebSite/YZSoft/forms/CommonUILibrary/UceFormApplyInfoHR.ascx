@@ -83,11 +83,13 @@
         <%=PageLangs.Get("EForm_ApplyInfo_Priority", "處理優先等級")%>
     </div>
     <div class="col-10">
-        <aspxform:XDropDownList ID="ddlPriority" runat="server" Width="100px">
-            <asp:ListItem Value="0">一般</asp:ListItem>
-            <asp:ListItem Value="1">緊急</asp:ListItem>
-        </aspxform:XDropDownList>
         <span id="fontHint"></span>
+        <div class="col-3">
+            <aspxform:XDropDownList ID="ddlPriority" runat="server" Width="100px">
+                <asp:ListItem Value="0">一般</asp:ListItem>
+                <asp:ListItem Value="1">緊急</asp:ListItem>
+            </aspxform:XDropDownList>
+        </div>
     </div>
 </div>
 

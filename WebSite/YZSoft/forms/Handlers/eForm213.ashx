@@ -146,7 +146,7 @@ public class eForm213 : YZServiceHandler
         }
         catch (Exception ex)
         {
-            _logSrv.Log(LogLevel.Information, ex, string.Format("{0}密碼變更失敗：{1}", providerName, formData.DBUserID));
+            _logSrv.Log(LogLevel.Information, ex, string.Format("{0}密碼變更失敗：{1},{2}", providerName, formData.DBUserID, sql));
             pwd = string.Empty;
             return false;
         }

@@ -13,10 +13,10 @@
 <script>
     FnsReady.push(function () {
         var $tableSign = $('table.SignTraceDefault');
-        $tableSign.find('td.NoCell').remove();
-        $tableSign.find('td.StepNameCell').remove();
-        $tableSign.find('td.NoColumn').remove();
-        $tableSign.find('td.StepNameColumn').remove();
+        $tableSign.find('td.NoCell').hide();
+        $tableSign.find('td.StepNameCell').hide();
+        $tableSign.find('td.NoColumn').hide();
+        $tableSign.find('td.StepNameColumn').hide();
         $tableSign.addClass('w-100');
     });
 </script>
