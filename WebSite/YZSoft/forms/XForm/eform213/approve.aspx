@@ -10,6 +10,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -105,6 +106,7 @@
             <div>
             </div>
         </div>
+        <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
         FnsReady.push(function () {
