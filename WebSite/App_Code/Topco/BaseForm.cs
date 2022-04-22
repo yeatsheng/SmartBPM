@@ -127,8 +127,8 @@ public class BaseForm : System.Web.UI.Page
             ClientScript.RegisterStartupScript(this.GetType(), "showCostInfo",
                string.Format(@"
                 <script>
-                    $('div.bpm-form').before('<div class=""row""><div class=""col-12"">{0}</div></div>');
-                </script>
+                    $('div.bpm-form').before('<div class=""row""><div class=""col-12"" style=""text-align:left;"">{0}</div></div>');
+                   </script>
                 ", CostInfo));
         }
 
