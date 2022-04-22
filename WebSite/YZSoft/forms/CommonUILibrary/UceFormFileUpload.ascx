@@ -2,7 +2,7 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 <div class="row">
-    <div class="col-2">
+    <div class="col-2B">
         <%= PageLangs.Get("EForm_AttachFile","附加檔案") %>
     </div>
     <div class="col-10">

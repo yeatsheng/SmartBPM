@@ -2,7 +2,7 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 <div class="row">
-    <div class="col-2 ">
+    <div class="col-2B ">
         <%=PageLangs.Get("EForm_ApplyInfo_Employee", "申請人員")%>
     </div>
     <div class="col-4">
@@ -11,7 +11,7 @@
         <aspxform:XLabel ID="lblApplyEmpNo" runat="server"></aspxform:XLabel>
         <asp:Label ID="lblApplyEmpNo_Right" runat="server">)</asp:Label>
     </div>
-    <div class="col-2 ">
+    <div class="col-2B ">
         <%=PageLangs.Get("EForm_ApplyInfo_EFormSN", "申請單號")%>
     </div>
     <div class="col-4">
@@ -19,14 +19,14 @@
     </div>
 </div>
 <div class="row" id="trEmpInfo3" runat="server">
-    <div class="col-2 ">
+    <div class="col-2B ">
         <%=PageLangs.Get("EForm_ApplyInfo_Dept", "申請部門")%>
     </div>
     <div class="col-4">
         <aspxform:XLabel ID="lblApplyDeptName" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidApplyDeptNO" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
-    <div class="col-2 ">
+    <div class="col-2B ">
         <%=PageLangs.Get("EForm_ApplyInfo_ApplyDate", "申請日期")%>
     </div>
     <div class="col-4">
@@ -35,14 +35,14 @@
     </div>
 </div>
 <div class="row" id="trEmpInfo1" runat="server">
-    <div class="col-2 ">
+    <div class="col-2B ">
         <%=PageLangs.Get("EForm_ApplyInfo_HireDate", "到職日期")%>
     </div>
     <div class="col-4">
         <asp:Label ID="lblHireDate" runat="server"></asp:Label>
         <aspxform:XTextBox ID="hidHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
-    <div class="col-2 ">
+    <div class="col-2B ">
         <%=PageLangs.Get("EForm_ApplyInfo_DutyScript", "職稱")%>
     </div>
     <div class="col-4">
@@ -50,13 +50,13 @@
     </div>
 </div>
 <div class="row" id="trEmpInfo4" runat="server">
-    <div class="col-2 ">
+    <div class="col-2B ">
         <asp:Label ID="lblGrpHireDate_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpHireDate", "集團到職日")%></asp:Label>
     </div>
     <div class="col-4">
         <asp:Label ID="lblGrpHireDate" runat="server"></asp:Label>
     </div>
-    <div class="col-2 ">
+    <div class="col-2B ">
         <asp:Label ID="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></asp:Label>
     </div>
     <div class="col-4">
@@ -64,13 +64,13 @@
     </div>
 </div>
 <div class="row" id="trEmpInfo2" runat="server">
-    <div class="col-2 ">
+    <div class="col-2B ">
         <%=PageLangs.Get("EForm_ApplyInfo_EStatus", "職務類別")%>
     </div>
     <div class="col-4">
         <asp:Label ID="lblEStatus" runat="server"></asp:Label>
     </div>
-    <div class="col-2 ">
+    <div class="col-2B ">
         <asp:Label ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></asp:Label>
     </div>
     <div class="col-4">
@@ -79,7 +79,7 @@
     </div>
 </div>
 <div class="row">
-    <div class="col-2">
+    <div class="col-2B">
         <%=PageLangs.Get("EForm_ApplyInfo_Priority", "處理優先等級")%>
     </div>
     <div class="col-10">

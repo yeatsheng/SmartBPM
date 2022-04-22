@@ -68,13 +68,13 @@
 
                     <h2></h2>
                     <div class="row">
-                        <div class="col-2">
+                        <div class="col-2B">
                             <%=PageLangs.Get("eform213_TargetDB", "變更DB")%>
                         </div>
                         <div class="col-4">
                             <aspxform:XDropDownList ID="ddlTargetDB" DataTextField="txt" DataValueField="val" runat="server" Width="250"></aspxform:XDropDownList>
                         </div>
-                        <div class="col-2">
+                        <div class="col-2B">
                             <%=PageLangs.Get("eform213_DBUserID", "DBA帳號")%>
                         </div>
                         <div class="col-4">
@@ -82,7 +82,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-2">
+                        <div class="col-2B">
                             <%=PageLangs.Get("eform213_ValidityDate", "密碼有效期限")%>
                         </div>
                         <div class="col-10">
@@ -92,7 +92,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-2">
+                        <div class="col-2B">
                             <%=PageLangs.Get("eform213_Comment", "變更原因")%>
                         </div>
                         <div class="col-10">

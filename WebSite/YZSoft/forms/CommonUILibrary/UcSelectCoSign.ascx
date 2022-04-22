@@ -3,7 +3,7 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 <div class="row">
-    <div class="col-2">
+    <div class="col-2B">
         <%= PageLangs.Get("EForm_CoSign","會簽人員") %>
     </div>
     <div class="col-10 col10-boxA">
@@ -23,7 +23,7 @@
         </div>
         <!-- Modal -->
         <div tabindex="-1" class="modal fade" id="coSignModal" aria-hidden="true" aria-labelledby="coSignModalLabel">
-            <div class="modal-dialog modal-dialog-centered" style="max-width:660px;">
+            <div class="modal-dialog modal-dialog-centered" style="min-width:670px;">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="coSignModalLabel">

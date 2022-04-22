@@ -4,7 +4,7 @@
 
 
 <div class="row">
-    <div class="col-2">
+    <div class="col-2B">
         <%=PageLangs.Get("EForm_EFormHistory", "附加表單")%>  
     </div>
     <div class="col-10">
