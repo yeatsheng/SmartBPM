@@ -145,7 +145,7 @@ new stage publish:
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
   
 
-prod publish:
+10.129.1.83:
   before_script: 
     - chcp 65001
   stage: publish
