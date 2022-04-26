@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
+using Topco.DAL.Services.Encrypt;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Service.WAM;
 using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
 
@@ -16,9 +18,56 @@ public class BaseForm : System.Web.UI.Page
     public readonly ICommonService _commSrv;
     public readonly IDbService _dbSrv;
     public readonly ILogService _logSrv;
+    public readonly IBPMClientService _bpmSrv;
+    public readonly IEncryptService _encrySrv;
+    public readonly IWAMService _wamSrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
-
+    private bool _permission = true;
+    private string _permissionMsg = "您沒有該表單的使用權限";
+    private bool _isShowCostInfo = true;
+    /// <summary>
+    /// 開始執行時間
+    /// </summary>
+    private DateTime BeginTime { get; set; }
+    /// <summary>
+    /// 取得花費時間的資訊
+    /// </summary>
+    public string CostInfo
+    {
+        get
+        {
+            var execTime = string.Format("{0:0.00}", (DateTime.Now.Ticks - BeginTime.Ticks) / 10000000.0);
+            return string.Format("執行時間：{0} sec", execTime);
+        }
+    }
+    /// <summary>
+    /// 是否在表單上顯示運行時間
+    /// </summary>
+    public bool IsShowCostInfo
+    {
+        get { return _isShowCostInfo; }
+        set { _isShowCostInfo = value; }
+    }
+    /// <summary>
+    /// 是否有表單權限
+    /// </summary>
+    public bool HasPermission
+    {
+        get { return _permission; }
+        set { _permission = value; }
+    }
+    /// <summary>
+    /// 沒有表單權限時，彈跳的訊息內容
+    /// </summary>
+    public string PermissionMsg
+    {
+        get { return _permissionMsg; }
+        set { _permissionMsg = value; }
+    }
+    /// <summary>
+    /// 登入人員資訊
+    /// </summary>
     public UserInfoModel LoginUser
     {
         get
@@ -52,14 +101,52 @@ public class BaseForm : System.Web.UI.Page
         _dbSrv = new DbService();
         _logSrv = new LogService();
         _commSrv = new CommonService();
+        _bpmSrv = new BPMClientService();
+        _encrySrv = new EncryptService();
+        _wamSrv = new WAMService(Context);
 
-        PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        SetPageLangs();
+
+    }
+
+    protected override void OnPreRenderComplete(EventArgs e)
+    {
+        if (!HasPermission)
         {
-            ProjName = "BPM",
-            PageName = PageName,
-            Lang = LoginUser.Language,
-        });
+            ClientScript.RegisterStartupScript(this.GetType(), "validePermission",
+                string.Format(@"
+                <script>
+                    alert('{0}');
+                    $('form').remove();
+                </script>
+                ", PermissionMsg));
+        }
 
+        if (IsShowCostInfo)
+        {
+            ClientScript.RegisterStartupScript(this.GetType(), "showCostInfo",
+               string.Format(@"
+                <script>
+                    $('div.bpm-form').before('<div class=""row""><div class=""col-12"" style=""text-align:left;"">{0}</div></div>');
+                   </script>
+                ", CostInfo));
+        }
+
+        var waData = new WAModel
+        {
+            Action = Request.AppRelativeCurrentExecutionFilePath.Replace("~/YZSoft/Forms/XForm/", ""),
+            App = "BPM",
+            ReqUrl = _tamSrv.GetReqURL(),
+            Timeout = string.Format("{0:0.00}", (DateTime.Now.Ticks - BeginTime.Ticks) / 10000000.0)
+        };
+
+        _wamSrv.SaveWA(waData);
+        _wamSrv.SaveWALog(waData);
+    }
+
+    protected override void OnPreInit(EventArgs e)
+    {
+        BeginTime = DateTime.Now;//開始處理時間紀錄
     }
 
     private void SetLoginUser()
@@ -74,8 +161,11 @@ public class BaseForm : System.Web.UI.Page
 
     private void SetPageLangs()
     {
-        var uid = LoginUser.UserID;
-        //TODO 透過API抓語系資料
-        _pageLangs = new Dictionary<string, string>();
+        PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        {
+            ProjName = "BPM",
+            PageName = PageName,
+            Lang = LoginUser.Language,
+        });
     }
 }

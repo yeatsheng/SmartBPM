@@ -1,0 +1,730 @@
+table.SignHistoryDefault {display:inline-table; BORDER-RIGHT: #dcdcdc 1px solid; BORDER-TOP: #dcdcdc 1px solid; BORDER-LEFT: #dcdcdc 1px solid; BORDER-BOTTOM: #dcdcdc 1px solid; BORDER-COLLAPSE: collapse;box-sizing: border-box;-moz-box-sizing: border-box;-webkit-box-sizing: border-box;}
+table.SignHistoryDefault TD {padding:2px;}
+table.SignHistoryDefault TD.ColST {PADDING-RIGHT: 3px;padding-left:1px;WIDTH: 20%; FONT-WEIGHT: bold; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left;white-space: nowrap;vertical-align:top}
+table.SignHistoryDefault TD.Col1 {PADDING-RIGHT: 3px; WIDTH: 20%; COLOR: gray; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: right}
+table.SignHistoryDefault TD.Col2 {PADDING-RIGHT: 20px; PADDING-LEFT: 6px; WIDTH: 20%; BACKGROUND-COLOR: #f0f0f0; TEXT-ALIGN: left; white-space: nowrap}
+table.SignHistoryDefault TD.Col3 {PADDING-RIGHT: 3px; WIDTH: 20%; COLOR: gray; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: right}
+table.SignHistoryDefault TD.Col4 {PADDING-RIGHT: 20px; PADDING-LEFT: 6px; WIDTH: 20%; BACKGROUND-COLOR: #f0f0f0; TEXT-ALIGN: left; white-space: nowrap}
+table.SignHistoryDefault INPUT.Acc {WIDTH: 100%;border:none;background-color:transparent}
+table.SignHistoryDefault INPUT.Date {WIDTH: 100%;border:none;background-color:transparent;box-sizing: content-box;-moz-box-sizing: content-box;-webkit-box-sizing: content-box;}
+
+table.SignTraceDefault {display:inline-table; border-top: black 1px solid;border-left: black 1px solid;box-sizing: border-box;-moz-box-sizing: border-box;-webkit-box-sizing: border-box;}
+table.SignTraceDefault TD{border-top: white 1px solid;border-left: white 1px solid;border-right: black 1px solid;border-bottom: black 1px solid;}
+table.SignTraceDefault TR.HeaderRow{background-color:#d3d3d3;}
+table.SignTraceDefault TR.HeaderRow TD{height:29px;text-align:center;}
+table.SignTraceDefault TR.HeaderRow TD.NoColumn{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.HeaderRow TD.StepNameColumn{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.HeaderRow TD.SignColumn{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.HeaderRow TD.ActionColumn{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.HeaderRow TD.DateColumn{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.HeaderRow TD.NoColumn{padding-right: 8px;padding-left: 8px;}
+table.SignTraceDefault TR.HeaderRow TD.CommentsColumn{width:99%;}
+table.SignTraceDefault TR.DataRow{background-color:#e6e6fa;}
+table.SignTraceDefault TR.DataRow TD{height: 41px;text-align:center;}
+table.SignTraceDefault TR.DataRow TD.NoCell{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.DataRow TD.StepNameCell{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.DataRow TD.SignCell{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.DataRow TD.ActionCell{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.DataRow TD.DateCell{width: 1%;white-space: nowrap;padding-right: 10px;padding-left: 10px;}
+table.SignTraceDefault TR.DataRow TD.NoCell{padding-right: 0px;padding-left: 0px;}
+table.SignTraceDefault TR.DataRow TD.CommentsCell{text-align:left;}
+table.SignTraceDefault TR.Running TD.NoCell{background-color:#ffa500;}
+table.SignTraceDefault TR.Running TD.SignCell{color : #999999;}
+table.SignTraceDefault TR.DataRow TD.SignCell SPAN.Owner{color:#999999}
+
+table.comments{display:inline-table; border:solid 1px #dcdcdc;box-sizing: border-box;-moz-box-sizing: border-box;-webkit-box-sizing: border-box;}
+table.comments td.cms-head{background-color:#f5f5dc;padding-left:3px;padding-top:2px;padding-bottom:1px;border-bottom:solid 1px #dcdcdc;}
+table.comments td.cms-body{margin:0px;padding:0px;position:relative;padding-left:0px;}
+table.comments td.cms-body input{width:100%;margin:0px;border:none;position:relative;left:0px;padding-left:3px;box-sizing: border-box;-moz-box-sizing: border-box;-webkit-box-sizing: border-box;}
+table.comments td.cms-body textarea{width:100%;margin:0px;border:none;position:relative;left:0px;padding-left:3px;box-sizing: border-box;-moz-box-sizing: border-box;-webkit-box-sizing: border-box;}
+table.comments td.his-head{background-color:#f5f5dc;padding-left:3px;padding-top:2px;padding-bottom:1px;border-top:solid 1px #dcdcdc;border-bottom:solid 1px #dcdcdc;}
+table.comments td.his-body{margin:0px;padding:0px;position:relative;padding-left:0px;}
+table.comments td.his-body textarea{width:100%;margin:0px;border:none;position:relative;left:0px;padding-left:3px;box-sizing: border-box;-moz-box-sizing: border-box;-webkit-box-sizing: border-box;}
+table.comments td.his-body-span { padding:3px;}
+table.comments td.his-body-span span.cmt-flag{color:#999999}
+table.comments td.his-body-span span.cmt-body{color:#999999; display:block;}
+
+.yz-extcontrol-designtime-cnt
+{
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+}
+    
+.yz-extcontrol-designtime-empty
+{
+    background-color:#f5f5f5;
+    border:solid 1px #ddd;
+    height:100%;
+}
+
+.yz-extcontrol-designtime-element
+{
+    color:#aaa
+}
+    
+div.yz-html-editor {border:solid 1px #A9BFD3; background-image:url('WebResource.axd?d=YcZAnQxS1mAiUW1Co9makM1LctFMUtdt5AUvG1GgIPTksY5xYh3HMc2f6x7-xbqCSyHX6pbp9FcoULMvsgoRHDS5CKSqt7Q1mFJOPEQf7gttcK1keBcMN-G5sh9hE1Kl8Rbd-tYWVhJu0rCUNILVlty48XsJaYojWz9lU81KsGPyWRjA0&t=637383750520000000'); background-position:top; background-repeat:repeat-x; overflow:hidden}
+div.yz-html-editor div{height:36px;border:none; background-image:url('WebResource.axd?d=qvTfC-bWF8nXGV-9G6bXe4ymr0Cc0r4KVjjJD2erhAvYz4-Lc8uFKhZ3hHGD7jDOzm3sMuaVMJS5krOKf0HHFMlmRsvpInmNOCiHEzTFpb5NtXWiCV34iK6gYu-XBlN1e1x8fgdU3wqSL0Qms5d9dwWsGOajjzYTEtBrEN-17q0GoGHT0&t=637383750520000000'); background-position:top left; background-repeat:no-repeat}
+
+.yz-xform-field-cnt
+{
+    display:inline-block;
+    border: none;
+    margin: 0px;
+    padding: 0px;
+    text-align:left;
+    /* background-color:yellow; */
+    vertical-align:middle;
+    position:relative;
+}
+
+.yz-xform-field-wrap
+{
+    background-color:White;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    height:100%;
+}
+
+.yz-xform-select-cnt .yz-xform-field-wrap
+{
+    border:solid 1px #dcdcdc;
+}
+
+.yz-xform-field-wrap-trigger
+{
+    border:none;
+    background-color:transparent;
+    padding:0px;
+    height:100%;
+    width:100%;
+    margin-right:0px;
+    _margin-right:0px;
+}
+
+.yz-xform-field-split-trigger
+{
+    display:none;
+    width:0px;
+    height:100%;
+    float:right;
+    background-color:transparent;
+}
+
+.yz-xform-field-split-field
+{
+    border:none;
+    background-color:transparent;
+    padding:0px;
+    height:100%;
+    margin-right:0px;
+    _margin-right:0px;
+    position:relative;
+}
+
+.yz-xform-field-content-wrap1
+{
+    border:none;
+    background-color:transparent;
+    padding:0px;
+    height:100%;
+    width:100%;
+    display:inline-table;
+}
+
+.yz-xform-field-content-wrap2
+{
+    border:none;
+    background-color:transparent;
+    padding:0px;
+    height:100%;
+    width:100%;
+    display:table-cell;
+    vertical-align:middle;
+    position:relative;
+    /*
+    *display:inline-block;
+    *vertical-align:middle;
+    */
+}
+
+.yz-xform-field-ele-assist
+{
+    display:none;
+    /*
+    *display:inline;
+    *width:0px;
+    *height:100%;
+    *vertical-align:middle;
+    *zoom:1;
+    */
+}
+
+.yz-xform-field-ele
+{
+    display:block;
+    width:100%;
+    text-align: left;
+    vertical-align:middle;
+    /*
+    *display:inline;
+    *zoom:1;
+    */
+}
+
+.yz-xform-field-ele-trans
+{
+    background-color:transparent;
+}
+
+.yz-xform-field-ele-input
+{
+    border:none;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    padding:1px 3px;
+    margin:0px;
+    outline:none;
+    height:100%;
+    /*
+    *position:absolute;
+    *top:0;
+    *left:0;
+    */
+}
+
+.yz-xform-field-ele-textarea
+{
+    height:100%;
+    /*
+    *position:absolute;
+    *top:0;
+    *left:0;
+    */
+}
+
+.yz-xform-textarea-cnt .yz-xform-field-content-wrap1
+{
+    display:run-in;
+}
+
+.yz-xform-textarea-cnt .yz-xform-field-content-wrap2
+{
+    display:run-in;
+}
+
+.yz-xform-field-disabled .yz-xform-field-wrap,.yz-xform-field-notaviliable .yz-xform-field-wrap
+{
+    border-color:#dcdcdc !important;
+}
+
+.yz-xform-field-disabled .yz-xform-field-ele,.yz-xform-field-notaviliable .yz-xform-field-ele
+{
+    filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=50);    
+    opacity:0.5;
+}
+
+.yz-xform-read .yz-xform-field-disabled .yz-xform-field-ele,
+.yz-xform-read .yz-xform-field-notaviliable .yz-xform-field-ele
+{
+    filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=100);    
+    opacity:1;
+}
+
+.yz-xform-read input:disabled,
+.yz-xform-read textarea:disabled
+{
+    color: #000;
+}
+
+.yz-form-field-mask-overlay
+{
+    display:none;
+}
+
+.yz-xform-field-disabled .yz-form-field-mask-overlay
+{
+    display:inherit;
+    background-color: rgba(255, 255, 255, .75);
+}
+
+.yz-xform-field-focus .yz-xform-field-wrap
+{
+    border-color:#377fe9 !important;        
+}
+
+.yz-xform-field-focus .yz-xform-textbox-input
+{
+    /*background-color:#eef7ff !important;*/
+}
+
+.yz-xform-field-ele-select
+{
+    padding:0px;
+}
+    
+.yz-xform-field-ele-select,.yz-xform-datetime-cnt .yz-xform-field-ele-input
+{
+    height:auto;
+}
+
+/*简单布局，带absolute附加元素*/
+.yz-xform-simple-cnt
+{
+    position:relative;
+    font-size:0px;
+}
+
+.yz-xform-simple-cnt .yz-xform-field-ele
+{
+    height:100%;
+}
+
+.yz-xform-field-trigger-absolute
+{
+    pointer-events:none;
+    font-size:1px;
+    position:absolute;
+    background-position:center center;
+    background-repeat:no-repeat;
+}
+
+/*hyperlink*/
+.yz-xform-field-disabled .yz-xform-field-hyperlink
+{
+    cursor:text;
+}
+
+/*DropDownList/ListBox*/
+.yz-xform-select-cnt .yz-xform-field-wrap 
+{
+    font-size:0px;
+}
+
+/*TextBox*/
+.yz-xform-textbox-cnt .yz-xform-field-wrap    
+{
+    font-size:0px;
+}
+
+/*日期控件*/
+.yz-xform-datetime-cnt .yz-xform-field-wrap    
+{
+    font-size:0px;
+}
+
+.yz-xform-field-ele-hour,.yz-xform-field-ele-minutes
+{
+    display:inline-block;
+    width:40px;
+}
+
+.yz-xform-field-ele-hour
+{
+    margin-left:8px;
+}
+
+.yz-xform-field-ele-time
+{
+    display:inline-block;
+    width:60px;
+    margin-left:8px;
+}
+
+.yz-xform-field-trigger-date
+{
+    display:inline-block;
+    width:17px;
+    height:16px;
+    margin:0px;
+    background-image:url('WebResource.axd?d=zhCjuwSrwVLzXr7nrLY7X8GxcUf7_c5h33ALIa3Vyo43kDf5eW4iUf4I_ziURO6HGqnmSKc_KFHFs5lTa1fmdZTjlt6Rs9I7fOsL3NUWYuuZe_-wPtnHi6op2cnku8PQi9e6Wge5ehoFiSLkKKTzTcuN9b4V8HyLaTbMHMeOJ_shyWWx0&t=637383750520000000');
+    background-repeat:no-repeat;
+    background-position:center center;
+    cursor:pointer;
+}
+
+    .yz-xform-datetime-cnt .yz-xform-field-split-trigger
+    {
+        width:auto;
+        display:block;
+    }
+
+.yz-xform-datetime-cnt-displayonly .yz-xform-field-split-trigger
+{
+    width:0px;
+    display:none;
+}
+
+.yz-xform-datetime-cnt-triggeronly .yz-xform-field-split-field
+{
+    margin-right:17px;
+    _margin-right:17px;
+}
+        
+.yz-xform-datetime-cnt-hour .yz-xform-field-split-field
+{
+    margin-right:85px;
+    _margin-right:85px;
+}
+
+.yz-xform-datetime-cnt-hourminutes .yz-xform-field-split-field
+{
+    margin-right:105px;
+    _margin-right:105px;
+}
+    
+.yz-xform-field-disabled .yz-xform-field-trigger-date
+{
+    background-image:url('WebResource.axd?d=T4awuBXJbkhykHlozBzXkUYJroawG8OI2DF1d2WXTtwOg_xEDpgaEu1kEmoEZeQZW-EeFAWu0gg0zBDj3LWNgMgeaua4FBqTBgYq4HPlHzGmUAwkA1MotFZbHrPlCf-EB0HkkiU6zxCJYJrOIxKacq5MlNdguNtswQHl_gkGFoGqVFmN04GkYCNuFLdsLlHnDRc2Ng2&t=637383750520000000');    
+    cursor:default;
+}
+
+/*ImageAttachment*/
+
+.yz-xform-imageattachment-cnt .yz-xform-field-wrap
+{
+    position:relative;
+    text-align:center;
+    user-select: none;
+    -o-user-select: none;
+    -ms-user-select: none;
+    -moz-user-select: -moz-none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    -webkit-user-drag: none;
+    overflow:hidden;
+    background-color:#fff;
+}
+
+.yz-xform-imageattachment-cnt .yz-xform-field-content-wrap1
+{
+    width:auto;
+}
+
+.yz-xform-field-imageattachment-image
+{
+    width:auto;
+    cursor:pointer;
+    background-color:White;
+}
+
+.yz-xform-imageattachment-cnt-empty .yz-xform-field-imageattachment-image
+{
+    display:none;
+}
+
+.yz-xform-field-imageattachment-opt-cnt
+{
+    position:absolute;
+    top:-16px;
+    right:0px;
+    background-color:transparent;
+}
+
+.yz-xform-field-imageattachment-opt-action
+{
+    display:inline-block;
+    text-align:center;
+    width:16px;
+    height:16px;
+    margin:0px;
+    cursor:pointer;
+    background-position:center center;
+    background-repeat:no-repeat;
+}
+
+.yz-xform-field-imageattachment-opt-add
+{
+    position:relative;
+    background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAIVBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABt0UjBAAAAC3RSTlNrAAYnYVMqRTdHJq41qM4AAABZSURBVAjXYxAUVCsNTxIUZBAUdmBgYDEEMhoYgIBDkEGKgYHZgIHBkEGFgYFJgYHBicEAwmBmKIAw2BkC2JQUhZQSWOEMuBRcMVw73ECEFQhLBdWmRgKdAQBv3wxHxViqoQAAAABJRU5ErkJggg==);
+    
+}
+
+.yz-xform-field-imageattachment-opt-add:hover
+{
+    background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAKlBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKE86IAAAADnRSTlOwAApCoIlFdHIBP11ZPuEUIuIAAABaSURBVAjXYxAUVCsNTxIUZBCUcmBgYFkIZBxgAAJuQQZZBgZmAwYGQwYVBgYmBQYGJwYDCIOZoQHC4GAIYFPSnKSUwApnwKXgihHapaAGIqwQFAZZaigIdwYAKScOV9ZL5EAAAAAASUVORK5CYII=);
+}
+
+
+.yz-xform-field-imageattachment-opt-del
+{
+    margin-left:1px;
+    background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAJ1BMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADdEvm1AAAADXRSTlNrAGIVKiVFHVQ1U1EUH5kebQAAAF1JREFUCNdjEBQUyWhzFBRkEBRVYGBgCgQyJjAAAacggygDGAQyCDG4KzCVMCgyODAUGimLM7AyJDAoCxsaMbAxLGBgMpRRYOAGM4SBDLgUXDFcO9xAmBUIS+HOAABOKg8yWkoHqgAAAABJRU5ErkJggg==);
+}
+
+.yz-xform-field-imageattachment-opt-del:hover
+{
+    background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAMFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABaPxwLAAAAEHRSTlOwAKIiRXIHOy+KVz4wiYUjdldqfQAAAGBJREFUCNdjEBRMiZzqJijIICiuwMDAVAhkLGAAAi5BBmkGMChkSGLwUGBqYVBjcGA4aKQswcDNEMCgLGxoxMDKcIGByVBYgYEPxPgIYsClIIplGLjh2uEGwqxAWAp3BgBh1BMHU32fsgAAAABJRU5ErkJggg==);
+}
+
+.yz-xform-field-designtime .yz-xform-field-imageattachment-opt-cnt
+{
+    /*top:0px;*/
+}
+
+.yz-xform-imageattachment-cnt.yz-xform-field-disabled .yz-xform-field-wrap
+{
+    background-color:#f5f5f5!important;
+}
+
+/*attachments*/
+.yz-xform-field-attachments-opt-cnt
+{
+    display:inline-block;
+}
+
+.yz-xform-field-attachments-opt-action
+{
+    display:inline-block;
+    height:23px;
+    line-height:23px;
+    vertical-align:middle;
+    padding:0px 10px 0px 25px;
+    background: #a00f0f url('WebResource.axd?d=U7nZXIrLeU9KOmHaaYHOw0MKoGsTmo7RFSXLavSAgbPx5DK6DYU4DMEJ2yUxWup0ojVYYJgL5yFGXv2shxoCS8_YIGQwM6E7QkWt9VnXKSvunkePbwqQtDG8Llb2FlEVbGPx9mORRUTAcfr4W8TjgV7uMAd9yIigqdMgFTscSALhRO250&t=637383750520000000') no-repeat 5px 3px;
+    color:#fff;
+    border: 1px solid #ff0000;
+    cursor:wait;
+}
+
+.yz-xform-field-attachments-opt-add
+{
+    position:relative;
+}
+
+.yz-xform-field-attachments-opt-action:hover 
+{
+    background-color: #84BB11;
+}
+
+.yz-xform-field-attachments-item {background: #eff9d7; margin-bottom: -1px; border: 1px solid #bccb96; box-sizing: border-box;line-height: 24px; height: 24px; position: relative; overflow:hidden}
+.yz-xform-field-attachments-item a { color: #355305; cursor: pointer; display: block; padding-left: 30px; padding-right: 5px; position: absolute; left: 0px; top: 0px; background: no-repeat 6px 3px; outline: none;text-decoration:none;}
+.yz-xform-field-attachments-item a:hover{color: #F90;text-decoration:none;}
+.yz-xform-field-attachments-item .flag { display: block; height: 22px; width: 22px; position: absolute; left: 0px; top: 0px; overflow: hidden;}
+.yz-xform-field-attachments-item .size { padding-left: 5px; color: #999; font-size: 10px}
+.yz-xform-field-attachments-item b { position: absolute; right: 30px; top:0px; font-weight: normal; color: #355305; }
+.yz-xform-field-attachments-item .del { position: absolute; right: 0px; top:0px;background: url('WebResource.axd?d=1AtHPLrBbTKqwZ8Z0HDGw2vUgXEZxjPt5Y5gfWGnGAxfqv-cUy91PRnFSIDnggSlSxdAZaE7GFYxRdOcjKWcas7UGsfrVdcoacbpK-U_IxDP8jE4tgmmHJR5heT-MFxNFusBg_Fdz7Neis7m56WRJaM0spx2F5sNaws3f4rUi2KVfrP70&t=637383750520000000') no-repeat center center; height: 22px; width: 22px; overflow: hidden; cursor: pointer; }
+
+.yz-xform-attachments-cnt .yz-xform-field-wrap
+{
+    height:auto;
+}
+
+.yz-xform-attachments-cnt-horz .yz-xform-field-attachments-item {float:left;overflow:visible; margin-right:0px; margin-right:-1px;}
+.yz-xform-attachments-cnt-horz .yz-xform-field-attachments-item a {position: static;margin-right: 30px; white-space:nowrap}
+.yz-xform-attachments-cnt-horz .add {padding-left:0px; padding-right:0px; width:20px; background-position:2px 3px;}
+.yz-xform-attachments-cnt-horz .yz-xform-field-attachments-opt-cnt 
+{
+    float:left;
+}
+
+.yz-xform-attachments-cnt-horz .yz-xform-field-attachments-opt-action-text
+{
+    display:none;
+}
+
+.yz-xform-attachments-cnt-horz .yz-xform-field-attachments-opt-action
+{    
+  height: 22px;
+  padding: 0px;
+  width: 22px;
+  background-position: 3px 2px;
+}
+
+.yz-xform-field-attachments-item-wait
+{
+    background-color: #ffffff;
+}
+
+.yz-xform-field-attachments-item-uploading {background: #eff9d7 url('WebResource.axd?d=_DBXxaOAaOfhzliTXRZhRRUax5I2KcKTtWpDfSS8SfMQmEUEWDazO39iFi7ILszpg1n1XLVA6KQ9YZqSbFoZ758BCOKGcYTDDsKfwk6Rjr-MGcS_gce8vQahbG9pMFFEKFW91fXAG2HOxcnek0rQ1iK5yUxfF5UMaYdYLsK5U6K0gewq0&t=637383750520000000') repeat-y -1px 0px; }
+.yz-xform-field-attachments-item-lastitem 
+{
+    margin-bottom:1px;
+}
+.yz-xform-attachments-cnt-horz .yz-xform-field-attachments-item-lastitem
+{
+    margin-bottom:0px;
+    margin-right:1px;
+}
+
+
+.yz-xform-field-disabled .yz-xform-field-attachments-opt-cnt
+{
+    display:none;
+}
+
+.yz-xform-field-disabled .yz-xform-field-attachments-item .del
+{
+    display:none;
+}
+
+.yz-xform-field-disabled .yz-xform-field-attachments-item-lastitem
+{
+    margin-bottom:0px;
+    margin-right:0px;
+}
+
+.yz-xform-attachments-bahavior-appendonly .yz-xform-field-attachments-item-history .del
+{
+    display:none;
+}
+
+/*GridLineNo*/
+.yz-xform-gridno-cnt .yz-xform-field-wrap
+{
+    background-color:#dcdcdc;
+}
+
+/*CheckBoxList*/
+.yz-xform-field-checkradio-item-wrap input
+{
+    height:auto;
+}
+
+.yz-xform-field-checkradio-item-wrap
+{
+    display:table-cell;
+    vertical-align:middle;
+    white-space: nowrap;
+}
+
+.yz-xform-field-checkradio-item-wrap input
+{
+    vertical-align:middle;
+    cursor:pointer
+}
+
+.yz-xform-field-checkradio-item-wrap label
+{
+    vertical-align:middle;
+    padding:0px 0px 0px 3px;
+    cursor:pointer
+}
+
+.yz-xform-field-disabled .yz-xform-field-checkradio-item-wrap input,.yz-xform-field-disabled .yz-xform-field-button,.yz-xform-field-checkradio-item-wrap.yz-xform-field-disabled input
+{
+    cursor:auto;
+}
+
+.yz-xform-field-disabled .yz-xform-field-checkradio-item-wrap label,.yz-xform-field-checkradio-item-wrap.yz-xform-field-disabled label
+{
+    cursor:auto;
+    filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=50);    
+    opacity:0.5;
+}
+
+.yz-xform-field-repeater-cnt.yz-xform-field-disabled,.yz-xform-field-checkradio-item-wrap.yz-xform-field-disabled
+{
+    border-color:#dcdcdc !important;
+}
+
+.yz-xform-field-checkradio-item-wrap
+{
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+}
+/*radio*/
+
+.yz-xform-field-radiobutton-item-wrap input
+{
+    /*display: inline-block;
+    padding-top: 3px;
+    padding-top: 0px\9;*/
+    margin-bottom:3px;
+    margin-bottom:0px\9;
+}
+
+/*button*/
+.yz-xform-field-button
+{
+    cursor:pointer;
+    padding:0px 6px;
+    padding:1px 6px\9;
+}
+
+.yz-xform-field-button.yz-xform-field-disabled
+{
+    cursor:default;
+}
+
+/*browserbutton*/
+.yz-xform-field-browserbutton
+{
+    padding:0px;
+    padding:1px 1px\9;
+}
+
+.yz-xform-field-browserbutton.yz-xform-field-disabled
+{
+}
+
+/*snapshot*/
+.yz-xform-field-snapshotbutton
+{
+    padding-right:18px;
+    text-align:center;
+}
+
+.yz-xform-field-trigger-more
+{
+    right:10px;
+    top:0px;
+    bottom:2px;
+    width:6px;
+    background-image:url('WebResource.axd?d=Ik9aeaSvhMLevw_D5gAjMXWIMrZaJEfqzCuXgFqN0vIZQHyoK0r0V0EdeDfE7txDqtPkCgE5U12nrxTHVef90p_2mMJWqINlJcCORFHpzClP3YcHeOkuF7UG6BBTGR1xC-6IYJ9IAIpo9rjEnQB2t9_oxzU1&t=637383750520000000');
+}
+
+/*taskstatus*/
+.yz-xform-field-taskstatus {margin:0px}
+.yz-xform-field-taskstatus .yz-step{}
+.yz-xform-field-taskstatus .yz-step-seprator{color:#d4d4d4; padding-left:2px; padding-right:2px;}
+.yz-xform-field-taskstatus .yz-step-running{color:green;}
+.yz-xform-field-taskstatus .yz-step-running-current{font-weight:bold;}
+.yz-xform-field-taskstatus .yz-task{}
+.yz-xform-field-taskstatus .yz-task-approved{color:green; font-weight:bold}
+.yz-xform-field-taskstatus .yz-task-rejected{color:red; font-weight:bold}
+.yz-xform-field-taskstatus .yz-task-aborted{color:red; font-weight:bold}
+.yz-xform-field-taskstatus .yz-task-deleted{color:red; font-weight:bold}
+.yz-xform-field-taskstatus .yz-task-unknow{color:red; font-weight:bold}
+
+/*commentstextbox*/
+.yz-xform-field-commentstextbox
+{
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    display:inline-block;
+}
+
+.yz-xform-barcode
+{
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    text-align: center;
+    overflow: visible;
+}
+
+/*
+.yz-xform-datetime-cnt-hour .yz-xform-field-ele-input
+{
+    background-color:Red;
+}
+
+.yz-xform-datetime-cnt.yz-xform-field-cnt-designtime .yz-xform-field-split-field
+{
+    position:relative;
+    top:-2px;
+}
+
+.yz-xform-datetime-cnt.yz-xform-field-cnt-designtime .yz-xform-field-split-trigger
+{
+    position:absolute;
+    top:0;
+    right:0;
+    float:none;
+    height:12px
+}
+*/

@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserControl
 {
-    private const string BindDB = "TOPCO_BPM";
+    private const string BindDB = "BPMFORMDBConnString";
     private const string BindTable = "APP_EFORM_COMMON";
 
     public bool ReadOnly { get; set; }

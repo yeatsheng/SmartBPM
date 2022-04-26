@@ -10,13 +10,12 @@ using Topco.WebUserControls.AutoComplete;
 
 public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserControl
 {
-    private const string BindDB = "TOPCO_BPM";
+    private const string BindDB = "BPMFORMDBConnString";
     private const string BindTable = "APP_EFORM_COMMON";
 
     protected void Page_Load(object sender, EventArgs e)
     {
         InitControl();
-        BindingData();
     }
 
     private void InitControl()
@@ -30,12 +29,53 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
         if (ReadOnly)
         {
             if (Colorable) atcAttachForm.BackColor = Color.WhiteSmoke;
-            atcAttachForm.Enabled = false;
+            atcAttachForm.Visible = false;
+
+            var attachInfo = GetAttachInfo().FirstOrDefault();
+            if (attachInfo != null)
+            {
+                linkAttach.Visible = true;
+                linkAttach.NavigateUrl = string.Format("../Read.aspx?pid={0}&tid={1}", attachInfo.StepID, attachInfo.TaskID);
+                linkAttach.Text = attachInfo.AttachFormName;
+            }
+
             return;
         }
 
         if (Colorable) atcAttachForm.BackColor = Color.LightGoldenrodYellow;
         atcAttachForm.Enabled = true;
+        BindingData();
+    }
+
+    private IEnumerable<AttachInfo> GetAttachInfo()
+    {
+        var taskId = Request.Params.AllKeys.Contains("tid") ? Request.Params["tid"] : string.Empty;
+        if (string.IsNullOrEmpty(taskId))
+        {
+            return new List<AttachInfo>().AsEnumerable();
+        }
+
+        var sql = @"
+            with base as (
+            select s.AttachFormName,t.TaskID
+            from APP_EFORM_COMMON s
+            inner join APP_EFORM_COMMON t on t.FormInstID = s.AttachForm
+            where s.TaskID = @TaskID
+            )
+            select AttachFormName,base.TaskID,max(StepID) as 'StepID'
+            from base
+            inner join BPMDB.dbo.BPMInstProcSteps step on step.TaskID = base.TaskID
+            group by AttachFormName,base.TaskID 
+        ";
+        var sqlParams = new
+        {
+            TaskID = taskId
+        };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            return ee.Query<AttachInfo>(sql, sqlParams);
+        }
     }
 
     private void BindingData()
@@ -49,7 +89,7 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
         }
 
         var sql = string.Format(@"
-            SELECT e.FormInstID,e.Folio
+            SELECT e.FormInstID,e.Folio + '('+e.FormInstID+')' as Folio
             FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
             inner join BPMInstTasks t on t.TaskID = e.TaskID
             WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State=N'Approved' {0}
@@ -74,4 +114,11 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
     /// 指定單別
     /// </summary>
     public IEnumerable<string> AssignForms { get; set; }
+}
+
+class AttachInfo
+{
+    public string AttachFormName { get; set; }
+    public int TaskID { get; set; }
+    public int StepID { get; set; }
 }

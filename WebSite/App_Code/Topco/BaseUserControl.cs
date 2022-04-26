@@ -2,6 +2,7 @@
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
 
 /// <summary>
@@ -14,6 +15,17 @@ public class BaseUserControl : System.Web.UI.UserControl
     public readonly IDbService _dbSrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
+
+    public string ControlName
+    {
+        get
+        {
+            var fullName = this.GetType().Name;
+            var splitNames = fullName.Split('_');
+
+            return splitNames[splitNames.Length - 2];
+        }
+    }
 
     public UserInfoModel LoginUser
     {
@@ -40,6 +52,7 @@ public class BaseUserControl : System.Web.UI.UserControl
     {
         _tamSrv = new TAMService(context ?? Context);
         _dbSrv = new DbService();
+        _commSrv = new CommonService();
     }
 
     private void SetLoginUser()
@@ -55,7 +68,11 @@ public class BaseUserControl : System.Web.UI.UserControl
     private void SetPageLangs()
     {
         var uid = LoginUser.UserID;
-        //TODO 透過API抓語系資料
-        _pageLangs = new Dictionary<string, string>();
+        _pageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        {
+            ProjName = "BPM",
+            PageName = ControlName,
+            Lang = LoginUser.Language,
+        });
     }
 }

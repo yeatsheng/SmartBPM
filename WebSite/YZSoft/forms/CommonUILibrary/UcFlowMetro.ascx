@@ -1,38 +1,37 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UcFlowMetro.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UcFlowMetro" %>
-<table width="100%" border="0" cellspacing="0" cellpadding="1" align="center">
-    <tbody>
-        <tr>
-            <td align="center" height="3" class="s9lh14ls1" width="100%">
-                <img src="../images/eForm/form_icon_bluedot_left.gif" align="absmiddle" height="7" width="92">
-                <font color="#CC0000" id="lblStats" runat="server">目前狀態</font>
-                <img src="../images/eForm/form_icon_bluedot_right.gif" align="absmiddle" height="7" width="92">
-                <div id="divFlow" runat="server" style="display: none;">
-                    <img src="../images/eForm/nodepic3_3.gif" align="absbottom" id="imgFlow" runat="server">
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td align="center" height="3" class="s9lh14ls1" width="100%" id="tdUsers" runat="server"></td>
-        </tr>
-    </tbody>
-</table>
+
+<div class="dottedline">
+    <span>……………………………………………………………………………………………</span>
+</div>
+<h2 id="h2Status" class="h2A-text" runat="server">
+    <asp:Label runat="server" ID="lblStats"><%=PageLangs.Get("EForm_FlowMetro_CurrentStatus", "目前狀態")%></asp:Label>
+</h2>
+
+<div class="custom-container">
+    <ul class="steps-bar" id="ulFlow" runat="server">
+    </ul>
+</div>
 
 <script>
     FnsReady.push(function () {
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
         var $lblStats = $('#<%= lblStats.ClientID %>');
-        var $divFlow = $('#<%= divFlow.ClientID %>');
-        var $imgFlow = $('#<%= imgFlow.ClientID %>');
-        var $tdUsers = $('#<%= tdUsers.ClientID %>');
-        if ($trHistory.length === 0) $lblStats.html($lblStats.html() + ": 發起");
+        var $ulFlow = $('#<%= ulFlow.ClientID %>');
+
+        if ($trHistory.length === 0) {
+            $lblStats.html('<%=PageLangs.Get("EForm_ApplyStatus", "目前狀態：發起")%>');
+            $ulFlow.remove();
+        }
 
         if ($trHistory.length > 0) {
 
-            var preWord = '  ＞';
+            
             var lastUser = '';
-            var appendUsers = '';
-            var coSignName = '會簽中';
+            var appendUsers = [];
+            var coSignName = '<%=PageLangs.Get("countersigned", "會簽中")%>';
             var length = $trHistory.length;
+
+            $('#<%= h2Status.ClientID %>').attr('class', 'h2B-text');
 
             for (var i = 0; i < $trHistory.length; i++) {
                 var user = $($trHistory[i]).find('td.SignCell').html();
@@ -44,8 +43,7 @@
                 }
 
                 if ($($trHistory[i]).attr('class').indexOf('Running') >= 0) {
-
-                    if (stepName.indexOf('會簽') >= 0) {
+                    if (stepName != undefined && stepName.indexOf('會簽') >= 0) {
                         length -= 1;
                         lastUser = coSignName;
                         continue;
@@ -55,19 +53,17 @@
                     continue;
                 }
 
-                if (i != 0) appendUsers += preWord;
-                appendUsers += user;
+                appendUsers.push(user);
             }
 
-            if (lastUser != '') appendUsers += preWord + lastUser;
+            if (lastUser != '') appendUsers.push(lastUser);
             if (lastUser == coSignName) length += 1;
-
-            $imgFlow.attr('src', '../images/eForm/nodepic' + length + '_' + length + '.gif');
-            $tdUsers.html(appendUsers);
-
-            $divFlow.show();
-            $imgFlow.show();
-            $tdUsers.show();
+            for (var i = 0; i < appendUsers.length; i++) {
+                var isRunning = $($trHistory[i]).attr('class').indexOf('Running') > 0
+                var isLast = i == appendUsers.length - 1;
+                var className = isLast && isRunning ? 'step-item empty' : 'step-item success';
+                $ulFlow.append('<li class="' + className + '" step-name="' + appendUsers[i] + '"><div><i class="fa fa-check"></i></div></li>');
+            }
         }
     });
 </script>

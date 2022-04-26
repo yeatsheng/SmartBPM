@@ -32,6 +32,17 @@ function triggerClickByName(name) {
 function gotoInBox() {
     window.parent.location.href = INBOX_URL;
 }
+
+function showLoading(isShow) {
+    if (isShow == undefined) isShow = true;
+
+    if (isShow === true) {
+        loadingModal.show();
+        return;
+    }
+
+    setTimeout("loadingModal.hide()", 1000);
+}
 //依照BPM工具列按鈕名稱取得索引位置
 function getToolBarItmeIndex(name) {
     var items = GetOwnerCtItems();
@@ -45,6 +56,10 @@ function getToolBarItmeIndex(name) {
 $(document).ready(function (e) {
     //表單送件時轉址位置設定
     parent.yzfuncbuffer_windowclose = gotoInBox;
+    loadingModalEL = document.getElementById('loadingModal');
+    if (loadingModalEL != null) {
+        loadingModal = new bootstrap.Modal(loadingModalEL);
+    }
 });
 
 agent.on({
