@@ -36,7 +36,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="stylesheet" href="../../style/eForm/style.css">
-    <link href="../../style/eForm/3.3.4-bootstrap.min.css" rel="stylesheet">
+    <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../style/eForm/all.css">
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
@@ -77,7 +77,7 @@
                             <aspxform:XDateTimePicker ID="dtpValidityDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             <button class="btn btn-secondary" id="btnPWD" type="button" onclick="getPWD();" style="display: none;"><%=PageLangs.Get("eform213_GetPWD", "取得密碼")%></button>
                             <aspxform:XTextBox ID="txtTempPWD" runat="server" ForeColor="White"></aspxform:XTextBox>
-                        </div>                        
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-2B">

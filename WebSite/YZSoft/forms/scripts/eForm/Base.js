@@ -5,6 +5,7 @@ var FnsSubmit = [];
 var FnsAfterSubmit = [];
 var FnsBeforeSave = [];
 var FnsAfterSaveDraft = [];
+var isShowLoading = false;
 
 //取得BPM表單工具列物件
 function GetOwnerCt() {
@@ -34,14 +35,17 @@ function gotoInBox() {
 }
 
 function showLoading(isShow) {
+
     if (isShow == undefined) isShow = true;
 
     if (isShow === true) {
-        loadingModal.show();
+        isShowLoading = true;
+        loadingModal.show(loadingModalEL);
         return;
     }
 
-    setTimeout("loadingModal.hide()", 1000);
+    loadingModal.hide(loadingModalEL);
+    isShowLoading = false;
 }
 //依照BPM工具列按鈕名稱取得索引位置
 function getToolBarItmeIndex(name) {
@@ -59,6 +63,9 @@ $(document).ready(function (e) {
     loadingModalEL = document.getElementById('loadingModal');
     if (loadingModalEL != null) {
         loadingModal = new bootstrap.Modal(loadingModalEL);
+        loadingModalEL.addEventListener('shown.bs.modal', function (event) {
+            if (isShowLoading === false) loadingModal.hide(loadingModalEL);
+        })
     }
 });
 
