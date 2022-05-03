@@ -19,14 +19,14 @@
         var srv = new FRM213Service(_dbSrv);
 
         uceFormHeader.FormName = PageLangs.Get("eform213_FormName", "DBA 密碼變更申請單");
-        ddlTargetDB.XDataBind = ddlTargetDB.GetBPMBindingString(BindDB, BindTable);
+        chkTargetDB.XDataBind = chkTargetDB.GetBPMBindingString(BindDB, BindTable);
         txtDBUserID.XDataBind = txtDBUserID.GetBPMBindingString(BindDB, BindTable);
         dtpValidityDateS.XDataBind = dtpValidityDateS.GetBPMBindingString(BindDB, BindTable);
         dtpValidityDateE.XDataBind = dtpValidityDateE.GetBPMBindingString(BindDB, BindTable);
         lblComment.XDataBind = lblComment.GetBPMBindingString(BindDB, BindTable);
 
-        ddlTargetDB.DataSource = srv.GetTargetDB();
-        ddlTargetDB.DataBind();
+        chkTargetDB.DataSource = srv.GetTargetDB();
+        chkTargetDB.DataBind();
     }
 </script>
 <!DOCTYPE html>
@@ -57,13 +57,15 @@
                         <div class="col-2B">
                             <%=PageLangs.Get("eform213_TargetDB", "變更DB")%>
                         </div>
-                        <div class="col-4">
-                            <aspxform:XDropDownList ID="ddlTargetDB" DataTextField="txt" DataValueField="val" runat="server" Width="250"></aspxform:XDropDownList>
+                        <div class="col-10">
+                            <aspxform:XCheckBoxList ID="chkTargetDB" runat="server" DataTextField="txt" DataValueField="val"></aspxform:XCheckBoxList>
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="col-2B">
                             <%=PageLangs.Get("eform213_DBUserID", "DBA帳號")%>
                         </div>
-                        <div class="col-4">
+                        <div class="col-10">
                             <aspxform:XTextBox ID="txtDBUserID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="20"></aspxform:XTextBox>
                         </div>
                     </div>
