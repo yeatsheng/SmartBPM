@@ -116,8 +116,7 @@ public class BaseForm : System.Web.UI.Page
             ClientScript.RegisterStartupScript(this.GetType(), "validePermission",
                 string.Format(@"
                 <script>
-                    alert('{0}');
-                    $('form').remove();
+                    handleNoPermisson('{0}');
                 </script>
                 ", PermissionMsg));
         }
