@@ -78,7 +78,7 @@
                             <div class="symbol">&nbsp;~&nbsp;</div>
                             <aspxform:XDateTimePicker ID="dtpValidityDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             <button class="btn btn-secondary" id="btnPWD" type="button" onclick="getPWD();" style="display: none;"><%=PageLangs.Get("eform213_GetPWD", "取得密碼")%></button>
-                            <aspxform:XTextBox ID="txtTempPWD" runat="server" ForeColor="White"></aspxform:XTextBox>
+                            <input type="text" value="" id="txtTmpPWD" style="color:white;border:0px;z-index:-1;">
                         </div>
                     </div>
                     <div class="row">
@@ -128,12 +128,13 @@
                         return;
                     }
 
-                    var $txtTempPWD = $('#txtTempPWD input');
-                    $txtTempPWD.val(data.pwd);
-                    $txtTempPWD.select();
-                    document.execCommand('copy');
-                    $txtTempPWD.val('');
+                    var copyText = document.getElementById("txtTmpPWD");
+                    copyText.value = data.pwd;
+                    copyText.select();
+                    copyText.setSelectionRange(0, 99999); 
+                    navigator.clipboard.writeText(copyText.value);
                     showLoading(false);
+
                     alert('<%=PageLangs.Get("eform213_CopyPWD", "密碼已經複製到剪貼簿")%>');
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
