@@ -124,6 +124,11 @@
 
                 var formData = data.FormData.FRM213;
 
+                if (formData["TargetDB"] == '') {
+                    alert('請選擇<%=PageLangs.Get("eform213_TargetDB", "變更DB")%>');
+                    return false;
+                }
+
                 if (formData["DBUserID"] == '') {
                     alert('請輸入<%=PageLangs.Get("eform213_DBUserID", "DBA帳號")%>');
                     return false;
