@@ -72,7 +72,7 @@ uat publish:
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
 
 
-stage publish:
+stage 10.129.1.92:
   before_script: 
     - chcp 65001
   stage: publish
