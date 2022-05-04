@@ -6,6 +6,6 @@
         <%= PageLangs.Get("EForm_AttachFile","附加檔案") %>
     </div>
     <div class="col-10">
-        <aspxform:XAttachments ID="attAttachFiles" runat="server" Width="100%" FileTypes="*.doc;*.docx;*.xls;*.xlsx;*.pdf;*.png;*.jpg;*.jpeg;*.gif"></aspxform:XAttachments>
+        <aspxform:XAttachments ID="attAttachFiles" runat="server" Width="100%"></aspxform:XAttachments>
     </div>
 </div>

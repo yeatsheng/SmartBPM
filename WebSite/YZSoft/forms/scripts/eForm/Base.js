@@ -57,6 +57,13 @@ function getToolBarItmeIndex(name) {
     return -1;
 }
 
+//沒有權限的表單處理
+function handleNoPermisson(msg) {
+    alert(msg);
+    $('form').remove();
+    window.parent.history.go(-1);
+}
+
 $(document).ready(function (e) {
     //表單送件時轉址位置設定
     parent.yzfuncbuffer_windowclose = gotoInBox;

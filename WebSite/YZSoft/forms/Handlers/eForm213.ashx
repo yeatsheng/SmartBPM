@@ -33,12 +33,13 @@ public class eForm213 : YZServiceHandler
     public object GetPWD(HttpContext context)
     {
         var taskId = context.Request.QueryString["taskId"];
+        var hostData = new List<FormData>().AsEnumerable();
         var formData = new FormData();
 
         var sql = @"
-            select m.*,r1.Host,r1.ServiceName 
+            select m.*,r1.Host,r1.ServiceName
             from FRM213 m 
-            left join FRM213_R1 r1 on r1.DataSourceName = m.TargetDB
+            left join FRM213_R1 r1 on CHARINDEX(r1.DataSourceName,m.TargetDB) > 0
             where TaskID = @TaskID
         ";
         var sqlParams = new
@@ -48,7 +49,8 @@ public class eForm213 : YZServiceHandler
 
         using (var _ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            formData = _ee.Query<FormData>(sql, sqlParams).FirstOrDefault();
+            hostData = _ee.Query<FormData>(sql, sqlParams);
+            formData = hostData.FirstOrDefault();
         }
 
         if (!formData.IsApproved.HasValue || !formData.IsApproved.Value)
@@ -86,7 +88,7 @@ public class eForm213 : YZServiceHandler
         }
 
         var pwd = string.Empty;
-        if (ChangePWD(formData, out pwd))
+        if (ChangePWD(hostData, out pwd))
         {
             return new Result
             {
@@ -101,7 +103,7 @@ public class eForm213 : YZServiceHandler
         };
     }
 
-    private bool ChangePWD(FormData formData, out string pwd)
+    private bool ChangePWD(IEnumerable<FormData> hostData, out string pwd)
     {
         var sql = string.Empty;
         pwd = GenPWD();
@@ -109,21 +111,32 @@ public class eForm213 : YZServiceHandler
         #region 變更使用者資料庫密碼
         var connString = string.Empty;
         var providerName = string.Empty;
+        var formData = hostData.FirstOrDefault();
 
         try
         {
             using (var cn = _bpmClientSrv.GetConnection())
             {
                 connString = _configSrv.GetConnString(cn, "OraclePWDAdmin", out providerName);
-                connString = string.Format(connString, formData.Host, formData.ServiceName);
             }
 
-            using (var _ee = _dbSrv.CreateBaseExecutionEngineByString(providerName, connString))
+             var distinctData = hostData.Select(x => new
             {
-                sql = string.Format("alter user {0} identified by \"{1}\"", formData.DBUserID, pwd);
+                DBUserID = x.DBUserID,
+                Host = x.Host,
+                ServiceName = x.ServiceName
+            }).Distinct();
+            foreach (var item in distinctData)
+            {
+                var itemConnString = string.Format(connString, item.Host, item.ServiceName);
+                using (var _ee = _dbSrv.CreateBaseExecutionEngineByString(providerName, itemConnString))
+                {
+                    sql = string.Format("alter user {0} identified by \"{1}\"", item.DBUserID, pwd);
 
-                if (_ee.Execute(sql) == 0) return false;
+                    if (_ee.Execute(sql) == 0) return false;
+                }
             }
+
             #endregion
 
             #region 變更資料表紀錄密碼
@@ -140,7 +153,7 @@ public class eForm213 : YZServiceHandler
             }
             #endregion
 
-            SendMail(formData, providerName);
+            SendMail(hostData, providerName);
 
             return true;
         }
@@ -152,9 +165,10 @@ public class eForm213 : YZServiceHandler
         }
     }
 
-    private bool SendMail(FormData formData, string providerName)
+    private bool SendMail(IEnumerable<FormData> hostData, string providerName)
     {
         var mailContent = new StringBuilder();
+        var formData = hostData.FirstOrDefault();
         var receiver = new List<string>();
         var sql = "select CosignUser from APP_EFORM_COSIGN where TaskID = @TaskID";
         var sqlParams = new
@@ -173,7 +187,12 @@ public class eForm213 : YZServiceHandler
 
             mailContent.AppendFormat("本郵件為電子表單系統自動通知，請勿回覆，謝謝<BR /><BR />");
             mailContent.AppendFormat("親愛的長官/同仁您好：<BR />");
-            mailContent.AppendFormat("通知您{0}資料庫({1} {2})內的帳號({3})密碼已經進行變更。", providerName, formData.Host, formData.ServiceName, formData.DBUserID);
+            mailContent.AppendFormat("通知您下列{0}資料庫的帳號({1})密碼已經進行變更：", providerName, formData.DBUserID);
+
+            foreach (var item in hostData)
+            {
+                mailContent.AppendFormat("{0}/{1}<BR />", item.Host, item.ServiceName);
+            }
 
             return _msgSrv.Send(new MessageModel
             {
@@ -194,9 +213,7 @@ public class eForm213 : YZServiceHandler
         }
         catch (Exception ex)
         {
-            _logSrv.Log(LogLevel.Information, ex, string.Format("{0}密碼變更通知失敗：{1} {2} {3} {4}",
-                providerName, formData.FormInstID, formData.DBUserID, formData.Host, formData.ServiceName));
-
+            _logSrv.Log(LogLevel.Information, ex, string.Format("{0}密碼變更通知失敗：{1} {2}", providerName, formData.FormInstID, formData.DBUserID));
             return false;
         }
     }
