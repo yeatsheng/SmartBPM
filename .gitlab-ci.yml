@@ -133,6 +133,7 @@ new stage:
     - echo "==================================== process dll build ===================================="
     - cd Topco.Process
     -  dotnet nuget list source
+    - echo $env:URL
     - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)    
     - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
