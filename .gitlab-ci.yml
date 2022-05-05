@@ -108,7 +108,7 @@ stage 10.129.1.92:
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
     
-new stage publish:
+new stage:
   before_script: 
     - chcp 65001
   stage: publish
@@ -120,7 +120,7 @@ new stage publish:
     - web
     - win 
   variables:
-    URL: "http://microservice.topco-global.com:5010/v3/index.json" 
+    URL: "http://10.129.10.65:5010/v3/index.json" 
   when: manual    
   script:    
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
