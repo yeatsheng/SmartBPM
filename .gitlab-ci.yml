@@ -132,8 +132,8 @@ new stage:
     - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
     - echo "==================================== process dll build ===================================="
     - cd Topco.Process
-    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
-    - dotnet nuget list source
+    -  dotnet nuget list source
+    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)    
     - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
     - cd ..
