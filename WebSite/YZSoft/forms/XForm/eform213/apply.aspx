@@ -40,6 +40,8 @@
 
         chkTargetDB.DataSource = srv.GetTargetDB();
         chkTargetDB.DataBind();
+
+        ucSelectCoSign.TitleName = PageLangs.Get("eform213_CoSign", "知會人員");
     }
 </script>
 <!DOCTYPE html>

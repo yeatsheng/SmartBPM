@@ -4,7 +4,7 @@
 
 <div class="row">
     <div class="col-2B">
-        <%= PageLangs.Get("EForm_CoSign","會簽人員") %>
+        <%= TitleName %>
     </div>
     <div class="col-10 col10-boxA">
         <div class="col10-box100" id="divCoSign">

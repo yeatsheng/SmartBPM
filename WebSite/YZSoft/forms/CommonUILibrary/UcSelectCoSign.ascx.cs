@@ -10,12 +10,15 @@ using Topco.DAL.Services.DB;
 public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserControl
 {
     public bool ReadOnly { get; set; }
+    public string TitleName { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "SelectCoSign")) // 嵌入js
         {
             Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../../scripts/eForm/CommonUILibrary/SelectCoSign.min.js");
         }
+
+        TitleName = TitleName ?? PageLangs.Get("EForm_CoSign", "會簽人員");
 
         if (ReadOnly)
         {
