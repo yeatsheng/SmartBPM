@@ -23,7 +23,7 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
         atcAttachForm.XDataBindText = atcAttachForm.GetBPMBindingString(BindDB, BindTable, "AttachFormName");
         atcAttachForm.XDataBindValue = atcAttachForm.GetBPMBindingString(BindDB, BindTable, "AttachForm");
         atcAttachForm.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
-        atcAttachForm.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 150 });
+        atcAttachForm.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 250 });
         atcAttachForm.BackColor = Color.White;
 
         if (ReadOnly)
@@ -80,21 +80,33 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
 
     private void BindingData()
     {
-        var extraSQL = string.Empty;
+        var extraBPMSQL = string.Empty;
+        var extraK2SQL = string.Empty;
 
         if (AssignForms != null && AssignForms.Any())
         {
             var formatData = AssignForms.Select(x => string.Format("'{0}'", x));
-            extraSQL += string.Format(" and e.DocType in ({0})", string.Join(",", formatData));
+            extraBPMSQL += string.Format(" and e.DocType in ({0})", string.Join(",", formatData));
+            extraK2SQL += string.Format(" and DocID in ({0})", string.Join(",", formatData));
         }
 
         var sql = string.Format(@"
-            SELECT e.FormInstID,e.Folio + '('+e.FormInstID+')' as Folio
-            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
-            inner join BPMInstTasks t on t.TaskID = e.TaskID
-            WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State=N'Approved' {0}
-            ORDER BY e.SDateTime DESC
-        ", extraSQL);
+            with BPM as (
+	            SELECT e.FormInstID,CONVERT(varchar(20), SDateTime, 120) + ' ' + e.ApplyEmpName+':: '+ + e.Folio as Folio,SDateTime
+	            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+	            inner join BPMInstTasks t on t.TaskID = e.TaskID
+	            WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State=N'Approved' {0}
+            ),
+            K2 as (
+	            SELECT eFormInstID as 'FormInstID', CONVERT(varchar(20), SDateTime, 120) + ' ' + eFormInstFolio  AS 'Folio',SDateTime
+	            FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+	            WHERE eFormAction = 'START' AND eFormStatus = 'FILED' AND CoCode = @Cocode AND SUser = @SUser {1}
+            )
+            select * from BPM
+            union
+            select * from K2
+            ORDER BY SDateTime DESC
+        ", extraBPMSQL, extraK2SQL);
         var sqlParams = new
         {
             Cocode = LoginUser.CoCode,
