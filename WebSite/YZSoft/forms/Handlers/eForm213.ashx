@@ -61,7 +61,7 @@ public class eForm213 : YZServiceHandler
             };
         }
 
-        var today = DateTime.Now;
+        var today = DateTime.Now.Date;
         if (formData.ValidityDateS.Value > today)
         {
             return new Result
