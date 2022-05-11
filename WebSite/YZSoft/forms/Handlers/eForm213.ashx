@@ -140,7 +140,7 @@ public class eForm213 : YZServiceHandler
             #endregion
 
             #region 變更資料表紀錄密碼
-            sql = "update FRM213 set NewPWD=@NewPWD,ChangPWDDate=GETDATE(),ChangePWDUser=@ChangePWDUser where TaskID=@TaskID";
+            sql = "update FRM213 set NewPWD=@NewPWD,ChangPWDDate=GETDATE(),ChangePWDUser=@ChangePWDUser,isActive=1 where TaskID=@TaskID";
             using (var _ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
                 var sqlParams = new
