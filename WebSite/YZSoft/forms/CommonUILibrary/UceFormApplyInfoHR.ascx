@@ -80,7 +80,7 @@
 </div>
 <div class="row">
     <div class="col-2B">
-        <%=PageLangs.Get("EForm_ApplyInfo_Priority", "處理優先等級")%>
+        <%=PageLangs.Get("ApplyInfoPriority", "優先等級")%>
     </div>
     <div class="col-10">
         <span id="fontHint"></span>
