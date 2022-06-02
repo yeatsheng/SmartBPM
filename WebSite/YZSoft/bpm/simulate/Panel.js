@@ -287,6 +287,7 @@ Ext.define('YZSoft.bpm.simulate.Panel', {
         var me = this;
 
         YZSoft.bpm.src.ux.FormManager.openPostWindow(processName, {
+            mode: 'simulate', // 流程模擬模式
             sender: this,
             title: processName,
             params: {
@@ -299,6 +300,23 @@ Ext.define('YZSoft.bpm.simulate.Panel', {
                 }
             }
         });
+    },
+
+    openForm: function (record) {
+        var me = this;
+        
+        YZSoft.bpm.src.ux.FormManager.openDraft(record.data.DraftID, {
+            mode: 'simulate', // 流程模擬模式
+            sender: this,
+            title: record.data.ProcessName,
+            listeners: {
+                scope: me,
+                modified: function (name, data) {
+                    me.store.reload();
+                }
+            }
+        });
+
     },
 
     deleteTemplates: function (grid) {

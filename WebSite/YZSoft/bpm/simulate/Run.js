@@ -366,6 +366,7 @@ Ext.define('YZSoft.bpm.simulate.Run', {
         var me = this;
 
         YZSoft.bpm.src.ux.FormManager.openTaskForRead(record.data.TaskID, {
+            mode: 'simulate', // 流程模擬模式
             sender: this,
             title: Ext.String.format('{0}-{1}', record.data.ProcessName, me.SerialNum)
         });
@@ -375,6 +376,7 @@ Ext.define('YZSoft.bpm.simulate.Run', {
         var me = this;
 
         YZSoft.bpm.src.ux.FormManager.openTaskForProcess(record.data.StepID, {
+            mode: 'simulate', // 流程模擬模式
             sender: this,
             title: Ext.String.format('{0}-{1}', record.data.NodeDisplayName, me.SerialNum),
             params: {

@@ -178,9 +178,17 @@ Ext.define('YZSoft.bpm.form.Process', {
 
         me.toolbar = Ext.create('Ext.toolbar.Toolbar', {
             cls: ['yz-tbar-module', 'yz-tbar-bpmform', 'yz-tbar-bpmform-loading'],
-            hidden: true, //隱藏上排工具列
+            //hidden: true, //隱藏上排工具列
             items: []
         });
+
+        //  流程模擬不隱藏工具列
+        if (config.mode && config.mode == 'simulate') {
+            me.toolbar.hidden = false;
+        }
+        else {
+            me.toolbar.hidden = true;
+        }
 
         me.formPanel = Ext.create('YZSoft.src.panel.IFramePanel', {
             region: 'center',
