@@ -1,0 +1,277 @@
+﻿<%@ WebHandler Language="C#" Class="eForm029" %>
+
+using System;
+using System.Web;
+using Topco.DAL.Services.DB;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using Topco.DAL.Services.Encrypt;
+using System.Linq;
+using System.Text;
+using Topco.DAL;
+using Topco.Utility.Services;
+
+public class eForm029 : YZServiceHandler
+{
+    private readonly IDbService _dbSrv;
+    private readonly IEncryptService _encryptSrv;
+    private readonly IConfigService _configSrv;
+    private readonly IBPMClientService _bpmClientSrv;
+    private readonly ILogService _logSrv;
+    private readonly IMsgService _MsgSrv;
+
+    public eForm029()
+    {
+        _dbSrv = new DbService();
+        _encryptSrv = new EncryptService();
+        _configSrv = new ConfigService();
+        _bpmClientSrv = new BPMClientService();
+        _logSrv = new LogService();
+        _MsgSrv = new MsgService();
+    }
+
+    public object GetApplyTypeContent(HttpContext context)
+    {
+        var coCode = context.Request.QueryString["coCode"];
+        var applyType = context.Request.QueryString["applyType"];
+
+        DataTable dataTable = GetFRM029_R2();
+
+
+        return null;
+    }
+
+    public object GetPWD(HttpContext context)
+    {
+        var taskId = context.Request.QueryString["taskId"];
+        var hostData = new List<FormData>().AsEnumerable();
+        var formData = new FormData();
+
+        var sql = @"
+            select m.*,r1.Host,r1.ServiceName
+            from FRM213 m 
+            left join FRM213_R1 r1 on CHARINDEX(r1.DataSourceName,m.TargetDB) > 0
+            where TaskID = @TaskID
+        ";
+        var sqlParams = new
+        {
+            TaskID = taskId
+        };
+
+        using (var _ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            hostData = _ee.Query<FormData>(sql, sqlParams);
+            formData = hostData.FirstOrDefault();
+        }
+
+        if (!formData.IsApproved.HasValue || !formData.IsApproved.Value)
+        {
+            return new Result
+            {
+                Msg = "DBA主管尚未審核，無法取得密碼"
+            };
+        }
+
+        var today = DateTime.Now.Date;
+        if (formData.ValidityDateS.Value > today)
+        {
+            return new Result
+            {
+                Msg = "尚未開放取得密碼，請確認密碼有效期限"
+            };
+        }
+
+        if (today > formData.ValidityDateE.Value)
+        {
+            return new Result
+            {
+                Msg = "密碼有效期限已過期，無法取得密碼"
+            };
+        }
+
+        if (!string.IsNullOrEmpty(formData.NewPWD))
+        {
+            return new Result
+            {
+                Success = true,
+                //pwd = _encryptSrv.Decrypt(formData.NewPWD)
+            };
+        }
+
+        var pwd = string.Empty;
+        if (ChangePWD(hostData, out pwd))
+        {
+            return new Result
+            {
+                Success = true,
+                //pwd = pwd
+            };
+        }
+
+        return new Result
+        {
+            Msg = "取得密碼失敗",
+        };
+    }
+
+    private bool ChangePWD(IEnumerable<FormData> hostData, out string pwd)
+    {
+        var sql = string.Empty;
+        pwd = GenPWD();
+
+        #region 變更使用者資料庫密碼
+        var connString = string.Empty;
+        var providerName = string.Empty;
+        var formData = hostData.FirstOrDefault();
+
+        try
+        {
+            using (var cn = _bpmClientSrv.GetConnection())
+            {
+                connString = _configSrv.GetConnString(cn, "OraclePWDAdmin", out providerName);
+            }
+
+            var distinctData = hostData.Select(x => new
+            {
+                DBUserID = x.DBUserID,
+                Host = x.Host,
+                ServiceName = x.ServiceName
+            }).Distinct();
+            foreach (var item in distinctData)
+            {
+                var itemConnString = string.Format(connString, item.Host, item.ServiceName);
+                using (var _ee = _dbSrv.CreateBaseExecutionEngineByString(providerName, itemConnString))
+                {
+                    sql = string.Format("alter user {0} identified by \"{1}\"", item.DBUserID, pwd);
+
+                    if (_ee.Execute(sql) == 0) return false;
+                }
+            }
+
+            #endregion
+
+            #region 變更資料表紀錄密碼
+            sql = "update FRM213 set NewPWD=@NewPWD,ChangPWDDate=GETDATE(),ChangePWDUser=@ChangePWDUser,isActive=1 where TaskID=@TaskID";
+            using (var _ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                var sqlParams = new
+                {
+                    NewPWD = _encryptSrv.Encrypt(pwd),
+                    ChangePWDUser = YZAuthHelper.LoginUserAccount,
+                    TaskID = formData.TaskID
+                };
+                if (_ee.Execute(sql, sqlParams) == 0) return false;
+            }
+            #endregion
+
+            SendMail(hostData, providerName);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("{0}密碼變更失敗：{1},{2}", providerName, formData.DBUserID, sql));
+            pwd = string.Empty;
+            return false;
+        }
+    }
+
+    private bool SendMail(IEnumerable<FormData> hostData, string providerName)
+    {
+        var mailContent = new StringBuilder();
+        var formData = hostData.FirstOrDefault();
+        var receiver = new List<string>();
+        var sql = "select CosignUser from APP_EFORM_COSIGN where TaskID = @TaskID";
+        var sqlParams = new
+        {
+            TaskID = formData.TaskID
+        };
+
+        try
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                receiver = ee.Query<string>(sql, sqlParams).ToList();
+            }
+
+            receiver.AddRange(_bpmClientSrv.GetRoleMember(formData.CoCode, "DBAManager").Select(x => x.UserAccount).ToList());
+
+            mailContent.AppendFormat("本郵件為電子表單系統自動通知，請勿回覆，謝謝<BR /><BR />");
+            mailContent.AppendFormat("親愛的長官/同仁您好：<BR />");
+            mailContent.AppendFormat("通知您下列{0}資料庫的帳號({1})密碼已經進行變更：", providerName, formData.DBUserID);
+
+            foreach (var item in hostData)
+            {
+                mailContent.AppendFormat("{0}/{1}<BR />", item.Host, item.ServiceName);
+            }
+
+            return _MsgSrv.Send(new MessageModel
+            {
+                CoCode = formData.CoCode,
+                ExtKey = formData.FormInstID,
+                MsgFormat = BodyFormat.Html,
+                XUser = YZAuthHelper.LoginUserAccount,
+                XDateTime = DateTime.Now,
+                SUser = YZAuthHelper.LoginUserAccount,
+                MsgStatus = RemindMessageStatus.Active,
+                MsgType = RemindType.EMail,
+                Category = "FRM213",
+                ExecDate = DateTime.Now,
+                Receiver = string.Join(";", receiver),
+                Subject = string.Format("【通知】{0}帳號密碼變更", providerName),
+                Body = mailContent.ToString()
+            });
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("{0}密碼變更通知失敗：{1} {2}", providerName, formData.FormInstID, formData.DBUserID));
+            return false;
+        }
+    }
+
+    private string GenPWD()
+    {
+        var result = string.Empty;
+        var zones = Guid.NewGuid().ToString().Split('-');
+        var length = zones.Length;
+
+        for (int i = 0; i < length; i++)
+        {
+            if (i < length - 1)
+            {
+                result += zones[i];
+                continue;
+            }
+
+            result += zones[i].ToUpper();
+        }
+
+        return result.Substring(1, result.Length - 2);
+    }
+
+}
+
+class Result
+{
+    public bool Success { get; set; }
+    public string Msg { get; set; }
+    public string Content { get; set; }
+}
+
+class FormData
+{
+    public int TaskID { get; set; }
+    public string CoCode { get; set; }
+    public string FormInstID { get; set; }
+    public string TargetDB { get; set; }
+    public string DBUserID { get; set; }
+    public string Comment { get; set; }
+    public string NewPWD { get; set; }
+    public System.DateTime? ChangPWDDate { get; set; }
+    public string ChangePWDUser { get; set; }
+    public System.DateTime? ValidityDateS { get; set; }
+    public System.DateTime? ValidityDateE { get; set; }
+    public bool? IsApproved { get; set; }
+    public string Host { get; set; }
+    public string ServiceName { get; set; }
+}
