@@ -19,7 +19,7 @@
     FnsReady.push(function () {
         var $hidCoCode = $('#<%= hidCoCode.ClientID %> input');
         var cocode = $hidCoCode.val();
-
+       
         if (cocode == '') {
             cocode = '<%= LoginUser.CoCode %>';
             $hidCoCode.val(cocode);
@@ -27,5 +27,8 @@
 
         var $imgLogo = $('#<%= imgLogo.ClientID %>');
         $imgLogo.attr('src', '../../images/eform/form_logo_' + cocode + '.gif');
+
+        YZSoft.LoginUser.CoCode = cocode;
+        YZSoft.LoginUser.DeptNo = '<%= LoginUser.UserDeptNo %>';
     });
 </script>
