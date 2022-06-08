@@ -69,24 +69,26 @@ public class FRM029Service
     /// </summary>
     /// <param name="coCode">公司別</param>
     /// <returns>申請類別資料</returns>
-    public DataTable GetFRM029_R2(string coCode)
+    public DataTable GetFRM029_R2(string coCode, string applyType)
     {
+        string applyTypeFilter = string.IsNullOrEmpty(applyType) ? string.Empty : string.Format(" AND ApplyType = '{0}'", applyType);
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
                         SELECT * 
                         FROM FRM029_R2 
                         WHERE ((StartDate IS NULL AND EndDate IS NULL) OR (StartDate IS NULL AND GETDATE() < EndDate) OR (EndDate IS NULL AND GETDATE() > StartDate) OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
-                                AND  Status = 'Y' AND CoCode='{0}' 
-                        ORDER BY OrderNo ASC", coCode);
+                                AND  Status = 'Y' AND CoCode='{0}' {1}
+                        ORDER BY OrderNo ASC", coCode, applyTypeFilter);
 
             if (ee.ExecuteDataTable(sql).Rows.Count == 0) //特殊公司別找不到資料時，使用一般公司別的系統類別
             {
-                sql = @"SELECT * 
+                sql = string.Format(@" 
+                        SELECT * 
                         FROM FRM029_R2 
                         WHERE ((StartDate IS NULL AND EndDate IS NULL) OR (StartDate IS NULL AND GETDATE() < EndDate) OR (EndDate IS NULL AND GETDATE() > StartDate) OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
-                                AND  Status = 'Y' AND CoCode='*' 
-                        ORDER BY OrderNo ASC";
+                                AND  Status = 'Y' AND CoCode='*' {1}
+                        ORDER BY OrderNo ASC", applyTypeFilter);
             }
 
             return ee.ExecuteDataTable(sql);

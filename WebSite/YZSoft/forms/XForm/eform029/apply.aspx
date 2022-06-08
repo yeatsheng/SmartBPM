@@ -32,7 +32,7 @@
         }
         ddlSystemId.Items.Insert(0, new ListItem("", "-1"));
 
-        ddlApplyType.DataSource = srv.GetFRM029_R2(LoginUser.CoCode);
+        ddlApplyType.DataSource = srv.GetFRM029_R2(LoginUser.CoCode, string.Empty);
         ddlApplyType.DataBind();
         ddlApplyType.Items.Insert(0, new ListItem("", "-1"));
     }

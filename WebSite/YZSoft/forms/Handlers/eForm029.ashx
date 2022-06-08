@@ -1,6 +1,7 @@
 ﻿<%@ WebHandler Language="C#" Class="eForm029" %>
 
 using System;
+using System.Data;
 using System.Web;
 using Topco.DAL.Services.DB;
 using System.Collections.Generic;
@@ -19,6 +20,7 @@ public class eForm029 : YZServiceHandler
     private readonly IBPMClientService _bpmClientSrv;
     private readonly ILogService _logSrv;
     private readonly IMsgService _MsgSrv;
+    private FRM029Service _frm029Srv;
 
     public eForm029()
     {
@@ -28,6 +30,7 @@ public class eForm029 : YZServiceHandler
         _bpmClientSrv = new BPMClientService();
         _logSrv = new LogService();
         _MsgSrv = new MsgService();
+        _frm029Srv = new FRM029Service(_dbSrv);
     }
 
     public object GetApplyTypeContent(HttpContext context)
@@ -35,7 +38,18 @@ public class eForm029 : YZServiceHandler
         var coCode = context.Request.QueryString["coCode"];
         var applyType = context.Request.QueryString["applyType"];
 
-        DataTable dataTable = GetFRM029_R2();
+        DataTable dataTable = _frm029Srv.GetFRM029_R2(coCode, applyType);
+
+        if (dataTable != null)
+        {
+            var jsonContent = dataTable.Rows[0]["Content"].ToString();
+            List<ApplyTypeContent> data = JsonConvert.DeserializeObject<List<ApplyTypeContent>>(jsonContent);
+
+            foreach (ApplyTypeContent applyTypeContent in data)
+            {
+
+            }
+        }
 
 
         return null;
@@ -274,4 +288,30 @@ class FormData
     public bool? IsApproved { get; set; }
     public string Host { get; set; }
     public string ServiceName { get; set; }
+}
+
+public class ApplyTypeContent
+{
+    public int Row_Idx { get; set; }
+    public List<ApplyTypeContentCell> Cell { get; set; }
+}
+
+public class ApplyTypeContentCell
+{
+    public int Cell_Idx { get; set; }
+    public string IsHeader { get; set; }
+    public string HasSpan { get; set; }
+    public string ColSpan { get; set; }
+    public List<ApplyTypeContentControl> Control { get; set; }
+
+}
+
+public class ApplyTypeContentControl
+{
+    public int Idx { get; set; }
+    public string TagName { get; set; }
+    public string Text { get; set; }
+    public string HasTab { get; set; }
+    public string TabTime { get; set; }
+    public string TitleKey { get; set; }
 }
