@@ -59,9 +59,19 @@ public class BaseUserControl : System.Web.UI.UserControl
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            _tamSrv.IsAuthenticated(ee);
+            if (!_tamSrv.IsAuthenticated(ee)) return;
 
-            _loginUserVM = _tamSrv.LoginUser;
+            var request = new YZRequest(Context);
+            var reqCoCode = request.GetString("cocode", string.Empty);
+
+            if (string.IsNullOrEmpty(reqCoCode) || reqCoCode == _tamSrv.LoginUser.CoCode)
+            {
+                _loginUserVM = _tamSrv.LoginUser;
+                return;
+            }
+
+            _loginUserVM = _tamSrv.GetUserProfile(ee, reqCoCode, _tamSrv.LoginUser.UserID);
+            return;
         }
     }
 

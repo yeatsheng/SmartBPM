@@ -17,10 +17,18 @@
 
 <script>
     FnsReady.push(function () {
-        var cocode = $('#<%= hidCoCode.ClientID %> input').val();
-        if (cocode !== '') {
-            var $imgLogo = $('#<%= imgLogo.ClientID %>');
-            $imgLogo.attr('src', '../../images/eform/form_logo_' + cocode + '.gif');
+        var $hidCoCode = $('#<%= hidCoCode.ClientID %> input');
+        var cocode = $hidCoCode.val();
+       
+        if (cocode == '') {
+            cocode = '<%= LoginUser.CoCode %>';
+            $hidCoCode.val(cocode);
         }
+
+        var $imgLogo = $('#<%= imgLogo.ClientID %>');
+        $imgLogo.attr('src', '../../images/eform/form_logo_' + cocode + '.gif');
+
+        YZSoft.LoginUser.CoCode = cocode;
+        YZSoft.LoginUser.DeptNo = '<%= LoginUser.UserDeptNo %>';
     });
 </script>
