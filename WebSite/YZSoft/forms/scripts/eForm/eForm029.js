@@ -22,7 +22,7 @@ function changeSystemId() {
 
 //切換申請類別
 function showApplyTypeContent() {
-    var coCode = "A";
+    var coCode = YZSoft.LoginUser.CoCode;
     var applyType = $("#ddlApplyType select").val();
 
     showLoading();

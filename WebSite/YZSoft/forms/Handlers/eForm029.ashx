@@ -11,7 +11,6 @@ using System.Linq;
 using System.Text;
 using Topco.DAL;
 using Topco.Utility.Services;
-using Topco.Utility.Services.Common;
 
 
 public class eForm029 : YZServiceHandler
@@ -45,47 +44,72 @@ public class eForm029 : YZServiceHandler
         var content = string.Empty;
         if (dataTable != null && dataTable.Rows.Count != 0)
         {
+            var settings = new JsonSerializerSettings { TypeNameHandling = TypeNameHandling.Objects };
             var jsonContent = dataTable.Rows[0]["content"].ToString().Replace("\\", "\\\\");
-            List<ApplyTypeContent> data = JsonConvert.DeserializeObject<List<ApplyTypeContent>>(jsonContent);
+            List<ApplyTypeContent> data = JsonConvert.DeserializeObject<List<ApplyTypeContent>>(jsonContent, settings);
 
             foreach (ApplyTypeContent applyTypeContent in data)
             {
                 content += "<div class='row'>";
                 foreach(ApplyTypeContentCell cell in applyTypeContent.Cell)
                 {
-                    bool hasTip = cell.Control.Count == 0 ? false : !string.IsNullOrEmpty(cell.Control[0].Tip) ? true : false;
+                    bool hasTip = cell.Control.Count == 0 ? false : (cell.Control[0] is ApplyTypeContentTextBox) && !string.IsNullOrEmpty(((ApplyTypeContentTextBox)cell.Control[0]).Tip) ? true : false;
                     string cssClass = cell.IsHeader.Equals("Y") ? "col-2B" : hasTip ? "col-10 col10-boxA" : "col-10";
                     content += string.Format("<div class='{0}'>", cssClass);
                     foreach(ApplyTypeContentControl control in cell.Control)
                     {
-                        hasTip = !string.IsNullOrEmpty(control.Tip);
 
-                        if (hasTip)
-                        {
-                            content += "<div class='col10-box200'>";
-                        }
                         switch(control.TagName)
                         {
                             case "Label":
-                                content += control.Text;
+                                content += PageLangs.Get(control.TitleKey, ((ApplyTypeContentLabel)control).Text);
                                 break;
                             case "TextBox":
-                                bool isTextArea = control.Rows > 1;
+                                ApplyTypeContentTextBox textBoxContol = control as ApplyTypeContentTextBox;
+                                hasTip = !string.IsNullOrEmpty(textBoxContol.Tip);
+
+                                if (hasTip)
+                                {
+                                    content += "<div class='col10-box200'>";
+                                }
+                                bool isTextArea = textBoxContol.Rows > 1;
                                 if (isTextArea)
                                 {
-                                    content += string.Format("<textarea type='text' name='{0}' rows='{1}'></textarea>", control.KeyName, control.Rows);
+                                    content += string.Format("<textarea type='text' name='{0}' rows='{1}'></textarea>", control.KeyName, textBoxContol.Rows);
                                 }
                                 else
                                 {
                                     content += string.Format("<input type='text' name='{0}' />", control.KeyName);
                                 }
+
+                                if (hasTip)
+                                {
+                                    content += "</div>";
+                                    content += string.Format("<p class='p4-text'>{0}</p>", PageLangs.Get(control.TitleKey, textBoxContol.Tip));
+                                }
                                 break;
-                        }
-                        
-                        if (hasTip)
-                        {
-                            content += "</div>";
-                            content += string.Format("<p class='p4-text'>{0}</p>", control.Tip);
+                            case "CalendarPicker":
+                                content += string.Format("<input name='{0}' type='text' readonly='readonly' value='{1}' />", control.KeyName, DateTime.Now.Date);
+                                break;
+                            case "CheckBox":
+                                content += string.Format("<input name='{0}' type='checkbox' value='{0}'>{1}</input>", control.KeyName, PageLangs.Get(control.TitleKey, ((ApplyTypeContentCheckBox)control).Text));
+                                break;
+                            case "RadioButton":
+                                ApplyTypeContentRadioButton radioButton = control as ApplyTypeContentRadioButton;
+                                foreach (ApplyTypeContentListItem listItem in radioButton.ListItem)
+                                {
+                                    content += string.Format("<input name='{0}_{1}' type='radio' value='{0}'>{2}</input>", radioButton.KeyName, listItem.OptionValue, PageLangs.Get(listItem.TitleKey, listItem.OptionName));
+                                }
+                                break;
+                            case "DropDownList":
+                                ApplyTypeContentDropDownList dropDownList = control as ApplyTypeContentDropDownList;
+                                content += string.Format("<select name='{0}'>", dropDownList.KeyName);
+                                foreach (ApplyTypeContentListItem listItem in dropDownList.ListItem)
+                                {
+                                    content += string.Format("<option name='{0}_{1}' value='{0}'>{2}</option>", dropDownList.KeyName, listItem.OptionValue, PageLangs.Get(listItem.TitleKey, listItem.OptionName));
+                                }
+                                content += "</select>";
+                                break;
                         }
                     }
                     content += "</div>";
@@ -106,15 +130,15 @@ public class eForm029 : YZServiceHandler
     private string GetTagHeaderHtml(ApplyTypeContentCell cell)
     {
         var html = string.Empty;
-        foreach (ApplyTypeContentControl control in cell.Control)
-        {
-            switch (control.TagName)
-            {
-                case "Label":
-                    html += string.Format("<label>{0}</label>", control.Text);
-                    break;
-            }
-        }
+        //foreach (ApplyTypeContentControl control in cell.Control)
+        //{
+        //    switch (control.TagName)
+        //    {
+        //        case "Label":
+        //            html += string.Format("<label>{0}</label>", control.Text);
+        //            break;
+        //    }
+        //}
 
         return html;
     }
@@ -375,12 +399,52 @@ public class ApplyTypeContentControl
     public int Idx { get; set; }
     public string KeyName { get; set; }
     public string TagName { get; set; }
-    public string Text { get; set; }
     public string HasTab { get; set; }
     public int TabTime { get; set; }
     public string Enabled { get; set; }
     public string Required { get; set; }
     public string TitleKey { get; set; }
+}
+
+public class ApplyTypeContentListItem
+{
+    public string OptionName { get; set; }
+    public string OptionValue { get; set; }
+    public string IsCheck { get; set; }
+    public string TitleKey { get; set; }
+}
+
+public class ApplyTypeContentCalendarPicker : ApplyTypeContentControl
+{
+    public string Date { get; set; }
+}
+
+public class ApplyTypeContentLabel : ApplyTypeContentControl
+{
+    public string Text { get; set; }
+}
+
+public class ApplyTypeContentTextBox : ApplyTypeContentLabel
+{
     public int Rows { get; set; }
+    public string HasTip { get; set; }
     public string Tip { get; set; }
 }
+
+public class ApplyTypeContentRadioButton : ApplyTypeContentControl
+{
+    public string IsCheck { get; set; }
+    public List<ApplyTypeContentListItem> ListItem { get; set; }
+}
+
+public class ApplyTypeContentCheckBox : ApplyTypeContentLabel
+{
+    public string IsCheck { get; set; }
+}
+
+public class ApplyTypeContentDropDownList : ApplyTypeContentControl
+{
+    public string SelectedValue { get; set; }
+    public List<ApplyTypeContentListItem> ListItem { get; set; }
+}
+
