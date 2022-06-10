@@ -11,14 +11,38 @@ using BPM.Client;
 using System.Web.Security;
 using GleamTech.Reflection;
 using System.Dynamic;
+using Topco.Utility.Services.Common;
+using Topco.Utility.Services;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Service.Authentication;
 
 /// <summary>
 ///YZServiceHandler 的摘要說明
 /// </summary>
 public class YZServiceHandler : IHttpHandler
 {
+    private readonly ICommonService _commSrv;
+    private readonly IDbService _dbSrv;
+
     public bool Simulate { get; set; }
     public string SimulateAccount { get; set; }
+
+    public Dictionary<string, string> PageLangs { get; set; }
+    public UserInfoModel LoginUser { get; set; }
+    public string PageName
+    {
+        get
+        {
+            return this.GetType().Name;
+        }
+    }
+
+    public YZServiceHandler()
+    {
+        _commSrv = new CommonService();
+        _dbSrv = new DbService();
+        PageLangs = new Dictionary<string, string>();
+    }
 
     public virtual void ProcessRequest(HttpContext context)
     {
@@ -50,7 +74,7 @@ public class YZServiceHandler : IHttpHandler
                 throw new Exception("Invalid method name");
 
             Type type = this.GetType();
-            System.Reflection.MethodInfo methodcall = type.GetMethod(method,System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public,null,new Type[] {typeof(HttpContext)},null);
+            System.Reflection.MethodInfo methodcall = type.GetMethod(method, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public, null, new Type[] { typeof(HttpContext) }, null);
             if (methodcall == null)
                 throw new Exception(String.Format(Resources.YZStrings.Aspx_UnknowCommand, method));
 
@@ -59,7 +83,7 @@ public class YZServiceHandler : IHttpHandler
             {
                 rv = methodcall.Invoke(this, new object[] { context });
             }
-            catch(Exception exp)
+            catch (Exception exp)
             {
                 throw exp.InnerException;
             }
@@ -101,6 +125,7 @@ public class YZServiceHandler : IHttpHandler
                 else
                     context.Response.Write(jToken.ToString(Formatting.Indented, request.Converters));
             }
+
         }
         catch (Exception e)
         {
@@ -119,6 +144,28 @@ public class YZServiceHandler : IHttpHandler
     protected virtual void AuthCheck(HttpContext context)
     {
         YZAuthHelper.AshxAuthCheck();
+
+        //BPM認證後進行自訂處理
+        var tamSrv = new TAMService(context);
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            tamSrv.IsAuthenticated(ee);
+            LoginUser = tamSrv.LoginUser;
+
+            var request = new YZRequest(context);
+            var reqCoCode = request.GetString("cocode", string.Empty);
+            if (!string.IsNullOrEmpty(reqCoCode) && reqCoCode != tamSrv.LoginUser.CoCode)
+            {
+                LoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
+            }
+
+            PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+            {
+                ProjName = "BPM",
+                PageName = PageName,
+                Lang = LoginUser.Language,
+            });
+        }
     }
 
     public virtual bool IsReusable
@@ -129,7 +176,7 @@ public class YZServiceHandler : IHttpHandler
         }
     }
 
-    public string ResolveUrl(HttpContext context,string relativeUrl)
+    public string ResolveUrl(HttpContext context, string relativeUrl)
     {
         string uri = context.Request.Url.AbsolutePath;
         int index = uri.LastIndexOf('/');
@@ -137,7 +184,7 @@ public class YZServiceHandler : IHttpHandler
         return path;
     }
 
-    public void OpenConnection(BPMConnection cn,string bpmServer)
+    public void OpenConnection(BPMConnection cn, string bpmServer)
     {
         if (String.IsNullOrEmpty(bpmServer))
             cn.WebOpen();
