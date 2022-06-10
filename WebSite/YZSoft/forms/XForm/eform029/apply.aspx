@@ -49,6 +49,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eForm029.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -90,7 +91,7 @@
                         </div>
                     </div>
 
-                    <div id="divApplyTypeContent" runat="server"></div>
+                    <div id="divApplyTypeContent" runat="server" class="is007"></div>
 
 
                     <div class="row not007">
@@ -152,54 +153,5 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
-    <script type="text/javascript">
-        function changeSystemId() {
-            var systemId = $("#ddlSystemId select").val();
-
-            if (systemId == '007') {
-                $(".not007").hide();
-
-                $(".is007").show();
-            }
-            else {
-                $(".not007").show();
-
-                $(".is007").hide();
-            }
-
-        }
-
-        function showApplyTypeContent() {
-            var coCode = "A";
-            var applyType = $("#ddlApplyType select").val();
-            
-            showLoading();
-            $.ajax({
-                type: 'Get',
-                url: '../../Handlers/eForm029.ashx?method=GetApplyTypeContent&coCode=' + coCode + '&applyType=' + applyType,
-                success: function (result) {
-                    var data = JSON.parse(result);
-                    if (data.success != true) {
-                        showLoading(false);
-                        alert(data.msg);
-                        return;
-                    }
-
-                    var copyText = document.getElementById("txtTmpPWD");
-                    copyText.value = data.pwd;
-                    copyText.select();
-                    copyText.setSelectionRange(0, 99999);
-                    navigator.clipboard.writeText(copyText.value);
-                    showLoading(false);
-
-                    alert('<%=PageLangs.Get("eform213_CopyPWD", "密碼已經複製到剪貼簿")%>');
-                },
-                error: function (jqXHR, textStatus, errorThrown) {
-                    showLoading(false);
-                    alert(queryFormError);
-                }
-            });
-        }
-    </script>
 </body>
 </html>

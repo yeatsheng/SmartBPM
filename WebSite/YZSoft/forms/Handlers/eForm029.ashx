@@ -11,6 +11,8 @@ using System.Linq;
 using System.Text;
 using Topco.DAL;
 using Topco.Utility.Services;
+using Topco.Utility.Services.Common;
+
 
 public class eForm029 : YZServiceHandler
 {
@@ -40,19 +42,81 @@ public class eForm029 : YZServiceHandler
 
         DataTable dataTable = _frm029Srv.GetFRM029_R2(coCode, applyType);
 
-        if (dataTable != null)
+        var content = string.Empty;
+        if (dataTable != null && dataTable.Rows.Count != 0)
         {
-            var jsonContent = dataTable.Rows[0]["Content"].ToString();
+            var jsonContent = dataTable.Rows[0]["content"].ToString().Replace("\\", "\\\\");
             List<ApplyTypeContent> data = JsonConvert.DeserializeObject<List<ApplyTypeContent>>(jsonContent);
 
             foreach (ApplyTypeContent applyTypeContent in data)
             {
+                content += "<div class='row'>";
+                foreach(ApplyTypeContentCell cell in applyTypeContent.Cell)
+                {
+                    bool hasTip = cell.Control.Count == 0 ? false : !string.IsNullOrEmpty(cell.Control[0].Tip) ? true : false;
+                    string cssClass = cell.IsHeader.Equals("Y") ? "col-2B" : hasTip ? "col-10 col10-boxA" : "col-10";
+                    content += string.Format("<div class='{0}'>", cssClass);
+                    foreach(ApplyTypeContentControl control in cell.Control)
+                    {
+                        hasTip = !string.IsNullOrEmpty(control.Tip);
 
+                        if (hasTip)
+                        {
+                            content += "<div class='col10-box200'>";
+                        }
+                        switch(control.TagName)
+                        {
+                            case "Label":
+                                content += control.Text;
+                                break;
+                            case "TextBox":
+                                bool isTextArea = control.Rows > 1;
+                                if (isTextArea)
+                                {
+                                    content += string.Format("<textarea type='text' name='{0}' rows='{1}'></textarea>", control.KeyName, control.Rows);
+                                }
+                                else
+                                {
+                                    content += string.Format("<input type='text' name='{0}' />", control.KeyName);
+                                }
+                                break;
+                        }
+                        
+                        if (hasTip)
+                        {
+                            content += "</div>";
+                            content += string.Format("<p class='p4-text'>{0}</p>", control.Tip);
+                        }
+                    }
+                    content += "</div>";
+                }
+                content += "</div>";
             }
         }
 
+        content = content.Replace("\\", "\\\\").Replace("\'","\"");
 
-        return null;
+        return new Result
+        {
+            success = true,
+            content = content
+        };
+    }
+
+    private string GetTagHeaderHtml(ApplyTypeContentCell cell)
+    {
+        var html = string.Empty;
+        foreach (ApplyTypeContentControl control in cell.Control)
+        {
+            switch (control.TagName)
+            {
+                case "Label":
+                    html += string.Format("<label>{0}</label>", control.Text);
+                    break;
+            }
+        }
+
+        return html;
     }
 
     public object GetPWD(HttpContext context)
@@ -82,7 +146,7 @@ public class eForm029 : YZServiceHandler
         {
             return new Result
             {
-                Msg = "DBA主管尚未審核，無法取得密碼"
+                msg = "DBA主管尚未審核，無法取得密碼"
             };
         }
 
@@ -91,7 +155,7 @@ public class eForm029 : YZServiceHandler
         {
             return new Result
             {
-                Msg = "尚未開放取得密碼，請確認密碼有效期限"
+                msg = "尚未開放取得密碼，請確認密碼有效期限"
             };
         }
 
@@ -99,7 +163,7 @@ public class eForm029 : YZServiceHandler
         {
             return new Result
             {
-                Msg = "密碼有效期限已過期，無法取得密碼"
+                msg = "密碼有效期限已過期，無法取得密碼"
             };
         }
 
@@ -107,7 +171,7 @@ public class eForm029 : YZServiceHandler
         {
             return new Result
             {
-                Success = true,
+                success = true,
                 //pwd = _encryptSrv.Decrypt(formData.NewPWD)
             };
         }
@@ -117,14 +181,14 @@ public class eForm029 : YZServiceHandler
         {
             return new Result
             {
-                Success = true,
+                success = true,
                 //pwd = pwd
             };
         }
 
         return new Result
         {
-            Msg = "取得密碼失敗",
+            msg = "取得密碼失敗",
         };
     }
 
@@ -267,9 +331,9 @@ public class eForm029 : YZServiceHandler
 
 class Result
 {
-    public bool Success { get; set; }
-    public string Msg { get; set; }
-    public string Content { get; set; }
+    public bool success { get; set; }
+    public string msg { get; set; }
+    public string content { get; set; }
 }
 
 class FormData
@@ -309,9 +373,14 @@ public class ApplyTypeContentCell
 public class ApplyTypeContentControl
 {
     public int Idx { get; set; }
+    public string KeyName { get; set; }
     public string TagName { get; set; }
     public string Text { get; set; }
     public string HasTab { get; set; }
-    public string TabTime { get; set; }
+    public int TabTime { get; set; }
+    public string Enabled { get; set; }
+    public string Required { get; set; }
     public string TitleKey { get; set; }
+    public int Rows { get; set; }
+    public string Tip { get; set; }
 }

@@ -87,7 +87,7 @@ public class FRM029Service
                         SELECT * 
                         FROM FRM029_R2 
                         WHERE ((StartDate IS NULL AND EndDate IS NULL) OR (StartDate IS NULL AND GETDATE() < EndDate) OR (EndDate IS NULL AND GETDATE() > StartDate) OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
-                                AND  Status = 'Y' AND CoCode='*' {1}
+                                AND  Status = 'Y' AND CoCode='*' {0}
                         ORDER BY OrderNo ASC", applyTypeFilter);
             }
 
