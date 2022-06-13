@@ -2,7 +2,6 @@ using System;
 
 namespace Topco.Process 
 {
-	[Serializable]
 	public class BPFoodChain
 	{
 		public string SUPERVISOR { get; set; }
@@ -24,5 +23,4 @@ namespace Topco.Process
 		public string G_DEPTNO { get; set; }
 		public string GRP_EMPNO { get; set; }
 	}
-
 }

@@ -5,12 +5,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Services;
 
 namespace Topco.Process
 {
     public class ProcessManager
     {
-        private static readonly IDbService _dbSrv = new DbService();
+        private static readonly IDbService _dbSrv = new DbAPService();
+        private static readonly ILogService _logSrv = new APLogService();
 
         #region 腳色相關
         /// <summary>
@@ -28,13 +30,9 @@ namespace Topco.Process
         /// <param name="cocode">公司別</param>
         /// <param name="roleId">腳色名稱</param>
         /// <returns></returns>
-        public static MemberCollection GetBPRoleUser(string cocode, string roleId)
+        public static MemberCollection GetBPRoleUser(object cocode, string roleId)
         {
-            var code = string.Format("{0}-00000", cocode);
-            var company = OU.TryGetOUFromCode(code);
-            var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);
-
-            return Role.FromFullName(roleFullName).Members;
+            return BPMHelper.GetBPRoleUser(Convert.ToString(cocode), roleId);
         }
         /// <summary>
         /// 取得腳色成員資料
@@ -43,9 +41,12 @@ namespace Topco.Process
         /// <param name="deptno">部門代號</param>
         /// <param name="roleId">腳色名稱</param>
         /// <returns></returns>
-        public static MemberCollection GetBPRoleUser(string cocode, string deptno, string roleId)
+        public static MemberCollection GetBPRoleUser(object cocode, object deptno, string roleId)
         {
-            if (string.IsNullOrEmpty(deptno)) return GetBPRoleUser(cocode, roleId);
+            var _cocode = Convert.ToString(cocode);
+            var _deptno = Convert.ToString(deptno);
+
+            if (string.IsNullOrEmpty(_deptno)) return GetBPRoleUser(cocode, roleId);
 
             var gDeptno = string.Empty;
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -87,46 +88,15 @@ namespace Topco.Process
 
             var mc = new MemberCollection();
 
-            if (IsEmployeeQuit(cocode, empNo, out var leader))
+            if (ProcessHelper.IsEmployeeQuit(_cocode, empNo, out var leader))
             {
                 //人員已離職, 轉直屬主管
-                mc.Add(Member.FromAccount(leader));
+                mc.Add(BPMHelper.GetMember(_cocode, leader));
                 return mc;
             }
 
-            mc.Add(Member.FromAccount(empNo));
+            mc.Add(BPMHelper.GetMember(_cocode, empNo));
             return mc;
-        }
-        /// <summary>
-        /// 是否為離職人員
-        /// </summary>
-        /// <param name="cocode">公司別</param>
-        /// <param name="empno">工號</param>
-        /// <param name="leader">離職人直屬主管</param>
-        /// <returns></returns>
-        private static bool IsEmployeeQuit(string cocode, string empno, out string leader)
-        {
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-            {
-                var sql = @"
-                    SELECT chn.supervisor
-                    FROM DCD003$MASTER  m3
-                    inner join groupfoodchn chn on m3.cocode = chn.cocode and m3.empno = chn.empno
-                    WHERE m3.Cocode = :Cocode AND m3.Empno = :Empno and chn.xlevel = 1
-                    AND Decode(m3.quitdate, '', '29991231', m3.quitdate) < TO_CHAR(SYSDATE, 'yyyyMMdd')
-                ";
-                var sqlParams = new
-                {
-                    Cocode = cocode,
-                    Empno = empno
-                };
-
-                var quitEmpLeader = ee.ExecuteScalar(sql, sqlParams);
-
-                leader = Convert.ToString(quitEmpLeader);
-
-                return !string.IsNullOrEmpty(leader);
-            }
         }
         #endregion
 
@@ -138,9 +108,10 @@ namespace Topco.Process
         /// <param name="applyUserId">申請人工號</param>
         /// <param name="currentUserId">當前簽核人工號</param>
         /// <returns></returns>
-        public static bool HasBPCoSignFirstUser(int taskId, string applyUserId, string currentUserId)
+        public static bool HasBPCoSignFirstUser(object taskId, object applyUserId, object currentUserId)
         {
-            return !string.IsNullOrEmpty(GetCosignUserId(taskId, applyUserId, currentUserId));
+            int.TryParse(taskId.ToString(), out var tid);
+            return !string.IsNullOrEmpty(ProcessHelper.GetCosignUserId(tid, Convert.ToString(applyUserId), Convert.ToString(currentUserId)));
         }
         /// <summary>
         /// 取得下一位會簽人員資訊
@@ -149,56 +120,59 @@ namespace Topco.Process
         /// <param name="applyUserId">申請人工號</param>
         /// <param name="currentUserId">當前簽核人工號</param>
         /// <returns></returns>
-        public static MemberCollection GetBPCoSignNextUser(int taskId, string applyUserId, string currentUserId)
+        public static MemberCollection GetBPCoSignNextUser(object taskId, object applyUserId, object currentUserId)
         {
+            int.TryParse(taskId.ToString(), out var tid);
             var result = new MemberCollection();
-            var nextUserId = GetCosignUserId(taskId, applyUserId, currentUserId);
+            var nextUserId = ProcessHelper.GetCosignUserId(tid, Convert.ToString(applyUserId), Convert.ToString(currentUserId), out var cocode);
 
             if (string.IsNullOrEmpty(nextUserId)) return result;
 
-            result.Add(Member.FromAccount(nextUserId));
+            result.Add(BPMHelper.GetMember(cocode, nextUserId));
             return result;
-        }
-        /// <summary>
-        /// 取得會簽資料
-        /// </summary>
-        /// <param name="taskId"></param>
-        /// <returns></returns>
-        private static IEnumerable<EFormCosign> GetCosigns(int taskId)
-        {
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-            {
-                var sql = "select CosignUser from APP_EFORM_COSIGN where TaskID = @TaskID order by sn";
-                var sqlParams = new
-                {
-                    TaskID = taskId,
-                };
-
-                return ee.Query<EFormCosign>(sql, sqlParams);
-            }
-        }
-        /// <summary>
-        /// 取得下一位會簽人員工號
-        /// </summary>
-        /// <param name="taskId">流程編號</param>
-        /// <param name="applyUserId">申請人工號</param>
-        /// <param name="currentUserId">當前簽核人工號</param>
-        /// <returns></returns>
-        private static string GetCosignUserId(int taskId, string applyUserId, string currentUserId)
-        {
-            var eformCosigns = GetCosigns(taskId);
-
-            if (!eformCosigns.Any()) return string.Empty;
-
-            //抓第一位簽核人員
-            if (applyUserId == currentUserId) return eformCosigns.FirstOrDefault().CosignUser;
-
-            //繼續往後抓其他簽核人員
-            var nextCosign = eformCosigns.SkipWhile(x => x.CosignUser != currentUserId).Skip(1).FirstOrDefault();
-            return nextCosign != null ? nextCosign.CosignUser : string.Empty;
         }
         #endregion
 
+        #region 簽核主管
+        /// <summary>
+        /// 取得階層主管階層人員
+        /// </summary>
+        /// <param name="taskId"></param>
+        /// <param name="cocode"></param>
+        /// <param name="initialUserId"></param>
+        /// <param name="currentUserId"></param>
+        /// <param name="appendUserId"></param>
+        /// <returns></returns>
+        public static MemberCollection GetFoodChainNextUser(object taskId, object cocode, object initialUserId, object currentUserId, object appendUserId = null)
+        {
+            int.TryParse(taskId.ToString(), out var tid);
+            var _cocode = Convert.ToString(cocode);
+            var result = new MemberCollection();
+            var nextUserId = ProcessHelper.GetFoodChainNextUserId(tid, _cocode, Convert.ToString(initialUserId), Convert.ToString(currentUserId), Convert.ToString(appendUserId));
+
+            if (string.IsNullOrEmpty(nextUserId)) return result;
+
+            result.Add(BPMHelper.GetMember(_cocode, nextUserId));
+            return result;
+        }
+        /// <summary>
+        /// 是否還有階層主管階層人員
+        /// </summary>
+        /// <param name="taskId"></param>
+        /// <param name="cocode"></param>
+        /// <param name="initialUserId"></param>
+        /// <param name="currentUserId"></param>
+        /// <param name="appendUserId"></param>
+        /// <returns></returns>
+        public static bool HasFoodChainNextUser(object taskId, object cocode, object initialUserId, object currentUserId, object appendUserId = null)
+        {
+            int.TryParse(taskId.ToString(), out var tid);
+            var _cocode = Convert.ToString(cocode);
+            var nextUserId = ProcessHelper.GetFoodChainNextUserId(tid, _cocode, Convert.ToString(initialUserId), Convert.ToString(currentUserId), Convert.ToString(appendUserId));
+
+            return !string.IsNullOrEmpty(nextUserId);
+        }
+        #endregion
 
     }
 }
