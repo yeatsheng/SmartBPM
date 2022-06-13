@@ -77,7 +77,8 @@
                         </div>
                         <div class="col-10">
                             <aspxform:XDropDownList ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
-                                 onchange="changeSystemId();"></aspxform:XDropDownList>
+                                onchange="changeSystemId();">
+                            </aspxform:XDropDownList>
                         </div>
                     </div>
 
@@ -87,7 +88,8 @@
                         </div>
                         <div class="col-10">
                             <aspxform:XDropDownList ID="ddlApplyType" runat="server" DataTextField="ApplyTypeName" DataValueField="ApplyType"
-                                 onchange="showApplyTypeContent();"></aspxform:XDropDownList>
+                                onchange="showApplyTypeContent();">
+                            </aspxform:XDropDownList>
                         </div>
                     </div>
 
