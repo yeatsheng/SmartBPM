@@ -8,6 +8,7 @@ namespace Topco.Process
 {
     public class EFormCosign
     {
+        public string CoCode { get; set; }
         public string CosignUser { get; set; }
     }
 }
