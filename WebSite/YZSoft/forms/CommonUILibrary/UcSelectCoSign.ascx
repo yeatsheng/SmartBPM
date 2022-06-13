@@ -2,7 +2,7 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.MultiAutoComplete" TagPrefix="cc1" %>
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
-<div class="row">
+<div class="row" id="divSelectCoSign">
     <div class="col-2B">
         <%= TitleName %>
     </div>

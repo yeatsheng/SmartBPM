@@ -3,7 +3,7 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 
 
-<div class="row">
+<div class="row" id="divUsereFormHistory">
     <div class="col-2B">
         <%=PageLangs.Get("EForm_EFormHistory", "附加表單")%>  
     </div>
