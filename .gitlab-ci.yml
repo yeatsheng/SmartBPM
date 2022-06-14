@@ -65,7 +65,7 @@ uat publish:
     - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
     - cd ..
-    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server" -Recurse -Force
+    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server\\UserDll" -Recurse -Force
     - echo "==================================== process deploy ===================================="  
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
