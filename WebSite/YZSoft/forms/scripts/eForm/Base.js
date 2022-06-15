@@ -5,7 +5,8 @@ var FnsSubmit = [];
 var FnsAfterSubmit = [];
 var FnsBeforeSave = [];
 var FnsAfterSaveDraft = [];
-var isShowLoading = false;
+var isShowLoading = false;//是否顯示遮罩
+var isExecDatePickerOnChange = false;//是否執行日期選擇器OnChange事件
 
 //取得BPM表單工具列物件
 function GetOwnerCt() {
@@ -78,6 +79,7 @@ $(document).ready(function (e) {
 
 agent.on({
     ready: function () {
+        isExecDatePickerOnChange = true;
         FnsReady.forEach(function (f) {
             f();
         });
