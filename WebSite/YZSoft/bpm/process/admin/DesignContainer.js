@@ -26,7 +26,8 @@
                         'System.Transactions.dll',
                         "System.Data.dll",
                         'BPM.dll',
-                        'BPM.Server.dll'
+                        'BPM.Server.dll',
+                        'Topco.Process.dll'
                     ],
                     Using: [
                         'using System;',
@@ -36,7 +37,8 @@
                         'using System.Data;',
                         'using BPM;',
                         'using BPM.Server;',
-                        'using BPM.Server.OAL;'
+                        'using BPM.Server.OAL;',
+                        'using Topco.Process;'
                     ]
                 }
             }, data.Property),
