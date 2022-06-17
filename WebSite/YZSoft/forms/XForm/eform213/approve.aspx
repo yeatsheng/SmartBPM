@@ -112,20 +112,20 @@
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
-        FnsReady.push(function () {
+        TOPCO.FnsReady.push(function () {
             agent.FormTablesByName["FRM213"].Rows[0].IsApproved == true && YZSoft.LoginUser.Account == agent.FormTablesByName["APP_EFORM_COMMON"].Rows[0].SUser ? $('#btnPWD').show() : $('#btnPWD').remove();
         });
 
         function getPWD() {
             var taskId = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID;
-            showLoading();
+            TOPCO.showLoading();
             $.ajax({
                 type: 'Get',
                 url: '../../Handlers/eForm213.ashx?method=GetPWD&taskId=' + taskId,
                 success: function (result) {
                     var data = JSON.parse(result);
                     if (data.success != true) {
-                        showLoading(false);
+                        TOPCO.showLoading(false);
                         alert(data.msg);
                         return;
                     }
@@ -135,12 +135,12 @@
                     copyText.select();
                     copyText.setSelectionRange(0, 99999); 
                     navigator.clipboard.writeText(copyText.value);
-                    showLoading(false);
+                    TOPCO.showLoading(false);
 
                     alert('<%=PageLangs.Get("eform213_CopyPWD", "密碼已經複製到剪貼簿")%>');
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
-                    showLoading(false);
+                    TOPCO.showLoading(false);
                     alert(queryFormError);
                 }
             });

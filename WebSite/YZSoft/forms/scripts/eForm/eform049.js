@@ -4,7 +4,7 @@
 
     if (cocode == "") return;
 
-    showLoading();
+    TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm049.ashx?method=GetAcEmp&CoCode=' + cocode,
@@ -14,8 +14,8 @@
 
                 if (result.indexOf('errorMessage') < 0) {
                     var $divAtcSelectCocode = $('#divAtcSelectCocode');
-                    $divAtcSelectCocode.html(TOPCO.ConvertToHTML(result));
-                    showLoading(false);
+                    $divAtcSelectCocode.html(TOPCO.convertToHTML(result));
+                    TOPCO.showLoading(false);
                     return;
                 }
 
@@ -23,7 +23,7 @@
                 var data = JSON.parse(result);
                 if (typeof (JSON.parse(result)) == 'object') {
                     alert(data.errorMessage);
-                    showLoading(false);
+                    TOPCO.showLoading(false);
                     return;
                 }
 
@@ -31,10 +31,10 @@
                 console.log(result);
             }
 
-            showLoading(false);
+            TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
-            showLoading(false);
+            TOPCO.showLoading(false);
             alert(queryFormError);
         }
     });

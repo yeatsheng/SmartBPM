@@ -1,6 +1,6 @@
 ﻿function OpenView(src, cocode, forminstid, sn, bpStation, quitEmpno, quitDate, id) {
     loadingText = '讀取頁面中，請稍待...';
-    showLoading();
+    TOPCO.showLoading();
     var oFrm = document.getElementById('iframe1');
     var divframe = document.getElementById('divframe');
 
@@ -21,7 +21,7 @@ function CloseView() {
     var oFrm = document.getElementById('iframe1');
     oFrm.width = 700;
     divframe.style.display = 'none';
-    showLoading();
+    TOPCO.showLoading();
     HideCloseButton();
 
     return false;
