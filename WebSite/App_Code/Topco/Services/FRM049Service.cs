@@ -52,13 +52,23 @@ public class FRM049Service
         }
     }
     /// <summary>
-    /// 將數字職等轉成中文職等
+    /// 取得單位部門資料
     /// </summary>
-    public string GetDClassNamec(int DCalss)
+    /// <param name="cocode">公司別</param>
+    /// <returns></returns>
+    public DataTable GetDeptnoDataTable(string cocode)
     {
-        string[] array = { "", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
-        return array[DCalss];
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"SELECT DISTINCT D.COCODE, D.DEPTNO, D.DEPTABBV, REPLACE(D.LEADER,'?','0') LEADER,E.EMPNAMEC FROM DCD002$MASTER D, DCD003$MASTER E WHERE
+                                    D.COCODE=E.COCODE AND D.LEADER=E.EMPNO AND D.STATUS='1' AND D.COCODE=:COCODE ORDER BY D.DEPTNO");
+            var sqlParams = new { COCODE = cocode };
+            return ee.ExecuteDataTable(sql,sqlParams);
+        }
     }
+    /// <summary>
+    /// 取得職務類別資料
+    /// </summary>
     public string GetJobTypeNamec(int JobType)
     {
         string[] array = { "", "行政", "業務", "工程" };
@@ -79,7 +89,9 @@ public class FRM049Service
             return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
         }
     }
-
+    /// <summary>
+    /// 取得職等資料
+    /// </summary>
     public DataTable DCLASSInitialize()
     {
         DataTable dt = new DataTable();
@@ -101,7 +113,11 @@ public class FRM049Service
         }
         return dt;
     }
-
+    /// <summary>
+    /// 取得職稱資料
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <returns></returns>
     public DataTable ddlDutyBind(string cocode)
     {
         var str = cocode.Equals("Z") ? " Cocode IN ('" + cocode + "') " : " Cocode IN ('*','" + cocode + "') ";
@@ -110,5 +126,13 @@ public class FRM049Service
             var sql = string.Format(@"SELECT DutyScript FROM FRM049_R1 WHERE " + str + " AND XStatus='Y' ORDER BY SortID");
             return ee.ExecuteDataTable(sql);
         }
+    }
+    /// <summary>
+    /// 將數字職等轉成中文職等
+    /// </summary>
+    public string GetDClassNamec(int DCalss)
+    {
+        string[] array = { "", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
+        return array[DCalss];
     }
 }
