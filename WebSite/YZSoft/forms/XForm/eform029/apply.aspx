@@ -9,6 +9,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -24,17 +25,78 @@
         ddlSystemId.DataBind();
         for (int i = 0; i < ddlSystemId.Items.Count - 1; i++)
         {
-            ListItem item = ddlSystemId.Items[i + 1];
+            ListItem item = ddlSystemId.Items[i];
             item.Attributes["ShowExpDateType"] = dataTable.Rows[i]["ShowExpDateType"].ToString();
             item.Attributes["DefaultExpMonths"] = dataTable.Rows[i]["DefaultExpMonths"].ToString();
             item.Attributes["ExpDateTitleKey"] = dataTable.Rows[i]["ExpDateTitleKey"].ToString();
             item.Attributes["MaxExpMonths"] = dataTable.Rows[i]["MaxExpMonths"].ToString();
         }
-        ddlSystemId.Items.Insert(0, new ListItem("", "-1"));
+        ddlSystemId.Items.Insert(0, new ListItem("", ""));
 
         ddlApplyType.DataSource = srv.GetFRM029_R2(LoginUser.CoCode, string.Empty);
         ddlApplyType.DataBind();
-        ddlApplyType.Items.Insert(0, new ListItem("", "-1"));
+        ddlApplyType.Items.Insert(0, new ListItem("", ""));
+
+        ccEmpList.DataSource = srv.GetUsagerData(LoginUser.CoCode);
+        ccEmpList.DataBind();
+
+        // 多國語處理
+        InitializeLang();
+    }
+
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+        //系統名稱
+        ddlSystemId.Items.Remove(string.Empty);
+        foreach (ListItem listItem in ddlSystemId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("SN{0}", listItem.Value), listItem.Text);
+        }
+        ddlSystemId.Items.Insert(0, new ListItem("", ""));
+
+        //申請類別
+        ddlApplyType.Items.Remove(string.Empty);
+        foreach (ListItem listItem in ddlApplyType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("SA{0}", listItem.Value), listItem.Text);
+        }
+        ddlApplyType.Items.Insert(0, new ListItem("", ""));
+
+        //系統名稱的申請/取消
+        foreach (ListItem listItem in rblUseYN.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm029_UseYN_{0}", listItem.Value), listItem.Text);
+        }
+
+        //安裝新軟體的選項
+        foreach (ListItem listItem in rblInstalSoftWare.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm029_InstalSoftWare_{0}", listItem.Value), listItem.Text);
+        }
+
+        //跨公司帳號的選項
+        foreach (ListItem listItem in rblMoreAccounts.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm029_MoreAccounts_{0}", listItem.Value), listItem.Text);
+        }
+
+        //使用人員名單
+        foreach (AutoCompleteColumn column in ccEmpList.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("ChineseName", column.BaseFieldName), column.Title);
+        }
+
+        //使用人員名單列表
+        //gvEmpList.Columns[1].HeaderText = PageLangs.Get("EmpNo", "員工編號");
+        //gvEmpList.Columns[2].HeaderText = PageLangs.Get("EForm_empname", "員工姓名");
+
+        btnAdd.Value = PageLangs.Get("Add1", "新增");
+        btnThreeMonth.Value = PageLangs.Get("EForm029_ThreeMonth", "三個月");
+        btnHalfYear.Value = PageLangs.Get("EForm175_rblAuditInterval_2", "半年");
+        btnOneYear.Value = PageLangs.Get("EForm175_rblAuditInterval_3", "一年");
     }
 </script>
 <!DOCTYPE html>
@@ -75,10 +137,11 @@
                         <div class="col-2B">
                             <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 col10-boxA">
                             <aspxform:XDropDownList ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
                                 onchange="changeSystemId();">
                             </aspxform:XDropDownList>
+                            <p class="p4-text" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
                         </div>
                     </div>
 
@@ -125,13 +188,71 @@
                         <div class="col-2B">
                             <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 col10-boxA">
                             <aspxform:XRadioButtonList ID="rblMoreAccounts" runat="server" RepeatDirection="Horizontal" RepeatLayout="Table"
                                 Height="25" CssClass="w-100" Style="display: table-cell; margin-top: 6px;">
                                 <asp:ListItem Value="NO">不需要</asp:ListItem>
                                 <asp:ListItem Value="YES">需要</asp:ListItem>
                             </aspxform:XRadioButtonList>
-                            <aspxform:XLabel ID="MoreAccounts_Note" runat="server"><%=PageLangs.Get("EForm029_MoreAccountsNote", "注意：若是需要其他公司權限，請選擇「需要」。")%></aspxform:XLabel>
+                            <p class="p4-text"><%=PageLangs.Get("EForm029_MoreAccountsNote", "注意：若是需要其他公司權限，請選擇「需要」。")%></p>
+                        </div>
+                    </div>
+
+                    <div class="row not007" id="divExpDate" style="display: none;">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
+                        </div>
+                        <div class="col-10 col10-boxA">
+                            <div class="col-10 col10-boxB">
+                                <input type="date" id="cpExpStartDate" value="" defaultvalue="" onchange="expStartDateChanged();" />
+                                <div class="symbol">&nbsp;~&nbsp;</div>
+                                <input type="date" id="cpExpEndDate" value="" defaultvalue="" />
+                                &nbsp;
+                                <input type="button" name="btnThreeMonth" id="btnThreeMonth" runat="server" onclick="setExpDate(3);"
+                                    value="三個月" />
+                                &nbsp;
+                                <input type="button" name="btnHalfYear" id="btnHalfYear" runat="server" onclick="setExpDate(6);" value="半年" />
+                                &nbsp;
+                                <input type="button" name="btnOneYear" id="btnOneYear" runat="server" onclick="setExpDate(12);" value="一年" />
+                            </div>
+                            <p class="p4-text"><%=PageLangs.Get("EForm029_ExpNote", "注意：VPN帳號權限最長六個月，最短不限制。")%></p>
+                        </div>
+                    </div>
+
+                    <div class="row not007">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_UsageUsers", "使用人員名單")%>
+                        </div>
+                        <div class="col-10 col10-boxA">
+                            <div class="col-10">
+                                <cc1:AutoComplete ID="ccEmpList" TextField="empnamec" ValueField="empno"
+                                    runat="server" SearchField="empno,empnamec,empnamee" class="yz-xform-field-wrap"
+                                    OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
+                                    <Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                            Title="工號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
+                                            Title="中文姓名" />
+                                    </Columns>
+                                </cc1:AutoComplete>
+                                &nbsp;
+                                <input type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addUsager();" />
+                                &nbsp;
+                                <p class="p4-text"><%=PageLangs.Get("EForm029_EmpRemark", "可直接輸入員工編號或中英文姓名，並選擇使用人員")%></p>
+                            </div>
+                            <div class="col-10">
+                                <table id="usagerTable" class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>&nbsp;</th>
+                                            <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">員工編號</th>
+                                            <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">員工姓名</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
 
@@ -144,6 +265,34 @@
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
+                    <br />
+
+                    <div id="divApplyTypeRemark" class="is007">
+                    </div>
+
+                    <div class="not007">
+                        <h2 class="p2-text"><%=PageLangs.Get("EForm029_Remark_1", "注意事項：")%>
+                        </h2>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_2", "1.申請/取消本表項目時，需簡述理由。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_3", "2.應用系統使用者密碼請勿與網路使用者密碼相同。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_4", "3.核決權限：所屬部門-部門主管；所屬事業處-事業處主管；跨事業處/群-另會簽相關事業處主管及總經理；財會系統(申請者非財會處人員)-執行長。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_5", "4.權限管理者應依據核准內容，並參酌使用者實際工作需求，審慎開立相關程式之使用權限。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_6", "5.因職務內容調整者，請重新填表申請，各權限管理者應先刪除原使用者代號後，再重新設定，以避免重複權限。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_7", "6.本表屬極機密文件，內容不得洩漏。")%>
+                        </p>
+                    </div>
+
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
                 </div>

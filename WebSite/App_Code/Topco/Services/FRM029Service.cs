@@ -94,4 +94,55 @@ public class FRM029Service
             return ee.ExecuteDataTable(sql);
         }
     }
+
+    /// <summary>
+    /// 取得使用人員名單資料
+    /// </summary>
+    /// <param name="coCode">公司別</param>
+    /// <returns>使用人員名單資料</returns>
+    public DataTable GetUsagerData(string coCode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"
+                        select distinct empno,empnamec,empnamee 
+                        from dcd003$master a
+                        inner join dcd001$master b on a.cocode=b.cocode
+                        where a.cocode not in ('C') and b.eip_active='Y' 
+	                        and a.quitdate is null and a.cocode='{0}' 
+                            and instr(a.EMPNO, '$') = 0 and instr(a.EMPNO, '!') = 0 and instr(a.EMPNO, '*') = 0 
+	                        and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0
+                        order by empno", coCode);
+
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    /// <summary>
+    /// 取得AMS系統負責單位資料
+    /// </summary>
+    /// <returns>AMS系統負責單位資料</returns>
+    public DataTable GetAmsDeptData()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = "select distinct Dept_Name from Sys_Info where Active = 1";
+
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    /// <summary>
+    /// 取得AMS系統名稱資料
+    /// </summary>
+    /// <returns>AMS系統名稱資料</returns>
+    public DataTable GetAmsSystemData(string deptNo)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select distinct ID, Sys_Name from Sys_Info where Active = 1 and Dept_Name='{0}'", deptNo);
+
+            return ee.ExecuteDataTable(sql);
+        }
+    }
 }

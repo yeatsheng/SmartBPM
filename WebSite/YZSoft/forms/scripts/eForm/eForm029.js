@@ -1,12 +1,42 @@
-﻿//切換系統名稱
+﻿function addUsager() {
+    var usagerNo = $("#ccEmpList_txt_Value").val();
+    var usagerName = $("#ccEmpList_txt_Text").val();
+
+    if (usagerNo != null && usagerNo != "") {
+        var usagerHtml = "<tr>";
+        usagerHtml += "<td><a onclick='removeUsager(this);'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
+        usagerHtml += "<td>" + usagerNo + "</td>";
+        usagerHtml += "<td>" + usagerName + "</td>";
+        usagerHtml += "</tr>";
+
+        $('#usagerTable > tbody:last-child').append(usagerHtml);
+
+        $("#ccEmpList_txt_Value").val("");
+        $("#ccEmpList_txt_Text").val("");
+        $("#ccEmpList input").focus();
+    }
+}
+
+function removeUsager(target)
+{
+    $(target).parents("tr").remove();
+}
+
+
+//切換系統名稱
 function changeSystemId() {
     var systemId = $("#ddlSystemId select").val();
-    
+
+    //系統名稱 - 資訊安全策略
     if (systemId == '007') {
 
         $(".not007").hide();
 
         $(".is007").show();
+
+        $("#ddlApplyType select").val("");
+        $("#divApplyTypeContent").empty();
+        $("#divApplyTypeRemark").empty();
     }
     else {
         $("#divApplyTypeContent").html();
@@ -14,10 +44,40 @@ function changeSystemId() {
         $(".not007").show();
 
         $(".is007").hide();
-    }
 
-    $("#ddlApplyType select").val(-1);
-    $("#divApplyTypeContent").empty();
+        showExpDateRow();
+
+        $("#divSelectCoSign").show();
+        $("#divFormFileUpload").show();
+        $("#divUsereFormHistory").show();
+    }
+}
+
+//使用期限欄位的開始日期變更後處理
+function expStartDateChanged() {
+    var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
+    var defaultmonth = parseInt($("#ddlSystemId").find("option:selected").attr("defaultexpmonths"), 10);
+    if (showExpDateType == "2")
+        setExpDate(defaultmonth);
+}
+
+//格式化日期字串為yyyy-MM-dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+}
+
+//設定使用期限欄位的結束日期
+function setExpDate(addMonth) {
+    var now = new Date($("#cpExpStartDate").val());
+    var ds = new Date(now.setMonth(now.getMonth() + addMonth));
+
+    var formattedDate = formatInputDate(ds);
+
+    $("#cpExpEndDate").val(formattedDate);
 }
 
 //切換申請類別
@@ -38,26 +98,39 @@ function showApplyTypeContent() {
             }
             else {
                 $("#divApplyTypeContent").html(data.content);
-                if (data.coSignuservisible == "Y") {
-                    $("#divCoSign").parent().parent().show();
-                }
-                else {
-                    $("#divCoSign").parent().parent().hide();
-                }
+                $("#divApplyTypeRemark").html(data.remark);
 
-                if (data.attacklistvisible == "Y") {
-                    $("#ucUsereFormHistory_atcAttachForm").parent().parent().show();
+                if (data.coSignuservisible == "Y") {
+                    $("#divSelectCoSign").show();
                 }
                 else {
-                    $("#ucUsereFormHistory_atcAttachForm").parent().parent().hide();
+                    $("#divSelectCoSign").hide();
                 }
 
                 if (data.fileuploadvisible == "Y") {
-                    $("#uceFormFileUpload_attAttachFiles").parent().parent().show();
+                    $("#divFormFileUpload").show();
                 }
                 else {
-                    $("#uceFormFileUpload_attAttachFiles").parent().parent().hide();
+                    $("#divFormFileUpload").hide();
                 }
+
+                if (data.attacklistvisible == "Y") {
+                    $("#divUsereFormHistory").show();
+                }
+                else {
+                    $("#divUsereFormHistory").hide();
+                }
+
+                $("input[name='HasScan']").click(function () {
+                    if ($(this).val() == "2") {
+                        $("input[name='ScanResult']").attr('disabled', false);
+                    }
+                    else {
+                        $("input[name='ScanResult']").prop('checked', false);
+                        $("input[name='ScanResult']").attr('disabled', true);
+                    }
+                });
+
                 showLoading(false);
             }
         },
@@ -67,3 +140,63 @@ function showApplyTypeContent() {
         }
     });
 }
+
+//顯示使用期限欄位
+function showExpDateRow() {
+    var systemId = $("#ddlSystemId select").val();
+    var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
+    var showExpDateTitleKey = $("#ddlSystemId").find("option:selected").attr("expdatetitlekey");
+    var defaultmonth = parseInt($("#ddlSystemId").find("option:selected").attr("defaultexpmonths"), 10);
+    var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
+
+    if (systemId == "" || showExpDateType == "0") {
+        $("#divExpDate").hide();
+        $("#cpExpStartDate").val('');
+        $("#cpExpEndDate").val('');
+    }
+    else {
+        var now = new Date();
+
+        var formatedDate = formatInputDate(now);
+
+        $("#cpExpStartDate").val(formatedDate);
+        setExpDate(defaultmonth);
+        $("#divExpDate").show();
+
+        if (showExpDateTitleKey == "0") {
+            $("#lblExp_Note").hide();
+        }
+        else {
+            $("#lblExp_Note").show();
+        }
+
+        if (showExpDateType == "2") {
+            $("#btnThreeMonth").hide();
+            $("#btnHalfYear").hide();
+            $("#btnOneYear").hide();
+            $("#cpExpEndDate").prop("readonly", true);
+        }
+        else {
+            $("#cpExpEndDate").prop("readonly", false);
+
+            if (maxExpmonths == 0 || maxExpmonths >= 3)
+                $("#btnThreeMonth").show();
+            else
+                $("#btnThreeMonth").hide();
+
+            if (maxExpmonths == 0 || maxExpmonths >= 6)
+                $("#btnHalfYear").show();
+            else
+                $("#btnHalfYear").hide();
+
+            if (maxExpmonths == 0 || maxExpmonths >= 12)
+                $("#btnOneYear").show();
+            else
+                $("#btnOneYear").hide();
+        }
+    }
+}
+
+
+
+
