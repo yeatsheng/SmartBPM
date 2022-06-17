@@ -143,6 +143,9 @@ function chkSelect() {
 FnsReady.push(function () {
     var rows = agent.FormTablesByName['APP_EFORM_COSIGN'].Rows;
     var emps = '';
+
+    if (rows.length === 0) agent.findGridFromTableName('', 'APP_EFORM_COSIGN').clearBlocks();
+
     rows.forEach(function (row) {
         var cosignUser = row['CosignUser'];
         var cosignUserName = row['CosignUserName'];
