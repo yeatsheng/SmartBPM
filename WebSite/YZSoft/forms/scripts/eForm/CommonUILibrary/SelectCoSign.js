@@ -140,7 +140,7 @@ function chkSelect() {
     $modal.modal('hide');
 }
 
-FnsReady.push(function () {
+TOPCO.FnsReady.push(function () {
     var rows = agent.FormTablesByName['APP_EFORM_COSIGN'].Rows;
     var emps = '';
 

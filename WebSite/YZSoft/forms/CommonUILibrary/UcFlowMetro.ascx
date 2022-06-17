@@ -13,7 +13,7 @@
 </div>
 
 <script>
-    FnsReady.push(function () {
+    TOPCO.FnsReady.push(function () {
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
         var $lblStats = $('#<%= lblStats.ClientID %>');
         var $ulFlow = $('#<%= ulFlow.ClientID %>');
