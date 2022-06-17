@@ -3,8 +3,16 @@
     var usagerName = $("#ccEmpList_txt_Text").val();
 
     if (usagerNo != null && usagerNo != "") {
+        if ($("#usagerTable td:contains('" + usagerNo + "')").length > 0) {
+            alert("該使用人員已存在！");
+            $("#ccEmpList_txt_Value").val("");
+            $("#ccEmpList_txt_Text").val("");
+            $("#ccEmpList input").focus();
+            return;
+        }
+
         var usagerHtml = "<tr>";
-        usagerHtml += "<td><a onclick='removeUsager(this);'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
+        usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
         usagerHtml += "<td>" + usagerNo + "</td>";
         usagerHtml += "<td>" + usagerName + "</td>";
         usagerHtml += "</tr>";
@@ -85,14 +93,14 @@ function showApplyTypeContent() {
     var coCode = YZSoft.LoginUser.CoCode;
     var applyType = $("#ddlApplyType select").val();
 
-    showLoading();
+    TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm029.ashx?method=GetApplyTypeContent&coCode=' + coCode + '&applyType=' + applyType,
         success: function (result) {
             var data = JSON.parse(result);
             if (data.success != true) {
-                showLoading(false);
+                TOPCO.showLoading(false);
                 alert(data.msg);
                 return;
             }
@@ -131,11 +139,11 @@ function showApplyTypeContent() {
                     }
                 });
 
-                showLoading(false);
+                TOPCO.showLoading(false);
             }
         },
         error: function (jqXHR, textStatus, errorThrown) {
-            showLoading(false);
+            TOPCO.showLoading(false);
             alert(queryFormError);
         }
     });
