@@ -18,7 +18,7 @@
     <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
     <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="hidden" />
     <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="hidden" />
-    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="gotoInBox();" />
+    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="TOPCO.gotoInBox();" />
 </div>
 
 <script>
@@ -28,7 +28,7 @@
         },
         afterSaveDraft: function (params, success, fail) {
             //開遮罩
-            gotoInBox();
+            TOPCO.gotoInBox();
         }
     });
 

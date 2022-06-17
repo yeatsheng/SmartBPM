@@ -11,7 +11,7 @@
     </div>
 </div>
 <script>
-    FnsReady.push(function () {
+    TOPCO.FnsReady.push(function () {
         var $tableSign = $('table.SignTraceDefault');
         $tableSign.find('td.NoCell').hide();
         $tableSign.find('td.StepNameCell').hide();

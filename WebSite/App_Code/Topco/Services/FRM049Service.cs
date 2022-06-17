@@ -25,7 +25,7 @@ public class FRM049Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var sql = string.Format(@"SELECT COCODE, COABBV FROM DCD001$MASTER WHERE EIP_ACTIVE='Y' ORDER BY COCODE");
-            return ee.ExecuteDataTable(sql);            
+            return ee.ExecuteDataTable(sql);
         }
     }
     /// <summary>
@@ -34,7 +34,7 @@ public class FRM049Service
     /// <param name="cocode">公司別</param>
     /// <param name="empno">工號</param>
     /// <returns></returns>
-    public DataTable BindEmployee(string cocode,string empno)
+    public DataTable BindEmployee(string cocode, string empno = "")
     {
         var str = !string.IsNullOrEmpty(empno) ? " AND E.EMPNO=:EMPNO " : " ";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -48,7 +48,7 @@ public class FRM049Service
                                     AND E.EMPNO NOT LIKE '!%' AND E.EMPNO NOT LIKE '*%' 
                                     AND E.COCODE=:COCODE" + str + "ORDER BY E.DEPTNO, E.EMPNO");
             var sqlParams = new { COCODE = cocode, EMPNO = empno };
-            return ee.ExecuteDataTable(sql,sqlParams);
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
     /// <summary>
@@ -70,7 +70,7 @@ public class FRM049Service
     /// <param name="cocode">公司別</param>
     /// <param name="empno">工號</param>
     /// <returns></returns>
-    public string GetEmpName(string cocode,string empno)
+    public string GetEmpName(string cocode, string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {

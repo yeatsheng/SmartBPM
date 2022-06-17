@@ -16,7 +16,7 @@
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
 <script>
-    FnsReady.push(function () {
+    TOPCO.FnsReady.push(function () {
         var $hidCoCode = $('#<%= hidCoCode.ClientID %> input');
         var cocode = $hidCoCode.val();
        
