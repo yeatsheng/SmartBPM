@@ -31,11 +31,11 @@
         ddlDClass.DataSource = srv.DCLASSInitialize();
         ddlDClass.DataBind();
 
-        var UserInfo_dt = srv.BindEmployee("A","03273");
+        var UserInfo_dt = srv.BindEmployee("A", "03273");
         lblOriDuty.Text = UserInfo_dt.Rows[0]["DutyScript"].ToString();
-        lblOriDClass.Text= PageLangs.Get("eform049_DCLASS"+UserInfo_dt.Rows[0]["DCLASS"].ToString(), srv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString()))+"職等");
+        lblOriDClass.Text = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), srv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等");
         lblOriLeader.Text = srv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString());
-        lblOriJobType.Text=PageLangs.Get("eform049_JOBTYPE"+UserInfo_dt.Rows[0]["Job_Type"].ToString(), srv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())));
+        lblOriJobType.Text = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), srv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())));
 
         foreach (ListItem listItem in ddlJobType.Items)
         {
@@ -49,19 +49,14 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform049_LongOversea_{0}", listItem.Value), listItem.Text);
         }
-        foreach(ListItem listItem in rblIsReportToChairman.Items)
+        foreach (ListItem listItem in rblIsReportToChairman.Items)
         {
-            listItem.Text = PageLangs.Get(string.Format("eform049_ReportToChairman_{0}",listItem.Value), listItem.Text);
+            listItem.Text = PageLangs.Get(string.Format("eform049_ReportToChairman_{0}", listItem.Value), listItem.Text);
         }
-    }
-    protected void acSelectCocode_SelectedChanged(object sender, EventArgs e)
-    {
-        var srv = new FRM049Service(_dbSrv);
-        if (!atcSelectCocode.Value.Equals(""))
-        {
-            atcSelectEmp.DataSource = srv.BindEmployee(atcSelectCocode.Value, "");
-            atcSelectEmp.DataBind();
-        }
+
+        atcSelectEmp.DataSource = srv.BindEmployee(LoginUser.CoCode);
+        atcSelectEmp.DataBind();
+        hfAcSelectCocodeCacheName.Value = atcSelectEmp.CacheName;
     }
 </script>
 <!DOCTYPE html>
@@ -76,14 +71,15 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform049.js"></script>
 </head>
 <body>
     <form runat="server">
         <div class="bpm-form">
-            <HEADER class="header">
+            <header class="header">
                 <uc3:uceFormHeader ID="uceFormHeader" runat="server" ReadOnly="false"></uc3:uceFormHeader>
-            </HEADER>
-            <SECTION class="main-box">
+            </header>
+            <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <h2></h2>
@@ -96,17 +92,18 @@
                                 <%=PageLangs.Get("eform049_Company", "公司別")%>：
                             </div>
                             <div class="col-2">
-                                <cc1:AutoComplete ID="atcSelectCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" OnSelectedValueChanged="acSelectCocode_SelectedChanged" AutoPostBack="true">
+                                <cc1:AutoComplete ID="atcSelectCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" OnClientSelectedValueChanged="atcSelectCocodeOnChange">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="50px" />
                                         <cc1:AutoCompleteColumn BaseFieldName="coabbv" Title="公司名稱" Width="80px" />
                                     </Columns>
                                 </cc1:AutoComplete>
+                                <input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />
                             </div>
                             <div class="col-2">
                                 <%=PageLangs.Get("eform049_EmpName", "姓名(工號)")%>：
                             </div>
-                            <div class="col-2">
+                            <div class="col-2" id="divAtcSelectCocode">
                                 <cc1:AutoComplete ID="atcSelectEmp" runat="server" ValueField="empno" TextField="empnamec">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="姓名" Width="50px" />
@@ -134,10 +131,10 @@
                     <h2></h2>
                     <div class="row">
                         <div class="col-2B"></div>
-                        <div class="col-5" style="background:#ddd">
+                        <div class="col-5" style="background: #ddd">
                             <%=PageLangs.Get("eform049_Before", "異動前")%>
                         </div>
-                        <div class="col-5" style="background:#ddd">
+                        <div class="col-5" style="background: #ddd">
                             <%=PageLangs.Get("eform049_After", "異動後")%>
                         </div>
                     </div>
@@ -147,13 +144,13 @@
                         </div>
                         <div class="row col-10" style="border-bottom:0;border-right:0;border-left:0;">
                             <div class="col-2">
-                                 <%=PageLangs.Get("eform049_Company", "公司別")%>：
+                                <%=PageLangs.Get("eform049_Company", "公司別")%>：
                             </div>
                             <div class="col-2">
                                 <cc1:AutoComplete ID="atcOutCocode" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
                             </div>
                             <div class="col-2">
-                                 <%=PageLangs.Get("eform049_Company", "公司別")%>：
+                                <%=PageLangs.Get("eform049_Company", "公司別")%>：
                             </div>
                             <div class="col-2">
                                 <cc1:AutoComplete ID="atcInCocode" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
@@ -163,7 +160,7 @@
                                 <%=PageLangs.Get("eform049_Dept", "部門別")%>：
                             </div>
                             <div class="col-2">
-                                <cc1:AutoComplete ID="atcOutDeptno" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete> 
+                                <cc1:AutoComplete ID="atcOutDeptno" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
                             </div>
                             <div class="col-2">
                                 <%=PageLangs.Get("eform049_Dept", "部門別")%>：
@@ -274,7 +271,7 @@
                         <%=PageLangs.Get("eform049_Desc", "說明事項")%>：
                         <br />
                         <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
-                        <br >
+                        <br>
                         <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業群總經理)→移入部門主管→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
                         <br />
                         <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
@@ -284,15 +281,15 @@
                         <%=PageLangs.Get("eform049_Exp5", "5.海外人員異動，其駐外津貼發放或取消日以實際異動生效日為準。")%>
                     </div>
                     <h2></h2>
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false"/>
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false"/>
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
                 </div>
-            </SECTION>
-            <FOOTER>
-            </FOOTER>
+            </section>
+            <footer>
+            </footer>
             <div>
             </div>
         </div>

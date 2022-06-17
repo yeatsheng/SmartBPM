@@ -96,7 +96,7 @@
 <aspxform:XTextBox ID="hidTaskID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <script>
-    FnsReady.push(function () {
+    TOPCO.FnsReady.push(function () {
         var $divPriority = $('#<%= ddlPriority.ClientID %>');
         var $ddlPriority = $divPriority.find('select');
         if ($ddlPriority.is(':disabled') === true) {

@@ -1,4 +1,5 @@
-﻿using BPM.Server.OAL;
+﻿using BPM.Server;
+using BPM.Server.OAL;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -108,24 +109,22 @@ namespace Topco.Process
         /// <param name="applyUserId">申請人工號</param>
         /// <param name="currentUserId">當前簽核人工號</param>
         /// <returns></returns>
-        public static bool HasBPCoSignFirstUser(object taskId, object applyUserId, object currentUserId)
-        {
-            int.TryParse(taskId.ToString(), out var tid);
-            return !string.IsNullOrEmpty(ProcessHelper.GetCosignUserId(tid, Convert.ToString(applyUserId), Convert.ToString(currentUserId)));
+        public static bool HasBPCoSignNextUser(FlowDataRowCollection cosigns, object applyUserId, object currentUserId)
+        {            
+            return !string.IsNullOrEmpty(ProcessHelper.GetCosignUserId(cosigns, Convert.ToString(applyUserId), Convert.ToString(currentUserId)));
         }
         /// <summary>
         /// 取得下一位會簽人員資訊
         /// </summary>
-        /// <param name="taskId">流程編號</param>
+        /// <param name="cosigns"></param>
         /// <param name="applyUserId">申請人工號</param>
         /// <param name="currentUserId">當前簽核人工號</param>
         /// <returns></returns>
-        public static MemberCollection GetBPCoSignNextUser(object taskId, object applyUserId, object currentUserId)
+        public static MemberCollection GetBPCoSignNextUser(FlowDataRowCollection cosigns, object applyUserId, object currentUserId)
         {
-            int.TryParse(taskId.ToString(), out var tid);
             var result = new MemberCollection();
-            var nextUserId = ProcessHelper.GetCosignUserId(tid, Convert.ToString(applyUserId), Convert.ToString(currentUserId), out var cocode);
-
+            var nextUserId = ProcessHelper.GetCosignUserId(cosigns, Convert.ToString(applyUserId), Convert.ToString(currentUserId), out var cocode);
+            
             if (string.IsNullOrEmpty(nextUserId)) return result;
 
             result.Add(BPMHelper.GetMember(cocode, nextUserId));

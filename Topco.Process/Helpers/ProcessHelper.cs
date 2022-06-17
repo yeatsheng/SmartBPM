@@ -1,16 +1,20 @@
-﻿using System;
+﻿using BPM.Server;
+using System;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Services;
 
 namespace Topco.Process
 {
     public class ProcessHelper
     {
         private static readonly IDbService _dbSrv = new DbAPService();
+        private static readonly ILogService _logSrv = new APLogService();
+
         /// <summary>
         /// 是否為離職人員
         /// </summary>
@@ -47,18 +51,24 @@ namespace Topco.Process
         /// </summary>
         /// <param name="taskId"></param>
         /// <returns></returns>
-        public static IEnumerable<EFormCosign> GetCosigns(int taskId)
+        public static List<EFormCosign> GetCosigns(FlowDataRowCollection cosigns)
         {
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            return cosigns.Select(row => new EFormCosign
             {
-                var sql = "select * from APP_EFORM_COSIGN where TaskID = @TaskID order by sn";
-                var sqlParams = new
-                {
-                    TaskID = taskId,
-                };
-
-                return ee.Query<EFormCosign>(sql, sqlParams);
-            }
+                CoCode = Convert.ToString(row["CoCode"]),
+                CosignUser = Convert.ToString(row["CosignUser"]),
+            }).ToList();
+        }
+        /// <summary>
+        /// 取得下一位會簽人員工號
+        /// </summary>
+        /// <param name="cosigns"></param>
+        /// <param name="applyUserId">申請人工號</param>
+        /// <param name="currentUserId">當前簽核人工號</param>
+        /// <returns></returns>
+        public static string GetCosignUserId(FlowDataRowCollection cosigns, string applyUserId, string currentUserId)
+        {
+            return GetCosignUserId(cosigns, applyUserId, currentUserId, out var cocode);
         }
         /// <summary>
         /// 取得下一位會簽人員工號
@@ -67,39 +77,27 @@ namespace Topco.Process
         /// <param name="applyUserId">申請人工號</param>
         /// <param name="currentUserId">當前簽核人工號</param>
         /// <returns></returns>
-        public static string GetCosignUserId(int taskId, string applyUserId, string currentUserId)
+        public static string GetCosignUserId(FlowDataRowCollection cosigns, string applyUserId, string currentUserId, out string cocode)
         {
-            return GetCosignUserId(taskId, applyUserId, currentUserId, out var cocode);
-        }
-        /// <summary>
-        /// 取得下一位會簽人員工號
-        /// </summary>
-        /// <param name="taskId">流程編號</param>
-        /// <param name="applyUserId">申請人工號</param>
-        /// <param name="currentUserId">當前簽核人工號</param>
-        /// <returns></returns>
-        public static string GetCosignUserId(int taskId, string applyUserId, string currentUserId, out string cocode)
-        {
-            var eformCosigns = GetCosigns(taskId);
-
-            if (!eformCosigns.Any())
+            _logSrv.Log(LogLevel.Information, "82");
+            if (cosigns.Count == 0)
             {
                 cocode = string.Empty;
                 return string.Empty;
             }
-
+            _logSrv.Log(LogLevel.Information, "88");
             //抓第一位簽核人員
             if (applyUserId == currentUserId)
             {
-                cocode = eformCosigns.FirstOrDefault().CoCode;
-                return eformCosigns.FirstOrDefault().CosignUser;
+                cocode = cosigns.FirstOrDefault()["CoCode"].ToString();
+                return cosigns.FirstOrDefault()["CosignUser"].ToString();
             }
-
+            _logSrv.Log(LogLevel.Information, "95");
             //繼續往後抓其他簽核人員
-            var nextCosign = eformCosigns.SkipWhile(x => x.CosignUser != currentUserId).Skip(1).FirstOrDefault();
-
-            cocode = nextCosign.CoCode;
-            return nextCosign != null ? nextCosign.CosignUser : string.Empty;
+            var nextCosign = cosigns.SkipWhile(row => row["CosignUser"].ToString() != currentUserId).Skip(1).FirstOrDefault();
+            _logSrv.Log(LogLevel.Information, "98");
+            cocode = nextCosign["CoCode"].ToString();
+            return nextCosign != null ? nextCosign["CosignUser"].ToString() : string.Empty;
         }
         public static string GetFoodChainNextUserId(int taskId, string bpChainId, string cocode, string initialUserId, string currentUserId, string appendUserId = "", BPCustomizedApproval custApproval = null)
         {
@@ -761,7 +759,7 @@ namespace Topco.Process
             {
                 return string.Empty;
             }
-            
+
             if (bpchainNextUser.Equals(masterChairman) && coCode.Equals("A") && is00G00Emp)
             {
                 return groupChairman;
