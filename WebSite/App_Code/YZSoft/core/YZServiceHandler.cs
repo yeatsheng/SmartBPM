@@ -15,14 +15,15 @@ using Topco.Utility.Services.Common;
 using Topco.Utility.Services;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using System.Web.SessionState;
 
 /// <summary>
 ///YZServiceHandler 的摘要說明
 /// </summary>
-public class YZServiceHandler : IHttpHandler
+public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 {
-    private readonly ICommonService _commSrv;
-    private readonly IDbService _dbSrv;
+    public readonly ICommonService _commSrv;
+    public readonly IDbService _dbSrv;
 
     public bool Simulate { get; set; }
     public string SimulateAccount { get; set; }

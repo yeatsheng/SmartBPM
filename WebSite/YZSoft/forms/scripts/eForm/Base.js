@@ -8,6 +8,9 @@ var FnsAfterSaveDraft = [];
 var isShowLoading = false;//是否顯示遮罩
 var isExecDatePickerOnChange = false;//是否執行日期選擇器OnChange事件
 
+TOPCO = {};
+TOPCO.ConvertToHTML = convertToHTML;
+
 //取得BPM表單工具列物件
 function GetOwnerCt() {
     return window.frameElement.containerPanel.ownerCt.ownerCt;
@@ -63,6 +66,11 @@ function handleNoPermisson(msg) {
     alert(msg);
     $('form').remove();
     window.parent.history.go(-1);
+}
+
+function convertToHTML(val) {
+    if (val === undefined || val == null) return "";
+    return val.substring(1, val.length - 1).replaceAll('\\r', '').replaceAll('\\n', '').replaceAll('\\t', '').replaceAll('\\', '');
 }
 
 $(document).ready(function (e) {
