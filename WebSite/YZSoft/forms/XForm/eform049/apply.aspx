@@ -31,7 +31,7 @@
         ddlDClass.DataSource = srv.DCLASSInitialize();
         ddlDClass.DataBind();
 
-        var UserInfo_dt = srv.BindEmployee("A", "03273");
+        var UserInfo_dt = srv.BindEmployee(LoginUser.CoCode,LoginUser.UserID);
         lblOriDuty.Text = UserInfo_dt.Rows[0]["DutyScript"].ToString();
         lblOriDClass.Text = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), srv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等");
         lblOriLeader.Text = srv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString());
@@ -56,7 +56,7 @@
 
         atcSelectEmp.DataSource = srv.BindEmployee(LoginUser.CoCode);
         atcSelectEmp.DataBind();
-        hfAcSelectCocodeCacheName.Value = atcSelectEmp.CacheName;
+        //hfAcSelectCocodeCacheName.Value = atcSelectEmp.CacheName;
     }
 </script>
 <!DOCTYPE html>
@@ -91,20 +91,20 @@
                             <div class="col-2">
                                 <%=PageLangs.Get("eform049_Company", "公司別")%>：
                             </div>
-                            <div class="col-2">
+                            <div class="col-3">
                                 <cc1:AutoComplete ID="atcSelectCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" OnClientSelectedValueChanged="atcSelectCocodeOnChange">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="50px" />
                                         <cc1:AutoCompleteColumn BaseFieldName="coabbv" Title="公司名稱" Width="80px" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />
+                                <%--<input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />--%>
                             </div>
                             <div class="col-2">
                                 <%=PageLangs.Get("eform049_EmpName", "姓名(工號)")%>：
                             </div>
-                            <div class="col-2" id="divAtcSelectCocode">
-                                <cc1:AutoComplete ID="atcSelectEmp" runat="server" ValueField="empno" TextField="empnamec">
+                            <div class="col-3" id="divAtcSelectCocode">
+                                <cc1:AutoComplete ID="atcSelectEmp" runat="server" ValueField="empno" TextField="empnamec" OnClientSelectedValueChanged="atcSelectEmpOnChange">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="姓名" Width="50px" />
                                     </Columns>
@@ -142,31 +142,32 @@
                         <div class="col-2B">
                             <%=PageLangs.Get("eform049_Unit", "單位")%>
                         </div>
-                        <div class="row col-10" style="border-bottom:0;border-right:0;border-left:0;">
-                            <div class="col-2">
-                                <%=PageLangs.Get("eform049_Company", "公司別")%>：
-                            </div>
-                            <div class="col-2">
-                                <cc1:AutoComplete ID="atcOutCocode" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
-                            </div>
-                            <div class="col-2">
-                                <%=PageLangs.Get("eform049_Company", "公司別")%>：
-                            </div>
-                            <div class="col-2">
-                                <cc1:AutoComplete ID="atcInCocode" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
-                            </div>
-                            <div class="w-100"></div>
-                            <div class="col-2">
-                                <%=PageLangs.Get("eform049_Dept", "部門別")%>：
-                            </div>
-                            <div class="col-2">
-                                <cc1:AutoComplete ID="atcOutDeptno" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
-                            </div>
-                            <div class="col-2">
-                                <%=PageLangs.Get("eform049_Dept", "部門別")%>：
-                            </div>
-                            <div class="col-2">
-                                <cc1:AutoComplete ID="atcInDeptno" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
+                        <div class="col-10">
+                            <div class="row row-cols-4" style="border:0;">
+                                <div class="col">
+                                    <%=PageLangs.Get("eform049_Company", "公司別")%>：
+                                </div>
+                                <div class="col-2">
+                                    <cc1:AutoComplete ID="atcOutCocode" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>            
+                                </div>
+                                <div class="col">
+                                    <%=PageLangs.Get("eform049_Company", "公司別")%>：
+                                </div>
+                                <div class="col-2">
+                                    <cc1:AutoComplete ID="atcInCocode" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
+                                </div>
+                                <div class="col">
+                                    <%=PageLangs.Get("eform049_Dept", "部門別")%>：
+                                </div>
+                                <div class="col-2">
+                                    <cc1:AutoComplete ID="atcOutDeptno" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
+                                </div>
+                                <div class="col">
+                                    <%=PageLangs.Get("eform049_Dept", "部門別")%>：
+                                </div>
+                                <div class="col-2">
+                                    <cc1:AutoComplete ID="atcInDeptno" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -175,7 +176,7 @@
                             <%=PageLangs.Get("eform049_Leader", "上層主管")%>
                         </div>
                         <div class="col-10">
-                            <div class="col-2">
+                            <div class="col-2" id="divAtcSelectEmp">
                                 <aspxform:XLabel ID="lblOriLeader" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-2">
@@ -231,27 +232,28 @@
                         <div class="col-2B">
                             <%=PageLangs.Get("eform049_Note", "注意事項")%>
                         </div>
-                        <div class="row col-10" style="border-bottom:0;border-right:0;border-left:0;">
-                            <div class="col-10">
-                                <aspxform:XRadioButtonList ID="rblIsPayrollChanged" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="YES" Text="是"></asp:ListItem>
-                                    <asp:ListItem Value="NO" Text="否"></asp:ListItem>
-                                </aspxform:XRadioButtonList>    
-                                <aspxform:XLabel ID="lblPayrollChanged_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel> 
-                            </div>                                                            
-                            <div class="col-7">
-                                <aspxform:XLabel ID="lblPayrollChanged_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
-                            </div>
-                            <div class="w-100"></div>
-                            <div class="col-10">
-                                <aspxform:XRadioButtonList ID="rblIsLongOversea" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="YES" Text="是"></asp:ListItem>
-                                    <asp:ListItem Value="NO" Text="否"></asp:ListItem>
-                                </aspxform:XRadioButtonList>
-                                <aspxform:XLabel ID="lblLongOversea_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
-                            </div>
-                            <div class="col-7">
-                                <aspxform:XLabel ID="lblLongOversea_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                        <div class="col-10">
+                            <div class="row row-cols-1" style="border: 0;">
+                                <div class="col-6">
+                                    <aspxform:XRadioButtonList ID="rblIsPayrollChanged" runat="server" RepeatDirection="Horizontal">
+                                        <asp:ListItem Value="YES" Text="是"></asp:ListItem>
+                                        <asp:ListItem Value="NO" Text="否"></asp:ListItem>
+                                    </aspxform:XRadioButtonList>
+                                    <aspxform:XLabel ID="lblPayrollChanged_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                                </div>
+                                <div class="col-8">
+                                    <aspxform:XLabel ID="lblPayrollChanged_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                                </div>
+                                <div class="col-6">
+                                    <aspxform:XRadioButtonList ID="rblIsLongOversea" runat="server" RepeatDirection="Horizontal">
+                                        <asp:ListItem Value="YES" Text="是"></asp:ListItem>
+                                        <asp:ListItem Value="NO" Text="否"></asp:ListItem>
+                                    </aspxform:XRadioButtonList>
+                                    <aspxform:XLabel ID="lblLongOversea_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                                </div>
+                                <div class="col-8">
+                                    <aspxform:XLabel ID="lblLongOversea_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                                </div>
                             </div>
                         </div>
                     </div>

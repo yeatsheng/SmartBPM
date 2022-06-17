@@ -6,4 +6,4 @@
         <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="姓名" Width="50px" />
     </Columns>
 </cc1:AutoComplete>
-<input type="date" />CoCode:<%=CoCode %>
+<%--<input type="date" />CoCode:<%=CoCode %>--%>
