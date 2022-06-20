@@ -3,14 +3,17 @@
 using System;
 using System.Data;
 using System.Web;
+using System.Web.UI;
 using Topco.DAL.Services.DB;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Topco.DAL.Services.Encrypt;
 using System.Linq;
 using System.Text;
+using System.IO;
 using Topco.DAL;
 using Topco.Utility.Services;
+using Topco.WebUserControls.AutoComplete;
 
 
 public class eForm029 : YZServiceHandler
@@ -60,7 +63,7 @@ public class eForm029 : YZServiceHandler
                 bpChainId = dataTable.Rows[0]["BPChainID"].ToString();
                 var noteTitleKey = dataTable.Rows[0]["NoteTitleKey"].ToString();
 
-                remark = string.IsNullOrEmpty(noteTitleKey) ? string.Empty : string.Format("<p class='p4-text'>{0}</p>", 
+                remark = string.IsNullOrEmpty(noteTitleKey) ? string.Empty : string.Format("<p class='p4-text'>{0}</p>",
                     PageLangs.Get(noteTitleKey, "注意事項：填具本申請表執行放行作業前，請務必依據資訊安全作業確認或提供無資安病毒依據。")).Replace("\\", "\\\\").Replace("\'", "\"");;
                 var jsonContent = dataTable.Rows[0]["content"].ToString().Replace("\\", "\\\\");
                 List<ApplyTypeContent> data = JsonConvert.DeserializeObject<List<ApplyTypeContent>>(jsonContent);
@@ -211,6 +214,37 @@ public class eForm029 : YZServiceHandler
             remark = remark,
             content = content
         };
+    }
+
+    public string GetAmsSystem(HttpContext context)
+    {
+        var content = string.Empty;
+
+        var yz = new YZRequest(context);
+        var deptNo = yz.GetString("deptno");
+
+        var uc = new AutoComplete();
+        uc.ID = "acSysName";
+        uc.TextField = "Sys_Name";
+        uc.ValueField = "ID";
+        uc.SearchField = "Sys_Name";
+        AutoCompleteColumn column = new AutoCompleteColumn();
+        column.BaseFieldName = "Sys_Name";
+        column.Title = "系統名稱";
+        column.Width = 250;
+        uc.Columns.Add(column);
+
+        uc.DataSource = _frm029Srv.GetAmsSystemData(deptNo);
+        uc.DataBind();
+
+        using (var myTextWriter = new StringWriter(new StringBuilder()))
+        using (var myWriter = new HtmlTextWriter(myTextWriter))
+        {
+            uc.RenderControl(myWriter);//輸出控件html格式
+            content = myTextWriter.ToString();
+        }
+
+        return content;
     }
 
     private string GetTagHeaderHtml(ApplyTypeContentCell cell)

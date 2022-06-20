@@ -1,10 +1,61 @@
-﻿function addUsager() {
+﻿agent.on({
+    ready: function () {
+        if (YZSoft.LoginUser.CoCode == "T" || YZSoft.LoginUser.CoCode == "M") {
+            $("#divMoreAccounts").hide();
+        }
+    }
+});
+
+function acDeptClientSelectedValueChanged(e, row, text) {
+    TOPCO.showLoading();
+    var deptNo = row.DEPTNO;
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm029.ashx?method=GetAmsSystem&deptno=' + deptNo,
+        success: function (result) {
+
+            try {
+
+                if (result.indexOf('errorMessage') < 0) {
+                    var $thAcSysName = $('#thAcSysName');
+                    var result2 = TOPCO.convertToHTML(result).replaceAll('u7CFBu7D71u540Du7A31', '\u7CFB\u7D71\u540D\u7A31');
+                    $thAcSysName.html(result2);
+                    //var scripts = $thAcSysName.find("script");
+                    //(0, eval)(scripts[scripts.length - 1].textContent);
+                    //var acResultScripts = $('.ac_results');
+                    //$(acResultScriptsp[acResultScripts.length - 1]).remove();
+                    TOPCO.showLoading(false);
+                    return;
+                }
+
+                //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
+                var data = JSON.parse(result);
+                if (typeof (JSON.parse(result)) == 'object') {
+                    alert(data.errorMessage);
+                    TOPCO.showLoading(false);
+                    return;
+                }
+
+            } catch (e) {
+                console.log(result);
+            }
+
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+}
+
+function addUsager() {
     var usagerNo = $("#ccEmpList_txt_Value").val();
     var usagerName = $("#ccEmpList_txt_Text").val();
 
     if (usagerNo != null && usagerNo != "") {
         if ($("#usagerTable td:contains('" + usagerNo + "')").length > 0) {
-            alert("該使用人員已存在！");
+            alert($("#hasUsager").text());
             $("#ccEmpList_txt_Value").val("");
             $("#ccEmpList_txt_Text").val("");
             $("#ccEmpList input").focus();
@@ -58,6 +109,10 @@ function changeSystemId() {
         $("#divSelectCoSign").show();
         $("#divFormFileUpload").show();
         $("#divUsereFormHistory").show();
+    }
+
+    if (YZSoft.LoginUser.CoCode == "T" || YZSoft.LoginUser.CoCode == "M") {
+        $("#divMoreAccounts").hide();
     }
 }
 

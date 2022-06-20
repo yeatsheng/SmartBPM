@@ -8,7 +8,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/uceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -37,8 +37,21 @@
         ddlApplyType.DataBind();
         ddlApplyType.Items.Insert(0, new ListItem("", ""));
 
+        if (LoginUser.CoCode.Equals("T"))
+        {
+            rblInstalSoftWare.Items.Clear();
+            rblInstalSoftWare.Items.Add(new ListItem("不需要", "Needless"));
+            rblInstalSoftWare.Items.Add(new ListItem("需要", "Need"));
+            rblInstalSoftWare.SelectedIndex = 0;
+
+
+        }
+
         ccEmpList.DataSource = srv.GetUsagerData(LoginUser.CoCode);
         ccEmpList.DataBind();
+
+        acDept.DataSource = srv.GetAmsDeptData();
+        acDept.DataBind();
 
         // 多國語處理
         InitializeLang();
@@ -97,6 +110,8 @@
         btnThreeMonth.Value = PageLangs.Get("EForm029_ThreeMonth", "三個月");
         btnHalfYear.Value = PageLangs.Get("EForm175_rblAuditInterval_2", "半年");
         btnOneYear.Value = PageLangs.Get("EForm175_rblAuditInterval_3", "一年");
+
+        btnSetupUsagerAdd.Value = PageLangs.Get("Add1", "新增");
     }
 </script>
 <!DOCTYPE html>
@@ -175,7 +190,7 @@
                         <div class="col-10">
                             <aspxform:XRadioButtonList ID="rblInstalSoftWare" runat="server" RepeatDirection="Horizontal" RepeatLayout="Table"
                                 Height="25" CssClass="w-100" Style="display: table-cell; margin-top: 6px;">
-                                <asp:ListItem Value="Needless">不需要</asp:ListItem>
+                                <asp:ListItem Value="Needless" Selected>不需要</asp:ListItem>
                                 <asp:ListItem Value="TaipeiERP">台北ERP</asp:ListItem>
                                 <asp:ListItem Value="TaipeiEIS">台北EIS</asp:ListItem>
                                 <asp:ListItem Value="otherERP">非台北ERP</asp:ListItem>
@@ -184,7 +199,7 @@
                         </div>
                     </div>
 
-                    <div class="row not007">
+                    <div class="row not007" id="divMoreAccounts">
                         <div class="col-2B">
                             <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
                         </div>
@@ -256,6 +271,48 @@
                         </div>
                     </div>
 
+                    <div class="not007">
+                        <table id="setupUsagerTable" class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px; width: 115px;">系統負責單位</th>
+                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px; width: 200px;">AMS系統名稱</th>
+                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">使用人員名單</th>
+                                    <th>&nbsp;</th>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <cc1:AutoComplete ID="acDept" runat="server" TextField="Dept_Name" ValueField="DeptNo"
+                                            SearchField="DeptNo,Dept_Name" Height="20px" Width="115px" OnClientSelectedValueChanged="acDeptClientSelectedValueChanged">
+                                            <Columns>
+                                                <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />
+                                            </Columns>
+                                        </cc1:AutoComplete>
+                                    </th>
+                                    <th id="thAcSysName">
+                                        <select></select>
+                                    </th>
+                                    <th>
+                                        <cc1:AutoComplete ID="acEmp" runat="server" TextField="empnamec" ValueField="empno"
+                                            SearchField="empno,empnamec,empnamee" Height="20px" Width="120px">
+                                            <Columns>
+                                                <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="80px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="80px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="80px" />
+                                            </Columns>
+                                        </cc1:AutoComplete>
+                                        &nbsp;
+                                <input type="button" name="btnSetupUsagerAdd" id="btnSetupUsagerAdd" runat="server" onclick="addUsager();" />
+                                        &nbsp;
+                                    </th>
+                                    <th>&nbsp;</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+
                     <div id="divReason" class="not007">
                         <h2 class="p2-text">請簡述申請/取消的內容及理由</h2>
                         <aspxform:XTextBox ID="txtReason" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="5"></aspxform:XTextBox>
@@ -295,6 +352,7 @@
 
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                    <label id="hasUsager" style="display: none;"><%=PageLangs.Get("EForm029_Msg_UsageUsers", "該使用人員已存在！")%></label>
                 </div>
             </section>
             <footer>

@@ -124,9 +124,9 @@ public class FRM029Service
     /// <returns>AMS系統負責單位資料</returns>
     public DataTable GetAmsDeptData()
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine("AMSConnString"))
         {
-            var sql = "select distinct Dept_Name from Sys_Info where Active = 1";
+            var sql = "select distinct DeptNo, Dept_Name from Sys_Info where Active = 1";
 
             return ee.ExecuteDataTable(sql);
         }
@@ -138,9 +138,9 @@ public class FRM029Service
     /// <returns>AMS系統名稱資料</returns>
     public DataTable GetAmsSystemData(string deptNo)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine("AMSConnString"))
         {
-            var sql = string.Format(@"select distinct ID, Sys_Name from Sys_Info where Active = 1 and Dept_Name='{0}'", deptNo);
+            var sql = string.Format(@"select distinct ID, Sys_Name from Sys_Info where Active = 1 and DeptNo='{0}'", deptNo);
 
             return ee.ExecuteDataTable(sql);
         }
