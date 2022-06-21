@@ -40,29 +40,98 @@ public class eForm049 : YZServiceHandler
         return html;
     }
 
-
-    public object GetLeader(HttpContext context)
+    public object GetAcInDept(HttpContext context)
     {
         var yz = new YZRequest(context);
         var cocode = yz.GetString("CoCode");
-        var empno = yz.GetString("EmpNo");
 
         var uc = new UserControl();
-        var uclblOriLeader = uc.LoadControl("~/YZSoft/forms/CommonUILibrary/eform049/UclblOriLeader.ascx");//載入對應的控件
-        var ucType = uclblOriLeader.GetType();//取得對應控件的型態
+        var ucAtcInDeptno = uc.LoadControl("~/YZSoft/forms/CommonUILibrary/eform049/UcAtcInDeptno.ascx");//載入對應的控件
+        var ucType = ucAtcInDeptno.GetType();//取得對應控件的型態
         var html = string.Empty;
 
-        ucType.GetProperty("CoCode").SetValue(uclblOriLeader, cocode, null);//設定控件的屬性
-        ucType.GetProperty("EmpNo").SetValue(uclblOriLeader, empno, null);
-        uclblOriLeader.DataBind();//控件綁定
+        ucType.GetProperty("CoCode").SetValue(ucAtcInDeptno, cocode, null);//設定控件的屬性
+        ucAtcInDeptno.DataBind();//控件綁定
 
         using (var myTextWriter = new StringWriter(new StringBuilder()))
         using (var myWriter = new HtmlTextWriter(myTextWriter))
         {
-            uclblOriLeader.RenderControl(myWriter);//輸出控件html格式
+            ucAtcInDeptno.RenderControl(myWriter);//輸出控件html格式
             html = myTextWriter.ToString();
         }
 
         return html;
     }
+
+    public object GetAcInLeader(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("CoCode");
+
+        var uc = new UserControl();
+        var ucAtcInDeptno = uc.LoadControl("~/YZSoft/forms/CommonUILibrary/eform049/UcAtcInLeader.ascx");//載入對應的控件
+        var ucType = ucAtcInDeptno.GetType();//取得對應控件的型態
+        var html = string.Empty;
+
+        ucType.GetProperty("CoCode").SetValue(ucAtcInDeptno, cocode, null);//設定控件的屬性
+        ucAtcInDeptno.DataBind();//控件綁定
+
+        using (var myTextWriter = new StringWriter(new StringBuilder()))
+        using (var myWriter = new HtmlTextWriter(myTextWriter))
+        {
+            ucAtcInDeptno.RenderControl(myWriter);//輸出控件html格式
+            html = myTextWriter.ToString();
+        }
+
+        return html;
+    }
+
+    public object GetEmpData(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Cocode = yz.GetString("CoCode");
+        var Empno = yz.GetString("EmpNo");
+        var RespData = new RespData();
+
+        var UserInfo_dt = _srv.BindEmployee(Cocode,Empno);
+        return new RespData
+        {
+            success = true,
+            coabbv = _srv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
+            deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
+            duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
+            dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
+            dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _srv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
+            leader = _srv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()),
+            jobtype = UserInfo_dt.Rows[0]["Job_Type"].ToString(),
+            jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _srv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
+        };
+    }
+    public object GetLeader(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Cocode = yz.GetString("CoCode");
+        var Deptno = yz.GetString("DeptNo");
+        var RespData = new RespData();
+
+        var dt = _srv.GetDeptnoDataTable(Cocode,Deptno);
+        return new RespData
+        {
+            success = true,
+            leader = dt.Rows[0]["EMPNAMEC"].ToString()
+        };
+    }
+}
+
+class RespData
+{
+    public bool success { get; set; }
+    public string coabbv { get; set; }
+    public string deptabbv { get; set; }
+    public string duty { get; set; }
+    public string dclass { get; set; }
+    public string dclassname { get; set; }
+    public string leader { get; set; }
+    public string jobtype { get; set; }
+    public string jobtypename { get; set; }
 }

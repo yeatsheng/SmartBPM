@@ -20,12 +20,14 @@ public class FRM049Service
     /// 取得公司別資料
     /// </summary>
     /// <returns></returns>
-    public DataTable GetCocodeDataTable()
+    public DataTable GetCocodeDataTable(string cocode = "")
     {
+        var str = !string.IsNullOrEmpty(cocode) ? " AND COCODE=:COCODE " : " ";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sql = string.Format(@"SELECT COCODE, COABBV FROM DCD001$MASTER WHERE EIP_ACTIVE='Y' ORDER BY COCODE");
-            return ee.ExecuteDataTable(sql);
+            var sql = string.Format(@"SELECT COCODE, COABBV FROM DCD001$MASTER WHERE EIP_ACTIVE='Y'" + str + "ORDER BY COCODE");
+            var sqlParams = new { COCODE = cocode };
+            return ee.ExecuteDataTable(sql,sqlParams);
         }
     }
     /// <summary>
@@ -39,7 +41,7 @@ public class FRM049Service
         var str = !string.IsNullOrEmpty(empno) ? " AND E.EMPNO=:EMPNO " : " ";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sql = string.Format(@"SELECT E.COCODE,E.EMPNO,E.EMPNAMEC, E.DEPTNO, D.DEPTABBV, E.LEADER, E.DUTYSCRIPT, E.DCLASS, 
+            var sql = string.Format(@"SELECT E.COCODE,E.EMPNO,E.EMPNAMEC,E.EMPNAMEC||'('||E.EMPNO||')' EMPLOYEE, E.DEPTNO, D.DEPTABBV, E.LEADER, E.DUTYSCRIPT, E.DCLASS, 
                                     E.JOB_TYPE FROM DCD003$MASTER E, DCD002$MASTER D 
                                     WHERE E.COCODE=D.COCODE AND E.DEPTNO=D.DEPTNO 
                                     AND E.DEPTNO NOT LIKE '*%' AND E.QUITDATE IS NULL AND E.ESTATUS <> '3' AND 
@@ -56,13 +58,16 @@ public class FRM049Service
     /// </summary>
     /// <param name="cocode">公司別</param>
     /// <returns></returns>
-    public DataTable GetDeptnoDataTable(string cocode)
+    public DataTable GetDeptnoDataTable(string cocode = "",string deptno = "")
     {
+        var str = string.Empty;
+        str += !string.IsNullOrEmpty(cocode) ? " AND D.COCODE=:COCODE " : " ";
+        str += !string.IsNullOrEmpty(deptno) ? " AND D.DEPTNO=:DEPTNO " : " ";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var sql = string.Format(@"SELECT DISTINCT D.COCODE, D.DEPTNO, D.DEPTABBV, REPLACE(D.LEADER,'?','0') LEADER,E.EMPNAMEC FROM DCD002$MASTER D, DCD003$MASTER E WHERE
-                                    D.COCODE=E.COCODE AND D.LEADER=E.EMPNO AND D.STATUS='1' AND D.COCODE=:COCODE ORDER BY D.DEPTNO");
-            var sqlParams = new { COCODE = cocode };
+                                    D.COCODE=E.COCODE AND D.LEADER=E.EMPNO AND D.STATUS='1'" + str + "ORDER BY D.DEPTNO");
+            var sqlParams = new { COCODE = cocode , DEPTNO=deptno };
             return ee.ExecuteDataTable(sql,sqlParams);
         }
     }
@@ -95,7 +100,7 @@ public class FRM049Service
     public DataTable DCLASSInitialize()
     {
         DataTable dt = new DataTable();
-        dt.Columns.Add("Value", typeof(int));
+        dt.Columns.Add("Value", typeof(string));
         dt.Columns.Add("Text", typeof(string));
         DataRow row = null;
         string Tempi = "";
@@ -107,8 +112,9 @@ public class FRM049Service
                 Tempi = i.ToString().PadLeft(2, '0');
             else
                 Tempi = i.ToString();
-            row["Value"] = i;
-            row["Text"] = GetDClassNamec(i);
+            row["Value"] = Tempi;
+            if(i > 0)
+                row["Text"] = GetDClassNamec(i)+"職等";
             dt.Rows.Add(row);
         }
         return dt;
@@ -134,5 +140,20 @@ public class FRM049Service
     {
         string[] array = { "", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
         return array[DCalss];
+    }
+    /// <summary>
+    /// 取得上層主管資料
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <returns></returns>
+    public DataTable GetLeaderDataTable(string cocode = "")
+    {
+        var str = !string.IsNullOrEmpty(cocode) ? " and cocode=:cocode " : " ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select empno,empnamec from dcd003$master where 1=1" + str + "and quitdate is null and empno not like '*%' and empno not like '?%' and empno not like '#%' and empno not like '!%'");
+            var sqlParams = new { cocode = cocode};
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
     }
 }

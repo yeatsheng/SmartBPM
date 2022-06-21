@@ -22,20 +22,21 @@
         lblLongOversea_Exp1.Text = PageLangs.Get("eform049_lblLongOversea_Exp_1", "(若是，由總公司購買前往派駐地機票)");
         atcSelectCocode.DataSource = srv.GetCocodeDataTable();
         atcSelectCocode.DataBind();
+        atcOutCocode.DataSource = srv.GetCocodeDataTable();
+        atcOutCocode.DataBind();
         atcInCocode.DataSource = srv.GetCocodeDataTable();
         atcInCocode.DataBind();
+        atcOutDeptno.DataSource = srv.GetDeptnoDataTable();
+        atcOutDeptno.DataBind();
+        atcNewLeader.DataSource = srv.GetLeaderDataTable();
+        atcNewLeader.DataBind();
+
 
         ddlDuty.DataSource = srv.ddlDutyBind(LoginUser.CoCode);
         ddlDuty.DataBind();
         ddlDuty.Items.Insert(0, "");
         ddlDClass.DataSource = srv.DCLASSInitialize();
         ddlDClass.DataBind();
-
-        var UserInfo_dt = srv.BindEmployee(LoginUser.CoCode,LoginUser.UserID);
-        lblOriDuty.Text = UserInfo_dt.Rows[0]["DutyScript"].ToString();
-        lblOriDClass.Text = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), srv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等");
-        lblOriLeader.Text = srv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString());
-        lblOriJobType.Text = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), srv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())));
 
         foreach (ListItem listItem in ddlJobType.Items)
         {
@@ -56,7 +57,7 @@
 
         atcSelectEmp.DataSource = srv.BindEmployee(LoginUser.CoCode);
         atcSelectEmp.DataBind();
-        //hfAcSelectCocodeCacheName.Value = atcSelectEmp.CacheName;
+        hfAcSelectCocodeCacheName.Value = atcSelectEmp.CacheName;
     }
 </script>
 <!DOCTYPE html>
@@ -98,15 +99,16 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="coabbv" Title="公司名稱" Width="80px" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <%--<input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />--%>
+                                <input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />
                             </div>
                             <div class="col-2">
                                 <%=PageLangs.Get("eform049_EmpName", "姓名(工號)")%>：
                             </div>
                             <div class="col-3" id="divAtcSelectCocode">
-                                <cc1:AutoComplete ID="atcSelectEmp" runat="server" ValueField="empno" TextField="empnamec" OnClientSelectedValueChanged="atcSelectEmpOnChange">
+                                <cc1:AutoComplete ID="atcSelectEmp" runat="server" ValueField="EMPNO" TextField="EMPLOYEE" SearchField="EMPLOYEE,DEPTABBV" OnClientSelectedValueChanged="atcSelectEmpOnChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="姓名" Width="50px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門名稱" Width="80px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="EMPLOYEE" Title="員工姓名(工號)" Width="150px" />
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
@@ -148,25 +150,49 @@
                                     <%=PageLangs.Get("eform049_Company", "公司別")%>：
                                 </div>
                                 <div class="col-2">
-                                    <cc1:AutoComplete ID="atcOutCocode" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>            
+                                    <cc1:AutoComplete ID="atcOutCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" ReadOnly="true">
+                                        <Columns>
+                                            <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="50px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="coabbv" Title="公司名稱" Width="80px" />
+                                        </Columns>
+                                    </cc1:AutoComplete>
                                 </div>
                                 <div class="col">
                                     <%=PageLangs.Get("eform049_Company", "公司別")%>：
                                 </div>
                                 <div class="col-2">
-                                    <cc1:AutoComplete ID="atcInCocode" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
+                                    <cc1:AutoComplete ID="atcInCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" OnClientSelectedValueChanged="atcInCocodeOnChange">
+                                        <Columns>
+                                            <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="50px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="coabbv" Title="公司名稱" Width="80px" />
+                                        </Columns>
+                                    </cc1:AutoComplete>
                                 </div>
                                 <div class="col">
                                     <%=PageLangs.Get("eform049_Dept", "部門別")%>：
                                 </div>
                                 <div class="col-2">
-                                    <cc1:AutoComplete ID="atcOutDeptno" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
+                                    <cc1:AutoComplete ID="atcOutDeptno" runat="server" ValueField="DEPTNO" TextField="DEPTABBV" SearchField="DEPTNO,LEADER,DEPTABBV" ReadOnly="true">
+                                        <Columns>
+                                            <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門名稱" Width="150px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" Title="部門編號" Width="150px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="LEADER" Title="部門主管" Width="150px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" Title="主管姓名" Width="150px" />
+                                        </Columns>
+                                    </cc1:AutoComplete>
                                 </div>
                                 <div class="col">
                                     <%=PageLangs.Get("eform049_Dept", "部門別")%>：
                                 </div>
-                                <div class="col-2">
-                                    <cc1:AutoComplete ID="atcInDeptno" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
+                                <div class="col-2" id="divAtcInCocode">
+                                    <cc1:AutoComplete ID="atcInDeptno" runat="server" ValueField="DEPTNO" TextField="DEPTABBV" SearchField="DEPTNO,LEADER,DEPTABBV" OnClientSelectedValueChanged="atcInDeptnoOnChange">
+                                        <Columns>
+                                            <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門名稱" Width="150px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" Title="部門編號" Width="150px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="LEADER" Title="部門主管" Width="150px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" Title="主管姓名" Width="150px" />
+                                        </Columns>
+                                    </cc1:AutoComplete>
                                 </div>
                             </div>
                         </div>
@@ -176,11 +202,16 @@
                             <%=PageLangs.Get("eform049_Leader", "上層主管")%>
                         </div>
                         <div class="col-10">
-                            <div class="col-2" id="divAtcSelectEmp">
+                            <div class="col-2">
                                 <aspxform:XLabel ID="lblOriLeader" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-2">
-                                <cc1:AutoComplete ID="atcNewLeader" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
+                            <div class="col-2" id="divAtcInCocode1">
+                                <cc1:AutoComplete ID="atcNewLeader" runat="server" ValueField="EMPNO" TextField="EMPNAMEC" SearchField="EMPNO,EMPNAMEC">
+                                    <Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="EMPNO" Title="主管工號" Width="80px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" Title="主管姓名" Width="80px" />
+                                    </Columns>
+                                </cc1:AutoComplete>
                             </div>
                         </div>
                     </div>
