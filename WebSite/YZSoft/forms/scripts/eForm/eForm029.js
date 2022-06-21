@@ -1,29 +1,30 @@
 ﻿agent.on({
     ready: function () {
-        if (YZSoft.LoginUser.CoCode == "T" || YZSoft.LoginUser.CoCode == "M") {
+        if (YZSoft.LoginUser.CoCode == "T") {
+            $("#divMoreAccounts").hide();
+            $("#defaultInstalSoftWare").hide();
+            $("#coCodeTInstalSoftWare").show();
+        }
+        else if (YZSoft.LoginUser.CoCode == "M") {
             $("#divMoreAccounts").hide();
         }
     }
 });
 
+//系統負責單位選取後動作
 function acDeptClientSelectedValueChanged(e, row, text) {
     TOPCO.showLoading();
     var deptNo = row.DEPTNO;
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm029.ashx?method=GetAmsSystem&deptno=' + deptNo,
+        url: '../../Handlers/eForm029.ashx?DateFormat=text&method=GetAmsSystem&deptno=' + deptNo,
         success: function (result) {
 
             try {
 
                 if (result.indexOf('errorMessage') < 0) {
                     var $thAcSysName = $('#thAcSysName');
-                    var result2 = TOPCO.convertToHTML(result).replaceAll('u7CFBu7D71u540Du7A31', '\u7CFB\u7D71\u540D\u7A31');
-                    $thAcSysName.html(result2);
-                    //var scripts = $thAcSysName.find("script");
-                    //(0, eval)(scripts[scripts.length - 1].textContent);
-                    //var acResultScripts = $('.ac_results');
-                    //$(acResultScriptsp[acResultScripts.length - 1]).remove();
+                    $thAcSysName.html(TOPCO.convertToHTML(result));
                     TOPCO.showLoading(false);
                     return;
                 }

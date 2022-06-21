@@ -126,7 +126,7 @@ public class FRM029Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine("AMSConnString"))
         {
-            var sql = "select distinct DeptNo, Dept_Name from Sys_Info where Active = 1";
+            var sql = "select distinct DeptNo, Dept_Name from Sys_Info where Active = 1 and DeptNo is not null";
 
             return ee.ExecuteDataTable(sql);
         }

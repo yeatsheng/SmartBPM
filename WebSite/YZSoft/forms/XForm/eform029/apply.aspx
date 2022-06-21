@@ -37,16 +37,6 @@
         ddlApplyType.DataBind();
         ddlApplyType.Items.Insert(0, new ListItem("", ""));
 
-        if (LoginUser.CoCode.Equals("T"))
-        {
-            rblInstalSoftWare.Items.Clear();
-            rblInstalSoftWare.Items.Add(new ListItem("不需要", "Needless"));
-            rblInstalSoftWare.Items.Add(new ListItem("需要", "Need"));
-            rblInstalSoftWare.SelectedIndex = 0;
-
-
-        }
-
         ccEmpList.DataSource = srv.GetUsagerData(LoginUser.CoCode);
         ccEmpList.DataBind();
 
@@ -85,10 +75,10 @@
         }
 
         //安裝新軟體的選項
-        foreach (ListItem listItem in rblInstalSoftWare.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("EForm029_InstalSoftWare_{0}", listItem.Value), listItem.Text);
-        }
+        //foreach (ListItem listItem in rblInstalSoftWare.Items)
+        //{
+        //    listItem.Text = PageLangs.Get(string.Format("EForm029_InstalSoftWare_{0}", listItem.Value), listItem.Text);
+        //}
 
         //跨公司帳號的選項
         foreach (ListItem listItem in rblMoreAccounts.Items)
@@ -183,23 +173,74 @@
                         </div>
                     </div>
 
-                    <div class="row not007">
+                    <div class="row not007" id="defaultInstalSoftWare">
                         <div class="col-2B">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10">
-                            <aspxform:XRadioButtonList ID="rblInstalSoftWare" runat="server" RepeatDirection="Horizontal" RepeatLayout="Table"
-                                Height="25" CssClass="w-100" Style="display: table-cell; margin-top: 6px;">
-                                <asp:ListItem Value="Needless" Selected>不需要</asp:ListItem>
-                                <asp:ListItem Value="TaipeiERP">台北ERP</asp:ListItem>
-                                <asp:ListItem Value="TaipeiEIS">台北EIS</asp:ListItem>
-                                <asp:ListItem Value="otherERP">非台北ERP</asp:ListItem>
-                                <asp:ListItem Value="otherEIS">非台北EIS</asp:ListItem>
-                            </aspxform:XRadioButtonList>
+                        <div class="col-10 col10-boxB">
+                            <div class="tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless">
+                                    <label class="form-check-label" for="rbNeedless">不需要</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbTaipeiERP" value="TaipeiERP">
+                                    <label class="form-check-label" for="rbTaipeiERP">台北ERP</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbTaipeiEIS" value="TaipeiEIS">
+                                    <label class="form-check-label" for="rbTaipeiEIS">台北EIS</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbotherERP" value="otherERP">
+                                    <label class="form-check-label" for="rbotherERP">非台北ERP</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbotherEIS" value="otherEIS">
+                                    <label class="form-check-label" for="rbotherEIS">非台北EIS</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row not007" id="coCodeTInstalSoftWare" style="display: none;">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
+                        </div>
+                        <div class="col-10 col10-boxB">
+                            <div class="tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedlessT" value="Needless">
+                                    <label class="form-check-label" for="rbNeedless">不需要</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeed" value="Need">
+                                    <label class="form-check-label" for="rbNeed">需要</label>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="row not007" id="divMoreAccounts">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
+                        </div>
+                        <div class="col-10 col10-boxA">
+                            <div class="form-check form-check-inline">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="moreAccounts" id="rbNo" value="NO">
+                                    <label class="form-check-label" for="rbNo">不需要</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="moreAccounts" id="rbYes" value="YES">
+                                    <label class="form-check-label" for="rbYes">需要</label>
+                                </div>
+                            </div>
+                            <p class="p4-text"><%=PageLangs.Get("EForm029_MoreAccountsNote", "注意：若是需要其他公司權限，請選擇「需要」。")%></p>
+                        </div>
+                    </div>
+
+                    <div class="row not007">
                         <div class="col-2B">
                             <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
                         </div>
