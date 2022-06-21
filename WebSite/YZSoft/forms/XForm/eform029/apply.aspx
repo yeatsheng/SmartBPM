@@ -403,5 +403,26 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
+    <script type="text/javascript">
+        //範例
+        doApprove = function () {
+            setValue();
+            return TOPCO.baseApprove();//把送件前把要處理的事情處理完後再呼叫這個
+        }
+
+        doSaveDraft = function () {
+            setValue();
+            return TOPCO.baseSaveDraft();//把暫存前把要處理的事情處理完後再呼叫這個
+        }
+
+        function setValue() {
+            TOPCO.setFormValue('FRM029', 'JobNo', '00253');//單筆範例
+
+            var userList = [];
+            userList.push({ CoCode: 'A', EmpNo: '04076', EmpNamec: 'AAA' });//屬性名稱要與資料表名稱一致
+            userList.push({ CoCode: 'A', EmpNo: '04077', EmpNamec: 'BBB' });
+            TOPCO.setFormValue('FRM029_D1', userList);//多筆範例
+        }
+    </script>
 </body>
 </html>
