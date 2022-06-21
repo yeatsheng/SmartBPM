@@ -43,9 +43,21 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle=""></uc3:uceFormApplyInfoHR>
+                    <h2></h2>
 
+                    <div class="row">
+                        <div class="col-2B"><%= PageLangs.Get("eform094_label_1","申請性質") %></div>
+                        <div class="col-10" style="background: #ddd;"></div>
+                        <div class="col-4">
+                            <%= PageLangs.Get("eform094_label_2","公告範圍：") %>
+                            <aspxform:XDropDownList ID="XDropDownList1" runat="server"></aspxform:XDropDownList>
+                        </div>
+                        <div class="col-8">
 
+                        </div>
+                    </div>
 
+                    <h2></h2>
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" />
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" />
