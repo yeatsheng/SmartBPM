@@ -7,9 +7,8 @@
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm049.ashx?method=GetAcEmp&CoCode=' + cocode,
+        url: '../../Handlers/eForm049.ashx?DateFormat=text&method=GetAcEmp&CoCode=' + cocode,
         success: function (result) {
-
             try {
 
                 if (result.indexOf('errorMessage') < 0) {
