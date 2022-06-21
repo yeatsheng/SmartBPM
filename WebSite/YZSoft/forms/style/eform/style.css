@@ -1369,3 +1369,52 @@ div#XDateTimePicker1, div#XTextBox1 {
 
 /*控件對應 end*/
 /*# sourceMappingURL=style.css.map */
+/*yamai start*/
+.table-default{background: #FFFFFF;}
+.buttons{display: grid;}
+.bpm-form .ty_color{display: contents;}
+.bpm-form .ty_color > div{background: #fefcea!important;  width:100%;}
+.bpm-form .ty_color > input{background: #fefcea!important; width:100%;}
+.bpm-form .ty_color > textarea{background: #fefcea!important;  width:100%;}
+.bpm-form .ty_color > select{background: #fefcea!important; }
+.DownTxt{
+    background: #fff;
+    padding: 3%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+.txt_red{color:#e95266;margin-right:3px;}
+.bg_yellow{background: #fefcea !important}
+.bpm-form .ipo_title {
+    text-align: left;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 2% 0 1%;
+    background-image: none;
+    background-repeat: no-repeat;
+    background-position: center center;
+    position: relative;
+}
+.bpm-form .col-2Bs {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 16.66666667%;
+    text-align: center;
+    padding: 10px;
+    background: #f6f6f6;
+    line-height: 1.4;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-line-pack: center;
+    align-content: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    word-break: break-all;
+}
