@@ -8,7 +8,6 @@ TOPCO = {
     FnsBeforeSave: [],
     FnsAfterSaveDraft: [],
     isShowLoading: false, //是否顯示遮罩
-    isExecDatePickerOnChange: false, //是否執行日期選擇器OnChange事件
     getOwnerCt: function () { //取得BPM表單工具列物件
         return window.frameElement.containerPanel.ownerCt.ownerCt;
     },
@@ -59,6 +58,24 @@ TOPCO = {
         if (val === undefined || val == null) return "";
         return val.substring(1, val.length - 1).replaceAll('\\r', '').replaceAll('\\n', '').replaceAll('\\t', '').replaceAll('\\', '');
     },
+    baseApprove: function () { //實際送件處理函式
+        var $btn = $('#Custom_Approve_XButton');
+        if ($btn.length === 0) return false;
+
+        return Approve($btn[0], true);
+    },
+    doApprove: function () { //送件按鈕觸發函式
+        return baseApprove();
+    },
+    baseSaveDraft: function () { //實際暫存處理函式
+        var $btn = $('#Custom_PostSaveDraft_XButton');
+        if ($btn.length === 0) return false;
+
+        return PostSaveDraft($btn[0]);
+    },
+    doSaveDraft: function () { //暫存按鈕觸發函式
+        return baseSaveDraft();
+    }
 };
 
 
