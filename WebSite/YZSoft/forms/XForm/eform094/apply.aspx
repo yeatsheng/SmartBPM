@@ -1,5 +1,6 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
 
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
@@ -48,12 +49,20 @@
                     <div class="row">
                         <div class="col-2B"><%= PageLangs.Get("eform094_label_1","申請性質") %></div>
                         <div class="col-10" style="background: #ddd;"></div>
-                        <div class="col-4">
+                        <div class="col-2">
                             <%= PageLangs.Get("eform094_label_2","公告範圍：") %>
+                        </div>
+                        <div class="col-2">
                             <aspxform:XDropDownList ID="XDropDownList1" runat="server"></aspxform:XDropDownList>
                         </div>
-                        <div class="col-8">
-
+                        <div class="col-2">
+                            <%= PageLangs.Get("eform094_label_3","申請類型：") %>
+                        </div>
+                        <div class="col-2">
+                            <aspxform:XDropDownList ID="XDropDownList2" runat="server"></aspxform:XDropDownList>
+                        </div>
+                        <div class="col-4">
+                            <cc1:AutoComplete ID="AutoComplete1" runat="server"></cc1:AutoComplete>
                         </div>
                     </div>
 
