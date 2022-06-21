@@ -27,4 +27,15 @@ public class UnclassifiedService
         if (returnValue.Contains("!")) returnValue = returnValue.Replace('!', '0');
         return returnValue;
     }
+    /// <summary>
+    /// 取得資料綁定組成字串
+    /// </summary>
+    /// <param name="sourceName">資料庫名稱</param>
+    /// <param name="tableName">資料表</param>
+    /// <param name="colName">資料表欄位</param>
+    /// <returns></returns>
+    public string GetBindString(string sourceName, string tableName, string colName)
+    {
+        return string.Format("{0}:{1}.{2}", sourceName, tableName, colName);
+    }
 }
