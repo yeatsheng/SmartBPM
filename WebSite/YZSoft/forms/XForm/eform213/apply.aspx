@@ -23,17 +23,16 @@
             }
         }
 
-        var BindDB = "BPMFORMDBConnString";
         var BindTable = "FRM213";
         var today = DateTime.Now;
         var srv = new FRM213Service(_dbSrv);
 
         uceFormHeader.FormName = PageLangs.Get("eform213_FormName", "DBA 密碼變更申請單");
-        chkTargetDB.XDataBind = chkTargetDB.GetBPMBindingString(BindDB, BindTable);
-        txtDBUserID.XDataBind = txtDBUserID.GetBPMBindingString(BindDB, BindTable);
-        dtpValidityDateS.XDataBind = dtpValidityDateS.GetBPMBindingString(BindDB, BindTable);
-        dtpValidityDateE.XDataBind = dtpValidityDateE.GetBPMBindingString(BindDB, BindTable);
-        txtComment.XDataBind = txtComment.GetBPMBindingString(BindDB, BindTable);
+        chkTargetDB.XDataBind = chkTargetDB.GetBPMBindingString(BindTable);
+        txtDBUserID.XDataBind = txtDBUserID.GetBPMBindingString(BindTable);
+        dtpValidityDateS.XDataBind = dtpValidityDateS.GetBPMBindingString(BindTable);
+        dtpValidityDateE.XDataBind = dtpValidityDateE.GetBPMBindingString(BindTable);
+        txtComment.XDataBind = txtComment.GetBPMBindingString(BindTable);
 
         dtpValidityDateS.Text = today.ToString("yyyy-MM-dd");
         dtpValidityDateE.Text = today.AddDays(30).ToString("yyyy-MM-dd");
