@@ -113,8 +113,7 @@ public class FRM049Service
             else
                 Tempi = i.ToString();
             row["Value"] = Tempi;
-            if(i > 0)
-                row["Text"] = GetDClassNamec(i)+"職等";
+            row["Text"] = GetDClassNamec(i)+"職等";
             dt.Rows.Add(row);
         }
         return dt;
@@ -138,7 +137,7 @@ public class FRM049Service
     /// </summary>
     public string GetDClassNamec(int DCalss)
     {
-        string[] array = { "", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
+        string[] array = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
         return array[DCalss];
     }
     /// <summary>

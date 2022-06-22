@@ -47,7 +47,7 @@ function atcInCocodeOnChange(e, row, text) {
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm049.ashx?method=GetAcInDept&CoCode=' + cocode,
+        url: '../../Handlers/eForm049.ashx?DateFormat=text&method=GetAcInDept&CoCode=' + cocode,
         success: function (result) {
 
             try {
@@ -80,7 +80,7 @@ function atcInCocodeOnChange(e, row, text) {
     });
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm049.ashx?method=GetAcInLeader&CoCode=' + cocode,
+        url: '../../Handlers/eForm049.ashx?DateFormat=text&method=GetAcInLeader&CoCode=' + cocode,
         success: function (result) {
 
             try {

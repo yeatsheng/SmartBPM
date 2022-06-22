@@ -15,11 +15,14 @@
         var BindDB = "BPMFORMDBConnString";
         var BindTable = "FRM049";
         var srv = new FRM049Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform049_FormName", "職務異動簽呈");
-        lblPayrollChanged_Exp.Text = PageLangs.Get("eform049_lblPayrollChanged_Exp", "是否需調整薪資或職務類別?");
-        lblPayrollChanged_Exp1.Text = PageLangs.Get("eform049_lblPayrollChanged_Exp_1", "(若需調整，請會計部門提供薪資調整表)");
-        lblLongOversea_Exp.Text = PageLangs.Get("eform049_lblLongOversea_Exp", "是否屬海外長期派駐?");
-        lblLongOversea_Exp1.Text = PageLangs.Get("eform049_lblLongOversea_Exp_1", "(若是，由總公司購買前往派駐地機票)");
+        Bind(srv);
+        InitializeLang();
+    }
+    /// <summary>
+    /// 資料繫結
+    /// </summary>
+    private void Bind(FRM049Service srv)
+    {
         atcSelectCocode.DataSource = srv.GetCocodeDataTable();
         atcSelectCocode.DataBind();
         atcOutCocode.DataSource = srv.GetCocodeDataTable();
@@ -30,14 +33,26 @@
         atcOutDeptno.DataBind();
         atcNewLeader.DataSource = srv.GetLeaderDataTable();
         atcNewLeader.DataBind();
-
-
         ddlDuty.DataSource = srv.ddlDutyBind(LoginUser.CoCode);
         ddlDuty.DataBind();
         ddlDuty.Items.Insert(0, "");
         ddlDClass.DataSource = srv.DCLASSInitialize();
         ddlDClass.DataBind();
-
+        ddlDClass.Items.Insert(0, "");
+        atcSelectEmp.DataSource = srv.BindEmployee(LoginUser.CoCode);
+        atcSelectEmp.DataBind();
+        hfAcSelectCocodeCacheName.Value = atcSelectEmp.CacheName;
+    }
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+        uceFormHeader.FormName = PageLangs.Get("eform049_FormName", "職務異動簽呈");
+        lblPayrollChanged_Exp.Text = PageLangs.Get("eform049_lblPayrollChanged_Exp", "是否需調整薪資或職務類別?");
+        lblPayrollChanged_Exp1.Text = PageLangs.Get("eform049_lblPayrollChanged_Exp_1", "(若需調整，請會計部門提供薪資調整表)");
+        lblLongOversea_Exp.Text = PageLangs.Get("eform049_lblLongOversea_Exp", "是否屬海外長期派駐?");
+        lblLongOversea_Exp1.Text = PageLangs.Get("eform049_lblLongOversea_Exp_1", "(若是，由總公司購買前往派駐地機票)");
         foreach (ListItem listItem in ddlJobType.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform049_JobType_{0}", listItem.Value), listItem.Text);
@@ -54,10 +69,6 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform049_ReportToChairman_{0}", listItem.Value), listItem.Text);
         }
-
-        atcSelectEmp.DataSource = srv.BindEmployee(LoginUser.CoCode);
-        atcSelectEmp.DataBind();
-        hfAcSelectCocodeCacheName.Value = atcSelectEmp.CacheName;
     }
 </script>
 <!DOCTYPE html>
