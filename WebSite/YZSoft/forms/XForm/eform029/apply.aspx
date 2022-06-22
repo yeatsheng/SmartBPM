@@ -131,6 +131,39 @@
                     <br />
 
                     <div class="row">
+                        <div class="col-2B">
+                            申請作業
+                        </div>
+                        <div class="col-10">
+                            <div class="tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply1" value="0">
+                                    <label class="form-check-label" for="rbNeedless">申請</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel1" value="1">
+                                    <label class="form-check-label" for="rbTaipeiERP">取消</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center">
+                        <div class="col-2">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0">
+                                <label class="form-check-label" for="rbNeedless">申請</label>
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1">
+                                <label class="form-check-label" for="rbTaipeiERP">取消</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
                         <aspxform:XRadioButtonList ID="rblUseYN" runat="server" RepeatDirection="Horizontal" RepeatLayout="Flow"
                             Height="35" Style="margin-top: 10px;">
                             <asp:ListItem Value="0" Selected="True" style="display: inline;">申請</asp:ListItem>
