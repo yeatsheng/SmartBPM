@@ -405,14 +405,14 @@
     </form>
     <script type="text/javascript">
         //範例
-        doApprove = function () {
+        TOPCO.doApprove = function () {//送件前事件
             setValue();
-            return TOPCO.baseApprove();//把送件前把要處理的事情處理完後再呼叫這個
+            return TOPCO.baseApprove();//把要處理的事情處理完後，最後再呼叫這個
         }
 
-        doSaveDraft = function () {
+        TOPCO.doSaveDraft = function () {//暫存前事件
             setValue();
-            return TOPCO.baseSaveDraft();//把暫存前把要處理的事情處理完後再呼叫這個
+            return TOPCO.baseSaveDraft();//把要處理的事情處理完後，最後再呼叫這個
         }
 
         function setValue() {
@@ -421,7 +421,7 @@
             var userList = [];
             userList.push({ CoCode: 'A', EmpNo: '04076', EmpNamec: 'AAA' });//屬性名稱要與資料表名稱一致
             userList.push({ CoCode: 'A', EmpNo: '04077', EmpNamec: 'BBB' });
-            TOPCO.setFormValue('FRM029_D1', userList);//多筆範例
+            TOPCO.setFormValues('FRM029_D1', userList);//多筆範例
         }
     </script>
 </body>

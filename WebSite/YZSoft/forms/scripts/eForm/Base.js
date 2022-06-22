@@ -83,10 +83,8 @@ TOPCO = {
 
         TOPCO.FormData[tableName][colName] = value;
     },
-    setFormValue: function (tableName, values) {
-        if (TOPCO.FormData[tableName] === undefined) TOPCO.FormData[tableName] = [];
-
-        TOPCO.FormData[tableName].push(values);
+    setFormValues: function (tableName, values) {
+        TOPCO.FormData[tableName] = values;
     },
     getFormValue: function () {
         return TOPCO.FormData;
