@@ -7,6 +7,11 @@ using System.Web.UI.WebControls;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
 {
+    /// <summary>
+    /// 是否顯示上呈按鈕
+    /// </summary>
+    public bool HasReportTo { get; set; }
+
     protected void Page_Load(object sender, EventArgs e)
     {
         chkReminds.Text = PageLangs.Get("EForm_FormApply_Msg_1", "表單歸檔後，請通知我。");
@@ -28,5 +33,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         Custom_RecedeBack_XButton.ImageUrl = string.Format("../images/eform/form_icon_reject{0}.gif", imgSuffix);
         Custom_PostSaveDraft_XButton.ImageUrl = string.Format("../images/eform/form_icon_temp{0}.gif", imgSuffix);
         ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back{0}.gif", imgSuffix); ;
+
+        if (HasReportTo) Custom_ReportTo_XButton.CssClass = Custom_ReportTo_XButton.CssClass.Replace("hidden", "");
     }
 }

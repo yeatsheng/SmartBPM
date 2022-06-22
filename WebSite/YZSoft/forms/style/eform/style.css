@@ -847,7 +847,7 @@ body {
         text-align: center;
         height: 6px;
         margin: 0 0 80px 0;
-        background-color: #e4e4e4;
+        background-color: #E0EEFC;
     }
 
         .bpm-form .steps-bar .step-item::before {
@@ -911,11 +911,11 @@ body {
 
         .bpm-form .steps-bar .step-item.success::before {
             width: 100%;
-            background-color: #32404e;
+            background-color: #3B9CF7;
         }
 
         .bpm-form .steps-bar .step-item.success > div {
-            background-color: #32404e;
+            background-color: #3B9CF7;
         }
 
             .bpm-form .steps-bar .step-item.success > div i::before {
@@ -946,11 +946,11 @@ body {
 
         .bpm-form .steps-bar .step-item.empty::before {
             width: 0%;
-            background-color: #e4e4e4;
+            background-color: #E0EEFC;
         }
 
         .bpm-form .steps-bar .step-item.empty > div {
-            background-color: #e4e4e4;
+            background-color: #E0EEFC;
         }
 
             .bpm-form .steps-bar .step-item.empty > div i::before {
@@ -1417,4 +1417,9 @@ div#XDateTimePicker1, div#XTextBox1 {
     -ms-flex-align: center;
     align-items: center;
     word-break: break-all;
+}
+.S_here
+{
+    border: 6px solid #3B9CF7!important;
+    background: #E8172F!important;
 }

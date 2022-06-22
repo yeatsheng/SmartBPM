@@ -49,6 +49,9 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindDB, BindTable);
         ddlPriority.XDataBind = ddlPriority.GetBPMBindingString(BindDB, BindTable);
         hidTaskID.XDataBind = hidTaskID.GetBPMBindingString(BindDB, BindTable);
+        hidDestinationUser.XDataBind = hidDestinationUser.GetBPMBindingString(BindDB, BindTable);
+        hidIsLoopFinished.XDataBind = hidIsLoopFinished.GetBPMBindingString(BindDB, BindTable);
+        hidBPstation.XDataBind = hidBPstation.GetBPMBindingString(BindDB, BindTable);
     }
 
     private void InitControlData()
