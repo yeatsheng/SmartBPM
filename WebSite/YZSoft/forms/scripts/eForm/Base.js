@@ -1,12 +1,8 @@
 ﻿
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
+    FormData: {},
     FnsReady: [],
-    FnsBeforeSubmit: [],
-    FnsSubmit: [],
-    FnsAfterSubmit: [],
-    FnsBeforeSave: [],
-    FnsAfterSaveDraft: [],
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () { //取得BPM表單工具列物件
         return window.frameElement.containerPanel.ownerCt.ownerCt;
@@ -65,7 +61,7 @@ TOPCO = {
         return Approve($btn[0], true);
     },
     doApprove: function () { //送件按鈕觸發函式
-        return baseApprove();
+        return TOPCO.baseApprove();
     },
     baseSaveDraft: function () { //實際暫存處理函式
         var $btn = $('#Custom_PostSaveDraft_XButton');
@@ -74,7 +70,24 @@ TOPCO = {
         return PostSaveDraft($btn[0]);
     },
     doSaveDraft: function () { //暫存按鈕觸發函式
-        return baseSaveDraft();
+        return TOPCO.baseSaveDraft();
+    },
+    setFormData: function (data) {
+        Object.keys(TOPCO.FormData).forEach(key => {
+            data['FormData'][key] = TOPCO.FormData[key];
+        });
+    },
+    setFormValue: function (tableName, colName, value) {
+
+        if (TOPCO.FormData[tableName] === undefined) TOPCO.FormData[tableName] = {};
+
+        TOPCO.FormData[tableName][colName] = value;
+    },
+    setFormValues: function (tableName, values) {
+        TOPCO.FormData[tableName] = values;
+    },
+    getFormValue: function () {
+        return TOPCO.FormData;
     }
 };
 
@@ -98,29 +111,10 @@ agent.on({
             f();
         });
     },
-    beforeSubmit: function (event, action, validationGroup, params) {
-        TOPCO.FnsBeforeSubmit.forEach(function (f) {
-            f(event, action, validationGroup, params);
-        });
-    },
     Submit: function (event, action, validationGroup, data, params_data, params) {
-        TOPCO.FnsSubmit.forEach(function (f) {
-            f(event, action, validationGroup, data, params_data, params);
-        });
+        TOPCO.setFormData(data);
     },
-    afterSubmit: function (event, params) {
-        TOPCO.FnsAfterSubmit.forEach(function (f) {
-            f(event, params);
-        });
-    },
-    beforeSave: function (event) {
-        TOPCO.FnsBeforeSave.forEach(function (f) {
-            f(event);
-        });
-    },
-    afterSaveDraft: function (params, success, fail) {
-        TOPCO.FnsAfterSaveDraft.forEach(function (f) {
-            f(params, success, fail);
-        });
+    SaveAsDraft: function (data) {
+        TOPCO.setFormData(data);
     }
 });
