@@ -6,6 +6,7 @@ using System.Text;
 using System.IO;
 using System.Web.UI;
 using System.Web.SessionState;
+using Topco.WebUserControls.AutoComplete;
 
 
 public class eForm049 : YZServiceHandler
@@ -102,7 +103,8 @@ public class eForm049 : YZServiceHandler
             duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
             dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
             dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _srv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
-            leader = _srv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()),
+            leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
+            leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _srv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
             jobtype = UserInfo_dt.Rows[0]["Job_Type"].ToString(),
             jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _srv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
         };
@@ -118,7 +120,7 @@ public class eForm049 : YZServiceHandler
         return new RespData
         {
             success = true,
-            leader = dt.Rows[0]["EMPNAMEC"].ToString()
+            leadername = dt.Rows[0]["EMPNAMEC"].ToString()
         };
     }
 }
@@ -132,6 +134,7 @@ class RespData
     public string dclass { get; set; }
     public string dclassname { get; set; }
     public string leader { get; set; }
+    public string leadername { get; set; }
     public string jobtype { get; set; }
     public string jobtypename { get; set; }
 }

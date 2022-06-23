@@ -133,9 +133,12 @@ function atcSelectEmpOnChange(e, row, text) {
             $('#atcOutDeptno input').val(data.deptabbv);
             $('#lblOriDuty').text(data.duty);
             $('#lblOriDClass').text(data.dclassname);
-            $('#lblOriLeader').text(data.leader);
+            $('#hidOriLeader').val(data.leader);
+            $('#lblOriLeader').text(data.leadername);
             $('#lblOriJobType').text(data.jobtypename);
+            $('#hidOriDClss').val(data.dclass);
             $('#ddlDClass select').val(data.dclass);
+            $('#hidOriJobType').val(data.jobtype);
             $('#ddlJobType select').val(data.jobtype);
             TOPCO.showLoading(false);
         },
@@ -162,7 +165,7 @@ function atcInDeptnoOnChange(e, row, text) {
                 TOPCO.showLoading(false);
                 return;
             }
-            $('#atcNewLeader input').val(data.leader);
+            $('#atcNewLeader input').val(data.leadername);
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {

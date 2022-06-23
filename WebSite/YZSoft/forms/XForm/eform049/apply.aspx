@@ -16,6 +16,7 @@
         var BindTable = "FRM049";
         var srv = new FRM049Service(_dbSrv);
         Bind(srv);
+        // 多國語處理
         InitializeLang();
     }
     /// <summary>
@@ -53,6 +54,14 @@
         lblPayrollChanged_Exp1.Text = PageLangs.Get("eform049_lblPayrollChanged_Exp_1", "(若需調整，請會計部門提供薪資調整表)");
         lblLongOversea_Exp.Text = PageLangs.Get("eform049_lblLongOversea_Exp", "是否屬海外長期派駐?");
         lblLongOversea_Exp1.Text = PageLangs.Get("eform049_lblLongOversea_Exp_1", "(若是，由總公司購買前往派駐地機票)");
+        foreach (ListItem listItem in ddlDuty.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform049_Duty_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlDClass.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform049_DClass_{0}", listItem.Value), listItem.Text);
+        }
         foreach (ListItem listItem in ddlJobType.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform049_JobType_{0}", listItem.Value), listItem.Text);
@@ -68,6 +77,34 @@
         foreach (ListItem listItem in rblIsReportToChairman.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform049_ReportToChairman_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (AutoCompleteColumn column in atcSelectCocode.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("EForm049_SelectCocode_{0}", column.BaseFieldName), column.Title);
+        }
+        foreach (AutoCompleteColumn column in atcSelectEmp.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("EForm049_SelectEmp_{0}", column.BaseFieldName), column.Title);
+        }
+        foreach (AutoCompleteColumn column in atcOutCocode.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("EForm049_OutCocode_{0}", column.BaseFieldName), column.Title);
+        }
+        foreach (AutoCompleteColumn column in atcInCocode.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("EForm049_InCocode_{0}", column.BaseFieldName), column.Title);
+        }
+        foreach (AutoCompleteColumn column in atcOutDeptno.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("EForm049_OutDeptno_{0}", column.BaseFieldName), column.Title);
+        }
+        foreach (AutoCompleteColumn column in atcInDeptno.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("EForm049_InDeptno_{0}", column.BaseFieldName), column.Title);
+        }
+        foreach (AutoCompleteColumn column in atcNewLeader.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("EForm049_NewLeader_{0}", column.BaseFieldName), column.Title);
         }
     }
 </script>
@@ -116,12 +153,7 @@
                                 <%=PageLangs.Get("eform049_EmpName", "姓名(工號)")%>：
                             </div>
                             <div class="col-3" id="divAtcSelectCocode">
-                                <cc1:AutoComplete ID="atcSelectEmp" runat="server" ValueField="EMPNO" TextField="EMPLOYEE" SearchField="EMPLOYEE,DEPTABBV" OnClientSelectedValueChanged="atcSelectEmpOnChange">
-                                    <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門名稱" Width="80px" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="EMPLOYEE" Title="員工姓名(工號)" Width="150px" />
-                                    </Columns>
-                                </cc1:AutoComplete>
+                                <cc1:AutoComplete ID="atcSelectEmp" runat="server"></cc1:AutoComplete>
                             </div>
                         </div>
                     </div>
@@ -196,14 +228,7 @@
                                     <%=PageLangs.Get("eform049_Dept", "部門別")%>：
                                 </div>
                                 <div class="col-2" id="divAtcInCocode">
-                                    <cc1:AutoComplete ID="atcInDeptno" runat="server" ValueField="DEPTNO" TextField="DEPTABBV" SearchField="DEPTNO,LEADER,DEPTABBV" OnClientSelectedValueChanged="atcInDeptnoOnChange">
-                                        <Columns>
-                                            <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門名稱" Width="150px" />
-                                            <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" Title="部門編號" Width="150px" />
-                                            <cc1:AutoCompleteColumn BaseFieldName="LEADER" Title="部門主管" Width="150px" />
-                                            <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" Title="主管姓名" Width="150px" />
-                                        </Columns>
-                                    </cc1:AutoComplete>
+                                    <cc1:AutoComplete ID="atcInDeptno" runat="server"></cc1:AutoComplete>
                                 </div>
                             </div>
                         </div>
@@ -214,15 +239,11 @@
                         </div>
                         <div class="col-10">
                             <div class="col-2">
+                                <aspxform:XHiddenField ID="hidOriLeader" runat="server" />
                                 <aspxform:XLabel ID="lblOriLeader" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-2" id="divAtcInCocode1">
-                                <cc1:AutoComplete ID="atcNewLeader" runat="server" ValueField="EMPNO" TextField="EMPNAMEC" SearchField="EMPNO,EMPNAMEC">
-                                    <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="EMPNO" Title="主管工號" Width="80px" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" Title="主管姓名" Width="80px" />
-                                    </Columns>
-                                </cc1:AutoComplete>
+                                <cc1:AutoComplete ID="atcNewLeader" runat="server"></cc1:AutoComplete>
                             </div>
                         </div>
                     </div>
@@ -245,6 +266,7 @@
                         </div>
                         <div class="col-10">
                             <div class="col-2">
+                                <aspxform:XHiddenField ID="hidOriDClss" runat="server" />
                                 <aspxform:XLabel ID="lblOriDClass" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-2">
@@ -258,6 +280,7 @@
                         </div>
                         <div class="col-10">
                             <div class="col-2">
+                                <aspxform:XHiddenField ID="hidOriJobType" runat="server" />
                                 <aspxform:XLabel ID="lblOriJobType" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-2">
@@ -339,5 +362,51 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
+    <script type="text/javascript">
+        TOPCO.doApprove = function () {//送件前事件
+            setValue();
+            return TOPCO.baseApprove();//把要處理的事情處理完後，最後再呼叫這個
+        }
+
+        TOPCO.doSaveDraft = function () {//暫存前事件
+            setValue();
+            return TOPCO.baseSaveDraft();//把要處理的事情處理完後，最後再呼叫這個
+        }
+
+        function setValue() {
+            TOPCO.setFormValue('FRM049', 'TaskID', '');
+            TOPCO.setFormValue('FRM049', 'CoCode', $('#atcSelectCocode').val());
+            TOPCO.setFormValue('FRM049', 'FormInstID','');
+            TOPCO.setFormValue('FRM049', 'ChangeEmpCocode', $('#atcSelectCocode').val());
+            TOPCO.setFormValue('FRM049', 'ChangeEmpno', $('#atcSelectEmp').val());
+            TOPCO.setFormValue('FRM049', 'ChangeEmpName', $('#atcSelectEmp').text());
+            TOPCO.setFormValue('FRM049', 'ChangeReason', $('#txtChangeReason').val());
+            TOPCO.setFormValue('FRM049', 'EffectDate', $('#dtpEffectDate').val());
+            TOPCO.setFormValue('FRM049', 'OutCocode', $('#atcOutCocode').val());
+            TOPCO.setFormValue('FRM049', 'OutCocodeName', $('#atcOutCocode').text());
+            TOPCO.setFormValue('FRM049', 'OutDeptno', $('#atcOutDeptno').val());
+            TOPCO.setFormValue('FRM049', 'OutDeptName', $('#atcOutDeptno').text());
+            TOPCO.setFormValue('FRM049', 'OutLeaderEmpno', $('#hidOriLeader').val());
+            TOPCO.setFormValue('FRM049', 'OutLeaderEmpName', $('#lblOriLeader').text());
+            TOPCO.setFormValue('FRM049', 'OutDutyScript', $('#lblOriDuty').text());
+            TOPCO.setFormValue('FRM049', 'OutDClass', $('#hidOriDClss').val());
+            TOPCO.setFormValue('FRM049', 'OutJobType', $('#hidOriJobType').val());
+            TOPCO.setFormValue('FRM049', 'OutJobTypeName', $('#lblOriJobType').text());
+            TOPCO.setFormValue('FRM049', 'NewCocode', $('#atcInCocode').val());
+            TOPCO.setFormValue('FRM049', 'NewCocodeName', $('#atcInCocode').text());
+            TOPCO.setFormValue('FRM049', 'NewDeptno', $('#atcInDeptno').val());
+            TOPCO.setFormValue('FRM049', 'NewDeptName', $('#atcInDeptno').text());
+            TOPCO.setFormValue('FRM049', 'NewLeaderEmpno', $('#atcNewLeader').val());
+            TOPCO.setFormValue('FRM049', 'NewLeaderEmpName', $('#atcNewLeader').text());
+            TOPCO.setFormValue('FRM049', 'NewDutyScript', $('#ddlDuty').val());
+            TOPCO.setFormValue('FRM049', 'NewDClass', $('#ddlDClass').val());
+            TOPCO.setFormValue('FRM049', 'NewJobType', $('#ddlJobType').val());
+            TOPCO.setFormValue('FRM049', 'NewJobTypeName', $('#ddlJobType :selected').text());
+            TOPCO.setFormValue('FRM049', 'ProcessHis', '');
+            TOPCO.setFormValue('FRM049', 'IsPayrollChanged', $("input:radio[name='rblIsPayrollChanged']:checked").val());
+            TOPCO.setFormValue('FRM049', 'IsLongTermOversea', $("input:radio[name='rblIsLongOversea']:checked").val());
+            TOPCO.setFormValue('FRM049', 'IsReportToChairman', $("input:radio[name='rblIsReportToChairman']:checked").val());
+        }
+    </script>
 </body>
 </html>
