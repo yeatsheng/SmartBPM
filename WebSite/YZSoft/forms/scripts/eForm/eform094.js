@@ -1,23 +1,44 @@
 ﻿$(document).ready(function () {
-    TOPCO.doApprove = function () {
-        if (!validation()) return false;
-        return TOPCO.baseApprove();
-    }
 
-    TOPCO.doSaveDraft = function () {
-        if (!validation()) return false;
-        return TOPCO.baseSaveDraft();
+    TOPCO.FnBeforeDraft = function (data) {
+        
+        if (!validation(data)) return false;
+
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/eForm094.ashx?method=GetProcessInfo',
+            async: false,
+            success: function (result) {
+                debugger;                
+                TOPCO.showLoading(false);
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                debugger;
+                TOPCO.showLoading(false);
+                return false;
+            }
+        });
+
+        debugger;
+
+        return true;
+    }
+  
+    TOPCO.FnBeforeSubmit = function (data) {
+        if (!validation(data)) return false;
+
+        return true;
     }
 
     TOPCO.FnsReady.push(function () {
         setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
         setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
-    });
+    });   
 
-    function validation() {
+    function validation(data) {
 
         var msg = '';
-
+        debugger;
         if ($('#ddlAnnounceRangeValue select').val() == '') {
             msg += (validateMsg['ddlAnnounceRangeValue'] + '\n');
             result = false;
@@ -104,8 +125,8 @@
     }
 
     function setCtlCoCode(values, leftCtrId, rightCtrId) {
-        if (values == "") return;
-
+        if (values == "" || values == undefined) return;
+        
         var cocodes = values.split(',');
         cocodes.forEach(function (cocode) {
             var $leftCtrId = $('#' + leftCtrId + ' select');
