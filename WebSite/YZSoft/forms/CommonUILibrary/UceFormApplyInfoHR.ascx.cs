@@ -9,7 +9,6 @@ using Topco.Utility.Service.Authentication;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserControl
 {
-    private const string BindDB = "BPMFORMDBConnString";
     private const string BindTable = "APP_EFORM_COMMON";
 
     public bool ReadOnly { get; set; }
@@ -37,21 +36,21 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
     private void BindingControl()
     {
-        lblApplyEmpName.XDataBind = lblApplyEmpName.GetBPMBindingString(BindDB, BindTable);
-        lblApplyEmpNo.XDataBind = lblApplyEmpNo.GetBPMBindingString(BindDB, BindTable);
-        lblFormInstID.XDataBind = lblFormInstID.GetBPMBindingString(BindDB, BindTable);
-        hidApplyDeptNO.XDataBind = hidApplyDeptNO.GetBPMBindingString(BindDB, BindTable);
-        lblApplyDeptName.XDataBind = lblApplyDeptName.GetBPMBindingString(BindDB, BindTable);
-        hidApplyDate.XDataBind = hidApplyDate.GetBPMBindingString(BindDB, BindTable);
-        hidHireDate.XDataBind = hidHireDate.GetBPMBindingString(BindDB, BindTable);
-        lblTitle.XDataBind = lblTitle.GetBPMBindingString(BindDB, BindTable);
-        hidDclass.XDataBind = hidDclass.GetBPMBindingString(BindDB, BindTable);
-        hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindDB, BindTable);
-        ddlPriority.XDataBind = ddlPriority.GetBPMBindingString(BindDB, BindTable);
-        hidTaskID.XDataBind = hidTaskID.GetBPMBindingString(BindDB, BindTable);
-        hidDestinationUser.XDataBind = hidDestinationUser.GetBPMBindingString(BindDB, BindTable);
-        hidIsLoopFinished.XDataBind = hidIsLoopFinished.GetBPMBindingString(BindDB, BindTable);
-        hidBPstation.XDataBind = hidBPstation.GetBPMBindingString(BindDB, BindTable);
+        lblApplyEmpName.XDataBind = lblApplyEmpName.GetBPMBindingString(BindTable);
+        lblApplyEmpNo.XDataBind = lblApplyEmpNo.GetBPMBindingString(BindTable);
+        lblFormInstID.XDataBind = lblFormInstID.GetBPMBindingString(BindTable);
+        hidApplyDeptNO.XDataBind = hidApplyDeptNO.GetBPMBindingString(BindTable);
+        lblApplyDeptName.XDataBind = lblApplyDeptName.GetBPMBindingString(BindTable);
+        hidApplyDate.XDataBind = hidApplyDate.GetBPMBindingString(BindTable);
+        hidHireDate.XDataBind = hidHireDate.GetBPMBindingString(BindTable);
+        lblTitle.XDataBind = lblTitle.GetBPMBindingString(BindTable);
+        hidDclass.XDataBind = hidDclass.GetBPMBindingString(BindTable);
+        hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindTable);
+        ddlPriority.XDataBind = ddlPriority.GetBPMBindingString(BindTable);
+        hidTaskID.XDataBind = hidTaskID.GetBPMBindingString(BindTable);
+        hidDestinationUser.XDataBind = hidDestinationUser.GetBPMBindingString(BindTable);
+        hidIsLoopFinished.XDataBind = hidIsLoopFinished.GetBPMBindingString(BindTable);
+        hidBPstation.XDataBind = hidBPstation.GetBPMBindingString(BindTable);
     }
 
     private void InitControlData()

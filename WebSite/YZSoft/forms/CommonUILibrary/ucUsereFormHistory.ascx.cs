@@ -10,7 +10,6 @@ using Topco.WebUserControls.AutoComplete;
 
 public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserControl
 {
-    private const string BindDB = "BPMFORMDBConnString";
     private const string BindTable = "APP_EFORM_COMMON";
 
     protected void Page_Load(object sender, EventArgs e)
@@ -20,8 +19,8 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
 
     private void InitControl()
     {
-        atcAttachForm.XDataBindText = atcAttachForm.GetBPMBindingString(BindDB, BindTable, "AttachFormName");
-        atcAttachForm.XDataBindValue = atcAttachForm.GetBPMBindingString(BindDB, BindTable, "AttachForm");
+        atcAttachForm.XDataBindText = atcAttachForm.GetBPMBindingString(BindTable, colName: "AttachFormName");
+        atcAttachForm.XDataBindValue = atcAttachForm.GetBPMBindingString(BindTable, colName: "AttachForm");
         atcAttachForm.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
         atcAttachForm.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 250 });
         atcAttachForm.BackColor = Color.White;
