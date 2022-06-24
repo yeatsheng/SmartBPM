@@ -6,8 +6,6 @@ using System.Text;
 using System.IO;
 using System.Web.UI;
 using System.Web.SessionState;
-using Topco.WebUserControls.AutoComplete;
-
 
 public class eForm049 : YZServiceHandler
 {
@@ -16,6 +14,25 @@ public class eForm049 : YZServiceHandler
     public eForm049()
     {
         _srv = new FRM049Service(_dbSrv);
+    }
+
+    public object DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<FormData>();
+
+        if (string.IsNullOrEmpty(formData.APP_EFORM_COMMON.BPstation))
+        {
+            //流程判斷過程過程審略...
+
+            return new APP_EFORM_COMMON
+            {
+                BPstation = "A",
+                DestinationUser = "04023"
+            };
+        }
+
+        return null;
     }
 
     public object GetAcEmp(HttpContext context)
@@ -137,4 +154,9 @@ class RespData
     public string leadername { get; set; }
     public string jobtype { get; set; }
     public string jobtypename { get; set; }
+}
+
+class FormData : BaseFormData
+{
+    public FRM049 FRM049 { get; set; }
 }

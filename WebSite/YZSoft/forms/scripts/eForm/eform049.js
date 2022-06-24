@@ -1,4 +1,72 @@
-﻿function atcSelectCocodeOnChange(e, row, text) {
+﻿$(document).ready(function () {
+
+    TOPCO.FnBeforeDraft = function (data) {
+
+        TOPCO.tempData = data;//將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/eForm049.ashx?method=DoTransaction',
+            async: false,
+            data: JSON.stringify(data['FormData']),
+            success: function (result) {
+
+                try {
+                    var data = JSON.parse(result);
+
+                    //將要寫入的資料補充進去
+                    TOPCO.tempData['FormData']['APP_EFORM_COMMON'].DestinationUser = data.DestinationUser;
+                    TOPCO.tempData['FormData']['APP_EFORM_COMMON'].BPstation = data.BPstation;
+
+                } catch (e) {
+                    return false;
+                }
+
+                TOPCO.showLoading(false);
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                TOPCO.showLoading(false);
+                return false;
+            }
+        });
+
+        return true;
+    }
+
+    TOPCO.FnBeforeSubmit = function (data) {
+        if (!validation(data)) return false;
+
+        return true;
+    }
+
+    function validation(data) {
+
+        var msg = '';
+        var frm049 = data['FormData']['FRM049'];
+        if (frm049['ChangeEmpCocode'] == '') {
+            msg += (validateMsg['atcSelectCocodeValue'] + '\n');
+            result = false;
+        }
+
+        if (frm049['ChangeEmpno'] == '') {
+            msg += (validateMsg['atcSelectEmpValue'] + '\n');
+            result = false;
+        }
+
+        if (msg != '') alert(msg);
+
+        return msg == '';
+    }
+});
+
+
+
+
+
+
+
+
+
+function atcSelectCocodeOnChange(e, row, text) {
     var cocode = row.COCODE;
     var $hfCacheName = $('#hfAcSelectCocodeCacheName');
 

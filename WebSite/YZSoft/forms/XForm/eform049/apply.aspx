@@ -363,6 +363,13 @@
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
+        validateMsg = {
+            atcSelectCocodeValue: '<%= PageLangs.Get("eform049_validate_atcSelectCocode","請選擇異動人員公司別") %>',
+            atcSelectEmpValue: '<%= PageLangs.Get("eform049_validate_atcSelectEmp","請選擇異動人員姓名(工號)") %>',
+        };
+
+
+
         TOPCO.doApprove = function () {//送件前事件
             setValue();
             return TOPCO.baseApprove();//把要處理的事情處理完後，最後再呼叫這個
