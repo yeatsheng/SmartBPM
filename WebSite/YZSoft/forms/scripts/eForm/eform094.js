@@ -1,29 +1,37 @@
 ﻿$(document).ready(function () {
 
     TOPCO.FnBeforeDraft = function (data) {
-        
-        if (!validation(data)) return false;
 
+        TOPCO.tempData = data;//將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
         $.ajax({
             type: 'Post',
-            url: '../../Handlers/eForm094.ashx?method=GetProcessInfo',
+            url: '../../Handlers/eForm094.ashx?method=DoTransaction',
             async: false,
+            data: JSON.stringify(data['FormData']),
             success: function (result) {
-                debugger;                
+
+                try {
+                    var data = JSON.parse(result);
+
+                    //將要寫入的資料補充進去
+                    TOPCO.tempData['FormData']['APP_EFORM_COMMON'].DestinationUser = data.DestinationUser;
+                    TOPCO.tempData['FormData']['APP_EFORM_COMMON'].BPstation = data.BPstation;
+
+                } catch (e) {
+                    return false;
+                }
+
                 TOPCO.showLoading(false);
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                debugger;
                 TOPCO.showLoading(false);
                 return false;
             }
         });
 
-        debugger;
-
         return true;
     }
-  
+
     TOPCO.FnBeforeSubmit = function (data) {
         if (!validation(data)) return false;
 
@@ -33,11 +41,11 @@
     TOPCO.FnsReady.push(function () {
         setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
         setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
-    });   
+    });
 
     function validation(data) {
 
-        var msg = '';        
+        var msg = '';
         var frm094 = data['FormData']['FRM094'];
         if (frm094['AnnounceRangeValue'] == '') {
             msg += (validateMsg['ddlAnnounceRangeValue'] + '\n');
@@ -123,7 +131,7 @@
 
     function setCtlCoCode(values, leftCtrId, rightCtrId) {
         if (values == "" || values == undefined) return;
-        
+
         var cocodes = values.split(',');
         cocodes.forEach(function (cocode) {
             var $leftCtrId = $('#' + leftCtrId + ' select');
