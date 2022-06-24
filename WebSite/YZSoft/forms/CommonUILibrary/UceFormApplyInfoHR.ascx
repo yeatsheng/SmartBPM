@@ -96,7 +96,6 @@
 <aspxform:XTextBox ID="hidTaskID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidDestinationUser" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-<aspxform:XTextBox ID="hidIsLoopFinished" runat="server" HiddenInput="true" ></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidBPstation" runat="server" HiddenInput="true" ></aspxform:XTextBox>
 <script>
     TOPCO.FnsReady.push(function () {
