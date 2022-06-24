@@ -2,7 +2,7 @@
 
     TOPCO.FnBeforeDraft = function (data) {
 
-        TOPCO.tempData = data;//將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+        TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
         $.ajax({
             type: 'Post',
             url: '../../Handlers/eForm094.ashx?method=DoTransaction',
@@ -14,8 +14,8 @@
                     var data = JSON.parse(result);
 
                     //將要寫入的資料補充進去
-                    TOPCO.tempData['FormData']['APP_EFORM_COMMON'].DestinationUser = data.DestinationUser;
-                    TOPCO.tempData['FormData']['APP_EFORM_COMMON'].BPstation = data.BPstation;
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
 
                 } catch (e) {
                     return false;
