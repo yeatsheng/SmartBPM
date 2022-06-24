@@ -13,11 +13,11 @@
 </div>
 <div class="action-buttons">
     <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="hidden"></aspxform:XDropDownList>
-        <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="hidden" />
+    <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="hidden" />
     <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
     <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
     <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="hidden" />
-        <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="hidden" />
+    <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="hidden" />
     <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="TOPCO.gotoInBox();" />
 </div>
 <script>
@@ -26,8 +26,10 @@
             YZSoft.TOPCO.PREFIX = "uceFormApply";
         },
         afterSaveDraft: function (params, success, fail) {
-            //開遮罩
-            TOPCO.gotoInBox();
+            if ($('div[role="toolbar"]', parent.document).is(':hidden') === true) {
+                //開遮罩
+                TOPCO.gotoInBox();
+            }
         }
     });
 
@@ -57,7 +59,7 @@
     }
 
     Approve = function (btn_ele, ext) {
-        
+
         if (!YZSoft.TOPCO.Custom_initComplete) return false;
 
         var postBtnIndex = btn_ele.alt;

@@ -40,7 +40,7 @@ public class ProcessService
     /// <param name="cocode">公司別</param>
     /// <param name="roleId">腳色名稱</param>
     /// <returns></returns>
-    public string GetBPRoleUser(object cocode, string roleId)
+    public string GetBPRoleUser(string cocode, string roleId)
     {
         return GetBPRoleUsers(cocode, roleId).FirstOrDefault();
     }
@@ -50,9 +50,9 @@ public class ProcessService
     /// <param name="cocode">公司別</param>
     /// <param name="roleId">腳色名稱</param>
     /// <returns></returns>
-    public IEnumerable<string> GetBPRoleUsers(object cocode, string roleId)
+    public IEnumerable<string> GetBPRoleUsers(string cocode, string roleId)
     {
-        return _bpm.GetBPRoleUser(Convert.ToString(cocode), roleId).Select(x => x.UserAccount);
+        return _bpm.GetBPRoleUser(cocode, roleId).Select(x => x.UserAccount);
     }
     /// <summary>
     /// 取得腳色成員工號
@@ -61,7 +61,7 @@ public class ProcessService
     /// <param name="deptno">部門代號</param>
     /// <param name="roleId">腳色名稱</param>
     /// <returns></returns>
-    public string GetBPRoleUser(object cocode, object deptno, string roleId)
+    public string GetBPRoleUser(string cocode, string deptno, string roleId)
     {
         var _cocode = Convert.ToString(cocode);
         var _deptno = Convert.ToString(deptno);
@@ -122,7 +122,7 @@ public class ProcessService
     /// <param name="applyUserId">申請人工號</param>
     /// <param name="currentUserId">當前簽核人工號</param>
     /// <returns></returns>
-    public string GetBPCoSignNextUser(IEnumerable<EFormCosign> cosigns, string applyUserId, string currentUserId)
+    public string GetBPCoSignNextUser(IEnumerable<APP_EFORM_COSIGN> cosigns, string applyUserId, string currentUserId)
     {
         var cocode = string.Empty;
         return GetBPCoSignNextUser(cosigns, applyUserId, currentUserId, out cocode);
@@ -134,22 +134,19 @@ public class ProcessService
     /// <param name="applyUserId">申請人工號</param>
     /// <param name="currentUserId">當前簽核人工號</param>
     /// <returns></returns>
-    public string GetBPCoSignNextUser(IEnumerable<EFormCosign> cosigns, string applyUserId, string currentUserId, out string cocode)
+    public string GetBPCoSignNextUser(IEnumerable<APP_EFORM_COSIGN> cosigns, string applyUserId, string currentUserId, out string cocode)
     {
-        _logSrv.Log(LogLevel.Information, "82");
         if (!cosigns.Any())
         {
             cocode = string.Empty;
             return string.Empty;
         }
-        _logSrv.Log(LogLevel.Information, "88");
         //抓第一位簽核人員
         if (applyUserId == currentUserId)
         {
             cocode = cosigns.FirstOrDefault().CoCode;
             return cosigns.FirstOrDefault().CosignUser;
         }
-        _logSrv.Log(LogLevel.Information, "95");
         //繼續往後抓其他簽核人員
         var nextCosign = cosigns.SkipWhile(x => x.CosignUser != currentUserId).Skip(1).FirstOrDefault();
 
@@ -538,7 +535,7 @@ public class ProcessService
         var path = string.Empty;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
         {
-            return ee.Query<BPCustomizedApproval>(sql, sql).FirstOrDefault();
+            return ee.Query<BPCustomizedApproval>(sql, sqlParams).FirstOrDefault();
         }
     }
     /// <summary>

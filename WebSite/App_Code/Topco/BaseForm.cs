@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
@@ -26,6 +28,7 @@ public class BaseForm : System.Web.UI.Page
     private bool _permission = true;
     private string _permissionMsg = "您沒有該表單的使用權限";
     private bool _isShowCostInfo = true;
+    private string _jsonDraftFormData = string.Empty;
     /// <summary>
     /// 開始執行時間
     /// </summary>
@@ -93,6 +96,38 @@ public class BaseForm : System.Web.UI.Page
         get
         {
             return this.GetType().Name.Replace("yzsoft_forms_xform_", "").Split('_').FirstOrDefault();
+        }
+    }
+    /// <summary>
+    /// 取得Json格式的暫存資料
+    /// </summary>
+    public string JsonDraftFormData
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(_jsonDraftFormData)) return _jsonDraftFormData;
+
+            var yz = new YZRequest(Context);
+            var did = yz.GetString("did");
+
+            if (string.IsNullOrEmpty(did)) return string.Empty;
+
+            var xmlDraftFormData = string.Empty;
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+            {
+                var sql = "select FormData from BPMInstDrafts where DraftID = @did";
+                var sqlParams = new { did = did };
+
+                xmlDraftFormData = ee.ExecuteScalar<string>(sql, sqlParams);
+            }
+
+            if (string.IsNullOrEmpty(xmlDraftFormData)) return string.Empty;
+
+            var doc = new System.Xml.XmlDocument();
+            doc.LoadXml(xmlDraftFormData);
+            _jsonDraftFormData = JsonConvert.SerializeXmlNode(doc);
+            
+            return _jsonDraftFormData;
         }
     }
     public BaseForm()
@@ -176,5 +211,15 @@ public class BaseForm : System.Web.UI.Page
             PageName = PageName,
             Lang = LoginUser.Language,
         });
+    }
+
+    public T GetDraftFormData<T>()
+    {
+        var json = JsonDraftFormData;
+
+        if (string.IsNullOrEmpty(json)) return default(T);
+
+        json = json.Replace("{\"FormData\":", "").Replace("}}}", "}}");//去掉最外層節點
+        return JsonConvert.DeserializeObject<T>(json);
     }
 }

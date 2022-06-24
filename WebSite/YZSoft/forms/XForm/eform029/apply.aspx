@@ -13,6 +13,9 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
+        var formData = GetDraftFormData<BaseFormData>();//我是範例，自行依照需求傳入相對強型別格式
+        var jsonFormData = JsonDraftFormData;//我是範例，取得json格式的暫存資料
+
         var srv = new FRM029Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_029", "應用系統使用申請表");
 
@@ -40,9 +43,6 @@
         ccEmpList.DataSource = srv.GetUsagerData(LoginUser.CoCode);
         ccEmpList.DataBind();
 
-        acDept.DataSource = srv.GetAmsDeptData();
-        acDept.DataBind();
-
         // 多國語處理
         InitializeLang();
     }
@@ -68,40 +68,10 @@
         }
         ddlApplyType.Items.Insert(0, new ListItem("", ""));
 
-        //系統名稱的申請/取消
-        foreach (ListItem listItem in rblUseYN.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("EForm029_UseYN_{0}", listItem.Value), listItem.Text);
-        }
-
-        //安裝新軟體的選項
-        //foreach (ListItem listItem in rblInstalSoftWare.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("EForm029_InstalSoftWare_{0}", listItem.Value), listItem.Text);
-        //}
-
-        //跨公司帳號的選項
-        foreach (ListItem listItem in rblMoreAccounts.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("EForm029_MoreAccounts_{0}", listItem.Value), listItem.Text);
-        }
-
-        //使用人員名單
-        foreach (AutoCompleteColumn column in ccEmpList.Columns)
-        {
-            column.Title = PageLangs.Get(string.Format("ChineseName", column.BaseFieldName), column.Title);
-        }
-
-        //使用人員名單列表
-        //gvEmpList.Columns[1].HeaderText = PageLangs.Get("EmpNo", "員工編號");
-        //gvEmpList.Columns[2].HeaderText = PageLangs.Get("EForm_empname", "員工姓名");
-
         btnAdd.Value = PageLangs.Get("Add1", "新增");
         btnThreeMonth.Value = PageLangs.Get("EForm029_ThreeMonth", "三個月");
         btnHalfYear.Value = PageLangs.Get("EForm175_rblAuditInterval_2", "半年");
         btnOneYear.Value = PageLangs.Get("EForm175_rblAuditInterval_3", "一年");
-
-        btnSetupUsagerAdd.Value = PageLangs.Get("Add1", "新增");
     }
 </script>
 <!DOCTYPE html>
@@ -127,37 +97,45 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="false"></uc3:uceFormApplyInfoHR>
-
                     <br />
 
-                    <div class="row">
-                        <aspxform:XRadioButtonList ID="rblUseYN" runat="server" RepeatDirection="Horizontal" RepeatLayout="Flow"
-                            Height="35" Style="margin-top: 10px;">
-                            <asp:ListItem Value="0" Selected="True" style="display: inline;">申請</asp:ListItem>
-                            <asp:ListItem Value="1" style="display: inline; margin-left: 10%">取消</asp:ListItem>
-                        </aspxform:XRadioButtonList>
+                    <div class="row justify-content-center">
+                        <div class="col-4">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked>
+                                <label class="form-check-label" for="rbApply">申請</label>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1">
+                                <label class="form-check-label" for="rbCancel">取消</label>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="row">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
                         </div>
                         <div class="col-10 col10-boxA">
-                            <aspxform:XDropDownList ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
+                            <asp:DropDownList ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
                                 onchange="changeSystemId();">
-                            </aspxform:XDropDownList>
+                            </asp:DropDownList>
                             <p class="p4-text" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
                         </div>
                     </div>
 
                     <div class="row is007" style="display: none;">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("EForm029_ApplyType", "申請類別")%>
                         </div>
                         <div class="col-10">
-                            <aspxform:XDropDownList ID="ddlApplyType" runat="server" DataTextField="ApplyTypeName" DataValueField="ApplyType"
+                            <asp:DropDownList ID="ddlApplyType" runat="server" DataTextField="ApplyTypeName" DataValueField="ApplyType"
                                 onchange="showApplyTypeContent();">
-                            </aspxform:XDropDownList>
+                            </asp:DropDownList>
                         </div>
                     </div>
 
@@ -169,7 +147,7 @@
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
                         <div class="col-10">
-                            <aspxform:XTextBox ID="txtUserNo" runat="server" CssClass="w-25" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <input class="w-25" id="txtUserNo" />
                         </div>
                     </div>
 
@@ -180,7 +158,7 @@
                         <div class="col-10 col10-boxB">
                             <div class="tr-box">
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked >
                                     <label class="form-check-label" for="rbNeedless">不需要</label>
                                 </div>
                                 <div class="form-check form-check-inline">
@@ -210,11 +188,11 @@
                         <div class="col-10 col10-boxB">
                             <div class="tr-box">
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedlessT" value="Needless">
+                                    <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked>
                                     <label class="form-check-label" for="rbNeedless">不需要</label>
                                 </div>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeed" value="Need">
+                                    <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeed" value="Need">
                                     <label class="form-check-label" for="rbNeed">需要</label>
                                 </div>
                             </div>
@@ -223,10 +201,11 @@
 
                     <div class="row not007" id="divMoreAccounts">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
                         </div>
                         <div class="col-10 col10-boxA">
-                            <div class="form-check form-check-inline">
+                            <div class="tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="moreAccounts" id="rbNo" value="NO">
                                     <label class="form-check-label" for="rbNo">不需要</label>
@@ -236,20 +215,6 @@
                                     <label class="form-check-label" for="rbYes">需要</label>
                                 </div>
                             </div>
-                            <p class="p4-text"><%=PageLangs.Get("EForm029_MoreAccountsNote", "注意：若是需要其他公司權限，請選擇「需要」。")%></p>
-                        </div>
-                    </div>
-
-                    <div class="row not007">
-                        <div class="col-2B">
-                            <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
-                        </div>
-                        <div class="col-10 col10-boxA">
-                            <aspxform:XRadioButtonList ID="rblMoreAccounts" runat="server" RepeatDirection="Horizontal" RepeatLayout="Table"
-                                Height="25" CssClass="w-100" Style="display: table-cell; margin-top: 6px;">
-                                <asp:ListItem Value="NO">不需要</asp:ListItem>
-                                <asp:ListItem Value="YES">需要</asp:ListItem>
-                            </aspxform:XRadioButtonList>
                             <p class="p4-text"><%=PageLangs.Get("EForm029_MoreAccountsNote", "注意：若是需要其他公司權限，請選擇「需要」。")%></p>
                         </div>
                     </div>
@@ -277,6 +242,7 @@
 
                     <div class="row not007">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("EForm029_UsageUsers", "使用人員名單")%>
                         </div>
                         <div class="col-10 col10-boxA">
@@ -312,51 +278,10 @@
                         </div>
                     </div>
 
-                    <div class="not007">
-                        <table id="setupUsagerTable" class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px; width: 115px;">系統負責單位</th>
-                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px; width: 200px;">AMS系統名稱</th>
-                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">使用人員名單</th>
-                                    <th>&nbsp;</th>
-                                </tr>
-                                <tr>
-                                    <th>
-                                        <cc1:AutoComplete ID="acDept" runat="server" TextField="Dept_Name" ValueField="DeptNo"
-                                            SearchField="DeptNo,Dept_Name" Height="20px" Width="115px" OnClientSelectedValueChanged="acDeptClientSelectedValueChanged">
-                                            <Columns>
-                                                <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />
-                                            </Columns>
-                                        </cc1:AutoComplete>
-                                    </th>
-                                    <th id="thAcSysName">
-                                        <select></select>
-                                    </th>
-                                    <th>
-                                        <cc1:AutoComplete ID="acEmp" runat="server" TextField="empnamec" ValueField="empno"
-                                            SearchField="empno,empnamec,empnamee" Height="20px" Width="120px">
-                                            <Columns>
-                                                <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="80px" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="80px" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="80px" />
-                                            </Columns>
-                                        </cc1:AutoComplete>
-                                        &nbsp;
-                                <input type="button" name="btnSetupUsagerAdd" id="btnSetupUsagerAdd" runat="server" onclick="addUsager();" />
-                                        &nbsp;
-                                    </th>
-                                    <th>&nbsp;</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                            </tbody>
-                        </table>
-                    </div>
-
                     <div id="divReason" class="not007">
                         <h2 class="p2-text">請簡述申請/取消的內容及理由</h2>
-                        <aspxform:XTextBox ID="txtReason" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="5"></aspxform:XTextBox>
+                        <h2 class="ipo_title"><span class="txt_red">* 為必填欄位</span></h2>
+                        <textarea class="w-100" id="txtReason" Rows="5"></textarea>
                     </div>
                     <br />
 
@@ -403,26 +328,5 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
-    <script type="text/javascript">
-        //範例
-        TOPCO.doApprove = function () {//送件前事件
-            setValue();
-            return TOPCO.baseApprove();//把要處理的事情處理完後，最後再呼叫這個
-        }
-
-        TOPCO.doSaveDraft = function () {//暫存前事件
-            setValue();
-            return TOPCO.baseSaveDraft();//把要處理的事情處理完後，最後再呼叫這個
-        }
-
-        function setValue() {
-            TOPCO.setFormValue('FRM029', 'JobNo', '00253');//單筆範例
-
-            var userList = [];
-            userList.push({ CoCode: 'A', EmpNo: '04076', EmpNamec: 'AAA' });//屬性名稱要與資料表名稱一致
-            userList.push({ CoCode: 'A', EmpNo: '04077', EmpNamec: 'BBB' });
-            TOPCO.setFormValues('FRM029_D1', userList);//多筆範例
-        }
-    </script>
 </body>
 </html>
