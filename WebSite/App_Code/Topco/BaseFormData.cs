@@ -6,5 +6,5 @@
 public class BaseFormData
 {
     public APP_EFORM_COMMON APP_EFORM_COMMON { get; set; }
-    public IEnumerable<APP_EFORM_COSIGN> APP_EFORM_COSIGN { get; set; }
+    public List<APP_EFORM_COSIGN> APP_EFORM_COSIGN { get; set; }
 }
