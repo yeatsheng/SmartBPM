@@ -366,50 +366,17 @@
         validateMsg = {
             atcSelectCocodeValue: '<%= PageLangs.Get("eform049_validate_atcSelectCocode","請選擇異動人員公司別") %>',
             atcSelectEmpValue: '<%= PageLangs.Get("eform049_validate_atcSelectEmp","請選擇異動人員姓名(工號)") %>',
-        };
-
-
-
-        TOPCO.doApprove = function () {//送件前事件
-            setValue();
-            return TOPCO.baseApprove();//把要處理的事情處理完後，最後再呼叫這個
-        }
-
-        TOPCO.doSaveDraft = function () {//暫存前事件
-            setValue();
-            return TOPCO.baseSaveDraft();//把要處理的事情處理完後，最後再呼叫這個
-        }
-
-        function setValue() {
-            TOPCO.setFormValue('FRM049', 'ChangeEmpCocode', $('#atcSelectCocode input[type=hidden]').val());
-            TOPCO.setFormValue('FRM049', 'ChangeEmpno', $('#atcSelectEmp input[type=hidden]').val());
-            TOPCO.setFormValue('FRM049', 'ChangeEmpName', $('#atcSelectEmp input[type=text]').val());
-            TOPCO.setFormValue('FRM049', 'ChangeReason', $('#txtChangeReason textarea').val());
-            TOPCO.setFormValue('FRM049', 'EffectDate', $('#dtpEffectDate input').val());
-            TOPCO.setFormValue('FRM049', 'OutCocode', $('#atcOutCocode input[type=hidden]').val());
-            TOPCO.setFormValue('FRM049', 'OutCocodeName', $('#atcOutCocode input[type=text]').val());
-            TOPCO.setFormValue('FRM049', 'OutDeptno', $('#atcOutDeptno input[type=hidden]').val());
-            TOPCO.setFormValue('FRM049', 'OutDeptName', $('#atcOutDeptno input[type=text]').val());
-            TOPCO.setFormValue('FRM049', 'OutLeaderEmpno', $('#hidOriLeader').val());
-            TOPCO.setFormValue('FRM049', 'OutLeaderEmpName', $('#lblOriLeader').text());
-            TOPCO.setFormValue('FRM049', 'OutDutyScript', $('#lblOriDuty').text());
-            TOPCO.setFormValue('FRM049', 'OutDClass', $('#hidOriDClss').val());
-            TOPCO.setFormValue('FRM049', 'OutJobType', $('#hidOriJobType').val());
-            TOPCO.setFormValue('FRM049', 'OutJobTypeName', $('#lblOriJobType').text());
-            TOPCO.setFormValue('FRM049', 'NewCocode', $('#atcInCocode input[type=hidden]').val());
-            TOPCO.setFormValue('FRM049', 'NewCocodeName', $('#atcInCocode input[type=text]').val());
-            TOPCO.setFormValue('FRM049', 'NewDeptno', $('#atcInDeptno input[type=hidden]').val());
-            TOPCO.setFormValue('FRM049', 'NewDeptName', $('#atcInDeptno input[type=text]').val());
-            TOPCO.setFormValue('FRM049', 'NewLeaderEmpno', $('#atcNewLeader input[type=hidden]').val());
-            TOPCO.setFormValue('FRM049', 'NewLeaderEmpName', $('#atcNewLeader input[type=text]').val());
-            TOPCO.setFormValue('FRM049', 'NewDutyScript', $('#ddlDuty select').val());
-            TOPCO.setFormValue('FRM049', 'NewDClass', $('#ddlDClass select').val());
-            TOPCO.setFormValue('FRM049', 'NewJobType', $('#ddlJobType select').val());
-            TOPCO.setFormValue('FRM049', 'NewJobTypeName', $('#ddlJobType select :selected').text());
-            TOPCO.setFormValue('FRM049', 'IsPayrollChanged', $("input:radio[name='rblIsPayrollChanged']:checked").val());
-            TOPCO.setFormValue('FRM049', 'IsLongTermOversea', $("input:radio[name='rblIsLongOversea']:checked").val());
-            TOPCO.setFormValue('FRM049', 'IsReportToChairman', $("input:radio[name='rblIsReportToChairman']:checked").val());
-        }
+            txtChangeReasonValue: '<%= PageLangs.Get("eform049_validate_txtChangeReason","請填寫異動說明(原因)") %>',
+            dtpEffectDateValue: '<%= PageLangs.Get("eform049_validate_dtpEffectDate","請選擇異動生效日") %>',
+            atcOutCocodeValue: '<%= PageLangs.Get("eform049_validate_atcOutCocode","請選擇異動前公司別") %>',
+            atcOutDeptnoValue: '<%= PageLangs.Get("eform049_validate_atcOutDeptno","請選擇異動前部門別") %>',
+            atcInCocodeValue: '<%= PageLangs.Get("eform049_validate_atcInCocode","請選擇異動後公司別") %>',
+            atcInDeptnoValue: '<%= PageLangs.Get("eform049_validate_atcInDeptno","請選擇異動後部門別") %>',
+            atcNewLeaderValue: '<%= PageLangs.Get("eform049_validate_atcNewLeader","請選擇異動後上層主管") %>',
+            ddlDutyValue: '<%= PageLangs.Get("eform049_validate_ddlDuty","請選擇異動後職稱") %>',
+            ddlJobTypeValue: '<%= PageLangs.Get("eform049_validate_ddlJobType","請選擇異動後職務類別") %>',
+            rblIsReportToChairmanValue: '<%= PageLangs.Get("eform049_validate_rblIsReportToChairman","請選擇是否需要經集團董事長簽核") %>',
+        };        
     </script>
 </body>
 </html>

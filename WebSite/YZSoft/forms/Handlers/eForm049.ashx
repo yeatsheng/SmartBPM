@@ -115,7 +115,9 @@ public class eForm049 : YZServiceHandler
         return new RespData
         {
             success = true,
+            cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
             coabbv = _srv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
+            deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
             deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
             duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
             dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
@@ -145,7 +147,9 @@ public class eForm049 : YZServiceHandler
 class RespData
 {
     public bool success { get; set; }
+    public string cocode { get; set; }
     public string coabbv { get; set; }
+    public string deptno { get; set; }
     public string deptabbv { get; set; }
     public string duty { get; set; }
     public string dclass { get; set; }
