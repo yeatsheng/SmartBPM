@@ -301,8 +301,8 @@
                             <div class="row row-cols-1" style="border: 0;">
                                 <div class="col-6">
                                     <aspxform:XRadioButtonList ID="rblIsPayrollChanged" runat="server" RepeatDirection="Horizontal">
-                                        <asp:ListItem Value="YES" Text="是"></asp:ListItem>
-                                        <asp:ListItem Value="NO" Text="否"></asp:ListItem>
+                                        <asp:ListItem Value="1" Text="是"></asp:ListItem>
+                                        <asp:ListItem Value="0" Text="否"></asp:ListItem>
                                     </aspxform:XRadioButtonList>
                                     <aspxform:XLabel ID="lblPayrollChanged_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
                                 </div>
@@ -311,8 +311,8 @@
                                 </div>
                                 <div class="col-6">
                                     <aspxform:XRadioButtonList ID="rblIsLongOversea" runat="server" RepeatDirection="Horizontal">
-                                        <asp:ListItem Value="YES" Text="是"></asp:ListItem>
-                                        <asp:ListItem Value="NO" Text="否"></asp:ListItem>
+                                        <asp:ListItem Value="1" Text="是"></asp:ListItem>
+                                        <asp:ListItem Value="0" Text="否"></asp:ListItem>
                                     </aspxform:XRadioButtonList>
                                     <aspxform:XLabel ID="lblLongOversea_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
                                 </div>
@@ -328,8 +328,8 @@
                         </div>
                         <div class="col-6">
                             <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal"> 
-                                <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
-                                <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
+                                <asp:ListItem Value="1" Text="需要"></asp:ListItem>
+                                <asp:ListItem Value="0" Text="不需要"></asp:ListItem>
                             </aspxform:XRadioButtonList>
                         </div>
                     </div>
@@ -374,35 +374,31 @@
         }
 
         function setValue() {
-            TOPCO.setFormValue('FRM049', 'TaskID', '');
-            TOPCO.setFormValue('FRM049', 'CoCode', $('#atcSelectCocode').val());
-            TOPCO.setFormValue('FRM049', 'FormInstID','');
-            TOPCO.setFormValue('FRM049', 'ChangeEmpCocode', $('#atcSelectCocode').val());
-            TOPCO.setFormValue('FRM049', 'ChangeEmpno', $('#atcSelectEmp').val());
-            TOPCO.setFormValue('FRM049', 'ChangeEmpName', $('#atcSelectEmp').text());
-            TOPCO.setFormValue('FRM049', 'ChangeReason', $('#txtChangeReason').val());
-            TOPCO.setFormValue('FRM049', 'EffectDate', $('#dtpEffectDate').val());
-            TOPCO.setFormValue('FRM049', 'OutCocode', $('#atcOutCocode').val());
-            TOPCO.setFormValue('FRM049', 'OutCocodeName', $('#atcOutCocode').text());
-            TOPCO.setFormValue('FRM049', 'OutDeptno', $('#atcOutDeptno').val());
-            TOPCO.setFormValue('FRM049', 'OutDeptName', $('#atcOutDeptno').text());
+            TOPCO.setFormValue('FRM049', 'ChangeEmpCocode', $('#atcSelectCocode input[type=hidden]').val());
+            TOPCO.setFormValue('FRM049', 'ChangeEmpno', $('#atcSelectEmp input[type=hidden]').val());
+            TOPCO.setFormValue('FRM049', 'ChangeEmpName', $('#atcSelectEmp input[type=text]').val());
+            TOPCO.setFormValue('FRM049', 'ChangeReason', $('#txtChangeReason textarea').val());
+            TOPCO.setFormValue('FRM049', 'EffectDate', $('#dtpEffectDate input').val());
+            TOPCO.setFormValue('FRM049', 'OutCocode', $('#atcOutCocode input[type=hidden]').val());
+            TOPCO.setFormValue('FRM049', 'OutCocodeName', $('#atcOutCocode input[type=text]').val());
+            TOPCO.setFormValue('FRM049', 'OutDeptno', $('#atcOutDeptno input[type=hidden]').val());
+            TOPCO.setFormValue('FRM049', 'OutDeptName', $('#atcOutDeptno input[type=text]').val());
             TOPCO.setFormValue('FRM049', 'OutLeaderEmpno', $('#hidOriLeader').val());
             TOPCO.setFormValue('FRM049', 'OutLeaderEmpName', $('#lblOriLeader').text());
             TOPCO.setFormValue('FRM049', 'OutDutyScript', $('#lblOriDuty').text());
             TOPCO.setFormValue('FRM049', 'OutDClass', $('#hidOriDClss').val());
             TOPCO.setFormValue('FRM049', 'OutJobType', $('#hidOriJobType').val());
             TOPCO.setFormValue('FRM049', 'OutJobTypeName', $('#lblOriJobType').text());
-            TOPCO.setFormValue('FRM049', 'NewCocode', $('#atcInCocode').val());
-            TOPCO.setFormValue('FRM049', 'NewCocodeName', $('#atcInCocode').text());
-            TOPCO.setFormValue('FRM049', 'NewDeptno', $('#atcInDeptno').val());
-            TOPCO.setFormValue('FRM049', 'NewDeptName', $('#atcInDeptno').text());
-            TOPCO.setFormValue('FRM049', 'NewLeaderEmpno', $('#atcNewLeader').val());
-            TOPCO.setFormValue('FRM049', 'NewLeaderEmpName', $('#atcNewLeader').text());
-            TOPCO.setFormValue('FRM049', 'NewDutyScript', $('#ddlDuty').val());
-            TOPCO.setFormValue('FRM049', 'NewDClass', $('#ddlDClass').val());
-            TOPCO.setFormValue('FRM049', 'NewJobType', $('#ddlJobType').val());
-            TOPCO.setFormValue('FRM049', 'NewJobTypeName', $('#ddlJobType :selected').text());
-            TOPCO.setFormValue('FRM049', 'ProcessHis', '');
+            TOPCO.setFormValue('FRM049', 'NewCocode', $('#atcInCocode input[type=hidden]').val());
+            TOPCO.setFormValue('FRM049', 'NewCocodeName', $('#atcInCocode input[type=text]').val());
+            TOPCO.setFormValue('FRM049', 'NewDeptno', $('#atcInDeptno input[type=hidden]').val());
+            TOPCO.setFormValue('FRM049', 'NewDeptName', $('#atcInDeptno input[type=text]').val());
+            TOPCO.setFormValue('FRM049', 'NewLeaderEmpno', $('#atcNewLeader input[type=hidden]').val());
+            TOPCO.setFormValue('FRM049', 'NewLeaderEmpName', $('#atcNewLeader input[type=text]').val());
+            TOPCO.setFormValue('FRM049', 'NewDutyScript', $('#ddlDuty select').val());
+            TOPCO.setFormValue('FRM049', 'NewDClass', $('#ddlDClass select').val());
+            TOPCO.setFormValue('FRM049', 'NewJobType', $('#ddlJobType select').val());
+            TOPCO.setFormValue('FRM049', 'NewJobTypeName', $('#ddlJobType select :selected').text());
             TOPCO.setFormValue('FRM049', 'IsPayrollChanged', $("input:radio[name='rblIsPayrollChanged']:checked").val());
             TOPCO.setFormValue('FRM049', 'IsLongTermOversea', $("input:radio[name='rblIsLongOversea']:checked").val());
             TOPCO.setFormValue('FRM049', 'IsReportToChairman', $("input:radio[name='rblIsReportToChairman']:checked").val());
