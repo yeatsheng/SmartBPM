@@ -1,10 +1,10 @@
 ﻿
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
-    FormData: {},
     FnsReady: [],
     FnBeforeDraft: undefined,
     FnBeforeSubmit: undefined,
+    tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () { //取得BPM表單工具列物件
         return window.frameElement.containerPanel.ownerCt.ownerCt;
@@ -56,22 +56,13 @@ TOPCO = {
         if (val === undefined || val == null) return "";
         return val.substring(1, val.length - 1).replaceAll('\\r', '').replaceAll('\\n', '').replaceAll('\\t', '').replaceAll('\\', '');
     },
-    setFormData: function (data) {
-        Object.keys(TOPCO.FormData).forEach(key => {
-            data['FormData'][key] = TOPCO.FormData[key];
-        });
-    },
     setFormValue: function (tableName, colName, value) {
+        if (TOPCO.tempData['FormData'][tableName] === undefined) TOPCO.tempData['FormData'][tableName] = {};
 
-        if (TOPCO.FormData[tableName] === undefined) TOPCO.FormData[tableName] = {};
-
-        TOPCO.FormData[tableName][colName] = value;
+        TOPCO.tempData['FormData'][tableName][colName] = value;
     },
     setFormValues: function (tableName, values) {
-        TOPCO.FormData[tableName] = values;
-    },
-    getFormValue: function () {
-        return TOPCO.FormData;
+        TOPCO.tempData['FormData'][tableName] = values;
     }
 };
 
@@ -96,14 +87,9 @@ agent.on({
         });
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
-        TOPCO.setFormData(data);
-
         if (TOPCO.FnBeforeSubmit !== undefined) return FnBeforeSubmit(data);
     },
     SaveAsDraft: function (data) {
-
-        TOPCO.setFormData(data);
-       
         if (TOPCO.FnBeforeDraft !== undefined) return TOPCO.FnBeforeDraft(data);
     }
 });
