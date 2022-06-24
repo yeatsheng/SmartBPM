@@ -1,6 +1,21 @@
 ﻿$(document).ready(function () {
 
     TOPCO.FnBeforeDraft = function (data) {
+        if (!validation(data)) {
+            TOPCO.showLoading(false);
+            return false;
+        }
+        return true;
+    }
+
+    TOPCO.FnBeforeSubmit = function (data) {
+
+        TOPCO.showLoading();
+
+        if (!validation(data)) {
+            TOPCO.showLoading(false);
+            return false;
+        }
 
         TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
         $.ajax({
@@ -28,12 +43,6 @@
                 return false;
             }
         });
-
-        return true;
-    }
-
-    TOPCO.FnBeforeSubmit = function (data) {
-        if (!validation(data)) return false;
 
         return true;
     }
