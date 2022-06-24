@@ -3,6 +3,12 @@ $(document).ready(function () {
 
     TOPCO.FnsReady.push(showCoCodeColumns);
 
+    TOPCO.FnBeforeDraft = function (data) {
+        setValue(data);
+
+        return true;
+    }
+
     TOPCO.FnBeforeSubmit = function (data) {
         if (!validation(data)) return false;
 
@@ -338,13 +344,13 @@ function showExpDateRow() {
     }
 }
 
-function setValue() {
+function setValue(data) {
     var formId = "FRM029";
     var systemId = $("#ddlSystemId").val();
     var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
 
-    TOPCO.setFormValue(formId, 'SystemId', systemId);
-    TOPCO.setFormValue(formId, 'SystemName', $('#ddlSystemId').text());
+    data["FormData"]["SystemId"] = systemId;
+    data["FormData"]["SystemName"] = $('#ddlSystemId').text();
 
     if (systemId == "007") {
         var applyType = $("#ddlApplyType").val();
