@@ -535,7 +535,7 @@ public class ProcessService
         var path = string.Empty;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
         {
-            return ee.Query<BPCustomizedApproval>(sql, sql).FirstOrDefault();
+            return ee.Query<BPCustomizedApproval>(sql, sqlParams).FirstOrDefault();
         }
     }
     /// <summary>
