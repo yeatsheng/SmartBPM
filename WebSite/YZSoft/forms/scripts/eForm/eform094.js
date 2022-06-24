@@ -37,19 +37,19 @@
 
     function validation(data) {
 
-        var msg = '';
-        debugger;
-        if ($('#ddlAnnounceRangeValue select').val() == '') {
+        var msg = '';        
+        var frm094 = data['FormData']['FRM094'];
+        if (frm094['AnnounceRangeValue'] == '') {
             msg += (validateMsg['ddlAnnounceRangeValue'] + '\n');
             result = false;
         }
 
-        if ($('#ddlAnnounceRangeClassValue select').val() == '') {
+        if (frm094['AnnounceRangeClassValue'] == '') {
             msg += (validateMsg['ddlAnnounceRangeClassValue'] + '\n');
             result = false;
         }
 
-        if (!$('#divRoutineAnnounceDeptno').is(':hidden') && $('#atcRoutineAnnounceDeptno input[type="hidden"]').val() == '') {
+        if (!$('#divRoutineAnnounceDeptno').is(':hidden') && frm094['RoutineAnnounceDeptno'] == '') {
             msg += (validateMsg['atcRoutineAnnounceDeptno'] + '\n');
             result = false;
         }
@@ -64,12 +64,12 @@
                 result = false;
             }
 
-            if ($('#txtEmailAnnounceTopic input').val() == '') {
+            if (frm094['EmailAnnounceTopic'] == '') {
                 msg += (validateMsg['txtEmailAnnounceTopic'] + '\n');
                 result = false;
             }
 
-            if ($('#txtEmailAnnounceContent input').val() == '') {
+            if (frm094['EmailAnnounceContent'] == '') {
                 msg += (validateMsg['txtEmailAnnounceContent'] + '\n');
                 result = false;
             }
@@ -80,12 +80,12 @@
             var $cocodeOptions = $('#libEIPAnnounceCocodeList').find('option');
             $cocodeOptions.prop("selected", true);
 
-            if ($('#ddlEIPAnnounceDeptValue select').val() == '') {
+            if (frm094['EIPAnnounceDeptValue'] == '') {
                 msg += (validateMsg['ddlEIPAnnounceDeptValue'] + '\n');
                 result = false;
             }
 
-            if ($('#ddlEIPAnnounceClassValue select').val() == '') {
+            if (frm094['EIPAnnounceClassValue'] == '') {
                 msg += (validateMsg['ddlEIPAnnounceClassValue'] + '\n');
                 result = false;
             }
@@ -95,25 +95,22 @@
                 result = false;
             }
 
-            if ($('#txtEIPAnnounceTopic input').val() == '') {
+            if (frm094['EIPAnnounceTopic'] == '') {
                 msg += (validateMsg['txtEIPAnnounceTopic'] + '\n');
                 result = false;
             }
 
-            if ($('#txtEIPAnnounceContent input').val() == '') {
+            if (frm094['EIPAnnounceContent'] == '') {
                 msg += (validateMsg['txtEIPAnnounceContent'] + '\n');
                 result = false;
             }
 
-            var $dtpEIPAnnounceDateS = $('#dtpEIPAnnounceDateS input');
-            var dtpEIPAnnounceDateE = $('#dtpEIPAnnounceDateE input');
-
-            if ($dtpEIPAnnounceDateS.val() == '' || dtpEIPAnnounceDateE.val() == '') {
+            if (frm094['EIPAnnounceDateS'] == '' || frm094['EIPAnnounceDateE'] == '') {
                 msg += (validateMsg['dtpEIPAnnounceDate'] + '\n');
                 result = false;
             }
 
-            if ($dtpEIPAnnounceDateS.val() > dtpEIPAnnounceDateE.val() && dtpEIPAnnounceDateE.val() != '') {
+            if (frm094['EIPAnnounceDateS'] > frm094['EIPAnnounceDateE'] && frm094['EIPAnnounceDateE'] != '') {
                 msg += (validateMsg['dtpEIPAnnounceDateSE'] + '\n');
                 result = false;
             }
