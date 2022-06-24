@@ -1,13 +1,11 @@
 ﻿var formId = "FRM029";
 
 $(document).ready(function () {
+    showCoCodeColumns();
 
     initializeControls();
 
     TOPCO.FnsReady.push(function () {
-
-        showCoCodeColumns();
-
     });
 
     TOPCO.FnBeforeDraft = function (data) {
@@ -339,6 +337,7 @@ function showCoCodeColumns() {
         $("#coCodeTInstalSoftWare").hide();
     }
 
+    $("#usagerTable tbody").empty();
     appendUsage(YZSoft.LoginUser.Account, YZSoft.LoginUser.DisplayName);
 }
 
@@ -405,6 +404,7 @@ function setValue() {
 
     TOPCO.setFormValue(formId, "SystemId", systemId);
     TOPCO.setFormValue(formId, "SystemName", $("#ddlSystemId option:selected").text());
+    TOPCO.setFormValue(formId, 'UseYN', $("[name = 'rblUseYN']:checked").val());
 
     if (systemId == "007") {
         var applyType = $("#ddlApplyType").val();
@@ -417,7 +417,7 @@ function setValue() {
             $(result.applytypevalues).each(function () {
                 var value = "";
                 if (this["TagName"] == "CalendarPicker") {
-                    value = $("[name = " + this.KeyName + "]").val().replace("-", "/");
+                    value = $("[name = " + this.KeyName + "]").val().replaceAll("-", "/");
                 }
                 else if (this["TagName"] == "RadioButton") {
                     value = $("[name = " + this.KeyName + "]:checked").val();
@@ -439,8 +439,6 @@ function setValue() {
         }
     }
     else {
-
-        TOPCO.setFormValue(formId, 'UseYN', $("[name = 'rblUseYN']:checked").val());
         TOPCO.setFormValue(formId, 'UserNo', $('#txtUserNo').val());
 
         if (YZSoft.LoginUser.CoCode == "T") {
@@ -457,15 +455,15 @@ function setValue() {
         TOPCO.setFormValue(formId, 'Reason', $('#txtReason').val());
 
         var usagers = [];
-        $('#usagerTable tr td:eq(1)').each(function () {
-            debugger;
-            //usagers.push($(this).val());
+        $('#usagerTable tr td:nth-child(2)').each(function () {
+            usagers.push($(this).text());
         });
 
         TOPCO.setFormValue(formId, 'UsageUsers', usagers.join(";"));
 
         if (showExpDateType != "0") {
-
+            TOPCO.setFormValue(formId, 'ExpStartDate', $('#cpExpStartDate').val().replaceAll("-", "/"));
+            TOPCO.setFormValue(formId, 'ExpEndDate', $('#cpExpEndDate').val().replaceAll("-", "/"));
         }
     }
 }
