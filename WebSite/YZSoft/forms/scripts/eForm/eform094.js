@@ -1,23 +1,21 @@
 ﻿$(document).ready(function () {
-
+   
     TOPCO.FnBeforeDraft = function (data) {
+        TOPCO.tempData = data;
+        
         if (!validation(data)) {
-            TOPCO.showLoading(false);
             return false;
         }
         return true;
     }
 
     TOPCO.FnBeforeSubmit = function (data) {
+        
+        TOPCO.tempData = data;
+
+        if (!validation(data)) return false;
 
         TOPCO.showLoading();
-
-        if (!validation(data)) {
-            TOPCO.showLoading(false);
-            return false;
-        }
-
-        TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
         $.ajax({
             type: 'Post',
             url: '../../Handlers/eForm094.ashx?method=DoTransaction',
@@ -48,6 +46,7 @@
     }
 
     TOPCO.FnsReady.push(function () {
+        debugger;
         setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
         setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
     });
@@ -73,9 +72,9 @@
 
         if (!$('#divMail').is(':hidden')) {
 
-            var $cocodeOptions = $('#libEmailAnnounceCocodeList').find('option');
-            $cocodeOptions.prop("selected", true);
-
+            var $cocodeOptions = $('#libEmailAnnounceCocodeList select').find('option');
+            TOPCO.setFormValue('FRM094', 'EmailAnnounceCocodeList', $cocodeOptions.map((_, e) => e.value).get().join(','));
+            
             if ($cocodeOptions.length === 0) {
                 msg += (validateMsg['libEmailAnnounceCocodeList'] + '\n');
                 result = false;
@@ -94,7 +93,8 @@
 
         if (!$('#divEIP').is(':hidden')) {
 
-            var $cocodeOptions = $('#libEIPAnnounceCocodeList').find('option');
+            var $cocodeOptions = $('#libEIPAnnounceCocodeList select').find('option');
+            TOPCO.setFormValue('FRM094', 'EIPAnnounceCocodeList', $cocodeOptions.map((_, e) => e.value).get().join(','));
             $cocodeOptions.prop("selected", true);
 
             if (frm094['EIPAnnounceDeptValue'] == '') {
@@ -152,8 +152,6 @@
         });
     }
 });
-
-
 
 function rangeValueChange(val, e, target) {
     $(target).find('input').val($('#ddlAnnounceRangeValue select option:selected').text());
