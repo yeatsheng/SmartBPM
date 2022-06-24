@@ -1,10 +1,19 @@
-﻿
+﻿var formId = "FRM029";
+
 $(document).ready(function () {
 
-    TOPCO.FnsReady.push(showCoCodeColumns);
+    initializeControls();
+
+    TOPCO.FnsReady.push(function () {
+
+        showCoCodeColumns();
+
+    });
 
     TOPCO.FnBeforeDraft = function (data) {
-        setValue(data);
+        TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+
+        setValue();
 
         return true;
     }
@@ -72,6 +81,21 @@ $(document).ready(function () {
         return true;
     }
 });
+
+function initializeControls() {
+    //var data = TOPCO.tempData;
+    //debugger;
+    //var systemId = data["FromData"][formId]["SystemId"];
+
+    //$("#ddlSystemId").val(systemId);
+
+    //if (systemId == "007") {
+
+    //}
+    //else {
+
+    //}
+}
 
 //系統負責單位選取後動作
 function acDeptClientSelectedValueChanged(e, row, text) {
@@ -196,6 +220,36 @@ function formatInputDate(date) {
     var day = date.getDate();
 
     return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+}
+
+//取得申請類別存值的結構
+function getApplyTypeValues(coCode, applyType) {
+    TOPCO.showLoading();
+    var values;
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm029.ashx?method=GetApplyTypeValue&coCode=' + coCode + '&applyType=' + applyType,
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+
+            if (data.success != true) {
+                TOPCO.showLoading(false);
+                alert(data.msg);
+                return null;
+            }
+            else {
+                TOPCO.showLoading(false);
+                values = data;
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+
+    return values;
 }
 
 //設定使用期限欄位的結束日期
@@ -344,20 +398,45 @@ function showExpDateRow() {
     }
 }
 
-function setValue(data) {
-    var formId = "FRM029";
+function setValue() {
+    
     var systemId = $("#ddlSystemId").val();
-    var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
+    var showExpDateType = $("#ddlSystemId option:selected").attr("showexpdatetype");
 
-    data["FormData"]["SystemId"] = systemId;
-    data["FormData"]["SystemName"] = $('#ddlSystemId').text();
+    TOPCO.setFormValue(formId, "SystemId", systemId);
+    TOPCO.setFormValue(formId, "SystemName", $("#ddlSystemId option:selected").text());
 
     if (systemId == "007") {
         var applyType = $("#ddlApplyType").val();
-        TOPCO.setFormValue(formId, 'ApplyType', applyType);
-        TOPCO.setFormValue(formId, 'ApplyTypeName', $("#ddlApplyType").text());
+        if (applyType != "-1" && applyType != "") {
+            TOPCO.setFormValue(formId, "ApplyType", applyType);
+            TOPCO.setFormValue(formId, "ApplyTypeName", $("#ddlApplyType option:selected").text());
 
+            var result = getApplyTypeValues(YZSoft.LoginUser.CoCode, applyType);
+            var contentValue = [];
+            $(result.applytypevalues).each(function () {
+                var value = "";
+                if (this["TagName"] == "CalendarPicker") {
+                    value = $("[name = " + this.KeyName + "]").val().replace("-", "/");
+                }
+                else if (this["TagName"] == "RadioButton") {
+                    value = $("[name = " + this.KeyName + "]:checked").val();
+                }
+                else {
+                    value = $("[name = " + this.KeyName + "]").val();
+                }
 
+                contentValue.push({ Row_Idx: this["Row_Idx"], Cell_Idx: this["Cell_Idx"], Idx: this["Idx"], KeyName: this["KeyName"], Value: value });
+
+            });
+
+            TOPCO.setFormValue(formId, "Content", result.content);
+            TOPCO.setFormValue(formId, "ContentValue", JSON.stringify(contentValue));
+            TOPCO.setFormValue(formId, "AttackListVisible", result.attacklistvisible);
+            TOPCO.setFormValue(formId, "CoSignUserVisible", result.coSignuservisible);
+            TOPCO.setFormValue(formId, "FileUploadVisible", result.fileuploadvisible);
+            TOPCO.setFormValue(formId, "NoteTitleKey", result.notetitlekey);
+        }
     }
     else {
 
@@ -389,11 +468,6 @@ function setValue(data) {
 
         }
     }
-
-    var userList = [];
-    userList.push({ CoCode: 'A', EmpNo: '04076', EmpNamec: 'AAA' });//屬性名稱要與資料表名稱一致
-    userList.push({ CoCode: 'A', EmpNo: '04077', EmpNamec: 'BBB' });
-    TOPCO.setFormValues('FRM029_D1', userList);//多筆範例
 }
 
 
