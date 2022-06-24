@@ -13,6 +13,9 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
+        var formData = GetDraftFormData<BaseFormData>();//我是範例，自行依照需求傳入相對強型別格式
+        var jsonFormData = JsonDraftFormData;//我是範例，取得json格式的暫存資料
+
         var srv = new FRM029Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_029", "應用系統使用申請表");
 
