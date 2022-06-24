@@ -165,16 +165,13 @@ public class ProcessService
     #endregion
 
     #region 階層主管
-    public string GetFoodChainNextUser(int taskId, string bpChainId, string cocode, string initialUserId, string currentUserId, string appendUserId = "", BPCustomizedApproval custApproval = null)
+    public string GetFoodChainNextUser(string formid, string cocode, string bpChainId, string initialUserId, string currentUserId, string appendUserId = "", BPCustomizedApproval custApproval = null)
     {
         var returnValue = string.Empty;
-        var form = GetFormInfo(taskId);
-
-        if (form == null) return returnValue;
 
         //客製流程處理
-        custApproval = custApproval ?? GetBPCustomizedApproval(form.Cocode, currentUserId, form.Formid);
-        if (custApproval != null) return GetNextUserInCustomizedPath(taskId, bpChainId, initialUserId, custApproval, currentUserId, appendUserId);
+        custApproval = custApproval ?? GetBPCustomizedApproval(cocode, currentUserId, formid);
+        if (custApproval != null) return GetNextUserInCustomizedPath(formid, bpChainId, initialUserId, custApproval, currentUserId, appendUserId);
 
         //依據公司別與發起人取得FoodChain
         var foodchnList = GetFoodChain(cocode, initialUserId);
@@ -183,7 +180,7 @@ public class ProcessService
         #region 取得客制的BPChain.HandleType
         if (initfoodchn != null)
         {
-            var useBPChainID = GetCustomizedBPChain(form.Formid, cocode, initfoodchn.DEPTNO, initialUserId, bpChainId);
+            var useBPChainID = GetCustomizedBPChain(formid, cocode, initfoodchn.DEPTNO, initialUserId, bpChainId);
             bpChainId = string.IsNullOrEmpty(useBPChainID) ? bpChainId : useBPChainID;
         }
         #endregion
@@ -446,7 +443,7 @@ public class ProcessService
                 #endregion
         }
 
-        var tempUser = GetNextUserInCustomizedPath(taskId, bpChainId, initialUserId, custApproval, currentUserId, nextUser: returnValue);
+        var tempUser = GetNextUserInCustomizedPath(formid, bpChainId, initialUserId, custApproval, currentUserId, nextUser: returnValue);
 
         if (!HaveGroupChain && !currentUserId.Equals(groupChairman) && !currentUserId.Equals(masterChairman)) //20210304 by barbara: 人事架構無集董,才檢核是否須跑指定加簽人員(AppendUser)
         {
@@ -466,7 +463,7 @@ public class ProcessService
         // 就再往下取一個使用者
         if (returnValue == currentUserId)
         {
-            returnValue = GetFoodChainNextUser(taskId, bpChainId, cocode, initialUserId, tempUser);
+            returnValue = GetFoodChainNextUser(formid, cocode, bpChainId, initialUserId, tempUser);
         }
 
         return returnValue;
@@ -567,7 +564,7 @@ public class ProcessService
 
         return result;
     }
-    public string GetNextUserInCustomizedPath(int taskId, string bpChainId, string initialUserId, BPCustomizedApproval custApproval, string currentUserId, string appendUserId = "", string nextUser = "")
+    public string GetNextUserInCustomizedPath(string formid, string bpChainId, string initialUserId, BPCustomizedApproval custApproval, string currentUserId, string appendUserId = "", string nextUser = "")
     {
         if (custApproval == null) return nextUser;
 
@@ -608,7 +605,7 @@ public class ProcessService
         {
             // 排除人員(ex: "01110;00003")當中包含了目前NextUser取得的人.
             // 則再以GetFoodChainNextUser取下一個.
-            returnValue = GetFoodChainNextUser(taskId, bpChainId, custApproval.CoCode, initialUserId, nextUser, custApproval: custApproval);
+            returnValue = GetFoodChainNextUser(formid, bpChainId, custApproval.CoCode, initialUserId, nextUser, custApproval: custApproval);
         }
         #endregion
 
@@ -626,7 +623,7 @@ public class ProcessService
             }
             else if (currentUserId == custApproval.AppendUsers.Trim())
             {
-                returnValue = GetFoodChainNextUser(taskId, bpChainId, custApproval.CoCode, initialUserId, custApproval.AppendPreUser.Trim(), custApproval: custApproval);
+                returnValue = GetFoodChainNextUser(formid, bpChainId, custApproval.CoCode, initialUserId, custApproval.AppendPreUser.Trim(), custApproval: custApproval);
             }
         }
         #endregion
