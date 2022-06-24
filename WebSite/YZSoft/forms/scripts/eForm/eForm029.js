@@ -1,13 +1,7 @@
-﻿agent.on({
+﻿
+agent.on({
     ready: function () {
-        if (YZSoft.LoginUser.CoCode == "T") {
-            $("#divMoreAccounts").hide();
-            $("#defaultInstalSoftWare").hide();
-            $("#coCodeTInstalSoftWare").show();
-        }
-        else if (YZSoft.LoginUser.CoCode == "M") {
-            $("#divMoreAccounts").hide();
-        }
+        showCoCodeColumns();
     }
 });
 
@@ -63,18 +57,22 @@ function addUsager() {
             return;
         }
 
-        var usagerHtml = "<tr>";
-        usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
-        usagerHtml += "<td>" + usagerNo + "</td>";
-        usagerHtml += "<td>" + usagerName + "</td>";
-        usagerHtml += "</tr>";
-
-        $('#usagerTable > tbody:last-child').append(usagerHtml);
+        appendUsage(usagerNo, usagerName);
 
         $("#ccEmpList_txt_Value").val("");
         $("#ccEmpList_txt_Text").val("");
         $("#ccEmpList input").focus();
     }
+}
+
+function appendUsage(usagerNo, usagerName) {
+    var usagerHtml = "<tr>";
+    usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
+    usagerHtml += "<td>" + usagerNo + "</td>";
+    usagerHtml += "<td>" + usagerName + "</td>";
+    usagerHtml += "</tr>";
+
+    $('#usagerTable > tbody:last-child').append(usagerHtml);
 }
 
 function removeUsager(target)
@@ -85,7 +83,7 @@ function removeUsager(target)
 
 //切換系統名稱
 function changeSystemId() {
-    var systemId = $("#ddlSystemId select").val();
+    var systemId = $("#ddlSystemId").val();
 
     //系統名稱 - 資訊安全策略
     if (systemId == '007') {
@@ -94,7 +92,7 @@ function changeSystemId() {
 
         $(".is007").show();
 
-        $("#ddlApplyType select").val("");
+        $("#ddlApplyType").val("");
         $("#divApplyTypeContent").empty();
         $("#divApplyTypeRemark").empty();
     }
@@ -107,13 +105,11 @@ function changeSystemId() {
 
         showExpDateRow();
 
+        showCoCodeColumns();
+
         $("#divSelectCoSign").show();
         $("#divFormFileUpload").show();
         $("#divUsereFormHistory").show();
-    }
-
-    if (YZSoft.LoginUser.CoCode == "T" || YZSoft.LoginUser.CoCode == "M") {
-        $("#divMoreAccounts").hide();
     }
 }
 
@@ -147,7 +143,7 @@ function setExpDate(addMonth) {
 //切換申請類別
 function showApplyTypeContent() {
     var coCode = YZSoft.LoginUser.CoCode;
-    var applyType = $("#ddlApplyType select").val();
+    var applyType = $("#ddlApplyType").val();
 
     TOPCO.showLoading();
     $.ajax({
@@ -205,9 +201,28 @@ function showApplyTypeContent() {
     });
 }
 
+function showCoCodeColumns() {
+    if (YZSoft.LoginUser.CoCode == "T") {
+        $("#divMoreAccounts").hide();
+        $("#defaultInstalSoftWare").hide();
+        $("#coCodeTInstalSoftWare").show();
+    }
+    else if (YZSoft.LoginUser.CoCode == "M") {
+        $("#divMoreAccounts").hide();
+        $("#coCodeTInstalSoftWare").hide();
+    }
+    else {
+        $("#divMoreAccounts").show();
+        $("#defaultInstalSoftWare").show();
+        $("#coCodeTInstalSoftWare").hide();
+    }
+
+    appendUsage(YZSoft.LoginUser.Account, YZSoft.LoginUser.DisplayName);
+}
+
 //顯示使用期限欄位
 function showExpDateRow() {
-    var systemId = $("#ddlSystemId select").val();
+    var systemId = $("#ddlSystemId").val();
     var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
     var showExpDateTitleKey = $("#ddlSystemId").find("option:selected").attr("expdatetitlekey");
     var defaultmonth = parseInt($("#ddlSystemId").find("option:selected").attr("defaultexpmonths"), 10);
@@ -259,6 +274,123 @@ function showExpDateRow() {
                 $("#btnOneYear").hide();
         }
     }
+}
+
+TOPCO.doApprove = function () {//送件前事件
+    setValue();
+    return TOPCO.baseApprove();//把要處理的事情處理完後，最後再呼叫這個
+}
+
+TOPCO.doSaveDraft = function () {//暫存前事件
+    setValue();
+    return TOPCO.baseSaveDraft();//把要處理的事情處理完後，最後再呼叫這個
+}
+
+function checkApply() {
+    var msg = "";
+    var formData = TOPCO.getFormValue();
+    var systemId = formData["SystemId"];
+
+    if (systemId == '') {
+        alert('<%=string.Format(PageLangs.GetText("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.GetText("EForm029_SystemName", "系統名稱"))%>');
+        return false;
+    }
+
+    if (systemId == '007') {
+
+        if (formData["ApplyType"] == '') {
+            alert('<%=string.Format(PageLangs.GetText("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.GetText("EForm029_ApplyType", "申請類別"))%>');
+            return false;
+        }
+    }
+    else {
+
+        if (formData["MoreAccounts"] == '') {
+            alert('<%=string.Format(PageLangs.GetText("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.GetText("EForm029_MoreAccounts", "跨公司帳號"))%>');
+            return false;
+        }
+
+        if (formData["ExpStartDate"] != '' && formData["ExpEndDate"] != '') {
+            var expStartDate = new Date(formData["ExpStartDate"]);
+            var expEndDate = new Date(formData["ExpEndDate"]);
+
+            if (expStartDate > expEndDate) {
+                alert('<%=PageLangs.GetText("EForm029_ExpDate", "使用期限的開始日期不得大於結束日期")%>');
+                return false;
+            }
+
+            var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
+            var maxDate = expStartDate.setMonth(expStartDate.getMonth() + maxExpmonths + 1);
+            if (expEndDate > maxDate) {
+                msg = '<%=PageLangs.GetText("EForm029_OverMaxExpDate", "使用期限最長為{0}個月")%>';
+                alert(msg.replace("{0}", maxExpmonths));
+                return false;
+            }
+        }
+
+        if (formData["UsageUsers"] == '') {
+            alert('<%=string.Format(PageLangs.GetText("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.GetText("EForm029_UsageUsers", "使用人員名單"))%>');
+            return false;
+        }
+
+        if (formData["Reason"] == '') {
+            alert('<%=string.Format(PageLangs.GetText("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.GetText("EForm029_Reason", "簡述申請/取消的內容及理由"))%>');
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function setValue() {
+    var formId = "FRM029";
+    var systemId = $("#ddlSystemId").val();
+    var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
+
+    TOPCO.setFormValue(formId, 'SystemId', systemId);
+    TOPCO.setFormValue(formId, 'SystemName', $('#ddlSystemId').text());
+
+    if (systemId == "007") {
+        var applyType = $("#ddlApplyType").val();
+        TOPCO.setFormValue(formId, 'ApplyType', applyType);
+        TOPCO.setFormValue(formId, 'ApplyTypeName', $("#ddlApplyType").text());
+
+
+    }
+    else {
+
+        TOPCO.setFormValue(formId, 'UseYN', $("[name = 'rblUseYN']:checked").val());
+        TOPCO.setFormValue(formId, 'UserNo', $('#txtUserNo').val());
+
+        if (YZSoft.LoginUser.CoCode == "T") {
+            TOPCO.setFormValue(formId, 'InstalSoftWare', $("[name = 'coCodeTInstalSoftWare']:checked").val());
+        }
+        else {
+            TOPCO.setFormValue(formId, 'InstalSoftWare', $("[name = 'instalSoftWareOptions']:checked").val());
+        }
+
+        if (YZSoft.LoginUser.CoCode != "M" && YZSoft.LoginUser.CoCode != "T") {
+            TOPCO.setFormValue(formId, 'MoreAccounts', $("[name = 'moreAccounts']:checked").val());
+        }
+
+        TOPCO.setFormValue(formId, 'Reason', $('#txtReason').val());
+
+        var usagers = [];
+        $('#usagerTable tr td:eq(1)').each(function (this) {
+            usagers.push(this.val());
+        });
+
+        TOPCO.setFormValue(formId, 'UsageUsers', usagers.join(";"));
+
+        if (showExpDateType != "0") {
+
+        }
+    }
+
+    var userList = [];
+    userList.push({ CoCode: 'A', EmpNo: '04076', EmpNamec: 'AAA' });//屬性名稱要與資料表名稱一致
+    userList.push({ CoCode: 'A', EmpNo: '04077', EmpNamec: 'BBB' });
+    TOPCO.setFormValues('FRM029_D1', userList);//多筆範例
 }
 
 

@@ -64,7 +64,7 @@ public class eForm029 : YZServiceHandler
                 var noteTitleKey = dataTable.Rows[0]["NoteTitleKey"].ToString();
 
                 remark = string.IsNullOrEmpty(noteTitleKey) ? string.Empty : string.Format("<p class='p4-text'>{0}</p>",
-                    PageLangs.Get(noteTitleKey, "注意事項：填具本申請表執行放行作業前，請務必依據資訊安全作業確認或提供無資安病毒依據。")).Replace("\\", "\\\\").Replace("\'", "\"");;
+                    PageLangs.Get(noteTitleKey, "注意事項：填具本申請表執行放行作業前，請務必依據資訊安全作業確認或提供無資安病毒依據。")).Replace("\\", "\\\\").Replace("\'", "\""); ;
                 var jsonContent = dataTable.Rows[0]["content"].ToString().Replace("\\", "\\\\");
                 List<ApplyTypeContent> data = JsonConvert.DeserializeObject<List<ApplyTypeContent>>(jsonContent);
 
@@ -95,6 +95,10 @@ public class eForm029 : YZServiceHandler
                                     else
                                     {
                                         content += string.Format(outSideHtml, outSideCssClass, tabTimeStyleCss);
+                                        if (applyTypeContent.IsRequired())
+                                        {
+                                            content += "<span class='txt_red'>*</span>";
+                                        }
                                         content += PageLangs.Get(control.TitleKey, control.Text);
                                     }
 
@@ -123,12 +127,12 @@ public class eForm029 : YZServiceHandler
                                     bool isTextArea = control.Rows > 1;
                                     if (isTextArea)
                                     {
-                                        content += string.Format("<textarea type='text' name='{0}' rows='{1}' {2} {3}></textarea>",
+                                        content += string.Format("<textarea type='text' id='{0}' name='{0}' rows='{1}' {2} {3}></textarea>",
                                             control.KeyName, control.Rows, tabTimeStyleCss, disabledAttr);
                                     }
                                     else
                                     {
-                                        content += string.Format("<input type='text' name='{0}' style='width: 100%; {1}' {2} />", control.KeyName, tabTimeCss, disabledAttr);
+                                        content += string.Format("<input type='text' id='{0}' name='{0}' style='width: 100%; {1}' {2} />", control.KeyName, tabTimeCss, disabledAttr);
                                     }
 
                                     if (hasTip)
@@ -140,13 +144,13 @@ public class eForm029 : YZServiceHandler
                                     break;
                                 case "CalendarPicker":
                                     content += string.Format(outSideHtml, outSideCssClass, string.Empty);
-                                    content += string.Format("<input name='{0}' type='date' value='{1}' {2} {3} />",
+                                    content += string.Format("<input type='date' id='{0}' name='{0}' value='{1}' {2} {3} />",
                                         control.KeyName, DateTime.Now.Date.ToString("yyyy-MM-dd"), tabTimeStyleCss, disabledAttr);
                                     content += "</div>";
                                     break;
                                 case "CheckBox":
                                     content += string.Format(outSideHtml, outSideCssClass, string.Empty);
-                                    content += string.Format("<input name='{0}' type='checkbox' value='{0}' {1} {2}>{3}</input>",
+                                    content += string.Format("<input type='checkbox' name='{0}' value='{0}' {1} {2}>{3}</input>",
                                         control.KeyName, tabTimeStyleCss, disabledAttr, PageLangs.Get(control.TitleKey, control.Text));
                                     content += "</div>";
                                     break;
@@ -163,7 +167,7 @@ public class eForm029 : YZServiceHandler
                                     for (int j = 0; j < control.ListItem.Count; j++)
                                     {
                                         ApplyTypeContentListItem listItem = control.ListItem[j];
-                                        content += string.Format("<input name='{0}' type='radio' value='{1}' {2} {3}>{4}</input>",
+                                        content += string.Format("<input type='radio' name='{0}' value='{1}' {2} {3}>{4}</input>",
                                             control.KeyName, listItem.OptionValue, j == 0 ? tabTimeStyleCss : string.Format("style='margin-left: 9px;'"),
                                             disabledAttr, PageLangs.Get(listItem.TitleKey, listItem.OptionName));
                                     }
@@ -508,6 +512,19 @@ public class ApplyTypeContent
 {
     public int Row_Idx { get; set; }
     public List<ApplyTypeContentCell> Cell { get; set; }
+
+    public bool IsRequired()
+    {
+        foreach (ApplyTypeContentCell cell in Cell)
+        {
+            if (cell.IsHeader.Equals("N"))
+            {
+                return cell.IsRequired();
+            }
+        }
+
+        return false;
+    }
 }
 
 public class ApplyTypeContentCell
@@ -518,6 +535,16 @@ public class ApplyTypeContentCell
     public string ColSpan { get; set; }
     public List<ApplyTypeContentControl> Control { get; set; }
 
+
+    public bool IsRequired()
+    {
+        foreach (ApplyTypeContentControl control in Control)
+        {
+            return (!string.IsNullOrEmpty(control.Required) && control.Required.Equals("Y"));
+        }
+
+        return false;
+    }
 }
 
 public class ApplyTypeContentControl
