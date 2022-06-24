@@ -13,13 +13,12 @@ using Topco.Utility.Services;
 
 public class eForm094 : YZServiceHandler
 {
-
     private readonly IDbService _dbSrv;
     private readonly IEncryptService _encryptSrv;
     private readonly IConfigService _configSrv;
     private readonly IBPMClientService _bpmClientSrv;
     private readonly ILogService _logSrv;
-    private readonly ProcessService _procSrv;
+    private readonly FRM094Service _frmSrv;
 
     public eForm094()
     {
@@ -28,30 +27,48 @@ public class eForm094 : YZServiceHandler
         _configSrv = new ConfigService();
         _bpmClientSrv = new BPMClientService();
         _logSrv = new LogService();
-        _procSrv = new ProcessService();
+        _frmSrv = new FRM094Service(_dbSrv);
     }
 
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<FormData>();
+        var formData = yzReq.GetFromPostData<Form094Data>();
+        var result = new APP_EFORM_COMMON();
+        var bpStation = string.Empty;
 
-        if (string.IsNullOrEmpty(formData.APP_EFORM_COMMON.BPstation))
+        switch (formData.APP_EFORM_COMMON.BPstation)
         {
-            //流程判斷過程過程審略...
-
-            return new APP_EFORM_COMMON
-            {
-                BPstation = "A",
-                DestinationUser = "04077"
-            };
+            case "D":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationD(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "A":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationA(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "E":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationE(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "C":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationE(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "B":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationB(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "Finish":
+                result.BPstation = string.Empty;
+                result.DestinationUser = string.Empty;
+                break;
+            default:
+                result.DestinationUser = _frmSrv.GetNextUserFromApply(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
         }
 
-        return null;
+        return result;
     }
-}
-
-class FormData : BaseFormData
-{
-    public FRM094 FRM094 { get; set; }
 }
