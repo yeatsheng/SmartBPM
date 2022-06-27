@@ -11,6 +11,8 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform094/UcHint.ascx" TagPrefix="uc3" TagName="UcHint" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -20,84 +22,54 @@
 
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
 
+        //公告範圍
+        lblAnnounceRange.XDataBind = lblAnnounceRange.GetBPMBindingString(masterTable);
+        //申請類型
+        lblAnnounceRangeClass.XDataBind = lblAnnounceRangeClass.GetBPMBindingString(masterTable);
+        lblRoutineAnnounceDept.XDataBind = lblRoutineAnnounceDept.GetBPMBindingString(masterTable);
+
+        #region EIP公告
+        //公告部門
+        lblEIPAnnounceDept.XDataBind = lblEIPAnnounceDept.GetBPMBindingString(masterTable);
+        //公告類別
+        lblEIPAnnounceClass.XDataBind = lblEIPAnnounceClass.GetBPMBindingString(masterTable);
+        //公告公司別
+        hidEIPAnnounceCocodeList.XDataBind = hidEIPAnnounceCocodeList.GetBPMBindingString(masterTable);
+        hidEIPAnnounceCocodeList.HiddenExpress = string.Format("javascript('zoneInit',{0})", hidEIPAnnounceCocodeList.XDataBind);
+        ddlEIPAnnounceCocodes.DataSource = srv.GetEIPAnnounceCocode(LoginUser.CoCode);
+        ddlEIPAnnounceCocodes.DataBind();
+
+        //主旨
+        lblEIPAnnounceTopic.XDataBind = lblEIPAnnounceTopic.GetBPMBindingString(masterTable);
+
+        //內容
+        lblEIPAnnounceContent.XDataBind = lblEIPAnnounceContent.GetBPMBindingString(masterTable);
+
+        //網頁連結
+        lblEIPAnnounceLinkURL.XDataBind = lblEIPAnnounceLinkURL.GetBPMBindingString(masterTable);
+
+        //公告期限
+        hidEIPAnnounceDateS.XDataBind = hidEIPAnnounceDateS.GetBPMBindingString(masterTable);
+
+        hidEIPAnnounceDateE.XDataBind = hidEIPAnnounceDateE.GetBPMBindingString(masterTable);
+        hidEIPAnnounceDateE.HiddenExpress = string.Format("javascript('genDateLabel',{0})", hidEIPAnnounceDateE.XDataBind);
+        #endregion
+
+        #region Email公告
+        //公告公司別
+        hidEmailAnnounceCocodeList.XDataBind = hidEmailAnnounceCocodeList.GetBPMBindingString(masterTable);
+        hidEmailAnnounceCocodeList.HiddenExpress = string.Format("javascript('zoneInit',{0})", hidEmailAnnounceCocodeList.XDataBind);
+        //主旨
+        lblEmailAnnounceTopic.XDataBind = lblEmailAnnounceTopic.GetBPMBindingString(masterTable);
+        //內容
+        lblEmailAnnounceContent.XDataBind = lblEmailAnnounceContent.GetBPMBindingString(masterTable);
 
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
         {
-            #region 公告範圍
-            ddlAnnounceRangeValue.XDataBind = ddlAnnounceRangeValue.GetBPMBindingString(masterTable);
-            hidAnnounceRange.XDataBind = hidAnnounceRange.GetBPMBindingString(masterTable);
-
-            hidAnnounceRange.Express = string.Format("javascript('rangeValueChange',{0})", ddlAnnounceRangeValue.XDataBind);
-            hidAnnounceRange.HiddenExpress = string.Format("javascript('rangeValueChange',{0})", ddlAnnounceRangeValue.XDataBind);
-
-            ddlAnnounceRangeValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRange_01", "EIP 公告"), Value = "01" });
-            ddlAnnounceRangeValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRange_02", "Email 公告"), Value = "02" });
-            ddlAnnounceRangeValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRange_03", "兩者皆是"), Value = "03" });
-            #endregion
-
-            #region 申請類型
-            ddlAnnounceRangeClassValue.XDataBind = ddlAnnounceRangeClassValue.GetBPMBindingString(masterTable);
-            txtAnnounceRangeClass.XDataBind = txtAnnounceRangeClass.GetBPMBindingString(masterTable);
-
-            txtAnnounceRangeClass.Express = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
-            txtAnnounceRangeClass.HiddenExpress = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
-
-            ddlAnnounceRangeClassValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRangeClass_01", "例行性公告"), Value = "01", Selected = true });
-            ddlAnnounceRangeClassValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRangeClass_02", "簽呈類公告"), Value = "02" });
-            ddlAnnounceRangeClassValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRangeClass_03", "其他類公告"), Value = "03" });
-
-            atcRoutineAnnounceDeptno.XDataBindText = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDeptno");
-            atcRoutineAnnounceDeptno.XDataBindValue = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDept");
-
-            atcRoutineAnnounceDeptno.Columns.Add(new AutoCompleteColumn { BaseFieldName = "DeptName", Title = PageLangs.Get("eform094_RoutineAnnounceDept_DeptName", "部門名稱"), Width = 200 });
-            atcRoutineAnnounceDeptno.DataSource = srv.GetRoutineAnnounceDeptno(ee, LoginUser.CoCode);
-            atcRoutineAnnounceDeptno.DataBind();
-            #endregion
-
-            #region EIP公告
-            //公告部門
-            ddlEIPAnnounceDeptValue.XDataBind = ddlEIPAnnounceDeptValue.GetBPMBindingString(masterTable);
-            txtEIPAnnounceDept.XDataBind = txtEIPAnnounceDept.GetBPMBindingString(masterTable);
-
-            ddlEIPAnnounceDeptValue.DataSource = srv.GetEIPAnnounceDept(ee, LoginUser.CoCode);
-            ddlEIPAnnounceDeptValue.DataBind();
-            //公告類別
-            ddlEIPAnnounceClassValue.XDataBind = ddlEIPAnnounceClassValue.GetBPMBindingString(masterTable);
-            txtEIPAnnounceClass.XDataBind = txtEIPAnnounceClass.GetBPMBindingString(masterTable);
-
-            ddlEIPAnnounceClassValue.DataSource = srv.GetEIPAnnounceClass(ee, LoginUser.CoCode);
-            ddlEIPAnnounceClassValue.DataBind();
-
-            //公告公司別
-            libEIPAnnounceCocodeList.XDataBind = libEIPAnnounceCocodeList.GetBPMBindingString(masterTable);
-            libEIPAnnounceCocodes.DataSource = srv.GetEIPAnnounceCocode(LoginUser.CoCode);
-            libEIPAnnounceCocodes.DataBind();
-
-            //主旨
-            txtEIPAnnounceTopic.XDataBind = txtEIPAnnounceTopic.GetBPMBindingString(masterTable);
-
-            //內容
-            txtEIPAnnounceContent.XDataBind = txtEIPAnnounceContent.GetBPMBindingString(masterTable);
-
-            //網頁連結
-            txtEIPAnnounceLinkURL.XDataBind = txtEIPAnnounceLinkURL.GetBPMBindingString(masterTable);
-
-            //公告期限
-            dtpEIPAnnounceDateS.XDataBind = dtpEIPAnnounceDateS.GetBPMBindingString(masterTable);
-            dtpEIPAnnounceDateE.XDataBind = dtpEIPAnnounceDateE.GetBPMBindingString(masterTable);
-            #endregion
-
-            #region Email公告
-            //公告公司別
-            libEmailAnnounceCocodeList.XDataBind = libEmailAnnounceCocodeList.GetBPMBindingString(masterTable);
-            libEmailAnnounceCocodes.DataSource = srv.GetEmailAnnounceCocode(ee, LoginUser.CoCode);
-            libEmailAnnounceCocodes.DataBind();
-            //主旨
-            txtEmailAnnounceTopic.XDataBind = txtEmailAnnounceTopic.GetBPMBindingString(masterTable);
-            //內容
-            txtEmailAnnounceContent.XDataBind = txtEmailAnnounceContent.GetBPMBindingString(masterTable);
-            #endregion
+            ddlEmailAnnounceCocodeList.DataSource = srv.GetEmailAnnounceCocode(ee, LoginUser.CoCode);
+            ddlEmailAnnounceCocodeList.DataBind();
         }
+        #endregion
     }
 </script>
 <!DOCTYPE html>
@@ -123,176 +95,124 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
 
                     <div class="row mt-4">
                         <div class="col-2B"><%= PageLangs.Get("eform094_label_AnnounceType","申請性質") %></div>
                         <div class="col-10" style="background: #ddd;"></div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
                             <%= PageLangs.Get("eform094_label_AnnounceRange","公告範圍：") %>
                         </div>
                         <div class="col-2">
-                            <aspxform:XDropDownList ID="ddlAnnounceRangeValue" runat="server"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="hidAnnounceRange" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblAnnounceRange" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
+
                             <%= PageLangs.Get("eform094_label_AnnounceRangeClass","申請類型：") %>
                         </div>
-                        <div class="col-2">
-                            <aspxform:XDropDownList ID="ddlAnnounceRangeClassValue" runat="server"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="txtAnnounceRangeClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-4">
-                            <div id="divRoutineAnnounceDeptno">
-                                <cc1:AutoComplete ID="atcRoutineAnnounceDeptno" runat="server" ValueField="DeptNo" TextField="Deptname"></cc1:AutoComplete>
-                            </div>
+                        <div class="col-6">
+                            <aspxform:XLabel ID="lblAnnounceRangeClass" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblRoutineAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row mb-4" id="divMail">
+                    <div class="row mb-4" id="divMail" style="display: none;">
                         <div class="col-2B">
                             <%= PageLangs.Get("eform094_label_EmailAnnounce","Email 公告") %>
                         </div>
                         <div class="col-10" style="background: #ddd;"></div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
                             <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
                         </div>
-                        <div class="col-4">
-                            <aspxform:XListBox ID="libEmailAnnounceCocodes" runat="server" DataTextField="DisplayText" DataValueField="EmailID" SelectionMode="Multiple"></aspxform:XListBox>
-                        </div>
-                        <div class="col-2">
-                            <button type="button" class="btn btn-secondary" onclick="addCoCodes('libEmailAnnounceCocodes','libEmailAnnounceCocodeList');">--></button>
-                            <br />
-                            <br />
-                            <button type="button" class="btn btn-secondary" onclick="minusCoCodes('libEmailAnnounceCocodes','libEmailAnnounceCocodeList');"><--</button>
-                        </div>
-                        <div class="col-4">
-                            <aspxform:XListBox ID="libEmailAnnounceCocodeList" runat="server" DataTextField="DisplayText" DataValueField="EmailID" SelectionMode="Multiple"></aspxform:XListBox>
+                        <div class="col-10">
+                            <aspxform:XTextBox ID="hidEmailAnnounceCocodeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlEmailAnnounceCocodeList" runat="server" CssClass="d-none" DataTextField="DisplayText" DataValueField="EmailID"></aspxform:XDropDownList>
                         </div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
+
                             <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
                         </div>
                         <div class="col-10">
-                            <aspxform:XTextBox ID="txtEmailAnnounceTopic" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblEmailAnnounceTopic" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
+
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
                         </div>
                         <div class="col-10">
-                            <aspxform:XTextBox ID="txtEmailAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblEmailAnnounceContent" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row mb-4" id="divEIP">
+                    <div class="row mb-4" id="divEIP" style="display: none;">
                         <div class="col-2B"><%= PageLangs.Get("eform094_label_EIPAnnounce","EIP 公告") %></div>
                         <div class="col-10" style="background: #ddd;"></div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
                             <%= PageLangs.Get("eform094_label_AnnounceDeptValue","公告部門：") %>
                         </div>
                         <div class="col-4">
-                            <aspxform:XDropDownList ID="ddlEIPAnnounceDeptValue" runat="server" DataTextField="NoticeDept" DataValueField="CateId"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="txtEIPAnnounceDept" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblEIPAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
+
                             <%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別：") %>
                         </div>
                         <div class="col-4">
-                            <aspxform:XDropDownList ID="ddlEIPAnnounceClassValue" runat="server" DataTextField="ClassName" DataValueField="ClassNameVaue"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="txtEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XLabel>
                         </div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
+
                             <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
                         </div>
-                        <div class="col-4">
-                            <aspxform:XListBox ID="libEIPAnnounceCocodes" runat="server" DataTextField="COABBV" DataValueField="COCODE" SelectionMode="Multiple"></aspxform:XListBox>
-                        </div>
-                        <div class="col-2">
-                            <button type="button" class="btn btn-secondary" onclick="addCoCodes('libEIPAnnounceCocodes','libEIPAnnounceCocodeList');">--></button>
-                            <br />
-                            <br />
-                            <button type="button" class="btn btn-secondary" onclick="minusCoCodes('libEIPAnnounceCocodes','libEIPAnnounceCocodeList');"><--</button>
-                        </div>
-                        <div class="col-4">
-                            <aspxform:XListBox ID="libEIPAnnounceCocodeList" runat="server" DataTextField="COABBV" DataValueField="COCODE" SelectionMode="Multiple"></aspxform:XListBox>
-                        </div>
-                        <div class="col-2Bs"></div>
                         <div class="col-10">
-                            <p class="p4-text">
-                                <%= PageLangs.Get("eform094_label_AnnounceCocodeListHint","【Email公告不適用此公告公司別】") %>
-                            </p>
+                            <aspxform:XTextBox ID="hidEIPAnnounceCocodeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlEIPAnnounceCocodes" runat="server" DataTextField="COABBV" DataValueField="COCODE" CssClass="d-none"></aspxform:XDropDownList>
                         </div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
+
                             <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
                         </div>
                         <div class="col-10">
-                            <aspxform:XTextBox ID="txtEIPAnnounceTopic" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblEIPAnnounceTopic" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
+
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
                         </div>
                         <div class="col-10">
-                            <aspxform:XTextBox ID="txtEIPAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblEIPAnnounceContent" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2Bs">
                             <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結：") %>
                         </div>
                         <div class="col-10">
-                            <aspxform:XTextBox ID="txtEIPAnnounceLinkURL" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblEIPAnnounceLinkURL" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2Bs">
-                            <span class="txt_red">*</span>
                             <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限：") %>
                         </div>
                         <div class="col-10">
-                            <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateS" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <div class="symbol">&nbsp;~&nbsp;</div>
-                            <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XTextBox ID="hidEIPAnnounceDateS" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEIPAnnounceDateE" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
 
                     <h2></h2>
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" />
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" />
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" />
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
+                    <uc3:uceFormComment ID="uceFormComment" runat="server" />
+                    <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
 
                     <uc3:UcHint runat="server" ID="UcHint" />
-
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
                 </div>
             </section>
             <footer>
-                footer
             </footer>
             <div>
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
-    <script type="text/javascript">
-        validateMsg = {
-            ddlAnnounceRangeValue: '<%= PageLangs.Get("eform094_validate_AnnounceRange","請選擇公告範圍") %>',
-            ddlAnnounceRangeClassValue: '<%= PageLangs.Get("eform094_validate_AnnounceRangeClass","請選擇申請類型") %>',
-            atcRoutineAnnounceDeptno: '<%= PageLangs.Get("eform094_validate_RoutineAnnounceDeptno","請選擇例行性公告部門") %>',
-            libEmailAnnounceCocodeList: '<%= PageLangs.Get("eform094_validate_EmailAnnounceCocode","請選擇Email公告公司別") %>',
-            txtEmailAnnounceTopic: '<%= PageLangs.Get("eform094_validate_EmailAnnounceTopic","請輸入Email主旨") %>',
-            txtEmailAnnounceContent: '<%= PageLangs.Get("eform094_validate_EmailAnnounceContent","請輸入Email內容") %>',
-            ddlEIPAnnounceDeptValue: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDept","請選擇公告部門") %>',
-            ddlEIPAnnounceClassValue: '<%= PageLangs.Get("eform094_validate_EIPAnnounceClass","請選擇公告類別") %>',
-            libEIPAnnounceCocodeList: '<%= PageLangs.Get("eform094_validate_EIPAnnounceCocode","請選擇EIP公告公司別") %>',
-            txtEIPAnnounceTopic: '<%= PageLangs.Get("eform094_validate_EIPAnnounceTopic","請輸入EIP主旨") %>',
-            txtEIPAnnounceContent: '<%= PageLangs.Get("eform094_validate_EIPAnnounceContent","請輸入EIP內容") %>',
-            dtpEIPAnnounceDate: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDate","請選擇EIP公告期限") %>',
-            dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
-        };
-    </script>
 </body>
 </html>

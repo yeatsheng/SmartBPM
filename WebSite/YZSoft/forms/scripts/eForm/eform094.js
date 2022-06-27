@@ -44,6 +44,9 @@
         TOPCO.setFormValue('FRM094', 'EIPAnnounceCocodeList', $cocodeOptions.map((_, e) => e.value).get().join(','));
         $cocodeOptions.prop("selected", true);
 
+        TOPCO.setFormValue('FRM094', 'EIPAnnounceDept', $('#ddlEIPAnnounceDeptValue select option:selected').text());
+        TOPCO.setFormValue('FRM094', 'EIPAnnounceClass', $('#ddlEIPAnnounceClassValue select option:selected').text());
+
         if (frm094['EIPAnnounceDeptValue'] == '') {
             msg += (validateMsg['ddlEIPAnnounceDeptValue'] + '\n');
             result = false;
@@ -107,7 +110,7 @@ function rangeValueChange(val, e, target) {
 
     $divMail.hide();
     $divEIP.hide();
-
+   
     switch (val) {
         case "01":
             $divEIP.show();
@@ -167,4 +170,31 @@ function minusCoCodes(leftCtl, rightCtl) {
     })
 
     $selectedOptions.remove();
+}
+
+function zoneInit(val, stru, el) {
+    if (val == '') return true;
+
+    var $select = $(el).next();
+    var cos = [];
+
+    val.split(',').forEach(function (v) {
+        var text = $select.find('option[value="' + v + '"]').text();
+        if (text == "") return;
+        cos.push(text);
+    })
+
+    $select.parent().append(cos.join(','));
+    $(el).parent().parent().show();
+
+    return true;
+}
+
+function genDateLabel(val, stre, el) {
+    var sDate = $('#hidEIPAnnounceDateS input').val().substring(0, 10).replace(/-/g, '/');
+    var eDate = $('#hidEIPAnnounceDateE input').val().substring(0, 10).replace(/-/g, '/');
+
+    $(el).parent().append(sDate + '~' + eDate);
+
+    return true;
 }

@@ -37,17 +37,17 @@
 
             #region 申請類型
             ddlAnnounceRangeClassValue.XDataBind = ddlAnnounceRangeClassValue.GetBPMBindingString(masterTable);
-            txtAnnounceRangeClass.XDataBind = txtAnnounceRangeClass.GetBPMBindingString(masterTable);
+            hidAnnounceRangeClass.XDataBind = hidAnnounceRangeClass.GetBPMBindingString(masterTable);
 
-            txtAnnounceRangeClass.Express = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
-            txtAnnounceRangeClass.HiddenExpress = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
+            hidAnnounceRangeClass.Express = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
+            hidAnnounceRangeClass.HiddenExpress = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
 
             ddlAnnounceRangeClassValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRangeClass_01", "例行性公告"), Value = "01", Selected = true });
             ddlAnnounceRangeClassValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRangeClass_02", "簽呈類公告"), Value = "02" });
             ddlAnnounceRangeClassValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRangeClass_03", "其他類公告"), Value = "03" });
 
-            atcRoutineAnnounceDeptno.XDataBindText = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDeptno");
-            atcRoutineAnnounceDeptno.XDataBindValue = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDept");
+            atcRoutineAnnounceDeptno.XDataBindText = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDept");
+            atcRoutineAnnounceDeptno.XDataBindValue = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDeptno");
 
             atcRoutineAnnounceDeptno.Columns.Add(new AutoCompleteColumn { BaseFieldName = "DeptName", Title = PageLangs.Get("eform094_RoutineAnnounceDept_DeptName", "部門名稱"), Width = 200 });
             atcRoutineAnnounceDeptno.DataSource = srv.GetRoutineAnnounceDeptno(ee, LoginUser.CoCode);
@@ -57,13 +57,13 @@
             #region EIP公告
             //公告部門
             ddlEIPAnnounceDeptValue.XDataBind = ddlEIPAnnounceDeptValue.GetBPMBindingString(masterTable);
-            txtEIPAnnounceDept.XDataBind = txtEIPAnnounceDept.GetBPMBindingString(masterTable);
+            hidEIPAnnounceDept.XDataBind = hidEIPAnnounceDept.GetBPMBindingString(masterTable);
 
             ddlEIPAnnounceDeptValue.DataSource = srv.GetEIPAnnounceDept(ee, LoginUser.CoCode);
             ddlEIPAnnounceDeptValue.DataBind();
             //公告類別
             ddlEIPAnnounceClassValue.XDataBind = ddlEIPAnnounceClassValue.GetBPMBindingString(masterTable);
-            txtEIPAnnounceClass.XDataBind = txtEIPAnnounceClass.GetBPMBindingString(masterTable);
+            hidEIPAnnounceClass.XDataBind = hidEIPAnnounceClass.GetBPMBindingString(masterTable);
 
             ddlEIPAnnounceClassValue.DataSource = srv.GetEIPAnnounceClass(ee, LoginUser.CoCode);
             ddlEIPAnnounceClassValue.DataBind();
@@ -142,7 +142,7 @@
                         </div>
                         <div class="col-2">
                             <aspxform:XDropDownList ID="ddlAnnounceRangeClassValue" runat="server"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="txtAnnounceRangeClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidAnnounceRangeClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-4">
                             <div id="divRoutineAnnounceDeptno">
@@ -195,7 +195,7 @@
                         </div>
                         <div class="col-4">
                             <aspxform:XDropDownList ID="ddlEIPAnnounceDeptValue" runat="server" DataTextField="NoticeDept" DataValueField="CateId"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="txtEIPAnnounceDept" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEIPAnnounceDept" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2Bs">
                             <span class="txt_red">*</span>
@@ -203,7 +203,7 @@
                         </div>
                         <div class="col-4">
                             <aspxform:XDropDownList ID="ddlEIPAnnounceClassValue" runat="server" DataTextField="ClassName" DataValueField="ClassNameVaue"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="txtEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2Bs">
                             <span class="txt_red">*</span>
@@ -270,7 +270,6 @@
                 </div>
             </section>
             <footer>
-                footer
             </footer>
             <div>
             </div>
@@ -298,7 +297,7 @@
 
             TOPCO.FnBeforeDraft = function (data) {
                 TOPCO.tempData = data;
-
+               
                 if (!validation(data)) {
                     return false;
                 }
