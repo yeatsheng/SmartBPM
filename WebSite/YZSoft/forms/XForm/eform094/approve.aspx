@@ -1,48 +1,91 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
 
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform094/UcHint.ascx" TagPrefix="uc3" TagName="UcHint" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
+
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        var BindDB = "BPMFORMDBConnString";
-        var BindTable = "FRM213";
-        var srv = new FRM213Service(_dbSrv);
+        var masterTable = "FRM094";
+        var srv = new FRM094Service(_dbSrv);
 
-        uceFormHeader.FormName = PageLangs.Get("eform213_FormName", "DBA 密碼變更申請單");
-        chkTargetDB.XDataBind = chkTargetDB.GetBPMBindingString(BindDB, BindTable);
-        txtDBUserID.XDataBind = txtDBUserID.GetBPMBindingString(BindDB, BindTable);
-        dtpValidityDateS.XDataBind = dtpValidityDateS.GetBPMBindingString(BindDB, BindTable);
-        dtpValidityDateE.XDataBind = dtpValidityDateE.GetBPMBindingString(BindDB, BindTable);
-        lblComment.XDataBind = lblComment.GetBPMBindingString(BindDB, BindTable);
+        uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
 
-        chkTargetDB.DataSource = srv.GetTargetDB();
-        chkTargetDB.DataBind();
+        //公告範圍
+        lblAnnounceRange.XDataBind = lblAnnounceRange.GetBPMBindingString(masterTable);
+        //申請類型
+        lblAnnounceRangeClass.XDataBind = lblAnnounceRangeClass.GetBPMBindingString(masterTable);
+        lblRoutineAnnounceDept.XDataBind = lblRoutineAnnounceDept.GetBPMBindingString(masterTable);
 
-        ucSelectCoSign.TitleName = PageLangs.Get("eform213_CoSign", "知會人員");
+        #region EIP公告
+        //公告部門
+        lblEIPAnnounceDept.XDataBind = lblEIPAnnounceDept.GetBPMBindingString(masterTable);
+        //公告類別
+        lblEIPAnnounceClass.XDataBind = lblEIPAnnounceClass.GetBPMBindingString(masterTable);
+        //公告公司別
+        hidEIPAnnounceCocodeList.XDataBind = hidEIPAnnounceCocodeList.GetBPMBindingString(masterTable);
+        hidEIPAnnounceCocodeList.HiddenExpress = string.Format("javascript('zoneInit',{0})", hidEIPAnnounceCocodeList.XDataBind);
+        ddlEIPAnnounceCocodes.DataSource = srv.GetEIPAnnounceCocode(LoginUser.CoCode);
+        ddlEIPAnnounceCocodes.DataBind();
+
+        //主旨
+        lblEIPAnnounceTopic.XDataBind = lblEIPAnnounceTopic.GetBPMBindingString(masterTable);
+
+        //內容
+        lblEIPAnnounceContent.XDataBind = lblEIPAnnounceContent.GetBPMBindingString(masterTable);
+
+        //網頁連結
+        lblEIPAnnounceLinkURL.XDataBind = lblEIPAnnounceLinkURL.GetBPMBindingString(masterTable);
+
+        //公告期限
+        hidEIPAnnounceDateS.XDataBind = hidEIPAnnounceDateS.GetBPMBindingString(masterTable);
+
+        hidEIPAnnounceDateE.XDataBind = hidEIPAnnounceDateE.GetBPMBindingString(masterTable);
+        hidEIPAnnounceDateE.HiddenExpress = string.Format("javascript('genDateLabel',{0})", hidEIPAnnounceDateE.XDataBind);
+        #endregion
+
+        #region Email公告
+        //公告公司別
+        hidEmailAnnounceCocodeList.XDataBind = hidEmailAnnounceCocodeList.GetBPMBindingString(masterTable);
+        hidEmailAnnounceCocodeList.HiddenExpress = string.Format("javascript('zoneInit',{0})", hidEmailAnnounceCocodeList.XDataBind);
+        //主旨
+        lblEmailAnnounceTopic.XDataBind = lblEmailAnnounceTopic.GetBPMBindingString(masterTable);
+        //內容
+        lblEmailAnnounceContent.XDataBind = lblEmailAnnounceContent.GetBPMBindingString(masterTable);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
+        {
+            ddlEmailAnnounceCocodeList.DataSource = srv.GetEmailAnnounceCocode(ee, LoginUser.CoCode);
+            ddlEmailAnnounceCocodeList.DataBind();
+        }
+        #endregion
     }
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title>DBA 密碼變更申請單</title>
+    <title></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="stylesheet" href="../../style/eForm/style.css?20220524001">
+    <link rel="stylesheet" href="../../style/eForm/style.css?20220608001">
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../style/eForm/all.css">
+
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20220503001"></script>
+    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform094.js?20220624001"></script>
 </head>
 <body>
     <form runat="server">
@@ -52,99 +95,124 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+
+                    <div class="row mt-4">
+                        <div class="col-2B"><%= PageLangs.Get("eform094_label_AnnounceType","申請性質") %></div>
+                        <div class="col-10" style="background: #ddd;"></div>
+                        <div class="col-2Bs">
+                            <%= PageLangs.Get("eform094_label_AnnounceRange","公告範圍：") %>
+                        </div>
+                        <div class="col-2">
+                            <aspxform:XLabel ID="lblAnnounceRange" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2Bs">
+
+                            <%= PageLangs.Get("eform094_label_AnnounceRangeClass","申請類型：") %>
+                        </div>
+                        <div class="col-6">
+                            <aspxform:XLabel ID="lblAnnounceRangeClass" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblRoutineAnnounceDept" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row mb-4" id="divMail" style="display: none;">
+                        <div class="col-2B">
+                            <%= PageLangs.Get("eform094_label_EmailAnnounce","Email 公告") %>
+                        </div>
+                        <div class="col-10" style="background: #ddd;"></div>
+                        <div class="col-2Bs">
+                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XTextBox ID="hidEmailAnnounceCocodeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlEmailAnnounceCocodeList" runat="server" CssClass="d-none" DataTextField="DisplayText" DataValueField="EmailID"></aspxform:XDropDownList>
+                        </div>
+                        <div class="col-2Bs">
+
+                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblEmailAnnounceTopic" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2Bs">
+
+                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblEmailAnnounceContent" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row mb-4" id="divEIP" style="display: none;">
+                        <div class="col-2B"><%= PageLangs.Get("eform094_label_EIPAnnounce","EIP 公告") %></div>
+                        <div class="col-10" style="background: #ddd;"></div>
+                        <div class="col-2Bs">
+                            <%= PageLangs.Get("eform094_label_AnnounceDeptValue","公告部門：") %>
+                        </div>
+                        <div class="col-4">
+                            <aspxform:XLabel ID="lblEIPAnnounceDept" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2Bs">
+
+                            <%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別：") %>
+                        </div>
+                        <div class="col-4">
+                            <aspxform:XLabel ID="lblEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2Bs">
+
+                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XTextBox ID="hidEIPAnnounceCocodeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlEIPAnnounceCocodes" runat="server" DataTextField="COABBV" DataValueField="COCODE" CssClass="d-none"></aspxform:XDropDownList>
+                        </div>
+                        <div class="col-2Bs">
+
+                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblEIPAnnounceTopic" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2Bs">
+
+                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblEIPAnnounceContent" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2Bs">
+                            <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結：") %>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblEIPAnnounceLinkURL" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2Bs">
+                            <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限：") %>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XTextBox ID="hidEIPAnnounceDateS" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEIPAnnounceDateE" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
 
                     <h2></h2>
-                    <div class="row">
-                        <div class="col-2B">
-                            <%=PageLangs.Get("eform213_TargetDB", "變更DB")%>
-                        </div>
-                        <div class="col-10">
-                            <aspxform:XCheckBoxList ID="chkTargetDB" runat="server" DataTextField="txt" DataValueField="val"></aspxform:XCheckBoxList>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-2B">
-                            <%=PageLangs.Get("eform213_DBUserID", "DBA帳號")%>
-                        </div>
-                        <div class="col-10">
-                            <aspxform:XTextBox ID="txtDBUserID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="20"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-2B">
-                            <%=PageLangs.Get("eform213_ValidityDate", "密碼有效期限")%>
-                        </div>
-                        <div class="col-10">
-                            <aspxform:XDateTimePicker ID="dtpValidityDateS" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <div class="symbol">&nbsp;~&nbsp;</div>
-                            <aspxform:XDateTimePicker ID="dtpValidityDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <button class="btn btn-secondary" id="btnPWD" type="button" onclick="getPWD();" style="display: none;"><%=PageLangs.Get("eform213_GetPWD", "取得密碼")%></button>
-                            <input type="text" value="" id="txtTmpPWD" style="color:white;border:0px;z-index:-1;">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-2B">
-                            <%=PageLangs.Get("eform213_Comment", "變更原因")%>
-                        </div>
-                        <div class="col-10">
-                            <aspxform:XLabel ID="lblComment" runat="server"></aspxform:XLabel>
-                        </div>
-                    </div>
-                    <h2></h2>
-
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory1" runat="server" ReadOnly="true" />
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
                     <uc3:uceFormComment ID="uceFormComment" runat="server" />
-
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
+
+                    <uc3:UcHint runat="server" ID="UcHint" />
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
                 </div>
             </section>
             <footer>
-                footer
             </footer>
             <div>
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
-    <script type="text/javascript">
-        TOPCO.FnsReady.push(function () {
-            agent.FormTablesByName["FRM213"].Rows[0].IsApproved == true && YZSoft.LoginUser.Account == agent.FormTablesByName["APP_EFORM_COMMON"].Rows[0].SUser ? $('#btnPWD').show() : $('#btnPWD').remove();
-        });
-
-        function getPWD() {
-            var taskId = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID;
-            TOPCO.showLoading();
-            $.ajax({
-                type: 'Get',
-                url: '../../Handlers/eForm213.ashx?method=GetPWD&taskId=' + taskId,
-                success: function (result) {
-                    var data = JSON.parse(result);
-                    if (data.success != true) {
-                        TOPCO.showLoading(false);
-                        alert(data.msg);
-                        return;
-                    }
-
-                    var copyText = document.getElementById("txtTmpPWD");
-                    copyText.value = data.pwd;
-                    copyText.select();
-                    copyText.setSelectionRange(0, 99999); 
-                    navigator.clipboard.writeText(copyText.value);
-                    TOPCO.showLoading(false);
-
-                    alert('<%=PageLangs.Get("eform213_CopyPWD", "密碼已經複製到剪貼簿")%>');
-                },
-                error: function (jqXHR, textStatus, errorThrown) {
-                    TOPCO.showLoading(false);
-                    alert(queryFormError);
-                }
-            });
-        }
-    </script>
 </body>
 </html>

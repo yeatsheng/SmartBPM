@@ -37,17 +37,17 @@
 
             #region 申請類型
             ddlAnnounceRangeClassValue.XDataBind = ddlAnnounceRangeClassValue.GetBPMBindingString(masterTable);
-            txtAnnounceRangeClass.XDataBind = txtAnnounceRangeClass.GetBPMBindingString(masterTable);
+            hidAnnounceRangeClass.XDataBind = hidAnnounceRangeClass.GetBPMBindingString(masterTable);
 
-            txtAnnounceRangeClass.Express = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
-            txtAnnounceRangeClass.HiddenExpress = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
+            hidAnnounceRangeClass.Express = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
+            hidAnnounceRangeClass.HiddenExpress = string.Format("javascript('rangeClassValueChange',{0})", ddlAnnounceRangeClassValue.XDataBind);
 
             ddlAnnounceRangeClassValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRangeClass_01", "例行性公告"), Value = "01", Selected = true });
             ddlAnnounceRangeClassValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRangeClass_02", "簽呈類公告"), Value = "02" });
             ddlAnnounceRangeClassValue.Items.Add(new ListItem { Text = PageLangs.Get("eform094_AnnounceRangeClass_03", "其他類公告"), Value = "03" });
 
-            atcRoutineAnnounceDeptno.XDataBindText = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDeptno");
-            atcRoutineAnnounceDeptno.XDataBindValue = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDept");
+            atcRoutineAnnounceDeptno.XDataBindText = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDept");
+            atcRoutineAnnounceDeptno.XDataBindValue = atcRoutineAnnounceDeptno.GetBPMBindingString(tableName: masterTable, colName: "RoutineAnnounceDeptno");
 
             atcRoutineAnnounceDeptno.Columns.Add(new AutoCompleteColumn { BaseFieldName = "DeptName", Title = PageLangs.Get("eform094_RoutineAnnounceDept_DeptName", "部門名稱"), Width = 200 });
             atcRoutineAnnounceDeptno.DataSource = srv.GetRoutineAnnounceDeptno(ee, LoginUser.CoCode);
@@ -57,13 +57,13 @@
             #region EIP公告
             //公告部門
             ddlEIPAnnounceDeptValue.XDataBind = ddlEIPAnnounceDeptValue.GetBPMBindingString(masterTable);
-            txtEIPAnnounceDept.XDataBind = txtEIPAnnounceDept.GetBPMBindingString(masterTable);
+            hidEIPAnnounceDept.XDataBind = hidEIPAnnounceDept.GetBPMBindingString(masterTable);
 
             ddlEIPAnnounceDeptValue.DataSource = srv.GetEIPAnnounceDept(ee, LoginUser.CoCode);
             ddlEIPAnnounceDeptValue.DataBind();
             //公告類別
             ddlEIPAnnounceClassValue.XDataBind = ddlEIPAnnounceClassValue.GetBPMBindingString(masterTable);
-            txtEIPAnnounceClass.XDataBind = txtEIPAnnounceClass.GetBPMBindingString(masterTable);
+            hidEIPAnnounceClass.XDataBind = hidEIPAnnounceClass.GetBPMBindingString(masterTable);
 
             ddlEIPAnnounceClassValue.DataSource = srv.GetEIPAnnounceClass(ee, LoginUser.CoCode);
             ddlEIPAnnounceClassValue.DataBind();
@@ -113,7 +113,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform094.js?20220627001"></script>
 </head>
 <body>
     <form runat="server">
@@ -142,7 +142,7 @@
                         </div>
                         <div class="col-2">
                             <aspxform:XDropDownList ID="ddlAnnounceRangeClassValue" runat="server"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="txtAnnounceRangeClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidAnnounceRangeClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-4">
                             <div id="divRoutineAnnounceDeptno">
@@ -195,7 +195,7 @@
                         </div>
                         <div class="col-4">
                             <aspxform:XDropDownList ID="ddlEIPAnnounceDeptValue" runat="server" DataTextField="NoticeDept" DataValueField="CateId"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="txtEIPAnnounceDept" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEIPAnnounceDept" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2Bs">
                             <span class="txt_red">*</span>
@@ -203,7 +203,7 @@
                         </div>
                         <div class="col-4">
                             <aspxform:XDropDownList ID="ddlEIPAnnounceClassValue" runat="server" DataTextField="ClassName" DataValueField="ClassNameVaue"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="txtEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2Bs">
                             <span class="txt_red">*</span>
@@ -270,7 +270,6 @@
                 </div>
             </section>
             <footer>
-                footer
             </footer>
             <div>
             </div>
@@ -278,21 +277,74 @@
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
-        validateMsg = {
-            ddlAnnounceRangeValue: '<%= PageLangs.Get("eform094_validate_AnnounceRange","請選擇公告範圍") %>',
-            ddlAnnounceRangeClassValue: '<%= PageLangs.Get("eform094_validate_AnnounceRangeClass","請選擇申請類型") %>',
-            atcRoutineAnnounceDeptno: '<%= PageLangs.Get("eform094_validate_RoutineAnnounceDeptno","請選擇例行性公告部門") %>',
-            libEmailAnnounceCocodeList: '<%= PageLangs.Get("eform094_validate_EmailAnnounceCocode","請選擇Email公告公司別") %>',
-            txtEmailAnnounceTopic: '<%= PageLangs.Get("eform094_validate_EmailAnnounceTopic","請輸入Email主旨") %>',
-            txtEmailAnnounceContent: '<%= PageLangs.Get("eform094_validate_EmailAnnounceContent","請輸入Email內容") %>',
-            ddlEIPAnnounceDeptValue: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDept","請選擇公告部門") %>',
-            ddlEIPAnnounceClassValue: '<%= PageLangs.Get("eform094_validate_EIPAnnounceClass","請選擇公告類別") %>',
-            libEIPAnnounceCocodeList: '<%= PageLangs.Get("eform094_validate_EIPAnnounceCocode","請選擇EIP公告公司別") %>',
-            txtEIPAnnounceTopic: '<%= PageLangs.Get("eform094_validate_EIPAnnounceTopic","請輸入EIP主旨") %>',
-            txtEIPAnnounceContent: '<%= PageLangs.Get("eform094_validate_EIPAnnounceContent","請輸入EIP內容") %>',
-            dtpEIPAnnounceDate: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDate","請選擇EIP公告期限") %>',
-            dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
-        };
+        $(document).ready(function () {
+
+            validateMsg = {
+                ddlAnnounceRangeValue: '<%= PageLangs.Get("eform094_validate_AnnounceRange","請選擇公告範圍") %>',
+                ddlAnnounceRangeClassValue: '<%= PageLangs.Get("eform094_validate_AnnounceRangeClass","請選擇申請類型") %>',
+                atcRoutineAnnounceDeptno: '<%= PageLangs.Get("eform094_validate_RoutineAnnounceDeptno","請選擇例行性公告部門") %>',
+                libEmailAnnounceCocodeList: '<%= PageLangs.Get("eform094_validate_EmailAnnounceCocode","請選擇Email公告公司別") %>',
+                txtEmailAnnounceTopic: '<%= PageLangs.Get("eform094_validate_EmailAnnounceTopic","請輸入Email主旨") %>',
+                txtEmailAnnounceContent: '<%= PageLangs.Get("eform094_validate_EmailAnnounceContent","請輸入Email內容") %>',
+                ddlEIPAnnounceDeptValue: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDept","請選擇公告部門") %>',
+                ddlEIPAnnounceClassValue: '<%= PageLangs.Get("eform094_validate_EIPAnnounceClass","請選擇公告類別") %>',
+                libEIPAnnounceCocodeList: '<%= PageLangs.Get("eform094_validate_EIPAnnounceCocode","請選擇EIP公告公司別") %>',
+                txtEIPAnnounceTopic: '<%= PageLangs.Get("eform094_validate_EIPAnnounceTopic","請輸入EIP主旨") %>',
+                txtEIPAnnounceContent: '<%= PageLangs.Get("eform094_validate_EIPAnnounceContent","請輸入EIP內容") %>',
+                dtpEIPAnnounceDate: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDate","請選擇EIP公告期限") %>',
+                dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
+            };
+
+            TOPCO.FnBeforeDraft = function (data) {
+                TOPCO.tempData = data;
+               
+                if (!validation(data)) {
+                    return false;
+                }
+                return true;
+            }
+
+            TOPCO.FnBeforeSubmit = function (data) {
+
+                TOPCO.tempData = data;
+
+                if (!validation(data)) return false;
+
+                TOPCO.showLoading();
+                $.ajax({
+                    type: 'Post',
+                    url: '../../Handlers/eForm094.ashx?method=DoTransaction',
+                    async: false,
+                    data: JSON.stringify(data['FormData']),
+                    success: function (result) {
+
+                        try {
+                            var data = JSON.parse(result);
+
+                            //將要寫入的資料補充進去
+                            TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
+                            TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
+
+                        } catch (e) {
+                            return false;
+                        }
+
+                        TOPCO.showLoading(false);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        TOPCO.showLoading(false);
+                        return false;
+                    }
+                });
+
+                return true;
+            }
+
+            TOPCO.FnsReady.push(function () {
+                setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
+                setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
+            });
+        });
     </script>
 </body>
 </html>
