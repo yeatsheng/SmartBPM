@@ -2,7 +2,7 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 <div class="row" id="divComment" runat="server">
-    <div class="col-2 ">
+    <div class="col-2B">
         <%= PageLangs.Get("EForm_Comment","意見") %>
     </div>
     <div class="col-10">
