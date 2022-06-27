@@ -393,5 +393,23 @@ public class FRM094Service
 
         return result;
     }
+    /// <summary>
+    /// 取得排除部門的選項資料
+    /// </summary>
+    /// <returns></returns>
+    public DataTable GetExcludeDeptData()
+    {
+        var sql = @"
+            select m1.cocode,m1.coabbv,m2.deptno,m2.deptabbv
+            from dcd001$master m1
+            inner join dcd002$master m2 on m1.cocode = m2.cocode 
+            where m1.eip_active = 'Y' and m2.status = '1' and m2.pdeptno is not null
+            order by m2.cocode,m2.deptno
+        ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
     #endregion
 }

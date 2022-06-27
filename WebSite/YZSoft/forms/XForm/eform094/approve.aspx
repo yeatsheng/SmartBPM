@@ -115,7 +115,7 @@
                             <aspxform:XLabel ID="lblRoutineAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row mb-4" id="divMail" style="display: none;">
+                    <div class="row" id="divMail" style="display: none;">
                         <div class="col-2B">
                             <%= PageLangs.Get("eform094_label_EmailAnnounce","Email 公告") %>
                         </div>
@@ -142,7 +142,7 @@
                             <aspxform:XLabel ID="lblEmailAnnounceContent" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row mb-4" id="divEIP" style="display: none;">
+                    <div class="row" id="divEIP" style="display: none;">
                         <div class="col-2B"><%= PageLangs.Get("eform094_label_EIPAnnounce","EIP 公告") %></div>
                         <div class="col-10" style="background: #ddd;"></div>
                         <div class="col-2Bs">
@@ -195,7 +195,7 @@
                         </div>
                     </div>
 
-                    <h2></h2>
+                    <h2 class="mt-4"></h2>
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />

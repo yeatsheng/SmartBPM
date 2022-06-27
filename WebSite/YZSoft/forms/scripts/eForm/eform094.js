@@ -110,7 +110,7 @@ function rangeValueChange(val, e, target) {
 
     $divMail.hide();
     $divEIP.hide();
-   
+
     switch (val) {
         case "01":
             $divEIP.show();
@@ -176,15 +176,17 @@ function zoneInit(val, stru, el) {
     if (val == '') return true;
 
     var $select = $(el).next();
-    var cos = [];
+    var html = '<ul class="pl-0 text-start">'
 
     val.split(',').forEach(function (v) {
         var text = $select.find('option[value="' + v + '"]').text();
         if (text == "") return;
-        cos.push(text);
+        html += ('<li>' + text + '</li>');
     })
 
-    $select.parent().append(cos.join(','));
+    html += '</ul>';
+
+    $select.parent().append(html);
     $(el).parent().parent().show();
 
     return true;
@@ -197,4 +199,30 @@ function genDateLabel(val, stre, el) {
     $(el).parent().append(sDate + '~' + eDate);
 
     return true;
+}
+
+function tempExcludeDept(e, row, val) {
+    tempExcludeDeptRow = row;
+}
+
+function excludeDeptChange() {
+    if (tempExcludeDeptRow === undefined) return;
+
+    var cocode = tempExcludeDeptRow['COCODE'];
+    var coabbv = tempExcludeDeptRow['COABBV'];
+    var deptno = tempExcludeDeptRow['DEPTNO'];
+    var deptabbv = tempExcludeDeptRow['DEPTABBV'];
+
+    var grid = agent.findGridFromTableName('', 'FRM094_D1');
+    var index = grid.Blocks.length - 1;
+
+    grid.appendBlock(0);
+    index++;
+
+    grid.Blocks[index].Eles[1].setValue(cocode);
+    grid.Blocks[index].Eles[2].setValue(coabbv);
+    grid.Blocks[index].Eles[3].setValue(deptno);
+    grid.Blocks[index].Eles[4].setValue(deptabbv);
+
+    $('#atcExcludeDept').find('input').val('');
 }
