@@ -3,7 +3,7 @@
 $(document).ready(function () {
     showCoCodeColumns();
 
-    initializeControls();
+    loadTempData();
 
     TOPCO.FnsReady.push(function () {
     });
@@ -80,19 +80,44 @@ $(document).ready(function () {
     }
 });
 
-function initializeControls() {
-    //var data = TOPCO.tempData;
-    //debugger;
-    //var systemId = data["FromData"][formId]["SystemId"];
+function loadTempData() {
+    var data = JSON.parse($("#hfTempData").val());
+    if (data.FormData.FRM029 == null)
+        return;
 
-    //$("#ddlSystemId").val(systemId);
+    debugger;
+    $("input[name = rblUseYN][value=" + data.FormData.FRM029.UseYN + "]").prop('checked', true);
 
-    //if (systemId == "007") {
+    $("#ddlSystemId").val(data.FormData.FRM029.SystemId);
 
-    //}
-    //else {
+    if (data.FormData.FRM029.SystemId == "007") {
 
-    //}
+    }
+    else {
+        changeSystemId();
+
+        $("#txtUserNo").val(data.FormData.FRM029.UserNo);
+        if (data.FormData.APP_EFORM_COMMON.Cocode == "T") {
+            $("input[name = coCodeTInstalSoftWare][value=" + data.FormData.FRM029.InstalSoftWare + "]").prop('checked', true);
+        }
+        else {
+            $("input[name = instalSoftWareOptions][value=" + data.FormData.FRM029.InstalSoftWare + "]").prop('checked', true);
+        }
+        $("input[name = moreAccounts][value=" + data.FormData.FRM029.MoreAccounts + "]").prop('checked', true);
+        $("#cpExpStartDate").val(data.FormData.FRM029.ExpStartDate.replaceAll("/", "-"));
+        $("#cpExpEndDate").val(data.FormData.FRM029.ExpEndDate.replaceAll("/", "-"));
+
+        var usagers = data.FormData.FRM029.UsageUsers.split(";");
+        if (usagers.length != 0) {
+
+            $("#usagerTable tbody").empty();
+
+            $(usagers).each(function () {
+                appendUsage(this, "");
+            });
+        }
+        $("#txtReason").val(data.FormData.FRM029.Reason);
+    }
 }
 
 //系統負責單位選取後動作

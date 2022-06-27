@@ -1,0 +1,88 @@
+/// <summary>
+/// 應用系統使用申請表
+/// </summary>
+public class FRM029
+{
+    /// <summary>
+    /// 系統名稱代碼
+    /// </summary>
+    public string SystemId { get; set; }
+    /// <summary>
+    /// 系統名稱
+    /// </summary>
+    public string SystemName { get; set; }
+    /// <summary>
+    /// 申請或取消，0 – 申請；1 – 取消
+    /// </summary>
+    public string UseYN { get; set; }
+    /// <summary>
+    /// 使用者代號
+    /// </summary>
+    public string UserNo { get; set; }
+    /// <summary>
+    /// 安裝新軟體，
+    /// Needless – 不需要；TaipeiERP – 台北ERP；TaipeiEIS – 台北EIS；otherERP – 非台北ERP；otherEIS –非台北EIS
+    /// </summary>
+    public string InstalSoftWare { get; set; }
+    /// <summary>
+    /// 跨公司帳號，NO – 不需要；YES – 需要
+    /// </summary>
+    public string MoreAccounts { get; set; }
+    /// <summary>
+    /// 簡述申請/取消內容及理由
+    /// </summary>
+    public string Reason { get; set; }
+    /// <summary>
+    /// 接案人工號，工號以分號間隔開，ex:02042;xxxx
+    /// </summary>
+    public string ReceiveEmpNo { get; set; }
+    /// <summary>
+    /// 申請類別，0 – 防毒白名單申請；1 – 伺服器異動終止申請
+    /// </summary>
+    public string ApplyType { get; set; }
+    /// <summary>
+    /// 申請類別名稱
+    /// </summary>
+    public string ApplyTypeName { get; set; }
+    /// <summary>
+    /// 申請類別的內容
+    /// </summary>
+    public string Content { get; set; }
+    /// <summary>
+    /// 申請類別內容的值
+    /// </summary>
+    public string ContentValue { get; set; }
+    /// <summary>
+    /// 附加表單狀態，Y – 顯示；N – 隱藏
+    /// </summary>
+    public string AttackListVisible { get; set; }
+    /// <summary>
+    /// 會簽人員狀態，Y – 顯示；N – 隱藏
+    /// </summary>
+    public string CoSignUserVisible { get; set; }
+    /// <summary>
+    /// 附加檔案狀態，Y – 顯示；N – 隱藏
+    /// </summary>
+    public string FileUploadVisible { get; set; }
+    /// <summary>
+    /// 表單的註解多語化代碼
+    /// </summary>
+    public string NoteTitleKey { get; set; }
+    /// <summary>
+    /// 使用期限開始日期
+    /// </summary>
+    public System.DateTime? ExpStartDate { get; set; }
+    /// <summary>
+    /// 使用期限結束日期
+    /// </summary>
+    public System.DateTime? ExpEndDate { get; set; }
+    /// <summary>
+    /// 使用人員，工號以分號間隔開，ex:02042;xxxx
+    /// </summary>
+    public string UsageUsers { get; set; }
+    /// <summary>
+    /// 接案人設定的使用人員，
+    /// ID與工號組合，資料格式為ex: ID甲:empnoA,empnoB,empnoC;ID乙:empnoB,empnoC;
+    /// </summary>
+    public string SetupUsageUsers { get; set; }
+}

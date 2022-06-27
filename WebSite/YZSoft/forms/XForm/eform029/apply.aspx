@@ -13,9 +13,6 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        var formData = GetDraftFormData<BaseFormData>();//我是範例，自行依照需求傳入相對強型別格式
-        var jsonFormData = JsonDraftFormData;//我是範例，取得json格式的暫存資料
-
         var srv = new FRM029Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_029", "應用系統使用申請表");
 
@@ -42,6 +39,11 @@
 
         ccEmpList.DataSource = srv.GetUsagerData(LoginUser.CoCode);
         ccEmpList.DataBind();
+
+        if (Request["did"] != null)
+        {
+            hfTempData.Value = JsonDraftFormData;
+        }
 
         // 多國語處理
         InitializeLang();
@@ -324,6 +326,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hfTempData" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
