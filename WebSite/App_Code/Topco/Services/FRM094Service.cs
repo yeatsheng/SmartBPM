@@ -30,7 +30,7 @@ public class FRM094Service
         var nextUser = string.Empty;
         var station = string.Empty;
 
-        nextUser = GetNextUserInStationD(formData, LoginUser, out station);
+        nextUser = GetNextUserInStationD(formData, LoginUser.UserID, out station);
 
         #region D-會簽人員
         if (!string.IsNullOrEmpty(nextUser))
@@ -40,12 +40,12 @@ public class FRM094Service
         }
         #endregion
 
-        nextUser = GetNextUserInStationA(formData, LoginUser, out station);
+        nextUser = GetNextUserInStationA(formData, LoginUser.UserID, out station);
 
         #region E-行政長
         if (string.IsNullOrEmpty(nextUser))
         {
-            nextUser = GetNextUserInStationE(formData, LoginUser, out station);
+            nextUser = GetNextUserInStationE(formData, LoginUser.UserID, out station);
             bpStation = station;
             return nextUser;
         }
@@ -66,7 +66,7 @@ public class FRM094Service
     public string GetNextUserFromStationD(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
     {
         var station = string.Empty;
-        var nextUser = GetNextUserInStationD(formData, LoginUser, out station);
+        var nextUser = GetNextUserInStationD(formData, LoginUser.UserID, out station);
 
         #region D-會簽人員
         if (!string.IsNullOrEmpty(nextUser))
@@ -76,12 +76,12 @@ public class FRM094Service
         }
         #endregion
 
-        nextUser = GetNextUserInStationA(formData, LoginUser, out station);
+        nextUser = GetNextUserInStationA(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
 
         #region E-行政長
         if (string.IsNullOrEmpty(nextUser))
         {
-            nextUser = GetNextUserInStationE(formData, LoginUser, out station);
+            nextUser = GetNextUserInStationE(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
             bpStation = station;
             return nextUser;
         }
@@ -102,12 +102,12 @@ public class FRM094Service
     public string GetNextUserFromStationA(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
     {
         var station = string.Empty;
-        var nextUser = GetNextUserInStationA(formData, LoginUser, out station);
+        var nextUser = GetNextUserInStationA(formData, LoginUser.UserID, out station);
 
         #region E-行政長
         if (string.IsNullOrEmpty(nextUser))
         {
-            nextUser = GetNextUserInStationE(formData, LoginUser, out station);
+            nextUser = GetNextUserInStationE(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
             bpStation = station;
             return nextUser;
         }
@@ -128,20 +128,20 @@ public class FRM094Service
     public string GetNextUserFromStationE(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
     {
         var station = string.Empty;
-        var nextUser = GetNextUserInStationC(formData, LoginUser, out station);
+        var nextUser = GetNextUserInStationC(formData, LoginUser.UserID, out station);
 
         #region B-公告管理人
         if (string.IsNullOrEmpty(nextUser))
         {
-            nextUser = GetNextUserInStationB(formData, LoginUser, out station);
+            nextUser = GetNextUserInStationB(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
             bpStation = station;
             return nextUser;
-        } 
+        }
         #endregion
 
         #region C-高階主管
         bpStation = station;
-        return nextUser; 
+        return nextUser;
         #endregion
     }
     /// <summary>
@@ -163,9 +163,9 @@ public class FRM094Service
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns>
-    private string GetNextUserInStationD(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationD(Form094Data formData, string currentUserId, out string bpStation)
     {
-        var nextUser = _procSrv.GetBPCoSignNextUser(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.ApplyEmpNo, LoginUser.UserID);
+        var nextUser = _procSrv.GetBPCoSignNextUser(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
 
         if (string.IsNullOrEmpty(nextUser))
         {
@@ -183,7 +183,7 @@ public class FRM094Service
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns>    
-    private string GetNextUserInStationA(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationA(Form094Data formData, string currentUserId, out string bpStation)
     {
         var bpChainId = "supers-3";
         var gotoCList = new List<string>
@@ -196,7 +196,7 @@ public class FRM094Service
         if (formData.APP_EFORM_COMMON.Cocode != "M"
             && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
 
-        var nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, LoginUser.UserID);
+        var nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
 
         if (string.IsNullOrEmpty(nextUser) || gotoCList.Any(x => x == nextUser))
         {
@@ -214,7 +214,7 @@ public class FRM094Service
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationE(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationE(Form094Data formData, string currentUserId, out string bpStation)
     {
         bpStation = "E";
         return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Bulletin_Admin");
@@ -226,7 +226,7 @@ public class FRM094Service
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationC(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationC(Form094Data formData, string currentUserId, out string bpStation)
     {
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
         var isCross = false;
@@ -254,7 +254,7 @@ public class FRM094Service
         }
 
 
-        var nextUser = signUsers.SkipWhile(x => x != LoginUser.UserID).Skip(1).FirstOrDefault();
+        var nextUser = signUsers.SkipWhile(x => x != currentUserId).Skip(1).FirstOrDefault();
 
         if (string.IsNullOrEmpty(nextUser))
         {
@@ -272,7 +272,7 @@ public class FRM094Service
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationB(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationB(Form094Data formData, string currentUserId, out string bpStation)
     {
         var nextUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Bulletin");
 
