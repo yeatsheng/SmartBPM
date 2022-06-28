@@ -107,6 +107,7 @@
         atcExcludeDept.DataSource = srv.GetExcludeDeptData();
         atcExcludeDept.DataBind();
 
+        tableD1.SetGridAttr(d1Table);
         lblExcludeCoCode.XDataBind = lblExcludeCoCode.GetBPMBindingString(d1Table);
         lblExcludeCo.XDataBind = lblExcludeCo.GetBPMBindingString(d1Table);
         lblExcludeDeptNo.XDataBind = lblExcludeDeptNo.GetBPMBindingString(d1Table);
@@ -283,7 +284,7 @@
                                     <button type="button" onclick="excludeDeptChange();"><%= PageLangs.Get("eform094_label_Add","加入") %></button>
                                 </div>
                                 <div class="col-12">
-                                    <table xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM094_D1" dynamicarea="1,1" class="w-100">
+                                    <table id="tableD1" runat="server" class="w-100">
                                         <tbody>
                                             <tr>
                                                 <th style="background: #f6f6f6;">#</th>
@@ -359,9 +360,6 @@
                 dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
             };
 
-            var rows = agent.FormTablesByName['FRM094_D1'].Rows;
-            if (rows.length === 0) agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
-
             TOPCO.FnBeforeDraft = function (data) {
                 TOPCO.tempData = data;
 
@@ -408,6 +406,10 @@
             }
 
             TOPCO.FnsReady.push(function () {
+
+                var rows = agent.FormTablesByName['FRM094_D1'].Rows;
+                if (rows.length === 0) agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
+
                 setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
                 setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
             });

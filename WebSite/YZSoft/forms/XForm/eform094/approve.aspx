@@ -18,6 +18,7 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM094";
+        var d1Table = "FRM094_D1";
         var srv = new FRM094Service(_dbSrv);
 
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
@@ -70,6 +71,12 @@
             ddlEmailAnnounceCocodeList.DataBind();
         }
         #endregion
+
+        tableD1.SetGridAttr(d1Table);
+        lblExcludeCoCode.XDataBind = lblExcludeCoCode.GetBPMBindingString(d1Table);
+        lblExcludeCo.XDataBind = lblExcludeCo.GetBPMBindingString(d1Table);
+        lblExcludeDeptNo.XDataBind = lblExcludeDeptNo.GetBPMBindingString(d1Table);
+        lblExcludeDept.XDataBind = lblExcludeDept.GetBPMBindingString(d1Table);
     }
 </script>
 <!DOCTYPE html>
@@ -194,8 +201,46 @@
                             <aspxform:XTextBox ID="hidEIPAnnounceDateE" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
+                    <div class="row mb-4">
+                        <div class="col-2Bs">
+                            <%= PageLangs.Get("eform094_label_ExcludeDept","排除部門") %>
+                        </div>
+                        <div class="col-10">
+                            <div class="row w-100">
+                                <div class="col-12">
+                                    <table id="tableD1" runat="server" class="w-100">
+                                        <tbody>
+                                            <tr>
+                                                <th style="background: #f6f6f6;">#</th>
+                                                <th style="background: #f6f6f6;"><%= PageLangs.Get("eform094_ExcludeCoCode", "公司代號") %></th>
+                                                <th style="background: #f6f6f6;"><%= PageLangs.Get("eform094_ExcludeCo", "公司名稱") %></th>
+                                                <th style="background: #f6f6f6;"><%= PageLangs.Get("eform094_ExcludeDeptNo", "部門代號") %></th>
+                                                <th style="background: #f6f6f6;"><%= PageLangs.Get("eform094_ExcludeDept", "部門名稱") %></th>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
+                                                </td>
+                                                <td>
+                                                    <aspxform:XLabel ID="lblExcludeCoCode" runat="server"></aspxform:XLabel>
+                                                </td>
+                                                <td>
+                                                    <aspxform:XLabel ID="lblExcludeCo" runat="server"></aspxform:XLabel>
+                                                </td>
+                                                <td>
+                                                    <aspxform:XLabel ID="lblExcludeDeptNo" runat="server"></aspxform:XLabel>
+                                                </td>
+                                                <td>
+                                                    <aspxform:XLabel ID="lblExcludeDept" runat="server"></aspxform:XLabel>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                    <h2 class="mt-4"></h2>
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
