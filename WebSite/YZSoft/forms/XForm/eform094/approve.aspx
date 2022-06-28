@@ -259,5 +259,42 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            TOPCO.FnBeforeSubmit = function (data) {
+
+                TOPCO.tempData = data;
+
+                TOPCO.showLoading();
+                $.ajax({
+                    type: 'Post',
+                    url: '../../Handlers/eForm094.ashx?method=DoTransaction',
+                    async: false,
+                    data: JSON.stringify(data['FormData']),
+                    success: function (result) {
+
+                        try {
+                            var data = JSON.parse(result);
+                           
+                            //將要寫入的資料補充進去
+                            TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
+                            TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
+
+                        } catch (e) {
+                            return false;
+                        }
+
+                        TOPCO.showLoading(false);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        TOPCO.showLoading(false);
+                        return false;
+                    }
+                });
+
+                return true;
+            }
+        });
+    </script>
 </body>
 </html>
