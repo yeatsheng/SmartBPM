@@ -29,8 +29,8 @@
 	    public string NewJobType { get; set; }
 	    public string NewJobTypeName { get; set; }
 	    public string ProcessHis { get; set; }
-	    public bool? IsPayrollChanged { get; set; }
-	    public bool? IsLongTermOversea { get; set; }
-	    public bool? IsReportToChairman { get; set; }
+        public bool? IsPayrollChanged { get; set; }
+        public bool? IsLongTermOversea { get; set; }
+        public bool? IsReportToChairman { get; set; }
 }
 

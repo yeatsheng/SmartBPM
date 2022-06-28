@@ -225,11 +225,11 @@ function atcSelectEmpOnChange(e, row, text) {
             $('#atcOutDeptno input[type=hidden]').val(data.deptno);
             $('#atcOutDeptno input[type=text]').val(data.deptabbv);
             $('#lblOriDuty').text(data.duty);
-            $('#lblOriDClass').text(data.dclassname);
+            $('#lblOutDClass').text(data.dclassname);
             $('#hidOriLeader').val(data.leader);
             $('#lblOriLeader').text(data.leadername);
             $('#lblOriJobType').text(data.jobtypename);
-            $('#hidOriDClss').val(data.dclass);
+            $('#hidOutDClass').val(data.dclass);
             $('#ddlDClass select').val(data.dclass);
             $('#hidOriJobType').val(data.jobtype);
             $('#ddlJobType select').val(data.jobtype);
@@ -268,3 +268,4 @@ function atcInDeptnoOnChange(e, row, text) {
         }
     });
 }
+
