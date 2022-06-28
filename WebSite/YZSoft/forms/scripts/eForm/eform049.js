@@ -59,33 +59,34 @@
     }
 });
 function setValue() {
-    TOPCO.setFormValue('FRM049', 'ChangeEmpCocode', $('#atcSelectCocode input[type=hidden]').val());
-    TOPCO.setFormValue('FRM049', 'ChangeEmpno', $('#atcSelectEmp input[type=hidden]').val());
-    TOPCO.setFormValue('FRM049', 'ChangeEmpName', $('#atcSelectEmp input[type=text]').val());
+    TOPCO.setFormValue('FRM049', 'ChangeEmpCocode', $('#atcChangeEmpCocode input[type=hidden]').val());
+    TOPCO.setFormValue('FRM049', 'ChangeEmpCocodeName', $('#atcChangeEmpCocode input[type=text]').val());
+    TOPCO.setFormValue('FRM049', 'ChangeEmpno', $('#atcChangeEmpno input[type=hidden]').val());
+    TOPCO.setFormValue('FRM049', 'ChangeEmpName', $('#atcChangeEmpno input[type=text]').val());
     TOPCO.setFormValue('FRM049', 'ChangeReason', $('#txtChangeReason textarea').val());
     TOPCO.setFormValue('FRM049', 'EffectDate', $('#dtpEffectDate input').val());
     TOPCO.setFormValue('FRM049', 'OutCocode', $('#atcOutCocode input[type=hidden]').val());
     TOPCO.setFormValue('FRM049', 'OutCocodeName', $('#atcOutCocode input[type=text]').val());
     TOPCO.setFormValue('FRM049', 'OutDeptno', $('#atcOutDeptno input[type=hidden]').val());
     TOPCO.setFormValue('FRM049', 'OutDeptName', $('#atcOutDeptno input[type=text]').val());
-    TOPCO.setFormValue('FRM049', 'OutLeaderEmpno', $('#hidOriLeader').val());
-    TOPCO.setFormValue('FRM049', 'OutLeaderEmpName', $('#lblOriLeader').text());
-    TOPCO.setFormValue('FRM049', 'OutDutyScript', $('#lblOriDuty').text());
-    TOPCO.setFormValue('FRM049', 'OutDClass', $('#hidOriDClss').val());
-    TOPCO.setFormValue('FRM049', 'OutJobType', $('#hidOriJobType').val());
-    TOPCO.setFormValue('FRM049', 'OutJobTypeName', $('#lblOriJobType').text());
-    TOPCO.setFormValue('FRM049', 'NewCocode', $('#atcInCocode input[type=hidden]').val());
-    TOPCO.setFormValue('FRM049', 'NewCocodeName', $('#atcInCocode input[type=text]').val());
-    TOPCO.setFormValue('FRM049', 'NewDeptno', $('#atcInDeptno input[type=hidden]').val());
-    TOPCO.setFormValue('FRM049', 'NewDeptName', $('#atcInDeptno input[type=text]').val());
-    TOPCO.setFormValue('FRM049', 'NewLeaderEmpno', $('#atcNewLeader input[type=hidden]').val());
-    TOPCO.setFormValue('FRM049', 'NewLeaderEmpName', $('#atcNewLeader input[type=text]').val());
-    TOPCO.setFormValue('FRM049', 'NewDutyScript', $('#ddlDuty select').val());
-    TOPCO.setFormValue('FRM049', 'NewDClass', $('#ddlDClass select').val());
-    TOPCO.setFormValue('FRM049', 'NewJobType', $('#ddlJobType select').val());
-    TOPCO.setFormValue('FRM049', 'NewJobTypeName', $('#ddlJobType select :selected').text());
+    TOPCO.setFormValue('FRM049', 'OutLeaderEmpno', $('#hidOutLeaderEmpno').val());
+    TOPCO.setFormValue('FRM049', 'OutLeaderEmpName', $('#lblOutLeaderEmpno').text());
+    TOPCO.setFormValue('FRM049', 'OutDutyScript', $('#lblOutDutyScript').text());
+    TOPCO.setFormValue('FRM049', 'OutDClass', $('#hidOutDClass').val());
+    TOPCO.setFormValue('FRM049', 'OutJobType', $('#hidOutJobType').val());
+    TOPCO.setFormValue('FRM049', 'OutJobTypeName', $('#lblOutJobType').text());
+    TOPCO.setFormValue('FRM049', 'NewCocode', $('#atcNewCocode input[type=hidden]').val());
+    TOPCO.setFormValue('FRM049', 'NewCocodeName', $('#atcNewCocode input[type=text]').val());
+    TOPCO.setFormValue('FRM049', 'NewDeptno', $('#atcNewDeptno input[type=hidden]').val());
+    TOPCO.setFormValue('FRM049', 'NewDeptName', $('#atcNewDeptno input[type=text]').val());
+    TOPCO.setFormValue('FRM049', 'NewLeaderEmpno', $('#atcNewLeaderEmpno input[type=hidden]').val());
+    TOPCO.setFormValue('FRM049', 'NewLeaderEmpName', $('#atcNewLeaderEmpno input[type=text]').val());
+    TOPCO.setFormValue('FRM049', 'NewDutyScript', $('#ddlNewDutyScript select').val());
+    TOPCO.setFormValue('FRM049', 'NewDClass', $('#ddlNewDClass select').val());
+    TOPCO.setFormValue('FRM049', 'NewJobType', $('#ddlNewJobType select').val());
+    TOPCO.setFormValue('FRM049', 'NewJobTypeName', $('#ddlNewJobType select :selected').text());
     TOPCO.setFormValue('FRM049', 'IsPayrollChanged', $("input:radio[name='rblIsPayrollChanged']:checked").val());
-    TOPCO.setFormValue('FRM049', 'IsLongTermOversea', $("input:radio[name='rblIsLongOversea']:checked").val());
+    TOPCO.setFormValue('FRM049', 'IsLongTermOversea', $("input:radio[name='rblIsLongTermOversea']:checked").val());
     TOPCO.setFormValue('FRM049', 'IsReportToChairman', $("input:radio[name='rblIsReportToChairman']:checked").val());
 }
 
@@ -224,15 +225,15 @@ function atcSelectEmpOnChange(e, row, text) {
             $('#atcOutCocode input[type=text]').val(data.coabbv);
             $('#atcOutDeptno input[type=hidden]').val(data.deptno);
             $('#atcOutDeptno input[type=text]').val(data.deptabbv);
-            $('#lblOriDuty').text(data.duty);
+            $('#lblOutDutyScript').text(data.duty);
             $('#lblOutDClass').text(data.dclassname);
-            $('#hidOriLeader').val(data.leader);
-            $('#lblOriLeader').text(data.leadername);
-            $('#lblOriJobType').text(data.jobtypename);
+            $('#hidOutLeaderEmpno').val(data.leader);
+            $('#lblOutLeaderEmpno').text(data.leadername);
+            $('#lblOutJobType').text(data.jobtypename);
             $('#hidOutDClass').val(data.dclass);
-            $('#ddlDClass select').val(data.dclass);
-            $('#hidOriJobType').val(data.jobtype);
-            $('#ddlJobType select').val(data.jobtype);
+            $('#ddlNewDClass select').val(data.dclass);
+            $('#hidOutJobType').val(data.jobtype);
+            $('#ddlNewJobType select').val(data.jobtype);
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -258,8 +259,8 @@ function atcInDeptnoOnChange(e, row, text) {
                 TOPCO.showLoading(false);
                 return;
             }
-            $('#atcNewLeader input[type=hidden]').val(data.leader);
-            $('#atcNewLeader input[type=text]').val(data.leadername);
+            $('#atcNewLeaderEmpno input[type=hidden]').val(data.leader);
+            $('#atcNewLeaderEmpno input[type=text]').val(data.leadername);
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {

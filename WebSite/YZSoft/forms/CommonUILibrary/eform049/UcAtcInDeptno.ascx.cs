@@ -27,7 +27,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform049_UcAtcInDeptno : Syste
 
     private void initControlData()
     {
-        atcInDeptno.DataSource = _srv.GetDeptnoDataTable(CoCode);
-        atcInDeptno.DataBind();
+        atcNewDeptno.DataSource = _srv.GetDeptnoDataTable(CoCode);
+        atcNewDeptno.DataBind();
     }
 }

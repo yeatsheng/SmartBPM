@@ -27,7 +27,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform049_UcAtcSelectEmp : Syst
 
     private void initControlData()
     {
-        atcSelectEmp.DataSource = _srv.BindEmployee(CoCode);
-        atcSelectEmp.DataBind();
+        atcChangeEmpno.DataSource = _srv.BindEmployee(CoCode);
+        atcChangeEmpno.DataBind();
     }
 }

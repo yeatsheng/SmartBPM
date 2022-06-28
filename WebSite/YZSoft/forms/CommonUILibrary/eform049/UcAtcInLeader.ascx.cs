@@ -27,7 +27,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform049_UcAtcInLeader : Syste
 
     private void initControlData()
     {
-        atcNewLeader.DataSource = _srv.GetLeaderDataTable(CoCode);
-        atcNewLeader.DataBind();
+        atcNewLeaderEmpno.DataSource = _srv.GetLeaderDataTable(CoCode);
+        atcNewLeaderEmpno.DataBind();
     }
 }
