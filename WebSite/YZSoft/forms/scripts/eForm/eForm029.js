@@ -84,7 +84,8 @@ $(document).ready(function () {
 
 //載入暫存資料
 function loadTempData() {
-    var data = JSON.parse($("#hfTempData").val());
+    var tempData = $("#hfTempData").val();
+    var data = JSON.parse(tempData);
     if (data.FormData.FRM029 == null)
         return;
 
@@ -93,18 +94,13 @@ function loadTempData() {
 
     $("#ddlSystemId").val(data.FormData.FRM029.SystemId);
 
+    //007: 資訊安全策略
     if (data.FormData.FRM029.SystemId == "007") {
         changeSystemId();
 
         $("#ddlApplyType").val(data.FormData.FRM029.ApplyType);
 
-        showApplyTypeContent();
-
-        var contentValue = JSON.parse(data.FormData.FRM029.ContentValue);
-
-        $(contentValue).each(function () {
-            $("#" + this.KeyName + "").val(this.Value);
-        });
+        loadApplyTypeContent(tempData);
     }
     else {
         changeSystemId();
@@ -336,6 +332,33 @@ function setExpDate(addMonth) {
     $("#cpExpEndDate").val(formattedDate);
 }
 
+function loadApplyTypeContent(tempData) {
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm029.ashx?method=LoadApplyTypeContent&draftFormData=' + tempData,
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+            if (data.success != true) {
+                TOPCO.showLoading(false);
+                alert(data.msg);
+                return;
+            }
+            else {
+                setApplyTypeColumns(data);
+
+                TOPCO.showLoading(false);
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+}
+
 //切換申請類別
 function showApplyTypeContent() {
     var coCode = YZSoft.LoginUser.CoCode;
@@ -353,39 +376,7 @@ function showApplyTypeContent() {
                 return;
             }
             else {
-                $("#divApplyTypeContent").html(data.content);
-                $("#divApplyTypeRemark").html(data.remark);
-
-                if (data.coSignuservisible == "Y") {
-                    $("#divSelectCoSign").show();
-                }
-                else {
-                    $("#divSelectCoSign").hide();
-                }
-
-                if (data.fileuploadvisible == "Y") {
-                    $("#divFormFileUpload").show();
-                }
-                else {
-                    $("#divFormFileUpload").hide();
-                }
-
-                if (data.attacklistvisible == "Y") {
-                    $("#divUsereFormHistory").show();
-                }
-                else {
-                    $("#divUsereFormHistory").hide();
-                }
-
-                $("input[name='HasScan']").click(function () {
-                    if ($(this).val() == "2") {
-                        $("input[name='ScanResult']").attr('disabled', false);
-                    }
-                    else {
-                        $("input[name='ScanResult']").prop('checked', false);
-                        $("input[name='ScanResult']").attr('disabled', true);
-                    }
-                });
+                setApplyTypeColumns(data);
 
                 TOPCO.showLoading(false);
             }
@@ -393,6 +384,42 @@ function showApplyTypeContent() {
         error: function (jqXHR, textStatus, errorThrown) {
             TOPCO.showLoading(false);
             alert(queryFormError);
+        }
+    });
+}
+
+function setApplyTypeColumns(data) {
+    $("#divApplyTypeContent").html(data.content);
+    $("#divApplyTypeRemark").html(data.remark);
+
+    if (data.coSignuservisible == "Y") {
+        $("#divSelectCoSign").show();
+    }
+    else {
+        $("#divSelectCoSign").hide();
+    }
+
+    if (data.fileuploadvisible == "Y") {
+        $("#divFormFileUpload").show();
+    }
+    else {
+        $("#divFormFileUpload").hide();
+    }
+
+    if (data.attacklistvisible == "Y") {
+        $("#divUsereFormHistory").show();
+    }
+    else {
+        $("#divUsereFormHistory").hide();
+    }
+
+    $("input[name='HasScan']").click(function () {
+        if ($(this).val() == "2") {
+            $("input[name='ScanResult']").attr('disabled', false);
+        }
+        else {
+            $("input[name='ScanResult']").prop('checked', false);
+            $("input[name='ScanResult']").attr('disabled', true);
         }
     });
 }
@@ -414,7 +441,7 @@ function showCoCodeColumns() {
         $("#coCodeTInstalSoftWare").hide();
     }
 
-    if ($("#usagerTable tr").length == 0) {
+    if ($("#usagerTable tbody tr").length == 0) {
         appendUsage(YZSoft.LoginUser.Account, YZSoft.LoginUser.DisplayName);
     }
 }
@@ -442,10 +469,10 @@ function showExpDateRow() {
         $("#divExpDate").show();
 
         if (showExpDateTitleKey == "0") {
-            $("#lblExp_Note").hide();
+            $("#pExpDataTip").hide();
         }
         else {
-            $("#lblExp_Note").show();
+            $("#pExpDataTip").show();
         }
 
         if (showExpDateType == "2") {

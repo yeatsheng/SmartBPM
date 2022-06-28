@@ -238,7 +238,7 @@
                                 &nbsp;
                                 <input type="button" name="btnOneYear" id="btnOneYear" runat="server" onclick="setExpDate(12);" value="一年" />
                             </div>
-                            <p class="p4-text"><%=PageLangs.Get("EForm029_ExpNote", "注意：VPN帳號權限最長六個月，最短不限制。")%></p>
+                            <p id="pExpDataTip" class="p4-text"><%=PageLangs.Get("EForm029_ExpNote", "注意：VPN帳號權限最長六個月，最短不限制。")%></p>
                         </div>
                     </div>
 
