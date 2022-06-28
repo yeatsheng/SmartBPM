@@ -89,7 +89,7 @@ agent.on({
     Submit: function (event, action, validationGroup, data, params_data, params) {
         if (TOPCO.FnBeforeSubmit !== undefined) return TOPCO.FnBeforeSubmit(data);
     },
-    SaveAsDraft: function (data) {
+    SaveDraft: function (event, data) {
         if (TOPCO.FnBeforeDraft !== undefined) return TOPCO.FnBeforeDraft(data);
     }
 });

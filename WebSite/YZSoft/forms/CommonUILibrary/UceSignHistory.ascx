@@ -3,7 +3,7 @@
 
 
 <div class="row">
-    <div class="col-2 ">
+    <div class="col-2B">
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
     </div>
     <div class="col-10">
