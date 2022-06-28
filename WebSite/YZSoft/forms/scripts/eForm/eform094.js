@@ -226,3 +226,11 @@ function excludeDeptChange() {
 
     $('#atcExcludeDept').find('input').val('');
 }
+
+function removeD1(obj) {
+    var index = parseInt($(obj).parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+
+    var grid = agent.findGridFromTableName('', 'FRM094_D1');
+    grid.deleteBlocks(index - 1, 1);
+}

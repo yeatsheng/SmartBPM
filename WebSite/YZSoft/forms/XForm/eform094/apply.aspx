@@ -16,6 +16,8 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM094";
+        var d1Table = "FRM094_D1";
+
         var srv = new FRM094Service(_dbSrv);
 
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
@@ -105,6 +107,10 @@
         atcExcludeDept.DataSource = srv.GetExcludeDeptData();
         atcExcludeDept.DataBind();
 
+        lblExcludeCoCode.XDataBind = lblExcludeCoCode.GetBPMBindingString(d1Table);
+        lblExcludeCo.XDataBind = lblExcludeCo.GetBPMBindingString(d1Table);
+        lblExcludeDeptNo.XDataBind = lblExcludeDeptNo.GetBPMBindingString(d1Table);
+        lblExcludeDept.XDataBind = lblExcludeDept.GetBPMBindingString(d1Table);
     }
 </script>
 <!DOCTYPE html>
@@ -271,7 +277,7 @@
                         <div class="col-10">
                             <div class="row w-80">
                                 <div class="col-10">
-                                    <cc1:AutoComplete ID="atcExcludeDept" runat="server" TextField="deptabbv" ValueField="deptno" OnClientSelectedValueChanged="tempExcludeDept"></cc1:AutoComplete>
+                                    <cc1:AutoComplete ID="atcExcludeDept" runat="server" TextField="text" ValueField="deptno" OnClientSelectedValueChanged="tempExcludeDept"></cc1:AutoComplete>
                                 </div>
                                 <div class="col-2">
                                     <button type="button" onclick="excludeDeptChange();"><%= PageLangs.Get("eform094_label_Add","加入") %></button>
@@ -279,28 +285,35 @@
                                 <div class="col-12">
                                     <table xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM094_D1" dynamicarea="1,1" class="w-100">
                                         <tbody>
-                                             <tr>
+                                            <tr>
                                                 <th style="background: #f6f6f6;">#</th>
                                                 <th style="background: #f6f6f6;"><%= PageLangs.Get("eform094_ExcludeCoCode", "公司代號") %></th>
                                                 <th style="background: #f6f6f6;"><%= PageLangs.Get("eform094_ExcludeCo", "公司名稱") %></th>
                                                 <th style="background: #f6f6f6;"><%= PageLangs.Get("eform094_ExcludeDeptNo", "部門代號") %></th>
                                                 <th style="background: #f6f6f6;"><%= PageLangs.Get("eform094_ExcludeDept", "部門名稱") %></th>
+                                                <th style="background: #f6f6f6;"></th>
                                             </tr>
                                             <tr>
                                                 <td>
                                                     <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
                                                 </td>
                                                 <td>
-                                                    <aspxform:XLabel ID="XLabel1" XDataBind="BPMFORMDBConnString:FRM094_D1.ExcludeCoCode" runat="server" Text=""></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="lblExcludeCoCode" runat="server"></aspxform:XLabel>
                                                 </td>
                                                 <td>
-                                                    <aspxform:XLabel ID="XLabel2" XDataBind="BPMFORMDBConnString:FRM094_D1.ExcludeCo" runat="server" Text=""></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="lblExcludeCo" runat="server"></aspxform:XLabel>
                                                 </td>
                                                 <td>
-                                                    <aspxform:XLabel ID="XLabel3" XDataBind="BPMFORMDBConnString:FRM094_D1.ExcludeDeptNo" runat="server" Text=""></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="lblExcludeDeptNo" runat="server"></aspxform:XLabel>
                                                 </td>
                                                 <td>
-                                                    <aspxform:XLabel ID="XLabel4" XDataBind="BPMFORMDBConnString:FRM094_D1.ExcludeDept" runat="server" Text=""></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="lblExcludeDept" runat="server"></aspxform:XLabel>
+                                                </td>
+                                                <td>
+                                                    <a onclick="removeD1(this);" style="cursor: pointer;">
+                                                        <img src="../../images/eform/trash.gif" style="border-width: 0px;">
+                                                        <span style="padding-left: 2px;"><%= PageLangs.Get("eform094_Delete", "刪除") %></span>
+                                                    </a>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -396,7 +409,7 @@
 
             TOPCO.FnsReady.push(function () {
                 setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
-                setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');                
+                setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
             });
         });
     </script>

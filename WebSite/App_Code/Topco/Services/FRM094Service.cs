@@ -400,7 +400,7 @@ public class FRM094Service
     public DataTable GetExcludeDeptData()
     {
         var sql = @"
-            select m1.cocode,m1.coabbv,m2.deptno,m2.deptabbv
+            select m1.cocode,m1.coabbv,m2.deptno,m2.deptabbv,m1.coabbv ||'(' || m1.cocode||')' || m2.deptabbv || '('||m2.deptno||')' as text
             from dcd001$master m1
             inner join dcd002$master m2 on m1.cocode = m2.cocode 
             where m1.eip_active = 'Y' and m2.status = '1' and m2.pdeptno is not null

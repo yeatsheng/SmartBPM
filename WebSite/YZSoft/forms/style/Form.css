@@ -11,10 +11,8 @@ body {
     padding:12px;
 }
 
-@media print {
-    .yz-xform-field-notprint {
-        display: none !important;
-    }
+.yz-xform-field-notprint {
+    display: none !important;
 }
 
 .yz-xform-grid-opt-cnt
