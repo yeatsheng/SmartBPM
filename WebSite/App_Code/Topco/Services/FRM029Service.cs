@@ -119,6 +119,30 @@ public class FRM029Service
     }
 
     /// <summary>
+    /// 取得使用人員名單資料
+    /// </summary>
+    /// <param name="coCode">公司別</param>
+    /// <param name="empNos">使用人員工號字串以分號區隔</param>
+    /// <returns>使用人員名單資料</returns>
+    public DataTable GetUsagerData(string coCode, string empNos)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"
+                        select distinct empno,empnamec 
+                        from dcd003$master a
+                        inner join dcd001$master b on a.cocode=b.cocode
+                        where a.cocode not in ('C') and b.eip_active='Y' 
+	                        and a.quitdate is null and a.cocode='{0}' and a.empno in ('{1}')
+                            and instr(a.EMPNO, '$') = 0 and instr(a.EMPNO, '!') = 0 and instr(a.EMPNO, '*') = 0 
+	                        and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0
+                        order by empno", coCode, empNos.Replace(";", "','"));
+
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    /// <summary>
     /// 取得AMS系統負責單位資料
     /// </summary>
     /// <returns>AMS系統負責單位資料</returns>

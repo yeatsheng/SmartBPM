@@ -3,7 +3,9 @@
 $(document).ready(function () {
     showCoCodeColumns();
 
-    loadTempData();
+    if ($("#hfTempData").val() != "") {
+        loadTempData();
+    }
 
     TOPCO.FnsReady.push(function () {
     });
@@ -80,6 +82,7 @@ $(document).ready(function () {
     }
 });
 
+//載入暫存資料
 function loadTempData() {
     var data = JSON.parse($("#hfTempData").val());
     if (data.FormData.FRM029 == null)
@@ -91,7 +94,17 @@ function loadTempData() {
     $("#ddlSystemId").val(data.FormData.FRM029.SystemId);
 
     if (data.FormData.FRM029.SystemId == "007") {
+        changeSystemId();
 
+        $("#ddlApplyType").val(data.FormData.FRM029.ApplyType);
+
+        showApplyTypeContent();
+
+        var contentValue = JSON.parse(data.FormData.FRM029.ContentValue);
+
+        $(contentValue).each(function () {
+            $("#" + this.KeyName + "").val(this.Value);
+        });
     }
     else {
         changeSystemId();
@@ -104,16 +117,21 @@ function loadTempData() {
             $("input[name = instalSoftWareOptions][value=" + data.FormData.FRM029.InstalSoftWare + "]").prop('checked', true);
         }
         $("input[name = moreAccounts][value=" + data.FormData.FRM029.MoreAccounts + "]").prop('checked', true);
-        $("#cpExpStartDate").val(data.FormData.FRM029.ExpStartDate.replaceAll("/", "-"));
-        $("#cpExpEndDate").val(data.FormData.FRM029.ExpEndDate.replaceAll("/", "-"));
 
-        var usagers = data.FormData.FRM029.UsageUsers.split(";");
-        if (usagers.length != 0) {
+        if (data.FormData.FRM029.ExpStartDate != null) {
+            $("#cpExpStartDate").val(data.FormData.FRM029.ExpStartDate.replaceAll("/", "-"));
+        }
+        if (data.FormData.FRM029.ExpEndDate != null) {
+            $("#cpExpEndDate").val(data.FormData.FRM029.ExpEndDate.replaceAll("/", "-"));
+        }
+
+        var usagerInfo = getUsagerInfo(data.FormData.APP_EFORM_COMMON.Cocode, data.FormData.FRM029.UsageUsers);
+        if (usagerInfo.length != 0) {
 
             $("#usagerTable tbody").empty();
 
-            $(usagers).each(function () {
-                appendUsage(this, "");
+            $(usagerInfo).each(function () {
+                appendUsage(this.EmpNo, this.EmpName);
             });
         }
         $("#txtReason").val(data.FormData.FRM029.Reason);
@@ -159,6 +177,7 @@ function acDeptClientSelectedValueChanged(e, row, text) {
     });
 }
 
+//按下使用人員名單的新增按鈕方法
 function addUsager() {
     var usagerNo = $("#ccEmpList_txt_Value").val();
     var usagerName = $("#ccEmpList_txt_Text").val();
@@ -180,6 +199,7 @@ function addUsager() {
     }
 }
 
+//附加新增人員至使用人員名單列表
 function appendUsage(usagerNo, usagerName) {
     var usagerHtml = "<tr>";
     usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
@@ -190,6 +210,7 @@ function appendUsage(usagerNo, usagerName) {
     $('#usagerTable > tbody:last-child').append(usagerHtml);
 }
 
+//按下使用人員名單列表的人員刪除按鈕
 function removeUsager(target)
 {
     $(target).parents("tr").remove();
@@ -275,6 +296,36 @@ function getApplyTypeValues(coCode, applyType) {
     return values;
 }
 
+//取得使用人員名單工號及姓名資訊
+function getUsagerInfo(coCode, usagers) {
+    TOPCO.showLoading();
+    var values;
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm029.ashx?method=GetUsagersData&coCode=' + coCode + '&empList=' + usagers,
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+
+            if (data.success != true) {
+                TOPCO.showLoading(false);
+                alert(data.msg);
+                return null;
+            }
+            else {
+                TOPCO.showLoading(false);
+                values = data.usagersinfos;
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+
+    return values;
+}
+
 //設定使用期限欄位的結束日期
 function setExpDate(addMonth) {
     var now = new Date($("#cpExpStartDate").val());
@@ -346,6 +397,7 @@ function showApplyTypeContent() {
     });
 }
 
+//依據公司別切換顯示的欄位
 function showCoCodeColumns() {
     if (YZSoft.LoginUser.CoCode == "T") {
         $("#divMoreAccounts").hide();
@@ -362,8 +414,9 @@ function showCoCodeColumns() {
         $("#coCodeTInstalSoftWare").hide();
     }
 
-    $("#usagerTable tbody").empty();
-    appendUsage(YZSoft.LoginUser.Account, YZSoft.LoginUser.DisplayName);
+    if ($("#usagerTable tr").length == 0) {
+        appendUsage(YZSoft.LoginUser.Account, YZSoft.LoginUser.DisplayName);
+    }
 }
 
 //顯示使用期限欄位
@@ -422,6 +475,7 @@ function showExpDateRow() {
     }
 }
 
+//儲存表單欄位值
 function setValue() {
     
     var systemId = $("#ddlSystemId").val();
