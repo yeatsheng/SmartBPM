@@ -25,6 +25,8 @@
         atcChangeEmpno.XDataBindValue = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpno");
         atcOutCocode.XDataBindText = atcOutCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
         atcOutCocode.XDataBindValue = atcOutCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocode");
+        atcOutDeptno.XDataBindText = atcOutDeptno.GetBPMBindingString(tableName: masterTable, colName: "OutDeptName");
+        atcOutDeptno.XDataBindValue = atcOutDeptno.GetBPMBindingString(tableName: masterTable, colName: "OutDeptno");
         atcNewCocode.XDataBindText = atcNewCocode.GetBPMBindingString(tableName: masterTable, colName: "NewCocodeName");
         atcNewCocode.XDataBindValue = atcNewCocode.GetBPMBindingString(tableName: masterTable, colName: "NewCocode");
         atcNewDeptno.XDataBindText = atcNewDeptno.GetBPMBindingString(tableName: masterTable, colName: "NewDeptName");
@@ -47,6 +49,7 @@
         ddlNewDClass.XDataBind = ddlNewDClass.GetBPMBindingString(masterTable);
         rblIsPayrollChanged.XDataBind = rblIsPayrollChanged.GetBPMBindingString(masterTable);
         rblIsLongTermOversea.XDataBind = rblIsLongTermOversea.GetBPMBindingString(masterTable);
+        rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
 
         Bind(srv);
     }
@@ -332,8 +335,8 @@
                             <div class="row row-cols-1" style="border: 0;">
                                 <div class="col-6">
                                     <aspxform:XRadioButtonList ID="rblIsPayrollChanged" runat="server" RepeatDirection="Horizontal">
-                                        <asp:ListItem Value="1" Text="是"></asp:ListItem>
-                                        <asp:ListItem Value="0" Text="否"></asp:ListItem>
+                                        <asp:ListItem Value="true" Text="是"></asp:ListItem>
+                                        <asp:ListItem Value="false" Text="否"></asp:ListItem>
                                     </aspxform:XRadioButtonList>
                                     <aspxform:XLabel ID="lblPayrollChanged_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
                                 </div>
@@ -342,8 +345,8 @@
                                 </div>
                                 <div class="col-6">
                                     <aspxform:XRadioButtonList ID="rblIsLongTermOversea" runat="server" RepeatDirection="Horizontal">
-                                        <asp:ListItem Value="1" Text="是"></asp:ListItem>
-                                        <asp:ListItem Value="0" Text="否"></asp:ListItem>
+                                        <asp:ListItem Value="true" Text="是"></asp:ListItem>
+                                        <asp:ListItem Value="false" Text="否"></asp:ListItem>
                                     </aspxform:XRadioButtonList>
                                     <aspxform:XLabel ID="lblLongTermOversea_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
                                 </div>
@@ -359,8 +362,8 @@
                         </div>
                         <div class="col-6">
                             <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" Text="需要"></asp:ListItem>
-                                <asp:ListItem Value="0" Text="不需要"></asp:ListItem>
+                                <asp:ListItem Value="true" Text="需要"></asp:ListItem>
+                                <asp:ListItem Value="false" Text="不需要"></asp:ListItem>
                             </aspxform:XRadioButtonList>
                         </div>
                     </div>
