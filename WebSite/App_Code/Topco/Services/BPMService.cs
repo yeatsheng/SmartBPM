@@ -1,5 +1,8 @@
 ﻿using BPM.Client;
+using Newtonsoft.Json;
 using System.Linq;
+using System.Web;
+using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
 /// <summary>
@@ -9,10 +12,18 @@ public class BPMService
 {
     private const string OULEVEL = "部門";
     private readonly IBPMClientService _bpmClientSrv;
+    private readonly IDbService _dbSrv;
 
     public BPMService()
     {
         _bpmClientSrv = new BPMClientService();
+        _dbSrv= new DbService();
+    }
+
+    public BPMService(IDbService dbSrv)
+    {
+        _bpmClientSrv = new BPMClientService();
+        _dbSrv = dbSrv;
     }
 
     /// <summary>
@@ -103,5 +114,58 @@ public class BPMService
         var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);
 
         return Role.GetMembers(conn, roleFullName);
+    }
+    /// <summary>
+    /// 取得BPM暫存表單的JSON格式資料
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string GetJsonDraftFormData(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var did = yz.GetString("did", string.Empty);
+
+        return GetJsonDraftFormData(did);
+    }
+    /// <summary>
+    /// 取得BPM暫存表單的JSON格式資料
+    /// </summary>
+    /// <param name="did">表單暫存編號</param>
+    /// <returns></returns>
+    public string GetJsonDraftFormData(string did)
+    {
+        if (string.IsNullOrEmpty(did)) return string.Empty;
+
+        var xmlDraftFormData = string.Empty;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var sql = "select FormData from BPMInstDrafts where DraftID = @did";
+            var sqlParams = new { did = did };
+
+            xmlDraftFormData = ee.ExecuteScalar<string>(sql, sqlParams);
+        }
+
+        if (string.IsNullOrEmpty(xmlDraftFormData)) return string.Empty;
+
+        var doc = new System.Xml.XmlDocument();
+        doc.LoadXml(xmlDraftFormData);
+
+        return JsonConvert.SerializeXmlNode(doc); 
+    }
+    /// <summary>
+    /// 將json格式資料強制轉換成強型別物件
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="json"></param>
+    /// <returns></returns>
+    public T GetDraftFromJson<T>(string json)
+    {
+        if (string.IsNullOrEmpty(json)) return default(T);
+
+        //去掉最外層節點
+        json = json.Replace("{\"FormData\":", "");
+        json = json.Substring(0, json.Length - 1);
+
+        return JsonConvert.DeserializeObject<T>(json);
     }
 }
