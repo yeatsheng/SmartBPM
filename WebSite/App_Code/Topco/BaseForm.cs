@@ -20,9 +20,11 @@ public class BaseForm : System.Web.UI.Page
     public readonly ICommonService _commSrv;
     public readonly IDbService _dbSrv;
     public readonly ILogService _logSrv;
-    public readonly IBPMClientService _bpmSrv;
+    public readonly IBPMClientService _bpmClientSrv;
     public readonly IEncryptService _encrySrv;
     public readonly IWAMService _wamSrv;
+    public readonly BPMService _bpmSrv;
+
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
     private bool _permission = true;
@@ -107,27 +109,7 @@ public class BaseForm : System.Web.UI.Page
         {
             if (!string.IsNullOrEmpty(_jsonDraftFormData)) return _jsonDraftFormData;
 
-            var yz = new YZRequest(Context);
-            var did = yz.GetString("did");
-
-            if (string.IsNullOrEmpty(did)) return string.Empty;
-
-            var xmlDraftFormData = string.Empty;
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
-            {
-                var sql = "select FormData from BPMInstDrafts where DraftID = @did";
-                var sqlParams = new { did = did };
-
-                xmlDraftFormData = ee.ExecuteScalar<string>(sql, sqlParams);
-            }
-
-            if (string.IsNullOrEmpty(xmlDraftFormData)) return string.Empty;
-
-            var doc = new System.Xml.XmlDocument();
-            doc.LoadXml(xmlDraftFormData);
-            _jsonDraftFormData = JsonConvert.SerializeXmlNode(doc);
-            
-            return _jsonDraftFormData;
+            return _bpmSrv.GetJsonDraftFormData(Context);
         }
     }
     public BaseForm()
@@ -136,9 +118,10 @@ public class BaseForm : System.Web.UI.Page
         _dbSrv = new DbService();
         _logSrv = new LogService();
         _commSrv = new CommonService();
-        _bpmSrv = new BPMClientService();
+        _bpmClientSrv = new BPMClientService();
         _encrySrv = new EncryptService();
         _wamSrv = new WAMService(Context);
+        _bpmSrv = new BPMService(_dbSrv);
 
         SetPageLangs();
 
@@ -212,14 +195,15 @@ public class BaseForm : System.Web.UI.Page
             Lang = LoginUser.Language,
         });
     }
-
-    public T GetDraftFormData<T>()
+    /// <summary>
+    /// 取得強型別的資料格式
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public T GetDraftFormData<T>(string json ="")
     {
-        var json = JsonDraftFormData;
+        if (string.IsNullOrEmpty(json)) json = JsonDraftFormData;
 
-        if (string.IsNullOrEmpty(json)) return default(T);
-
-        json = json.Replace("{\"FormData\":", "").Replace("}}}", "}}");//去掉最外層節點
-        return JsonConvert.DeserializeObject<T>(json);
+        return _bpmSrv.GetDraftFromJson<T>(json);
     }
 }
