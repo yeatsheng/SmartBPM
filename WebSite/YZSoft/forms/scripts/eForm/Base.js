@@ -105,13 +105,13 @@ TOPCO = {
             });
         });
         return users;
-    },
+    },//取得當前會簽人員資料
     clearCosignUsers: function() {
         var coSignUserGrid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
 
         coSignUserGrid.clearBlocks();
         $('#ucSelectCoSign_macCoSign').val('');
-    },
+    },//清空會簽人員
     appendCosignUsers: function(userids) {
 
         if (userids.forEach === undefined) userids = userids.split(',');
@@ -141,7 +141,7 @@ TOPCO = {
             $macCoSign.val($macCoSign.val() + '"' + cosignUserName + '"(' + cosignUser + ');');
         });
 
-    }
+    }//附加會簽人員
 };
 
 $(document).ready(function (e) {
