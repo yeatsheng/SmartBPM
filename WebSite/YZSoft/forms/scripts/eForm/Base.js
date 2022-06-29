@@ -106,14 +106,41 @@ TOPCO = {
         });
         return users;
     },
-    clearCosignUsers() {
+    clearCosignUsers: function() {
         var coSignUserGrid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
 
         coSignUserGrid.clearBlocks();
         $('#ucSelectCoSign_macCoSign').val('');
     },
-    appendCosignUsers(users) {
-        debugger;
+    appendCosignUsers: function(userids) {
+
+        if (userids.forEach === undefined) userids = userids.split(',');
+        var coUsers = TOPCO.getCosignUsers();
+
+        //過濾掉重複工號
+        for (var i = 0; i < coUsers.length; i++) {
+            userids = userids.filter(function (u) { return u != coUsers[i].CosignUser });
+        }
+
+        $sourceData = $('#ucSelectCoSign_lbSource');
+        $macCoSign = $('#ucSelectCoSign_macCoSign');
+        coSignUserGrid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
+        coSignUserGridIndex = coSignUserGrid.Blocks.length - 1;
+
+        userids.forEach(function (u) {
+            var data = $sourceData.find('option[value="' + u + '"]').text().split(' ');
+            var cosignUser = data[2];
+            var cosignUserName = data[3];
+
+            coSignUserGrid.appendBlock(0);
+            coSignUserGridIndex++;
+
+            coSignUserGrid.Blocks[coSignUserGridIndex].Eles[1].setValue(cosignUser);
+            coSignUserGrid.Blocks[coSignUserGridIndex].Eles[2].setValue(cosignUserName);
+
+            $macCoSign.val($macCoSign.val() + '"' + cosignUserName + '"(' + cosignUser + ');');
+        });
+
     }
 };
 
