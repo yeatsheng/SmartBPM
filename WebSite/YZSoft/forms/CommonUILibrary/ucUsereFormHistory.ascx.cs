@@ -35,6 +35,12 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
             {
                 linkAttach.Visible = true;
                 linkAttach.NavigateUrl = string.Format("../Read.aspx?pid={0}&tid={1}", attachInfo.StepID, attachInfo.TaskID);
+
+                if (!attachInfo.IsBPM)
+                {
+                    linkAttach.NavigateUrl = string.Format("{0}?FormStatus=FILED&FormInstSN={1}&cocode={2}", attachInfo.ItemClient, attachInfo.FormInstID, attachInfo.Cocode);
+                }
+
                 linkAttach.Text = attachInfo.AttachFormName;
             }
 
@@ -56,15 +62,20 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
 
         var sql = @"
             with base as (
-            select s.AttachFormName,t.TaskID
-            from APP_EFORM_COMMON s
-            inner join APP_EFORM_COMMON t on t.FormInstID = s.AttachForm
-            where s.TaskID = @TaskID
+	            select * 
+	            from APP_EFORM_COMMON 
+	            where TaskID = @TaskID
             )
-            select AttachFormName,base.TaskID,max(StepID) as 'StepID'
+            select base.AttachFormName,att.TaskID,max(StepID) as 'StepID',att.Cocode,att.FormInstID, '' as 'ItemClient'
             from base
-            inner join BPMDB.dbo.BPMInstProcSteps step on step.TaskID = base.TaskID
-            group by AttachFormName,base.TaskID 
+            inner join APP_EFORM_COMMON att on att.FormInstID = base.AttachForm
+            inner join BPMDB.dbo.BPMInstProcSteps step on step.TaskID = att.TaskID
+            group by base.AttachFormName,att.TaskID,att.Cocode,att.FormInstID
+            union
+            select base.AttachFormName,-1 as 'TaskID',-1 as 'StepID',att.CoCode,att.eFormInstID,att.ItemClient
+            from base
+            inner join TOPCO_EFORM.dbo.APP_EFORM_HISTORY att on att.CoCode = base.Cocode and att.eFormInstID = base.AttachForm
+            group by base.AttachFormName,att.CoCode,att.eFormInstID,att.ItemClient 
         ";
         var sqlParams = new
         {
@@ -132,4 +143,14 @@ class AttachInfo
     public string AttachFormName { get; set; }
     public int TaskID { get; set; }
     public int StepID { get; set; }
+    public string Cocode { get; set; }
+    public string FormInstID { get; set; }
+    public string ItemClient { get; set; }
+    public bool IsBPM
+    {
+        get
+        {
+            return string.IsNullOrEmpty(ItemClient);
+        }
+    }
 }
