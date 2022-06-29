@@ -6,25 +6,25 @@ TOPCO = {
     FnBeforeSubmit: undefined,
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
-    getOwnerCt: function () { 
+    getOwnerCt: function () {
         return window.frameElement.containerPanel.ownerCt.ownerCt;
     },//取得BPM表單工具列物件
-    getOwnerCtItems: function (targetOwnerCt) { 
+    getOwnerCtItems: function (targetOwnerCt) {
         if (targetOwnerCt === undefined) targetOwnerCt = GetOwnerCt();
         return targetOwnerCt.toolbar.items.items;
     },//取得BPM表單工具列項目
-    triggerClick: function (index) { 
+    triggerClick: function (index) {
         var targetOwnerCt = GetOwnerCt();
         var items = GetOwnerCtItems(targetOwnerCt);
         targetOwnerCt.post(items[index].link);
         return false;
     },//觸發BPM工具列按鈕
-    triggerClickByName: function (name) { 
+    triggerClickByName: function (name) {
         var index = getToolBarItmeIndex(name);
         TOPCO.triggerClick(index);
         return false;
     },//觸發BPM工具列按鈕
-    gotoInBox: function () { 
+    gotoInBox: function () {
         window.parent.location.href = TOPCO.INBOX_URL;
     },//回到收件匣
     showLoading: function (isShow) {
@@ -47,12 +47,12 @@ TOPCO = {
         }
         return -1;
     }, //依照BPM工具列按鈕名稱取得索引位置
-    handleNoPermisson: function (msg) { 
+    handleNoPermisson: function (msg) {
         alert(msg);
         $('form').remove();
         window.parent.history.go(-1);
     },//沒有權限的表單處理
-    convertToHTML: function (val) { 
+    convertToHTML: function (val) {
         if (val === undefined || val == null) return "";
         return val.substring(1, val.length - 1).replaceAll('\\r', '').replaceAll('\\n', '').replaceAll('\\t', '').replaceAll('\\', '');
     },//將文字內容轉換成html
@@ -93,9 +93,29 @@ TOPCO = {
             $attachValue.val($attachValue.val().replace(fileid, '').replace(';;', ';'));
             $divAttachWrap.find('div[fileid="' + fileid + '"]').remove();
         });
-    }//刪除附加檔案
-};
+    },//刪除附加檔案
+    getCosignUsers: function () {
+        var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
+        var users = [];
+        grid.Blocks.forEach(function (b) {
+            users.push({
+                LineNo: b.Eles[0].getValue(),
+                CosignUser: b.Eles[1].getValue(),
+                CosignUserName: b.Eles[2].getValue(),
+            });
+        });
+        return users;
+    },
+    clearCosignUsers() {
+        var coSignUserGrid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
 
+        coSignUserGrid.clearBlocks();
+        $('#ucSelectCoSign_macCoSign').val('');
+    },
+    appendCosignUsers(users) {
+        debugger;
+    }
+};
 
 $(document).ready(function (e) {
     //表單送件時轉址位置設定
