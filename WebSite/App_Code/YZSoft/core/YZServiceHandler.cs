@@ -16,6 +16,8 @@ using Topco.Utility.Services;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using System.Web.SessionState;
+using Topco.DAL.Services.Encrypt;
+using Topco.DAL;
 
 /// <summary>
 ///YZServiceHandler 的摘要說明
@@ -24,6 +26,11 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 {
     public readonly ICommonService _commSrv;
     public readonly IDbService _dbSrv;
+    public readonly ILogService _logSrv;
+    public readonly IEncryptService _encryptSrv;
+    public readonly IConfigService _configSrv;
+    public readonly IBPMClientService _bpmClientSrv;
+    public readonly BPMService _bpmSrv;
 
     public bool Simulate { get; set; }
     public string SimulateAccount { get; set; }
@@ -37,11 +44,21 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
             return this.GetType().Name;
         }
     }
+    /// <summary>
+    /// 取得Json格式的暫存資料
+    /// </summary>
+    public string JsonDraftFormData { get; set; }
 
     public YZServiceHandler()
     {
         _commSrv = new CommonService();
         _dbSrv = new DbService();
+        _logSrv = new LogService();
+        _encryptSrv = new EncryptService();
+        _configSrv = new ConfigService();
+        _bpmClientSrv = new BPMClientService();
+        _bpmSrv = new BPMService(_dbSrv);
+
         PageLangs = new Dictionary<string, string>();
     }
 
@@ -51,6 +68,8 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         this.AuthCheck(context);
 
         YZRequest request = new YZRequest(context);
+
+        JsonDraftFormData = _bpmSrv.GetJsonDraftFormData(context);
 
         //模擬仿真訊息
         string simulateAuthcookie = request.GetString("stk", null);
@@ -210,6 +229,18 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
             if (!String.IsNullOrEmpty(openuid) && !NameCompare.EquName(openuid, YZAuthHelper.LoginUserAccount))
                 throw new Exception(Resources.YZStrings.Aspx_LoginUser_Changed);
         }
+    }
+
+    /// <summary>
+    /// 取得強型別的資料格式
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public T GetDraftFormData<T>(string json = "")
+    {
+        if (string.IsNullOrEmpty(json)) json = JsonDraftFormData;
+
+        return _bpmSrv.GetDraftFromJson<T>(json);
     }
 }
 
