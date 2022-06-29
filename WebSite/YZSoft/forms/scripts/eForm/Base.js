@@ -6,28 +6,28 @@ TOPCO = {
     FnBeforeSubmit: undefined,
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
-    getOwnerCt: function () { //取得BPM表單工具列物件
+    getOwnerCt: function () { 
         return window.frameElement.containerPanel.ownerCt.ownerCt;
-    },
-    getOwnerCtItems: function (targetOwnerCt) { //取得BPM表單工具列項目
+    },//取得BPM表單工具列物件
+    getOwnerCtItems: function (targetOwnerCt) { 
         if (targetOwnerCt === undefined) targetOwnerCt = GetOwnerCt();
         return targetOwnerCt.toolbar.items.items;
-    },
-    triggerClick: function (index) { //觸發BPM工具列按鈕
+    },//取得BPM表單工具列項目
+    triggerClick: function (index) { 
         var targetOwnerCt = GetOwnerCt();
         var items = GetOwnerCtItems(targetOwnerCt);
         targetOwnerCt.post(items[index].link);
         return false;
-    },
-    triggerClickByName: function (name) { //觸發BPM工具列按鈕
+    },//觸發BPM工具列按鈕
+    triggerClickByName: function (name) { 
         var index = getToolBarItmeIndex(name);
         TOPCO.triggerClick(index);
         return false;
-    },
-    gotoInBox: function () { //回到收件匣
+    },//觸發BPM工具列按鈕
+    gotoInBox: function () { 
         window.parent.location.href = TOPCO.INBOX_URL;
-    },
-    showLoading: function (isShow) { //遮罩開關
+    },//回到收件匣
+    showLoading: function (isShow) {
         if (isShow == undefined) isShow = true;
 
         if (isShow === true) {
@@ -38,32 +38,62 @@ TOPCO = {
 
         loadingModal.hide(loadingModalEL);
         TOPCO.isShowLoading = false;
-    },
-    getToolBarItmeIndex: function () { //依照BPM工具列按鈕名稱取得索引位置
+    }, //遮罩開關
+    getToolBarItmeIndex: function () {
         var items = GetOwnerCtItems();
         var length = items.length;
         for (var i = 0; i < length; i++) {
             if (items[i].text == name) return i;
         }
         return -1;
-    },
-    handleNoPermisson: function (msg) { //沒有權限的表單處理
+    }, //依照BPM工具列按鈕名稱取得索引位置
+    handleNoPermisson: function (msg) { 
         alert(msg);
         $('form').remove();
         window.parent.history.go(-1);
-    },
-    convertToHTML: function (val) { //將文字內容轉換成html
+    },//沒有權限的表單處理
+    convertToHTML: function (val) { 
         if (val === undefined || val == null) return "";
         return val.substring(1, val.length - 1).replaceAll('\\r', '').replaceAll('\\n', '').replaceAll('\\t', '').replaceAll('\\', '');
-    },
+    },//將文字內容轉換成html
     setFormValue: function (tableName, colName, value) {
         if (TOPCO.tempData['FormData'][tableName] === undefined) TOPCO.tempData['FormData'][tableName] = {};
 
         TOPCO.tempData['FormData'][tableName][colName] = value;
-    },
+    },//附加寫入資料至BPM(單筆)
     setFormValues: function (tableName, values) {
         TOPCO.tempData['FormData'][tableName] = values;
-    }
+    },//附加寫入資料至BPM(多筆)
+    getUploadFiles: function () {
+        var $divWrap = $('#uceFormFileUpload_attAttachFiles div.yz-xform-field-wrap');
+        var $child = $divWrap.find('div.yz-xform-field-attachments-items').children();
+        var filesInfo = [];
+        $child.each(function (index, el) {
+            var fileid = $(el).attr('fileid');
+            var filename = $(el).attr('filename');
+
+            if (fileid === undefined) return;
+
+            filesInfo.push({
+                fileid: fileid,
+                filename: filename
+            });
+        });
+        return filesInfo;
+    },//取得當前附加檔案的資訊
+    clearUploadFiles: function (files) {
+        if (files === undefined) files = TOPCO.getUploadFiles();
+
+        $divAttachWrap = $('#uceFormFileUpload_attAttachFiles div.yz-xform-field-wrap');
+        $attachValue = $divAttachWrap.find('input[type="text"]');
+
+        files.forEach(function (f) {
+            var fileid = f['fileid'];
+
+            $attachValue.val($attachValue.val().replace(fileid, '').replace(';;', ';'));
+            $divAttachWrap.find('div[fileid="' + fileid + '"]').remove();
+        });
+    }//刪除附加檔案
 };
 
 
