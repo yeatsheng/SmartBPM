@@ -107,18 +107,11 @@ public class eForm029 : YZServiceHandler
 
                 foreach (ApplyTypeContent applyTypeContent in data)
                 {
-                    var applyTypeValue = new ApplyTypeValue();
-                    applyTypeValue.Row_Idx = applyTypeContent.Row_Idx;
-                    applyTypeValue.Required = applyTypeContent.IsRequired() ? "Y" : "N";
-
                     foreach (ApplyTypeContentCell cell in applyTypeContent.Cell)
                     {
-                        applyTypeValue.Cell_Idx = cell.Cell_Idx;
-
                         for (int i = 0; i < cell.Control.Count; i++)
                         {
                             ApplyTypeContentControl control = cell.Control[i];
-                            applyTypeValue.TagName = control.TagName;
 
                             switch (control.TagName)
                             {
@@ -127,14 +120,22 @@ public class eForm029 : YZServiceHandler
                                 case "CheckBox":
                                 case "RadioButton":
                                 case "DropDownList":
-                                    applyTypeValue.Idx = control.Idx;
-                                    applyTypeValue.KeyName = control.KeyName;
+                                    var applyTypeValue = new ApplyTypeValue()
+                                    {
+                                        Row_Idx = applyTypeContent.Row_Idx,
+                                        Required = applyTypeContent.IsRequired() ? "Y" : "N",
+                                        Cell_Idx = cell.Cell_Idx,
+                                        TagName = control.TagName,
+                                        Idx = control.Idx,
+                                        KeyName = control.KeyName
+                                    };
+
+                                    if (!applyTypeValues.Exists(x => x.KeyName == applyTypeValue.KeyName))
+                                        applyTypeValues.Add(applyTypeValue);
                                     break;
                             }
                         }
                     }
-
-                    applyTypeValues.Add(applyTypeValue);
                 }
             }
         }
@@ -214,8 +215,7 @@ public class eForm029 : YZServiceHandler
 
     public object LoadApplyTypeContent(HttpContext context)
     {
-        var draftFormData = context.Request.QueryString["draftFormData"];
-        draftFormData = draftFormData.Replace("{\"FormData\":", "").Replace("}}}", "}}");//去掉最外層節點
+        var draftFormData = JsonDraftFormData.Replace("{\"FormData\":", "").Replace("}}}", "}}");//去掉最外層節點
         var formData = JsonConvert.DeserializeObject<Form029Data>(draftFormData);
 
         var applyTypeContentResult = new ApplyTypeContentResult();
@@ -322,7 +322,7 @@ public class eForm029 : YZServiceHandler
                                 bool isTextArea = control.Rows > 1;
                                 if (isTextArea)
                                 {
-                                    content += string.Format("<textarea type='text' id='{0}' name='{0}' rows='{1}' {2} {3} value='{4}'></textarea>",
+                                    content += string.Format("<textarea type='text' id='{0}' name='{0}' rows='{1}' {2} {3}>{4}</textarea>",
                                         control.KeyName, control.Rows, tabTimeStyleCss, disabledAttr, value);
                                 }
                                 else
@@ -357,7 +357,7 @@ public class eForm029 : YZServiceHandler
                             case "CheckBox":
                                 if (hasValue)
                                 {
-                                    var applyTypeValue = dataValues.FirstOrDefault<ApplyTypeValue>(x => x.Row_Idx == applyTypeContent.Row_Idx && x.Cell_Idx == cell.Cell_Idx && x.Idx == control.Idx);
+                                    var applyTypeValue = dataValues.FirstOrDefault<ApplyTypeValue>(x => x.KeyName == control.KeyName);
                                     if (applyTypeValue != null)
                                     {
                                         value = applyTypeValue.Value;
@@ -381,7 +381,7 @@ public class eForm029 : YZServiceHandler
 
                                 if (hasValue)
                                 {
-                                    var applyTypeValue = dataValues.FirstOrDefault<ApplyTypeValue>(x => x.Row_Idx == applyTypeContent.Row_Idx && x.Cell_Idx == cell.Cell_Idx && x.Idx == control.Idx);
+                                    var applyTypeValue = dataValues.FirstOrDefault<ApplyTypeValue>(x => x.KeyName == control.KeyName);
                                     if (applyTypeValue != null)
                                     {
                                         value = applyTypeValue.Value;
@@ -392,6 +392,15 @@ public class eForm029 : YZServiceHandler
                                 for (int j = 0; j < control.ListItem.Count; j++)
                                 {
                                     ApplyTypeContentListItem listItem = control.ListItem[j];
+
+                                    if (control.KeyName.Equals("ScanResult"))
+                                    {
+                                        if (!string.IsNullOrEmpty(value))
+                                        {
+                                            disabledAttr = string.Empty;
+                                        }
+                                    }
+
                                     content += string.Format("<input type='radio' name='{0}' value='{1}' {2} {3} {4}>{5}</input>",
                                         control.KeyName, listItem.OptionValue, j == 0 ? tabTimeStyleCss : string.Format("style='margin-left: 9px;'"),
                                         disabledAttr, listItem.OptionValue.Equals(value) ? "checked" : string.Empty,

@@ -42,6 +42,7 @@
 
         if (Request["did"] != null)
         {
+            hfTempDataDid.Value = Request["did"].ToString();
             hfTempData.Value = JsonDraftFormData;
         }
 
@@ -302,7 +303,7 @@
                             <%=PageLangs.Get("EForm029_Remark_2", "1.申請/取消本表項目時，需簡述理由。")%>
                         </p>
                         <p class="p4-text">
-                            <%=PageLangs.Get("EForm029_Remark_3", "2.應用系統使用者密碼請勿與網路使用者密碼相同。")%>
+                            <%=PageLangs.Get("EForm029_Remark_3", "2.應用系統使用者密碼會由權限管理者提供。")%>
                         </p>
                         <p class="p4-text">
                             <%=PageLangs.Get("EForm029_Remark_4", "3.核決權限：所屬部門-部門主管；所屬事業處-事業處主管；跨事業處/群-另會簽相關事業處主管及總經理；財會系統(申請者非財會處人員)-執行長。")%>
@@ -320,16 +321,36 @@
 
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
-                    <label id="hasUsager" style="display: none;"><%=PageLangs.Get("EForm029_Msg_UsageUsers", "該使用人員已存在！")%></label>
                 </div>
             </section>
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hfTempDataDid" runat="server">
                 <input type="hidden" id="hfTempData" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            validateMsg = {
+                hasUsager: '<%= PageLangs.Get("EForm029_Msg_UsageUsers","該使用人員已存在！") %>',
+                noSystemName: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_SystemName", "系統名稱"))%>',
+                noApplyType: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ApplyType", "申請類別"))%>',
+                noMoreAccounts: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號"))%>',
+                overExpEndDate: '<%=PageLangs.Get("EForm029_ExpDate", "使用期限的開始日期不得大於結束日期")%>',
+                overMaxExpDate: '<%=PageLangs.Get("EForm029_OverMaxExpDate", "使用期限最長為{0}個月")%>',
+                noUsageUsers: '<%=string.Format(PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.Get("EForm029_UsageUsers", "使用人員名單"))%>',
+                noReason: '<%=string.Format(PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.Get("EForm029_Reason", "簡述申請/取消的內容及理由"))%>',
+                noExpStartDate: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ExpStartDate", "使用期限開始日期"))%>',
+                noExpEndDate: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ExpEndDate", "使用期限結束日期"))%>',
+                txtEIPAnnounceContent: '<%= PageLangs.Get("eform094_validate_EIPAnnounceContent","請輸入EIP內容") %>',
+                dtpEIPAnnounceDate: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDate","請選擇EIP公告期限") %>',
+                dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
+            };
+        });
+    </script>
 </body>
 </html>

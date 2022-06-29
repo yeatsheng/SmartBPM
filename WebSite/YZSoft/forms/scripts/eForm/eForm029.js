@@ -15,6 +15,8 @@ $(document).ready(function () {
 
         setValue();
 
+        if (!validation(TOPCO.tempData)) return false;
+
         return true;
     }
 
@@ -27,53 +29,65 @@ $(document).ready(function () {
     function validation(data) {
 
         var msg = "";
-        var formData = TOPCO.getFormValue();
-        var systemId = formData["SystemId"];
+        var formData = data.FormData.FRM029;
+        var systemId = formData.SystemId;
 
         if (systemId == '') {
-            alert('<%=string.Format(PageLangs.GetText("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.GetText("EForm029_SystemName", "系統名稱"))%>');
+            alert(validateMsg["noSystemName"]);
             return false;
         }
 
         if (systemId == '007') {
 
             if (formData["ApplyType"] == '') {
-                alert('<%=string.Format(PageLangs.GetText("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.GetText("EForm029_ApplyType", "申請類別"))%>');
+                alert(validateMsg["noApplyType"]);
                 return false;
             }
         }
         else {
 
-            if (formData["MoreAccounts"] == '') {
-                alert('<%=string.Format(PageLangs.GetText("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.GetText("EForm029_MoreAccounts", "跨公司帳號"))%>');
+            if (formData.MoreAccounts == '') {
+                alert(validateMsg["noMoreAccounts"]);
                 return false;
             }
 
-            if (formData["ExpStartDate"] != '' && formData["ExpEndDate"] != '') {
-                var expStartDate = new Date(formData["ExpStartDate"]);
-                var expEndDate = new Date(formData["ExpEndDate"]);
+            var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
 
-                if (expStartDate > expEndDate) {
-                    alert('<%=PageLangs.GetText("EForm029_ExpDate", "使用期限的開始日期不得大於結束日期")%>');
+            if (systemId != "" && showExpDateType != "0") {
+                if (formData.ExpStartDate == '') {
+                    alert(validateMsg["noExpStartDate"]);
                     return false;
                 }
-
-                var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
-                var maxDate = expStartDate.setMonth(expStartDate.getMonth() + maxExpmonths + 1);
-                if (expEndDate > maxDate) {
-                    msg = '<%=PageLangs.GetText("EForm029_OverMaxExpDate", "使用期限最長為{0}個月")%>';
-                    alert(msg.replace("{0}", maxExpmonths));
+                else if (formData.ExpEndDate == '') {
+                    alert(validateMsg["noExpEndDate"]);
                     return false;
+                }
+                else {
+                    var expStartDate = new Date(formData.ExpStartDate);
+                    var expEndDate = new Date(formData.ExpEndDate);
+
+                    if (expStartDate > expEndDate) {
+                        alert(validateMsg["overExpEndDate"]);
+                        return false;
+                    }
+
+                    var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
+                    var maxDate = expStartDate.setMonth(expStartDate.getMonth() + maxExpmonths + 1);
+                    if (expEndDate > maxDate) {
+                        msg = validateMsg["overMaxExpDate"];
+                        alert(msg.replace("{0}", maxExpmonths));
+                        return false;
+                    }
                 }
             }
 
-            if (formData["UsageUsers"] == '') {
-                alert('<%=string.Format(PageLangs.GetText("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.GetText("EForm029_UsageUsers", "使用人員名單"))%>');
+            if (formData.UsageUsers == '') {
+                alert(validateMsg["noUsageUsers"]);
                 return false;
             }
 
-            if (formData["Reason"] == '') {
-                alert('<%=string.Format(PageLangs.GetText("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.GetText("EForm029_Reason", "簡述申請/取消的內容及理由"))%>');
+            if (formData.Reason == '') {
+                alert(validateMsg["noReason"]);
                 return false;
             }
         }
@@ -89,7 +103,6 @@ function loadTempData() {
     if (data.FormData.FRM029 == null)
         return;
 
-    debugger;
     $("input[name = rblUseYN][value=" + data.FormData.FRM029.UseYN + "]").prop('checked', true);
 
     $("#ddlSystemId").val(data.FormData.FRM029.SystemId);
@@ -180,7 +193,7 @@ function addUsager() {
 
     if (usagerNo != null && usagerNo != "") {
         if ($("#usagerTable td:contains('" + usagerNo + "')").length > 0) {
-            alert($("#hasUsager").text());
+            alert(validateMsg["hasUsager"]);
             $("#ccEmpList_txt_Value").val("");
             $("#ccEmpList_txt_Text").val("");
             $("#ccEmpList input").focus();
@@ -227,6 +240,9 @@ function changeSystemId() {
         $("#ddlApplyType").val("");
         $("#divApplyTypeContent").empty();
         $("#divApplyTypeRemark").empty();
+        $("#divSelectCoSign textarea").val("03372");
+        $("#divUsereFormHistory input").val("");
+
     }
     else {
         $("#divApplyTypeContent").html();
@@ -333,11 +349,12 @@ function setExpDate(addMonth) {
 }
 
 function loadApplyTypeContent(tempData) {
-
     TOPCO.showLoading();
+    var did = $("#hfTempDataDid").val();
+
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm029.ashx?method=LoadApplyTypeContent&draftFormData=' + tempData,
+        url: '../../Handlers/eForm029.ashx?method=LoadApplyTypeContent&did=' + did,
         async: false,
         success: function (result) {
             var data = JSON.parse(result);
@@ -389,7 +406,7 @@ function showApplyTypeContent() {
 }
 
 function setApplyTypeColumns(data) {
-    $("#divApplyTypeContent").html(data.content);
+    $("#divApplyTypeContent").html(data.content.replaceAll("\\\\", "\\"));
     $("#divApplyTypeRemark").html(data.remark);
 
     if (data.coSignuservisible == "Y") {
@@ -526,7 +543,7 @@ function setValue() {
                     value = $("[name = " + this.KeyName + "]").val().replaceAll("-", "/");
                 }
                 else if (this["TagName"] == "RadioButton") {
-                    value = $("[name = " + this.KeyName + "]:checked").val();
+                    value = $("[name = " + this.KeyName + "]:checked").val() ?? "";
                 }
                 else {
                     value = $("[name = " + this.KeyName + "]").val();
@@ -555,7 +572,9 @@ function setValue() {
         }
 
         if (YZSoft.LoginUser.CoCode != "M" && YZSoft.LoginUser.CoCode != "T") {
-            TOPCO.setFormValue(formId, 'MoreAccounts', $("[name = 'moreAccounts']:checked").val());
+            var moreAccountsValue = $("[name = 'moreAccounts']:checked").val();
+            moreAccountsValue = moreAccountsValue ?? "";
+            TOPCO.setFormValue(formId, 'MoreAccounts', moreAccountsValue);
         }
 
         TOPCO.setFormValue(formId, 'Reason', $('#txtReason').val());
