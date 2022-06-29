@@ -19,21 +19,19 @@ public class eForm049 : YZServiceHandler
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form094Data>();
+        var formData = yzReq.GetFromPostData<Form049Data>();
         var result = new APP_EFORM_COMMON();
+        var bpStation = string.Empty;
 
-        if (string.IsNullOrEmpty(formData.APP_EFORM_COMMON.BPstation))
+        switch (formData.APP_EFORM_COMMON.BPstation)
         {
-            //流程判斷過程過程審略...
-
-            return new APP_EFORM_COMMON
-            {
-                BPstation = "A",
-                DestinationUser = "04023"
-            };
+            case "A":
+                result.DestinationUser = _srv.GetNextUserFromStationA(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
         }
 
-        return null;
+        return result;
     }
 
     public object GetAcEmp(HttpContext context)

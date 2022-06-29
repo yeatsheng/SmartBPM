@@ -14,8 +14,6 @@
                     var data = JSON.parse(result);
 
                     //將要寫入的資料補充進去
-                    TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
-                    TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
                     setValue();
 
                 } catch (e) {
@@ -34,33 +32,60 @@
     }
 
     TOPCO.FnBeforeSubmit = function (data) {
-        if (!validation(data)) return false;
+        TOPCO.tempData = data;//將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+        console.log(data);
+        //if (!validation(data)) return false;
+       
+        //$.ajax({
+        //    type: 'Post',
+        //    url: '../../Handlers/eForm049.ashx?method=DoTransaction',
+        //    async: false,
+        //    data: JSON.stringify(data['FormData']),
+        //    success: function (result) {
+
+        //        try {
+        //            var data = JSON.parse(result);
+
+        //            //將要寫入的資料補充進去
+        //            TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
+        //            TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
+        //            setValue();
+
+        //        } catch (e) {
+        //            return false;
+        //        }
+
+        //        TOPCO.showLoading(false);
+        //    },
+        //    error: function (jqXHR, textStatus, errorThrown) {
+        //        TOPCO.showLoading(false);
+        //        return false;
+        //    }
+        //});
 
         return true;
-    }
-
-    function validation(data) {
-
-        var msg = '';
-        var frm049 = data['FormData']['FRM049'];
-        if (frm049['ChangeEmpCocode'] == '') {
-            msg += (validateMsg['atcSelectCocodeValue'] + '\n');
-            result = false;
-        }
-
-        if (frm049['ChangeEmpno'] == '') {
-            msg += (validateMsg['atcSelectEmpValue'] + '\n');
-            result = false;
-        }
-
-        if (msg != '') alert(msg);
-
-        return msg == '';
-    }
+    }    
 });
+function validation(data) {
+
+    var msg = '';
+    var frm049 = data['FormData']['FRM049'];
+    if (frm049['ChangeEmpCocode'] == '') {
+        msg += (validateMsg['atcSelectCocodeValue'] + '\n');
+        result = false;
+    }
+
+    if (frm049['ChangeEmpno'] == '') {
+        msg += (validateMsg['atcSelectEmpValue'] + '\n');
+        result = false;
+    }
+
+    if (msg != '') alert(msg);
+
+    return msg == '';
+}
 function setValue() {
     TOPCO.setFormValue('FRM049', 'ChangeEmpCocode', $('#atcChangeEmpCocode input[type=hidden]').val());
-    TOPCO.setFormValue('FRM049', 'ChangeEmpCocodeName', $('#atcChangeEmpCocode input[type=text]').val());
     TOPCO.setFormValue('FRM049', 'ChangeEmpno', $('#atcChangeEmpno input[type=hidden]').val());
     TOPCO.setFormValue('FRM049', 'ChangeEmpName', $('#atcChangeEmpno input[type=text]').val());
     TOPCO.setFormValue('FRM049', 'ChangeReason', $('#txtChangeReason textarea').val());
@@ -268,5 +293,15 @@ function atcInDeptnoOnChange(e, row, text) {
             alert(queryFormError);
         }
     });
+}
+function GetDClassNamec(val, event, el) {
+    var arr = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四"]
+    if (val != '')
+        $(el).find('span').append(arr[parseInt(val)] + "職等");
+    return false;
+}
+function GetEffectDate(val, stre, el) {
+    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+    return false;
 }
 

@@ -396,13 +396,6 @@
         //TOPCO.FnsReady.push(function () {
         //    //debugger;
         //});        
-
-        function GetDClassNamec(val, event, el) {
-            var arr = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四"]
-            if (val != '')
-                $(el).find('span').append(arr[parseInt(val)] + "職等");
-            return false;
-        }
     </script>
 </body>
 </html>

@@ -13,7 +13,56 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
+        var masterTable = "FRM049";
+        var srv = new FRM049Service(_dbSrv);
+
+        // 多國語處理
+        InitializeLang();
+
+        lblChangeEmpName.XDataBind = lblChangeEmpName.GetBPMBindingString(masterTable);
+        lblChangeReason.XDataBind = lblChangeReason.GetBPMBindingString(masterTable);
+        hidEffectDate.XDataBind = lblEffectDate.GetBPMBindingString(masterTable);
+        lblEffectDate.HiddenExpress = string.Format("javascript('GetEffectDate',{0})", hidEffectDate.XDataBind);
+        lblOutCocodeName.XDataBind = lblOutCocodeName.GetBPMBindingString(masterTable);
+        lblOutDeptName.XDataBind = lblOutDeptName.GetBPMBindingString(masterTable);
+        lblNewCocodeName.XDataBind = lblNewCocodeName.GetBPMBindingString(masterTable);
+        lblNewDeptName.XDataBind = lblNewDeptName.GetBPMBindingString(masterTable);
+        lblOutLeaderEmpName.XDataBind = lblOutLeaderEmpName.GetBPMBindingString(masterTable);
+        lblNewLeaderEmpName.XDataBind = lblNewLeaderEmpName.GetBPMBindingString(masterTable);
+        lblOutDutyScript.XDataBind = lblOutDutyScript.GetBPMBindingString(masterTable);
+        lblNewDutyScript.XDataBind = lblNewDutyScript.GetBPMBindingString(masterTable);
+        hidOutDClass.XDataBind = lblOutDClass.GetBPMBindingString(masterTable);
+        lblOutDClass.HiddenExpress = string.Format("javascript('GetDClassNamec',{0})", hidOutDClass.XDataBind);
+        hidNewDClass.XDataBind = lblNewDClass.GetBPMBindingString(masterTable);
+        lblNewDClass.HiddenExpress = string.Format("javascript('GetDClassNamec',{0})", hidNewDClass.XDataBind);
+        lblOutJobTypeName.XDataBind = lblOutJobTypeName.GetBPMBindingString(masterTable);
+        lblNewJobTypeName.XDataBind = lblNewJobTypeName.GetBPMBindingString(masterTable);
+        rblIsPayrollChanged.XDataBind = rblIsPayrollChanged.GetBPMBindingString(masterTable);
+        rblIsLongTermOversea.XDataBind = rblIsLongTermOversea.GetBPMBindingString(masterTable);
+        rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+    }
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
         uceFormHeader.FormName = PageLangs.Get("eform049_FormName", "職務異動簽呈");
+        lblPayrollChanged_Exp.Text = PageLangs.Get("eform049_lblPayrollChanged_Exp", "是否需調整薪資或職務類別?");
+        lblPayrollChanged_Exp1.Text = PageLangs.Get("eform049_lblPayrollChanged_Exp_1", "(若需調整，請會計部門提供薪資調整表)");
+        lblLongTermOversea_Exp.Text = PageLangs.Get("eform049_lblLongOversea_Exp", "是否屬海外長期派駐?");
+        lblLongTermOversea_Exp1.Text = PageLangs.Get("eform049_lblLongOversea_Exp_1", "(若是，由總公司購買前往派駐地機票)");
+        foreach (ListItem listItem in rblIsPayrollChanged.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform049_PayrollChanged_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsLongTermOversea.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform049_LongOversea_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsReportToChairman.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform049_ReportToChairman_{0}", listItem.Value), listItem.Text);
+        }
     }
 </script>
 <!DOCTYPE html>
@@ -28,6 +77,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform049.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -38,6 +88,166 @@
             <SECTION class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <h2></h2>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_Emp", "異動人員")%>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblChangeEmpName" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_ChangeReason", "異動說明(原因)")%>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblChangeReason" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_EffectDate", "異動生效日")%>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblEffectDate" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidEffectDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <h2></h2>
+                    <div class="row">
+                        <div class="col-2B"></div>
+                        <div class="col-5" style="background: #ddd">
+                            <%=PageLangs.Get("eform049_Before", "異動前")%>
+                        </div>
+                        <div class="col-5" style="background: #ddd">
+                            <%=PageLangs.Get("eform049_After", "異動後")%>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_Unit", "單位")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="col-4">
+                                <aspxform:XLabel ID="lblOutCocodeName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblOutDeptName" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-4">
+                                 <aspxform:XLabel ID="lblNewCocodeName" runat="server"></aspxform:XLabel>
+                                 <aspxform:XLabel ID="lblNewDeptName" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_Leader", "上層主管")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="col-2">
+                                <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-2">
+                                <aspxform:XLabel ID="lblNewLeaderEmpName" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_DutyScript", "職稱")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="col-2">
+                                <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-2">
+                                <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_DutyClass", "職等")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="col-2">
+                                <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidOutDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-2">
+                                <aspxform:XLabel ID="lblNewDClass" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_JobType", "職務類別")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="col-2">
+                                <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-2">
+                                <aspxform:XLabel ID="lblNewJobTypeName" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_Note", "注意事項")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="row row-cols-1" style="border: 0;">
+                                <div class="col-6">
+                                    <aspxform:XRadioButtonList ID="rblIsPayrollChanged" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                        <asp:ListItem Value="true" Text="是"></asp:ListItem>
+                                        <asp:ListItem Value="false" Text="否"></asp:ListItem>
+                                    </aspxform:XRadioButtonList>
+                                    <aspxform:XLabel ID="lblPayrollChanged_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                                </div>
+                                <div class="col-8">
+                                    <aspxform:XLabel ID="lblPayrollChanged_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                                </div>
+                                <div class="col-6">
+                                    <aspxform:XRadioButtonList ID="rblIsLongTermOversea" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                        <asp:ListItem Value="true" Text="是"></asp:ListItem>
+                                        <asp:ListItem Value="false" Text="否"></asp:ListItem>
+                                    </aspxform:XRadioButtonList>
+                                    <aspxform:XLabel ID="lblLongTermOversea_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                                </div>
+                                <div class="col-8">
+                                    <aspxform:XLabel ID="lblLongTermOversea_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("eform049_IsReportToChairman", "是否需要經集團董事長簽核")%>
+                        </div>
+                        <div class="col-6">
+                            <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                <asp:ListItem Value="true" Text="需要"></asp:ListItem>
+                                <asp:ListItem Value="false" Text="不需要"></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                        </div>
+                    </div>
+                    <h2></h2>
+                    <div class="col-12 p4-text" style="text-align: left;">
+                        <%=PageLangs.Get("eform049_Desc", "說明事項")%>：
+                        <br />
+                        <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
+                        <br>
+                        <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業群總經理)→移入部門主管→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                        <br />
+                        <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                        <br />
+                        <%=PageLangs.Get("eform049_Exp4", "4.人資處依異動生效日進行公告，若實際異動生效日變更，請務必知會移入/出部門主管、人資處主管、會計處主管。")%>
+                        <br />
+                        <%=PageLangs.Get("eform049_Exp5", "5.海外人員異動，其駐外津貼發放或取消日以實際異動生效日為準。")%>
+                    </div>
+                    <h2></h2>
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"/>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"/>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"/>
