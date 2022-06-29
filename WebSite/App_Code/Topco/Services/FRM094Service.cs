@@ -193,6 +193,7 @@ public class FRM094Service
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
         };
 
+        //表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
         if (formData.APP_EFORM_COMMON.Cocode != "M"
             && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
 
