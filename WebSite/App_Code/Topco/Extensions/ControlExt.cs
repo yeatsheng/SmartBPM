@@ -32,4 +32,18 @@ public static class ControlExt
         return new UnclassifiedService().GetBindString(connName, tableName, colName);
     }
     #endregion
+    /// <summary>
+    /// 設定BPM明細資料綁定屬性
+    /// </summary>
+    /// <param name="ctl"></param>
+    /// <param name="ctl"></param>
+    /// <param name="connName">資料庫名稱</param>
+    /// <param name="tableName">資料表名稱</param>
+    /// <param name="hasHeader">是否有標題</param>
+    public static void SetGridAttr(this HtmlControl ctl, string tableName, string connName = "BPMFORMDBConnString", bool hasHeader = true)
+    {
+        var startIndex = hasHeader ? 1 : 0;
+        ctl.Attributes.Add("xdatasource", string.Format("DataSource:{0};TableName:{1}", connName, tableName));
+        ctl.Attributes.Add("dynamicarea", string.Format("{0},1", startIndex));
+    }
 }
