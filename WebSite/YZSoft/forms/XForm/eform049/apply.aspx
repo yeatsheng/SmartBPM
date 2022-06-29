@@ -10,6 +10,12 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform049/UcAtcInLeader.ascx" TagPrefix="uc3" TagName="UcAtcInLeader" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform049/UcAtcInDeptno.ascx" TagPrefix="uc3" TagName="UcAtcInDeptno" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform049/UcAtcSelectEmp.ascx" TagPrefix="uc3" TagName="UcAtcSelectEmp" %>
+
+
+
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -19,22 +25,14 @@
         // 多國語處理
         InitializeLang();
 
-        atcChangeEmpCocode.XDataBindText = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpCocodeName");
+        atcChangeEmpCocode.XDataBindText = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
         atcChangeEmpCocode.XDataBindValue = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpCocode");
-        atcChangeEmpno.XDataBindText = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpName");
-        atcChangeEmpno.XDataBindValue = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpno");
         atcOutCocode.XDataBindText = atcOutCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
         atcOutCocode.XDataBindValue = atcOutCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocode");
         atcOutDeptno.XDataBindText = atcOutDeptno.GetBPMBindingString(tableName: masterTable, colName: "OutDeptName");
         atcOutDeptno.XDataBindValue = atcOutDeptno.GetBPMBindingString(tableName: masterTable, colName: "OutDeptno");
         atcNewCocode.XDataBindText = atcNewCocode.GetBPMBindingString(tableName: masterTable, colName: "NewCocodeName");
         atcNewCocode.XDataBindValue = atcNewCocode.GetBPMBindingString(tableName: masterTable, colName: "NewCocode");
-        atcNewDeptno.XDataBindText = atcNewDeptno.GetBPMBindingString(tableName: masterTable, colName: "NewDeptName");
-        atcNewDeptno.XDataBindValue = atcNewDeptno.GetBPMBindingString(tableName: masterTable, colName: "NewDeptno");
-        atcNewLeaderEmpno.XDataBindText = atcNewLeaderEmpno.GetBPMBindingString(tableName: masterTable, colName: "NewLeaderEmpName");
-        atcNewLeaderEmpno.XDataBindValue = atcNewLeaderEmpno.GetBPMBindingString(tableName: masterTable, colName: "NewLeaderEmpno");
-
-
         txtChangeReason.XDataBind = txtChangeReason.GetBPMBindingString(masterTable);
         dtpEffectDate.XDataBind = dtpEffectDate.GetBPMBindingString(masterTable);
         hidOutLeaderEmpno.XDataBind = hidOutLeaderEmpno.GetBPMBindingString(masterTable);
@@ -66,17 +64,12 @@
         atcNewCocode.DataBind();
         atcOutDeptno.DataSource = srv.GetDeptnoDataTable();
         atcOutDeptno.DataBind();
-        atcNewLeaderEmpno.DataSource = srv.GetLeaderDataTable();
-        atcNewLeaderEmpno.DataBind();
         ddlNewDutyScript.DataSource = srv.ddlDutyBind(LoginUser.CoCode);
         ddlNewDutyScript.DataBind();
         ddlNewDutyScript.Items.Insert(0, "");
         ddlNewDClass.DataSource = srv.DCLASSInitialize();
         ddlNewDClass.DataBind();
         ddlNewDClass.Items.Insert(0, "");
-        atcChangeEmpno.DataSource = srv.BindEmployee(LoginUser.CoCode);
-        atcChangeEmpno.DataBind();
-        hfAcSelectCocodeCacheName.Value = atcChangeEmpno.CacheName;
     }
     /// <summary>
     /// 初始化多語系
@@ -116,10 +109,6 @@
         {
             column.Title = PageLangs.Get(string.Format("EForm049_ChangeEmpCocode_{0}", column.BaseFieldName), column.Title);
         }
-        foreach (AutoCompleteColumn column in atcChangeEmpno.Columns)
-        {
-            column.Title = PageLangs.Get(string.Format("EForm049_ChangeEmpno_{0}", column.BaseFieldName), column.Title);
-        }
         foreach (AutoCompleteColumn column in atcOutCocode.Columns)
         {
             column.Title = PageLangs.Get(string.Format("EForm049_OutCocode_{0}", column.BaseFieldName), column.Title);
@@ -131,14 +120,6 @@
         foreach (AutoCompleteColumn column in atcOutDeptno.Columns)
         {
             column.Title = PageLangs.Get(string.Format("EForm049_OutDeptno_{0}", column.BaseFieldName), column.Title);
-        }
-        foreach (AutoCompleteColumn column in atcNewDeptno.Columns)
-        {
-            column.Title = PageLangs.Get(string.Format("EForm049_NewDeptno_{0}", column.BaseFieldName), column.Title);
-        }
-        foreach (AutoCompleteColumn column in atcNewLeaderEmpno.Columns)
-        {
-            column.Title = PageLangs.Get(string.Format("EForm049_NewLeaderEmpno_{0}", column.BaseFieldName), column.Title);
         }
     }
 </script>
@@ -187,7 +168,7 @@
                                 <%=PageLangs.Get("eform049_EmpName", "姓名(工號)")%>：
                             </div>
                             <div class="col-3" id="divAtcSelectCocode">
-                                <cc1:AutoComplete ID="atcChangeEmpno" runat="server"></cc1:AutoComplete>
+                                <uc3:UcAtcSelectEmp runat="server" ID="UcAtcSelectEmp" />
                             </div>
                         </div>
                     </div>
@@ -262,7 +243,7 @@
                                     <%=PageLangs.Get("eform049_Dept", "部門別")%>：
                                 </div>
                                 <div class="col-2" id="divAtcInCocode">
-                                    <cc1:AutoComplete ID="atcNewDeptno" runat="server"></cc1:AutoComplete>
+                                    <uc3:UcAtcInDeptno runat="server" ID="UcAtcInDeptno" />
                                 </div>
                             </div>
                         </div>
@@ -277,7 +258,7 @@
                                 <aspxform:XTextBox ID="hidOutLeaderEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2" id="divAtcInCocode1">
-                                <cc1:AutoComplete ID="atcNewLeaderEmpno" runat="server"></cc1:AutoComplete>
+                                <uc3:UcAtcInLeader runat="server" ID="UcAtcInLeader" />
                             </div>
                         </div>
                     </div>

@@ -19,7 +19,8 @@ public class eForm049 : YZServiceHandler
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<FormData>();
+        var formData = yzReq.GetFromPostData<Form094Data>();
+        var result = new APP_EFORM_COMMON();
 
         if (string.IsNullOrEmpty(formData.APP_EFORM_COMMON.BPstation))
         {

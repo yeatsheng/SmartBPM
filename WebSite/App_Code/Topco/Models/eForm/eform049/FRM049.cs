@@ -4,7 +4,6 @@
 		public string CoCode { get; set; }
 		public string FormInstID { get; set; }
 		public string ChangeEmpCocode { get; set; }
-	    public string ChangeEmpCocodeName { get; set; }
 	    public string ChangeEmpno { get; set; }
 		public string ChangeEmpName { get; set; }
 		public string ChangeReason { get; set; }

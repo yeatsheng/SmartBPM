@@ -221,10 +221,10 @@ function atcSelectEmpOnChange(e, row, text) {
                 TOPCO.showLoading(false);
                 return;
             }
-            $('#atcOutCocode input[type=hidden]').val(data.cocode);
-            $('#atcOutCocode input[type=text]').val(data.coabbv);
-            $('#atcOutDeptno input[type=hidden]').val(data.deptno);
-            $('#atcOutDeptno input[type=text]').val(data.deptabbv);
+            $('#ext-element-18').val(data.cocode);
+            $('#atcOutCocode_txt_Text').val(data.coabbv);
+            $('#ext-element-22').val(data.deptno);
+            $('#atcOutDeptno_txt_Text').val(data.deptabbv);
             $('#lblOutDutyScript').text(data.duty);
             $('#lblOutDClass').text(data.dclassname);
             $('#hidOutLeaderEmpno').val(data.leader);
