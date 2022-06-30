@@ -119,39 +119,6 @@ public class BPMService
         return Role.GetMembers(conn, roleFullName);
     }
     /// <summary>
-    /// 取得BPM暫存表單的JSON格式資料
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    public string GetJsonDraftFormData<T>(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var did = yz.GetString("did", string.Empty);
-
-        return GetJsonDraftFormData<T>(did);
-    }
-    /// <summary>
-    /// 取得BPM暫存表單的JSON格式資料
-    /// </summary>
-    /// <param name="did">表單暫存編號</param>
-    /// <returns></returns>
-    public string GetJsonDraftFormData<T>(string did)
-    {
-        var xml = GetXMLDraftFormData(did);
-        return ConvertXmlToJson<T>(xml);
-    }
-    /// <summary>
-    /// 取得BPM暫存XML資料格式
-    /// </summary>
-    /// <param name="did"></param>
-    /// <returns></returns>
-    public string GetXMLDraftFormData(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var did = yz.GetString("did", string.Empty);
-        return GetXMLDraftFormData(did);
-    }
-    /// <summary>
     /// 取得BPM暫存XML資料格式
     /// </summary>
     /// <param name="did"></param>
@@ -172,18 +139,6 @@ public class BPMService
         if (string.IsNullOrEmpty(xmlDraftFormData)) return string.Empty;
 
         return xmlDraftFormData;
-    }
-    /// <summary>
-    /// 將json格式資料強制轉換成強型別物件
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="json"></param>
-    /// <returns></returns>
-    public T GetDraftFromJson<T>(string json)
-    {
-        if (string.IsNullOrEmpty(json)) return default(T);
-
-        return JsonConvert.DeserializeObject<T>(json);
     }
     /// <summary>
     /// BPM XML字串轉換成JSON格式
@@ -226,27 +181,41 @@ public class BPMService
 
         return json;
     }
-
-    public IEnumerable<T> GetFormData<T>(string tid) where T : class
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            return GetFormData<T>(ee, tid);
-        }
-    }
     /// <summary>
-    /// 取得表單相關資料
+    /// 取得表單Json格式資料
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param name="tid">表單流程編號</param>
+    /// <param name="ee"></param>
+    /// <param name="tid"></param>
     /// <returns></returns>
-    public IEnumerable<T> GetFormData<T>(IExecutionEngine ee, string tid) where T : class
+    public string GetJsonFormData<T>(string tid)
     {
-        if (string.IsNullOrEmpty(tid)) return new List<T>().AsEnumerable();
+        if (string.IsNullOrEmpty(tid)) return string.Empty;
 
-        var typeName = typeof(T).Name;
-        var sql = string.Format("select * from {0} where TaskID = @TaskID", typeName);
+        var json = string.Empty;
+        var props = typeof(T).GetProperties();
+        var sql = "select * from {0} where TaskID = @TaskID";
+        var sqlParams = new { TaskID = tid };
 
-        return ee.Query<T>(sql, new { TaskID = tid });
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            for (int i = 0; i < props.Length; i++)
+            {
+                var prop = props[i];
+                var propName = prop.Name;
+                var propTypeName = prop.PropertyType.Name;
+                var qSql = string.Format(sql, propName);
+                var data = ee.Query<dynamic>(qSql, sqlParams);
+                var singleJson = JsonConvert.SerializeObject(data.FirstOrDefault());
+
+                if (propTypeName.Contains("List")) singleJson = JsonConvert.SerializeObject(data);
+
+                json += propName + ":" + singleJson + ",";
+            } 
+        }
+
+        json = "{" + json + "}";
+
+        return json;
     }
 }
