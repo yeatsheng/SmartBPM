@@ -29,7 +29,7 @@ public class FRM029Service
         {
             var sql = string.Format(@"
                         SELECT FRM029_R1.SystemId, FRM029_R1.SystemName, FRM029_R1.ShowExpDateType, FRM029_R1.DefaultExpMonths, 
-                                ISNULL(FRM029_R1.ExpDateTitleKey,'0') ExpDateTitleKey, FRM029_R1.MaxExpMonths 
+                                ISNULL(FRM029_R1.ExpDateTitleKey,'0') ExpDateTitleKey, FRM029_R1.MaxExpMonths, FRM029_R1.ExpDateRequired 
                         FROM FRM029_R1 
                         LEFT JOIN 
                         (
@@ -46,7 +46,7 @@ public class FRM029Service
             if (ee.ExecuteDataTable(sql).Rows.Count == 0) //特殊公司別找不到資料時，使用一般公司別的系統類別
             {
                 sql = @"SELECT FRM029_R1.SystemId, FRM029_R1.SystemName, FRM029_R1.ShowExpDateType, FRM029_R1.DefaultExpMonths,
-                            ISNULL(FRM029_R1.ExpDateTitleKey,'0') ExpDateTitleKey, FRM029_R1.MaxExpMonths 
+                            ISNULL(FRM029_R1.ExpDateTitleKey,'0') ExpDateTitleKey, FRM029_R1.MaxExpMonths, FRM029_R1.ExpDateRequired 
                         FROM FRM029_R1 
                         LEFT JOIN 
                         (

@@ -43,7 +43,6 @@
         if (Request["did"] != null)
         {
             hfTempDataDid.Value = Request["did"].ToString();
-            hfTempData.Value = JsonDraftFormData;
         }
 
         // 多國語處理
@@ -327,7 +326,6 @@
             </footer>
             <div>
                 <input type="hidden" id="hfTempDataDid" runat="server">
-                <input type="hidden" id="hfTempData" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />

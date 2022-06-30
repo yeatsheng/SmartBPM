@@ -3,7 +3,7 @@
 $(document).ready(function () {
     showCoCodeColumns();
 
-    if ($("#hfTempData").val() != "") {
+    if ($("#hfTempDataDid").val() != "") {
         loadTempData();
     }
 
@@ -126,8 +126,8 @@ $(document).ready(function () {
 
 //載入暫存資料
 function loadTempData() {
-    var tempData = $("#hfTempData").val();
-    var data = JSON.parse(tempData);
+    debugger;
+    var data = JSON.parse(TOPCO.tempData);
     if (data.FormData.FRM029 == null)
         return;
 
