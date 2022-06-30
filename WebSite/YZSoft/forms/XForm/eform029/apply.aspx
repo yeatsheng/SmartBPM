@@ -30,6 +30,7 @@
             item.Attributes["DefaultExpMonths"] = dataTable.Rows[i]["DefaultExpMonths"].ToString();
             item.Attributes["ExpDateTitleKey"] = dataTable.Rows[i]["ExpDateTitleKey"].ToString();
             item.Attributes["MaxExpMonths"] = dataTable.Rows[i]["MaxExpMonths"].ToString();
+            item.Attributes["ExpDateRequired"] = dataTable.Rows[i]["ExpDateRequired"].ToString();
         }
         ddlSystemId.Items.Insert(0, new ListItem("", ""));
 
@@ -43,6 +44,7 @@
         if (Request["did"] != null)
         {
             hfTempDataDid.Value = Request["did"].ToString();
+            hfTempData.Value = GetJsonDraftFormData<Form029Data>();
         }
 
         // 多國語處理
@@ -326,6 +328,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hfTempDataDid" runat="server">
+                <input type="hidden" id="hfTempData" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />

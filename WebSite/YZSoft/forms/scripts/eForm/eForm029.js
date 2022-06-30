@@ -3,7 +3,7 @@
 $(document).ready(function () {
     showCoCodeColumns();
 
-    if ($("#hfTempDataDid").val() != "") {
+    if ($("#hfTempData").val() != "") {
         loadTempData();
     }
 
@@ -80,17 +80,21 @@ $(document).ready(function () {
             }
 
             var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
+            var isRequired = $("#ddlSystemId").find("option:selected").attr("expdaterequired");
 
             if (systemId != "" && showExpDateType != "0") {
-                if (formData.ExpStartDate == '') {
-                    alert(validateMsg["noExpStartDate"]);
-                    return false;
+                if (isRequired == "Y") {
+                    if (formData.ExpStartDate == '') {
+                        alert(validateMsg["noExpStartDate"]);
+                        return false;
+                    }
+                    else if (formData.ExpEndDate == '') {
+                        alert(validateMsg["noExpEndDate"]);
+                        return false;
+                    }
                 }
-                else if (formData.ExpEndDate == '') {
-                    alert(validateMsg["noExpEndDate"]);
-                    return false;
-                }
-                else {
+
+                if (formData.ExpStartDate != '' && formData.ExpEndDate != '') {
                     var expStartDate = new Date(formData.ExpStartDate);
                     var expEndDate = new Date(formData.ExpEndDate);
 
@@ -126,43 +130,43 @@ $(document).ready(function () {
 
 //載入暫存資料
 function loadTempData() {
-    debugger;
-    var data = JSON.parse(TOPCO.tempData);
-    if (data.FormData.FRM029 == null)
+    var tempData = $("#hfTempData").val();
+    var data = JSON.parse(tempData);
+    if (data.FRM029 == null)
         return;
 
-    $("input[name = rblUseYN][value=" + data.FormData.FRM029.UseYN + "]").prop('checked', true);
+    $("input[name = rblUseYN][value=" + data.FRM029.UseYN + "]").prop('checked', true);
 
-    $("#ddlSystemId").val(data.FormData.FRM029.SystemId);
+    $("#ddlSystemId").val(data.FRM029.SystemId);
 
     //007: 資訊安全策略
-    if (data.FormData.FRM029.SystemId == "007") {
+    if (data.FRM029.SystemId == "007") {
         changeSystemId();
 
-        $("#ddlApplyType").val(data.FormData.FRM029.ApplyType);
+        $("#ddlApplyType").val(data.FRM029.ApplyType);
 
         loadApplyTypeContent(tempData);
     }
     else {
         changeSystemId();
 
-        $("#txtUserNo").val(data.FormData.FRM029.UserNo);
-        if (data.FormData.APP_EFORM_COMMON.Cocode == "T") {
-            $("input[name = coCodeTInstalSoftWare][value=" + data.FormData.FRM029.InstalSoftWare + "]").prop('checked', true);
+        $("#txtUserNo").val(data.FRM029.UserNo);
+        if (data.APP_EFORM_COMMON.Cocode == "T") {
+            $("input[name = coCodeTInstalSoftWare][value=" + data.FRM029.InstalSoftWare + "]").prop('checked', true);
         }
         else {
-            $("input[name = instalSoftWareOptions][value=" + data.FormData.FRM029.InstalSoftWare + "]").prop('checked', true);
+            $("input[name = instalSoftWareOptions][value=" + data.FRM029.InstalSoftWare + "]").prop('checked', true);
         }
-        $("input[name = moreAccounts][value=" + data.FormData.FRM029.MoreAccounts + "]").prop('checked', true);
+        $("input[name = moreAccounts][value=" + data.FRM029.MoreAccounts + "]").prop('checked', true);
 
-        if (data.FormData.FRM029.ExpStartDate != null) {
-            $("#cpExpStartDate").val(data.FormData.FRM029.ExpStartDate.replaceAll("/", "-"));
+        if (data.FRM029.ExpStartDate != null) {
+            $("#cpExpStartDate").val(data.FRM029.ExpStartDate.replaceAll("/", "-"));
         }
-        if (data.FormData.FRM029.ExpEndDate != null) {
-            $("#cpExpEndDate").val(data.FormData.FRM029.ExpEndDate.replaceAll("/", "-"));
+        if (data.FRM029.ExpEndDate != null) {
+            $("#cpExpEndDate").val(data.FRM029.ExpEndDate.replaceAll("/", "-"));
         }
 
-        var usagerInfo = getUsagerInfo(data.FormData.APP_EFORM_COMMON.Cocode, data.FormData.FRM029.UsageUsers);
+        var usagerInfo = getUsagerInfo(data.APP_EFORM_COMMON.Cocode, data.FRM029.UsageUsers);
         if (usagerInfo.length != 0) {
 
             $("#usagerTable tbody").empty();
@@ -171,7 +175,7 @@ function loadTempData() {
                 appendUsage(this.EmpNo, this.EmpName);
             });
         }
-        $("#txtReason").val(data.FormData.FRM029.Reason);
+        $("#txtReason").val(data.FRM029.Reason);
     }
 }
 

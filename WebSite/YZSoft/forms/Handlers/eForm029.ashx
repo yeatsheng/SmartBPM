@@ -51,9 +51,6 @@ public class eForm029 : YZServiceHandler
 
         if (!string.IsNullOrEmpty(applyType))
         {
-            var yzReq = new YZRequest(context);
-            var formData = yzReq.GetFromPostData<Form029Data>();
-
             DataTable dataTable = _frm029Srv.GetFRM029_R2(coCode, applyType);
 
             if (dataTable != null && dataTable.Rows.Count != 0)
@@ -65,7 +62,7 @@ public class eForm029 : YZServiceHandler
                 frm029.NoteTitleKey = dataTable.Rows[0]["NoteTitleKey"].ToString();
                 frm029.Content = dataTable.Rows[0]["content"].ToString();
 
-                applyTypeContentResult = GetApplyTypeContentResult(frm029, formData.APP_EFORM_COMMON.BPstation);
+                applyTypeContentResult = GetApplyTypeContentResult(frm029, "");
             }
         }
 
@@ -226,7 +223,7 @@ public class eForm029 : YZServiceHandler
 
     public object LoadApplyTypeContent(HttpContext context)
     {
-        var formData = _bpmSrv.GetDraftFromJson<Form029Data>(JsonDraftFormData);
+        var formData = GetDraftFormData<Form029Data>();
 
         var applyTypeContentResult = new ApplyTypeContentResult();
 
