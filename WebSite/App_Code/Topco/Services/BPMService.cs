@@ -1,5 +1,7 @@
 ﻿using BPM.Client;
 using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Xml;
@@ -18,7 +20,7 @@ public class BPMService
     public BPMService()
     {
         _bpmClientSrv = new BPMClientService();
-        _dbSrv= new DbService();
+        _dbSrv = new DbService();
     }
 
     public BPMService(IDbService dbSrv)
@@ -223,5 +225,28 @@ public class BPMService
         }
 
         return json;
+    }
+
+    public IEnumerable<T> GetFormData<T>(string tid) where T : class
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            return GetFormData<T>(ee, tid);
+        }
+    }
+    /// <summary>
+    /// 取得表單相關資料
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="tid">表單流程編號</param>
+    /// <returns></returns>
+    public IEnumerable<T> GetFormData<T>(IExecutionEngine ee, string tid) where T : class
+    {
+        if (string.IsNullOrEmpty(tid)) return new List<T>().AsEnumerable();
+
+        var typeName = typeof(T).Name;
+        var sql = string.Format("select * from {0} where TaskID = @TaskID", typeName);
+
+        return ee.Query<T>(sql, new { TaskID = tid });
     }
 }

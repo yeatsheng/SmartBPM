@@ -48,6 +48,18 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
     /// 取得Json格式的暫存資料
     /// </summary>
     public string XMLDraftFormData { get; set; }
+    /// <summary>
+    /// 表單暫存編號
+    /// </summary>
+    public string did { get; set; }
+    /// <summary>
+    /// 表單節點編號
+    /// </summary>
+    public string pid { get; set; }
+    /// <summary>
+    /// 表單流程編號
+    /// </summary>
+    public string tid { get; set; }
 
     public YZServiceHandler()
     {
@@ -68,8 +80,11 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         this.AuthCheck(context);
 
         YZRequest request = new YZRequest(context);
+        did = request.GetString("did", string.Empty);
+        pid = request.GetString("pid", string.Empty);
+        tid = request.GetString("tid", string.Empty);
 
-        XMLDraftFormData = _bpmSrv.GetXMLDraftFormData(context);
+        XMLDraftFormData = _bpmSrv.GetXMLDraftFormData(did);
 
         //模擬仿真訊息
         string simulateAuthcookie = request.GetString("stk", null);
@@ -250,6 +265,24 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
     {
         if (string.IsNullOrEmpty(json)) json = GetJsonDraftFormData<T>();
         return _bpmSrv.GetDraftFromJson<T>(json);
+    }
+    /// <summary>
+    /// 取得表單相關資料
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public IEnumerable<T> GetFormData<T>() where T : class
+    {
+        return _bpmSrv.GetFormData<T>(tid);
+    }
+    /// <summary>
+    /// 取得表單相關資料
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public IEnumerable<T> GetFormData<T>(IExecutionEngine ee) where T : class
+    {
+        return _bpmSrv.GetFormData<T>(ee, tid);
     }
 }
 
