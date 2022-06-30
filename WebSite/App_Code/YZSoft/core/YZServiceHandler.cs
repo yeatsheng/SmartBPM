@@ -47,7 +47,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
     /// <summary>
     /// 取得Json格式的暫存資料
     /// </summary>
-    public string JsonDraftFormData { get; set; }
+    public string XMLDraftFormData { get; set; }
 
     public YZServiceHandler()
     {
@@ -69,7 +69,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
         YZRequest request = new YZRequest(context);
 
-        JsonDraftFormData = _bpmSrv.GetJsonDraftFormData(context);
+        XMLDraftFormData = _bpmSrv.GetXMLDraftFormData(context);
 
         //模擬仿真訊息
         string simulateAuthcookie = request.GetString("stk", null);
@@ -230,16 +230,25 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
                 throw new Exception(Resources.YZStrings.Aspx_LoginUser_Changed);
         }
     }
-
     /// <summary>
-    /// 取得強型別的資料格式
+    /// 取得暫存資料(JSON)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="xml"></param>
+    /// <returns></returns>
+    public string GetJsonDraftFormData<T>(string xml = "")
+    {
+        if (string.IsNullOrEmpty(xml)) xml = XMLDraftFormData;
+        return _bpmSrv.ConvertXmlToJson<T>(xml);
+    }
+    /// <summary>
+    ///  取得暫存資料(強型別)
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
     public T GetDraftFormData<T>(string json = "")
     {
-        if (string.IsNullOrEmpty(json)) json = JsonDraftFormData;
-
+        if (string.IsNullOrEmpty(json)) json = GetJsonDraftFormData<T>();
         return _bpmSrv.GetDraftFromJson<T>(json);
     }
 }

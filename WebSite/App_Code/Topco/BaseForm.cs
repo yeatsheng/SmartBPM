@@ -30,7 +30,6 @@ public class BaseForm : System.Web.UI.Page
     private bool _permission = true;
     private string _permissionMsg = "您沒有該表單的使用權限";
     private bool _isShowCostInfo = true;
-    private string _jsonDraftFormData = string.Empty;
     /// <summary>
     /// 開始執行時間
     /// </summary>
@@ -103,15 +102,8 @@ public class BaseForm : System.Web.UI.Page
     /// <summary>
     /// 取得Json格式的暫存資料
     /// </summary>
-    public string JsonDraftFormData
-    {
-        get
-        {
-            if (!string.IsNullOrEmpty(_jsonDraftFormData)) return _jsonDraftFormData;
+    public string XMLDraftFormData { get; set; }
 
-            return _bpmSrv.GetJsonDraftFormData(Context);
-        }
-    }
     public BaseForm()
     {
         _tamSrv = new TAMService(Context);
@@ -164,6 +156,7 @@ public class BaseForm : System.Web.UI.Page
     protected override void OnPreInit(EventArgs e)
     {
         BeginTime = DateTime.Now;//開始處理時間紀錄
+        XMLDraftFormData = _bpmSrv.GetXMLDraftFormData(Context);
     }
 
     private void SetLoginUser()
@@ -196,14 +189,24 @@ public class BaseForm : System.Web.UI.Page
         });
     }
     /// <summary>
-    /// 取得強型別的資料格式
+    /// 取得暫存資料(JSON)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="xml"></param>
+    /// <returns></returns>
+    public string GetJsonDraftFormData<T>(string xml = "")
+    {
+        if (string.IsNullOrEmpty(xml)) xml = XMLDraftFormData;
+        return _bpmSrv.ConvertXmlToJson<T>(xml);
+    }
+    /// <summary>
+    /// 取得暫存資料(強型別)
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    public T GetDraftFormData<T>(string json ="")
+    public T GetDraftFormData<T>(string json = "")
     {
-        if (string.IsNullOrEmpty(json)) json = JsonDraftFormData;
-
+        if (string.IsNullOrEmpty(json)) json = GetJsonDraftFormData<T>();
         return _bpmSrv.GetDraftFromJson<T>(json);
     }
 }
