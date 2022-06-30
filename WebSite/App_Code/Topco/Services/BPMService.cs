@@ -2,6 +2,7 @@
 using Newtonsoft.Json;
 using System.Linq;
 using System.Web;
+using System.Xml;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
@@ -120,19 +121,40 @@ public class BPMService
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    public string GetJsonDraftFormData(HttpContext context)
+    public string GetJsonDraftFormData<T>(HttpContext context)
     {
         var yz = new YZRequest(context);
         var did = yz.GetString("did", string.Empty);
 
-        return GetJsonDraftFormData(did);
+        return GetJsonDraftFormData<T>(did);
     }
     /// <summary>
     /// 取得BPM暫存表單的JSON格式資料
     /// </summary>
     /// <param name="did">表單暫存編號</param>
     /// <returns></returns>
-    public string GetJsonDraftFormData(string did)
+    public string GetJsonDraftFormData<T>(string did)
+    {
+        var xml = GetXMLDraftFormData(did);
+        return ConvertXmlToJson<T>(xml);
+    }
+    /// <summary>
+    /// 取得BPM暫存XML資料格式
+    /// </summary>
+    /// <param name="did"></param>
+    /// <returns></returns>
+    public string GetXMLDraftFormData(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var did = yz.GetString("did", string.Empty);
+        return GetXMLDraftFormData(did);
+    }
+    /// <summary>
+    /// 取得BPM暫存XML資料格式
+    /// </summary>
+    /// <param name="did"></param>
+    /// <returns></returns>
+    public string GetXMLDraftFormData(string did)
     {
         if (string.IsNullOrEmpty(did)) return string.Empty;
 
@@ -147,10 +169,7 @@ public class BPMService
 
         if (string.IsNullOrEmpty(xmlDraftFormData)) return string.Empty;
 
-        var doc = new System.Xml.XmlDocument();
-        doc.LoadXml(xmlDraftFormData);
-
-        return JsonConvert.SerializeXmlNode(doc); 
+        return xmlDraftFormData;
     }
     /// <summary>
     /// 將json格式資料強制轉換成強型別物件
@@ -162,10 +181,47 @@ public class BPMService
     {
         if (string.IsNullOrEmpty(json)) return default(T);
 
-        //去掉最外層節點
-        json = json.Replace("{\"FormData\":", "");
-        json = json.Substring(0, json.Length - 1);
-
         return JsonConvert.DeserializeObject<T>(json);
+    }
+    /// <summary>
+    /// BPM XML字串轉換成JSON格式
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="xml"></param>
+    /// <returns></returns>
+    public string ConvertXmlToJson<T>(string xml)
+    {
+        if (string.IsNullOrEmpty(xml)) return string.Empty;
+
+        var doc = new XmlDocument();
+        doc.LoadXml(xml);
+
+        var pops = typeof(T).GetProperties();
+        for (int i = 0; i < pops.Length; i++)
+        {
+            if (!pops[i].PropertyType.Name.Contains("List")) continue;
+
+            var popName = pops[i].Name;
+            var listTag = doc.GetElementsByTagName(popName);
+
+            //當XML格式資料為List格式且只有一筆資料時，則強制將其JSON格式轉換成Array格式
+            if (listTag.Count == 1)
+            {
+                var attribute = doc.CreateAttribute("json", "Array", "http://james.newtonking.com/projects/json");
+                attribute.InnerText = "true";
+                var node = listTag.Item(0) as XmlElement;
+                node.Attributes.Append(attribute);
+            }
+        }
+
+        var json = JsonConvert.SerializeXmlNode(doc);
+        if (json.Contains("FormData"))
+        {
+            //去掉最外層節點
+            json = json.Replace("{\"FormData\":", "");
+            json = json.Substring(0, json.Length - 1);
+        }
+
+        return json;
     }
 }
