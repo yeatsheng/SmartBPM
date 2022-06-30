@@ -44,7 +44,7 @@
         if (Request["did"] != null)
         {
             hfTempDataDid.Value = Request["did"].ToString();
-            hfTempData.Value = GetJsonDraftFormData<Form029Data>();
+            hfTempData.Value = GetJsonFormData<Form029Data>();
         }
 
         // 多國語處理

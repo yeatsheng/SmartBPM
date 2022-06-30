@@ -272,9 +272,9 @@ function changeSystemId() {
         $("#ddlApplyType").val("");
         $("#divApplyTypeContent").empty();
         $("#divApplyTypeRemark").empty();
-        $("#divSelectCoSign textarea").val("");
         $("#divUsereFormHistory input").val("");
         TOPCO.clearUploadFiles();
+        TOPCO.clearCosignUsers();
     }
     else {
         $("#divApplyTypeContent").html();

@@ -223,7 +223,7 @@ public class eForm029 : YZServiceHandler
 
     public object LoadApplyTypeContent(HttpContext context)
     {
-        var formData = GetDraftFormData<Form029Data>();
+        var formData = GetFormData<Form029Data>();
 
         var applyTypeContentResult = new ApplyTypeContentResult();
 
