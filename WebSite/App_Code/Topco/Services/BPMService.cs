@@ -1,5 +1,7 @@
 ﻿using BPM.Client;
 using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Xml;
@@ -18,7 +20,7 @@ public class BPMService
     public BPMService()
     {
         _bpmClientSrv = new BPMClientService();
-        _dbSrv= new DbService();
+        _dbSrv = new DbService();
     }
 
     public BPMService(IDbService dbSrv)
@@ -117,39 +119,6 @@ public class BPMService
         return Role.GetMembers(conn, roleFullName);
     }
     /// <summary>
-    /// 取得BPM暫存表單的JSON格式資料
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    public string GetJsonDraftFormData<T>(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var did = yz.GetString("did", string.Empty);
-
-        return GetJsonDraftFormData<T>(did);
-    }
-    /// <summary>
-    /// 取得BPM暫存表單的JSON格式資料
-    /// </summary>
-    /// <param name="did">表單暫存編號</param>
-    /// <returns></returns>
-    public string GetJsonDraftFormData<T>(string did)
-    {
-        var xml = GetXMLDraftFormData(did);
-        return ConvertXmlToJson<T>(xml);
-    }
-    /// <summary>
-    /// 取得BPM暫存XML資料格式
-    /// </summary>
-    /// <param name="did"></param>
-    /// <returns></returns>
-    public string GetXMLDraftFormData(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var did = yz.GetString("did", string.Empty);
-        return GetXMLDraftFormData(did);
-    }
-    /// <summary>
     /// 取得BPM暫存XML資料格式
     /// </summary>
     /// <param name="did"></param>
@@ -170,18 +139,6 @@ public class BPMService
         if (string.IsNullOrEmpty(xmlDraftFormData)) return string.Empty;
 
         return xmlDraftFormData;
-    }
-    /// <summary>
-    /// 將json格式資料強制轉換成強型別物件
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="json"></param>
-    /// <returns></returns>
-    public T GetDraftFromJson<T>(string json)
-    {
-        if (string.IsNullOrEmpty(json)) return default(T);
-
-        return JsonConvert.DeserializeObject<T>(json);
     }
     /// <summary>
     /// BPM XML字串轉換成JSON格式
@@ -221,6 +178,43 @@ public class BPMService
             json = json.Replace("{\"FormData\":", "");
             json = json.Substring(0, json.Length - 1);
         }
+
+        return json;
+    }
+    /// <summary>
+    /// 取得表單Json格式資料
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="ee"></param>
+    /// <param name="tid"></param>
+    /// <returns></returns>
+    public string GetJsonFormData<T>(string tid)
+    {
+        if (string.IsNullOrEmpty(tid)) return string.Empty;
+
+        var json = string.Empty;
+        var props = typeof(T).GetProperties();
+        var sql = "select * from {0} where TaskID = @TaskID";
+        var sqlParams = new { TaskID = tid };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            for (int i = 0; i < props.Length; i++)
+            {
+                var prop = props[i];
+                var propName = prop.Name;
+                var propTypeName = prop.PropertyType.Name;
+                var qSql = string.Format(sql, propName);
+                var data = ee.Query<dynamic>(qSql, sqlParams);
+                var singleJson = JsonConvert.SerializeObject(data.FirstOrDefault());
+
+                if (propTypeName.Contains("List")) singleJson = JsonConvert.SerializeObject(data);
+
+                json += propName + ":" + singleJson + ",";
+            } 
+        }
+
+        json = "{" + json + "}";
 
         return json;
     }

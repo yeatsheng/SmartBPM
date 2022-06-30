@@ -100,9 +100,17 @@ public class BaseForm : System.Web.UI.Page
         }
     }
     /// <summary>
-    /// 取得Json格式的暫存資料
+    /// 表單暫存編號
     /// </summary>
-    public string XMLDraftFormData { get; set; }
+    public string did { get; set; }
+    /// <summary>
+    /// 表單節點編號
+    /// </summary>
+    public string pid { get; set; }
+    /// <summary>
+    /// 表單流程編號
+    /// </summary>
+    public string tid { get; set; }
 
     public BaseForm()
     {
@@ -156,7 +164,12 @@ public class BaseForm : System.Web.UI.Page
     protected override void OnPreInit(EventArgs e)
     {
         BeginTime = DateTime.Now;//開始處理時間紀錄
-        XMLDraftFormData = _bpmSrv.GetXMLDraftFormData(Context);
+
+        var yz = new YZRequest(Context);
+
+        did = yz.GetString("did", string.Empty);
+        pid = yz.GetString("pid", string.Empty);
+        tid = yz.GetString("tid", string.Empty);
     }
 
     private void SetLoginUser()
@@ -189,24 +202,28 @@ public class BaseForm : System.Web.UI.Page
         });
     }
     /// <summary>
-    /// 取得暫存資料(JSON)
+    /// 取得表單相關資料(Json)
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param name="xml"></param>
     /// <returns></returns>
-    public string GetJsonDraftFormData<T>(string xml = "")
+    public string GetJsonFormData<T>() 
     {
-        if (string.IsNullOrEmpty(xml)) xml = XMLDraftFormData;
-        return _bpmSrv.ConvertXmlToJson<T>(xml);
+        if (!string.IsNullOrEmpty(did))
+        {
+            var xml = _bpmSrv.GetXMLDraftFormData(did);
+            return _bpmSrv.ConvertXmlToJson<T>(xml);
+        }
+
+        return _bpmSrv.GetJsonFormData<T>(tid);
     }
     /// <summary>
-    /// 取得暫存資料(強型別)
+    /// 取得表單相關資料(強型別)
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    public T GetDraftFormData<T>(string json = "")
+    public T GetFormData<T>()
     {
-        if (string.IsNullOrEmpty(json)) json = GetJsonDraftFormData<T>();
-        return _bpmSrv.GetDraftFromJson<T>(json);
+        var json = GetJsonFormData<T>();
+        return JsonConvert.DeserializeObject<T>(json);
     }
 }
