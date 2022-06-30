@@ -51,6 +51,9 @@ public class eForm029 : YZServiceHandler
 
         if (!string.IsNullOrEmpty(applyType))
         {
+            var yzReq = new YZRequest(context);
+            var formData = yzReq.GetFromPostData<Form029Data>();
+
             DataTable dataTable = _frm029Srv.GetFRM029_R2(coCode, applyType);
 
             if (dataTable != null && dataTable.Rows.Count != 0)
@@ -62,7 +65,7 @@ public class eForm029 : YZServiceHandler
                 frm029.NoteTitleKey = dataTable.Rows[0]["NoteTitleKey"].ToString();
                 frm029.Content = dataTable.Rows[0]["content"].ToString();
 
-                applyTypeContentResult = GetApplyTypeContentResult(frm029);
+                applyTypeContentResult = GetApplyTypeContentResult(frm029, formData.APP_EFORM_COMMON.BPstation);
             }
         }
 
@@ -107,6 +110,7 @@ public class eForm029 : YZServiceHandler
 
                 foreach (ApplyTypeContent applyTypeContent in data)
                 {
+                    string headerName = string.Empty;
                     foreach (ApplyTypeContentCell cell in applyTypeContent.Cell)
                     {
                         for (int i = 0; i < cell.Control.Count; i++)
@@ -115,6 +119,12 @@ public class eForm029 : YZServiceHandler
 
                             switch (control.TagName)
                             {
+                                case "Label":
+                                    if (cell.IsHeader.Equals("Y"))
+                                    {
+                                        headerName += PageLangs.Get(control.TitleKey, control.Text);
+                                    }
+                                    break;
                                 case "TextBox":
                                 case "CalendarPicker":
                                 case "CheckBox":
@@ -127,7 +137,8 @@ public class eForm029 : YZServiceHandler
                                         Cell_Idx = cell.Cell_Idx,
                                         TagName = control.TagName,
                                         Idx = control.Idx,
-                                        KeyName = control.KeyName
+                                        KeyName = control.KeyName,
+                                        HeaderName = headerName
                                     };
 
                                     if (!applyTypeValues.Exists(x => x.KeyName == applyTypeValue.KeyName))
@@ -215,14 +226,13 @@ public class eForm029 : YZServiceHandler
 
     public object LoadApplyTypeContent(HttpContext context)
     {
-        var draftFormData = JsonDraftFormData.Replace("{\"FormData\":", "").Replace("}}}", "}}");//去掉最外層節點
-        var formData = JsonConvert.DeserializeObject<Form029Data>(draftFormData);
+        var formData = _bpmSrv.GetDraftFromJson<Form029Data>(JsonDraftFormData);
 
         var applyTypeContentResult = new ApplyTypeContentResult();
 
         if (formData.FRM029 != null)
         {
-            applyTypeContentResult = GetApplyTypeContentResult(formData.FRM029);
+            applyTypeContentResult = GetApplyTypeContentResult(formData.FRM029, formData.APP_EFORM_COMMON.BPstation);
         }
 
         return applyTypeContentResult;
@@ -233,7 +243,7 @@ public class eForm029 : YZServiceHandler
     /// </summary>
     /// <param name="frm029">應用系統使用申請表物件</param>
     /// <returns>申請類別內容</returns>
-    private ApplyTypeContentResult GetApplyTypeContentResult(FRM029 frm029)
+    private ApplyTypeContentResult GetApplyTypeContentResult(FRM029 frm029, string bpStation)
     {
         var content = string.Empty;
         var remark = string.Empty;
@@ -355,6 +365,13 @@ public class eForm029 : YZServiceHandler
                                 content += "</div>";
                                 break;
                             case "CheckBox":
+                                if (!bpStation.Equals("F"))
+                                {
+                                    if (control.KeyName.Equals("HasOffShelf"))
+                                    {
+                                        continue;
+                                    }
+                                }
                                 if (hasValue)
                                 {
                                     var applyTypeValue = dataValues.FirstOrDefault<ApplyTypeValue>(x => x.KeyName == control.KeyName);
@@ -447,7 +464,15 @@ public class eForm029 : YZServiceHandler
                         lasTagName = control.TagName;
                     }
                 }
-                content += "</div>";
+                //移除空的資料列
+                if (!content.EndsWith("<div class='row'>"))
+                {
+                    content += "</div>";
+                }
+                else
+                {
+                    content = content.Remove(content.Length - 17);
+                }
             }
 
             content = content.Replace("\\", "\\\\").Replace("\'", "\"");
@@ -587,6 +612,7 @@ public class ApplyTypeValue
     public string Required { get; set; }
     public string KeyName { get; set; }
     public string Value { get; set; }
+    public string HeaderName { get; set; }
 }
 
 public class UsagersInfo

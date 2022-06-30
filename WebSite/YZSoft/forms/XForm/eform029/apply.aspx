@@ -346,9 +346,7 @@
                 noReason: '<%=string.Format(PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.Get("EForm029_Reason", "簡述申請/取消的內容及理由"))%>',
                 noExpStartDate: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ExpStartDate", "使用期限開始日期"))%>',
                 noExpEndDate: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ExpEndDate", "使用期限結束日期"))%>',
-                txtEIPAnnounceContent: '<%= PageLangs.Get("eform094_validate_EIPAnnounceContent","請輸入EIP內容") %>',
-                dtpEIPAnnounceDate: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDate","請選擇EIP公告期限") %>',
-                dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
+                requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>'
             };
         });
     </script>

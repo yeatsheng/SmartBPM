@@ -38,9 +38,37 @@ $(document).ready(function () {
         }
 
         if (systemId == '007') {
-
-            if (formData["ApplyType"] == '') {
+            var applyType = formData["ApplyType"];
+            if (applyType == '') {
                 alert(validateMsg["noApplyType"]);
+                return false;
+            }
+
+            var result = getApplyTypeValues(YZSoft.LoginUser.CoCode, applyType);
+            var contentValue = JSON.parse(formData.ContentValue);
+            var msg = "";
+            $(result.applytypevalues).each(function () {
+                if (this["Required"] == "Y") {
+                    var headerName = this["HeaderName"];
+                    var rowIndex = this["Row_Idx"];
+                    var cellIndex = this["Cell_Idx"];
+                    var idx = this["Idx"];
+                    $(contentValue).each(function () {
+                        if (rowIndex == this.Row_Idx && cellIndex == this.Cell_Idx && idx == this.Idx) {
+                            if (this.Value == "") {
+                                msg = validateMsg["requiredInput"].replaceAll('{0}', headerName);
+                                return false;
+                            }
+                        }
+                    });
+
+                    if (msg != "")
+                        return false;
+                }
+            });
+
+            if (msg != "") {
+                alert(msg);
                 return false;
             }
         }
@@ -240,9 +268,9 @@ function changeSystemId() {
         $("#ddlApplyType").val("");
         $("#divApplyTypeContent").empty();
         $("#divApplyTypeRemark").empty();
-        $("#divSelectCoSign textarea").val("03372");
+        $("#divSelectCoSign textarea").val("");
         $("#divUsereFormHistory input").val("");
-
+        TOPCO.clearUploadFiles();
     }
     else {
         $("#divApplyTypeContent").html();
@@ -531,10 +559,10 @@ function setValue() {
 
     if (systemId == "007") {
         var applyType = $("#ddlApplyType").val();
-        if (applyType != "-1" && applyType != "") {
-            TOPCO.setFormValue(formId, "ApplyType", applyType);
-            TOPCO.setFormValue(formId, "ApplyTypeName", $("#ddlApplyType option:selected").text());
+        TOPCO.setFormValue(formId, "ApplyType", applyType);
+        TOPCO.setFormValue(formId, "ApplyTypeName", $("#ddlApplyType option:selected").text());
 
+        if (applyType != "-1" && applyType != "") {
             var result = getApplyTypeValues(YZSoft.LoginUser.CoCode, applyType);
             var contentValue = [];
             $(result.applytypevalues).each(function () {
@@ -542,7 +570,7 @@ function setValue() {
                 if (this["TagName"] == "CalendarPicker") {
                     value = $("[name = " + this.KeyName + "]").val().replaceAll("-", "/");
                 }
-                else if (this["TagName"] == "RadioButton") {
+                else if (this["TagName"] == "RadioButton" || this["TagName"] == "CheckBox") {
                     value = $("[name = " + this.KeyName + "]:checked").val() ?? "";
                 }
                 else {
