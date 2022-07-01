@@ -37,6 +37,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     private void BindingControl()
     {
         lblApplyEmpName.XDataBind = lblApplyEmpName.GetBPMBindingString(BindTable);
+        hidApplyEmpNo.XDataBind = hidApplyEmpNo.GetBPMBindingString(BindTable);
         lblApplyEmpNo.XDataBind = lblApplyEmpNo.GetBPMBindingString(BindTable);
         lblFormInstID.XDataBind = lblFormInstID.GetBPMBindingString(BindTable);
         hidApplyDeptNO.XDataBind = hidApplyDeptNO.GetBPMBindingString(BindTable);
@@ -50,6 +51,11 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         hidTaskID.XDataBind = hidTaskID.GetBPMBindingString(BindTable);
         hidDestinationUser.XDataBind = hidDestinationUser.GetBPMBindingString(BindTable);
         hidBPstation.XDataBind = hidBPstation.GetBPMBindingString(BindTable);
+
+        hidSUser.XDataBind = hidSUser.GetBPMBindingString(BindTable);
+        hidSUserName.XDataBind = hidSUserName.GetBPMBindingString(BindTable);
+        hidXUser.XDataBind = hidXUser.GetBPMBindingString(BindTable);
+        hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(BindTable);
     }
 
     private void InitControlData()
@@ -70,7 +76,12 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         lblGrpHireDate.Text = userInfo.GHireDate;
         lblGrpWorkYears.Text = userInfo.WorkYears;
         hidCoCode.Text = userInfo.CoCode;
-        
+
+        hidSUser.Text = userInfo.UserID;
+        hidSUserName.Text = userInfo.UserName;
+        hidXUser.Text = userInfo.UserID;
+        hidXUserName.Text = userInfo.UserName;
+
         switch (DisplayStyle)
         {
             case "A":
@@ -97,11 +108,17 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
                 break;
             default:
                 lblApplyEmpNo.Visible = lblApplyEmpNo_Left.Visible = lblApplyEmpNo_Right.Visible = false;
+                hidApplyEmpNo.Visible = true;
                 trEmpInfo1.Visible = trEmpInfo2.Visible = trEmpInfo4.Visible = false;
                 break;
         }
 
         ddlPriority.Enabled = !ReadOnly;
+
+        if (ReadOnly)
+        {
+            hidSUser.Visible = hidSUserName.Visible = false;
+        }
 
     }
 }

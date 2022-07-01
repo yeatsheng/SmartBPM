@@ -10,6 +10,7 @@
         <asp:Label ID="lblApplyEmpNo_Left" runat="server">(</asp:Label>
         <aspxform:XLabel ID="lblApplyEmpNo" runat="server"></aspxform:XLabel>
         <asp:Label ID="lblApplyEmpNo_Right" runat="server">)</asp:Label>
+        <aspxform:XTextBox ID="hidApplyEmpNo" runat="server" HiddenInput="true" Visible="false"></aspxform:XTextBox>
     </div>
     <div class="col-2B ">
         <%=PageLangs.Get("EForm_ApplyInfo_EFormSN", "申請單號")%>
@@ -92,6 +93,11 @@
         </div>
     </div>
 </div>
+
+<aspxform:XTextBox ID="hidSUser" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidSUserName" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true" ></aspxform:XTextBox>
 
 <aspxform:XTextBox ID="hidTaskID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
