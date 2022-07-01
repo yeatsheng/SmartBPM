@@ -29,7 +29,7 @@ public class FRM049Service
         var nextUser = string.Empty;
         var station = string.Empty;
 
-        nextUser = GetNextUserInStationA(formData, LoginUser, out station);
+        nextUser = GetNextUserInStationA(formData, LoginUser.UserID, out station);
         #region D-會簽人員
         if (!string.IsNullOrEmpty(nextUser))
         {
@@ -37,28 +37,29 @@ public class FRM049Service
             return nextUser;
         }
         #endregion
-
-        nextUser = GetNextUserInStationB(formData, LoginUser, out station);
-        if (string.IsNullOrEmpty(nextUser))
-        {
-            nextUser = GetNextUserInStationC(formData, LoginUser, out station);
-            if (string.IsNullOrEmpty(nextUser))
-            {
-                #region D-階層主管
-                nextUser = GetNextUserInStationD(formData, LoginUser, out station);
-                bpStation = station;
-                return nextUser;
-                #endregion
-            }
-            #region C-移入部門主管
-            bpStation = station;
-            return nextUser;
-            #endregion
-        }
-        #region B-移出部門主管
         bpStation = station;
         return nextUser;
-        #endregion
+        //nextUser = GetNextUserInStationB(formData, LoginUser, out station);
+        //if (string.IsNullOrEmpty(nextUser))
+        //{
+        //    nextUser = GetNextUserInStationC(formData, LoginUser, out station);
+        //    if (string.IsNullOrEmpty(nextUser))
+        //    {
+        //        #region D-階層主管
+        //        nextUser = GetNextUserInStationD(formData, LoginUser, out station);
+        //        bpStation = station;
+        //        return nextUser;
+        //        #endregion
+        //    }
+        //    #region C-移入部門主管
+        //    bpStation = station;
+        //    return nextUser;
+        //    #endregion
+        //}
+        //#region B-移出部門主管
+        //bpStation = station;
+        //return nextUser;
+        //#endregion
     }
     // <summary>
     /// 取得會簽送出後，下一關的簽核資訊
@@ -70,7 +71,7 @@ public class FRM049Service
     public string GetNextUserFromStationA(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
     {
         var station = string.Empty;
-        var nextUser = GetNextUserInStationA(formData, LoginUser, out station);
+        var nextUser = GetNextUserInStationA(formData, LoginUser.UserID, out station);
 
         #region D-會簽人員
         if (!string.IsNullOrEmpty(nextUser))
@@ -79,39 +80,40 @@ public class FRM049Service
             return nextUser;
         }
         #endregion
-
-        nextUser = GetNextUserInStationB(formData, LoginUser, out station);
-        if(string.IsNullOrEmpty(nextUser))
-        {
-            nextUser = GetNextUserInStationC(formData, LoginUser, out station);
-            if(string.IsNullOrEmpty(nextUser))
-            {
-                #region D-階層主管
-                nextUser = GetNextUserInStationD(formData, LoginUser, out station);
-                bpStation = station;
-                return nextUser;
-                #endregion
-            }
-            #region C-移入部門主管
-            bpStation = station;
-            return nextUser;
-            #endregion
-        }
-        #region B-移出部門主管
         bpStation = station;
         return nextUser;
-        #endregion
+        //nextUser = GetNextUserInStationB(formData, LoginUser, out station);
+        //if(string.IsNullOrEmpty(nextUser))
+        //{
+        //    nextUser = GetNextUserInStationC(formData, LoginUser, out station);
+        //    if(string.IsNullOrEmpty(nextUser))
+        //    {
+        //        #region D-階層主管
+        //        nextUser = GetNextUserInStationD(formData, LoginUser, out station);
+        //        bpStation = station;
+        //        return nextUser;
+        //        #endregion
+        //    }
+        //    #region C-移入部門主管
+        //    bpStation = station;
+        //    return nextUser;
+        //    #endregion
+        //}
+        //#region B-移出部門主管
+        //bpStation = station;
+        //return nextUser;
+        //#endregion
     }
     /// <summary>
     /// 取得會簽人員的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns>
-    private string GetNextUserInStationA(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationA(Form049Data formData, string currentUserId, out string bpStation)
     {
-        var nextUser = _procSrv.GetBPCoSignNextUser(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.ApplyEmpNo, LoginUser.UserID);
+        var nextUser = _procSrv.GetBPCoSignNextUser(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
 
         if (string.IsNullOrEmpty(nextUser))
         {

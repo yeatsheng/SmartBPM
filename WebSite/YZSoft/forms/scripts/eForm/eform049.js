@@ -3,6 +3,8 @@
     TOPCO.FnBeforeDraft = function (data) {
 
         TOPCO.tempData = data;//將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+
+        TOPCO.showLoading();
         $.ajax({
             type: 'Post',
             url: '../../Handlers/eForm049.ashx?method=DoTransaction',
@@ -33,35 +35,36 @@
 
     TOPCO.FnBeforeSubmit = function (data) {
         TOPCO.tempData = data;//將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
-        console.log(data);
-        //if (!validation(data)) return false;
-       
-        //$.ajax({
-        //    type: 'Post',
-        //    url: '../../Handlers/eForm049.ashx?method=DoTransaction',
-        //    async: false,
-        //    data: JSON.stringify(data['FormData']),
-        //    success: function (result) {
 
-        //        try {
-        //            var data = JSON.parse(result);
+        if (!validation(data)) return false;
 
-        //            //將要寫入的資料補充進去
-        //            TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
-        //            TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
-        //            setValue();
+        TOPCO.showLoading();
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/eForm049.ashx?method=DoTransaction',
+            async: false,
+            data: JSON.stringify(data['FormData']),
+            success: function (result) {
 
-        //        } catch (e) {
-        //            return false;
-        //        }
+                try {
+                    var data = JSON.parse(result);
 
-        //        TOPCO.showLoading(false);
-        //    },
-        //    error: function (jqXHR, textStatus, errorThrown) {
-        //        TOPCO.showLoading(false);
-        //        return false;
-        //    }
-        //});
+                    //將要寫入的資料補充進去
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
+                    setValue();
+
+                } catch (e) {
+                    return false;
+                }
+
+                TOPCO.showLoading(false);
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                TOPCO.showLoading(false);
+                return false;
+            }
+        });
 
         return true;
     }    
@@ -70,13 +73,54 @@ function validation(data) {
 
     var msg = '';
     var frm049 = data['FormData']['FRM049'];
+    frm049['ChangeEmpno'] = $('#atcChangeEmpno input[type=hidden]').val();
+    frm049['OutCocode'] = $('#ext-element-18').val();
+    frm049['OutDeptName'] = $('#atcOutDeptno input[type=text]').val();
+    frm049['NewDeptName'] = $('#atcNewDeptno input[type=text]').val();
+    frm049['NewLeaderEmpName'] = $('#atcNewLeaderEmpno input[type=text]').val();
+    frm049['NewJobType'] = $('#ddlNewJobType select').val();
     if (frm049['ChangeEmpCocode'] == '') {
         msg += (validateMsg['atcSelectCocodeValue'] + '\n');
         result = false;
     }
-
     if (frm049['ChangeEmpno'] == '') {
         msg += (validateMsg['atcSelectEmpValue'] + '\n');
+        result = false;
+    }
+    if (frm049['ChangeReason'] == '') {
+        msg += (validateMsg['txtChangeReasonValue'] + '\n');
+        result = false;
+    }
+    if (frm049['EffectDate'] == '') {
+        msg += (validateMsg['dtpEffectDateValue'] + '\n');
+        result = false;
+    }
+    if (frm049['OutCocode'] == '') {
+        msg += (validateMsg['atcOutCocodeValue'] + '\n');
+        result = false;
+    }
+    if (frm049['OutDeptName'] == '') {
+        msg += (validateMsg['atcOutDeptnoValue'] + '\n');
+        result = false;
+    }
+    if (frm049['NewCocode'] == '') {
+        msg += (validateMsg['atcNewCocodeValue'] + '\n');
+        result = false;
+    }
+    if (frm049['NewDeptName'] == '') {
+        msg += (validateMsg['atcNewDeptnoValue'] + '\n');
+        result = false;
+    }
+    if (frm049['NewLeaderEmpName'] == '') {
+        msg += (validateMsg['atcNewLeaderValue'] + '\n');
+        result = false;
+    }
+    if (frm049['NewJobType'] == '') {
+        msg += (validateMsg['ddlNewJobTypeValue'] + '\n');
+        result = false;
+    }
+    if (frm049['IsReportToChairman'] == '') {
+        msg += (validateMsg['rblIsReportToChairmanValue'] + '\n');
         result = false;
     }
 

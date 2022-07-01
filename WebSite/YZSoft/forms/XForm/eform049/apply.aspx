@@ -385,10 +385,10 @@
             dtpEffectDateValue: '<%= PageLangs.Get("eform049_validate_dtpEffectDate","請選擇異動生效日") %>',
             atcOutCocodeValue: '<%= PageLangs.Get("eform049_validate_atcOutCocode","請選擇異動前公司別") %>',
             atcOutDeptnoValue: '<%= PageLangs.Get("eform049_validate_atcOutDeptno","請選擇異動前部門別") %>',
-            atcInCocodeValue: '<%= PageLangs.Get("eform049_validate_atcInCocode","請選擇異動後公司別") %>',
-            atcInDeptnoValue: '<%= PageLangs.Get("eform049_validate_atcInDeptno","請選擇異動後部門別") %>',
+            atcNewCocodeValue: '<%= PageLangs.Get("eform049_validate_atcNewCocode","請選擇異動後公司別") %>',
+            atcNewDeptnoValue: '<%= PageLangs.Get("eform049_validate_atcNewDeptno","請選擇異動後部門別") %>',
             atcNewLeaderValue: '<%= PageLangs.Get("eform049_validate_atcNewLeader","請選擇異動後上層主管") %>',
-            ddlDutyValue: '<%= PageLangs.Get("eform049_validate_ddlDuty","請選擇異動後職稱") %>',
+            ddlNewJobTypeValue: '<%= PageLangs.Get("eform049_validate_ddlNewJobType","請選擇異動後職稱") %>',
             ddlJobTypeValue: '<%= PageLangs.Get("eform049_validate_ddlJobType","請選擇異動後職務類別") %>',
             rblIsReportToChairmanValue: '<%= PageLangs.Get("eform049_validate_rblIsReportToChairman","請選擇是否需要經集團董事長簽核") %>',
         };

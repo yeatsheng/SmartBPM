@@ -29,6 +29,10 @@ public class eForm049 : YZServiceHandler
                 result.DestinationUser = _srv.GetNextUserFromStationA(formData, LoginUser, out bpStation);
                 result.BPstation = bpStation;
                 break;
+            default:
+                result.DestinationUser = _srv.GetNextUserFromApply(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
         }
 
         return result;
