@@ -157,10 +157,10 @@
                             <%=PageLangs.Get("eform049_DutyScript", "職稱")%>
                         </div>
                         <div class="col-10">
-                            <div class="col-2">
+                            <div class="col-4">
                                 <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-2">
+                            <div class="col-4">
                                 <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
                             </div>
                         </div>

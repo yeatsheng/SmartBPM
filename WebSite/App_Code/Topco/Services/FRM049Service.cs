@@ -216,19 +216,7 @@ public class FRM049Service
     {
         bpStation = "J";
         return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, formData.FRM049.ChangeEmpno);
-    }
-    /// <summary>
-    /// 取得人事承辦的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns> 
-    private string GetNextUserInStationH(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
-    {
-        bpStation = "H";
-        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1");
-    }
+    }   
     /// <summary>
     /// 取得機票負責人的簽核資訊
     /// </summary>
@@ -247,10 +235,11 @@ public class FRM049Service
     /// <param name="formData"></param>
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
+    /// <param name="Station"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationFINISH(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationHR(Form049Data formData, UserInfoModel LoginUser, out string bpStation,string Station)
     {
-        bpStation = "FINISH";
+        bpStation = Station;
         return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1");
     }
 
