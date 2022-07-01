@@ -6,9 +6,9 @@ using System.Web;
 /// <summary>
 /// CommonService 的摘要描述
 /// </summary>
-public class UnclassifiedService
+public class SharedService
 {
-    public UnclassifiedService()
+    public SharedService()
     {
 
     }

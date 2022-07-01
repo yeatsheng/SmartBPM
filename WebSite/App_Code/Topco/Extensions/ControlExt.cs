@@ -29,7 +29,7 @@ public static class ControlExt
     /// <returns></returns>
     public static string GetBPMBindingString(this WebControl ctl, string tableName, string colName, string connName = "BPMFORMDBConnString")
     {
-        return new UnclassifiedService().GetBindString(connName, tableName, colName);
+        return new SharedService().GetBindString(connName, tableName, colName);
     }
     #endregion
     /// <summary>

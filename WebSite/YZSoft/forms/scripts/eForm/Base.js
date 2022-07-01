@@ -106,13 +106,13 @@ TOPCO = {
         });
         return users;
     },//取得當前會簽人員資料
-    clearCosignUsers: function() {
+    clearCosignUsers: function () {
         var coSignUserGrid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
 
         coSignUserGrid.clearBlocks();
         $('#ucSelectCoSign_macCoSign').val('');
     },//清空會簽人員
-    appendCosignUsers: function(userids) {
+    appendCosignUsers: function (userids) {
 
         if (userids.forEach === undefined) userids = userids.split(',');
         var coUsers = TOPCO.getCosignUsers();
@@ -141,7 +141,36 @@ TOPCO = {
             $macCoSign.val($macCoSign.val() + '"' + cosignUserName + '"(' + cosignUser + ');');
         });
 
-    }//附加會簽人員
+    },//附加會簽人員
+    getBPRoleUser: function (roleid, cocode) {
+
+        var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
+
+        if (roleid !== undefined) url += '&roleid=' + roleid;
+        if (cocode !== undefined) url += '&cocode=' + cocode;
+
+        getBPRoleUserResult = null;
+
+        TOPCO.showLoading();
+        $.ajax({
+            type: 'Get',
+            url: url,
+            async: false,
+            success: function (result) {
+                try {
+                    getBPRoleUserResult = JSON.parse(Ext.decode(result));
+                } catch (e) {
+
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+            }
+        });
+
+        TOPCO.showLoading(false);
+        return getBPRoleUserResult;
+    }//取得簽核腳色資料
 };
 
 $(document).ready(function (e) {
