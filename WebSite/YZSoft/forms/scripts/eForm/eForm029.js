@@ -1,13 +1,13 @@
 ﻿var formId = "FRM029";
+var cosignFormId = "";
 
 $(document).ready(function () {
     showCoCodeColumns();
 
-    if ($("#hfTempData").val() != "") {
-        loadTempData();
-    }
-
     TOPCO.FnsReady.push(function () {
+        if ($("#hfTempData").val() != "") {
+            loadTempData();
+        }
     });
 
     TOPCO.FnBeforeDraft = function (data) {
@@ -621,6 +621,26 @@ function setValue() {
         if (showExpDateType != "0") {
             TOPCO.setFormValue(formId, 'ExpStartDate', $('#cpExpStartDate').val().replaceAll("-", "/"));
             TOPCO.setFormValue(formId, 'ExpEndDate', $('#cpExpEndDate').val().replaceAll("-", "/"));
+        }
+
+        const deptNoT = ["S3000", "S3020"];
+        const deptNoOther = ["00180", "00220", "00221", "00222", "Z0001"];
+        if ((YZSoft.LoginUser.CoCode == "T" && deptNoT.includes(YZSoft.LoginUser.DeptNo) == false)
+            || (YZSoft.LoginUser.CoCode != "T" && deptNoOther.includes(YZSoft.LoginUser.DeptNo) == false)) {
+            if (systemId == "700") {
+                var accountAdmin = TOPCO.getBPRoleUser("Account_Admin", YZSoft.LoginUser.CoCode);
+                TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+                    CosignUser: accountAdmin.userId,
+                    CosignUserName: accountAdmin.userName
+                });
+            }
+            else if (systemId == "701") {
+                var financialAdmin = TOPCO.getBPRoleUser("Financial_admin", YZSoft.LoginUser.CoCode);
+                TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+                    CosignUser: financialAdmin.userId,
+                    CosignUserName: financialAdmin.userName
+                });
+            }
         }
     }
 }

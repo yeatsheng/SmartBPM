@@ -24,7 +24,8 @@ public class eForm029 : YZServiceHandler
     private readonly IBPMClientService _bpmClientSrv;
     private readonly ILogService _logSrv;
     private readonly IMsgService _MsgSrv;
-    private FRM029Service _frm029Srv;
+    private readonly FRM029Service _frm029Srv;
+    private readonly ProcessService _processSrv;
 
     public eForm029()
     {
@@ -35,6 +36,7 @@ public class eForm029 : YZServiceHandler
         _logSrv = new LogService();
         _MsgSrv = new MsgService();
         _frm029Srv = new FRM029Service(_dbSrv);
+        _processSrv = new ProcessService();
     }
 
     /// <summary>
@@ -191,6 +193,25 @@ public class eForm029 : YZServiceHandler
         }
 
         return content;
+    }
+
+    /// <summary>
+    /// 取得角色工號
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object GetBPRoleUser(HttpContext context)
+    {
+        var coCode = context.Request.QueryString["coCode"];
+        var bpRoleId = context.Request.QueryString["bpRoleId"];
+
+        var empNo = _processSrv.GetBPRoleUser(coCode, bpRoleId);
+
+        return new BPRoleUserResult
+        {
+            success = true,
+            roleNo = empNo
+        };
     }
 
     /// <summary>
@@ -502,6 +523,11 @@ class ApplyTypeContentResult : Result
     public string bpchainid { get; set; }
     public string remark { get; set; }
     public string content { get; set; }
+}
+
+class BPRoleUserResult : Result
+{
+    public string roleNo { get; set; }
 }
 
 class ApplyTypeValueResult : Result
