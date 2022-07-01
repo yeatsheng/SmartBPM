@@ -110,7 +110,7 @@ namespace Topco.Process
         /// <param name="currentUserId">當前簽核人工號</param>
         /// <returns></returns>
         public static bool HasBPCoSignNextUser(FlowDataRowCollection cosigns, object applyUserId, object currentUserId)
-        {            
+        {
             return !string.IsNullOrEmpty(ProcessHelper.GetCosignUserId(cosigns, Convert.ToString(applyUserId), Convert.ToString(currentUserId)));
         }
         /// <summary>
@@ -124,7 +124,7 @@ namespace Topco.Process
         {
             var result = new MemberCollection();
             var nextUserId = ProcessHelper.GetCosignUserId(cosigns, Convert.ToString(applyUserId), Convert.ToString(currentUserId), out var cocode);
-            
+
             if (string.IsNullOrEmpty(nextUserId)) return result;
 
             result.Add(BPMHelper.GetMember(cocode, nextUserId));
@@ -172,6 +172,25 @@ namespace Topco.Process
             return !string.IsNullOrEmpty(nextUserId);
         }
         #endregion
+
+        /// <summary>
+        /// 依照人員資料順序取得下一位簽核人員
+        /// </summary>
+        /// <param name="users">人員資料(分號隔開)</param>
+        /// <param name="applyUserId">申請人</param>
+        /// <param name="currentUserId">當前簽核人員</param>
+        /// <param name="cocode">表單單號</param>
+        /// <returns></returns>
+        public MemberCollection GetNextUserId(string users, string applyUserId, string currentUserId, string cocode)
+        {
+            var mc = new MemberCollection();
+            var nextUser = ProcessHelper.GetNextUserId(users, applyUserId, currentUserId);
+
+            if (string.IsNullOrEmpty(nextUser)) return mc;
+
+            mc.Add(BPMHelper.GetMember(cocode, nextUser));
+            return mc;
+        }
 
     }
 }
