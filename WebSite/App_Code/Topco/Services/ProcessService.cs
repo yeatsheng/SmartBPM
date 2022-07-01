@@ -14,14 +14,14 @@ public class ProcessService
     private readonly IDbService _dbSrv;
     private readonly ILogService _logSrv;
     private readonly BPMService _bpm;
-    private readonly UnclassifiedService _commonSrv;
+    private readonly SharedService _sharedSrv;
 
     public ProcessService()
     {
         _dbSrv = new DbService();
         _logSrv = new LogService();
         _bpm = new BPMService();
-        _commonSrv = new UnclassifiedService();
+        _sharedSrv = new SharedService();
     }
 
     #region 腳色相關
@@ -210,7 +210,7 @@ public class ProcessService
                 {
                     //目前人員的主管部門層級值>=BPChain所定義的要到達的部門層級值
                     //意味: 目前人員的主管層級還在BPChain所定義的要到達的部門層級的範圍內.
-                    returnValue = _commonSrv.ToCorrectUserId(foodchn.SUPERVISOR);
+                    returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     //isKeepedInChain = true;         //設定isKeepedInChain屬性值
                     break;
                 }
@@ -245,7 +245,7 @@ public class ProcessService
                     //2.判斷發起人主管的部門層級與目前人員的部門層級共差幾級
                     if ((initDeptLevel - currDeptLevel) <= bpchain.UpperDeptLevel)
                     {
-                        returnValue = _commonSrv.ToCorrectUserId(foodchn.SUPERVISOR);
+                        returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                         //isKeepedInChain = true;
                         break;
                     }
@@ -261,7 +261,7 @@ public class ProcessService
                                                       //BPChain 以目標User為控制型態.
                                                       //這種型態在FoodChn的架構下, 應該只能設定為CEO(最頂端的人)
                 foodchn = GetNextSpecies(cocode, initialUserId, currentUserId);
-                var supervisor = _commonSrv.ToCorrectUserId(foodchn.SUPERVISOR);
+                var supervisor = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                 if (supervisor != bpchain.TargetUser)
                 {
                     returnValue = supervisor;
@@ -297,13 +297,13 @@ public class ProcessService
                 if (initialUserId.Equals(currentUserId))
                 {
                     //傳回上一層主管
-                    returnValue = _commonSrv.ToCorrectUserId(foodchn.SUPERVISOR);
+                    returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     break;
                 }
 
                 if (!hasGroupChairmanInFoodChn && !string.IsNullOrEmpty(appendUserId) && appendUserId.Equals(chairman)) //20210304 by barbara: 若人事架構最高主管為集董且指定加簽人員(AppendUser)為該公司董事長,則將該公司董事長提至集董前面簽核
                 {
-                    returnValue = _commonSrv.ToCorrectUserId(foodchn.SUPERVISOR);
+                    returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     break;
                 }
 
@@ -388,7 +388,7 @@ public class ProcessService
                 if (int.TryParse(foodchnList.FirstOrDefault().SURANK, out ranklevel_i) && int.TryParse(foodchn.SURANK, out ranklevel_c)
                     && (ranklevel_i - ranklevel_c) <= bpchain.UpperRankLevel)
                 {
-                    returnValue = _commonSrv.ToCorrectUserId(foodchn.SUPERVISOR);
+                    returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     //isKeepedInChain = true;
                     break;
                 }
@@ -454,7 +454,7 @@ public class ProcessService
         }
 
         //// 特殊處理 遇到 user 員工編號有 ?0000 開頭就替換成 0
-        returnValue = _commonSrv.ToCorrectUserId(tempUser);
+        returnValue = _sharedSrv.ToCorrectUserId(tempUser);
 
         // 加入判斷,當初"傳入" 的目前使用者等於下一個使用者時。
         // 就再往下取一個使用者
@@ -655,9 +655,9 @@ public class ProcessService
         {
             foreach (BPFoodChain foodchnObj in foodChnList)
             {
-                isExtendUserPassed = appendUserId.Equals(_commonSrv.ToCorrectUserId(foodchnObj.SUPERVISOR));
+                isExtendUserPassed = appendUserId.Equals(_sharedSrv.ToCorrectUserId(foodchnObj.SUPERVISOR));
 
-                if (!isExtendUserPassed || !currentUserId.Equals(_commonSrv.ToCorrectUserId(foodchnObj.SUPERVISOR))) continue;
+                if (!isExtendUserPassed || !currentUserId.Equals(_sharedSrv.ToCorrectUserId(foodchnObj.SUPERVISOR))) continue;
 
                 returnValue = false;
                 break;
@@ -871,13 +871,13 @@ public class ProcessService
         if (currentUserId == appendUserId) { return false; }
 
         //檢查GroupFoodChn
-        if (foodChnList.Any(x => _commonSrv.ToCorrectUserId(x.SUPERVISOR) == appendUserId && currentUserId == _commonSrv.ToCorrectUserId(x.SUPERVISOR)))
+        if (foodChnList.Any(x => _sharedSrv.ToCorrectUserId(x.SUPERVISOR) == appendUserId && currentUserId == _sharedSrv.ToCorrectUserId(x.SUPERVISOR)))
         {
             returnValue = false;
         }
 
         //檢查自訂簽核路徑
-        if (custApproval != null && custApproval.CustomizedApprovalPath.ToString().Contains(_commonSrv.ToCorrectUserId(appendUserId))
+        if (custApproval != null && custApproval.CustomizedApprovalPath.ToString().Contains(_sharedSrv.ToCorrectUserId(appendUserId))
             && custApproval.CustomizedApprovalPath.ToString().IndexOf(appendUserId) < custApproval.CustomizedApprovalPath.ToString().IndexOf(currentUserId))
         {
             returnValue = false;
