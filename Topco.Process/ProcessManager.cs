@@ -174,12 +174,23 @@ namespace Topco.Process
         #endregion
 
         /// <summary>
+        /// 依照人員資料順序是否取得到下一位簽核人員
+        /// </summary>
+        /// <param name="users"></param>
+        /// <param name="applyUserId"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public MemberCollection GetNextUserId(string users, string applyUserId, string currentUserId)
+        {
+
+        }
+        /// <summary>
         /// 依照人員資料順序取得下一位簽核人員
         /// </summary>
         /// <param name="users">人員資料(分號隔開)</param>
         /// <param name="applyUserId">申請人</param>
         /// <param name="currentUserId">當前簽核人員</param>
-        /// <param name="cocode">表單單號</param>
+        /// <param name="cocode">表單公司別</param>
         /// <returns></returns>
         public MemberCollection GetNextUserId(string users, string applyUserId, string currentUserId, string cocode)
         {
