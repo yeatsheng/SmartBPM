@@ -21,7 +21,38 @@ $(document).ready(function () {
     }
 
     TOPCO.FnBeforeSubmit = function (data) {
+        TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+
+        setValue();
+
         if (!validation(data)) return false;
+
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/eForm029.ashx?method=DoTransaction',
+            async: false,
+            data: JSON.stringify(data['FormData']),
+            success: function (result) {
+
+                try {
+                    var data = JSON.parse(result);
+
+                    //將要寫入的資料補充進去
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
+                    setValue();
+
+                } catch (e) {
+                    return false;
+                }
+
+                TOPCO.showLoading(false);
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                TOPCO.showLoading(false);
+                return false;
+            }
+        });
 
         return true;
     }

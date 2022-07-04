@@ -24,7 +24,7 @@ public class eForm029 : YZServiceHandler
     private readonly IBPMClientService _bpmClientSrv;
     private readonly ILogService _logSrv;
     private readonly IMsgService _MsgSrv;
-    private readonly FRM029Service _frm029Srv;
+    private readonly FRM029Service _frmSrv;
     private readonly ProcessService _processSrv;
 
     public eForm029()
@@ -35,8 +35,62 @@ public class eForm029 : YZServiceHandler
         _bpmClientSrv = new BPMClientService();
         _logSrv = new LogService();
         _MsgSrv = new MsgService();
-        _frm029Srv = new FRM029Service(_dbSrv);
+        _frmSrv = new FRM029Service(_dbSrv);
         _processSrv = new ProcessService();
+    }
+
+    public object DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form029Data>();
+        var result = new APP_EFORM_COMMON();
+        var bpStation = string.Empty;
+
+        switch (formData.APP_EFORM_COMMON.BPstation)
+        {
+            case "H":
+                result.DestinationUser = _frmSrv.GetNextUserFromApply(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "A":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationA(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "J":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationJ(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "K":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationK(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "B":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationB(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "F":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationF(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "G":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationG(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "I":
+                result.DestinationUser = _frmSrv.GetNextUserFromStationI(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+            case "Finish":
+                result.BPstation = string.Empty;
+                result.DestinationUser = string.Empty;
+                break;
+            default:
+                result.DestinationUser = _frmSrv.GetNextUserFromApply(formData, LoginUser, out bpStation);
+                result.BPstation = bpStation;
+                break;
+        }
+
+        return result;
     }
 
     /// <summary>
@@ -53,7 +107,7 @@ public class eForm029 : YZServiceHandler
 
         if (!string.IsNullOrEmpty(applyType))
         {
-            DataTable dataTable = _frm029Srv.GetFRM029_R2(coCode, applyType);
+            DataTable dataTable = _frmSrv.GetFRM029_R2(coCode, applyType);
 
             if (dataTable != null && dataTable.Rows.Count != 0)
             {
@@ -92,7 +146,7 @@ public class eForm029 : YZServiceHandler
 
         if (!string.IsNullOrEmpty(applyType))
         {
-            DataTable dataTable = _frm029Srv.GetFRM029_R2(coCode, applyType);
+            DataTable dataTable = _frmSrv.GetFRM029_R2(coCode, applyType);
 
             if (dataTable != null && dataTable.Rows.Count != 0)
             {
@@ -182,7 +236,7 @@ public class eForm029 : YZServiceHandler
         column.Width = 250;
         uc.Columns.Add(column);
 
-        uc.DataSource = _frm029Srv.GetAmsSystemData(deptNo);
+        uc.DataSource = _frmSrv.GetAmsSystemData(deptNo);
         uc.DataBind();
 
         using (var myTextWriter = new StringWriter(new StringBuilder()))
@@ -196,25 +250,6 @@ public class eForm029 : YZServiceHandler
     }
 
     /// <summary>
-    /// 取得角色工號
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    public object GetBPRoleUser(HttpContext context)
-    {
-        var coCode = context.Request.QueryString["coCode"];
-        var bpRoleId = context.Request.QueryString["bpRoleId"];
-
-        var empNo = _processSrv.GetBPRoleUser(coCode, bpRoleId);
-
-        return new BPRoleUserResult
-        {
-            success = true,
-            roleNo = empNo
-        };
-    }
-
-    /// <summary>
     /// 取得使用人員名單的資訊
     /// </summary>
     /// <param name="context"></param>
@@ -224,7 +259,7 @@ public class eForm029 : YZServiceHandler
         var coCode = context.Request.QueryString["coCode"];
         var empNos = context.Request.QueryString["empList"];
 
-        var dataTable = _frm029Srv.GetUsagerData(coCode, empNos);
+        var dataTable = _frmSrv.GetUsagerData(coCode, empNos);
         List<UsagersInfo> usagersInfos = new List<UsagersInfo>();
         foreach (DataRow row in dataTable.Rows)
         {

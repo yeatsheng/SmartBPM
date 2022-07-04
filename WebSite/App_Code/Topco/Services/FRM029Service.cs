@@ -4,6 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Service.Authentication;
 
 /// <summary>
 /// FRM029Service 的摘要描述
@@ -11,12 +12,210 @@ using Topco.DAL.Services.DB;
 public class FRM029Service
 {
     private readonly IDbService _dbSrv;
+    private readonly ProcessService _procSrv;
+    private const string FORM_ID = "029";
 
     public FRM029Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
     }
 
+
+    /// <summary>
+    /// 取得表單申請送出後，下一關的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="bpStation"></param>
+    public string GetNextUserFromApply(Form029Data formData, UserInfoModel LoginUser, out string bpStation)
+    {
+        var station = string.Empty;
+        var nextUser = GetNextUserInStationH(formData, LoginUser.UserID, out station);
+
+        #region A-階層主管
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            nextUser = GetNextUserInStationA(formData, LoginUser.UserID, out station);
+            bpStation = station;
+            return nextUser;
+        }
+        #endregion
+
+        #region H-會簽人員
+        bpStation = station;
+        return nextUser;
+        #endregion
+    }
+
+    /// <summary>
+    /// 取得階層主管送出後，下一關的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    public string GetNextUserFromStationA(Form029Data formData, UserInfoModel LoginUser, out string bpStation)
+    {
+        var station = string.Empty;
+        var nextUser = GetNextUserInStationA(formData, LoginUser.UserID, out station);
+
+        #region J-人事承辦
+        if (string.IsNullOrEmpty(nextUser) && formData.FRM029.MoreAccounts.Equals("YES"))
+        {
+            nextUser = GetNextUserInStationJ(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+            bpStation = station;
+            return nextUser;
+        }
+        #endregion
+
+        #region K-MIS技術長
+        if (string.IsNullOrEmpty(nextUser) && formData.FRM029.SystemId.Equals("008"))
+        {
+            nextUser = GetNextUserInStationK(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+            bpStation = station;
+            return nextUser;
+        }
+        #endregion
+
+        #region B-MIS主管
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            nextUser = GetNextUserInStationB(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+            bpStation = station;
+            return nextUser;
+        }
+        #endregion
+
+        #region A-階層主管
+        bpStation = station;
+        return nextUser;
+        #endregion
+    }
+
+    /// <summary>
+    /// 取得人事承辦送出後，下一關的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    public string GetNextUserFromStationJ(Form029Data formData, UserInfoModel LoginUser, out string bpStation)
+    {
+        var station = string.Empty;
+        var nextUser = string.Empty;
+
+        #region K-MIS技術長
+        if (formData.FRM029.SystemId.Equals("008"))
+        {
+            nextUser = GetNextUserInStationK(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+            bpStation = station;
+            return nextUser;
+        }
+        #endregion
+
+        #region B-MIS主管
+        nextUser = GetNextUserInStationB(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+        bpStation = station;
+        return nextUser;
+        #endregion
+    }
+
+    /// <summary>
+    /// 取得MIS技術長送出後，下一關的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    public string GetNextUserFromStationK(Form029Data formData, UserInfoModel LoginUser, out string bpStation)
+    {
+        var station = string.Empty;
+        var nextUser = GetNextUserInStationB(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+
+        #region B-MIS主管
+        bpStation = station;
+        return nextUser;
+        #endregion
+    }
+
+    /// <summary>
+    /// 取得MIS主管送出後，下一關的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    public string GetNextUserFromStationB(Form029Data formData, UserInfoModel LoginUser, out string bpStation)
+    {
+        var station = string.Empty;
+        var nextUser = GetNextUserInStationF(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+
+        #region F-接案人
+        bpStation = station;
+        return nextUser;
+        #endregion
+    }
+
+    /// <summary>
+    /// 取得接案人送出後，下一關的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    public string GetNextUserFromStationF(Form029Data formData, UserInfoModel LoginUser, out string bpStation)
+    {
+        var station = string.Empty;
+        var nextUser = GetNextUserInStationB(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+
+        #region G-MIS主管覆核
+        bpStation = station;
+        return nextUser;
+        #endregion
+    }
+
+    /// <summary>
+    /// 取得MIS主管覆核送出後，下一關的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    public string GetNextUserFromStationG(Form029Data formData, UserInfoModel LoginUser, out string bpStation)
+    {
+        var station = string.Empty;
+        var nextUser = string.Empty;
+
+        if (!formData.FRM029.InstalSoftWare.Equals("Needless"))
+        {
+            nextUser = GetNextUserInStationI(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+        }
+
+        #region Finish-發起人
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            bpStation = "Finish";
+            return formData.APP_EFORM_COMMON.ApplyEmpNo;
+        }
+        #endregion
+
+        #region I-軟體安裝者
+        bpStation = station;
+        return nextUser;
+        #endregion
+    }
+
+    /// <summary>
+    /// 取得公告管理人送出後，下一關的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>
+    public string GetNextUserFromStationI(Form029Data formData, UserInfoModel LoginUser, out string bpStation)
+    {
+        bpStation = "Finish";
+        return formData.APP_EFORM_COMMON.ApplyEmpNo;
+    }
 
     /// <summary>
     /// 取得系統名稱資料
@@ -168,5 +367,285 @@ public class FRM029Service
 
             return ee.ExecuteDataTable(sql);
         }
+    }
+
+
+    /// <summary>
+    /// 取得一般系統名稱的簽核層級
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <returns>簽核層級</returns>
+    private string GetFRM029R1_BPChainID(Form029Data formData)
+    {
+        object result = null;
+        string sql = string.Format(@"
+            SELECT BPChainID FROM FRM029_R1 
+            WHERE Status = 'Y' AND CoCode='{0}' AND SystemId = '{1}' 
+            ORDER BY OderNo ASC", formData.APP_EFORM_COMMON.Cocode, formData.FRM029.SystemId);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            ee.ExecuteScalar(sql, result);
+
+            if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
+            {
+                sql = string.Format(@"
+                    SELECT BPChainID FROM FRM029_R1 
+                    WHERE Status = 'Y' AND CoCode='*' AND SystemId = '{0}' 
+                    ORDER BY OderNo ASC", formData.FRM029.SystemId);
+                ee.ExecuteScalar(sql, result);
+            }
+        }
+
+        return result.ToString() ?? string.Empty;
+    }
+
+    /// <summary>
+    /// 取得資訊安全策略申請類別的簽核層級
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <returns>簽核層級</returns>
+    private string GetFRM029R2_BPChainID(Form029Data formData)
+    {
+        object result = null;
+        string sql = string.Format(@"
+            SELECT BPChainID FROM FRM029_R2 
+            WHERE ((StartDate IS NULL AND EndDate IS NULL) OR (StartDate IS NULL AND GETDATE() < EndDate) 
+                    OR (EndDate IS NULL AND GETDATE() > StartDate) 
+                    OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
+                   AND  Status = 'Y' AND CoCode='{0}' AND ApplyType = '{1}' ORDER BY OrderNo ASC", formData.APP_EFORM_COMMON.Cocode, formData.FRM029.ApplyType);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            ee.ExecuteScalar(sql, result);
+
+            if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
+            {
+                sql = string.Format(@"
+                    SELECT BPChainID FROM FRM029_R2 
+                    WHERE ((StartDate IS NULL AND EndDate IS NULL) OR (StartDate IS NULL AND GETDATE() < EndDate) 
+                            OR (EndDate IS NULL AND GETDATE() > StartDate) 
+                            OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
+                           AND  Status = 'Y' AND CoCode='*' AND ApplyType = '{0}' ORDER BY OrderNo ASC", formData.FRM029.ApplyType);
+                ee.ExecuteScalar(sql, result);
+            }
+        }
+
+        return result.ToString() ?? string.Empty;
+    }
+
+    /// <summary>
+    /// 取得一般系統名稱的MIS主管簽核角色
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <returns>MIS主管簽核角色</returns>
+    private string GetFRM029R1_BPRoleID(Form029Data formData)
+    {
+        object result = null;
+        string sql = string.Format(@"
+            SELECT BPRoleID FROM FRM029_R1
+            WHERE cocode = '{0}' AND systemid = '{1}'", formData.APP_EFORM_COMMON.Cocode, formData.FRM029.SystemId);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            ee.ExecuteScalar(sql, result);
+
+            if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
+            {
+                sql = string.Format(@"
+                    SELECT BPRoleID FROM FRM029_R1
+                    WHERE cocode = '*' AND systemid = '{0}'", formData.FRM029.SystemId);
+                ee.ExecuteScalar(sql, result);
+            }
+        }
+
+        return result.ToString() ?? string.Empty;
+    }
+
+    /// <summary>
+    /// 取得資訊安全策略申請類別的MIS主管簽核角色
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <returns>MIS主管簽核角色</returns>
+    protected string GetFRM029R2_BPRoleID(Form029Data formData)
+    {
+        object result = null;
+        string sql = string.Format(@"
+            SELECT BPRoleID FROM FRM029_R2 
+            WHERE ((StartDate IS NULL AND EndDate IS NULL) OR (StartDate IS NULL AND GETDATE() < EndDate) 
+                    OR (EndDate IS NULL AND GETDATE() > StartDate) 
+                    OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
+                   AND  Status = 'Y' AND CoCode='{0}' AND ApplyType = '{1}' 
+            ORDER BY OrderNo ASC", formData.APP_EFORM_COMMON.Cocode, formData.FRM029.ApplyType);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            ee.ExecuteScalar(sql, result);
+
+            if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
+            {
+                sql = string.Format(@"
+                    SELECT BPRoleID FROM FRM029_R2 
+                    WHERE ((StartDate IS NULL AND EndDate IS NULL) OR (StartDate IS NULL AND GETDATE() < EndDate) 
+                            OR (EndDate IS NULL AND GETDATE() > StartDate) 
+                            OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
+                           AND  Status = 'Y' AND CoCode='*' AND ApplyType = '{0}' 
+                    ORDER BY OrderNo ASC", formData.FRM029.ApplyType);
+                ee.ExecuteScalar(sql, result);
+            }
+        }
+
+        return result.ToString() ?? string.Empty;
+    }
+
+
+    /// <summary>
+    /// 取得會簽人員下一位的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    private string GetNextUserInStationH(Form029Data formData, string currentUserId, out string bpStation)
+    {
+        var nextUser = _procSrv.GetBPCoSignNextUser(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
+
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            bpStation = string.Empty;
+            return string.Empty;
+        }
+
+        bpStation = "H";
+        return nextUser;
+    }
+
+    /// <summary>
+    /// 取得階層主管下一位的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    private string GetNextUserInStationA(Form029Data formData, string currentUserId, out string bpStation)
+    {
+        var bpChainId = GetFRM029R1_BPChainID(formData);
+        var deptNoT = new List<string>() { "S3000", "S3020" };
+        var deptNoOther = new List<string>() {"00180", "00220", "00221", "00222", "Z0001" };
+        if (formData.FRM029.SystemId.Equals("700") || formData.FRM029.SystemId.Equals("701"))
+        {
+            if ((formData.APP_EFORM_COMMON.Cocode.Equals("T") && deptNoT.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO))
+                || (!formData.APP_EFORM_COMMON.Cocode.Equals("T") && deptNoOther.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO)))
+            {
+                bpChainId = "supers-1";
+            }
+        }
+        else if (formData.FRM029.SystemId.Equals("007"))
+        {
+            bpChainId = GetFRM029R2_BPChainID(formData);
+        }
+
+        var nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
+
+        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x)
+            && nextUser.Equals(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")))
+        {
+            nextUser = string.Empty;
+        }
+
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            bpStation = string.Empty;
+            return string.Empty;
+        }
+
+        bpStation = "A";
+        return nextUser;
+    }
+
+    /// <summary>
+    /// 取得人事承辦下一位的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    private string GetNextUserInStationJ(Form029Data formData, string currentUserId, out string bpStation)
+    {
+        bpStation = "J";
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist2");
+    }
+
+    /// <summary>
+    /// 取得MIS技術長下一位的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    private string GetNextUserInStationK(Form029Data formData, string currentUserId, out string bpStation)
+    {
+        bpStation = "K";
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin");
+    }
+
+    /// <summary>
+    /// 取得MIS主管下一位的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    private string GetNextUserInStationB(Form029Data formData, string currentUserId, out string bpStation)
+    {
+        var bpRoleId = string.Empty;
+
+        if (formData.FRM029.SystemId.Equals("007"))
+        {
+            bpRoleId = GetFRM029R2_BPRoleID(formData);
+        }
+        else
+        {
+            bpRoleId = GetFRM029R1_BPRoleID(formData);
+        }
+
+        bpStation = "B";
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, bpRoleId);
+    }
+
+    /// <summary>
+    /// 取得接案人下一位的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    private string GetNextUserInStationF(Form029Data formData, string currentUserId, out string bpStation)
+    {
+        bpStation = "F";
+        return formData.FRM029.ReceiveEmpNo;
+    }
+
+    /// <summary>
+    /// 取得軟體安裝者下一位的簽核資訊
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <param name="LoginUser">簽核人資料</param>
+    /// <param name="bpStation">關卡代碼</param>
+    /// <returns>下一簽核人</returns>
+    private string GetNextUserInStationI(Form029Data formData, string currentUserId, out string bpStation)
+    {
+        var bpRoleId = string.Empty;
+        if (formData.FRM029.InstalSoftWare.Contains("Taipei"))
+        {
+            bpRoleId = "Computer_Admin";
+        }
+        else
+        {
+            bpRoleId = "Computer";
+        }
+
+        bpStation = "I";
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, bpRoleId);
     }
 }
