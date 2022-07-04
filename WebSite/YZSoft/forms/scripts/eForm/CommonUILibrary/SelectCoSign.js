@@ -33,6 +33,20 @@
         return false;
     }
 
+    if (grid.Blocks.filter(function (b) { return b['Eles'][1].getValue() == row['EMPNO'] }).length > 0) {
+        var $macCosign = $('#ucSelectCoSign_macCoSign');
+        var arr = $macCosign.val().split(';');
+        arr.pop();
+        arr.pop();
+        var distinctEmp = arr.join(';');
+
+        if (!distinctEmp.endsWith(';')) distinctEmp += ';';
+
+        $macCosign.val(distinctEmp);
+
+        return false;
+    }
+
     //新增資料
     if (grid.Blocks[index].Eles[1].getValue() != '') {
         grid.appendBlock(0);
@@ -101,7 +115,12 @@ function addCoSign(obj) {
     var $lbSelected = $('#ucSelectCoSign_lbSelected');
     var selectedOptions = $lbSource.find('option:selected');
     for (var i = 0; i < selectedOptions.length; i++) {
-        $lbSelected.append(new Option(selectedOptions[i].text, selectedOptions[i].value));
+        var val = selectedOptions[i].value;
+        var text = selectedOptions[i].text;
+
+        if ($lbSelected.find('option[value="' + val + '"]').length > 0) continue;
+
+        $lbSelected.append(new Option(text, val));
     }
 }
 
@@ -162,4 +181,26 @@ TOPCO.FnsReady.push(function () {
     }
 
     $divCoSign.html(emps);
+});
+
+$(document).ready(function () {
+    $('#ucSelectCoSign_macCoSign').blur(function () {
+
+        var textVal = $(this).val();
+
+        if (textVal.endsWith(';') || textVal == '') {
+
+            TOPCO.clearCosignUsers();
+
+            var users = textVal.split(';');
+            users.pop();
+            for (var i = 0; i < users.length; i++) {
+                var user = users[i];
+                users[i] = user.substring(user.indexOf('(') + 1, user.length - 1);
+            }
+            TOPCO.appendCosignUsers(users.join(','));
+        }
+
+        return true;
+    });
 });

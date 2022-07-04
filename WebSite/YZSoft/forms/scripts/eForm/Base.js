@@ -114,6 +114,7 @@ TOPCO = {
     },//清空會簽人員
     appendCosignUsers: function (userids) {
 
+        if (userids === '' || userids === undefined) return;
         if (userids.forEach === undefined) userids = userids.split(',');
         var coUsers = TOPCO.getCosignUsers();
 
