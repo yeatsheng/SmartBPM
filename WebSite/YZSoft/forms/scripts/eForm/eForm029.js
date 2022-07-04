@@ -166,7 +166,9 @@ $(document).ready(function () {
 //載入簽核資料
 function loadApproveData() {
     var tempData = $("#hfJsonFormData").val();
-    var data = JSON.parse(tempData);
+    debugger;
+    console.log(tempData);
+    var data = Ext.decode(tempData);
     if (data.FRM029 == null)
         return;
 
