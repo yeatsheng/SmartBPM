@@ -18,6 +18,7 @@ public class FRM029Service
     public FRM029Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
+        _procSrv = new ProcessService();
     }
 
 
@@ -385,7 +386,7 @@ public class FRM029Service
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            ee.ExecuteScalar(sql, result);
+            result = ee.ExecuteScalar(sql);
 
             if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
             {
@@ -393,11 +394,11 @@ public class FRM029Service
                     SELECT BPChainID FROM FRM029_R1 
                     WHERE Status = 'Y' AND CoCode='*' AND SystemId = '{0}' 
                     ORDER BY OderNo ASC", formData.FRM029.SystemId);
-                ee.ExecuteScalar(sql, result);
+                result = ee.ExecuteScalar(sql);
             }
         }
 
-        return result.ToString() ?? string.Empty;
+        return result != null ? result.ToString() : string.Empty;
     }
 
     /// <summary>
@@ -417,7 +418,7 @@ public class FRM029Service
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            ee.ExecuteScalar(sql, result);
+            result = ee.ExecuteScalar(sql);
 
             if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
             {
@@ -427,11 +428,11 @@ public class FRM029Service
                             OR (EndDate IS NULL AND GETDATE() > StartDate) 
                             OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
                            AND  Status = 'Y' AND CoCode='*' AND ApplyType = '{0}' ORDER BY OrderNo ASC", formData.FRM029.ApplyType);
-                ee.ExecuteScalar(sql, result);
+                result = ee.ExecuteScalar(sql);
             }
         }
 
-        return result.ToString() ?? string.Empty;
+        return result != null ? result.ToString() : string.Empty;
     }
 
     /// <summary>
@@ -448,18 +449,18 @@ public class FRM029Service
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            ee.ExecuteScalar(sql, result);
+            result = ee.ExecuteScalar(sql);
 
             if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
             {
                 sql = string.Format(@"
                     SELECT BPRoleID FROM FRM029_R1
                     WHERE cocode = '*' AND systemid = '{0}'", formData.FRM029.SystemId);
-                ee.ExecuteScalar(sql, result);
+                result = ee.ExecuteScalar(sql);
             }
         }
 
-        return result.ToString() ?? string.Empty;
+        return result != null ? result.ToString() : string.Empty;
     }
 
     /// <summary>
@@ -480,7 +481,7 @@ public class FRM029Service
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            ee.ExecuteScalar(sql, result);
+            result = ee.ExecuteScalar(sql);
 
             if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
             {
@@ -491,11 +492,11 @@ public class FRM029Service
                             OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
                            AND  Status = 'Y' AND CoCode='*' AND ApplyType = '{0}' 
                     ORDER BY OrderNo ASC", formData.FRM029.ApplyType);
-                ee.ExecuteScalar(sql, result);
+                result = ee.ExecuteScalar(sql);
             }
         }
 
-        return result.ToString() ?? string.Empty;
+        return result != null ? result.ToString() : string.Empty;
     }
 
 

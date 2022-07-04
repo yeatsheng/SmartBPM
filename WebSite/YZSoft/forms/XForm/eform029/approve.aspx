@@ -24,6 +24,11 @@
         acDept.DataSource = srv.GetAmsDeptData();
         acDept.DataBind();
 
+        if (Request["tid"] != null)
+        {
+            hfJsonFormData.Value = GetJsonFormData<Form029Data>();
+        }
+
         // 多國語處理
         InitializeLang();
     }
@@ -76,6 +81,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eForm029.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -86,6 +92,34 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <br />
+
+                    <div class="row justify-content-center">
+                        <div class="col-4">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked>
+                                <label class="form-check-label" for="rbApply">申請</label>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1">
+                                <label class="form-check-label" for="rbCancel">取消</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
+                        </div>
+                        <div class="col-10 col10-boxA">
+                            <asp:DropDownList ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
+                                onchange="changeSystemId();">
+                            </asp:DropDownList>
+                            <p class="p4-text" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
+                        </div>
+                    </div>
 
                     <div class="not007">
                         <table id="setupUsagerTable" class="table table-bordered">
@@ -141,6 +175,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hfJsonFormData" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />

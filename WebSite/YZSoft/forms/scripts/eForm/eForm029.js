@@ -5,8 +5,12 @@ $(document).ready(function () {
     showCoCodeColumns();
 
     TOPCO.FnsReady.push(function () {
-        if ($("#hfTempData").val() != "") {
+        if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
             loadTempData();
+        }
+
+        if ($("#hfJsonFormData").val() != "" && $("#hfJsonFormData").val() != undefined) {
+            loadApproveData();
         }
     });
 
@@ -158,6 +162,57 @@ $(document).ready(function () {
         return true;
     }
 });
+
+//載入簽核資料
+function loadApproveData() {
+    var tempData = $("#hfJsonFormData").val();
+    var data = JSON.parse(tempData);
+    if (data.FRM029 == null)
+        return;
+
+    $("input[name = rblUseYN][value=" + data.FRM029.UseYN + "]").prop('checked', true);
+
+    $("#ddlSystemId").val(data.FRM029.SystemId);
+
+    //007: 資訊安全策略
+    if (data.FRM029.SystemId == "007") {
+        changeSystemId();
+
+        $("#ddlApplyType").val(data.FRM029.ApplyType);
+
+        loadApplyTypeContent(tempData);
+    }
+    else {
+        changeSystemId();
+
+        $("#txtUserNo").val(data.FRM029.UserNo);
+        if (data.APP_EFORM_COMMON.Cocode == "T") {
+            $("input[name = coCodeTInstalSoftWare][value=" + data.FRM029.InstalSoftWare + "]").prop('checked', true);
+        }
+        else {
+            $("input[name = instalSoftWareOptions][value=" + data.FRM029.InstalSoftWare + "]").prop('checked', true);
+        }
+        $("input[name = moreAccounts][value=" + data.FRM029.MoreAccounts + "]").prop('checked', true);
+
+        if (data.FRM029.ExpStartDate != null) {
+            $("#cpExpStartDate").val(data.FRM029.ExpStartDate.replaceAll("/", "-"));
+        }
+        if (data.FRM029.ExpEndDate != null) {
+            $("#cpExpEndDate").val(data.FRM029.ExpEndDate.replaceAll("/", "-"));
+        }
+
+        var usagerInfo = getUsagerInfo(data.APP_EFORM_COMMON.Cocode, data.FRM029.UsageUsers);
+        if (usagerInfo.length != 0) {
+
+            $("#usagerTable tbody").empty();
+
+            $(usagerInfo).each(function () {
+                appendUsage(this.EmpNo, this.EmpName);
+            });
+        }
+        $("#txtReason").val(data.FRM029.Reason);
+    }
+}
 
 //載入暫存資料
 function loadTempData() {
