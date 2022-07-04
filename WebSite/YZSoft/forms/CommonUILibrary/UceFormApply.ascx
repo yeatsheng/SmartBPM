@@ -1,10 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UceFormApply.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UceFormApply" ClientIDMode="Static" %>
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
-<style type="text/css">
-    .hidden {
-        display: none;
-    }
-</style>
 
 <div class="row" runat="server" id="dibRemind" visible="false">
     <div class="col-12">
@@ -12,12 +7,12 @@
     </div>
 </div>
 <div class="action-buttons">
-    <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="hidden"></aspxform:XDropDownList>
-    <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="hidden" />
-    <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
-    <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
-    <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="hidden" />
-    <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="hidden" />
+    <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
+    <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none" />
+    <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="d-none" />
+    <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="d-none" />
+    <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="d-none" />
+    <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="d-none" />
     <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="TOPCO.gotoInBox();" />
 </div>
 <script>
@@ -26,7 +21,7 @@
             YZSoft.TOPCO.PREFIX = "uceFormApply";
         },
         afterSaveDraft: function (params, success, fail) {
-            if ($('div[role="toolbar"]', parent.document).is(':hidden') === true) {
+            if (TOPCO.isSimulationMode() === true) {
                 //開遮罩
                 TOPCO.gotoInBox();
             }

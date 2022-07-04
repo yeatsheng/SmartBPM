@@ -758,9 +758,24 @@ namespace Topco.Process
 
             var userList = users.Split(';');
 
-            if (applyUserId == currentUserId) return userList.FirstOrDefault();
+            if (applyUserId == currentUserId) return userList[0];
 
-            return userList.SkipWhile(user => user != currentUserId).Skip(1).FirstOrDefault();
+            var isNext = false;
+            foreach (var user in userList)
+            {
+                if(user == currentUserId)
+                {
+                    isNext = true;
+                    continue;
+                }
+
+                if (isNext)
+                {
+                    return user;
+                }
+            }
+
+            return string.Empty;
         }
         /// <summary>
         /// 若下一位簽核人是母公司董事長，依照以下條件轉給集董

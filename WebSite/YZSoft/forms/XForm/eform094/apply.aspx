@@ -343,7 +343,6 @@
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
-
             validateMsg = {
                 ddlAnnounceRangeValue: '<%= PageLangs.Get("eform094_validate_AnnounceRange","請選擇公告範圍") %>',
                 ddlAnnounceRangeClassValue: '<%= PageLangs.Get("eform094_validate_AnnounceRangeClass","請選擇申請類型") %>',
@@ -361,58 +360,20 @@
             };
 
             TOPCO.FnBeforeDraft = function (data) {
-                TOPCO.tempData = data;
-
-                if (!validation(data)) {
-                    return false;
-                }
-                return true;
+                return applyDoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
-
-                TOPCO.tempData = data;
-
-                if (!validation(data)) return false;
-
-                TOPCO.showLoading();
-                $.ajax({
-                    type: 'Post',
-                    url: '../../Handlers/eForm094.ashx?method=DoTransaction',
-                    async: false,
-                    data: JSON.stringify(data['FormData']),
-                    success: function (result) {
-
-                        try {
-                            var data = JSON.parse(result);
-
-                            //將要寫入的資料補充進去
-                            TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
-                            TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
-
-                        } catch (e) {
-                            return false;
-                        }
-
-                        TOPCO.showLoading(false);
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        TOPCO.showLoading(false);
-                        return false;
-                    }
-                });
-
-                return true;
+                return applyDoTransaction(data);
             }
 
-            TOPCO.FnsReady.push(function () {
+        });
+        TOPCO.FnsReady.push(function () {
+            var rows = agent.FormTablesByName['FRM094_D1'].Rows;
+            if (rows.length === 0) agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
 
-                var rows = agent.FormTablesByName['FRM094_D1'].Rows;
-                if (rows.length === 0) agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
-
-                setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
-                setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
-            });
+            setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
+            setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
         });
     </script>
 </body>

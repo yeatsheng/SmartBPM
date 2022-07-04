@@ -180,9 +180,10 @@ namespace Topco.Process
         /// <param name="applyUserId"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public MemberCollection GetNextUserId(string users, string applyUserId, string currentUserId)
+        public static bool HasNextUserId(object users, object applyUserId, object currentUserId)
         {
-
+            var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId));
+            return !string.IsNullOrEmpty(nextUser);
         }
         /// <summary>
         /// 依照人員資料順序取得下一位簽核人員
@@ -192,14 +193,14 @@ namespace Topco.Process
         /// <param name="currentUserId">當前簽核人員</param>
         /// <param name="cocode">表單公司別</param>
         /// <returns></returns>
-        public MemberCollection GetNextUserId(string users, string applyUserId, string currentUserId, string cocode)
+        public static MemberCollection GetNextUserId(object users, object applyUserId, object currentUserId, object cocode)
         {
             var mc = new MemberCollection();
-            var nextUser = ProcessHelper.GetNextUserId(users, applyUserId, currentUserId);
+            var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId));
 
             if (string.IsNullOrEmpty(nextUser)) return mc;
 
-            mc.Add(BPMHelper.GetMember(cocode, nextUser));
+            mc.Add(BPMHelper.GetMember(Convert.ToString(cocode), nextUser));
             return mc;
         }
 

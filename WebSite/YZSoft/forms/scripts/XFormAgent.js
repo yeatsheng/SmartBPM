@@ -3127,14 +3127,14 @@ YZSoft.TOPCO.Custom_init = function () {
     // 依模式顯示按鈕
     if (YZSoft.TOPCO.params.pid) {
         // 簽核模式
-        if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.classList.remove('hidden');
-        if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('hidden');
+        if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.classList.remove('d-none');
+        if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('d-none');
         if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_Save_XButton !== undefined) YZSoft.TOPCO.Custom_Save_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_RecedeRestart_XButton !== undefined) YZSoft.TOPCO.Custom_RecedeRestart_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_RecedeBack_XButton !== undefined
-            && (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled || !window.frameElement.containerPanel.ownerCt.ownerCt.btnRecedeRestart.disabled)) YZSoft.TOPCO.Custom_RecedeBack_XButton.classList.remove('hidden');
+            && (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled || !window.frameElement.containerPanel.ownerCt.ownerCt.btnRecedeRestart.disabled)) YZSoft.TOPCO.Custom_RecedeBack_XButton.classList.remove('d-none');
     }
     else if (YZSoft.TOPCO.params.tid) {
         // 閱讀模式
@@ -3148,14 +3148,14 @@ YZSoft.TOPCO.Custom_init = function () {
     else if (YZSoft.TOPCO.params.pn) {
         // 起單模式
         if (YZSoft.TOPCO.Custom_Delegation_XButton !== undefined) YZSoft.TOPCO.Custom_Delegation_XButton.style.display = '';
-        if (YZSoft.TOPCO.Custom_PostSaveDraft_XButton !== undefined) YZSoft.TOPCO.Custom_PostSaveDraft_XButton.classList.remove('hidden');
-        if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.classList.remove('hidden');
-        if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('hidden');
+        if (YZSoft.TOPCO.Custom_PostSaveDraft_XButton !== undefined) YZSoft.TOPCO.Custom_PostSaveDraft_XButton.classList.remove('d-none');
+        if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.classList.remove('d-none');
+        if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('d-none');
         if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = '';
     }
 
-    if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined && YZSoft.TOPCO.Custom_Approve_XButton.alt != '') YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.add('hidden');
+    if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined && YZSoft.TOPCO.Custom_Approve_XButton.alt != '') YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.add('d-none');
 
     YZSoft.TOPCO.Custom_initComplete = true;
 }
@@ -3201,13 +3201,13 @@ YZSoft.TOPCO.PostButtonList_init = function (Custom_PostButtonList_XDropDownList
 
                 if (btnName == '瞭解' && YZSoft.TOPCO.Custom_Understand_XButton != undefined) {
                     YZSoft.TOPCO.Custom_Understand_XButton.alt = index;
-                    YZSoft.TOPCO.Custom_Understand_XButton.classList.remove('hidden');
+                    YZSoft.TOPCO.Custom_Understand_XButton.classList.remove('d-none');
                     return;
                 }
 
                 if (btnName == '上呈' && YZSoft.TOPCO.Custom_ReportTo_XButton != undefined) {
                     YZSoft.TOPCO.Custom_ReportTo_XButton.alt = index;
-                    YZSoft.TOPCO.Custom_ReportTo_XButton.classList.remove('hidden');
+                    YZSoft.TOPCO.Custom_ReportTo_XButton.classList.remove('d-none');
                     return;
                 }
 
