@@ -629,17 +629,21 @@ function setValue() {
             || (YZSoft.LoginUser.CoCode != "T" && deptNoOther.includes(YZSoft.LoginUser.DeptNo) == false)) {
             if (systemId == "700") {
                 var accountAdmin = TOPCO.getBPRoleUser("Account_Admin", YZSoft.LoginUser.CoCode);
-                TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
-                    CosignUser: accountAdmin.userId,
-                    CosignUserName: accountAdmin.userName
-                });
+                if (accountAdmin.length != 0) {
+                    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+                        CosignUser: accountAdmin[0].userId,
+                        CosignUserName: accountAdmin[0].userName
+                    });
+                }
             }
             else if (systemId == "701") {
                 var financialAdmin = TOPCO.getBPRoleUser("Financial_admin", YZSoft.LoginUser.CoCode);
-                TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
-                    CosignUser: financialAdmin.userId,
-                    CosignUserName: financialAdmin.userName
-                });
+                if (financialAdmin.length != 0) {
+                    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+                        CosignUser: financialAdmin[0].userId,
+                        CosignUserName: financialAdmin[0].userName
+                    });
+                }
             }
         }
     }
