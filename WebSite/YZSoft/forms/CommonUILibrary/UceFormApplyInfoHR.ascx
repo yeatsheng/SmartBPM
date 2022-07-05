@@ -69,13 +69,14 @@
         <%=PageLangs.Get("EForm_ApplyInfo_EStatus", "職務類別")%>
     </div>
     <div class="col-4">
-        <asp:Label ID="lblEStatus" runat="server"></asp:Label>
+        <aspxform:XLabel ID="lblEStatusName" runat="server" Text="Label"></aspxform:XLabel>
+        <aspxform:XTextBox ID="hidEStatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2B ">
         <asp:Label ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></asp:Label>
     </div>
     <div class="col-4">
-        <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>
+        <asp:Label ID="lblDclass" runat="server"></asp:Label>
         <aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
 </div>
@@ -94,15 +95,14 @@
     </div>
 </div>
 
-<aspxform:XTextBox ID="hidSUser" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-<aspxform:XTextBox ID="hidSUserName" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-<aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-<aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidSUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidSUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
 <aspxform:XTextBox ID="hidTaskID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
-<aspxform:XTextBox ID="hidDestinationUser" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-<aspxform:XTextBox ID="hidBPstation" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+
 <script>
     TOPCO.FnsReady.push(function () {
         var $divPriority = $('#<%= ddlPriority.ClientID %>');
@@ -113,7 +113,20 @@
         }
 
         var hidApplyDate = $('#<%= hidApplyDate.ClientID %> input');
-        <%--var lblApplyDate = $('#<%= lblApplyDate.ClientID %>');
-        lblApplyDate.html(hidApplyDate.val().substring(0, 10).replace(/[-]/gm, '/'));--%>
     });
+
+    function setHireDate(val) {
+        if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblHireDate').html(val.substring(0, 10).replaceAll('-', '/'));
+        return true;
+    }
+
+    function setApplyDate(val) {
+        if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblApplyDate').html(val.substring(0, 10).replaceAll('-', '/'));
+        return true;
+    }
+
+    function setDclass(val) {
+        $('#uceFormApplyInfoHR_lblDclass').html(TOPCO.getDClassNamec(val));
+        return true;
+    }
 </script>

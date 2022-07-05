@@ -49,38 +49,49 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindTable);
         ddlPriority.XDataBind = ddlPriority.GetBPMBindingString(BindTable);
         hidTaskID.XDataBind = hidTaskID.GetBPMBindingString(BindTable);
-        hidDestinationUser.XDataBind = hidDestinationUser.GetBPMBindingString(BindTable);
-        hidBPstation.XDataBind = hidBPstation.GetBPMBindingString(BindTable);
 
         hidSUser.XDataBind = hidSUser.GetBPMBindingString(BindTable);
         hidSUserName.XDataBind = hidSUserName.GetBPMBindingString(BindTable);
         hidXUser.XDataBind = hidXUser.GetBPMBindingString(BindTable);
         hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(BindTable);
+
+        lblEStatusName.XDataBind = lblEStatusName.GetBPMBindingString(BindTable);
+        hidEStatus.XDataBind = hidEStatus.GetBPMBindingString(BindTable);
+
+        hidHireDate.HiddenExpress = string.Format("javascript('setHireDate',{0})", hidHireDate.XDataBind);
+        hidApplyDate.HiddenExpress = string.Format("javascript('setApplyDate',{0})", hidApplyDate.XDataBind);
+        hidDclass.HiddenExpress = string.Format("javascript('setDclass',{0})", hidDclass.XDataBind);
     }
 
     private void InitControlData()
     {
         var userInfo = LoginUser;
         var applyDate = DateTime.Now;
-        lblApplyEmpNo.Text = userInfo.UserID;
-        lblApplyEmpName.Text = userInfo.UserName;
-        lblApplyDate.Text = applyDate.FormatString();
-        hidApplyDate.Text = applyDate.ToString();
-        hidApplyDeptNO.Text = userInfo.UserDeptNo;
-        lblApplyDeptName.Text = userInfo.UserDeptName;
-        lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
-        lblTitle.Text = userInfo.UserDutyScript;
-        lblEStatus.Text = userInfo.EstatusName;
-        lblDclass.Text = userInfo.DclassName;
-        hidDclass.Text = userInfo.Dclass;
-        lblGrpHireDate.Text = userInfo.GHireDate;
-        lblGrpWorkYears.Text = userInfo.WorkYears;
-        hidCoCode.Text = userInfo.CoCode;
 
-        hidSUser.Text = userInfo.UserID;
-        hidSUserName.Text = userInfo.UserName;
-        hidXUser.Text = userInfo.UserID;
-        hidXUserName.Text = userInfo.UserName;
+        if (!ReadOnly)
+        {
+            lblApplyEmpNo.Text = userInfo.UserID;
+            lblApplyEmpName.Text = userInfo.UserName;
+            lblApplyDate.Text = applyDate.FormatString();
+            hidApplyDate.Text = applyDate.ToString();
+            hidApplyDeptNO.Text = userInfo.UserDeptNo;
+            lblApplyDeptName.Text = userInfo.UserDeptName;
+            lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
+            hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
+            lblTitle.Text = userInfo.UserDutyScript;
+            lblEStatusName.Text = userInfo.EstatusName;
+            hidEStatus.Text = userInfo.Estatus;
+            lblDclass.Text = userInfo.DclassName;
+            hidDclass.Text = userInfo.Dclass;
+            lblGrpHireDate.Text = userInfo.GHireDate;
+            lblGrpWorkYears.Text = userInfo.WorkYears;
+            hidCoCode.Text = userInfo.CoCode;
+
+            hidSUser.Text = userInfo.UserID;
+            hidSUserName.Text = userInfo.UserName;
+            hidXUser.Text = userInfo.UserID;
+            hidXUserName.Text = userInfo.UserName;
+        }
 
         switch (DisplayStyle)
         {
