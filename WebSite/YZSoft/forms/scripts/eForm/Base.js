@@ -1,5 +1,4 @@
-﻿
-TOPCO = {
+﻿TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     FnsReady: [],
     FnBeforeDraft: undefined,
@@ -171,7 +170,14 @@ TOPCO = {
 
         TOPCO.showLoading(false);
         return getBPRoleUserResult;
-    }//取得簽核腳色資料
+    },//取得簽核腳色資料
+    isSimulationMode: function () {
+        return $('div[role="toolbar"]', parent.document).is(':hidden');
+    },//是否為流程模擬模式
+    getUrlParams: function () {
+        var urlSearchParams = new URLSearchParams(window.location.search);
+        return Object.fromEntries(urlSearchParams.entries());
+    }//取得網址參數
 };
 
 $(document).ready(function (e) {

@@ -37,7 +37,13 @@ namespace Topco.Process
         /// <returns></returns>
         public static Member GetMember(string cocode,string empno)
         {
-            return OrgSvr.SearchMember(empno, 100, false).FirstOrDefault(x => x.ParentOU.Code.StartsWith(cocode));
+            var members = OrgSvr.SearchMember(empno, 100, false);
+            foreach (Member member in members)
+            {
+                if (member.ParentOU.Code.StartsWith(cocode)) return member;
+            }
+
+            return new Member();
         }
         /// <summary>
         /// 取得BPM部門代號

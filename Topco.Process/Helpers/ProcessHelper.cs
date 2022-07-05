@@ -746,6 +746,38 @@ namespace Topco.Process
             return result.ToList();
         }
         /// <summary>
+        /// 依照人員資料順序取得下一位簽核人員
+        /// </summary>
+        /// <param name="users">人員資料(分號隔開)</param>
+        /// <param name="applyUserId">申請人</param>
+        /// <param name="currentUserId">當前簽核人員</param>
+        /// <returns></returns>
+        public static string GetNextUserId(string users, string applyUserId, string currentUserId)
+        {
+            if (string.IsNullOrEmpty(users)) return string.Empty;
+
+            var userList = users.Split(';');
+
+            if (applyUserId == currentUserId) return userList[0];
+
+            var isNext = false;
+            foreach (var user in userList)
+            {
+                if(user == currentUserId)
+                {
+                    isNext = true;
+                    continue;
+                }
+
+                if (isNext)
+                {
+                    return user;
+                }
+            }
+
+            return string.Empty;
+        }
+        /// <summary>
         /// 若下一位簽核人是母公司董事長，依照以下條件轉給集董
         /// 符合下列任一條件時：電子表單簽核流程，直接由集董審查，不經崇越董事長
         /// (1) 表單發起人部門符合（策略長室轄下）部門

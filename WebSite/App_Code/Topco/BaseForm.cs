@@ -226,4 +226,16 @@ public class BaseForm : System.Web.UI.Page
         var json = GetJsonFormData<T>();
         return JsonConvert.DeserializeObject<T>(json);
     }
+    /// <summary>
+    /// 取得BPstation
+    /// </summary>
+    /// <returns></returns>
+    public string GetBPstation()
+    {
+        var result = _bpmSrv.GetNodeName(tid, pid);
+
+        if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
+
+        return result.Split('-').FirstOrDefault();
+    }
 }

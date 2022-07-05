@@ -218,4 +218,25 @@ public class BPMService
 
         return json;
     }
+    /// <summary>
+    /// 取得表單節點名稱
+    /// </summary>
+    /// <param name="tid"></param>
+    /// <param name="pid"></param>
+    /// <returns></returns>
+    public string GetNodeName(string tid, string pid)
+    {
+        var taskId = -1;
+        var stepId = -1;
+
+        if (!int.TryParse(tid, out taskId) || !int.TryParse(pid, out stepId)) return string.Empty;
+
+        using (var conn = _bpmClientSrv.GetConnection())
+        {
+            var step = BPMTask.GetAllSteps(conn, taskId).FirstOrDefault(x => x.StepID == stepId);
+            if (step == null) return string.Empty;
+
+            return step.NodeName;
+        }
+    }
 }

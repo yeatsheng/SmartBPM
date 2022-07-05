@@ -34,38 +34,26 @@ public class eForm094 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form094Data>();
-        var result = new APP_EFORM_COMMON();
-        var bpStation = string.Empty;
+        var result = new FRM094DestinationUser();
 
-        switch (formData.APP_EFORM_COMMON.BPstation)
+        switch (GetBPstation())
         {
             case "D":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationD(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "A":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationA(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
             case "E":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationE(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "C":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationE(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
             case "B":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationB(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "Finish":
-                result.BPstation = string.Empty;
-                result.DestinationUser = string.Empty;
                 break;
             default:
-                result.DestinationUser = _frmSrv.GetNextUserFromApply(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
         }
 
