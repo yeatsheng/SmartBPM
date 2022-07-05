@@ -205,8 +205,8 @@
                         </div>
                     </div>
                     <div class="row" id="divPreviewMail" runat="server">
-                        <div class="col-12">
-                            <a href="preview.aspx" id="hrefPreviewMail" target="_blank"><%= PageLangs.Get("eform094_label_PreviewMail","預覽郵件") %></a>
+                        <div class="col-12 text-start">
+                            <a href="MailPreview.aspx" id="hrefPreviewMail" target="_blank"><%= PageLangs.Get("eform094_label_PreviewMail","預覽郵件") %></a>
                         </div>
                     </div>
                     <div class="row mb-4">
@@ -313,7 +313,7 @@
            
             var $hrefPreviewMail = $('#hrefPreviewMail');
             if ($hrefPreviewMail.length != 0) {
-                debugger;
+                $hrefPreviewMail.attr('href', $hrefPreviewMail.attr('href') + location.search);
             }
 
         });
