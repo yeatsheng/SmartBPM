@@ -296,6 +296,11 @@
                 return true;
             }
         });
+        TOPCO.FnsReady.push(function () {
+            var rows = agent.FormTablesByName['FRM094_D1'].Rows;
+            var grid = agent.findGridFromTableName('', 'FRM094_D1');
+            if (rows.length === 0 && grid !== undefined) grid.clearBlocks();
+        });
     </script>
 </body>
 </html>
