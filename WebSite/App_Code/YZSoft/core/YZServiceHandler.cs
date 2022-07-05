@@ -78,6 +78,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         YZRequest request = new YZRequest(context);
         did = request.GetString("did", string.Empty);
         pid = request.GetString("pid", string.Empty);
+        tid = request.GetString("tid", string.Empty);
 
         //模擬仿真訊息
         string simulateAuthcookie = request.GetString("stk", null);

@@ -177,7 +177,14 @@
     getUrlParams: function () {
         var urlSearchParams = new URLSearchParams(window.location.search);
         return Object.fromEntries(urlSearchParams.entries());
-    }//取得網址參數
+    },//取得網址參數
+    getDClassNamec: function (d) {
+        var arr = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四"];
+        var dclass = parseInt(d);
+        if (isNaN(dclass)) return '';
+
+        return arr[dclass] + '職等';
+    }//取得職等中文字串
 };
 
 $(document).ready(function (e) {
