@@ -26,6 +26,8 @@
 
         if (Request["tid"] != null)
         {
+            hfDataTid.Value = Request["tid"].ToString();
+            hfDataPid.Value = Request["pid"].ToString();
             hfJsonFormData.Value = GetJsonFormData<Form029Data>();
         }
 
@@ -126,9 +128,6 @@
                         </div>
                         <div class="col-10">
                             <label id="lblApplyType"></label>
-                            <asp:DropDownList ID="ddlApplyType" runat="server" DataTextField="ApplyTypeName" DataValueField="ApplyType"
-                                onchange="showApplyTypeContent();">
-                            </asp:DropDownList>
                         </div>
                     </div>
 
@@ -245,7 +244,7 @@
                     <div id="divReason" class="not007">
                         <h2 class="p2-text">請簡述申請/取消的內容及理由</h2>
                         <div class="row" style="text-align: left;">
-                            <label id="lblReason"></label>
+                            <label id="lblReason" style="text-wrap: normal; white-space: nowrap;"></label>
                         </div>
                     </div>
                     <br />
@@ -304,6 +303,8 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hfDataPid" runat="server">
+                <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfJsonFormData" runat="server">
             </div>
         </div>

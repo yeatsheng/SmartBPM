@@ -66,6 +66,7 @@ $(document).ready(function () {
         var msg = "";
         var formData = data.FormData.FRM029;
         var systemId = formData.SystemId;
+        var bpStation = data.FormData.APP_EFORM_COMMON.BPstation;
 
         if (systemId == '') {
             alert(validateMsg["noSystemName"]);
@@ -91,7 +92,14 @@ $(document).ready(function () {
                     $(contentValue).each(function () {
                         if (rowIndex == this.Row_Idx && cellIndex == this.Cell_Idx && idx == this.Idx) {
                             if (this.Value == "") {
-                                msg = validateMsg["requiredInput"].replaceAll('{0}', headerName);
+                                if (this.KeyName == "HasOffShelf") {
+                                    if (bpStation == "F") {
+                                        msg = "確認主機硬體設備清單無誤廢除，已將主機撤回下架。";
+                                    }
+                                }
+                                else {
+                                    msg = validateMsg["requiredInput"].replaceAll('{0}', headerName);
+                                }
                                 return false;
                             }
                         }
@@ -167,7 +175,7 @@ $(document).ready(function () {
 function loadApproveData() {
     var tempData = $("#hfJsonFormData").val();
     var data = Ext.decode(tempData);
-    debugger;
+
     if (data.FRM029 == null)
         return;
 
@@ -197,10 +205,12 @@ function loadApproveData() {
         $("input[name = moreAccounts][value=" + data.FRM029.MoreAccounts + "]").prop('checked', true);
 
         if (data.FRM029.ExpStartDate != null) {
-            $("#lblExpStartDate").text(data.FRM029.ExpStartDate.replaceAll("/", "-"));
+            var expStartDate = new Date(data.FRM029.ExpStartDate);
+            $("#lblExpStartDate").text(formatInputDate(expStartDate).replaceAll("-", "/"));
         }
         if (data.FRM029.ExpEndDate != null) {
-            $("#lblExpEndDate").text(data.FRM029.ExpEndDate.replaceAll("/", "-"));
+            var expEndDate = new Date(data.FRM029.ExpEndDate);
+            $("#lblExpEndDate").text(formatInputDate(expEndDate).replaceAll("-", "/"));
         }
 
         var usagerInfo = getUsagerInfo(data.APP_EFORM_COMMON.Cocode, data.FRM029.UsageUsers);
@@ -213,7 +223,7 @@ function loadApproveData() {
                 $('#usagerTable > tbody:last-child').append("<tr><td>" + this.EmpNo + "</td><td>" + this.EmpName + "</td></tr>");
             });
         }
-        $("#lblReason").text(data.FRM029.Reason);
+        $("#lblReason").html(data.FRM029.Reason.replaceAll("\n", "<BR />"));
     }
 
     //系統名稱 - 資訊安全策略
@@ -499,11 +509,21 @@ function setExpDate(addMonth) {
 
 function loadApplyTypeContent(tempData) {
     TOPCO.showLoading();
+    var param = "";
     var did = $("#hfTempDataDid").val();
+    var tid = $("#hfDataTid").val();
+
+    if (did != "" && did != undefined) {
+        param = "&did=" + did;
+    }
+    else if (tid != "" && tid != undefined) {
+        var pid = $("#hfDataPid").val();
+        param = "&pid=" + pid + "&tid=" + tid;
+    }
 
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm029.ashx?method=LoadApplyTypeContent&did=' + did,
+        url: '../../Handlers/eForm029.ashx?method=LoadApplyTypeContent' + param,
         async: false,
         success: function (result) {
             var data = JSON.parse(result);
@@ -524,6 +544,7 @@ function loadApplyTypeContent(tempData) {
         }
     });
 }
+
 
 //切換申請類別
 function showApplyTypeContent() {
