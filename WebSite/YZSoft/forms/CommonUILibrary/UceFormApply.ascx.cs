@@ -34,6 +34,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         Custom_PostSaveDraft_XButton.ImageUrl = string.Format("../images/eform/form_icon_temp{0}.gif", imgSuffix);
         ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back{0}.gif", imgSuffix); ;
 
-        if (HasReportTo) Custom_ReportTo_XButton.CssClass = Custom_ReportTo_XButton.CssClass.Replace("hidden", "");
+        if (HasReportTo) Custom_ReportTo_XButton.CssClass = Custom_ReportTo_XButton.CssClass.Replace("d-none", "");
     }
 }

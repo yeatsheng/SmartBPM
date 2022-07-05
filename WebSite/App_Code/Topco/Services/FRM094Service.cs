@@ -21,169 +21,28 @@ public class FRM094Service
         _procSrv = new ProcessService();
     }
     /// <summary>
-    /// 取得表單申請送出後，下一關的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="bpStation"></param>
-    public string GetNextUserFromApply(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
-    {
-        var nextUser = string.Empty;
-        var station = string.Empty;
-
-        nextUser = GetNextUserInStationD(formData, LoginUser.UserID, out station);
-
-        #region D-會簽人員
-        if (!string.IsNullOrEmpty(nextUser))
-        {
-            bpStation = station;
-            return nextUser;
-        }
-        #endregion
-
-        nextUser = GetNextUserInStationA(formData, LoginUser.UserID, out station);
-
-        #region E-行政長
-        if (string.IsNullOrEmpty(nextUser))
-        {
-            nextUser = GetNextUserInStationE(formData, LoginUser.UserID, out station);
-            bpStation = station;
-            return nextUser;
-        }
-        #endregion
-
-        #region A-階層主管
-        bpStation = station;
-        return nextUser;
-        #endregion
-    }
-    /// <summary>
-    /// 取得會簽送出後，下一關的簽核資訊
+    /// 取得所有會簽人員資料
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns>
-    public string GetNextUserFromStationD(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
+    public string GetAllUsersInStationD(Form094Data formData)
     {
-        var station = string.Empty;
-        var nextUser = GetNextUserInStationD(formData, LoginUser.UserID, out station);
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
 
-        #region D-會簽人員
-        if (!string.IsNullOrEmpty(nextUser))
-        {
-            bpStation = station;
-            return nextUser;
-        }
-        #endregion
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
-        nextUser = GetNextUserInStationA(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
-
-        #region E-行政長
-        if (string.IsNullOrEmpty(nextUser))
-        {
-            nextUser = GetNextUserInStationE(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
-            bpStation = station;
-            return nextUser;
-        }
-        #endregion
-
-        #region A-階層主管
-        bpStation = station;
-        return nextUser;
-        #endregion
-    }
-    /// <summary>
-    /// 取得階層主管送出後，下一關的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns>
-    public string GetNextUserFromStationA(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
-    {
-        var station = string.Empty;
-        var nextUser = GetNextUserInStationA(formData, LoginUser.UserID, out station);
-
-        #region E-行政長
-        if (string.IsNullOrEmpty(nextUser))
-        {
-            nextUser = GetNextUserInStationE(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
-            bpStation = station;
-            return nextUser;
-        }
-        #endregion
-
-        #region A-階層主管
-        bpStation = station;
-        return nextUser;
-        #endregion
-    }
-    /// <summary>
-    /// 取得行政長送出後，下一關的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns>
-    public string GetNextUserFromStationE(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
-    {
-        var station = string.Empty;
-        var nextUser = GetNextUserInStationC(formData, LoginUser.UserID, out station);
-
-        #region B-公告管理人
-        if (string.IsNullOrEmpty(nextUser))
-        {
-            nextUser = GetNextUserInStationB(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
-            bpStation = station;
-            return nextUser;
-        }
-        #endregion
-
-        #region C-高階主管
-        bpStation = station;
-        return nextUser;
-        #endregion
-    }
-    /// <summary>
-    /// 取得公告管理人送出後，下一關的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns>
-    public string GetNextUserFromStationB(Form094Data formData, UserInfoModel LoginUser, out string bpStation)
-    {
-        bpStation = "Finish";
-        return formData.APP_EFORM_COMMON.ApplyEmpNo;
-    }
-    /// <summary>
-    /// 取得會簽人員下一位的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns>
-    private string GetNextUserInStationD(Form094Data formData, string currentUserId, out string bpStation)
-    {
-        var nextUser = _procSrv.GetBPCoSignNextUser(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
-
-        if (string.IsNullOrEmpty(nextUser))
-        {
-            bpStation = string.Empty;
-            return string.Empty;
-        }
-
-        bpStation = "D";
         return nextUser;
     }
     /// <summary>
-    /// 取得階層主管下一位的簽核資訊
+    /// 取得階層主管所有簽核人員
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns>    
-    private string GetNextUserInStationA(Form094Data formData, string currentUserId, out string bpStation)
+    public string GetAllUsersInStationA(Form094Data formData)
     {
         var bpChainId = "supers-3";
         var gotoCList = new List<string>
@@ -197,37 +56,25 @@ public class FRM094Service
         if (formData.APP_EFORM_COMMON.Cocode != "M"
             && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
 
-        var nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-        if (string.IsNullOrEmpty(nextUser) || gotoCList.Any(x => x == nextUser))
+        if(string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+        if (gotoCList.Any(x => nextUsers.Contains(x)))
         {
-            bpStation = string.Empty;
-            return string.Empty;
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
         }
 
-        bpStation = "A";
-        return nextUser;
+        return nextUsers;
     }
     /// <summary>
-    /// 取得行政長下一位的簽核資訊
+    /// 取得所有高階主管簽核資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationE(Form094Data formData, string currentUserId, out string bpStation)
-    {
-        bpStation = "E";
-        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Bulletin_Admin");
-    }
-    /// <summary>
-    /// 取得高階主管下一位的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns> 
-    private string GetNextUserInStationC(Form094Data formData, string currentUserId, out string bpStation)
+    public string GetAllUsersInStationC(Form094Data formData)
     {
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
         var isCross = false;
@@ -254,16 +101,9 @@ public class FRM094Service
             signUsers.Add(gMan);
         }
 
+        var nextUser = string.Join(";", signUsers);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
-        var nextUser = signUsers.SkipWhile(x => x != currentUserId).Skip(1).FirstOrDefault();
-
-        if (string.IsNullOrEmpty(nextUser))
-        {
-            bpStation = string.Empty;
-            return string.Empty;
-        }
-
-        bpStation = "C";
         return nextUser;
     }
     /// <summary>

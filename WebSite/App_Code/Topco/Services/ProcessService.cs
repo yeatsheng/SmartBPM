@@ -159,6 +159,15 @@ public class ProcessService
         cocode = nextCosign.CoCode;
         return nextCosign.CosignUser;
     }
+    /// <summary>
+    /// 取得所有會簽人員
+    /// </summary>
+    /// <param name="cosigns"></param>
+    /// <returns></returns>
+    public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns)
+    {
+        return string.Join(";", cosigns.Select(x => x.CosignUser));
+    }
     #endregion
 
     #region 階層主管
@@ -465,7 +474,27 @@ public class ProcessService
 
         return returnValue;
 
-    } 
+    }
+
+    public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialUserId, string appendUserId = "", BPCustomizedApproval custApproval = null)
+    {
+        var users = new List<string>();
+        var currentUserId = initialUserId;
+        var nextUser = string.Empty;
+        var counter = 1;
+        var maxCount = 20;
+
+        do
+        {
+            currentUserId = nextUser = GetFoodChainNextUser(formid, cocode, bpChainId, initialUserId, currentUserId, appendUserId, custApproval);
+
+            if (!string.IsNullOrEmpty(nextUser)) users.Add(nextUser);
+
+            counter++;
+        } while (!string.IsNullOrEmpty(nextUser) && counter < maxCount);
+
+        return string.Join(";", users);
+    }
     #endregion
 
     /// <summary>

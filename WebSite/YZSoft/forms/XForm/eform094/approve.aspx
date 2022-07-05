@@ -262,7 +262,7 @@
     <script type="text/javascript">
         $(document).ready(function () {
             TOPCO.FnBeforeSubmit = function (data) {
-
+                debugger;
                 TOPCO.tempData = data;
 
                 TOPCO.showLoading();
@@ -277,8 +277,9 @@
                             var data = JSON.parse(result);
                            
                             //將要寫入的資料補充進去
-                            TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
-                            TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
+                            TOPCO.setFormValue('FRM094', 'DestinationUserA', data.DestinationUserA);
+                            TOPCO.setFormValue('FRM094', 'DestinationUserD', data.DestinationUserD);
+                            TOPCO.setFormValue('FRM094', 'DestinationUserC', data.DestinationUserC);
 
                         } catch (e) {
                             return false;

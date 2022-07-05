@@ -1,5 +1,4 @@
-﻿
-TOPCO = {
+﻿TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     FnsReady: [],
     FnBeforeDraft: undefined,
@@ -114,6 +113,7 @@ TOPCO = {
     },//清空會簽人員
     appendCosignUsers: function (userids) {
 
+        if (userids === '' || userids === undefined) return;
         if (userids.forEach === undefined) userids = userids.split(',');
         var coUsers = TOPCO.getCosignUsers();
 
@@ -170,7 +170,10 @@ TOPCO = {
 
         TOPCO.showLoading(false);
         return getBPRoleUserResult;
-    }//取得簽核腳色資料
+    },//取得簽核腳色資料
+    isSimulationMode: function () {
+        return $('div[role="toolbar"]', parent.document).is(':hidden');
+    }//是否為流程模擬模式
 };
 
 $(document).ready(function (e) {
