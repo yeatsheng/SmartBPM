@@ -166,28 +166,28 @@ $(document).ready(function () {
 //載入簽核資料
 function loadApproveData() {
     var tempData = $("#hfJsonFormData").val();
-    debugger;
-    console.log(tempData);
     var data = Ext.decode(tempData);
+    debugger;
     if (data.FRM029 == null)
         return;
 
     $("input[name = rblUseYN][value=" + data.FRM029.UseYN + "]").prop('checked', true);
 
-    $("#ddlSystemId").val(data.FRM029.SystemId);
+    $("#lblSystemName").text(data.FRM029.SystemName);
 
     //007: 資訊安全策略
     if (data.FRM029.SystemId == "007") {
         changeSystemId();
 
-        $("#ddlApplyType").val(data.FRM029.ApplyType);
+        $("#lblApplyType").text(data.FRM029.ApplyTypeName);
 
         loadApplyTypeContent(tempData);
     }
     else {
         changeSystemId();
 
-        $("#txtUserNo").val(data.FRM029.UserNo);
+        $("#lblUserNo").text(data.FRM029.UserNo);
+
         if (data.APP_EFORM_COMMON.Cocode == "T") {
             $("input[name = coCodeTInstalSoftWare][value=" + data.FRM029.InstalSoftWare + "]").prop('checked', true);
         }
@@ -197,10 +197,10 @@ function loadApproveData() {
         $("input[name = moreAccounts][value=" + data.FRM029.MoreAccounts + "]").prop('checked', true);
 
         if (data.FRM029.ExpStartDate != null) {
-            $("#cpExpStartDate").val(data.FRM029.ExpStartDate.replaceAll("/", "-"));
+            $("#lblExpStartDate").text(data.FRM029.ExpStartDate.replaceAll("/", "-"));
         }
         if (data.FRM029.ExpEndDate != null) {
-            $("#cpExpEndDate").val(data.FRM029.ExpEndDate.replaceAll("/", "-"));
+            $("#lblExpEndDate").text(data.FRM029.ExpEndDate.replaceAll("/", "-"));
         }
 
         var usagerInfo = getUsagerInfo(data.APP_EFORM_COMMON.Cocode, data.FRM029.UsageUsers);
@@ -209,10 +209,39 @@ function loadApproveData() {
             $("#usagerTable tbody").empty();
 
             $(usagerInfo).each(function () {
-                appendUsage(this.EmpNo, this.EmpName);
+
+                $('#usagerTable > tbody:last-child').append("<tr><td>" + this.EmpNo + "</td><td>" + this.EmpName + "</td></tr>");
             });
         }
-        $("#txtReason").val(data.FRM029.Reason);
+        $("#lblReason").text(data.FRM029.Reason);
+    }
+
+    //系統名稱 - 資訊安全策略
+    if (data.FRM029.SystemId == "007") {
+
+        $(".not007").hide();
+
+        $(".is007").show();
+    }
+    else {
+        $("#divApplyTypeContent").html();
+
+        $(".not007").show();
+
+        $(".is007").hide();
+
+        if (data.FRM029.ExpStartDate == null && data.FRM029.ExpEndDate == null) {
+            $("#divExpDate").hide();
+        }
+
+        showCoCodeColumns();
+
+        if (data.APP_EFORM_COMMON.BPstation == "F") {
+            $("#divSetupUsagerTable").show();
+        }
+        else {
+            $("#divSetupUsagerTable").hide();
+        }
     }
 }
 
