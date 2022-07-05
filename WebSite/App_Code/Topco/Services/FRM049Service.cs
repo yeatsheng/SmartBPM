@@ -37,29 +37,27 @@ public class FRM049Service
             return nextUser;
         }
         #endregion
+        nextUser = GetNextUserInStationB(formData, LoginUser.UserID, out station);
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            nextUser = GetNextUserInStationC(formData, LoginUser.UserID, out station);
+            if (string.IsNullOrEmpty(nextUser))
+            {
+                #region D-階層主管
+                nextUser = GetNextUserInStationD(formData, LoginUser.UserID, out station);
+                bpStation = station;
+                return nextUser;
+                #endregion
+            }
+            #region C-移入部門主管
+            bpStation = station;
+            return nextUser;
+            #endregion
+        }
+        #region B-移出部門主管
         bpStation = station;
         return nextUser;
-        //nextUser = GetNextUserInStationB(formData, LoginUser, out station);
-        //if (string.IsNullOrEmpty(nextUser))
-        //{
-        //    nextUser = GetNextUserInStationC(formData, LoginUser, out station);
-        //    if (string.IsNullOrEmpty(nextUser))
-        //    {
-        //        #region D-階層主管
-        //        nextUser = GetNextUserInStationD(formData, LoginUser, out station);
-        //        bpStation = station;
-        //        return nextUser;
-        //        #endregion
-        //    }
-        //    #region C-移入部門主管
-        //    bpStation = station;
-        //    return nextUser;
-        //    #endregion
-        //}
-        //#region B-移出部門主管
-        //bpStation = station;
-        //return nextUser;
-        //#endregion
+        #endregion
     }
     // <summary>
     /// 取得會簽送出後，下一關的簽核資訊
@@ -79,30 +77,28 @@ public class FRM049Service
             bpStation = station;
             return nextUser;
         }
-        #endregion
+        #endregion;
+        nextUser = GetNextUserInStationB(formData, LoginUser.UserID, out station);
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            nextUser = GetNextUserInStationC(formData, LoginUser.UserID, out station);
+            if (string.IsNullOrEmpty(nextUser))
+            {
+                #region D-階層主管
+                nextUser = GetNextUserInStationD(formData, LoginUser.UserID, out station);
+                bpStation = station;
+                return nextUser;
+                #endregion
+            }
+            #region C-移入部門主管
+            bpStation = station;
+            return nextUser;
+            #endregion
+        }
+        #region B-移出部門主管
         bpStation = station;
         return nextUser;
-        //nextUser = GetNextUserInStationB(formData, LoginUser, out station);
-        //if(string.IsNullOrEmpty(nextUser))
-        //{
-        //    nextUser = GetNextUserInStationC(formData, LoginUser, out station);
-        //    if(string.IsNullOrEmpty(nextUser))
-        //    {
-        //        #region D-階層主管
-        //        nextUser = GetNextUserInStationD(formData, LoginUser, out station);
-        //        bpStation = station;
-        //        return nextUser;
-        //        #endregion
-        //    }
-        //    #region C-移入部門主管
-        //    bpStation = station;
-        //    return nextUser;
-        //    #endregion
-        //}
-        //#region B-移出部門主管
-        //bpStation = station;
-        //return nextUser;
-        //#endregion
+        #endregion
     }
     /// <summary>
     /// 取得會簽人員的簽核資訊
@@ -128,49 +124,106 @@ public class FRM049Service
     /// 取得移出部門主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationB(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationB(Form049Data formData, string currentUserId, out string bpStation)
     {
-        var nextUser = "";
-        bpStation = "B";
-        return nextUser;
+        var bpChainId = "supers-3";
+        var gotoCList = new List<string>
+        {
+            _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman"),
+        };
+        var nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            bpStation = string.Empty;
+            return string.Empty;
+        }
+        else
+        {
+            if(gotoCList.Any(x => x == nextUser))
+            {
+                bpStation = "D";
+            }
+            bpStation = "B";
+            return nextUser;
+        }     
     }
     /// <summary>
     /// 取得移入部門主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationC(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationC(Form049Data formData, string currentUserId, out string bpStation)
     {
-        var nextUser = "";
-        bpStation = "C";
-        return nextUser;
+        var bpChainId = "supers-3";
+        var gotoCList = new List<string>
+        {
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
+        };
+        var nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            bpStation = string.Empty;
+            return string.Empty;
+        }
+        else
+        {
+            if (gotoCList.Any(x => x == nextUser))
+            {
+                bpStation = "D";
+            }
+            bpStation = "C";
+            return nextUser;
+        }
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationD(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationD(Form049Data formData, string currentUserId, out string bpStation)
     {
         var nextUser = "";
+        var CocodeJ10 = "J10";
+        var CocodeJ17 = "J17";
         bpStation = "D";
+        if(formData.FRM049.CoCode.Equals(CocodeJ10) || formData.FRM049.NewCocode.Equals(CocodeJ10))
+        {
+            if(nextUser== _procSrv.GetBPRoleUser(CocodeJ10, "Chairman"))
+            {
+                nextUser= _procSrv.GetBPRoleUser(CocodeJ10, "GroupChairman");
+            }
+        }
+        if(formData.FRM049.NewCocode.Equals(CocodeJ17) && nextUser == _procSrv.GetBPRoleUser(CocodeJ17, "Chairman"))
+        {
+            nextUser = _procSrv.GetBPRoleUser(CocodeJ17, "GroupChairman");
+        }
+        if (formData.FRM049.NewCocode.Equals("J07") || formData.FRM049.NewCocode.Equals("J10") || formData.FRM049.NewCocode.Equals("J15") || formData.FRM049.NewCocode.Equals("J17") || formData.FRM049.NewCocode.Equals("H") || formData.FRM049.NewCocode.Equals("H01")|| formData.FRM049.NewCocode.Equals("P"))
+        {
+            nextUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        }
+        else
+        {
+            nextUser = _procSrv.GetBPRoleUser("A", "Chairman");
+        }
         return nextUser;
     }
     /// <summary>
     /// 取得集團董事長的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationG(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationG(Form049Data formData, string currentUserId, out string bpStation)
     {
         bpStation = "G";
         return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
@@ -179,10 +232,10 @@ public class FRM049Service
     /// 取得人事主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationE(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationE(Form049Data formData, string currentUserId, out string bpStation)
     {
         var nextUser = "";
         bpStation = "E";
@@ -197,10 +250,10 @@ public class FRM049Service
     /// 取得財會主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationF(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationF(Form049Data formData, string currentUserId, out string bpStation)
     {
         bpStation = "F";
         return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Account_Admin");
@@ -209,22 +262,22 @@ public class FRM049Service
     /// 取得異動人員的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationJ(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationJ(Form049Data formData, string currentUserId, out string bpStation)
     {
         bpStation = "J";
         return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, formData.FRM049.ChangeEmpno);
-    }   
+    }
     /// <summary>
     /// 取得機票負責人的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationI(Form049Data formData, UserInfoModel LoginUser, out string bpStation)
+    private string GetNextUserInStationI(Form049Data formData, string currentUserId, out string bpStation)
     {
         bpStation = "I";
         return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "TicketClerk");
@@ -233,11 +286,11 @@ public class FRM049Service
     /// 取得人事承辦的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
+    /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <param name="Station"></param>
     /// <returns></returns> 
-    private string GetNextUserInStationHR(Form049Data formData, UserInfoModel LoginUser, out string bpStation,string Station)
+    private string GetNextUserInStationHR(Form049Data formData, string currentUserId, out string bpStation,string Station)
     {
         bpStation = Station;
         return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1");
