@@ -272,7 +272,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
     {
         var result = _bpmSrv.GetNodeName(tid, pid);
 
-        if (string.IsNullOrEmpty(result) || !result.Contains(".")) return string.Empty;
+        if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
 
         return result.Split('-').FirstOrDefault();
     }
