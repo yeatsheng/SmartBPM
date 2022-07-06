@@ -55,13 +55,20 @@
         <asp:Label ID="lblGrpHireDate_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpHireDate", "集團到職日")%></asp:Label>
     </div>
     <div class="col-4">
-        <asp:Label ID="lblGrpHireDate" runat="server"></asp:Label>
+        <asp:Label ID="lblGHireDate" runat="server"></asp:Label>
+        <aspxform:XTextBox ID="hidGHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2B ">
         <asp:Label ID="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></asp:Label>
     </div>
     <div class="col-4">
-        <asp:Label ID="lblGrpWorkYears" runat="server"></asp:Label><asp:Label ID="lblGrpWorkYearsRemark" runat="server" ForeColor="Maroon"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYearsRemark", "(不含留職停薪期間)")%></asp:Label>
+        <aspxform:XLabel ID="lblWorkYears" runat="server"></aspxform:XLabel>
+        <asp:Label ID="lblYears" runat="server">
+            <%=PageLangs.Get("EForm_ApplyInfo_Year", "年")%>
+        </asp:Label>
+        <asp:Label ID="lblGrpWorkYearsRemark" runat="server" ForeColor="Maroon">
+            <%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYearsRemark", "(不含留職停薪期間)")%>
+        </asp:Label>
     </div>
 </div>
 <div class="row" id="trEmpInfo2" runat="server">
@@ -127,6 +134,11 @@
 
     function setDclass(val) {
         $('#uceFormApplyInfoHR_lblDclass').html(TOPCO.getDClassNamec(val));
+        return true;
+    }
+
+    function setGHireDate(val) {
+        if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblGHireDate').html(val.substring(0, 10).replaceAll('-', '/'));
         return true;
     }
 </script>

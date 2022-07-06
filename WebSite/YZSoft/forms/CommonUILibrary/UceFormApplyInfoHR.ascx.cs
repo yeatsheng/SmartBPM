@@ -49,6 +49,8 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindTable);
         ddlPriority.XDataBind = ddlPriority.GetBPMBindingString(BindTable);
         hidTaskID.XDataBind = hidTaskID.GetBPMBindingString(BindTable);
+        lblWorkYears.XDataBind = lblWorkYears.GetBPMBindingString(BindTable);
+        hidGHireDate.XDataBind = hidGHireDate.GetBPMBindingString(BindTable);
 
         hidSUser.XDataBind = hidSUser.GetBPMBindingString(BindTable);
         hidSUserName.XDataBind = hidSUserName.GetBPMBindingString(BindTable);
@@ -61,6 +63,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         hidHireDate.HiddenExpress = string.Format("javascript('setHireDate',{0})", hidHireDate.XDataBind);
         hidApplyDate.HiddenExpress = string.Format("javascript('setApplyDate',{0})", hidApplyDate.XDataBind);
         hidDclass.HiddenExpress = string.Format("javascript('setDclass',{0})", hidDclass.XDataBind);
+        hidGHireDate.HiddenExpress = string.Format("javascript('setGHireDate',{0})", hidGHireDate.XDataBind);
     }
 
     private void InitControlData()
@@ -83,8 +86,9 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             hidEStatus.Text = userInfo.Estatus;
             lblDclass.Text = userInfo.DclassName;
             hidDclass.Text = userInfo.Dclass;
-            lblGrpHireDate.Text = userInfo.GHireDate;
-            lblGrpWorkYears.Text = userInfo.WorkYears;
+            lblGHireDate.Text = userInfo.GHireDate;
+            hidGHireDate.Text = userInfo.GHireDate.ToDatetime().ToString();
+            lblWorkYears.Text = userInfo.WorkYears;
             hidCoCode.Text = userInfo.CoCode;
 
             hidSUser.Text = userInfo.UserID;
@@ -113,7 +117,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
                 trEmpInfo2.Visible = false;
                 break;
             case "F":
-                lblGrpWorkYears_Title.Visible = lblGrpWorkYears.Visible = lblGrpWorkYearsRemark.Visible = false;
+                lblGrpWorkYears_Title.Visible = lblWorkYears.Visible = lblGrpWorkYearsRemark.Visible = lblYears.Visible = false;
                 lblDclass.Visible = lblDclass_Title.Visible = false;
                 trEmpInfo2.Visible = false;
                 break;
