@@ -19,7 +19,10 @@
     {
         var masterTable = "FRM094";
         var d1Table = "FRM094_D1";
+        var bpStation = GetBPstation();
         var srv = new FRM094Service(_dbSrv);
+
+        divPreviewMail.Visible = bpStation == "B";
 
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
 
@@ -102,7 +105,7 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="A" ReadOnly="true"></uc3:uceFormApplyInfoHR>
 
                     <div class="row mt-4">
                         <div class="col-2B"><%= PageLangs.Get("eform094_label_AnnounceType","申請性質") %></div>
@@ -201,6 +204,11 @@
                             <aspxform:XTextBox ID="hidEIPAnnounceDateE" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
+                    <div class="row" id="divPreviewMail" runat="server">
+                        <div class="col-12">
+                            <a href="preview.aspx" id="hrefPreviewMail" target="_blank"><%= PageLangs.Get("eform094_label_PreviewMail","預覽郵件") %></a>
+                        </div>
+                    </div>
                     <div class="row mb-4">
                         <div class="col-2Bs">
                             <%= PageLangs.Get("eform094_label_ExcludeDept","排除部門") %>
@@ -262,13 +270,14 @@
     <script type="text/javascript">
         $(document).ready(function () {
             TOPCO.FnBeforeSubmit = function (data) {
-                debugger;
-                TOPCO.tempData = data;
 
+                TOPCO.tempData = data;
                 TOPCO.showLoading();
+
+                var url = '../../Handlers/eForm094.ashx' + window.location.search + 'method=DoTransaction';
                 $.ajax({
                     type: 'Post',
-                    url: '../../Handlers/eForm094.ashx?method=DoTransaction',
+                    url: url,
                     async: false,
                     data: JSON.stringify(data['FormData']),
                     success: function (result) {
@@ -295,6 +304,18 @@
 
                 return true;
             }
+        });
+        TOPCO.FnsReady.push(function () {
+            var rows = agent.FormTablesByName['FRM094_D1'].Rows;
+            var grid = agent.findGridFromTableName('', 'FRM094_D1');
+            if (rows.length === 0 && grid !== undefined) grid.clearBlocks();
+
+           
+            var $hrefPreviewMail = $('#hrefPreviewMail');
+            if ($hrefPreviewMail.length != 0) {
+                debugger;
+            }
+
         });
     </script>
 </body>

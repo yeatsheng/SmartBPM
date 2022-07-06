@@ -137,6 +137,8 @@ function chkSelect() {
     var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
     var macCosignValue = '';
 
+    if (grid === undefined) return;
+
     grid.clearBlocks();
     $macCoSign.val(macCosignValue);
 
@@ -161,9 +163,10 @@ function chkSelect() {
 
 TOPCO.FnsReady.push(function () {
     var rows = agent.FormTablesByName['APP_EFORM_COSIGN'].Rows;
+    var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
     var emps = '';
 
-    if (rows.length === 0) agent.findGridFromTableName('', 'APP_EFORM_COSIGN').clearBlocks();
+    if (rows.length === 0 && grid !== undefined) grid.clearBlocks();
 
     rows.forEach(function (row) {
         var cosignUser = row['CosignUser'];
