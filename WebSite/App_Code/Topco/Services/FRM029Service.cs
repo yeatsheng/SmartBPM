@@ -370,6 +370,73 @@ public class FRM029Service
         }
     }
 
+    /// <summary>
+    /// 取得接案人資料
+    /// </summary>
+    /// <param name="coCode">公司別</param>
+    /// <returns>接案人資料</returns>
+    public DataTable GetReceivers(string coCode)
+    {
+        var dataTable = new DataTable();
+        string sql = string.Format(@"
+            SELECT ReceivedDeptno,ReceivedEmpno 
+            from FRM029_R4 c 
+            where ((StartDate IS NULL AND EndDate IS NULL) OR (StartDate IS NULL AND GETDATE() < EndDate) 
+                    OR (EndDate IS NULL AND GETDATE() > StartDate) 
+                    OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
+                AND Status = 'Y' AND CoCode = '{0}'", coCode);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        using (var jps = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            dataTable = ee.ExecuteDataTable(sql);
+
+            if (dataTable == null || dataTable.Rows.Count == 0)//特殊公司別找不到資料時，使用一般公司別的系統類別
+            {
+                sql = @"
+                    SELECT ReceivedDeptno,ReceivedEmpno 
+                    from FRM029_R4 c 
+                    where ((StartDate IS NULL AND EndDate IS NULL) 
+                            OR (StartDate IS NULL AND GETDATE() < EndDate) 
+                            OR (EndDate IS NULL AND GETDATE() > StartDate) 
+                            OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
+                        AND Status = 'Y'";
+
+                dataTable = ee.ExecuteDataTable(sql);
+            }
+
+            var deptNos = new List<string>();
+            var empNos = new List<string>();
+
+            foreach (DataRow dataRow in dataTable.Rows)
+            {
+                var deptNo = dataRow["ReceivedDeptno"].ToString();
+                var empNo = dataRow["ReceivedEmpno"].ToString();
+
+                if (!string.IsNullOrEmpty(deptNo))
+                {
+                    deptNos.Add(deptNo);
+                }
+
+                if (!string.IsNullOrEmpty(empNo))
+                {
+                    empNos.Add(empNo);
+                }
+            }
+
+            sql= string.Format(@"
+                    select empno,empnamec,deptno 
+                    from dcd003$master 
+                    where cocode='A' AND quitdate IS NULL 
+                        AND ((deptno IN ('{0}') AND estatus IN ('1', '2')) 
+                            OR (empno IN ('{1}')))  
+                    order by deptno,empno ", string.Join("','", deptNos.ToArray()), string.Join("','", empNos.ToArray()));
+
+            dataTable = jps.ExecuteDataTable(sql);
+        }
+
+        return dataTable;
+    }
 
     /// <summary>
     /// 取得一般系統名稱的簽核層級
@@ -468,7 +535,7 @@ public class FRM029Service
     /// </summary>
     /// <param name="formData">表單資料</param>
     /// <returns>MIS主管簽核角色</returns>
-    protected string GetFRM029R2_BPRoleID(Form029Data formData)
+    private string GetFRM029R2_BPRoleID(Form029Data formData)
     {
         object result = null;
         string sql = string.Format(@"

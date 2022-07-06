@@ -29,6 +29,16 @@
             hfDataTid.Value = Request["tid"].ToString();
             hfDataPid.Value = Request["pid"].ToString();
             hfJsonFormData.Value = GetJsonFormData<Form029Data>();
+
+            var bpStation = GetBPstation();
+            var formData = GetFormData<Form029Data>();
+            if (bpStation.Equals("F"))
+            {
+                divReceiver.Visible = true;
+                ddlReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
+                ddlReceiver.DataBind();
+                ddlReceiver.Items.Insert(0, new ListItem("", ""));
+            }
         }
 
         // 多國語處理
@@ -236,6 +246,18 @@
                                     </tbody>
                                 </table>
                             </div>
+                        </div>
+                    </div>
+
+                     <div class="row" id="divReceiver" runat="server" visible="false">
+                        <div class="col-2B">
+                            <span class="txt_red">*</span>
+                            <%=PageLangs.Get("EForm029_ReceiveEmployee", "接案人")%>
+                        </div>
+                        <div class="col-10">
+                            <asp:DropDownList ID="ddlReceiver" runat="server" DataTextField="empnamec" DataValueField="empno">
+                            </asp:DropDownList>
+                            <label id="lblReceiver" style="display: none;"></label>
                         </div>
                     </div>
 
