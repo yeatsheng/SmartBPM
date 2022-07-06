@@ -25,15 +25,18 @@ $(document).ready(function () {
     }
 
     TOPCO.FnBeforeSubmit = function (data) {
-        TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+        if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
+            TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
 
-        setValue();
+            setValue();
 
-        if (!validation(data)) return false;
+            if (!validation(data)) return false;
+        }
 
+        var url = '../../Handlers/eForm029.ashx' + window.location.search + '&method=DoTransaction';
         $.ajax({
             type: 'Post',
-            url: '../../Handlers/eForm029.ashx?method=DoTransaction',
+            url: url,
             async: false,
             data: JSON.stringify(data['FormData']),
             success: function (result) {

@@ -117,13 +117,11 @@
                         </div>
                         <div class="col-10 col10-boxA">
                             <label id="lblSystemName"></label>
-                            <p class="p4-text" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
                         </div>
                     </div>
 
                     <div class="row is007" style="display: none;">
                         <div class="col-2B">
-                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("EForm029_ApplyType", "申請類別")%>
                         </div>
                         <div class="col-10">
