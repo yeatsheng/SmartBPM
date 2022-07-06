@@ -546,6 +546,10 @@ public class FRM029Service
             bpChainId = GetFRM029R2_BPChainID(formData);
         }
 
+        if (!formData.APP_EFORM_COMMON.BPstation.Equals("A"))
+        {
+            currentUserId = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        }
         var nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
 
         if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x)
