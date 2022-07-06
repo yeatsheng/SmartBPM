@@ -39,6 +39,8 @@ $(document).ready(function () {
         }
 
         var url = '../../Handlers/eForm029.ashx' + window.location.search + '&method=DoTransaction';
+        doTransactionresult = false;
+
         $.ajax({
             type: 'Post',
             url: url,
@@ -49,22 +51,30 @@ $(document).ready(function () {
                 try {
                     var data = JSON.parse(result);
 
+                    if (data.success !== undefined && !data.success) {
+                        alert(data.errorMessage);
+                        doTransactionresult = false;
+                        return;
+                    }
+                   
                     //將要寫入的資料補充進去
                     TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
                     TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
                 } catch (e) {
-                    return false;
+                    doTransactionresult = false;
+                    return;
                 }
 
-                TOPCO.showLoading(false);
+                doTransactionresult = true;
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                TOPCO.showLoading(false);
-                return false;
+                doTransactionresult = false;
+                return;
             }
         });
-
-        return true;
+       
+        TOPCO.showLoading(false);
+        return doTransactionresult;
     }
 
     function validation(data) {

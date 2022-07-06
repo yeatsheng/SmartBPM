@@ -308,5 +308,12 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
+    <script>
+        agent.on({
+            afterProcess: function (a,b,c) {
+                debugger;
+            }
+        });
+    </script>
 </body>
 </html>

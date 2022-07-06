@@ -78,7 +78,16 @@ public class BPMService
     /// <returns></returns>
     public Member GetMember(BPMConnection conn, string cocode, string empno)
     {
-        return OrgSvr.SearchMember(conn, empno).FirstOrDefault(x => x.GetParentOU(conn, OULEVEL).Code.StartsWith(cocode));
+        var members = OrgSvr.SearchMember(conn, empno);
+        foreach (Member member in members)
+        {
+            var ou = member.GetParentOU(conn);
+
+            if (ou == null) continue;
+
+            if (ou.Code.StartsWith(cocode)) return member;
+        }
+        return new Member();
     }
     /// <summary>
     /// 取得BPM部門代號
