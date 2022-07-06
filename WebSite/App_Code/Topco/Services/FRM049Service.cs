@@ -173,7 +173,7 @@ public class FRM049Service
     private string GetNextUserInStationJ(Form049Data formData, string currentUserId, out string bpStation)
     {
         bpStation = "J";
-        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1");
     }
     /// <summary>
     /// 取得機票負責人的簽核資訊

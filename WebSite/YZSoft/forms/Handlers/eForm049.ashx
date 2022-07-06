@@ -206,6 +206,7 @@ public class eForm049 : YZServiceHandler
         return new RespData
         {
             success = true,
+            leader = dt.Rows[0]["LEADER"].ToString(),
             leadername = dt.Rows[0]["EMPNAMEC"].ToString()
         };
     }

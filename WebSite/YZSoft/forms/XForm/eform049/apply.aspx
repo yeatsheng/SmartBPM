@@ -26,7 +26,7 @@
         InitializeLang();
 
         var formData = GetFormData<FRM049>();
-        //UcAtcSelectEmp.CoCode = formData.ChangeEmpCocode;
+        UcAtcSelectEmp.CoCode = formData.ChangeEmpCocode;
 
 
         atcChangeEmpCocode.XDataBindText = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
