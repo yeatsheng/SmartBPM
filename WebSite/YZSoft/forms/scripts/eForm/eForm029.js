@@ -25,9 +25,9 @@ $(document).ready(function () {
     }
 
     TOPCO.FnBeforeSubmit = function (data) {
-        if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
-            TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+        TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
 
+        if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
             setValue();
 
             if (!validation(data)) return false;
@@ -47,8 +47,6 @@ $(document).ready(function () {
                     //將要寫入的資料補充進去
                     TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
                     TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
-                    setValue();
-
                 } catch (e) {
                     return false;
                 }
