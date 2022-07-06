@@ -1,79 +1,55 @@
 ﻿$(document).ready(function () {
 
     TOPCO.FnBeforeDraft = function (data) {
-
-        TOPCO.tempData = data;//將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
-
-        TOPCO.showLoading();
-        $.ajax({
-            type: 'Post',
-            url: '../../Handlers/eForm049.ashx?method=DoTransaction',
-            async: false,
-            data: JSON.stringify(data['FormData']),
-            success: function (result) {
-
-                try {
-                    var data = JSON.parse(result);
-
-                    //將要寫入的資料補充進去
-                    setValue();
-
-                } catch (e) {
-                    return false;
-                }
-
-                TOPCO.showLoading(false);
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-                TOPCO.showLoading(false);
-                return false;
-            }
-        });
-
-        return true;
+        return applyDoTransaction(data);
     }
 
     TOPCO.FnBeforeSubmit = function (data) {
-        TOPCO.tempData = data;//將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
-
-        if (!validation(data)) return false;
-
-        TOPCO.showLoading();
-        $.ajax({
-            type: 'Post',
-            url: '../../Handlers/eForm049.ashx?method=DoTransaction',
-            async: false,
-            data: JSON.stringify(data['FormData']),
-            success: function (result) {
-
-                try {
-                    var data = JSON.parse(result);
-
-                    //將要寫入的資料補充進去
-                    TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
-                    TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
-                    setValue();
-
-                } catch (e) {
-                    return false;
-                }
-
-                TOPCO.showLoading(false);
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-                TOPCO.showLoading(false);
-                return false;
-            }
-        });
-
-        return true;
+        return applyDoTransaction(data);
     }    
 });
+function applyDoTransaction(data) {
+    TOPCO.tempData = data;
+    debugger;
+    if (!validation(data)) return false;
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/eForm049.ashx?method=DoTransaction',
+        async: false,
+        data: JSON.stringify(data['FormData']),
+        success: function (result) {
+
+            try {
+                var data = JSON.parse(result);
+
+                //將要寫入的資料補充進去
+                TOPCO.setFormValue('FRM049', 'DestinationUserA', data.DestinationUserA);
+                TOPCO.setFormValue('FRM049', 'DestinationUserB', data.DestinationUserB);
+                TOPCO.setFormValue('FRM049', 'DestinationUserC', data.DestinationUserC);
+                TOPCO.setFormValue('FRM049', 'DestinationUserD', data.DestinationUserD);
+                TOPCO.setFormValue('FRM049', 'DestinationUserE', data.DestinationUserE);
+                setValue();
+            } catch (e) {
+                return false;
+            }
+
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            return false;
+        }
+    });
+    debugger;
+    return true;
+}
 function validation(data) {
 
     var msg = '';
     var frm049 = data['FormData']['FRM049'];
-    frm049['ChangeEmpno'] = $('#atcChangeEmpno input[type=hidden]').val();
+    frm049['ChangeEmpno'] = $('#ext-element-19').val();
     frm049['OutCocode'] = $('#ext-element-18').val();
     frm049['OutDeptName'] = $('#atcOutDeptno input[type=text]').val();
     frm049['NewDeptName'] = $('#atcNewDeptno input[type=text]').val();
@@ -130,7 +106,7 @@ function validation(data) {
 }
 function setValue() {
     TOPCO.setFormValue('FRM049', 'ChangeEmpCocode', $('#atcChangeEmpCocode input[type=hidden]').val());
-    TOPCO.setFormValue('FRM049', 'ChangeEmpno', $('#atcChangeEmpno input[type=hidden]').val());
+    TOPCO.setFormValue('FRM049', 'ChangeEmpno', $('#ext-element-19').val());
     TOPCO.setFormValue('FRM049', 'ChangeEmpName', $('#atcChangeEmpno input[type=text]').val());
     TOPCO.setFormValue('FRM049', 'ChangeReason', $('#txtChangeReason textarea').val());
     TOPCO.setFormValue('FRM049', 'EffectDate', $('#dtpEffectDate input').val());

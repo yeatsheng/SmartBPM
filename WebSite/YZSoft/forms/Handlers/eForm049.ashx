@@ -8,16 +8,19 @@ using System.Web.UI;
 using System.Web.SessionState;
 using System.Collections.Generic;
 using System.Linq;
+using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
 public class eForm049 : YZServiceHandler
 {
-    private readonly FRM049Service _srv;
+    private readonly IDbService _dbSrv;
+    private readonly FRM049Service _frmSrv;
     private readonly IMsgService _msgSrv;
 
     public eForm049()
     {
-        _srv = new FRM049Service(_dbSrv);
+        _dbSrv = new DbService();
+        _frmSrv = new FRM049Service(_dbSrv);
         _msgSrv = new MsgService();
     }
 
@@ -25,18 +28,44 @@ public class eForm049 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form049Data>();
-        var result = new APP_EFORM_COMMON();
-        var bpStation = string.Empty;
+        var result = new FRM049DestinationUser();
 
-        switch (formData.APP_EFORM_COMMON.BPstation)
+        switch (GetBPstation())
         {
             case "A":
-                result.DestinationUser = _srv.GetNextUserFromStationA(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;
-            default:
-                result.DestinationUser = _srv.GetNextUserFromApply(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
+            case "B":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                break;
+            case "C":
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                break;
+            case "D":
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                break;
+            case "G":
+            case "E":
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                break;
+            case "F":
+            case "J":
+            case "H":
+            case "I":
+            case "Finish":
+                break;
+            default:                
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 break;
         }
 
@@ -149,21 +178,21 @@ public class eForm049 : YZServiceHandler
         var Empno = yz.GetString("EmpNo");
         var RespData = new RespData();
 
-        var UserInfo_dt = _srv.BindEmployee(Cocode,Empno);
+        var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
         return new RespData
         {
             success = true,
             cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
-            coabbv = _srv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
+            coabbv = _frmSrv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
             deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
             deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
             duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
             dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
-            dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _srv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
+            dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _frmSrv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
             leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
-            leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _srv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
+            leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
             jobtype = UserInfo_dt.Rows[0]["Job_Type"].ToString(),
-            jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _srv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
+            jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _frmSrv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
         };
     }
     public object GetLeader(HttpContext context)
@@ -173,7 +202,7 @@ public class eForm049 : YZServiceHandler
         var Deptno = yz.GetString("DeptNo");
         var RespData = new RespData();
 
-        var dt = _srv.GetDeptnoDataTable(Cocode,Deptno);
+        var dt = _frmSrv.GetDeptnoDataTable(Cocode,Deptno);
         return new RespData
         {
             success = true,
@@ -259,8 +288,8 @@ public class eForm049 : YZServiceHandler
         //職等
         _sb.Append("<tr>");
         _sb.AppendFormat("<td width=\"120\" bgcolor=\"#F1F1F1\">職等</td>");
-        _sb.AppendFormat("<td width=\"190\" >{0}</td>", GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
-        _sb.AppendFormat("<td width=\"190\" >{0}</td>", GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
         _sb.Append("</tr>");
 
         //職務類別

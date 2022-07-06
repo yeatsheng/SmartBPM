@@ -25,6 +25,10 @@
         // 多國語處理
         InitializeLang();
 
+        var formData = GetFormData<FRM049>();
+        //UcAtcSelectEmp.CoCode = formData.ChangeEmpCocode;
+
+
         atcChangeEmpCocode.XDataBindText = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
         atcChangeEmpCocode.XDataBindValue = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpCocode");
         atcOutCocode.XDataBindText = atcOutCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
@@ -135,7 +139,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform049.js"></script>
+    <script src="../../scripts/eForm/eform049.js?20220705"></script>
 </head>
 <body>
     <form runat="server">
