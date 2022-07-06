@@ -27,7 +27,7 @@ $(document).ready(function () {
     TOPCO.FnBeforeSubmit = function (data) {
         TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
 
-        if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
+        if (data.FormData.APP_EFORM_COMMON.FormInstID == "" || data.FormData.APP_EFORM_COMMON.FormInstID == undefined) {
             setValue();
 
             if (!validation(data)) return false;
