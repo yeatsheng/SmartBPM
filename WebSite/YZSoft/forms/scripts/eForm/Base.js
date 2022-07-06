@@ -107,7 +107,7 @@
     },//取得當前會簽人員資料
     clearCosignUsers: function () {
         var coSignUserGrid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
-
+        if (coSignUserGrid === undefined) return;
         coSignUserGrid.clearBlocks();
         $('#ucSelectCoSign_macCoSign').val('');
     },//清空會簽人員
