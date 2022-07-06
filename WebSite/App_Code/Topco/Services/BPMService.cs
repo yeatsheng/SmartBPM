@@ -63,8 +63,6 @@ public class BPMService
         catch (Exception ex)
         {
             _logSrv.Log(LogLevel.Information, ex);
-            conn.Close();
-            conn.WebOpen();
         }
 
         return new OU();
@@ -106,8 +104,6 @@ public class BPMService
         catch (Exception ex)
         {
             _logSrv.Log(LogLevel.Information, ex);
-            conn.Close();
-            conn.WebOpen();
         }
 
         return new Member();
@@ -155,8 +151,6 @@ public class BPMService
         catch (Exception ex)
         {
             _logSrv.Log(LogLevel.Information, ex);
-            conn.Close();
-            conn.WebOpen();
         }
         return new MemberCollection();
     }
