@@ -25,8 +25,12 @@
         // 多國語處理
         InitializeLang();
 
-        var formData = GetFormData<FRM049>();
-        UcAtcSelectEmp.CoCode = formData.ChangeEmpCocode;
+        var formData = GetFormData<Form049Data>();
+        if (formData != null)
+        {
+            UcAtcSelectEmp.CoCode = formData.FRM049.ChangeEmpCocode;
+        }
+
 
 
         atcChangeEmpCocode.XDataBindText = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
@@ -40,12 +44,12 @@
         txtChangeReason.XDataBind = txtChangeReason.GetBPMBindingString(masterTable);
         dtpEffectDate.XDataBind = dtpEffectDate.GetBPMBindingString(masterTable);
         hidOutLeaderEmpno.XDataBind = hidOutLeaderEmpno.GetBPMBindingString(masterTable);
-        lblOutLeaderEmpno.XDataBind = lblOutLeaderEmpno.GetBPMBindingString(masterTable);
+        lblOutLeaderEmpName.XDataBind = lblOutLeaderEmpName.GetBPMBindingString(masterTable);
         lblOutDutyScript.XDataBind = lblOutDutyScript.GetBPMBindingString(masterTable);
         hidOutDClass.XDataBind = hidOutDClass.GetBPMBindingString(masterTable);
         lblOutDClass.HiddenExpress = string.Format("javascript('GetDClassNamec',{0})", hidOutDClass.XDataBind);
         hidOutJobType.XDataBind = hidOutJobType.GetBPMBindingString(masterTable);
-        lblOutJobType.XDataBind = lblOutJobType.GetBPMBindingString(masterTable);
+        lblOutJobTypeName.XDataBind = lblOutJobTypeName.GetBPMBindingString(masterTable);
         ddlNewJobType.XDataBind = ddlNewJobType.GetBPMBindingString(masterTable);
         ddlNewDutyScript.XDataBind = ddlNewDutyScript.GetBPMBindingString(masterTable);
         ddlNewDClass.XDataBind = ddlNewDClass.GetBPMBindingString(masterTable);
@@ -258,7 +262,7 @@
                         </div>
                         <div class="col-10">
                             <div class="col-2">
-                                <aspxform:XLabel ID="lblOutLeaderEmpno" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidOutLeaderEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2" id="divAtcInCocode1">
@@ -299,7 +303,7 @@
                         </div>
                         <div class="col-10">
                             <div class="col-2">
-                                <aspxform:XLabel ID="lblOutJobType" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidOutJobType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2">
