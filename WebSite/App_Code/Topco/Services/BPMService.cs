@@ -13,20 +13,22 @@ using Topco.Utility.Services;
 /// </summary>
 public class BPMService
 {
-    private const string OULEVEL = "部門";
     private readonly IBPMClientService _bpmClientSrv;
     private readonly IDbService _dbSrv;
+    private readonly ILogService _logSrv;
 
     public BPMService()
     {
         _bpmClientSrv = new BPMClientService();
         _dbSrv = new DbService();
+        _logSrv = new LogService();
     }
 
     public BPMService(IDbService dbSrv)
     {
         _bpmClientSrv = new BPMClientService();
         _dbSrv = dbSrv;
+        _logSrv = new LogService();
     }
 
     /// <summary>
@@ -51,10 +53,21 @@ public class BPMService
     /// <returns></returns>
     public OU GetOU(BPMConnection conn, string cocode, string empno)
     {
-        var member = GetMember(conn, cocode, empno);
-        if (member == null) return new OU();
+        try
+        {
+            var member = GetMember(conn, cocode, empno);
+            if (member == null) return new OU();
 
-        return member.GetParentOU(conn, OULEVEL);
+            return member.GetParentOU(conn);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+            conn.Close();
+            conn.WebOpen();
+        }
+
+        return new OU();
     }
     /// <summary>
     /// 取得BPM人員資訊
@@ -78,15 +91,25 @@ public class BPMService
     /// <returns></returns>
     public Member GetMember(BPMConnection conn, string cocode, string empno)
     {
-        var members = OrgSvr.SearchMember(conn, empno);
-        foreach (Member member in members)
+        try
         {
-            var ou = member.GetParentOU(conn);
+            var members = OrgSvr.SearchMember(conn, empno);
+            foreach (Member member in members)
+            {
+                var ou = member.GetParentOU(conn);
 
-            if (ou == null) continue;
+                if (ou == null) continue;
 
-            if (ou.Code.StartsWith(cocode)) return member;
+                if (ou.Code.StartsWith(cocode)) return member;
+            }
         }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+            conn.Close();
+            conn.WebOpen();
+        }
+
         return new Member();
     }
     /// <summary>
@@ -121,11 +144,21 @@ public class BPMService
     /// <returns></returns>
     public MemberCollection GetBPRoleUser(BPMConnection conn, string cocode, string roleId)
     {
-        var code = string.Format("{0}-00000", cocode);
-        var company = OU.TryGetOUFromCode(conn, code);
-        var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);
+        try
+        {
+            var code = string.Format("{0}-00000", cocode);
+            var company = OU.TryGetOUFromCode(conn, code);
+            var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);
 
-        return Role.GetMembers(conn, roleFullName);
+            return Role.GetMembers(conn, roleFullName);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+            conn.Close();
+            conn.WebOpen();
+        }
+        return new MemberCollection();
     }
     /// <summary>
     /// 取得BPM暫存XML資料格式
