@@ -44,9 +44,9 @@ public class eForm029 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form029Data>();
         var result = new APP_EFORM_COMMON();
-        var bpStation = string.Empty;
+        var bpStation = GetBPstation();
 
-        switch (GetBPstation())
+        switch (bpStation)
         {
             case "H":
                 result.DestinationUser = _frmSrv.GetNextUserFromApply(formData, LoginUser, out bpStation);
