@@ -236,46 +236,20 @@ function removeD1(obj) {
 }
 
 function applyDoTransaction(data) {
+
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
 
-    doTransactionresult = false;
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Post',
-        url: '../../Handlers/eForm094.ashx?method=DoTransaction',
-        async: false,
-        data: JSON.stringify(data['FormData']),
-        success: function (result) {
+    var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', JSON.stringify(data['FormData']));
 
-            try {
-                var data = JSON.parse(result);
+    if (resultData == null) {
+        return false;
+    }
+    //將要寫入的資料補充進去
+    TOPCO.setFormValue('FRM094', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
 
-                if (data.success !== undefined && !data.success) {
-                    alert(data.errorMessage);
-                    doTransactionresult = false;
-                    return;
-                }
-
-                //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM094', 'DestinationUserA', data.DestinationUserA);
-                TOPCO.setFormValue('FRM094', 'DestinationUserD', data.DestinationUserD);
-                TOPCO.setFormValue('FRM094', 'DestinationUserC', data.DestinationUserC);
-
-            } catch (e) {
-                doTransactionresult = false;
-                return;
-            }
-
-            doTransactionresult = true;
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            doTransactionresult = false;
-            return;
-        }
-    });
-
-    TOPCO.showLoading(false);
-    return doTransactionresult;
+    return true;
 }

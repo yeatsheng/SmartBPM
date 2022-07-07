@@ -360,7 +360,6 @@
             };
 
             TOPCO.FnBeforeDraft = function (data) {
-                debugger;
                 return applyDoTransaction(data);
             }
 
