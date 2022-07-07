@@ -143,33 +143,12 @@
 
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
-
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
 
         if (roleid !== undefined) url += '&roleid=' + roleid;
         if (cocode !== undefined) url += '&cocode=' + cocode;
 
-        getBPRoleUserResult = null;
-
-        TOPCO.showLoading();
-        $.ajax({
-            type: 'Get',
-            url: url,
-            async: false,
-            success: function (result) {
-                try {
-                    getBPRoleUserResult = JSON.parse(Ext.decode(result));
-                } catch (e) {
-
-                }
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-
-            }
-        });
-
-        TOPCO.showLoading(false);
-        return getBPRoleUserResult;
+        return TOPCO.ajax(url);
     },//取得簽核腳色資料
     isSimulationMode: function () {
         return $('div[role="toolbar"]', parent.document).is(':hidden');
@@ -186,7 +165,6 @@
         return arr[dclass] + '職等';
     },//取得職等中文字串
     ajax: function (url, postData, async) {
-        TOPCO.showLoading();
         var type = postData === undefined ? 'Get' : 'Post';
         var queryString = location.search.substring(1);
         var urlAppendSign = url.indexOf('?') < 0 ? '?' : '&';
@@ -202,7 +180,7 @@
             data: postData,
             success: function (result) {
                 try {
-                    var data = JSON.parse(result);
+                    var data = TOPCO.jsonStringToObj(result);
                     if (data.success !== undefined && !data.success) {
                         alert(data.errorMessage);
                         return;
@@ -218,8 +196,23 @@
             }
         });
 
-        TOPCO.showLoading(false);
         return returnData;
+    },
+    jsonStringToObj: function (json) {
+        var count = 1;
+        var maxCount = 10;
+
+        if (json === undefined) return undefined;
+
+        while (typeof (json) == 'string' && count <= maxCount) {
+
+            json = Ext.decode(json);
+            count++;
+        }
+
+        if (typeof (json) == 'object') return json;
+
+        return undefined;
     }
 };
 
@@ -243,9 +236,15 @@ agent.on({
         });
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
-        if (TOPCO.FnBeforeSubmit !== undefined) return TOPCO.FnBeforeSubmit(data);
+        var result = true;
+        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data);
+        TOPCO.showLoading(false);
+        return result;
     },
     SaveDraft: function (event, data) {
-        if (TOPCO.FnBeforeDraft !== undefined) return TOPCO.FnBeforeDraft(data);
+        var result = true;
+        if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+        TOPCO.showLoading(false);
+        return result;
     }
 });
