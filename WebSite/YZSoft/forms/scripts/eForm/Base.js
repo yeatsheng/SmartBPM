@@ -184,7 +184,43 @@
         if (isNaN(dclass)) return '';
 
         return arr[dclass] + '職等';
-    }//取得職等中文字串
+    },//取得職等中文字串
+    ajax: function (url, postData, async) {
+        TOPCO.showLoading();
+        var type = postData === undefined ? 'Get' : 'Post';
+        var queryString = location.search.substring(1);
+        var urlAppendSign = url.indexOf('?') < 0 ? '?' : '&';
+
+        if (async === undefined) async = false;
+        if (url.indexOf(queryString) < 0) url += (urlAppendSign + queryString);
+
+        returnData = null;
+        $.ajax({
+            type: type,
+            url: url,
+            async: async,
+            data: postData,
+            success: function (result) {
+                try {
+                    var data = JSON.parse(result);
+                    if (data.success !== undefined && !data.success) {
+                        alert(data.errorMessage);
+                        return;
+                    }
+                    returnData = data;
+
+                } catch (e) {
+                    return;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                return;
+            }
+        });
+
+        TOPCO.showLoading(false);
+        return returnData;
+    }
 };
 
 $(document).ready(function (e) {

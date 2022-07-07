@@ -24,11 +24,18 @@
         acDept.DataSource = srv.GetAmsDeptData();
         acDept.DataBind();
 
+        if (Request["tid"] != null)
+        {
+            hfDataTid.Value = Request["tid"].ToString();
+            hfDataPid.Value = Request["pid"].ToString();
+            hfJsonFormData.Value = GetJsonFormData<Form029Data>();
+        }
+
         // 多國語處理
         InitializeLang();
     }
 
-        /// <summary>
+    /// <summary>
     /// 初始化多語系
     /// </summary>
     private void InitializeLang()
@@ -61,7 +68,7 @@
         //gvEmpList.Columns[1].HeaderText = PageLangs.Get("EmpNo", "員工編號");
         //gvEmpList.Columns[2].HeaderText = PageLangs.Get("EForm_empname", "員工姓名");
 
-        //btnSetupUsagerAdd.Value = PageLangs.Get("Add1", "新增");
+        btnSetupUsagerAdd.Value = PageLangs.Get("Add1", "新增");
     }
 </script>
 <!DOCTYPE html>
@@ -76,6 +83,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eForm029.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -86,8 +94,160 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <br />
 
-                    <div class="not007">
+                    <div class="row justify-content-center">
+                        <div class="col-4">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked disabled>
+                                <label class="form-check-label" for="rbApply">申請</label>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1" disabled>
+                                <label class="form-check-label" for="rbCancel">取消</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
+                        </div>
+                        <div class="col-10 col10-boxA">
+                            <label id="lblSystemName"></label>
+                        </div>
+                    </div>
+
+                    <div class="row is007" style="display: none;">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_ApplyType", "申請類別")%>
+                        </div>
+                        <div class="col-10">
+                            <label id="lblApplyType"></label>
+                        </div>
+                    </div>
+
+                    <div id="divApplyTypeContent" runat="server" class="is007"></div>
+
+                    <div class="row not007">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
+                        </div>
+                        <div class="col-10">
+                            <label id="lblUserNo"></label>
+                        </div>
+                    </div>
+
+                    <div class="row not007" id="defaultInstalSoftWare">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
+                        </div>
+                        <div class="col-10 col10-boxB">
+                            <div class="tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked disabled>
+                                    <label class="form-check-label" for="rbNeedless">不需要</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbTaipeiERP" value="TaipeiERP" disabled>
+                                    <label class="form-check-label" for="rbTaipeiERP">台北ERP</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbTaipeiEIS" value="TaipeiEIS" disabled>
+                                    <label class="form-check-label" for="rbTaipeiEIS">台北EIS</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbotherERP" value="otherERP" disabled>
+                                    <label class="form-check-label" for="rbotherERP">非台北ERP</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbotherEIS" value="otherEIS" disabled>
+                                    <label class="form-check-label" for="rbotherEIS">非台北EIS</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row not007" id="coCodeTInstalSoftWare" style="display: none;">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
+                        </div>
+                        <div class="col-10 col10-boxB">
+                            <div class="tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked disabled>
+                                    <label class="form-check-label" for="rbNeedless">不需要</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeed" value="Need" disabled>
+                                    <label class="form-check-label" for="rbNeed">需要</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row not007" id="divMoreAccounts">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
+                        </div>
+                        <div class="col-10 col10-boxA">
+                            <div class="tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="moreAccounts" id="rbNo" value="NO" disabled>
+                                    <label class="form-check-label" for="rbNo">不需要</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="moreAccounts" id="rbYes" value="YES" disabled>
+                                    <label class="form-check-label" for="rbYes">需要</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row not007" id="divExpDate" style="display: none;">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
+                        </div>
+                        <div class="col-10 col10-boxA">
+                            <div class="col-10 col10-boxB">
+                                <label id="lblExpStartDate"></label>
+                                <div class="symbol">&nbsp;~&nbsp;</div>
+                                <label id="lblExpEndDate"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row not007">
+                        <div class="col-2B">
+                            <%=PageLangs.Get("EForm029_UsageUsers", "使用人員名單")%>
+                        </div>
+                        <div class="col-10 col10-boxA">
+                            <div class="col-10">
+                                <table id="usagerTable" class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">員工編號</th>
+                                            <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">員工姓名</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="divReason" class="not007">
+                        <h2 class="p2-text">請簡述申請/取消的內容及理由</h2>
+                        <div class="row" style="text-align: left;">
+                            <label id="lblReason" style="text-wrap: normal; white-space: nowrap;"></label>
+                        </div>
+                    </div>
+                    <br />
+
+                    <div id="divSetupUsagerTable" class="row not007">
                         <table id="setupUsagerTable" class="table table-bordered">
                             <thead>
                                 <tr>
@@ -141,9 +301,19 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hfDataPid" runat="server">
+                <input type="hidden" id="hfDataTid" runat="server">
+                <input type="hidden" id="hfJsonFormData" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
+    <script>
+        agent.on({
+            afterProcess: function (a,b,c) {
+                debugger;
+            }
+        });
+    </script>
 </body>
 </html>

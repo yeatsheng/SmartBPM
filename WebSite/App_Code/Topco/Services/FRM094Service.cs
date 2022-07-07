@@ -58,7 +58,7 @@ public class FRM094Service
 
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-        if(string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
 
         if (gotoCList.Any(x => nextUsers.Contains(x)))
         {
@@ -107,6 +107,66 @@ public class FRM094Service
         return nextUser;
     }
     /// <summary>
+    /// 存入公司公告相關資料表內
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public bool SaveToCNTAnnounce(Form094Data formData, UserInfoModel loginUser, out int cntid)
+    {       
+        var sql = @"
+            INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType,CateId,Cocode,Deptno,Suser,Sequence,Subject,Abstract,Description,Url,FormInstId,PublishedDate,ExpiredDate,XUser,XUserName,XDatetime,Status,Guoup)
+            VALUES(@AnnounceType,@CateId,@Cocode,@Deptno,@Suser,@Sequence,@Subject,@Abstract,@Description,@Url,@FormInstId,@PublishedDate,@ExpiredDate,@XUser,@XUserName,@XDatetime,@Status,@Guoup)
+            select max(CntId) from TOPCO.dbo.CNT_ANNOUNCE
+        ";
+        var sqlParams = new
+        {
+            AnnounceType = formData.FRM094.EIPAnnounceClassValue,
+            CateId = formData.FRM094.EIPAnnounceDeptValue,
+            Cocode = formData.APP_EFORM_COMMON.Cocode,
+            Deptno = formData.APP_EFORM_COMMON.ApplyEmpNo,
+            Suser = formData.APP_EFORM_COMMON.ApplyEmpNo,
+            Sequence = 0,
+            Subject = formData.FRM094.EIPAnnounceTopic,
+            Abstract = string.Empty,
+            Description = ProcessContent(formData.FRM094.EIPAnnounceContent),
+            Url = formData.FRM094.EIPAnnounceLinkURL,
+            FormInstId = formData.APP_EFORM_COMMON.FormInstID,
+            PublishedDate = formData.FRM094.EIPAnnounceDateS,
+            ExpiredDate = formData.FRM094.EIPAnnounceDateE,
+            XUser = loginUser.UserID,
+            XUserName = loginUser.UserName,
+            XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+            Status = 0,
+            Guoup = formData.FRM094.EIPAnnounceCocodeList,
+        };
+
+        cntid = -1;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            ee.BeginTransaction();
+
+            int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out cntid);
+
+            if (formData.FRM094_D1.Any())
+            {
+                sql = "INSERT INTO [dbo].[CNT_ANNOUNCE_PERMISSION]([CntId],[ExcludeCoCode],[ExcludeDeptNo]) VALUES(@CntId,@ExcludeCoCode,@ExcludeDeptNo)";
+                foreach (var d1 in formData.FRM094_D1)
+                {
+                    ee.Execute(sql, new
+                    {
+                        CntId = cntid,
+                        ExcludeCoCode = d1.CoCode,
+                        ExcludeDeptNo = d1.ExcludeDeptNo,
+                    });
+                }
+            }
+
+            ee.Commit();
+        }
+        return true;
+    }
+
+    /// <summary>
     /// 取得公告管理人下一位的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
@@ -119,6 +179,16 @@ public class FRM094Service
 
         bpStation = "B";
         return nextUser;
+    }
+
+    /// 處理公告申請表的公告內容
+    /// </summary>
+    /// <param name="content"></param>
+    /// <returns></returns>
+    private string ProcessContent(string content)
+    {
+        if (string.IsNullOrEmpty(content)) return string.Empty;
+        return string.Format("<p>{0}</p>", content.Replace(" ", "&nbsp;").Replace("\r\n", "<br />").Replace("\r", "<br />").Replace("\n", "<br />"));
     }
 
     #region UI Data

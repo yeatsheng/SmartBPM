@@ -137,7 +137,7 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="A"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
 
                     <div class="row mt-4">
                         <div class="col-2B"><%= PageLangs.Get("eform094_label_AnnounceType","申請性質") %></div>
@@ -360,7 +360,6 @@
             };
 
             TOPCO.FnBeforeDraft = function (data) {
-                debugger;
                 return applyDoTransaction(data);
             }
 
