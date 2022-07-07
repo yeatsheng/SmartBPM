@@ -116,7 +116,11 @@ public class BPMService
     /// <returns></returns>
     public string GetDeptno(string cocode, string empno)
     {
-        return GetOU(cocode, empno).Code.Split('-').LastOrDefault();
+        var ou = GetOU(cocode, empno);
+
+        if (ou == null) return string.Empty;
+
+        return ou.Code.Split('-').LastOrDefault();
     }
     /// <summary>
     /// 取得BPM腳色人員資料
@@ -247,7 +251,7 @@ public class BPMService
                 if (propTypeName.Contains("List")) singleJson = JsonConvert.SerializeObject(data);
 
                 json += propName + ":" + singleJson + ",";
-            } 
+            }
         }
 
         json = "{" + json + "}";
