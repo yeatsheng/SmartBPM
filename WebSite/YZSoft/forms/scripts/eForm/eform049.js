@@ -9,6 +9,16 @@
     }    
 });
 TOPCO.FnsReady.push(function () {
+    var options = '';
+    options += "<option value='0'></option>";
+    for (var i = 0; i <= 14; i++) {
+        if (i < 10)
+            i = padLeft(i, 2);
+        options += "<option value='" + i + "'>" + TOPCO.getDClassNamec(i); + "</option>";
+    }
+    $('#ddlNewDClass select').html(options);
+    $('#ddlNewDClass select').val($('#hidNewDClass input').val());
+
     var intoutclass = $('#hidOutDClass input').val();
     var textoutclass = TOPCO.getDClassNamec(intoutclass);
     $('#lblOutDClass').text(textoutclass);
@@ -139,7 +149,7 @@ function setValue() {
     TOPCO.setFormValue('FRM049', 'NewLeaderEmpno', newleaderempno);
     TOPCO.setFormValue('FRM049', 'NewLeaderEmpName', newleaderempname);
     TOPCO.setFormValue('FRM049', 'NewDutyScript', $('#ddlNewDutyScript select').val().trim());
-    TOPCO.setFormValue('FRM049', 'NewDClass', $('#ddlNewDClass select').val());
+    TOPCO.setFormValue('FRM049', 'NewDClass', $('#hidNewDClass input').val());
     TOPCO.setFormValue('FRM049', 'NewJobType', $('#ddlNewJobType select').val());
     TOPCO.setFormValue('FRM049', 'NewJobTypeName', $('#ddlNewJobType select :selected').text());
     TOPCO.setFormValue('FRM049', 'IsPayrollChanged', $("input:radio[name='rblIsPayrollChanged']:checked").val());
@@ -283,11 +293,12 @@ function atcSelectEmpOnChange(e, row, text) {
             $('#atcOutDeptno_xtxt_Value input').val(data.deptno);
             $('#atcOutDeptno_txt_Text').val(data.deptabbv);
             $('#lblOutDutyScript').text(data.duty);
-            $('#lblOutDClass').text(data.dclassname);
+            $('#lblOutDClass').text(TOPCO.getDClassNamec(data.dclass));
             $('#hidOutLeaderEmpno input').val(data.leader);
             $('#lblOutLeaderEmpName').text(data.leadername);
             $('#lblOutJobTypeName').text(data.jobtypename);
             $('#hidOutDClass input').val(data.dclass);
+            $('#hidNewDClass input').val(data.dclass);
             $('#ddlNewDClass select').val(data.dclass);
             $('#hidOutJobType input').val(data.jobtype);
             $('#ddlNewJobType select').val(data.jobtype);
@@ -331,3 +342,9 @@ function GetEffectDate(val, stre, el) {
     return false;
 }
 
+function padLeft(str, lenght) {
+    if (str.length >= lenght)
+        return str;
+    else
+        return padLeft("0" + str, lenght);
+}

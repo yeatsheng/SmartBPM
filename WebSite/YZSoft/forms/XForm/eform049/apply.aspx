@@ -53,7 +53,7 @@
         lblOutJobTypeName.XDataBind = lblOutJobTypeName.GetBPMBindingString(masterTable);
         ddlNewJobType.XDataBind = ddlNewJobType.GetBPMBindingString(masterTable);
         ddlNewDutyScript.XDataBind = ddlNewDutyScript.GetBPMBindingString(masterTable);
-        ddlNewDClass.XDataBind = ddlNewDClass.GetBPMBindingString(masterTable);
+        hidNewDClass.XDataBind = ddlNewDClass.GetBPMBindingString(masterTable);
         rblIsPayrollChanged.XDataBind = rblIsPayrollChanged.GetBPMBindingString(masterTable);
         rblIsLongTermOversea.XDataBind = rblIsLongTermOversea.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
@@ -76,9 +76,9 @@
         ddlNewDutyScript.DataSource = srv.ddlDutyBind(LoginUser.CoCode);
         ddlNewDutyScript.DataBind();
         ddlNewDutyScript.Items.Insert(0, "");
-        ddlNewDClass.DataSource = srv.DCLASSInitialize();
-        ddlNewDClass.DataBind();
-        ddlNewDClass.Items.Insert(0, "");
+        //ddlNewDClass.DataSource = srv.DCLASSInitialize();
+        //ddlNewDClass.DataBind();
+        //ddlNewDClass.Items.Insert(0, "");
     }
     /// <summary>
     /// 初始化多語系
@@ -295,6 +295,7 @@
                             </div>
                             <div class="col-2">
                                 <aspxform:XDropDownList ID="ddlNewDClass" DataValueField="Value" DataTextField="Text" runat="server" Enabled="false"></aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>

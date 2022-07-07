@@ -60,7 +60,7 @@ public class eForm049 : YZServiceHandler
             case "I":
             case "Finish":
                 break;
-            default:                
+            default:
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
@@ -188,7 +188,7 @@ public class eForm049 : YZServiceHandler
             deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
             duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
             dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
-            dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _frmSrv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
+            //dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _frmSrv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
             leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
             leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
             jobtype = UserInfo_dt.Rows[0]["Job_Type"].ToString(),
@@ -289,8 +289,8 @@ public class eForm049 : YZServiceHandler
         //職等
         _sb.Append("<tr>");
         _sb.AppendFormat("<td width=\"120\" bgcolor=\"#F1F1F1\">職等</td>");
-        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
-        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
+        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
+        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
         _sb.Append("</tr>");
 
         //職務類別

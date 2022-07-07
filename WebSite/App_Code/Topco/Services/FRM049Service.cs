@@ -137,7 +137,7 @@ public class FRM049Service
     public string GetAllUsersInStationE(Form049Data formData)
     {
         var nextUser = "";       
-        if (formData.FRM049.CoCode.IndexOfAny(new char[] { 'X', 'T', 'Z', 'G' }) >= 0)
+        if (formData.APP_EFORM_COMMON.Cocode.IndexOfAny(new char[] { 'X', 'T', 'Z', 'G' }) >= 0)
         {
             nextUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin");
         }
@@ -280,30 +280,30 @@ public class FRM049Service
             return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
         }
     }
-    /// <summary>
-    /// 取得職等資料
-    /// </summary>
-    public DataTable DCLASSInitialize()
-    {
-        DataTable dt = new DataTable();
-        dt.Columns.Add("Value", typeof(string));
-        dt.Columns.Add("Text", typeof(string));
-        DataRow row = null;
-        string Tempi = "";
+    ///// <summary>
+    ///// 取得職等資料
+    ///// </summary>
+    //public DataTable DCLASSInitialize()
+    //{
+    //    DataTable dt = new DataTable();
+    //    dt.Columns.Add("Value", typeof(string));
+    //    dt.Columns.Add("Text", typeof(string));
+    //    DataRow row = null;
+    //    string Tempi = "";
 
-        for (int i = 0; i <= 14; i++)
-        {
-            row = dt.NewRow();
-            if (i < 10)
-                Tempi = i.ToString().PadLeft(2, '0');
-            else
-                Tempi = i.ToString();
-            row["Value"] = Tempi;
-            row["Text"] = GetDClassNamec(i)+"職等";
-            dt.Rows.Add(row);
-        }
-        return dt;
-    }
+    //    for (int i = 0; i <= 14; i++)
+    //    {
+    //        row = dt.NewRow();
+    //        if (i < 10)
+    //            Tempi = i.ToString().PadLeft(2, '0');
+    //        else
+    //            Tempi = i.ToString();
+    //        row["Value"] = Tempi;
+    //        row["Text"] = GetDClassNamec(i)+"職等";
+    //        dt.Rows.Add(row);
+    //    }
+    //    return dt;
+    //}
     /// <summary>
     /// 取得職稱資料
     /// </summary>
@@ -318,14 +318,14 @@ public class FRM049Service
             return ee.ExecuteDataTable(sql);
         }
     }
-    /// <summary>
-    /// 將數字職等轉成中文職等
-    /// </summary>
-    public string GetDClassNamec(int DCalss)
-    {
-        string[] array = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
-        return array[DCalss];
-    }
+    ///// <summary>
+    ///// 將數字職等轉成中文職等
+    ///// </summary>
+    //public string GetDClassNamec(int DCalss)
+    //{
+    //    string[] array = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
+    //    return array[DCalss];
+    //}
     /// <summary>
     /// 取得上層主管資料
     /// </summary>
