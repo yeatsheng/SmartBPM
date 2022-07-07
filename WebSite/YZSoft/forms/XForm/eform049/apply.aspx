@@ -49,7 +49,6 @@
         lblOutLeaderEmpName.XDataBind = lblOutLeaderEmpName.GetBPMBindingString(masterTable);
         lblOutDutyScript.XDataBind = lblOutDutyScript.GetBPMBindingString(masterTable);
         hidOutDClass.XDataBind = hidOutDClass.GetBPMBindingString(masterTable);
-        lblOutDClass.HiddenExpress = string.Format("javascript('GetDClassNamec',{0})", hidOutDClass.XDataBind);
         hidOutJobType.XDataBind = hidOutJobType.GetBPMBindingString(masterTable);
         lblOutJobTypeName.XDataBind = lblOutJobTypeName.GetBPMBindingString(masterTable);
         ddlNewJobType.XDataBind = ddlNewJobType.GetBPMBindingString(masterTable);

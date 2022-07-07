@@ -8,6 +8,11 @@
         return applyDoTransaction(data);
     }    
 });
+TOPCO.FnsReady.push(function () {
+    var intoutclass = $('#hidOutDClass input').val();
+    var textoutclass = TOPCO.getDClassNamec(intoutclass);
+    $('#lblOutDClass').text(textoutclass);
+});
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
@@ -121,11 +126,11 @@ function setValue() {
     TOPCO.setFormValue('FRM049', 'OutCocodeName', $('#atcOutCocode_txt_Text').val());
     TOPCO.setFormValue('FRM049', 'OutDeptno', $('#atcOutDeptno_xtxt_Value input').val());
     TOPCO.setFormValue('FRM049', 'OutDeptName', $('#atcOutDeptno_txt_Text').val());
-    TOPCO.setFormValue('FRM049', 'OutLeaderEmpno', $('#hidOutLeaderEmpno').val());
+    TOPCO.setFormValue('FRM049', 'OutLeaderEmpno', $('#hidOutLeaderEmpno input').val());
     TOPCO.setFormValue('FRM049', 'OutLeaderEmpName', $('#lblOutLeaderEmpName').text().trim());
     TOPCO.setFormValue('FRM049', 'OutDutyScript', $('#lblOutDutyScript').text().trim());
-    TOPCO.setFormValue('FRM049', 'OutDClass', $('#hidOutDClass').val());
-    TOPCO.setFormValue('FRM049', 'OutJobType', $('#hidOutJobType').val());
+    TOPCO.setFormValue('FRM049', 'OutDClass', $('#hidOutDClass input').val());
+    TOPCO.setFormValue('FRM049', 'OutJobType', $('#hidOutJobType input').val());
     TOPCO.setFormValue('FRM049', 'OutJobTypeName', $('#lblOutJobTypeName').text().trim());
     TOPCO.setFormValue('FRM049', 'NewCocode', $('#atcNewCocode_xtxt_Value input').val());
     TOPCO.setFormValue('FRM049', 'NewCocodeName', $('#atcNewCocode_txt_Text').val());
@@ -279,12 +284,12 @@ function atcSelectEmpOnChange(e, row, text) {
             $('#atcOutDeptno_txt_Text').val(data.deptabbv);
             $('#lblOutDutyScript').text(data.duty);
             $('#lblOutDClass').text(data.dclassname);
-            $('#hidOutLeaderEmpno').val(data.leader);
+            $('#hidOutLeaderEmpno input').val(data.leader);
             $('#lblOutLeaderEmpName').text(data.leadername);
             $('#lblOutJobTypeName').text(data.jobtypename);
-            $('#hidOutDClass').val(data.dclass);
+            $('#hidOutDClass input').val(data.dclass);
             $('#ddlNewDClass select').val(data.dclass);
-            $('#hidOutJobType').val(data.jobtype);
+            $('#hidOutJobType input').val(data.jobtype);
             $('#ddlNewJobType select').val(data.jobtype);
             TOPCO.showLoading(false);
         },
@@ -320,12 +325,6 @@ function atcInDeptnoOnChange(e, row, text) {
             alert(queryFormError);
         }
     });
-}
-function GetDClassNamec(val, event, el) {
-    var arr = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四"]
-    if (val != '')
-        $(el).find('span').append(arr[parseInt(val)] + "職等");
-    return false;
 }
 function GetEffectDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
