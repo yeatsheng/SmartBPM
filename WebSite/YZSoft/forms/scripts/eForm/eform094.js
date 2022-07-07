@@ -240,6 +240,7 @@ function applyDoTransaction(data) {
 
     if (!validation(data)) return false;
 
+    doTransactionresult = false;
     TOPCO.showLoading();
     $.ajax({
         type: 'Post',
@@ -251,22 +252,30 @@ function applyDoTransaction(data) {
             try {
                 var data = JSON.parse(result);
 
+                if (data.success !== undefined && !data.success) {
+                    alert(data.errorMessage);
+                    doTransactionresult = false;
+                    return;
+                }
+
                 //將要寫入的資料補充進去
                 TOPCO.setFormValue('FRM094', 'DestinationUserA', data.DestinationUserA);
                 TOPCO.setFormValue('FRM094', 'DestinationUserD', data.DestinationUserD);
                 TOPCO.setFormValue('FRM094', 'DestinationUserC', data.DestinationUserC);
 
             } catch (e) {
-                return false;
+                doTransactionresult = false;
+                return;
             }
 
-            TOPCO.showLoading(false);
+            doTransactionresult = true;
         },
         error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            return false;
+            doTransactionresult = false;
+            return;
         }
     });
 
-    return true;
+    TOPCO.showLoading(false);
+    return doTransactionresult;
 }
