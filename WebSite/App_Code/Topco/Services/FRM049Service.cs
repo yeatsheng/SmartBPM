@@ -4,6 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Service.Authentication;
 
 /// <summary>
 /// FRM049Service 的摘要描述
@@ -11,11 +12,196 @@ using Topco.DAL.Services.DB;
 public class FRM049Service
 {
     private readonly IDbService _dbSrv;
+    private readonly ProcessService _procSrv;
+    private const string FORM_ID = "049";
     public FRM049Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
+        _procSrv = new ProcessService();
+    }
+    /// <summary>
+    /// 取得會簽人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationA(Form049Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+        return nextUser;
+    }
+    /// <summary>
+    /// 取得移出部門主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationB(Form049Data formData)
+    {
+        var bpChainId = "supers-3";
+        var gotoCList = new List<string>
+        {
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
+        };
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers))
+        {
+            return string.Empty;
+        }
+        if (gotoCList.Any(x => nextUsers.Contains(x)))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+        }
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得移入部門主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationC(Form049Data formData)
+    {
+        var bpChainId = "supers-3";
+        var gotoCList = new List<string>
+        {
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
+        };
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers))
+        {
+            return string.Empty;
+        }
+        if (gotoCList.Any(x => nextUsers.Contains(x)))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+        }
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="currentUserId"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationD(Form049Data formData)
+    {
+        var nextUser = "";
+        var CocodeJ10 = "J10";
+        var CocodeJ17 = "J17";
+        if(formData.APP_EFORM_COMMON.Cocode.Equals(CocodeJ10) || formData.APP_EFORM_COMMON.Cocode.Equals(CocodeJ10))
+        {
+            if(nextUser== _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"))
+            {
+                nextUser= _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+            }
+        }
+        if(formData.APP_EFORM_COMMON.Cocode.Equals(CocodeJ17) && nextUser == _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"))
+        {
+            nextUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J15") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("H") || formData.APP_EFORM_COMMON.Cocode.Equals("H01")|| formData.APP_EFORM_COMMON.Cocode.Equals("P"))
+        {
+            nextUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        }
+        else
+        {
+            nextUser = _procSrv.GetBPRoleUser("A", "Chairman");
+        }
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            return string.Empty;
+        }
+        return nextUser;
+    }
+    /// <summary>
+    /// 取得集團董事長的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="currentUserId"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns> 
+    private string GetNextUserInStationG(Form049Data formData, string currentUserId, out string bpStation)
+    {
+        bpStation = "G";
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+    }
+    /// <summary>
+    /// 取得人事主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationE(Form049Data formData)
+    {
+        var nextUser = "";       
+        if (formData.APP_EFORM_COMMON.Cocode.IndexOfAny(new char[] { 'X', 'T', 'Z', 'G' }) >= 0)
+        {
+            nextUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin");
+        }
+        else
+        {
+            nextUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin1");
+        }
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            return string.Empty;
+        }
+        return nextUser;
+    }
+    /// <summary>
+    /// 取得財會主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="currentUserId"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns> 
+    private string GetNextUserInStationF(Form049Data formData, string currentUserId, out string bpStation)
+    {
+        bpStation = "F";
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Account_Admin");
+    }
+    /// <summary>
+    /// 取得異動人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="currentUserId"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns> 
+    private string GetNextUserInStationJ(Form049Data formData, string currentUserId, out string bpStation)
+    {
+        bpStation = "J";
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1");
+    }
+    /// <summary>
+    /// 取得機票負責人的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="currentUserId"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns> 
+    private string GetNextUserInStationI(Form049Data formData, string currentUserId, out string bpStation)
+    {
+        bpStation = "I";
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "TicketClerk");
+    }
+    /// <summary>
+    /// 取得人事承辦的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="currentUserId"></param>
+    /// <param name="bpStation"></param>
+    /// <param name="Station"></param>
+    /// <returns></returns> 
+    private string GetNextUserInStationHR(Form049Data formData, string currentUserId, out string bpStation,string Station)
+    {
+        bpStation = Station;
+        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1");
     }
 
+    #region UI Data
     /// <summary>
     /// 取得公司別資料
     /// </summary>
@@ -94,30 +280,30 @@ public class FRM049Service
             return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
         }
     }
-    /// <summary>
-    /// 取得職等資料
-    /// </summary>
-    public DataTable DCLASSInitialize()
-    {
-        DataTable dt = new DataTable();
-        dt.Columns.Add("Value", typeof(string));
-        dt.Columns.Add("Text", typeof(string));
-        DataRow row = null;
-        string Tempi = "";
+    ///// <summary>
+    ///// 取得職等資料
+    ///// </summary>
+    //public DataTable DCLASSInitialize()
+    //{
+    //    DataTable dt = new DataTable();
+    //    dt.Columns.Add("Value", typeof(string));
+    //    dt.Columns.Add("Text", typeof(string));
+    //    DataRow row = null;
+    //    string Tempi = "";
 
-        for (int i = 0; i <= 14; i++)
-        {
-            row = dt.NewRow();
-            if (i < 10)
-                Tempi = i.ToString().PadLeft(2, '0');
-            else
-                Tempi = i.ToString();
-            row["Value"] = Tempi;
-            row["Text"] = GetDClassNamec(i)+"職等";
-            dt.Rows.Add(row);
-        }
-        return dt;
-    }
+    //    for (int i = 0; i <= 14; i++)
+    //    {
+    //        row = dt.NewRow();
+    //        if (i < 10)
+    //            Tempi = i.ToString().PadLeft(2, '0');
+    //        else
+    //            Tempi = i.ToString();
+    //        row["Value"] = Tempi;
+    //        row["Text"] = GetDClassNamec(i)+"職等";
+    //        dt.Rows.Add(row);
+    //    }
+    //    return dt;
+    //}
     /// <summary>
     /// 取得職稱資料
     /// </summary>
@@ -132,14 +318,14 @@ public class FRM049Service
             return ee.ExecuteDataTable(sql);
         }
     }
-    /// <summary>
-    /// 將數字職等轉成中文職等
-    /// </summary>
-    public string GetDClassNamec(int DCalss)
-    {
-        string[] array = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
-        return array[DCalss];
-    }
+    ///// <summary>
+    ///// 將數字職等轉成中文職等
+    ///// </summary>
+    //public string GetDClassNamec(int DCalss)
+    //{
+    //    string[] array = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
+    //    return array[DCalss];
+    //}
     /// <summary>
     /// 取得上層主管資料
     /// </summary>
@@ -155,4 +341,5 @@ public class FRM049Service
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
+    #endregion
 }

@@ -76,6 +76,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             lblApplyEmpNo.Text = userInfo.UserID;
             lblApplyEmpName.Text = userInfo.UserName;
             lblApplyDate.Text = applyDate.FormatString();
+            hidApplyEmpNo.Text = userInfo.UserID;
             hidApplyDate.Text = applyDate.ToString();
             hidApplyDeptNO.Text = userInfo.UserDeptNo;
             lblApplyDeptName.Text = userInfo.UserDeptName;

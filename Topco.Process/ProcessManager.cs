@@ -203,6 +203,15 @@ namespace Topco.Process
             mc.Add(BPMHelper.GetMember(Convert.ToString(cocode), nextUser));
             return mc;
         }
-
+        /// <summary>
+        /// 取得BPM人員資訊
+        /// </summary>
+        /// <param name="cocode"></param>
+        /// <param name="empno"></param>
+        /// <returns></returns>
+        public static Member GetMember(object cocode, object empno)
+        {
+            return BPMHelper.GetMember(Convert.ToString(cocode), Convert.ToString(empno));
+        }
     }
 }

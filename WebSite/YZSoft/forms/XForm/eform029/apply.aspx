@@ -13,9 +13,6 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        var formData = GetDraftFormData<BaseFormData>();//我是範例，自行依照需求傳入相對強型別格式
-        var jsonFormData = JsonDraftFormData;//我是範例，取得json格式的暫存資料
-
         var srv = new FRM029Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_029", "應用系統使用申請表");
 
@@ -33,6 +30,7 @@
             item.Attributes["DefaultExpMonths"] = dataTable.Rows[i]["DefaultExpMonths"].ToString();
             item.Attributes["ExpDateTitleKey"] = dataTable.Rows[i]["ExpDateTitleKey"].ToString();
             item.Attributes["MaxExpMonths"] = dataTable.Rows[i]["MaxExpMonths"].ToString();
+            item.Attributes["ExpDateRequired"] = dataTable.Rows[i]["ExpDateRequired"].ToString();
         }
         ddlSystemId.Items.Insert(0, new ListItem("", ""));
 
@@ -42,6 +40,12 @@
 
         ccEmpList.DataSource = srv.GetUsagerData(LoginUser.CoCode);
         ccEmpList.DataBind();
+
+        if (Request["did"] != null)
+        {
+            hfTempDataDid.Value = Request["did"].ToString();
+            hfTempData.Value = GetJsonFormData<Form029Data>();
+        }
 
         // 多國語處理
         InitializeLang();
@@ -236,7 +240,7 @@
                                 &nbsp;
                                 <input type="button" name="btnOneYear" id="btnOneYear" runat="server" onclick="setExpDate(12);" value="一年" />
                             </div>
-                            <p class="p4-text"><%=PageLangs.Get("EForm029_ExpNote", "注意：VPN帳號權限最長六個月，最短不限制。")%></p>
+                            <p id="pExpDataTip" class="p4-text"><%=PageLangs.Get("EForm029_ExpNote", "注意：VPN帳號權限最長六個月，最短不限制。")%></p>
                         </div>
                     </div>
 
@@ -300,7 +304,7 @@
                             <%=PageLangs.Get("EForm029_Remark_2", "1.申請/取消本表項目時，需簡述理由。")%>
                         </p>
                         <p class="p4-text">
-                            <%=PageLangs.Get("EForm029_Remark_3", "2.應用系統使用者密碼請勿與網路使用者密碼相同。")%>
+                            <%=PageLangs.Get("EForm029_Remark_3", "2.應用系統使用者密碼會由權限管理者提供。")%>
                         </p>
                         <p class="p4-text">
                             <%=PageLangs.Get("EForm029_Remark_4", "3.核決權限：所屬部門-部門主管；所屬事業處-事業處主管；跨事業處/群-另會簽相關事業處主管及總經理；財會系統(申請者非財會處人員)-執行長。")%>
@@ -318,15 +322,34 @@
 
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
-                    <label id="hasUsager" style="display: none;"><%=PageLangs.Get("EForm029_Msg_UsageUsers", "該使用人員已存在！")%></label>
                 </div>
             </section>
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hfTempDataDid" runat="server">
+                <input type="hidden" id="hfTempData" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            validateMsg = {
+                hasUsager: '<%= PageLangs.Get("EForm029_Msg_UsageUsers","該使用人員已存在！") %>',
+                noSystemName: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_SystemName", "系統名稱"))%>',
+                noApplyType: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ApplyType", "申請類別"))%>',
+                noMoreAccounts: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號"))%>',
+                overExpEndDate: '<%=PageLangs.Get("EForm029_ExpDate", "使用期限的開始日期不得大於結束日期")%>',
+                overMaxExpDate: '<%=PageLangs.Get("EForm029_OverMaxExpDate", "使用期限最長為{0}個月")%>',
+                noUsageUsers: '<%=string.Format(PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.Get("EForm029_UsageUsers", "使用人員名單"))%>',
+                noReason: '<%=string.Format(PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.Get("EForm029_Reason", "簡述申請/取消的內容及理由"))%>',
+                noExpStartDate: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ExpStartDate", "使用期限開始日期"))%>',
+                noExpEndDate: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ExpEndDate", "使用期限結束日期"))%>',
+                requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>'
+            };
+        });
+    </script>
 </body>
 </html>
