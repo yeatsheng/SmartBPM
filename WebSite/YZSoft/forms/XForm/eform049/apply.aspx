@@ -158,6 +158,7 @@
                     <h2></h2>
                     <div class="row">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("eform049_Emp", "異動人員")%>
                         </div>
                         <div class="col-10">
@@ -183,6 +184,7 @@
                     </div>
                     <div class="row">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("eform049_ChangeReason", "異動說明(原因)")%>
                         </div>
                         <div class="col-10">
@@ -191,6 +193,7 @@
                     </div>
                     <div class="row">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("eform049_EffectDate", "異動生效日")%>
                         </div>
                         <div class="col-10">
@@ -209,6 +212,7 @@
                     </div>
                     <div class="row">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("eform049_Unit", "單位")%>
                         </div>
                         <div class="col-10">
@@ -259,6 +263,7 @@
                     </div>
                     <div class="row">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("eform049_Leader", "上層主管")%>
                         </div>
                         <div class="col-10">
@@ -301,6 +306,7 @@
                     </div>
                     <div class="row">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("eform049_JobType", "職務類別")%>
                         </div>
                         <div class="col-10">
@@ -349,6 +355,7 @@
                     </div>
                     <div class="row">
                         <div class="col-2B">
+                            <span class="txt_red">*</span>
                             <%=PageLangs.Get("eform049_IsReportToChairman", "是否需要經集團董事長簽核")%>
                         </div>
                         <div class="col-6">

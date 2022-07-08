@@ -42,18 +42,18 @@ public class FRM049Service
         var bpChainId = "supers-3";
         var gotoCList = new List<string>
         {
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman"),
         };
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (string.IsNullOrEmpty(nextUsers))
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.OutCocode, bpChainId, formData.FRM049.ChangeEmpno);
+        if (string.IsNullOrEmpty(nextUsers) || gotoCList.Any(x => nextUsers.Contains(x)))
         {
             return string.Empty;
         }
-        if (gotoCList.Any(x => nextUsers.Contains(x)))
-        {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
-        }
+        //if (gotoCList.Any(x => nextUsers.Contains(x)))
+        //{
+        //    nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+        //}
         return nextUsers;
     }
     /// <summary>
@@ -66,18 +66,18 @@ public class FRM049Service
         var bpChainId = "supers-3";
         var gotoCList = new List<string>
         {
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
         };
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (string.IsNullOrEmpty(nextUsers))
-        {
-            return string.Empty;
-        }
-        if (gotoCList.Any(x => nextUsers.Contains(x)))
-        {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
-        }
+        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" + _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId, formData.FRM049.NewLeaderEmpno);
+        //if (string.IsNullOrEmpty(nextUsers) || gotoCList.Any(x => nextUsers.Contains(x)))
+        //{
+        //    return string.Empty;
+        //}
+        //if (gotoCList.Any(x => nextUsers.Contains(x)))
+        //{
+        //    nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+        //}
         return nextUsers;
     }
     /// <summary>
@@ -134,17 +134,24 @@ public class FRM049Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationE(Form049Data formData)
+    public string GetAllUsersInStationE(Form049Data formData, UserInfoModel loginUser)
     {
-        var nextUser = "";       
+        var sHRadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin");
+        var sHRadmin1= _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin1");
+        var HRman = "";     
         if (formData.APP_EFORM_COMMON.Cocode.IndexOfAny(new char[] { 'X', 'T', 'Z', 'G' }) >= 0)
         {
-            nextUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin");
+            HRman = sHRadmin;
         }
         else
         {
-            nextUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin1");
+            HRman = sHRadmin1;
         }
+        if(loginUser.UserID.Equals(sHRadmin1) && !sHRadmin1.Equals(sHRadmin))
+        {
+            HRman = sHRadmin;
+        }
+        var nextUser = string.Join(";", HRman);
         if (string.IsNullOrEmpty(nextUser))
         {
             return string.Empty;
