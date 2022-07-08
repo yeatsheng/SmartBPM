@@ -1,8 +1,9 @@
 ﻿TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     FnsReady: [],
-    FnBeforeDraft: undefined,
-    FnBeforeSubmit: undefined,
+    FnAfterPost: undefined,//送件提交後事件
+    FnBeforeDraft: undefined,//暫存前事件
+    FnBeforeSubmit: undefined,//送件前事件
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () {
@@ -247,5 +248,9 @@ agent.on({
     },
     SaveDraft: function (event, data) {
         if (TOPCO.FnBeforeDraft !== undefined) return TOPCO.FnBeforeDraft(data);
+    },
+    afterPost: function (info) {
+        if (info.success != true) TOPCO.showLoading(false);
+        if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
     }
 });
