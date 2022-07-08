@@ -144,19 +144,24 @@ public class BPMService
     /// <returns></returns>
     public MemberCollection GetBPRoleUser(BPMConnection conn, string cocode, string roleId)
     {
+        var result = new MemberCollection();
         try
         {
             var code = string.Format("{0}-00000", cocode);
             var company = OU.TryGetOUFromCode(conn, code);
-            var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);
-
-            return Role.GetMembers(conn, roleFullName);
+            var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);            
+            var members = Role.GetMembers(conn, roleFullName);
+            
+            foreach (Member member in members)
+            {
+                if (member.FullName.Contains(company.FullName)) result.Add(member);
+            }
         }
         catch (Exception ex)
         {
             _logSrv.Log(LogLevel.Information, ex);
         }
-        return new MemberCollection();
+        return result;
     }
     /// <summary>
     /// 取得BPM暫存XML資料格式
