@@ -172,7 +172,7 @@ TOPCO.FnsReady.push(function () {
         var cosignUser = row['CosignUser'];
         var cosignUserName = row['CosignUserName'];
         if (cosignUser == '') return;
-        emps += ('"' + cosignUser + '"(' + cosignUserName + ');');
+        emps += ('"' + cosignUserName + '"(' + cosignUser + ');');
     });
 
     var $divCoSign = $('#divCoSign');
@@ -190,8 +190,8 @@ $(document).ready(function () {
     $('#ucSelectCoSign_macCoSign').blur(function () {
 
         var textVal = $(this).val();
-
         if (textVal.endsWith(';') || textVal == '') {
+            debugger;
 
             TOPCO.clearCosignUsers();
 

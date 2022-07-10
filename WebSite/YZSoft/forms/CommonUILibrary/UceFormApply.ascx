@@ -29,11 +29,12 @@
     });
 
     PostSaveDraft = function (btn_ele) {
-
+        
         if (!YZSoft.TOPCO.Custom_initComplete) return;
 
         var btn = YZSoft.TOPCO.getPostSaveDraftButton();
         if (btn) {
+            TOPCO.showLoading();
             btn.click();
         }
 
@@ -43,7 +44,7 @@
     RecedeBack = function (btn_ele) {
 
         if (!confirm('將表單進行退件，是否確認？')) return;
-
+        
         if (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled) {
             YZSoft.TOPCO.Custom_RecedeBack_Function(this);
             return false;
@@ -63,6 +64,7 @@
             else return false;
         }
 
+        TOPCO.showLoading();
         if (postBtnIndex == 'DirectSend') {
             window.frameElement.containerPanel.ownerCt.ownerCt.btnDirectSend.click();
             return false;

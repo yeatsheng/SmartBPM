@@ -10,6 +10,12 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform049/UcAtcInLeader.ascx" TagPrefix="uc3" TagName="UcAtcInLeader" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform049/UcAtcInDeptno.ascx" TagPrefix="uc3" TagName="UcAtcInDeptno" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform049/UcAtcSelectEmp.ascx" TagPrefix="uc3" TagName="UcAtcSelectEmp" %>
+
+
+
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -19,34 +25,35 @@
         // 多國語處理
         InitializeLang();
 
+        var formData = GetFormData<Form049Data>();
+        if (formData != null)
+        {
+            UcAtcSelectEmp.CoCode = formData.FRM049.ChangeEmpCocode;
+            UcAtcInDeptno.CoCode = formData.FRM049.NewCocode;
+            UcAtcInLeader.CoCode = formData.FRM049.NewCocode;
+        }
+
+
+
         atcChangeEmpCocode.XDataBindText = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
         atcChangeEmpCocode.XDataBindValue = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpCocode");
-        atcChangeEmpno.XDataBindText = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpName");
-        atcChangeEmpno.XDataBindValue = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpno");
         atcOutCocode.XDataBindText = atcOutCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
         atcOutCocode.XDataBindValue = atcOutCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocode");
         atcOutDeptno.XDataBindText = atcOutDeptno.GetBPMBindingString(tableName: masterTable, colName: "OutDeptName");
         atcOutDeptno.XDataBindValue = atcOutDeptno.GetBPMBindingString(tableName: masterTable, colName: "OutDeptno");
         atcNewCocode.XDataBindText = atcNewCocode.GetBPMBindingString(tableName: masterTable, colName: "NewCocodeName");
         atcNewCocode.XDataBindValue = atcNewCocode.GetBPMBindingString(tableName: masterTable, colName: "NewCocode");
-        atcNewDeptno.XDataBindText = atcNewDeptno.GetBPMBindingString(tableName: masterTable, colName: "NewDeptName");
-        atcNewDeptno.XDataBindValue = atcNewDeptno.GetBPMBindingString(tableName: masterTable, colName: "NewDeptno");
-        atcNewLeaderEmpno.XDataBindText = atcNewLeaderEmpno.GetBPMBindingString(tableName: masterTable, colName: "NewLeaderEmpName");
-        atcNewLeaderEmpno.XDataBindValue = atcNewLeaderEmpno.GetBPMBindingString(tableName: masterTable, colName: "NewLeaderEmpno");
-
-
         txtChangeReason.XDataBind = txtChangeReason.GetBPMBindingString(masterTable);
         dtpEffectDate.XDataBind = dtpEffectDate.GetBPMBindingString(masterTable);
         hidOutLeaderEmpno.XDataBind = hidOutLeaderEmpno.GetBPMBindingString(masterTable);
         lblOutLeaderEmpName.XDataBind = lblOutLeaderEmpName.GetBPMBindingString(masterTable);
         lblOutDutyScript.XDataBind = lblOutDutyScript.GetBPMBindingString(masterTable);
         hidOutDClass.XDataBind = hidOutDClass.GetBPMBindingString(masterTable);
-        lblOutDClass.HiddenExpress = string.Format("javascript('GetDClassNamec',{0})", hidOutDClass.XDataBind);
         hidOutJobType.XDataBind = hidOutJobType.GetBPMBindingString(masterTable);
         lblOutJobTypeName.XDataBind = lblOutJobTypeName.GetBPMBindingString(masterTable);
         ddlNewJobType.XDataBind = ddlNewJobType.GetBPMBindingString(masterTable);
         ddlNewDutyScript.XDataBind = ddlNewDutyScript.GetBPMBindingString(masterTable);
-        ddlNewDClass.XDataBind = ddlNewDClass.GetBPMBindingString(masterTable);
+        hidNewDClass.XDataBind = ddlNewDClass.GetBPMBindingString(masterTable);
         rblIsPayrollChanged.XDataBind = rblIsPayrollChanged.GetBPMBindingString(masterTable);
         rblIsLongTermOversea.XDataBind = rblIsLongTermOversea.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
@@ -66,17 +73,12 @@
         atcNewCocode.DataBind();
         atcOutDeptno.DataSource = srv.GetDeptnoDataTable();
         atcOutDeptno.DataBind();
-        atcNewLeaderEmpno.DataSource = srv.GetLeaderDataTable();
-        atcNewLeaderEmpno.DataBind();
         ddlNewDutyScript.DataSource = srv.ddlDutyBind(LoginUser.CoCode);
         ddlNewDutyScript.DataBind();
         ddlNewDutyScript.Items.Insert(0, "");
-        ddlNewDClass.DataSource = srv.DCLASSInitialize();
-        ddlNewDClass.DataBind();
-        ddlNewDClass.Items.Insert(0, "");
-        atcChangeEmpno.DataSource = srv.BindEmployee(LoginUser.CoCode);
-        atcChangeEmpno.DataBind();
-        hfAcSelectCocodeCacheName.Value = atcChangeEmpno.CacheName;
+        //ddlNewDClass.DataSource = srv.DCLASSInitialize();
+        //ddlNewDClass.DataBind();
+        //ddlNewDClass.Items.Insert(0, "");
     }
     /// <summary>
     /// 初始化多語系
@@ -116,10 +118,6 @@
         {
             column.Title = PageLangs.Get(string.Format("EForm049_ChangeEmpCocode_{0}", column.BaseFieldName), column.Title);
         }
-        foreach (AutoCompleteColumn column in atcChangeEmpno.Columns)
-        {
-            column.Title = PageLangs.Get(string.Format("EForm049_ChangeEmpno_{0}", column.BaseFieldName), column.Title);
-        }
         foreach (AutoCompleteColumn column in atcOutCocode.Columns)
         {
             column.Title = PageLangs.Get(string.Format("EForm049_OutCocode_{0}", column.BaseFieldName), column.Title);
@@ -131,14 +129,6 @@
         foreach (AutoCompleteColumn column in atcOutDeptno.Columns)
         {
             column.Title = PageLangs.Get(string.Format("EForm049_OutDeptno_{0}", column.BaseFieldName), column.Title);
-        }
-        foreach (AutoCompleteColumn column in atcNewDeptno.Columns)
-        {
-            column.Title = PageLangs.Get(string.Format("EForm049_NewDeptno_{0}", column.BaseFieldName), column.Title);
-        }
-        foreach (AutoCompleteColumn column in atcNewLeaderEmpno.Columns)
-        {
-            column.Title = PageLangs.Get(string.Format("EForm049_NewLeaderEmpno_{0}", column.BaseFieldName), column.Title);
         }
     }
 </script>
@@ -154,7 +144,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform049.js"></script>
+    <script src="../../scripts/eForm/eform049.js?20220706"></script>
 </head>
 <body>
     <form runat="server">
@@ -187,7 +177,7 @@
                                 <%=PageLangs.Get("eform049_EmpName", "姓名(工號)")%>：
                             </div>
                             <div class="col-3" id="divAtcSelectCocode">
-                                <cc1:AutoComplete ID="atcChangeEmpno" runat="server"></cc1:AutoComplete>
+                                <uc3:UcAtcSelectEmp runat="server" ID="UcAtcSelectEmp" />
                             </div>
                         </div>
                     </div>
@@ -262,7 +252,7 @@
                                     <%=PageLangs.Get("eform049_Dept", "部門別")%>：
                                 </div>
                                 <div class="col-2" id="divAtcInCocode">
-                                    <cc1:AutoComplete ID="atcNewDeptno" runat="server"></cc1:AutoComplete>
+                                    <uc3:UcAtcInDeptno runat="server" ID="UcAtcInDeptno" />
                                 </div>
                             </div>
                         </div>
@@ -277,7 +267,7 @@
                                 <aspxform:XTextBox ID="hidOutLeaderEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2" id="divAtcInCocode1">
-                                <cc1:AutoComplete ID="atcNewLeaderEmpno" runat="server"></cc1:AutoComplete>
+                                <uc3:UcAtcInLeader runat="server" ID="UcAtcInLeader" />
                             </div>
                         </div>
                     </div>
@@ -305,6 +295,7 @@
                             </div>
                             <div class="col-2">
                                 <aspxform:XDropDownList ID="ddlNewDClass" DataValueField="Value" DataTextField="Text" runat="server" Enabled="false"></aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>
@@ -404,10 +395,10 @@
             dtpEffectDateValue: '<%= PageLangs.Get("eform049_validate_dtpEffectDate","請選擇異動生效日") %>',
             atcOutCocodeValue: '<%= PageLangs.Get("eform049_validate_atcOutCocode","請選擇異動前公司別") %>',
             atcOutDeptnoValue: '<%= PageLangs.Get("eform049_validate_atcOutDeptno","請選擇異動前部門別") %>',
-            atcInCocodeValue: '<%= PageLangs.Get("eform049_validate_atcInCocode","請選擇異動後公司別") %>',
-            atcInDeptnoValue: '<%= PageLangs.Get("eform049_validate_atcInDeptno","請選擇異動後部門別") %>',
+            atcNewCocodeValue: '<%= PageLangs.Get("eform049_validate_atcNewCocode","請選擇異動後公司別") %>',
+            atcNewDeptnoValue: '<%= PageLangs.Get("eform049_validate_atcNewDeptno","請選擇異動後部門別") %>',
             atcNewLeaderValue: '<%= PageLangs.Get("eform049_validate_atcNewLeader","請選擇異動後上層主管") %>',
-            ddlDutyValue: '<%= PageLangs.Get("eform049_validate_ddlDuty","請選擇異動後職稱") %>',
+            ddlNewJobTypeValue: '<%= PageLangs.Get("eform049_validate_ddlNewJobType","請選擇異動後職稱") %>',
             ddlJobTypeValue: '<%= PageLangs.Get("eform049_validate_ddlJobType","請選擇異動後職務類別") %>',
             rblIsReportToChairmanValue: '<%= PageLangs.Get("eform049_validate_rblIsReportToChairman","請選擇是否需要經集團董事長簽核") %>',
         };
@@ -415,13 +406,6 @@
         //TOPCO.FnsReady.push(function () {
         //    //debugger;
         //});        
-
-        function GetDClassNamec(val, event, el) {
-            var arr = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四"]
-            if (val != '')
-                $(el).find('span').append(arr[parseInt(val)] + "職等");
-            return false;
-        }
     </script>
 </body>
 </html>

@@ -63,11 +63,18 @@ namespace Topco.Process
         /// <returns></returns>
         public static MemberCollection GetBPRoleUser(string cocode, string roleId)
         {
+            var result = new MemberCollection();
             var code = string.Format("{0}-00000", cocode);
             var company = OU.TryGetOUFromCode(code);
             var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);
+            var members = Role.FromFullName(roleFullName).Members;
 
-            return Role.FromFullName(roleFullName).Members;
+            foreach (Member member in members)
+            {
+                if (member.FullName.Contains(company.FullName)) result.Add(member);
+            }
+
+            return result;
         }
     }
 }
