@@ -5,6 +5,7 @@ $(document).ready(function () {
     showCoCodeColumns();
 
     TOPCO.FnsReady.push(function () {
+        debugger;
         if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
             loadTempData();
         }
@@ -29,14 +30,23 @@ $(document).ready(function () {
 
         if (data.FormData.APP_EFORM_COMMON.FormInstID == "" || data.FormData.APP_EFORM_COMMON.FormInstID == undefined) {
             setValue();
-
-            if (!validation(data)) return false;
         }
         else {
             var tempData = $("#hfJsonFormData").val();
             var loadedData = Ext.decode(tempData);
+
+            if (loadedData.APP_EFORM_COMMON.BPstation == "B") {
+                loadedData.FRM029.ReceiveEmpNo = $("ddlReceiver").val();
+            }
+
+            if (loadedData.APP_EFORM_COMMON.BPstation == "F") {
+                //$("[id^='table_']")
+            }
+
             TOPCO.tempData['FormData'] = loadedData;
         }
+
+        if (!validation(data)) return false;
 
         var url = '../../Handlers/eForm029.ashx' + window.location.search + '&method=DoTransaction';
         doTransactionresult = false;
@@ -84,101 +94,110 @@ $(document).ready(function () {
         var systemId = formData.SystemId;
         var bpStation = data.FormData.APP_EFORM_COMMON.BPstation;
 
-        if (systemId == '') {
-            alert(validateMsg["noSystemName"]);
-            return false;
-        }
-
-        if (systemId == '007') {
-            var applyType = formData["ApplyType"];
-            if (applyType == '') {
-                alert(validateMsg["noApplyType"]);
+        if (bpStation == "") {
+            if (systemId == '') {
+                alert(validateMsg["noSystemName"]);
                 return false;
             }
 
-            var result = getApplyTypeValues(YZSoft.LoginUser.CoCode, applyType);
-            var contentValue = JSON.parse(formData.ContentValue);
-            var msg = "";
-            $(result.applytypevalues).each(function () {
-                if (this["Required"] == "Y") {
-                    var headerName = this["HeaderName"];
-                    var rowIndex = this["Row_Idx"];
-                    var cellIndex = this["Cell_Idx"];
-                    var idx = this["Idx"];
-                    $(contentValue).each(function () {
-                        if (rowIndex == this.Row_Idx && cellIndex == this.Cell_Idx && idx == this.Idx) {
-                            if (this.Value == "") {
-                                if (this.KeyName == "HasOffShelf") {
-                                    if (bpStation == "F") {
-                                        msg = "確認主機硬體設備清單無誤廢除，已將主機撤回下架。";
+            if (systemId == '007') {
+                var applyType = formData["ApplyType"];
+                if (applyType == '') {
+                    alert(validateMsg["noApplyType"]);
+                    return false;
+                }
+
+                var result = getApplyTypeValues(YZSoft.LoginUser.CoCode, applyType);
+                var contentValue = JSON.parse(formData.ContentValue);
+                var msg = "";
+                $(result.applytypevalues).each(function () {
+                    if (this["Required"] == "Y") {
+                        var headerName = this["HeaderName"];
+                        var rowIndex = this["Row_Idx"];
+                        var cellIndex = this["Cell_Idx"];
+                        var idx = this["Idx"];
+                        $(contentValue).each(function () {
+                            if (rowIndex == this.Row_Idx && cellIndex == this.Cell_Idx && idx == this.Idx) {
+                                if (this.Value == "") {
+                                    if (this.KeyName == "HasOffShelf") {
+                                        if (bpStation == "F") {
+                                            msg = "確認主機硬體設備清單無誤廢除，已將主機撤回下架。";
+                                        }
                                     }
+                                    else {
+                                        msg = validateMsg["requiredInput"].replaceAll('{0}', headerName);
+                                    }
+                                    return false;
                                 }
-                                else {
-                                    msg = validateMsg["requiredInput"].replaceAll('{0}', headerName);
-                                }
-                                return false;
                             }
-                        }
-                    });
+                        });
 
-                    if (msg != "")
-                        return false;
+                        if (msg != "")
+                            return false;
+                    }
+                });
+
+                if (msg != "") {
+                    alert(msg);
+                    return false;
                 }
-            });
+            }
+            else {
 
-            if (msg != "") {
-                alert(msg);
-                return false;
+                if (formData.MoreAccounts == '') {
+                    alert(validateMsg["noMoreAccounts"]);
+                    return false;
+                }
+
+                var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
+                var isRequired = $("#ddlSystemId").find("option:selected").attr("expdaterequired");
+
+                if (systemId != "" && showExpDateType != "0") {
+                    if (isRequired == "Y") {
+                        if (formData.ExpStartDate == '') {
+                            alert(validateMsg["noExpStartDate"]);
+                            return false;
+                        }
+                        else if (formData.ExpEndDate == '') {
+                            alert(validateMsg["noExpEndDate"]);
+                            return false;
+                        }
+                    }
+
+                    if (formData.ExpStartDate != '' && formData.ExpEndDate != '') {
+                        var expStartDate = new Date(formData.ExpStartDate);
+                        var expEndDate = new Date(formData.ExpEndDate);
+
+                        if (expStartDate > expEndDate) {
+                            alert(validateMsg["overExpEndDate"]);
+                            return false;
+                        }
+
+                        var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
+                        var maxDate = expStartDate.setMonth(expStartDate.getMonth() + maxExpmonths + 1);
+                        if (expEndDate > maxDate) {
+                            msg = validateMsg["overMaxExpDate"];
+                            alert(msg.replace("{0}", maxExpmonths));
+                            return false;
+                        }
+                    }
+                }
+
+                if (formData.UsageUsers == '') {
+                    alert(validateMsg["noUsageUsers"]);
+                    return false;
+                }
+
+                if (formData.Reason == '') {
+                    alert(validateMsg["noReason"]);
+                    return false;
+                }
             }
         }
-        else {
 
-            if (formData.MoreAccounts == '') {
-                alert(validateMsg["noMoreAccounts"]);
-                return false;
-            }
-
-            var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
-            var isRequired = $("#ddlSystemId").find("option:selected").attr("expdaterequired");
-
-            if (systemId != "" && showExpDateType != "0") {
-                if (isRequired == "Y") {
-                    if (formData.ExpStartDate == '') {
-                        alert(validateMsg["noExpStartDate"]);
-                        return false;
-                    }
-                    else if (formData.ExpEndDate == '') {
-                        alert(validateMsg["noExpEndDate"]);
-                        return false;
-                    }
-                }
-
-                if (formData.ExpStartDate != '' && formData.ExpEndDate != '') {
-                    var expStartDate = new Date(formData.ExpStartDate);
-                    var expEndDate = new Date(formData.ExpEndDate);
-
-                    if (expStartDate > expEndDate) {
-                        alert(validateMsg["overExpEndDate"]);
-                        return false;
-                    }
-
-                    var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
-                    var maxDate = expStartDate.setMonth(expStartDate.getMonth() + maxExpmonths + 1);
-                    if (expEndDate > maxDate) {
-                        msg = validateMsg["overMaxExpDate"];
-                        alert(msg.replace("{0}", maxExpmonths));
-                        return false;
-                    }
-                }
-            }
-
-            if (formData.UsageUsers == '') {
-                alert(validateMsg["noUsageUsers"]);
-                return false;
-            }
-
-            if (formData.Reason == '') {
-                alert(validateMsg["noReason"]);
+        if (bpStation == "B") {
+            if (formData.ReceiveEmpNo == '') {
+                alert(validateMsg["noReceiver"]);
                 return false;
             }
         }
@@ -314,8 +333,9 @@ function loadTempData() {
 
             $("#usagerTable tbody").empty();
 
+            var selectedTable = $("#usagerTable > tbody:last-child");
             $(usagerInfo).each(function () {
-                appendUsage(this.EmpNo, this.EmpName);
+                appendUsage(selectedTable, this.EmpNo, this.EmpName);
             });
         }
         $("#txtReason").val(data.FRM029.Reason);
@@ -375,7 +395,7 @@ function addUsager() {
             return;
         }
 
-        appendUsage(usagerNo, usagerName);
+        appendUsage($("#usagerTable > tbody:last-child"), usagerNo, usagerName);
 
         $("#ccEmpList_txt_Value").val("");
         $("#ccEmpList_txt_Text").val("");
@@ -384,22 +404,80 @@ function addUsager() {
 }
 
 //附加新增人員至使用人員名單列表
-function appendUsage(usagerNo, usagerName) {
+function appendUsage(selectedTable, usagerNo, usagerName) {
+
+    selectedTable.append(getAppendUsageHtml(usagerNo, usagerName));
+}
+
+//附加新增人員至使用人員名單列表
+function getAppendUsageHtml(usagerNo, usagerName) {
     var usagerHtml = "<tr>";
     usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
     usagerHtml += "<td>" + usagerNo + "</td>";
     usagerHtml += "<td>" + usagerName + "</td>";
     usagerHtml += "</tr>";
 
-    $('#usagerTable > tbody:last-child').append(usagerHtml);
+    return usagerHtml;
 }
 
 //按下使用人員名單列表的人員刪除按鈕
 function removeUsager(target)
 {
-    $(target).parents("tr").remove();
+    $(target).closest("tr").remove();
 }
 
+//按下AMS系統使用人員名單的新增按鈕方法
+function addSetupUsager() {
+    var amsDeptNo = $("#acDept_txt_Value").val();
+    var amsDeptName = $("#acDept_txt_Text").val();
+    var amsSystemId = $("#acSysName_txt_Value").val();
+    var amsSystemName = $("#acSysName_txt_Text").val();
+    var usagerNo = $("#acEmp_txt_Value").val();
+    var usagerName = $("#acEmp_txt_Text").val();
+
+    if (amsDeptName != null && amsSystemName != null && usagerNo != null) {
+        var usagerTableId = "table_" + amsDeptNo + "_" + amsSystemId;
+        var usagerTable = $("#" + usagerTableId);
+
+        if (usagerTable.length == 0) {
+            var contentHtml = "";
+            if (usagerNo == "") {
+                $("#usagerTable tbody tr").each(function () {
+                    contentHtml += getAppendUsageHtml($(this).find("td:eq(0)").text(), $(this).find("td:eq(1)").text());
+                });
+            }
+            else {
+                contentHtml += getAppendUsageHtml(usagerNo, usagerName);
+            }
+
+            var usagerHtml = "<tr>";
+            usagerHtml += "<td>" + amsDeptName + "</td>";
+            usagerHtml += "<td>" + amsSystemName + "</td>";
+            usagerHtml += "<td><table id='" + usagerTableId + "' class='table table-bordered'>\
+                               <thead>\
+                                    <tr>\
+                                        <th>&nbsp;</th>\
+                                        <th align='center' valign='middle' style='background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;'>員工編號</th>\
+                                        <th align='center' valign='middle' style='background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;'>員工姓名</th>\
+                                    </tr>\
+                               </thead><tbody>" + contentHtml + "</tbody></table></td>";
+            usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
+            usagerHtml += "</tr>";
+
+            $("#setupUsagerTable > tbody:last-child").append(usagerHtml);
+
+        }
+        else {
+            if ($("#" + usagerTableId + " td:contains('" + usagerNo + "')").length == 0) {
+                appendUsage(usagerTable, usagerNo, usagerName);
+            }
+        }
+
+        $("#acEmp_txt_Value").val("");
+        $("#acEmp_txt_Text").val("");
+        $("#acEmp input").focus();
+    }
+}
 
 //切換系統名稱
 function changeSystemId() {
@@ -645,7 +723,7 @@ function showCoCodeColumns() {
     }
 
     if ($("#usagerTable tbody tr").length == 0) {
-        appendUsage(YZSoft.LoginUser.Account, YZSoft.LoginUser.DisplayName);
+        appendUsage($("#usagerTable > tbody:last-child"), YZSoft.LoginUser.Account, YZSoft.LoginUser.DisplayName);
     }
 }
 
@@ -766,7 +844,7 @@ function setValue() {
         TOPCO.setFormValue(formId, 'Reason', $('#txtReason').val());
 
         var usagers = [];
-        $('#usagerTable tr td:nth-child(2)').each(function () {
+        $("#usagerTable tr td:nth-child(2)").each(function () {
             usagers.push($(this).text());
         });
 

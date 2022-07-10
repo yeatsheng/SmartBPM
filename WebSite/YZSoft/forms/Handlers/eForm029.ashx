@@ -239,6 +239,8 @@ public class eForm029 : YZServiceHandler
         uc.TextField = "Sys_Name";
         uc.ValueField = "ID";
         uc.SearchField = "Sys_Name";
+        uc.Height = 25;
+        uc.OnClientSelectedValueChanged = "function(){$('#btnSetupUsagerAdd').focus();}";
         AutoCompleteColumn column = new AutoCompleteColumn();
         column.BaseFieldName = "Sys_Name";
         column.Title = "系統名稱";

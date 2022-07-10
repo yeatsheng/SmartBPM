@@ -21,9 +21,6 @@
         Title = formName;
         uceFormHeader.FormName = formName;
 
-        acDept.DataSource = srv.GetAmsDeptData();
-        acDept.DataBind();
-
         if (Request["tid"] != null)
         {
             hfDataTid.Value = Request["tid"].ToString();
@@ -32,12 +29,23 @@
 
             var bpStation = GetBPstation();
             var formData = GetFormData<Form029Data>();
-            if (bpStation.Equals("F"))
+
+            if (bpStation.Equals("B"))
             {
                 divReceiver.Visible = true;
                 ddlReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
                 ddlReceiver.DataBind();
                 ddlReceiver.Items.Insert(0, new ListItem("", ""));
+            }
+
+            if (bpStation.Equals("F"))
+            {
+                divSetupUsagerTable.Visible = true;
+                acDept.DataSource = srv.GetAmsDeptData();
+                acDept.DataBind();
+
+                acEmp.DataSource = srv.GetUsagerData(LoginUser.CoCode);
+                acEmp.DataBind();
             }
         }
 
@@ -249,7 +257,7 @@
                         </div>
                     </div>
 
-                     <div class="row" id="divReceiver" runat="server" visible="false">
+                    <div class="row" id="divReceiver" runat="server" visible="false">
                         <div class="col-2B">
                             <span class="txt_red">*</span>
                             <%=PageLangs.Get("EForm029_ReceiveEmployee", "接案人")%>
@@ -269,39 +277,51 @@
                     </div>
                     <br />
 
-                    <div id="divSetupUsagerTable" class="row not007">
+                    <div class="row not007" id="divSetupUsagerTable" runat="server" visible="false">
                         <table id="setupUsagerTable" class="table table-bordered">
                             <thead>
                                 <tr>
-                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px; width: 115px;">系統負責單位</th>
-                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px; width: 200px;">AMS系統名稱</th>
+                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">系統負責單位</th>
+                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">AMS系統名稱</th>
                                     <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">使用人員名單</th>
                                     <th>&nbsp;</th>
                                 </tr>
                                 <tr>
                                     <th>
-                                        <cc1:AutoComplete ID="acDept" runat="server" TextField="Dept_Name" ValueField="DeptNo"
-                                            SearchField="DeptNo,Dept_Name" Height="20px" Width="115px" OnClientSelectedValueChanged="acDeptClientSelectedValueChanged">
-                                            <Columns>
-                                                <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />
-                                            </Columns>
-                                        </cc1:AutoComplete>
-                                    </th>
-                                    <th id="thAcSysName">
-                                        <select></select>
+                                        <div class="row" style="border: none;">
+                                            <cc1:AutoComplete ID="acDept" runat="server" TextField="Dept_Name" ValueField="DeptNo"
+                                                SearchField="DeptNo,Dept_Name" Height="25px" OnClientSelectedValueChanged="acDeptClientSelectedValueChanged">
+                                                <Columns>
+                                                    <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />
+                                                </Columns>
+                                            </cc1:AutoComplete>
+                                        </div>
                                     </th>
                                     <th>
-                                        <cc1:AutoComplete ID="acEmp" runat="server" TextField="empnamec" ValueField="empno"
-                                            SearchField="empno,empnamec,empnamee" Height="20px" Width="120px">
-                                            <Columns>
-                                                <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="80px" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="80px" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="80px" />
-                                            </Columns>
-                                        </cc1:AutoComplete>
-                                        &nbsp;
-                                <input type="button" name="btnSetupUsagerAdd" id="btnSetupUsagerAdd" runat="server" onclick="addUsager();" />
-                                        &nbsp;
+                                        <div class="row" style="border: none;" id="thAcSysName">
+                                            <select style="width: 100%; height: 28px;"></select>
+                                        </div>
+                                    </th>
+                                    <th>
+                                        <div class="row" style="border: none;">
+                                            <div class="col-6">
+                                                <cc1:AutoComplete ID="acEmp" runat="server" TextField="empnamec" ValueField="empno"
+                                                    SearchField="empno,empnamec,empnamee" Height="25px"
+                                                    OnClientSelectedValueChanged="function(){$('#btnSetupUsagerAdd').focus();}">
+                                                    <Columns>
+                                                        <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="80px" />
+                                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="80px" />
+                                                        <cc1:AutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="80px" />
+                                                    </Columns>
+                                                </cc1:AutoComplete>
+                                            </div>
+                                            <div class="col">
+                                                <input type="button" name="btnSetupUsagerAdd" id="btnSetupUsagerAdd" runat="server" onclick="addSetupUsager();" />
+                                            </div>
+                                            <div class="col-5">
+                                                <p class="p4-text"><%=PageLangs.Get("EForm029_ManySystem", "注意:申請多個系統須分別填寫。")%></p>
+                                            </div>
+                                        </div>
                                     </th>
                                     <th>&nbsp;</th>
                                 </tr>
@@ -310,6 +330,8 @@
                             </tbody>
                         </table>
                     </div>
+
+                    <br />
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
@@ -330,11 +352,12 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
-    <script>
-        agent.on({
-            afterProcess: function (a,b,c) {
-                debugger;
-            }
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            validateMsg = {
+                noReceiver: '<%= string.Format(PageLangs.Get("EForm_Msg_PleaseSelect","請選擇{0}!"), PageLangs.Get("EForm029_ReceiveEmployee","接案人")) %>'
+            };
         });
     </script>
 </body>
