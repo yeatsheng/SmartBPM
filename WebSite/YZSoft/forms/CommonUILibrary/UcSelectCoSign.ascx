@@ -20,7 +20,7 @@
                     </Columns>
                 </cc1:MultiAutoComplete>
             </div>
-            <div class="col-1 ContentA">
+            <div class="col-1 ContentB">
                 <!-- Button trigger modal -->
                 <button class="btn btn-secondary" id="btnShowModal" runat="server" type="button" data-bs-toggle="modal" data-bs-target="#coSignModal" onclick="chooseCosign();">選擇</button>
             </div>

@@ -1305,7 +1305,7 @@ div#XDateTimePicker1, div#XTextBox1 {
     -webkit-box-flex: 0!important;
     -ms-flex: 0 0 auto!important;
     flex: 0 0 auto !important;
-    width: 16.66666667%!important;
+    /*width: 16.66666667%!important;*/
     text-align: center!important;
     padding: 10px!important;
     line-height: 1.4!important;
