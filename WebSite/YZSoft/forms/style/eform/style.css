@@ -121,7 +121,7 @@ body {
 }
 
 .bpm-form {
-    max-width: 70%;
+    max-width: 80%;
     font-family: Arial, sans-serif;
     font-size: 16px;
     display: -webkit-box;
@@ -353,7 +353,7 @@ body {
     padding: 10px;
     text-align: center;
     vertical-align: middle;
-    margin: auto;
+    /* margin: auto;*/
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -1166,10 +1166,9 @@ select {
 }
 
     .yz-xform-field-trigger-date::before {
-        content: "\e472";
         font-family: "Font Awesome 5 Free";
         font-weight: 900;
-        content: "\f073";
+        content: url('icon/calendar_icon_24.png');
         font-size: 14px;
         position: absolute;
         right: 4px;
@@ -1300,12 +1299,12 @@ div#XDateTimePicker1, div#XTextBox1 {
 .DownText{padding: 3%;display: -webkit-box;display: -ms-flexbox; display: flex;}
 .TableText{text-align: left; margin:0 5px 0;}
 .ListText{text-align: left;text-indent: -13px;margin: 0 0 0 14px;}
+.LineR{border-right: 1px solid #bbb;}
+.w-15{width: 15%!important;}
 .Title
 {
     -webkit-box-flex: 0!important;
     -ms-flex: 0 0 auto!important;
-    flex: 0 0 auto !important;
-    /*width: 16.66666667%!important;*/
     text-align: center!important;
     padding: 10px!important;
     line-height: 1.4!important;
@@ -1322,7 +1321,6 @@ div#XDateTimePicker1, div#XTextBox1 {
     align-items: center!important;
     word-break: break-all!important;
 }
-
 
 .bpm-form .BrText {
     display: -webkit-box;
@@ -1393,15 +1391,15 @@ div#XDateTimePicker1, div#XTextBox1 {
     display: inline-block;
     position: relative;
   }
- .datepicker-toggle-button {
+.datepicker-toggle-button {
     position: absolute;
     left: 167px;
     top: 8px;
     width: 24px;
     height: 24px;
-    background-image: url('./icon/calendar_icon_24.png');
+    background-image: url('icon/calendar_icon_24.png');
     z-index: 0;
-  }
+}
   .datepicker-input::-webkit-calendar-picker-indicator {
     width: 18px;
     height: 18px;
