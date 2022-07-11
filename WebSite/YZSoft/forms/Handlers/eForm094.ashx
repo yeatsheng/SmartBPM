@@ -35,8 +35,9 @@ public class eForm094 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form094Data>();
         var result = new FRM094DestinationUser();
+        var bpStation = GetBPstation();
 
-        switch (GetBPstation())
+        switch (bpStation)
         {
             case "D":
             case "A":
@@ -56,6 +57,15 @@ public class eForm094 : YZServiceHandler
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
         }
+
+
+        var toCNTAnnounce = new List<string> { "01", "03" };
+        var cntid = -1;
+
+        if (toCNTAnnounce.Any(x => x == formData.FRM094.AnnounceRangeValue))
+            _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
+
+        result.MailTo = _frmSrv.GetMailToAddrs(formData);
 
         return result;
     }

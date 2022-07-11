@@ -360,11 +360,11 @@
             };
 
             TOPCO.FnBeforeDraft = function (data) {
-                return applyDoTransaction(data);
+                return doTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
-                return applyDoTransaction(data);
+                return doTransaction(data);
             }
 
         });

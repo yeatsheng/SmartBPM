@@ -270,39 +270,7 @@
     <script type="text/javascript">
         $(document).ready(function () {
             TOPCO.FnBeforeSubmit = function (data) {
-
-                TOPCO.tempData = data;
-                TOPCO.showLoading();
-
-                var url = '../../Handlers/eForm094.ashx' + window.location.search + 'method=DoTransaction';
-                $.ajax({
-                    type: 'Post',
-                    url: url,
-                    async: false,
-                    data: JSON.stringify(data['FormData']),
-                    success: function (result) {
-
-                        try {
-                            var data = JSON.parse(result);
-                           
-                            //將要寫入的資料補充進去
-                            TOPCO.setFormValue('FRM094', 'DestinationUserA', data.DestinationUserA);
-                            TOPCO.setFormValue('FRM094', 'DestinationUserD', data.DestinationUserD);
-                            TOPCO.setFormValue('FRM094', 'DestinationUserC', data.DestinationUserC);
-
-                        } catch (e) {
-                            return false;
-                        }
-
-                        TOPCO.showLoading(false);
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        TOPCO.showLoading(false);
-                        return false;
-                    }
-                });
-
-                return true;
+                return doTransaction(data);
             }
         });
         TOPCO.FnsReady.push(function () {
