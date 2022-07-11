@@ -273,14 +273,14 @@
                             <%= PageLangs.Get("eform094_label_ExcludeDept","排除部門") %>
                         </div>
                         <div class="col-10 ContentB">
-                            <div class="row w-80">
+                            <div class="row w-80 ContentB">
                                 <div class="col-10 ContentB">
                                     <cc1:AutoComplete ID="atcExcludeDept" runat="server" TextField="text" ValueField="deptno" OnClientSelectedValueChanged="tempExcludeDept"></cc1:AutoComplete>
                                 </div>
                                 <div class="col-2 ContentB">
                                     <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform094_label_Add","加入") %></button>
                                 </div>
-                                <div class="col-12 ContentA">
+                                <div class="col-12 ContentB">
                                     <table id="tableD1" runat="server" class="w-100">
                                         <tbody>
                                             <tr>
