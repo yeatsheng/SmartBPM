@@ -58,14 +58,16 @@ public class eForm094 : YZServiceHandler
                 break;
         }
 
-
-        var toCNTAnnounce = new List<string> { "01", "03" };
-        var cntid = -1;
-
-        if (toCNTAnnounce.Any(x => x == formData.FRM094.AnnounceRangeValue))
-            _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
-
         result.MailTo = _frmSrv.GetMailToAddrs(formData);
+
+        if (bpStation == "B")
+        {
+            var toCNTAnnounce = new List<string> { "01", "03" };
+            var cntid = -1;
+
+            if (toCNTAnnounce.Any(x => x == formData.FRM094.AnnounceRangeValue))
+                _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
+        }
 
         return result;
     }
