@@ -278,7 +278,7 @@
                                     <cc1:AutoComplete ID="atcExcludeDept" runat="server" TextField="text" ValueField="deptno" OnClientSelectedValueChanged="tempExcludeDept"></cc1:AutoComplete>
                                 </div>
                                 <div class="col-2 ContentB">
-                                    <button type="button" onclick="excludeDeptChange();"><%= PageLangs.Get("eform094_label_Add","加入") %></button>
+                                    <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform094_label_Add","加入") %></button>
                                 </div>
                                 <div class="col-12 ContentA">
                                     <table id="tableD1" runat="server" class="w-100">
