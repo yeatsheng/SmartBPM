@@ -3,7 +3,7 @@
 <div class="dottedline">
     <span>……………………………………………………………………………………………</span>
 </div>
-<h2 id="h2Status" class="h2A-text" runat="server">
+<h2 id="h2Status" class="CenterTitle " runat="server">
     <asp:Label runat="server" ID="lblStats"><%=PageLangs.Get("EForm_FlowMetro_CurrentStatus", "目前狀態")%></asp:Label>
 </h2>
 
@@ -20,6 +20,7 @@
 
         if ($trHistory.length === 0) {
             $lblStats.html('<%=PageLangs.Get("EForm_ApplyStatus", "目前狀態：發起")%>');
+            $('#<%= h2Status.ClientID %>').addClass('font-black');
             $ulFlow.remove();
         }
 
@@ -31,7 +32,7 @@
             var coSignName = '<%=PageLangs.Get("countersigned", "會簽中")%>';
             var length = $trHistory.length;
 
-            $('#<%= h2Status.ClientID %>').attr('class', 'h2B-text');
+            $('#<%= h2Status.ClientID %>').addClass('font-red');
 
             for (var i = 0; i < $trHistory.length; i++) {
                 var user = $($trHistory[i]).find('td.SignCell').html();
@@ -61,8 +62,9 @@
             for (var i = 0; i < appendUsers.length; i++) {
                 var isRunning = $($trHistory[i]).attr('class').indexOf('Running') > 0
                 var isLast = i == appendUsers.length - 1;
-                var className = isLast && isRunning ? 'step-item empty' : 'step-item success';
-                $ulFlow.append('<li class="' + className + '" step-name="' + appendUsers[i] + '"><div><i class="fa fa-check"></i></div></li>');
+                var className = 'step-item success';
+                var content = isLast && isRunning ? '<div class="S_here"></div>' : '<div><i class="fa fa-check"></i></div></li>';
+                $ulFlow.append('<li class="' + className + '" step-name="' + appendUsers[i] + '">' + content);
             }
         }
     });
