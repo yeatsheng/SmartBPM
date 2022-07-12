@@ -177,7 +177,8 @@ public class ProcessService
 
         //客製流程處理
         custApproval = custApproval ?? GetBPCustomizedApproval(cocode, currentUserId, formid);
-        if (custApproval != null) return GetNextUserInCustomizedPath(formid, bpChainId, initialUserId, custApproval, currentUserId, appendUserId);
+        if (custApproval != null && !string.IsNullOrEmpty(custApproval.CustomizedApprovalPath))
+            return GetNextUserInCustomizedPath(formid, bpChainId, initialUserId, custApproval, currentUserId, appendUserId);
 
         //依據公司別與發起人取得FoodChain
         var foodchnList = GetFoodChain(cocode, initialUserId);
@@ -597,7 +598,7 @@ public class ProcessService
         #region Get nextUser from ApprovalPath            
         if (string.IsNullOrEmpty(nextUser))
         {
-            nextUser = GetCustomizedPathNextUser(custApproval.CustomizedApprovalPath, currentUserId);
+            nextUser = GetNextUserByPath(custApproval.CustomizedApprovalPath, currentUserId);
 
             if (nextUser == "" && appendUserId != "" && currentUserId != appendUserId)
             {
@@ -613,43 +614,53 @@ public class ProcessService
 
         #region 1.插入人員處理
         // >> 插入人員之簽核完畢後要走正常流程
-        if (!string.IsNullOrEmpty(custApproval.InsetAfterUser.Trim()) && !string.IsNullOrEmpty(custApproval.InsetUsers.Trim()))
+        var insetAfterUser = Convert.ToString(custApproval.InsetAfterUser ?? "").Trim();
+        var insetUsers = Convert.ToString(custApproval.InsetUsers ?? "").Trim();
+        if (!string.IsNullOrEmpty(insetAfterUser) && !string.IsNullOrEmpty(insetUsers))
         {
-            if (nextUser == custApproval.InsetAfterUser.Trim())
+            if (nextUser == insetAfterUser)
             {
-                nextUser = custApproval.InsetUsers.Trim();
+                returnValue = insetUsers;
             }
-            else if (currentUserId == custApproval.InsetUsers.Trim())
+            else if (currentUserId == insetUsers)
             {
-                nextUser = custApproval.InsetAfterUser.Trim();
+                returnValue = insetAfterUser;
             }
         }
         #endregion
 
         #region 2.排除人員處理
-        if (!string.IsNullOrEmpty(custApproval.ExcludeUsers.Trim()) && custApproval.ExcludeUsers.Contains(nextUser))
+        var excludeUsers = Convert.ToString(custApproval.ExcludeUsers ?? "").Trim();
+        if (!string.IsNullOrEmpty(excludeUsers) && excludeUsers.Contains(nextUser))
         {
             // 排除人員(ex: "01110;00003")當中包含了目前NextUser取得的人.
             // 則再以GetFoodChainNextUser取下一個.
-            returnValue = GetFoodChainNextUser(formid, bpChainId, custApproval.CoCode, initialUserId, nextUser, custApproval: custApproval);
+            returnValue = GetFoodChainNextUser(formid, custApproval.CoCode, bpChainId, initialUserId, nextUser, custApproval: custApproval);
         }
         #endregion
 
         #region 3.附加人員處理
         // >> 附加人員之簽核完畢後要走正常流程, 有問題!
         // AppendUsers可能不在原本簽核路徑當中.
-        var isUserNotInFoodChain = IsUserNotInFoodChain(null, currentUserId, custApproval.AppendUsers.ToString());
+        var appendPreUser = Convert.ToString(custApproval.AppendPreUser ?? "").Trim();
+        var appendUsers = Convert.ToString(custApproval.AppendUsers ?? "").Trim();
 
-        if (!string.IsNullOrEmpty(custApproval.AppendPreUser.Trim()) && !string.IsNullOrEmpty(custApproval.AppendUsers.Trim())
-                && isUserNotInFoodChain && !custApproval.AppendUsers.Contains(currentUserId))
+        if (!string.IsNullOrEmpty(appendPreUser) && !string.IsNullOrEmpty(appendUsers))
         {
-            if (currentUserId == custApproval.AppendPreUser.Trim())
+            if (!appendUsers.Contains(currentUserId))
             {
-                returnValue = custApproval.AppendUsers;
+                if (currentUserId == appendPreUser)
+                {
+                    returnValue = appendUsers;
+                }
+                else if (currentUserId == appendUsers)
+                {
+                    returnValue = GetFoodChainNextUser(formid, bpChainId, custApproval.CoCode, initialUserId, appendPreUser, custApproval: custApproval);
+                }
             }
-            else if (currentUserId == custApproval.AppendUsers.Trim())
+            else
             {
-                returnValue = GetFoodChainNextUser(formid, bpChainId, custApproval.CoCode, initialUserId, custApproval.AppendPreUser.Trim(), custApproval: custApproval);
+                returnValue = GetFoodChainNextUser(formid, bpChainId, custApproval.CoCode, initialUserId, appendPreUser);
             }
         }
         #endregion
@@ -662,7 +673,7 @@ public class ProcessService
     /// <param name="consignUsers">客製流程簽核路徑(ex. 01110;01005)</param>
     /// <param name="currentUserId">目前簽核人員</param>
     /// <returns>下一個簽核人員</returns>
-    public string GetCustomizedPathNextUser(string consignUsers, string currentUserId)
+    private string GetNextUserByPath(string consignUsers, string currentUserId)
     {
         //參數: 傳入的_userIdString參數必須以;做為分隔號將UserID分隔開, Method將傳回UserID的矩陣.
         if (string.IsNullOrEmpty(currentUserId)) return string.Empty;
