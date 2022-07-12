@@ -26,7 +26,7 @@
 
         if ($trHistory.length > 0) {
 
-            
+
             var lastUser = '';
             var appendUsers = [];
             var coSignName = '<%=PageLangs.Get("countersigned", "會簽中")%>';
@@ -35,8 +35,16 @@
             $('#<%= h2Status.ClientID %>').addClass('font-red');
 
             for (var i = 0; i < $trHistory.length; i++) {
-                var user = $($trHistory[i]).find('td.SignCell').html();
+                var $signCell = $($trHistory[i]).find('td.SignCell');
+                var user = $signCell.html();
                 var stepName = $($trHistory[i]).find('td.StepNameCell').html();
+
+                //代理資訊調整
+                if (user.indexOf('擁有人') >= 0) {
+                    user = user.replace('擁有人', '代理');
+                    $signCell.html(user);
+                    user = user.replace('<span class="Owner">', '').replace('</span>', '');
+                }
 
                 if (user == '&nbsp;') {
                     length -= 1;
@@ -63,8 +71,17 @@
                 var isRunning = $($trHistory[i]).attr('class').indexOf('Running') > 0
                 var isLast = i == appendUsers.length - 1;
                 var className = 'step-item success';
-                var content = isLast && isRunning ? '<div class="S_here"></div>' : '<div><i class="fa fa-check"></i></div></li>';
-                $ulFlow.append('<li class="' + className + '" step-name="' + appendUsers[i] + '">' + content);
+                var contentHtml = isLast && isRunning ? '<div class="S_here"></div>' : '<div><i class="fa fa-check"></i></div>';
+                var user = appendUsers[i];
+                var agnetHtml = '';
+
+                if (user.indexOf('代理') >= 0) {
+                    var splitIndex = user.indexOf('(');
+                    agnetHtml = '<div class="proxy">' + user.substring(splitIndex) + '</div>';
+                    user = user.substring(0, splitIndex);
+                }
+
+                $ulFlow.append('<li class="' + className + '" step-name="' + user + '">' + contentHtml + agnetHtml + '</li>');
             }
         }
     });
