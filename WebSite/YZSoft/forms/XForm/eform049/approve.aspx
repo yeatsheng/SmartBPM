@@ -32,9 +32,7 @@
         lblOutDutyScript.XDataBind = lblOutDutyScript.GetBPMBindingString(masterTable);
         lblNewDutyScript.XDataBind = lblNewDutyScript.GetBPMBindingString(masterTable);
         hidOutDClass.XDataBind = lblOutDClass.GetBPMBindingString(masterTable);
-        lblOutDClass.HiddenExpress = string.Format("javascript('GetDClassNamec',{0})", hidOutDClass.XDataBind);
         hidNewDClass.XDataBind = lblNewDClass.GetBPMBindingString(masterTable);
-        lblNewDClass.HiddenExpress = string.Format("javascript('GetDClassNamec',{0})", hidNewDClass.XDataBind);
         lblOutJobTypeName.XDataBind = lblOutJobTypeName.GetBPMBindingString(masterTable);
         lblNewJobTypeName.XDataBind = lblNewJobTypeName.GetBPMBindingString(masterTable);
         rblIsPayrollChanged.XDataBind = rblIsPayrollChanged.GetBPMBindingString(masterTable);
@@ -88,118 +86,107 @@
             <SECTION class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="true"></uc3:uceFormApplyInfoHR>
-                    <h2></h2>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_Emp", "異動人員")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblChangeEmpName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_ChangeReason", "異動說明(原因)")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblChangeReason" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_EffectDate", "異動生效日")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEffectDate" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidEffectDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <h2></h2>
-                    <div class="row">
-                        <div class="col-2B"></div>
-                        <div class="col-5" style="background: #ddd">
+                    <div class="row TBborder mt-4 bg-gray">
+                        <div class="col-2"></div>
+                        <div class="col-5">
                             <%=PageLangs.Get("eform049_Before", "異動前")%>
                         </div>
-                        <div class="col-5" style="background: #ddd">
+                        <div class="col-5">
                             <%=PageLangs.Get("eform049_After", "異動後")%>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_Unit", "單位")%>
                         </div>
-                        <div class="col-10">
-                            <div class="col-4">
-                                <aspxform:XLabel ID="lblOutCocodeName" runat="server"></aspxform:XLabel>
-                                <aspxform:XLabel ID="lblOutDeptName" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-4">
-                                 <aspxform:XLabel ID="lblNewCocodeName" runat="server"></aspxform:XLabel>
-                                 <aspxform:XLabel ID="lblNewDeptName" runat="server"></aspxform:XLabel>
-                            </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblOutCocodeName" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblOutDeptName" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblNewCocodeName" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblNewDeptName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_Leader", "上層主管")%>
                         </div>
-                        <div class="col-10">
-                            <div class="col-2">
-                                <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-2">
-                                <aspxform:XLabel ID="lblNewLeaderEmpName" runat="server"></aspxform:XLabel>
-                            </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblNewLeaderEmpName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_DutyScript", "職稱")%>
                         </div>
-                        <div class="col-10">
-                            <div class="col-4">
-                                <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-4">
-                                <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
-                            </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_DutyClass", "職等")%>
                         </div>
-                        <div class="col-10">
-                            <div class="col-2">
-                                <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="hidOutDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-2">
-                                <aspxform:XLabel ID="lblNewDClass" runat="server"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidOutDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblNewDClass" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_JobType", "職務類別")%>
                         </div>
-                        <div class="col-10">
-                            <div class="col-2">
-                                <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-2">
-                                <aspxform:XLabel ID="lblNewJobTypeName" runat="server"></aspxform:XLabel>
-                            </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-5 ContentB">
+                            <aspxform:XLabel ID="lblNewJobTypeName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_Note", "注意事項")%>
                         </div>
                         <div class="col-10">
                             <div class="row row-cols-1" style="border: 0;">
-                                <div class="col-6">
+                                <div class="col-6 ContentB">
                                     <aspxform:XRadioButtonList ID="rblIsPayrollChanged" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                         <asp:ListItem Value="true" Text="是"></asp:ListItem>
                                         <asp:ListItem Value="false" Text="否"></asp:ListItem>
@@ -209,7 +196,7 @@
                                 <div class="col-8">
                                     <aspxform:XLabel ID="lblPayrollChanged_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
                                 </div>
-                                <div class="col-6">
+                                <div class="col-6 ContentB">
                                     <aspxform:XRadioButtonList ID="rblIsLongTermOversea" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                         <asp:ListItem Value="true" Text="是"></asp:ListItem>
                                         <asp:ListItem Value="false" Text="否"></asp:ListItem>
@@ -222,11 +209,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"">
                             <%=PageLangs.Get("eform049_IsReportToChairman", "是否需要經集團董事長簽核")%>
                         </div>
-                        <div class="col-6">
+                        <div class="col-6 ContentB">
                             <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                 <asp:ListItem Value="true" Text="需要"></asp:ListItem>
                                 <asp:ListItem Value="false" Text="不需要"></asp:ListItem>
@@ -234,7 +221,7 @@
                         </div>
                     </div>
                     <h2></h2>
-                    <div class="col-12 p4-text" style="text-align: left;">
+                    <div class="col-12 font-red" style="text-align: left;">
                         <%=PageLangs.Get("eform049_Desc", "說明事項")%>：
                         <br />
                         <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>

@@ -22,6 +22,10 @@ TOPCO.FnsReady.push(function () {
     var intoutclass = $('#hidOutDClass input').val();
     var textoutclass = TOPCO.getDClassNamec(intoutclass);
     $('#lblOutDClass').text(textoutclass);
+
+    var intnewclass = $('#hidNewDClass input').val();
+    var textnewclass = TOPCO.getDClassNamec(intnewclass);
+    $('#lblNewDClass').text(textnewclass);
 });
 function applyDoTransaction(data) {
     TOPCO.tempData = data;

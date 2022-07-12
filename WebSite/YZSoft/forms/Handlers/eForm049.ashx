@@ -289,8 +289,8 @@ public class eForm049 : YZServiceHandler
         //職等
         _sb.Append("<tr>");
         _sb.AppendFormat("<td width=\"120\" bgcolor=\"#F1F1F1\">職等</td>");
-        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
-        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
         _sb.Append("</tr>");
 
         //職務類別

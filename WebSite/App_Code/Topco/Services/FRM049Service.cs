@@ -344,14 +344,14 @@ public class FRM049Service
             return ee.ExecuteDataTable(sql);
         }
     }
-    ///// <summary>
-    ///// 將數字職等轉成中文職等
-    ///// </summary>
-    //public string GetDClassNamec(int DCalss)
-    //{
-    //    string[] array = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
-    //    return array[DCalss];
-    //}
+    /// <summary>
+    /// 將數字職等轉成中文職等
+    /// </summary>
+    public string GetDClassNamec(int DCalss)
+    {
+        string[] array = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四" };
+        return array[DCalss];
+    }
     /// <summary>
     /// 取得上層主管資料
     /// </summary>
