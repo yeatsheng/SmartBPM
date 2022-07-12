@@ -2,12 +2,7 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 <hgroup>
-    <h1 class="p1-text">
-        <h1 class="p1-text">
-            <asp:Label ID="lblFolio" runat="server"></asp:Label>
-        </h1>
-
-    </h1>
+   <h1 class="MainTitle font-light-blue"><asp:Label ID="lblFolio" runat="server"></asp:Label></h1>
 </hgroup>
 <div class="logo-box">
     <img id="imgLogo" src="~/YZSoft/forms/images/eForm/form_logo_a.GIF" runat="server" />

@@ -2,11 +2,11 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 
-<div class="row">
-    <div class="col-2B">
+<div class="row TBborder">
+    <div class="col-2 Title bg-gray">
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
     </div>
-    <div class="col-10">
+    <div class="col-10 ContentB BrText">
         <aspxform:XSignTrace ID="XSignTrace1" runat="server" BorderColor="#dcdcdc" BorderWidth="1" Width="650px" />
     </div>
 </div>

@@ -107,114 +107,111 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
 
-                    <div class="row mt-4">
-                        <div class="col-2B"><%= PageLangs.Get("eform094_label_AnnounceType","申請性質") %></div>
-                        <div class="col-10" style="background: #ddd;"></div>
-                        <div class="col-2Bs">
+                    <div class="row TBborder mt-4">
+                        <div class="col-12 Title bg-gray"><%= PageLangs.Get("eform094_label_AnnounceType","申請性質") %></div>
+                        <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_AnnounceRange","公告範圍：") %>
                         </div>
-                        <div class="col-2">
+                        <div class="col-2 ContentB">
                             <aspxform:XLabel ID="lblAnnounceRange" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
 
                             <%= PageLangs.Get("eform094_label_AnnounceRangeClass","申請類型：") %>
                         </div>
-                        <div class="col-6">
+                        <div class="col-6 ContentB">
                             <aspxform:XLabel ID="lblAnnounceRangeClass" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblRoutineAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row" id="divMail" style="display: none;">
-                        <div class="col-2B">
+                    <div class="row TBborder" id="divMail" style="display: none;">
+                        <div class="col-12 Title bg-gray">
                             <%= PageLangs.Get("eform094_label_EmailAnnounce","Email 公告") %>
                         </div>
-                        <div class="col-10" style="background: #ddd;"></div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidEmailAnnounceCocodeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XDropDownList ID="ddlEmailAnnounceCocodeList" runat="server" CssClass="d-none" DataTextField="DisplayText" DataValueField="EmailID"></aspxform:XDropDownList>
                         </div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
 
                             <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEmailAnnounceTopic" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
 
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEmailAnnounceContent" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row" id="divEIP" style="display: none;">
-                        <div class="col-2B"><%= PageLangs.Get("eform094_label_EIPAnnounce","EIP 公告") %></div>
-                        <div class="col-10" style="background: #ddd;"></div>
-                        <div class="col-2Bs">
+                    <div class="row TBborder" id="divEIP" style="display: none;">
+                        <div class="col-12 Title bg-gray"><%= PageLangs.Get("eform094_label_EIPAnnounce","EIP 公告") %></div>
+                        <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_AnnounceDeptValue","公告部門：") %>
                         </div>
-                        <div class="col-4">
+                        <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
 
                             <%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別：") %>
                         </div>
-                        <div class="col-4">
+                        <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XLabel>
                         </div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
 
                             <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidEIPAnnounceCocodeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XDropDownList ID="ddlEIPAnnounceCocodes" runat="server" DataTextField="COABBV" DataValueField="COCODE" CssClass="d-none"></aspxform:XDropDownList>
                         </div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
 
                             <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceTopic" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
 
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceContent" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結：") %>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceLinkURL" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-2Bs">
+                        <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限：") %>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidEIPAnnounceDateS" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidEIPAnnounceDateE" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row" id="divPreviewMail" runat="server">
+                    <div class="row TBborder" id="divPreviewMail" runat="server">
                         <div class="col-12 text-start">
                             <a href="MailPreview.aspx" id="hrefPreviewMail" target="_blank"><%= PageLangs.Get("eform094_label_PreviewMail","預覽郵件") %></a>
                         </div>
                     </div>
-                    <div class="row mb-4">
-                        <div class="col-2Bs">
+                    <div class="row TBborder mb-4">
+                        <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_ExcludeDept","排除部門") %>
                         </div>
-                        <div class="col-10">
-                            <div class="row w-100">
+                        <div class="col-10 ContentB">
+                            <div class="row TBborder w-100">
                                 <div class="col-12">
                                     <table id="tableD1" runat="server" class="w-100">
                                         <tbody>
@@ -270,39 +267,7 @@
     <script type="text/javascript">
         $(document).ready(function () {
             TOPCO.FnBeforeSubmit = function (data) {
-
-                TOPCO.tempData = data;
-                TOPCO.showLoading();
-
-                var url = '../../Handlers/eForm094.ashx' + window.location.search + 'method=DoTransaction';
-                $.ajax({
-                    type: 'Post',
-                    url: url,
-                    async: false,
-                    data: JSON.stringify(data['FormData']),
-                    success: function (result) {
-
-                        try {
-                            var data = JSON.parse(result);
-                           
-                            //將要寫入的資料補充進去
-                            TOPCO.setFormValue('FRM094', 'DestinationUserA', data.DestinationUserA);
-                            TOPCO.setFormValue('FRM094', 'DestinationUserD', data.DestinationUserD);
-                            TOPCO.setFormValue('FRM094', 'DestinationUserC', data.DestinationUserC);
-
-                        } catch (e) {
-                            return false;
-                        }
-
-                        TOPCO.showLoading(false);
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        TOPCO.showLoading(false);
-                        return false;
-                    }
-                });
-
-                return true;
+                return doTransaction(data);
             }
         });
         TOPCO.FnsReady.push(function () {

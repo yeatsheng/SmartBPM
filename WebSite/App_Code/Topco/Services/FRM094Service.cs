@@ -112,7 +112,7 @@ public class FRM094Service
     /// <param name="formData"></param>
     /// <returns></returns>
     public bool SaveToCNTAnnounce(Form094Data formData, UserInfoModel loginUser, out int cntid)
-    {       
+    {
         var sql = @"
             INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType,CateId,Cocode,Deptno,Suser,Sequence,Subject,Abstract,Description,Url,FormInstId,PublishedDate,ExpiredDate,XUser,XUserName,XDatetime,Status,Guoup)
             VALUES(@AnnounceType,@CateId,@Cocode,@Deptno,@Suser,@Sequence,@Subject,@Abstract,@Description,@Url,@FormInstId,@PublishedDate,@ExpiredDate,@XUser,@XUserName,@XDatetime,@Status,@Guoup)
@@ -165,7 +165,30 @@ public class FRM094Service
         }
         return true;
     }
+    /// <summary>
+    /// 取得寄信對象(逗號隔開)
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetMailToAddrs(Form094Data formData)
+    {
+        var sql = "select GroupEmails from FRM094_R4 where cocode = @cocode and CHARINDEX(EmailID,@mailIds) > 0";
+        var sqlParams = new
+        {
+            cocode = formData.APP_EFORM_COMMON.Cocode,
+            mailIds = formData.FRM094.EmailAnnounceCocodeList
+        };
 
+        var mailList = new List<string>();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            mailList = ee.Query<FRM094_R4>(sql, sqlParams).Select(x => x.GroupEmails).ToList();
+        }
+
+        if (!mailList.Any()) return string.Empty;
+
+        return string.Join(",", mailList);
+    }
     /// <summary>
     /// 取得公告管理人下一位的簽核資訊
     /// </summary>
@@ -180,7 +203,6 @@ public class FRM094Service
         bpStation = "B";
         return nextUser;
     }
-
     /// 處理公告申請表的公告內容
     /// </summary>
     /// <param name="content"></param>
