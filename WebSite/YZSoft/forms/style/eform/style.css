@@ -1208,7 +1208,11 @@ div#XDateTimePicker1, div#XTextBox1 {
         width: 80%;
     }
 }
-
+@media (max-width: 1200px){
+    .bpm-form .steps-bar .step-item {
+        width: 20%;
+    }
+}
 @media (max-width: 768px) {
     .time {
         width: 50%;
@@ -1301,6 +1305,7 @@ div#XDateTimePicker1, div#XTextBox1 {
 .ListText{text-align: left;text-indent: -13px;margin: 0 0 0 14px;}
 .LineR{border-right: 1px solid #bbb;}
 .w-15{width: 15%!important;}
+.proxy{color: #000!important;z-index: 1!important;width: 100%!important;top: 40px!important; background: none!important;left: 20px!important;line-height: normal!important;}
 .Title
 {
     -webkit-box-flex: 0!important;

@@ -71,8 +71,17 @@
                 var isRunning = $($trHistory[i]).attr('class').indexOf('Running') > 0
                 var isLast = i == appendUsers.length - 1;
                 var className = 'step-item success';
-                var content = isLast && isRunning ? '<div class="S_here"></div>' : '<div><i class="fa fa-check"></i></div>';
-                $ulFlow.append('<li class="' + className + '" step-name="' + appendUsers[i] + '">' + content + '</li>');
+                var contentHtml = isLast && isRunning ? '<div class="S_here"></div>' : '<div><i class="fa fa-check"></i></div>';
+                var user = appendUsers[i];
+                var agnetHtml = '';
+
+                if (user.indexOf('代理') >= 0) {
+                    var splitIndex = user.indexOf('(');
+                    agnetHtml = '<div class="proxy">' + user.substring(splitIndex) + '</div>';
+                    user = user.substring(0, splitIndex);
+                }
+
+                $ulFlow.append('<li class="' + className + '" step-name="' + user + '">' + contentHtml + agnetHtml + '</li>');
             }
         }
     });
