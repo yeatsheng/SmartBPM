@@ -40,15 +40,14 @@
 
             if (bpStation.Equals("F"))
             {
-                divSetupUsagerTable.Visible = true;
+                amsTitleRow.Visible = true;
+                amsEditRow.Visible = true;
+
                 acDept.DataSource = srv.GetAmsDeptData();
                 acDept.DataBind();
 
                 acEmp.DataSource = srv.GetUsagerData(LoginUser.CoCode);
                 acEmp.DataBind();
-
-                acAms2.DataSource=srv.GetAmsSystemData("00251");
-                acAms2.DataBind();
             }
         }
 
@@ -89,7 +88,7 @@
         //gvEmpList.Columns[1].HeaderText = PageLangs.Get("EmpNo", "員工編號");
         //gvEmpList.Columns[2].HeaderText = PageLangs.Get("EForm_empname", "員工姓名");
 
-        btnSetupUsagerAdd.Value = PageLangs.Get("Add1", "新增");
+        //btnSetupUsagerAdd.InnerText = PageLangs.Get("Add1", "新增");
     }
 </script>
 <!DOCTYPE html>
@@ -100,7 +99,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="stylesheet" href="../../style/eForm/style.css">
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../../style/eForm/all.css">
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
@@ -117,7 +115,7 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
 
-                    <div class="row justify-content-center">
+                    <div class="row TBborder justify-content-center">
                         <div class="col-4">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked disabled>
@@ -132,41 +130,40 @@
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
                         </div>
-                        <div class="col-10 col10-boxA">
-                            <label id="lblSystemName"></label>
+                        <div class="col-10 ContentB BrText" id="lblSystemName">
                         </div>
                     </div>
 
-                    <div class="row is007" style="display: none;">
-                        <div class="col-2B">
+                    <div class="row TBborder is007" style="display: none;">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_ApplyType", "申請類別")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB BrText">
                             <label id="lblApplyType"></label>
                         </div>
                     </div>
 
                     <div id="divApplyTypeContent" runat="server" class="is007"></div>
 
-                    <div class="row not007">
-                        <div class="col-2B">
+                    <div class="row TBborder not007">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB BrText">
                             <label id="lblUserNo"></label>
                         </div>
                     </div>
 
-                    <div class="row not007" id="defaultInstalSoftWare">
-                        <div class="col-2B">
+                    <div class="row TBborder not007" id="defaultInstalSoftWare">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 col10-boxB">
-                            <div class="tr-box">
+                        <div class="col-10 ContentB BrText">
+                            <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked disabled>
                                     <label class="form-check-label" for="rbNeedless">不需要</label>
@@ -191,12 +188,12 @@
                         </div>
                     </div>
 
-                    <div class="row not007" id="coCodeTInstalSoftWare" style="display: none;">
-                        <div class="col-2B">
+                    <div class="row TBborder not007" id="coCodeTInstalSoftWare" style="display: none;">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 col10-boxB">
-                            <div class="tr-box">
+                        <div class="col-10 ContentB BrText">
+                            <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked disabled>
                                     <label class="form-check-label" for="rbNeedless">不需要</label>
@@ -209,12 +206,12 @@
                         </div>
                     </div>
 
-                    <div class="row not007" id="divMoreAccounts">
-                        <div class="col-2B">
+                    <div class="row TBborder not007" id="divMoreAccounts">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
                         </div>
-                        <div class="col-10 col10-boxA">
-                            <div class="tr-box">
+                        <div class="col-10 ContentB BrText">
+                            <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="moreAccounts" id="rbNo" value="NO" disabled>
                                     <label class="form-check-label" for="rbNo">不需要</label>
@@ -227,12 +224,12 @@
                         </div>
                     </div>
 
-                    <div class="row not007" id="divExpDate" style="display: none;">
-                        <div class="col-2B">
+                    <div class="row TBborder not007" id="divExpDate" style="display: none;">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
-                        <div class="col-10 col10-boxA">
-                            <div class="col-10 col10-boxB">
+                        <div class="col-10 ContentB BrText">
+                            <div class="col-12 tr-box">
                                 <label id="lblExpStartDate"></label>
                                 <div class="symbol">&nbsp;~&nbsp;</div>
                                 <label id="lblExpEndDate"></label>
@@ -240,8 +237,8 @@
                         </div>
                     </div>
 
-                    <div class="row not007">
-                        <div class="col-2B">
+                    <div class="row TBborder not007">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_UsageUsers", "使用人員名單")%>
                         </div>
                         <div class="col-10 col10-boxA">
@@ -260,7 +257,7 @@
                         </div>
                     </div>
 
-                    <div class="row" id="divReceiver" runat="server" visible="false">
+                    <div class="row TBborder" id="divReceiver" runat="server" visible="false">
                         <div class="col-2B">
                             <span class="txt_red">*</span>
                             <%=PageLangs.Get("EForm029_ReceiveEmployee", "接案人")%>
@@ -272,49 +269,49 @@
                         </div>
                     </div>
 
-                    <div id="divReason" class="not007">
-                        <h2 class="p2-text">請簡述申請/取消的內容及理由</h2>
-                        <div class="row" style="text-align: left;">
+                    <div class="not007" id="divReason">
+                        <h2 class="SubTitle">請簡述申請/取消的內容及理由</h2>
+                        <div class="row TBborder" style="text-align: left;">
                             <label id="lblReason" style="text-wrap: normal; white-space: nowrap;"></label>
                         </div>
                     </div>
                     <br />
 
-                    <div class="row not007" id="divSetupUsagerTable" runat="server" visible="false">
-                        <table id="setupUsagerTable" class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">系統負責單位</th>
-                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">AMS系統名稱</th>
-                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">使用人員名單</th>
-                                    <th>&nbsp;</th>
-                                </tr>
-                                <tr>
-                                    <th>
-                                        <div class="row" style="border: none;">
-                                            <cc1:AutoComplete ID="acDept" runat="server" TextField="Dept_Name" ValueField="DeptNo"
-                                                SearchField="DeptNo,Dept_Name" Height="25px" OnClientSelectedValueChanged="acDeptClientSelectedValueChanged">
-                                                <Columns>
-                                                    <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />
-                                                </Columns>
-                                            </cc1:AutoComplete>
-                                            <cc1:AutoComplete ID="acAms2" runat="server" TextField="Sys_Name" ValueField="Sys_Name"
-                                                SearchField="Sys_Name" Height="25px">
-                                                <Columns>
-                                                    <cc1:AutoCompleteColumn BaseFieldName="Sys_Name" Title="系統名稱" Width="250px" />
-                                                </Columns>
-                                            </cc1:AutoComplete>
-                                        </div>
-                                    </th>
-                                    <th>
-                                        <div class="row" style="border: none;" id="thAcSysName">
-                                            <select style="width: 100%; height: 28px;"></select>
-                                        </div>
-                                    </th>
-                                    <th>
-                                        <div class="row" style="border: none;">
-                                            <div class="col-6">
-                                                <cc1:AutoComplete ID="acEmp" runat="server" TextField="empnamec" ValueField="empno"
+                    <div class="row TBborder stationF" id="amsTitleRow" runat="server" visible="false">
+                        <div class="col-3 Title bg-gray LineR">
+                            系統負責單位
+                       
+                        </div>
+                        <div class="col-3 Title bg-gray LineR">
+                            AMS系統名稱
+                       
+                        </div>
+                        <div class="col-5 Title bg-gray LineR">
+                            使用人員名單
+                       
+                        </div>
+                        <div class="col-1 Title bg-gray">
+                            &nbsp;
+                       
+                        </div>
+                    </div>
+
+                    <div class="row TBborder" id="amsEditRow" runat="server" visible="false">
+                        <div class="col-3 ContentB BrText LineR">
+                            <cc1:AutoComplete ID="acDept" runat="server" TextField="Dept_Name" ValueField="DeptNo"
+                                SearchField="DeptNo,Dept_Name" Height="25px" OnClientSelectedValueChanged="acDeptClientSelectedValueChanged">
+                                <Columns>
+                                    <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />
+                                </Columns>
+                            </cc1:AutoComplete>
+                        </div>
+                        <div class="col-3 ContentB BrText LineR" id="thAcSysName">
+                            <select class="form-select" aria-label="Default select example">
+                            </select>
+                        </div>
+                        <div class="col-5 ContentB BrText LineR">
+                            <div class="w100-btn">
+                                <cc1:AutoComplete ID="acEmp" runat="server" TextField="empnamec" ValueField="empno"
                                                     SearchField="empno,empnamec,empnamee" Height="25px"
                                                     OnClientSelectedValueChanged="function(){$('#btnSetupUsagerAdd').focus();}">
                                                     <Columns>
@@ -323,21 +320,19 @@
                                                         <cc1:AutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="80px" />
                                                     </Columns>
                                                 </cc1:AutoComplete>
-                                            </div>
-                                            <div class="col">
-                                                <input type="button" name="btnSetupUsagerAdd" id="btnSetupUsagerAdd" runat="server" onclick="addSetupUsager();" />
-                                            </div>
-                                            <div class="col-5">
-                                                <p class="p4-text"><%=PageLangs.Get("EForm029_ManySystem", "注意:申請多個系統須分別填寫。")%></p>
-                                            </div>
-                                        </div>
-                                    </th>
-                                    <th>&nbsp;</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                            </tbody>
-                        </table>
+
+                                <!-- Button trigger modal -->
+                                <button class="btn btn-secondary" type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" id="btnSetupUsagerAdd" runat="server" onclick="addSetupUsager();"><%= PageLangs.Get("Add1", "新增")%></button>
+                            </div>
+                            <p class="TableText font-red">
+                                <%=PageLangs.Get("EForm029_ManySystem", "注意:申請多個系統須分別填寫。")%>
+                           
+                            </p>
+                        </div>
+                        <div class="col-1 ContentA">
+                            &nbsp;
+                       
+                        </div>
                     </div>
 
                     <br />

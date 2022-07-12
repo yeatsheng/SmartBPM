@@ -479,6 +479,11 @@ function removeUsager(target)
     $(target).closest("tr").remove();
 }
 
+//按下使用人員名單列表的人員刪除按鈕
+function removeAms(target) {
+    $(target).closest("div").remove();
+}
+
 //按下AMS系統使用人員名單的新增按鈕方法
 function addSetupUsager() {
     var amsDeptNo = $("#acDept_txt_Value").val();
@@ -488,7 +493,7 @@ function addSetupUsager() {
     var usagerNo = $("#acEmp_txt_Value").val();
     var usagerName = $("#acEmp_txt_Text").val();
 
-    if (amsDeptName != null && amsSystemName != null && usagerNo != null) {
+    if (amsDeptName != null && amsSystemName != null) {
         var amsDeptNameId = "amsDept_" + amsDeptNo;
         var usagerTableId = "amsTable_" + amsSystemId;
         var amsNameId = "amsName_" + amsSystemId.split("_")[0];
@@ -505,22 +510,22 @@ function addSetupUsager() {
                 contentHtml += getAppendUsageHtml(usagerNo, usagerName);
             }
 
-            var usagerHtml = "<tr>";
-            usagerHtml += "<td id='" + amsDeptNameId + "'> " + amsDeptName + "</td > ";
-            usagerHtml += "<td id='" + amsNameId + "'>" + amsSystemName + "</td>";
-            usagerHtml += "<td><table id='" + usagerTableId + "' class='table table-bordered'>\
-                               <thead>\
+            var usagerHtml = "<div class='row TBborder'>";
+            usagerHtml += "<div class='col-3 ContentA LineR' id='" + amsDeptNameId + "'> " + amsDeptName + "</div> ";
+            usagerHtml += "<div class='col-3 ContentA LineR' id='" + amsNameId + "'>" + amsSystemName + "</div>";
+            usagerHtml += "<div class='col-5 ContentA LineR'>\
+                            <table id='" + usagerTableId + "' class='table table-bordered'>\
+                               <thead class='table-secondary'>\
                                     <tr>\
-                                        <th>&nbsp;</th>\
-                                        <th align='center' valign='middle' style='background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;'>員工編號</th>\
-                                        <th align='center' valign='middle' style='background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;'>員工姓名</th>\
+                                        <th class='tg-0pky'>&nbsp;</th>\
+                                        <th class='tg-0pky'>員工編號</th>\
+                                        <th class='tg-0pky'>員工姓名</th>\
                                     </tr>\
-                               </thead><tbody>" + contentHtml + "</tbody></table></td>";
-            usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><span style='padding-left: 2px;'>刪除</span></a></td>";
-            usagerHtml += "</tr>";
+                               </thead><tbody>" + contentHtml + "</tbody></table></div>";
+            usagerHtml += "<div class='col-1 ContentA'><a onclick='removeAms(this);' style='cursor: pointer;'><span style='padding-left: 2px;'>刪除</span></a></div>";
+            usagerHtml += "</div>";
 
-            $("#setupUsagerTable > tbody:last-child").append(usagerHtml);
-
+            $("#amsEditRow").after(usagerHtml);
         }
         else {
             if (usagerNo == "") {
