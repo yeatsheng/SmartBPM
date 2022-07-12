@@ -318,29 +318,29 @@ public class FRM029Service
         }
     }
 
-    /// <summary>
-    /// 取得使用人員名單資料
-    /// </summary>
-    /// <param name="coCode">公司別</param>
-    /// <param name="empNos">使用人員工號字串以分號區隔</param>
-    /// <returns>使用人員名單資料</returns>
-    public DataTable GetUsagerData(string coCode, string empNos)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            var sql = string.Format(@"
-                        select distinct empno,empnamec 
-                        from dcd003$master a
-                        inner join dcd001$master b on a.cocode=b.cocode
-                        where a.cocode not in ('C') and b.eip_active='Y' 
-	                        and a.quitdate is null and a.cocode='{0}' and a.empno in ('{1}')
-                            and instr(a.EMPNO, '$') = 0 and instr(a.EMPNO, '!') = 0 and instr(a.EMPNO, '*') = 0 
-	                        and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0
-                        order by empno", coCode, empNos.Replace(";", "','"));
+    ///// <summary>
+    ///// 取得使用人員名單資料
+    ///// </summary>
+    ///// <param name="coCode">公司別</param>
+    ///// <param name="empNos">使用人員工號字串以分號區隔</param>
+    ///// <returns>使用人員名單資料</returns>
+    //public DataTable GetUsagerData(string coCode, string empNos)
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        var sql = string.Format(@"
+    //                    select distinct empno,empnamec 
+    //                    from dcd003$master a
+    //                    inner join dcd001$master b on a.cocode=b.cocode
+    //                    where a.cocode not in ('C') and b.eip_active='Y' 
+	   //                     and a.quitdate is null and a.cocode='{0}' and a.empno in ('{1}')
+    //                        and instr(a.EMPNO, '$') = 0 and instr(a.EMPNO, '!') = 0 and instr(a.EMPNO, '*') = 0 
+	   //                     and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0
+    //                    order by empno", coCode, empNos.Replace(";", "','"));
 
-            return ee.ExecuteDataTable(sql);
-        }
-    }
+    //        return ee.ExecuteDataTable(sql);
+    //    }
+    //}
 
     /// <summary>
     /// 取得AMS系統負責單位資料
@@ -364,11 +364,27 @@ public class FRM029Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine("AMSConnString"))
         {
-            var sql = string.Format(@"select distinct ID, Sys_Name from Sys_Info where Active = 1 and DeptNo='{0}'", deptNo);
+            var sql = string.Format(@"select distinct ID, Sys_Name, (Convert(varchar, ID) + '_' + Convert(varchar, isnull(SystemId, 'N'))) as Id_Value 
+                                        from Sys_Info where Active = 1 and DeptNo='{0}'", deptNo);
 
             return ee.ExecuteDataTable(sql);
         }
     }
+
+    ///// <summary>
+    ///// 取得AMS系統名稱資料
+    ///// </summary>
+    ///// <returns>AMS系統名稱資料</returns>
+    //public DataTable GetAmsSystemData(List<string> amsId)
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine("AMSConnString"))
+    //    {
+    //        var sql = string.Format(@"select distinct ID, Sys_Name
+    //                                    from Sys_Info where ID in ('{0}')", string.Join("','", amsId.ToArray()));
+
+    //        return ee.ExecuteDataTable(sql);
+    //    }
+    //}
 
     /// <summary>
     /// 取得接案人資料
@@ -437,6 +453,40 @@ public class FRM029Service
 
         return dataTable;
     }
+
+    //public DataTable GetSetupUsagerInfo(string coCode, string setupUsagers)
+    //{
+    //    string[] amsList = setupUsagers.Split(new char[] { ';' });
+    //    Dictionary<string, string> empInfo = new Dictionary<string, string>();
+    //    Dictionary<string, SetupUsagersInfo> setupUsagersInfos = new Dictionary<string, SetupUsagersInfo>();
+    //    foreach (string ams in amsList)
+    //    {
+    //        string[] amsInfo = ams.Split(new char[] { ':' });
+    //        string amsId = amsInfo[0];
+    //        SetupUsagersInfo setupUsagersInfo = new SetupUsagersInfo()
+    //        {
+    //            AmsId = amsId,
+    //            Usagers = new List<UsagersInfo>()
+    //        };
+
+    //        string[] usagers = amsInfo[1].Split(new char[] { ',' });
+    //        foreach (string empNo in usagers)
+    //        {
+    //            if (!empInfo.ContainsKey(empNo))
+    //            {
+    //                empInfo.Add(empNo, "");
+    //            }
+    //            setupUsagersInfo.Usagers.Add(new UsagersInfo() { EmpNo = empNo });
+    //        }
+
+    //        setupUsagersInfos.Add(amsId, setupUsagersInfo);
+    //    }
+
+    //    DataTable amsData = GetAmsSystemData(setupUsagersInfos.Keys.ToList<string>());
+    //    return amsData;
+
+
+    //}
 
     /// <summary>
     /// 取得一般系統名稱的簽核層級
@@ -613,7 +663,7 @@ public class FRM029Service
             bpChainId = GetFRM029R2_BPChainID(formData);
         }
 
-        if (!formData.APP_EFORM_COMMON.BPstation.Equals("A"))
+        if (string.IsNullOrEmpty(formData.APP_EFORM_COMMON.BPstation) || !formData.APP_EFORM_COMMON.BPstation.Equals("A"))
         {
             currentUserId = formData.APP_EFORM_COMMON.ApplyEmpNo;
         }

@@ -237,7 +237,7 @@ public class eForm029 : YZServiceHandler
         var uc = new AutoComplete();
         uc.ID = "acSysName";
         uc.TextField = "Sys_Name";
-        uc.ValueField = "ID";
+        uc.ValueField = "Id_Value";
         uc.SearchField = "Sys_Name";
         uc.Height = 25;
         uc.OnClientSelectedValueChanged = "function(){$('#btnSetupUsagerAdd').focus();}";
@@ -260,33 +260,60 @@ public class eForm029 : YZServiceHandler
         return content;
     }
 
-    /// <summary>
-    /// 取得使用人員名單的資訊
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns>使用人員名單的資訊</returns>
-    public object GetUsagersData(HttpContext context)
-    {
-        var coCode = context.Request.QueryString["coCode"];
-        var empNos = context.Request.QueryString["empList"];
+    ///// <summary>
+    ///// 取得使用人員名單的資訊
+    ///// </summary>
+    ///// <param name="context"></param>
+    ///// <returns>使用人員名單的資訊</returns>
+    //public object GetSetupUsagersData(HttpContext context)
+    //{
+    //    var coCode = context.Request.QueryString["coCode"];
+    //    var setupUsagers = context.Request.QueryString["setupUsagers"];
 
-        var dataTable = _frmSrv.GetUsagerData(coCode, empNos);
-        List<UsagersInfo> usagersInfos = new List<UsagersInfo>();
-        foreach (DataRow row in dataTable.Rows)
-        {
-            usagersInfos.Add(new UsagersInfo()
-            {
-                EmpName = row["empnamec"].ToString(),
-                EmpNo = row["empno"].ToString()
-            });
-        }
+    //    //var dataTable = _frmSrv.GetUsagerData(coCode, empNos);
+    //    //List<UsagersInfo> usagersInfos = new List<UsagersInfo>();
+    //    //foreach (DataRow row in dataTable.Rows)
+    //    //{
+    //    //    usagersInfos.Add(new UsagersInfo()
+    //    //    {
+    //    //        EmpName = row["empnamec"].ToString(),
+    //    //        EmpNo = row["empno"].ToString()
+    //    //    });
+    //    //}
 
-        return new UsagersDataResult
-        {
-            success = true,
-            usagersinfos = usagersInfos
-        };
-    }
+    //    return new UsagersDataResult
+    //    {
+    //        success = true
+    //    };
+    //}
+
+    ///// <summary>
+    ///// 取得使用人員名單的資訊
+    ///// </summary>
+    ///// <param name="context"></param>
+    ///// <returns>使用人員名單的資訊</returns>
+    //public object GetUsagersData(HttpContext context)
+    //{
+    //    var coCode = context.Request.QueryString["coCode"];
+    //    var empNos = context.Request.QueryString["empList"];
+
+    //    var dataTable = _frmSrv.GetUsagerData(coCode, empNos);
+    //    List<UsagersInfo> usagersInfos = new List<UsagersInfo>();
+    //    foreach (DataRow row in dataTable.Rows)
+    //    {
+    //        usagersInfos.Add(new UsagersInfo()
+    //        {
+    //            EmpName = row["empnamec"].ToString(),
+    //            EmpNo = row["empno"].ToString()
+    //        });
+    //    }
+
+    //    return new UsagersDataResult
+    //    {
+    //        success = true,
+    //        usagersinfos = usagersInfos
+    //    };
+    //}
 
     public object LoadApplyTypeContent(HttpContext context)
     {
@@ -911,11 +938,5 @@ public class ApplyTypeValue
     public string KeyName { get; set; }
     public string Value { get; set; }
     public string HeaderName { get; set; }
-}
-
-public class UsagersInfo
-{
-    public string EmpNo { get; set; }
-    public string EmpName { get; set; }
 }
 

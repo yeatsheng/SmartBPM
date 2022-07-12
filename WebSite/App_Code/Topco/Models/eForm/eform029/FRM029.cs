@@ -85,4 +85,17 @@ public class FRM029
     /// ID與工號組合，資料格式為ex: ID甲:empnoA,empnoB,empnoC;ID乙:empnoB,empnoC;
     /// </summary>
     public string SetupUsageUsers { get; set; }
+    /// <summary>
+    /// 接案人詳細資訊，資訊以分號間隔開，ex:02042_XXX;03372_OOO
+    /// </summary>
+    public string ReceiveEmpDetail { get; set; }
+    /// <summary>
+    /// 使用人員詳細資訊，資訊以分號間隔開，ex:02042_XXX;03372_OOO
+    /// </summary>
+    public string UsageUsersDetail { get; set; }
+    /// <summary>
+    /// 接案人設定的使用人員詳細資訊，
+    /// 資訊以分號間隔開，資料格式為ex: DeptNo_DeptName-ID_甲:empnoA_empnameA,empnoB_empnameB;DeptNo_DeptName-ID_乙:empnoB_empnameB,empnoC_empnameC;
+    /// </summary>
+    public string SetupUsageUsersDetail { get; set; }
 }

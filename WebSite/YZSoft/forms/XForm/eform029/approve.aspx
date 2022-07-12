@@ -46,6 +46,9 @@
 
                 acEmp.DataSource = srv.GetUsagerData(LoginUser.CoCode);
                 acEmp.DataBind();
+
+                acAms2.DataSource=srv.GetAmsSystemData("00251");
+                acAms2.DataBind();
             }
         }
 
@@ -295,6 +298,12 @@
                                                     <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />
                                                 </Columns>
                                             </cc1:AutoComplete>
+                                            <cc1:AutoComplete ID="acAms2" runat="server" TextField="Sys_Name" ValueField="Sys_Name"
+                                                SearchField="Sys_Name" Height="25px">
+                                                <Columns>
+                                                    <cc1:AutoCompleteColumn BaseFieldName="Sys_Name" Title="系統名稱" Width="250px" />
+                                                </Columns>
+                                            </cc1:AutoComplete>
                                         </div>
                                     </th>
                                     <th>
@@ -356,7 +365,8 @@
         $(document).ready(function () {
 
             validateMsg = {
-                noReceiver: '<%= string.Format(PageLangs.Get("EForm_Msg_PleaseSelect","請選擇{0}!"), PageLangs.Get("EForm029_ReceiveEmployee","接案人")) %>'
+                noReceiver: '<%= string.Format(PageLangs.Get("EForm_Msg_PleaseSelect","請選擇{0}!"), PageLangs.Get("EForm029_ReceiveEmployee","接案人")) %>',
+                noSetupUsagers: '<%= PageLangs.Get("EForm029_Msg_EForm029_UsageUsers","的使用人員名單為必填！") %>'
             };
         });
     </script>

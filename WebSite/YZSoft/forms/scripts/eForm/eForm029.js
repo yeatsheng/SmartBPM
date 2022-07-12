@@ -36,11 +36,38 @@ $(document).ready(function () {
             var loadedData = Ext.decode(tempData);
 
             if (loadedData.APP_EFORM_COMMON.BPstation == "B") {
-                loadedData.FRM029.ReceiveEmpNo = $("ddlReceiver").val();
+                loadedData.FRM029.ReceiveEmpNo = $("#ddlReceiver").val();
+                loadedData.FRM029.ReceiveEmpDetail = $("#ddlReceiver").val() + "_" + $("ddlReceiver option:selected").text();
             }
 
             if (loadedData.APP_EFORM_COMMON.BPstation == "F") {
-                //$("[id^='table_']")
+                var setupUsagers = [];
+                var setupUsagersDetail = [];
+                $("[id^='amsTable_']").each(function () {
+                    var id = $(this).attr("id");
+                    var amsId = "";
+                    var ids = id.split("_");
+                    if (ids.length == 3 && ids[1].length != "") {
+                        amsId = ids[1];
+                        var isReuired = ids[2];
+                        var usagers = [];
+                        var usagersDetail = [];
+                        $("#" + id + " tbody tr").each(function () {
+                            var empNo = $(this).find("td:nth-child(2)").text();
+                            var empName = $(this).find("td:nth-child(3)").text();
+                            usagers.push(empNo);
+                            usagersDetail.push(empNo + "_" + empName);
+                        });
+
+                        //若AMS系統使用人員名單為空且非必填的AMS系統，則不會被加入
+                        if (usagers.length != 0 || isReuired != "N") {
+                            var amsNameId = "amsName_" + amsId;
+                            var amsName = $("#" + amsNameId).text();
+                            setupUsagers.push(amsId + ":" + usagers.join(","));
+                        }
+                    }
+                });
+                loadedData.FRM029.SetupUsageUsers = setupUsagers.join(";");
             }
 
             TOPCO.tempData['FormData'] = loadedData;
@@ -95,14 +122,14 @@ $(document).ready(function () {
         var bpStation = data.FormData.APP_EFORM_COMMON.BPstation;
 
         if (bpStation == "") {
-            if (systemId == '') {
+            if (systemId == "") {
                 alert(validateMsg["noSystemName"]);
                 return false;
             }
 
             if (systemId == '007') {
                 var applyType = formData["ApplyType"];
-                if (applyType == '') {
+                if (applyType == "") {
                     alert(validateMsg["noApplyType"]);
                     return false;
                 }
@@ -144,7 +171,7 @@ $(document).ready(function () {
             }
             else {
 
-                if (formData.MoreAccounts == '') {
+                if (formData.MoreAccounts == "") {
                     alert(validateMsg["noMoreAccounts"]);
                     return false;
                 }
@@ -154,11 +181,11 @@ $(document).ready(function () {
 
                 if (systemId != "" && showExpDateType != "0") {
                     if (isRequired == "Y") {
-                        if (formData.ExpStartDate == '') {
+                        if (formData.ExpStartDate == "") {
                             alert(validateMsg["noExpStartDate"]);
                             return false;
                         }
-                        else if (formData.ExpEndDate == '') {
+                        else if (formData.ExpEndDate == "") {
                             alert(validateMsg["noExpEndDate"]);
                             return false;
                         }
@@ -199,6 +226,28 @@ $(document).ready(function () {
             if (formData.ReceiveEmpNo == '') {
                 alert(validateMsg["noReceiver"]);
                 return false;
+            }
+        }
+
+        if (bpStation == "F") {
+            if (formData.SetupUsageUsers != '') {
+                var msg = "";
+                var amsIds = formData.SetupUsageUsers.split(";");
+                $(amsIds).each(function () {
+                    var ams = this.split(":");
+                    if (ams.length == 2) {
+                        if (ams[1].length == 0) {
+                            var amsNameId = "amsName_" + ams[0];
+                            msg = $("#" + amsNameId).text() + validateMsg["noSetupUsagers"];
+                            return false;
+                        }
+                    }
+                });
+
+                if (msg != "") {
+                    alert(msg);
+                    return false;
+                }
             }
         }
 
@@ -248,17 +297,21 @@ function loadApproveData() {
             $("#lblExpEndDate").text(formatInputDate(expEndDate).replaceAll("-", "/"));
         }
 
-        var usagerInfo = getUsagerInfo(data.APP_EFORM_COMMON.Cocode, data.FRM029.UsageUsers);
-        if (usagerInfo.length != 0) {
-
+        var usageUsers = data.FRM029.UsageUsersDetail.split(";");
+        if (usageUsers.length != 0) {
             $("#usagerTable tbody").empty();
 
-            $(usagerInfo).each(function () {
-
-                $('#usagerTable > tbody:last-child').append("<tr><td>" + this.EmpNo + "</td><td>" + this.EmpName + "</td></tr>");
+            $(usageUsers).each(function () {
+                var empInfo = this.split("_");
+                $('#usagerTable > tbody:last-child').append("<tr><td>" + empInfo[0] + "</td><td>" + empInfo[1] + "</td></tr>");
             });
         }
+
         $("#lblReason").html(data.FRM029.Reason.replaceAll("\n", "<BR />"));
+
+        if (data.FRM029.SetupUsageUsers != "") {
+            //var setupUsagerInfo = getSetupUsagerInfo(data.APP_EFORM_COMMON.Cocode, data.FRM029.SetupUsageUsers);
+        }
     }
 
     //系統名稱 - 資訊安全策略
@@ -281,7 +334,7 @@ function loadApproveData() {
 
         showCoCodeColumns();
 
-        if (data.APP_EFORM_COMMON.BPstation == "F") {
+        if (data.APP_EFORM_COMMON.BPstation == "F" || data.FRM029.SetupUsageUsers != "") {
             $("#divSetupUsagerTable").show();
         }
         else {
@@ -436,7 +489,9 @@ function addSetupUsager() {
     var usagerName = $("#acEmp_txt_Text").val();
 
     if (amsDeptName != null && amsSystemName != null && usagerNo != null) {
-        var usagerTableId = "table_" + amsDeptNo + "_" + amsSystemId;
+        var amsDeptNameId = "amsDept_" + amsDeptNo;
+        var usagerTableId = "amsTable_" + amsSystemId;
+        var amsNameId = "amsName_" + amsSystemId.split("_")[0];
         var usagerTable = $("#" + usagerTableId);
 
         if (usagerTable.length == 0) {
@@ -451,8 +506,8 @@ function addSetupUsager() {
             }
 
             var usagerHtml = "<tr>";
-            usagerHtml += "<td>" + amsDeptName + "</td>";
-            usagerHtml += "<td>" + amsSystemName + "</td>";
+            usagerHtml += "<td id='" + amsDeptNameId + "'> " + amsDeptName + "</td > ";
+            usagerHtml += "<td id='" + amsNameId + "'>" + amsSystemName + "</td>";
             usagerHtml += "<td><table id='" + usagerTableId + "' class='table table-bordered'>\
                                <thead>\
                                     <tr>\
@@ -461,15 +516,24 @@ function addSetupUsager() {
                                         <th align='center' valign='middle' style='background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;'>員工姓名</th>\
                                     </tr>\
                                </thead><tbody>" + contentHtml + "</tbody></table></td>";
-            usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
+            usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><span style='padding-left: 2px;'>刪除</span></a></td>";
             usagerHtml += "</tr>";
 
             $("#setupUsagerTable > tbody:last-child").append(usagerHtml);
 
         }
         else {
-            if ($("#" + usagerTableId + " td:contains('" + usagerNo + "')").length == 0) {
-                appendUsage(usagerTable, usagerNo, usagerName);
+            if (usagerNo == "") {
+                $("#usagerTable tbody tr").each(function () {
+                    if ($("#" + usagerTableId + " td:contains('" + $(this).find("td:eq(0)").text() + "')").length == 0) {
+                        appendUsage(usagerTable, $(this).find("td:eq(0)").text(), $(this).find("td:eq(1)").text());
+                    }
+                });
+            }
+            else {
+                if ($("#" + usagerTableId + " td:contains('" + usagerNo + "')").length == 0) {
+                    appendUsage(usagerTable, usagerNo, usagerName);
+                }
             }
         }
 
@@ -561,35 +625,64 @@ function getApplyTypeValues(coCode, applyType) {
     return values;
 }
 
-//取得使用人員名單工號及姓名資訊
-function getUsagerInfo(coCode, usagers) {
-    TOPCO.showLoading();
-    var values;
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm029.ashx?method=GetUsagersData&coCode=' + coCode + '&empList=' + usagers,
-        async: false,
-        success: function (result) {
-            var data = JSON.parse(result);
+////取得使用人員名單工號及姓名資訊
+//function getUsagerInfo(coCode, usagers) {
+//    TOPCO.showLoading();
+//    var values;
+//    $.ajax({
+//        type: 'Get',
+//        url: '../../Handlers/eForm029.ashx?method=GetUsagersData&coCode=' + coCode + '&empList=' + usagers,
+//        async: false,
+//        success: function (result) {
+//            var data = JSON.parse(result);
 
-            if (data.success != true) {
-                TOPCO.showLoading(false);
-                alert(data.msg);
-                return null;
-            }
-            else {
-                TOPCO.showLoading(false);
-                values = data.usagersinfos;
-            }
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
+//            if (data.success != true) {
+//                TOPCO.showLoading(false);
+//                alert(data.msg);
+//                return null;
+//            }
+//            else {
+//                TOPCO.showLoading(false);
+//                values = data.usagersinfos;
+//            }
+//        },
+//        error: function (jqXHR, textStatus, errorThrown) {
+//            TOPCO.showLoading(false);
+//            alert(queryFormError);
+//        }
+//    });
 
-    return values;
-}
+//    return values;
+//}
+
+//function getSetupUsagerInfo(coCode, setupUsagers) {
+//    TOPCO.showLoading();
+//    var values;
+//    $.ajax({
+//        type: 'Get',
+//        url: '../../Handlers/eForm029.ashx?method=GetSetupUsagersData&coCode=' + coCode + '&setupUsagers=' + setupUsagers,
+//        async: false,
+//        success: function (result) {
+//            var data = JSON.parse(result);
+
+//            if (data.success != true) {
+//                TOPCO.showLoading(false);
+//                alert(data.msg);
+//                return null;
+//            }
+//            else {
+//                TOPCO.showLoading(false);
+//                values = data.usagersinfos;
+//            }
+//        },
+//        error: function (jqXHR, textStatus, errorThrown) {
+//            TOPCO.showLoading(false);
+//            alert(queryFormError);
+//        }
+//    });
+
+//    return values;
+//}
 
 //設定使用期限欄位的結束日期
 function setExpDate(addMonth) {
@@ -844,11 +937,16 @@ function setValue() {
         TOPCO.setFormValue(formId, 'Reason', $('#txtReason').val());
 
         var usagers = [];
-        $("#usagerTable tr td:nth-child(2)").each(function () {
-            usagers.push($(this).text());
+        var usagersDetail = [];
+        $("#usagerTable tbody tr").each(function () {
+            var empNo = $(this).find("td:nth-child(2)").text();
+            var empName = $(this).find("td:nth-child(3)").text();
+            usagers.push(empNo);
+            usagersDetail.push(empNo + "_" + empName);
         });
 
         TOPCO.setFormValue(formId, 'UsageUsers', usagers.join(";"));
+        TOPCO.setFormValue(formId, 'UsageUsersDetail', usagersDetail.join(";"));
 
         if (showExpDateType != "0") {
             TOPCO.setFormValue(formId, 'ExpStartDate', $('#cpExpStartDate').val().replaceAll("-", "/"));
