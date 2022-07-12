@@ -100,6 +100,8 @@ public class FRM049Service
         {
             _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO"),
             _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
         };
         if(!string.IsNullOrEmpty(ChangeToGChairman) && !signUsers.Any(x => ChangeToGChairman.Contains(x)))
         {
@@ -127,7 +129,7 @@ public class FRM049Service
             signUsers.Add(nextUser);
         }
 
-        var nextUsers = string.Join(";", signUsers);
+        var nextUsers = string.Join(";", signUsers.Distinct().Where(x => !formData.FRM049.ChangeEmpno.Equals(x)));
         if (string.IsNullOrEmpty(nextUsers))
         {
             return string.Empty;
