@@ -72,7 +72,7 @@
         }
         ddlApplyType.Items.Insert(0, new ListItem("", ""));
 
-        btnAdd.Value = PageLangs.Get("Add1", "新增");
+        //btnAdd.Value = PageLangs.Get("Add1", "新增");
         btnThreeMonth.Value = PageLangs.Get("EForm029_ThreeMonth", "三個月");
         btnHalfYear.Value = PageLangs.Get("EForm175_rblAuditInterval_2", "半年");
         btnOneYear.Value = PageLangs.Get("EForm175_rblAuditInterval_3", "一年");
@@ -86,7 +86,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="stylesheet" href="../../style/eForm/style.css">
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../../style/eForm/all.css">
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
@@ -103,14 +102,14 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <br />
 
-                    <div class="row justify-content-center">
-                        <div class="col-4">
+                     <div class="row TBborder justify-content-end">
+                        <div class="col-4 ContentB">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked>
                                 <label class="form-check-label" for="rbApply">申請</label>
                             </div>
                         </div>
-                        <div class="col-4">
+                        <div class="col-4 ContentB">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1">
                                 <label class="form-check-label" for="rbCancel">取消</label>
@@ -118,25 +117,25 @@
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-2B">
-                            <span class="txt_red">*</span>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
                         </div>
-                        <div class="col-10 col10-boxA">
+                        <div class="col-10 ContentB BrText">
                             <asp:DropDownList ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
                                 onchange="changeSystemId();">
                             </asp:DropDownList>
-                            <p class="p4-text" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
+                            <p class="TableText font-red" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
                         </div>
                     </div>
 
-                    <div class="row is007" style="display: none;">
-                        <div class="col-2B">
-                            <span class="txt_red">*</span>
+                    <div class="row TBborder is007" style="display: none;">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm029_ApplyType", "申請類別")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB BrText">
                             <asp:DropDownList ID="ddlApplyType" runat="server" DataTextField="ApplyTypeName" DataValueField="ApplyType"
                                 onchange="showApplyTypeContent();">
                             </asp:DropDownList>
@@ -146,21 +145,21 @@
                     <div id="divApplyTypeContent" runat="server" class="is007"></div>
 
 
-                    <div class="row not007">
-                        <div class="col-2B">
+                    <div class="row TBborder not007">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentA BrText">
                             <input class="w-25" id="txtUserNo" />
                         </div>
                     </div>
 
-                    <div class="row not007" id="defaultInstalSoftWare">
-                        <div class="col-2B">
+                    <div class="row TBborder not007" id="defaultInstalSoftWare">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 col10-boxB">
-                            <div class="tr-box">
+                        <div class="col-10 ContentB BrText">
+                            <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked >
                                     <label class="form-check-label" for="rbNeedless">不需要</label>
@@ -185,12 +184,12 @@
                         </div>
                     </div>
 
-                    <div class="row not007" id="coCodeTInstalSoftWare" style="display: none;">
-                        <div class="col-2B">
+                    <div class="row TBborder not007" id="coCodeTInstalSoftWare" style="display: none;">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 col10-boxB">
-                            <div class="tr-box">
+                        <div class="col-10 ContentB BrText">
+                            <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked>
                                     <label class="form-check-label" for="rbNeedless">不需要</label>
@@ -203,13 +202,13 @@
                         </div>
                     </div>
 
-                    <div class="row not007" id="divMoreAccounts">
-                        <div class="col-2B">
-                            <span class="txt_red">*</span>
+                    <div class="row TBborder not007" id="divMoreAccounts">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
                         </div>
-                        <div class="col-10 col10-boxA">
-                            <div class="tr-box">
+                        <div class="col-10 ContentB BrText">
+                            <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="moreAccounts" id="rbNo" value="NO">
                                     <label class="form-check-label" for="rbNo">不需要</label>
@@ -219,16 +218,16 @@
                                     <label class="form-check-label" for="rbYes">需要</label>
                                 </div>
                             </div>
-                            <p class="p4-text"><%=PageLangs.Get("EForm029_MoreAccountsNote", "注意：若是需要其他公司權限，請選擇「需要」。")%></p>
+                            <p class="TableText font-red"><%=PageLangs.Get("EForm029_MoreAccountsNote", "注意：若是需要其他公司權限，請選擇「需要」。")%></p>
                         </div>
                     </div>
 
-                    <div class="row not007" id="divExpDate" style="display: none;">
-                        <div class="col-2B">
+                    <div class="row TBborder not007" id="divExpDate" style="display: none;">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
-                        <div class="col-10 col10-boxA">
-                            <div class="col-10 col10-boxB">
+                        <div class="col-10 ContentB BrText">
+                            <div class="col-12 tr-box">
                                 <input type="date" id="cpExpStartDate" value="" defaultvalue="" onchange="expStartDateChanged();" />
                                 <div class="symbol">&nbsp;~&nbsp;</div>
                                 <input type="date" id="cpExpEndDate" value="" defaultvalue="" />
@@ -244,13 +243,13 @@
                         </div>
                     </div>
 
-                    <div class="row not007">
-                        <div class="col-2B">
-                            <span class="txt_red">*</span>
+                    <div class="row TBborder not007">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm029_UsageUsers", "使用人員名單")%>
                         </div>
-                        <div class="col-10 col10-boxA">
-                            <div class="col-10">
+                        <div class="col-10 ContentB BrText">
+                            <div class="w100-btn">
                                 <cc1:AutoComplete ID="ccEmpList" TextField="empnamec" ValueField="empno"
                                     runat="server" SearchField="empno,empnamec,empnamee" class="yz-xform-field-wrap"
                                     OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
@@ -262,11 +261,10 @@
                                     </Columns>
                                 </cc1:AutoComplete>
                                 &nbsp;
-                                <input type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addUsager();" />
-                                &nbsp;
-                                <p class="p4-text"><%=PageLangs.Get("EForm029_EmpRemark", "可直接輸入員工編號或中英文姓名，並選擇使用人員")%></p>
+                                <button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addUsager();" ><%= PageLangs.Get("Add1", "新增") %></button>
                             </div>
-                            <div class="col-10">
+                            <p class="TableText font-red"><%=PageLangs.Get("EForm029_EmpRemark", "可直接輸入員工編號或中英文姓名，並選擇使用人員")%></p>
+                            <div class="col-10 ContentB">
                                 <table id="usagerTable" class="table table-bordered">
                                     <thead>
                                         <tr>
@@ -282,9 +280,9 @@
                         </div>
                     </div>
 
-                    <div id="divReason" class="not007">
-                        <h2 class="p2-text">請簡述申請/取消的內容及理由</h2>
-                        <h2 class="ipo_title"><span class="txt_red">* 為必填欄位</span></h2>
+                    <div class="not007" id="divReason">
+                        <h2 class="SubTitle">請簡述申請/取消的內容及理由</h2>
+                        <h2 class="row TBborder"><span class="font-red">* 為必填欄位</span></h2>
                         <textarea class="w-100" id="txtReason" Rows="5"></textarea>
                     </div>
                     <br />

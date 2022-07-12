@@ -45,11 +45,13 @@ $(document).ready(function () {
                 var setupUsagersDetail = [];
                 $("[id^='amsTable_']").each(function () {
                     var id = $(this).attr("id");
+                    var deptNo = "";
                     var amsId = "";
                     var ids = id.split("_");
-                    if (ids.length == 3 && ids[1].length != "") {
-                        amsId = ids[1];
-                        var isReuired = ids[2];
+                    if (ids.length == 4 && ids[2].length != "") {
+                        deptNo = ids[1];
+                        amsId = ids[2];
+                        var isReuired = ids[3];
                         var usagers = [];
                         var usagersDetail = [];
                         $("#" + id + " tbody tr").each(function () {
@@ -62,12 +64,16 @@ $(document).ready(function () {
                         //若AMS系統使用人員名單為空且非必填的AMS系統，則不會被加入
                         if (usagers.length != 0 || isReuired != "N") {
                             var amsNameId = "amsName_" + amsId;
-                            var amsName = $("#" + amsNameId).text();
+                            var amsName = $("#" + amsNameId).text().trim();
+                            var deptNameId = "amsDept_" + deptNo;
+                            var deptName = $("#" + deptNameId).text().trim();
                             setupUsagers.push(amsId + ":" + usagers.join(","));
+                            setupUsagersDetail.push(deptNo + "_" + deptName + "-" + amsId + "_" + amsName + ":" + usagersDetail.join(","));
                         }
                     }
                 });
                 loadedData.FRM029.SetupUsageUsers = setupUsagers.join(";");
+                loadedData.FRM029.SetupUsageUsersDetail = setupUsagersDetail.join(";");
             }
 
             TOPCO.tempData['FormData'] = loadedData;
@@ -309,8 +315,63 @@ function loadApproveData() {
 
         $("#lblReason").html(data.FRM029.Reason.replaceAll("\n", "<BR />"));
 
-        if (data.FRM029.SetupUsageUsers != "") {
-            //var setupUsagerInfo = getSetupUsagerInfo(data.APP_EFORM_COMMON.Cocode, data.FRM029.SetupUsageUsers);
+        if (data.FRM029.SetupUsageUsersDetail != "") {
+            var amsList = data.FRM029.SetupUsageUsersDetail.split(";");
+            $(amsList).each(function () {
+                var deptNo = "";
+                var deptName = "";
+                var amsId = "";
+                var amsName = "";
+                var empList = [];
+                var contentHtml = "";
+
+                var amsInfo = this.split(":");
+                if (amsInfo.length == 2) {
+                    var amsData = amsInfo[0].split("-");
+                    if (amsData.length == 2) {
+                        var deptInfo = amsData[0].split("_");
+                        if (deptInfo.length == 2) {
+                            deptNo = deptInfo[0];
+                            deptName = deptInfo[1];
+                        }
+
+                        var ams = amsData[1].split("_");
+                        if (ams.length == 2) {
+                            amsId = ams[0];
+                            amsName = ams[1];
+                        }
+                    }
+                    empList= amsInfo[1].split(",");
+                }
+
+                $(empList).each(function () {
+                    var empInfo = this.split("_");
+                    if (empInfo.length == 2) {
+                        contentHtml += "<tr><td>" + empInfo[0] + "</td><td>" + empInfo[1] + "</td></tr>";
+                    }
+                });
+
+                var usagerHtml = "<div class='row TBborder amsRow'>";
+                usagerHtml += "<div class='col-3 ContentA LineR'> " + deptName + "</div> ";
+                usagerHtml += "<div class='col-3 ContentA LineR'>" + amsName + "</div>";
+                usagerHtml += "<div class='col-6 ContentA'>\
+                            <table class='table table-bordered'>\
+                               <thead class='table-secondary'>\
+                                    <tr>\
+                                        <th class='tg-0pky'>員工編號</th>\
+                                        <th class='tg-0pky'>員工姓名</th>\
+                                    </tr>\
+                               </thead><tbody>" + contentHtml + "</tbody></table></div>";
+                usagerHtml += "</div>";
+
+                if ($(".amsRow:last").length == 0) {
+                    $("#amsViewTitleRow").after(usagerHtml);
+                }
+                else {
+                    $(".amsRow:last").after(usagerHtml);
+                }
+            });
+            
         }
     }
 
@@ -481,7 +542,7 @@ function removeUsager(target)
 
 //按下使用人員名單列表的人員刪除按鈕
 function removeAms(target) {
-    $(target).closest("div").remove();
+    $(target).closest("div").parent().remove();
 }
 
 //按下AMS系統使用人員名單的新增按鈕方法
@@ -495,7 +556,7 @@ function addSetupUsager() {
 
     if (amsDeptName != null && amsSystemName != null) {
         var amsDeptNameId = "amsDept_" + amsDeptNo;
-        var usagerTableId = "amsTable_" + amsSystemId;
+        var usagerTableId = "amsTable_" + amsDeptNo + "_" + amsSystemId;
         var amsNameId = "amsName_" + amsSystemId.split("_")[0];
         var usagerTable = $("#" + usagerTableId);
 
@@ -510,7 +571,7 @@ function addSetupUsager() {
                 contentHtml += getAppendUsageHtml(usagerNo, usagerName);
             }
 
-            var usagerHtml = "<div class='row TBborder'>";
+            var usagerHtml = "<div class='row TBborder amsRow'>";
             usagerHtml += "<div class='col-3 ContentA LineR' id='" + amsDeptNameId + "'> " + amsDeptName + "</div> ";
             usagerHtml += "<div class='col-3 ContentA LineR' id='" + amsNameId + "'>" + amsSystemName + "</div>";
             usagerHtml += "<div class='col-5 ContentA LineR'>\
@@ -525,7 +586,12 @@ function addSetupUsager() {
             usagerHtml += "<div class='col-1 ContentA'><a onclick='removeAms(this);' style='cursor: pointer;'><span style='padding-left: 2px;'>刪除</span></a></div>";
             usagerHtml += "</div>";
 
-            $("#amsEditRow").after(usagerHtml);
+            if ($(".amsRow:last").length == 0) {
+                $("#amsEditRow").after(usagerHtml);
+            }
+            else {
+                $(".amsRow:last").after(usagerHtml);
+            }
         }
         else {
             if (usagerNo == "") {

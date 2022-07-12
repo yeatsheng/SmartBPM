@@ -24,7 +24,10 @@
         if (Request["tid"] != null)
         {
             hfDataTid.Value = Request["tid"].ToString();
-            hfDataPid.Value = Request["pid"].ToString();
+            if (Request["pid"] != null)
+            {
+                hfDataPid.Value = Request["pid"].ToString();
+            }
             hfJsonFormData.Value = GetJsonFormData<Form029Data>();
 
             var bpStation = GetBPstation();
@@ -48,6 +51,11 @@
 
                 acEmp.DataSource = srv.GetUsagerData(LoginUser.CoCode);
                 acEmp.DataBind();
+            }
+
+            if (!string.IsNullOrEmpty(formData.FRM029.SetupUsageUsersDetail))
+            {
+                amsViewTitleRow.Visible = true;
             }
         }
 
@@ -115,14 +123,14 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
 
-                    <div class="row TBborder justify-content-center">
-                        <div class="col-4">
+                    <div class="row TBborder justify-content-end">
+                        <div class="col-4 ContentB">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked disabled>
                                 <label class="form-check-label" for="rbApply">申請</label>
                             </div>
                         </div>
-                        <div class="col-4">
+                        <div class="col-4 ContentB">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1" disabled>
                                 <label class="form-check-label" for="rbCancel">取消</label>
@@ -134,7 +142,8 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
                         </div>
-                        <div class="col-10 ContentB BrText" id="lblSystemName">
+                        <div class="col-10 ContentA BrText">
+                            <label id="lblSystemName"></label>
                         </div>
                     </div>
 
@@ -142,7 +151,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_ApplyType", "申請類別")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentA BrText">
                             <label id="lblApplyType"></label>
                         </div>
                     </div>
@@ -153,7 +162,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentA BrText">
                             <label id="lblUserNo"></label>
                         </div>
                     </div>
@@ -228,7 +237,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentA BrText">
                             <div class="col-12 tr-box">
                                 <label id="lblExpStartDate"></label>
                                 <div class="symbol">&nbsp;~&nbsp;</div>
@@ -242,12 +251,12 @@
                             <%=PageLangs.Get("EForm029_UsageUsers", "使用人員名單")%>
                         </div>
                         <div class="col-10 col10-boxA">
-                            <div class="col-10">
-                                <table id="usagerTable" class="table table-bordered">
-                                    <thead>
+                            <div class="col-10 ContentA">
+                                <table class="table table-bordered" id="usagerTable">
+                                    <thead class="table-secondary">
                                         <tr>
-                                            <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">員工編號</th>
-                                            <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">員工姓名</th>
+                                            <th>員工編號</th>
+                                            <th>員工姓名</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -277,22 +286,30 @@
                     </div>
                     <br />
 
-                    <div class="row TBborder stationF" id="amsTitleRow" runat="server" visible="false">
+                    <div class="row TBborder" id="amsViewTitleRow" runat="server" visible="false">
                         <div class="col-3 Title bg-gray LineR">
                             系統負責單位
-                       
                         </div>
                         <div class="col-3 Title bg-gray LineR">
                             AMS系統名稱
-                       
+                        </div>
+                        <div class="col-6 Title bg-gray">
+                            使用人員名單
+                        </div>
+                    </div>
+
+                    <div class="row TBborder" id="amsTitleRow" runat="server" visible="false">
+                        <div class="col-3 Title bg-gray LineR">
+                            系統負責單位
+                        </div>
+                        <div class="col-3 Title bg-gray LineR">
+                            AMS系統名稱
                         </div>
                         <div class="col-5 Title bg-gray LineR">
                             使用人員名單
-                       
                         </div>
                         <div class="col-1 Title bg-gray">
                             &nbsp;
-                       
                         </div>
                     </div>
 
@@ -306,7 +323,7 @@
                             </cc1:AutoComplete>
                         </div>
                         <div class="col-3 ContentB BrText LineR" id="thAcSysName">
-                            <select class="form-select" aria-label="Default select example">
+                            <select class="form-select" aria-label="Default select example" style="width: 100%; height: 30px;">
                             </select>
                         </div>
                         <div class="col-5 ContentB BrText LineR">
@@ -322,7 +339,7 @@
                                                 </cc1:AutoComplete>
 
                                 <!-- Button trigger modal -->
-                                <button class="btn btn-secondary" type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" id="btnSetupUsagerAdd" runat="server" onclick="addSetupUsager();"><%= PageLangs.Get("Add1", "新增")%></button>
+                                <button class="btn btn-secondary" type="button" id="btnSetupUsagerAdd" runat="server" onclick="addSetupUsager();"><%= PageLangs.Get("Add1", "新增")%></button>
                             </div>
                             <p class="TableText font-red">
                                 <%=PageLangs.Get("EForm029_ManySystem", "注意:申請多個系統須分別填寫。")%>
@@ -340,6 +357,33 @@
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
+
+                    <div id="divApplyTypeRemark" class="is007">
+                    </div>
+
+                    <div class="not007">
+                        <h2 class="p2-text"><%=PageLangs.Get("EForm029_Remark_1", "注意事項：")%>
+                        </h2>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_2", "1.申請/取消本表項目時，需簡述理由。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_3", "2.應用系統使用者密碼會由權限管理者提供。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_4", "3.核決權限：所屬部門-部門主管；所屬事業處-事業處主管；跨事業處/群-另會簽相關事業處主管及總經理；財會系統(申請者非財會處人員)-執行長。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_5", "4.權限管理者應依據核准內容，並參酌使用者實際工作需求，審慎開立相關程式之使用權限。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_6", "5.因職務內容調整者，請重新填表申請，各權限管理者應先刪除原使用者代號後，再重新設定，以避免重複權限。")%>
+                        </p>
+                        <p class="p4-text">
+                            <%=PageLangs.Get("EForm029_Remark_7", "6.本表屬極機密文件，內容不得洩漏。")%>
+                        </p>
+                    </div>
+
                     <uc3:uceFormComment ID="uceFormComment" runat="server" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
