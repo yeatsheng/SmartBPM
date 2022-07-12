@@ -25,6 +25,8 @@
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
         {
             #region 公告範圍
+            if (LoginUser.CoCode == "J23") ddlAnnounceRangeValue.Enabled = false;//電腦程式需求單(J23-031.22.3)：表單公司別為J23(光宇工程)，發單，公告範圍預設EIP公告，不開放修改
+
             ddlAnnounceRangeValue.XDataBind = ddlAnnounceRangeValue.GetBPMBindingString(masterTable);
             hidAnnounceRange.XDataBind = hidAnnounceRange.GetBPMBindingString(masterTable);
 
@@ -174,11 +176,15 @@
                         <div class="col-4 ContentB">
                             <aspxform:XListBox ID="libEmailAnnounceCocodes" runat="server" DataTextField="DisplayText" DataValueField="EmailID" SelectionMode="Multiple"></aspxform:XListBox>
                         </div>
-                        <div class="col-2 ContentB">
-                            <button type="button" class="btn btn-secondary" onclick="addCoCodes('libEmailAnnounceCocodes','libEmailAnnounceCocodeList');">--></button>
-                            <br />
-                            <br />
-                            <button type="button" class="btn btn-secondary" onclick="minusCoCodes('libEmailAnnounceCocodes','libEmailAnnounceCocodeList');"><--</button>
+                        <div class="col-2 ContentA">
+                            <div class="row">
+                                <div class="col-12 ContentA">
+                                    <button type="button" class="btn btn-secondary" onclick="addCoCodes('libEmailAnnounceCocodes','libEmailAnnounceCocodeList');">--></button>
+                                </div>
+                                <div class="col-12 ContentA">
+                                    <button type="button" class="btn btn-secondary" onclick="minusCoCodes('libEmailAnnounceCocodes','libEmailAnnounceCocodeList');"><--</button>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XListBox ID="libEmailAnnounceCocodeList" runat="server" DataTextField="DisplayText" DataValueField="EmailID" SelectionMode="Multiple"></aspxform:XListBox>
@@ -223,11 +229,15 @@
                         <div class="col-4 ContentB">
                             <aspxform:XListBox ID="libEIPAnnounceCocodes" runat="server" DataTextField="COABBV" DataValueField="COCODE" SelectionMode="Multiple"></aspxform:XListBox>
                         </div>
-                        <div class="col-2 ContentB">
-                            <button type="button" class="btn btn-secondary" onclick="addCoCodes('libEIPAnnounceCocodes','libEIPAnnounceCocodeList');">--></button>
-                            <br />
-                            <br />
-                            <button type="button" class="btn btn-secondary" onclick="minusCoCodes('libEIPAnnounceCocodes','libEIPAnnounceCocodeList');"><--</button>
+                        <div class="col-2 ContentA">
+                            <div class="row">
+                                <div class="col-12 ContentA">
+                                    <button type="button" class="btn btn-secondary" onclick="addCoCodes('libEIPAnnounceCocodes','libEIPAnnounceCocodeList');">--></button>
+                                </div>
+                                <div class="col-12 ContentA">
+                                    <button type="button" class="btn btn-secondary" onclick="minusCoCodes('libEIPAnnounceCocodes','libEIPAnnounceCocodeList');"><--</button>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XListBox ID="libEIPAnnounceCocodeList" runat="server" DataTextField="COABBV" DataValueField="COCODE" SelectionMode="Multiple"></aspxform:XListBox>
