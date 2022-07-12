@@ -235,7 +235,7 @@ function removeD1(obj) {
     grid.deleteBlocks(index - 1, 1);
 }
 
-function applyDoTransaction(data) {
+function doTransaction(data) {
 
     TOPCO.tempData = data;
 
@@ -250,6 +250,7 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM094', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
     TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
+    TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
 
     return true;
 }

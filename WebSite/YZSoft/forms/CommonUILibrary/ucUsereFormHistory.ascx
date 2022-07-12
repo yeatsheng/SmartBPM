@@ -3,11 +3,11 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 
 
-<div class="row" id="divUsereFormHistory">
-    <div class="col-2B">
+<div class="row TBborder" id="divUsereFormHistory">
+    <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_EFormHistory", "附加表單")%>  
     </div>
-    <div class="col-10">
+    <div class="col-10 ContentB BrText">
         <cc1:AutoComplete ID="atcAttachForm" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
         <asp:HyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></asp:HyperLink>
     </div>

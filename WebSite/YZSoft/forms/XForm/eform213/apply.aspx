@@ -12,15 +12,12 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        using (var cn = _bpmSrv.GetConnection())
-        {
-            var members = _bpmSrv.GetRoleMember(cn, LoginUser.CoCode, "DBA");
+        var members = _bpmSrv.GetBPRoleUser(LoginUser.CoCode, "DBA");
 
-            if (!members.Any(x => x.UserAccount == LoginUser.UserID))
-            {
-                HasPermission = false;
-                return;
-            }
+        if (!members.Any(x => x.UserAccount == LoginUser.UserID))
+        {
+            HasPermission = false;
+            return;
         }
 
         var BindTable = "FRM213";
@@ -68,41 +65,40 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle=""></uc3:uceFormApplyInfoHR>
 
                     <h2></h2>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform213_TargetDB", "變更DB")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XCheckBoxList ID="chkTargetDB" runat="server" DataTextField="txt" DataValueField="val"></aspxform:XCheckBoxList>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform213_DBUserID", "DBA帳號")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtDBUserID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="20"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform213_ValidityDate", "密碼有效期限")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dtpValidityDateS" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             <div class="symbol">&nbsp;~&nbsp;</div>
                             <aspxform:XDateTimePicker ID="dtpValidityDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform213_Comment", "變更原因")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtComment" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <h2></h2>
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" />
