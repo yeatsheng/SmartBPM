@@ -54,6 +54,13 @@ public class FRM049Service
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !gotoCList.Contains(x)));
         }
+        //忽略在移入部門會簽核到的簽核人員
+        List<string> stationCSigners = GetAllUsersInStationC(formData).Split(';').ToList();
+        if(stationCSigners.Any(x=> nextUsers.Contains(x)))
+        {
+            nextUsers= string.Join(";", nextUsers.Split(';').Where(x => !stationCSigners.Contains(x)));
+        }
+
         return nextUsers;
     }
     /// <summary>
@@ -87,49 +94,93 @@ public class FRM049Service
     /// <param name="currentUserId"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationD(Form049Data formData)
+    public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
     {
-        var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //母公司董事長
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var nextUser = "";
-        var ChangeToGChairman = "";
-        var CocodeJ10 = "J10";
-        var CocodeJ17 = "J17";
-        //var ChangeToGChairman = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode,formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyEmpNo,masterChairman,groupChairman);
-        var signUsers = new List<string>
+        var chairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman");
+        var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //母公司董事長
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+        var appendUserId = chairman;
+        var currentUser = formData.APP_EFORM_COMMON.XUser;
+        var signUsers = new List<string> { };
+
+        if (formData.FRM049.NewCocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
         {
-            _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO"),
-            _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman"),
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"),
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
-        };
-        if(!string.IsNullOrEmpty(ChangeToGChairman) && !signUsers.Any(x => ChangeToGChairman.Contains(x)))
-        {
-            signUsers.Add(ChangeToGChairman);
+            appendUserId = formData.FRM049.IsReportToChairman == true ? groupChairman : string.Empty;
         }
-        
-        if(formData.APP_EFORM_COMMON.Cocode.Equals(CocodeJ10) || formData.APP_EFORM_COMMON.Cocode.Equals(CocodeJ10))
+        if(!formData.FRM049.OutDeptno.Equals(formData.FRM049.NewDeptno))
         {
-            if(nextUser== _procSrv.GetBPRoleUser(CocodeJ10, "Chairman"))
+            var outCeo = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO");
+            var outChairman = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman");
+
+            List<string> stationBSigners = GetAllUsersInStationB(formData).Split(';').ToList();
+            List<string> stationCSigners = GetAllUsersInStationC(formData).Split(';').ToList();
+
+            if (stationBSigners.Contains(outCeo) && !stationCSigners.Contains(outCeo))
+            {
+                nextUser = outCeo;
+            }
+            else if (stationBSigners.Contains(outChairman) && !stationCSigners.Contains(outChairman))
+            {
+                nextUser = outChairman;
+            }
+
+            if (nextUser.Equals(groupChairman))
             {
                 nextUser = string.Empty;
             }
         }
-        if(formData.APP_EFORM_COMMON.Cocode.Equals(CocodeJ17) && nextUser == _procSrv.GetBPRoleUser(CocodeJ17, "Chairman"))
+        if (string.IsNullOrEmpty(nextUser))
         {
-            nextUser = _procSrv.GetBPRoleUser(CocodeJ17, "GroupChairman");
-        }
-        if (!(formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J15") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("H") || formData.APP_EFORM_COMMON.Cocode.Equals("H01")|| formData.APP_EFORM_COMMON.Cocode.Equals("P")))
-        {
-            nextUser = _procSrv.GetBPRoleUser("A", "Chairman");
+            if (!string.IsNullOrEmpty(formData.FRM049.NewCocode) && !string.IsNullOrEmpty(formData.FRM049.NewDeptno) && !string.IsNullOrEmpty(formData.FRM049.NewLeaderEmpno))
+                SetCustomizedApproval(formData.FRM049.NewCocode, formData.FRM049.NewLeaderEmpno, FORM_ID);
+            nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.FRM049.NewCocode, "supers-1", formData.FRM049.NewLeaderEmpno, loginUser.UserID, appendUserId);
+            nextUser = _procSrv.ChangeToGChairman(formData.FRM049.NewCocode, formData.APP_EFORM_COMMON.ApplyEmpNo, loginUser.UserID, nextUser, masterChairman, groupChairman);
         }
 
-        if(!string.IsNullOrEmpty(nextUser) && !signUsers.Any(x => nextUser.Contains(x)))
+        if (formData.FRM049.IsReportToChairman == true)
+        {
+            if (string.IsNullOrEmpty(nextUser))
+            {
+                if (currentUser.Equals(chairman) && !chairman.Equals(masterChairman) && !chairman.Equals(groupChairman))
+                {
+                    if (formData.FRM049.NewCocode.Equals("J07") || formData.FRM049.NewCocode.Equals("J10") || formData.FRM049.NewCocode.Equals("J15") || formData.FRM049.NewCocode.Equals("J17") || formData.FRM049.NewCocode.Equals("H") || formData.FRM049.NewCocode.Equals("H01") || formData.FRM049.NewCocode.Equals("P"))
+                    {
+                        nextUser = groupChairman;
+                    }
+                    else
+                    {
+                        nextUser = masterChairman;
+                    }
+                }
+                else if (currentUser.Equals(masterChairman) && !masterChairman.Equals(groupChairman))
+                {
+                    nextUser = groupChairman;
+                }
+            }
+            else
+            {
+                if (formData.FRM049.NewCocode.Equals("J17") && nextUser.Equals(chairman))
+                {
+                    nextUser = groupChairman;
+                }
+            }
+        }
+        else
+        {
+            if (formData.FRM049.NewCocode.Equals("J17") && nextUser.Equals(chairman))
+            {
+                nextUser = string.Empty;
+            }
+        }
+
+        if (!string.IsNullOrEmpty(nextUser) && !signUsers.Any(x => nextUser.Contains(x)))
         {
             signUsers.Add(nextUser);
         }
 
         var nextUsers = string.Join(";", signUsers.Distinct().Where(x => !formData.FRM049.ChangeEmpno.Equals(x)));
+
         if (string.IsNullOrEmpty(nextUsers))
         {
             return string.Empty;
@@ -226,6 +277,18 @@ public class FRM049Service
         bpStation = Station;
         return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1");
     }
+
+    /// <summary>
+    /// 設定表單是否有客制流程(若未指定部門條件, 則採預設)
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="userId"></param>
+    /// <param name="formId"></param>
+    public void SetCustomizedApproval(string cocode, string userId, string formId)
+    {
+        BPCustomizedApproval customizedAproval = new BPCustomizedApproval();
+        customizedAproval = _procSrv.GetBPCustomizedApproval(cocode, userId, formId);
+    }    
 
     #region UI Data
     /// <summary>
