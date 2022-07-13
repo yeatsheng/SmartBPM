@@ -8,7 +8,7 @@
     </div>
     <div class="col-10 ContentB BrText">
         <div class="row w-100" id="divCoSign">
-            <div class="col-11">
+            <div class="col-10">
                 <!--控件對應-->
                 <cc1:MultiAutoComplete ID="macCoSign" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee"
                     runat="server" Height="60px" TextMode="MultiLine" Style="word-break: break-all"
@@ -20,7 +20,7 @@
                     </Columns>
                 </cc1:MultiAutoComplete>
             </div>
-            <div class="col-1 ContentB">
+            <div class="col-2 ContentB">
                 <!-- Button trigger modal -->
                 <button class="btn btn-secondary" id="btnShowModal" runat="server" type="button" data-bs-toggle="modal" data-bs-target="#coSignModal" onclick="chooseCosign();">選擇</button>
             </div>
