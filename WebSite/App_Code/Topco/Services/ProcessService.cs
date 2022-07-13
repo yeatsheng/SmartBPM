@@ -171,13 +171,136 @@ public class ProcessService
     #endregion
 
     #region 階層主管
-    public string GetFoodChainNextUser(string formid, string cocode, string bpChainId, string initialUserId, string currentUserId, string appendUserId = "", BPCustomizedApproval custApproval = null)
+    /// <summary>
+    /// 取得當前狀態的下一位簽核人員
+    /// </summary>
+    /// <param name="formid"></param>
+    /// <param name="cocode"></param>
+    /// <param name="bpChainId"></param>
+    /// <param name="initialUserId"></param>
+    /// <param name="currentUserId"></param>
+    /// <param name="appendUserId"></param>
+    /// <returns></returns>
+    public string GetFoodChainNextUser(string formid, string cocode, string bpChainId, string initialUserId, string currentUserId, string appendUserId = "")
+    {
+        var users = GetFoodChainAllUsers(formid, cocode, bpChainId, initialUserId, appendUserId);
+        return GetNextUserId(users, initialUserId, currentUserId);
+    }
+    /// <summary>
+    /// 取得該申請人簽核流程資料
+    /// </summary>
+    /// <param name="formid"></param>
+    /// <param name="cocode"></param>
+    /// <param name="bpChainId"></param>
+    /// <param name="initialUserId"></param>
+    /// <param name="appendUserId"></param>
+    /// <returns></returns>
+    public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialUserId, string appendUserId = "")
+    {
+        var users = GetFoodChainPureAllUsers(formid, cocode, bpChainId, initialUserId, appendUserId);
+        var result = users.Select(x => x).ToList();
+
+        foreach (var user in users)
+        {
+            var custApproval = GetBPCustomizedApproval(cocode, user, formid);
+            if (custApproval == null) continue;
+
+            #region 插入人員處理
+            // >> 插入人員之簽核完畢後要走正常流程
+            var insetAfterUser = Convert.ToString(custApproval.InsetAfterUser ?? "").Trim();
+            var insetUsers = Convert.ToString(custApproval.InsetUsers ?? "").Trim();
+            if (!string.IsNullOrEmpty(insetAfterUser) && !string.IsNullOrEmpty(insetUsers))
+            {
+                var insertIndex = result.IndexOf(insetAfterUser) + 1;
+                result.InsertRange(insertIndex, insetUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+            }
+            #endregion
+
+            #region 附加人員處理
+            // >> 附加人員之簽核完畢後要走正常流程, 有問題!
+            // AppendUsers可能不在原本簽核路徑當中.
+            var appendPreUser = Convert.ToString(custApproval.AppendPreUser ?? "").Trim();
+            var appendUsers = Convert.ToString(custApproval.AppendUsers ?? "").Trim();
+            if (!string.IsNullOrEmpty(appendPreUser) && !string.IsNullOrEmpty(appendUsers))
+            {
+                var appendIndex = result.IndexOf(appendPreUser);
+                result.InsertRange(appendIndex, appendUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+            }
+            #endregion
+
+            #region 排除人員處理
+            var excludeUsers = Convert.ToString(custApproval.ExcludeUsers ?? "").Trim();
+            if (!string.IsNullOrEmpty(excludeUsers))
+            {
+                var exUsers = excludeUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
+                foreach (var exUser in exUsers)
+                {
+                    result.Remove(exUser);
+                }
+            }
+            #endregion
+
+        }
+
+        if (result.FirstOrDefault() == initialUserId) result.RemoveAt(0);
+        
+        return string.Join(";", result);
+    }
+    /// <summary>
+    /// 單純只抓出正常或客製的簽核流程資料(無客製流程人員增減設定處理)
+    /// </summary>
+    /// <param name="formid"></param>
+    /// <param name="cocode"></param>
+    /// <param name="bpChainId"></param>
+    /// <param name="initialUserId"></param>
+    /// <param name="appendUserId"></param>
+    /// <returns></returns>
+    private List<string> GetFoodChainPureAllUsers(string formid, string cocode, string bpChainId, string initialUserId, string appendUserId = "")
+    {
+        var currentUserId = initialUserId;
+        var custApproval = GetBPCustomizedApproval(cocode, currentUserId, formid);
+
+        if (custApproval != null && !string.IsNullOrEmpty(custApproval.CustomizedApprovalPath))
+        {
+            return custApproval.CustomizedApprovalPath.Split(';').Where(uid => !string.IsNullOrEmpty(uid)).ToList();
+        }
+
+        var users = new List<string>();
+        var nextUser = string.Empty;
+        var counter = 1;
+        var maxCount = 20;
+
+        do
+        {
+            currentUserId = nextUser = GetFoodChainPureNextUser(formid, cocode, bpChainId, initialUserId, currentUserId, appendUserId);
+
+            if (!string.IsNullOrEmpty(nextUser)) users.Add(nextUser);
+
+            counter++;
+
+        } while (!string.IsNullOrEmpty(nextUser) && counter < maxCount);
+
+        if (string.IsNullOrEmpty(appendUserId)) return users;
+
+        if (users.Any(x => x == appendUserId)) users.Remove(appendUserId);
+
+        users.Add(appendUserId);
+
+        return users;
+    }
+    /// <summary>
+    /// 單純只抓出正常簽核的流程資料
+    /// </summary>
+    /// <param name="formid"></param>
+    /// <param name="cocode"></param>
+    /// <param name="bpChainId"></param>
+    /// <param name="initialUserId"></param>
+    /// <param name="currentUserId"></param>
+    /// <param name="appendUserId"></param>
+    /// <returns></returns>
+    private string GetFoodChainPureNextUser(string formid, string cocode, string bpChainId, string initialUserId, string currentUserId, string appendUserId = "")
     {
         var returnValue = string.Empty;
-
-        //客製流程處理
-        custApproval = custApproval ?? GetBPCustomizedApproval(cocode, currentUserId, formid);
-        if (custApproval != null) return GetNextUserInCustomizedPath(formid, bpChainId, initialUserId, custApproval, currentUserId, appendUserId);
 
         //依據公司別與發起人取得FoodChain
         var foodchnList = GetFoodChain(cocode, initialUserId);
@@ -449,51 +572,17 @@ public class ProcessService
                 #endregion
         }
 
-        var tempUser = GetNextUserInCustomizedPath(formid, bpChainId, initialUserId, custApproval, currentUserId, nextUser: returnValue);
-
-        if (!HaveGroupChain && !currentUserId.Equals(groupChairman) && !currentUserId.Equals(masterChairman)) //20210304 by barbara: 人事架構無集董,才檢核是否須跑指定加簽人員(AppendUser)
-        {
-            // 延伸簽核人員處理(ex.正常主管簽核流程跑完一定要跑董事長)
-            // 正常主管簽核跑完後, 接著由延伸簽核人員簽核.
-            // IsUserNotInFoodChain(foodchnList, appendUserId): 延伸人員若已包含於主管簽核結點就不用再簽核.
-            if (tempUser == "" && IsUserNotInFoodChain(foodchnList, currentUserId, appendUserId, custApproval) && appendUserId != "" && currentUserId != appendUserId)
-            {
-                tempUser = appendUserId;
-            }
-        }
-
-        //// 特殊處理 遇到 user 員工編號有 ?0000 開頭就替換成 0
-        returnValue = _sharedSrv.ToCorrectUserId(tempUser);
+        returnValue = _sharedSrv.ToCorrectUserId(returnValue);
 
         // 加入判斷,當初"傳入" 的目前使用者等於下一個使用者時。
         // 就再往下取一個使用者
         if (returnValue == currentUserId)
         {
-            returnValue = GetFoodChainNextUser(formid, cocode, bpChainId, initialUserId, tempUser);
+            returnValue = GetFoodChainPureNextUser(formid, cocode, bpChainId, initialUserId, returnValue);
         }
 
         return returnValue;
 
-    }
-
-    public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialUserId, string appendUserId = "", BPCustomizedApproval custApproval = null)
-    {
-        var users = new List<string>();
-        var currentUserId = initialUserId;
-        var nextUser = string.Empty;
-        var counter = 1;
-        var maxCount = 20;
-
-        do
-        {
-            currentUserId = nextUser = GetFoodChainNextUser(formid, cocode, bpChainId, initialUserId, currentUserId, appendUserId, custApproval);
-
-            if (!string.IsNullOrEmpty(nextUser)) users.Add(nextUser);
-
-            counter++;
-        } while (!string.IsNullOrEmpty(nextUser) && counter < maxCount);
-
-        return string.Join(";", users);
     }
     #endregion
 
@@ -590,88 +679,37 @@ public class ProcessService
 
         return result;
     }
-    public string GetNextUserInCustomizedPath(string formid, string bpChainId, string initialUserId, BPCustomizedApproval custApproval, string currentUserId, string appendUserId = "", string nextUser = "")
-    {
-        if (custApproval == null) return nextUser;
-
-        #region Get nextUser from ApprovalPath            
-        if (string.IsNullOrEmpty(nextUser))
-        {
-            nextUser = GetCustomizedPathNextUser(custApproval.CustomizedApprovalPath, currentUserId);
-
-            if (nextUser == "" && appendUserId != "" && currentUserId != appendUserId)
-            {
-                // 正常簽核跑完後, 接著由延伸簽核人員簽核.
-                nextUser = appendUserId;
-            }
-        }
-        #endregion
-
-        if (string.IsNullOrEmpty(nextUser) && IsUserNotInFoodChain(null, currentUserId, appendUserId)) return string.Empty;
-
-        var returnValue = nextUser;
-
-        #region 1.插入人員處理
-        // >> 插入人員之簽核完畢後要走正常流程
-        if (!string.IsNullOrEmpty(custApproval.InsetAfterUser.Trim()) && !string.IsNullOrEmpty(custApproval.InsetUsers.Trim()))
-        {
-            if (nextUser == custApproval.InsetAfterUser.Trim())
-            {
-                nextUser = custApproval.InsetUsers.Trim();
-            }
-            else if (currentUserId == custApproval.InsetUsers.Trim())
-            {
-                nextUser = custApproval.InsetAfterUser.Trim();
-            }
-        }
-        #endregion
-
-        #region 2.排除人員處理
-        if (!string.IsNullOrEmpty(custApproval.ExcludeUsers.Trim()) && custApproval.ExcludeUsers.Contains(nextUser))
-        {
-            // 排除人員(ex: "01110;00003")當中包含了目前NextUser取得的人.
-            // 則再以GetFoodChainNextUser取下一個.
-            returnValue = GetFoodChainNextUser(formid, bpChainId, custApproval.CoCode, initialUserId, nextUser, custApproval: custApproval);
-        }
-        #endregion
-
-        #region 3.附加人員處理
-        // >> 附加人員之簽核完畢後要走正常流程, 有問題!
-        // AppendUsers可能不在原本簽核路徑當中.
-        var isUserNotInFoodChain = IsUserNotInFoodChain(null, currentUserId, custApproval.AppendUsers.ToString());
-
-        if (!string.IsNullOrEmpty(custApproval.AppendPreUser.Trim()) && !string.IsNullOrEmpty(custApproval.AppendUsers.Trim())
-                && isUserNotInFoodChain && !custApproval.AppendUsers.Contains(currentUserId))
-        {
-            if (currentUserId == custApproval.AppendPreUser.Trim())
-            {
-                returnValue = custApproval.AppendUsers;
-            }
-            else if (currentUserId == custApproval.AppendUsers.Trim())
-            {
-                returnValue = GetFoodChainNextUser(formid, bpChainId, custApproval.CoCode, initialUserId, custApproval.AppendPreUser.Trim(), custApproval: custApproval);
-            }
-        }
-        #endregion
-
-        return returnValue;
-    }
     /// <summary>
-    /// 由客製流程簽核路徑取得下一個簽核人員.
+    /// 依照人員資料順序取得下一位簽核人員
     /// </summary>
-    /// <param name="consignUsers">客製流程簽核路徑(ex. 01110;01005)</param>
-    /// <param name="currentUserId">目前簽核人員</param>
-    /// <returns>下一個簽核人員</returns>
-    public string GetCustomizedPathNextUser(string consignUsers, string currentUserId)
+    /// <param name="users">人員資料(分號隔開)</param>
+    /// <param name="applyUserId">申請人</param>
+    /// <param name="currentUserId">當前簽核人員</param>
+    /// <returns></returns>
+    public static string GetNextUserId(string users, string applyUserId, string currentUserId)
     {
-        //參數: 傳入的_userIdString參數必須以;做為分隔號將UserID分隔開, Method將傳回UserID的矩陣.
-        if (string.IsNullOrEmpty(currentUserId)) return string.Empty;
-        if (string.IsNullOrEmpty(consignUsers)) return string.Empty;
+        if (string.IsNullOrEmpty(users)) return string.Empty;
 
-        var returnValue = string.Empty;
-        var userIds = consignUsers.Split(';');
+        var userList = users.Split(';');
 
-        return userIds.SkipWhile(x => x != currentUserId).Skip(1).FirstOrDefault();
+        if (applyUserId == currentUserId) return userList[0];
+
+        var isNext = false;
+        foreach (var user in userList)
+        {
+            if (user == currentUserId)
+            {
+                isNext = true;
+                continue;
+            }
+
+            if (isNext)
+            {
+                return user;
+            }
+        }
+
+        return string.Empty;
     }
     public bool IsUserNotInFoodChain(List<BPFoodChain> foodChnList, string currentUserId, string appendUserId)
     {
