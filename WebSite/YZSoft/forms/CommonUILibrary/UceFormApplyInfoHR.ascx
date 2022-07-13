@@ -7,9 +7,9 @@
     </div>
     <div class="col-4 ContentA">
         <aspxform:XLabel ID="lblApplyEmpName" runat="server"></aspxform:XLabel>
-        <asp:Label ID="lblApplyEmpNo_Left" runat="server">(</asp:Label>
+        <aspxform:XLabel ID="lblApplyEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
         <aspxform:XLabel ID="lblApplyEmpNo" runat="server"></aspxform:XLabel>
-        <asp:Label ID="lblApplyEmpNo_Right" runat="server">)</asp:Label>
+        <aspxform:XLabel ID="lblApplyEmpNo_Right" runat="server" Text=")"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidApplyEmpNo" runat="server" HiddenInput="true" Visible="false"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
@@ -31,7 +31,7 @@
         <%=PageLangs.Get("EForm_ApplyInfo_ApplyDate", "申請日期")%>
     </div>
     <div class="col-4 ContentA">
-        <asp:Label ID="lblApplyDate" runat="server"></asp:Label>
+        <aspxform:XLabel ID="lblApplyDate" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidApplyDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
 </div>
@@ -40,7 +40,7 @@
         <%=PageLangs.Get("EForm_ApplyInfo_HireDate", "到職日期")%>
     </div>
     <div class="col-4 ContentA">
-        <asp:Label ID="lblHireDate" runat="server"></asp:Label>
+        <aspxform:XLabel ID="lblHireDate" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
@@ -52,23 +52,23 @@
 </div>
 <div class="row TBborder" id="trEmpInfo4" runat="server">
     <div class="col-2 Title bg-gray">
-        <asp:Label ID="lblGrpHireDate_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpHireDate", "集團到職日")%></asp:Label>
+        <aspxform:XLabel ID="lblGrpHireDate_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpHireDate", "集團到職日")%></aspxform:XLabel>
     </div>
     <div class="col-4 ContentA">
-        <asp:Label ID="lblGHireDate" runat="server"></asp:Label>
+        <aspxform:XLabel ID="lblGHireDate" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidGHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
-        <asp:Label ID="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></asp:Label>
+        <aspxform:XLabel ID="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></aspxform:XLabel>
     </div>
     <div class="col-4 ContentA">
         <aspxform:XLabel ID="lblWorkYears" runat="server"></aspxform:XLabel>
-        <asp:Label ID="lblYears" runat="server">
+        <aspxform:XLabel ID="lblYears" runat="server">
             <%=PageLangs.Get("EForm_ApplyInfo_Year", "年")%>
-        </asp:Label>
-        <asp:Label ID="lblGrpWorkYearsRemark" runat="server" ForeColor="Maroon">
+        </aspxform:XLabel>
+        <aspxform:XLabel ID="lblGrpWorkYearsRemark" runat="server" ForeColor="Maroon">
             <%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYearsRemark", "(不含留職停薪期間)")%>
-        </asp:Label>
+        </aspxform:XLabel>
     </div>
 </div>
 <div class="row TBborder" id="trEmpInfo2" runat="server">
@@ -80,10 +80,10 @@
         <aspxform:XTextBox ID="hidEStatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
-        <asp:Label ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></asp:Label>
+        <aspxform:XLabel ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></aspxform:XLabel>
     </div>
     <div class="col-4 ContentA">
-        <asp:Label ID="lblDclass" runat="server"></asp:Label>
+        <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
 </div>
