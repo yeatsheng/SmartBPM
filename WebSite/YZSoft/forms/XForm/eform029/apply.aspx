@@ -149,7 +149,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
-                        <div class="col-10 ContentA BrText">
+                        <div class="col-10 ContentB BrText">
                             <input class="form-control w-50 BPMelementA" id="txtUserNo" />
                         </div>
                     </div>
@@ -227,7 +227,7 @@
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <div class="col-10 ContentB">
+                            <div class="col-10 tr-box">
                                 <div class="DateElement">
                                     <span class="datepicker-toggle">
                                         <span class="datepicker-toggle-button"></span>
@@ -275,7 +275,8 @@
                                 <button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addUsager();"><%= PageLangs.Get("Add1", "新增") %></button>
                             </div>
                             <p class="TableText font-red"><%=PageLangs.Get("EForm029_EmpRemark", "可直接輸入員工編號或中英文姓名，並選擇使用人員")%></p>
-                            <div class="col-10 ContentB">
+                            <BR />
+                            <div>
                                 <table id="usagerTable" class="table table-bordered">
                                     <thead>
                                         <tr>
