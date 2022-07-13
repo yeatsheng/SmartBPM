@@ -260,61 +260,6 @@ public class eForm029 : YZServiceHandler
         return content;
     }
 
-    ///// <summary>
-    ///// 取得使用人員名單的資訊
-    ///// </summary>
-    ///// <param name="context"></param>
-    ///// <returns>使用人員名單的資訊</returns>
-    //public object GetSetupUsagersData(HttpContext context)
-    //{
-    //    var coCode = context.Request.QueryString["coCode"];
-    //    var setupUsagers = context.Request.QueryString["setupUsagers"];
-
-    //    //var dataTable = _frmSrv.GetUsagerData(coCode, empNos);
-    //    //List<UsagersInfo> usagersInfos = new List<UsagersInfo>();
-    //    //foreach (DataRow row in dataTable.Rows)
-    //    //{
-    //    //    usagersInfos.Add(new UsagersInfo()
-    //    //    {
-    //    //        EmpName = row["empnamec"].ToString(),
-    //    //        EmpNo = row["empno"].ToString()
-    //    //    });
-    //    //}
-
-    //    return new UsagersDataResult
-    //    {
-    //        success = true
-    //    };
-    //}
-
-    ///// <summary>
-    ///// 取得使用人員名單的資訊
-    ///// </summary>
-    ///// <param name="context"></param>
-    ///// <returns>使用人員名單的資訊</returns>
-    //public object GetUsagersData(HttpContext context)
-    //{
-    //    var coCode = context.Request.QueryString["coCode"];
-    //    var empNos = context.Request.QueryString["empList"];
-
-    //    var dataTable = _frmSrv.GetUsagerData(coCode, empNos);
-    //    List<UsagersInfo> usagersInfos = new List<UsagersInfo>();
-    //    foreach (DataRow row in dataTable.Rows)
-    //    {
-    //        usagersInfos.Add(new UsagersInfo()
-    //        {
-    //            EmpName = row["empnamec"].ToString(),
-    //            EmpNo = row["empno"].ToString()
-    //        });
-    //    }
-
-    //    return new UsagersDataResult
-    //    {
-    //        success = true,
-    //        usagersinfos = usagersInfos
-    //    };
-    //}
-
     public object LoadApplyTypeContent(HttpContext context)
     {
         var formData = GetFormData<Form029Data>();
@@ -363,11 +308,11 @@ public class eForm029 : YZServiceHandler
 
             foreach (ApplyTypeContent applyTypeContent in data)
             {
-                content += "<div class='row'>";
+                content += "<div class='row TBborder'>";
                 var lasTagName = string.Empty;
                 foreach (ApplyTypeContentCell cell in applyTypeContent.Cell)
                 {
-                    string outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2B" : "col-10";
+                    string outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : "col-10 ContentB";
                     string outSideHtml = "<div class='{0}' {1}>";
 
                     for (int i = 0; i < cell.Control.Count; i++)
@@ -391,7 +336,7 @@ public class eForm029 : YZServiceHandler
                                     content += string.Format(outSideHtml, outSideCssClass, tabTimeStyleCss);
                                     if (applyTypeContent.IsRequired())
                                     {
-                                        content += "<span class='txt_red'>*</span>";
+                                        content += "<span class='TableText font-red'>*</span>";
                                     }
                                     content += PageLangs.Get(control.TitleKey, control.Text);
                                 }
@@ -421,12 +366,9 @@ public class eForm029 : YZServiceHandler
                                     }
                                 }
 
-                                outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2B" : hasTip ? "col-10 col10-boxA" : "col-10";
+                                outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : hasTip ? "col-10 ContentB BrText" : "col-10 ContentB";
                                 content += string.Format(outSideHtml, outSideCssClass, string.Empty);
-                                if (hasTip)
-                                {
-                                    content += "<div class='col10-box200'>";
-                                }
+
                                 bool isTextArea = control.Rows > 1;
                                 if (isTextArea)
                                 {
@@ -441,8 +383,7 @@ public class eForm029 : YZServiceHandler
 
                                 if (hasTip)
                                 {
-                                    content += "</div>";
-                                    content += string.Format("<p class='p4-text' {0}>{1}</p>", tabTimeStyleCss, PageLangs.Get(control.TitleKey, control.Tip));
+                                    content += string.Format("<p class='TableText font-red' {0}>{1}</p>", tabTimeStyleCss, PageLangs.Get(control.TitleKey, control.Tip));
                                 }
                                 content += "</div>";
                                 break;
@@ -458,8 +399,13 @@ public class eForm029 : YZServiceHandler
                                 }
 
                                 content += string.Format(outSideHtml, outSideCssClass, string.Empty);
-                                content += string.Format("<input type='date' id='{0}' name='{0}' value='{1}' {2} {3} />",
+                                content += "<div class='DateElement'>";
+                                content += "<span class='datepicker-toggle'>";
+                                content += "<span class='datepicker-toggle-button'></span>";
+                                content += string.Format("<input class='datepicker-input' type='date' id='{0}' name='{0}' value='{1}' {2} {3} />",
                                     control.KeyName, value, tabTimeStyleCss, disabledAttr);
+                                content += "</span>";
+                                content += "</div>";
                                 content += "</div>";
                                 break;
                             case "CheckBox":
@@ -490,7 +436,7 @@ public class eForm029 : YZServiceHandler
 
                                 if (!lasTagName.Equals(control.TagName))
                                 {
-                                    outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2B" : isRow ? "col-10 col10-boxA" : "col-10";
+                                    outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : isRow ? "col-10 ContentB BrText" : "col-10 ContentB";
                                     content += string.Format(outSideHtml, outSideCssClass, string.Empty);
                                 }
 
@@ -503,7 +449,7 @@ public class eForm029 : YZServiceHandler
                                     }
                                 }
 
-                                content += "<div>";
+                                content += "<div class='col-12 tr-box'>";
                                 for (int j = 0; j < control.ListItem.Count; j++)
                                 {
                                     ApplyTypeContentListItem listItem = control.ListItem[j];
@@ -516,10 +462,12 @@ public class eForm029 : YZServiceHandler
                                         }
                                     }
 
-                                    content += string.Format("<input type='radio' name='{0}' value='{1}' {2} {3} {4}>{5}</input>",
+                                    content += "<div class='form-check form-check-inline'>";
+                                    content += string.Format("<input class='form-check-input' type='radio' name='{0}' value='{1}' {2} {3} {4}>{5}</input>",
                                         control.KeyName, listItem.OptionValue, j == 0 ? tabTimeStyleCss : string.Format("style='margin-left: 9px;'"),
                                         disabledAttr, listItem.OptionValue.Equals(value) ? "checked" : string.Empty,
                                         PageLangs.Get(listItem.TitleKey, listItem.OptionName));
+                                    content += "</div>";
                                 }
                                 content += "</div>";
 
@@ -563,13 +511,13 @@ public class eForm029 : YZServiceHandler
                     }
                 }
                 //移除空的資料列
-                if (!content.EndsWith("<div class='row'>"))
+                if (!content.EndsWith("<div class='row TBborder'>"))
                 {
                     content += "</div>";
                 }
                 else
                 {
-                    content = content.Remove(content.Length - 17);
+                    content = content.Remove(content.Length - 26);
                 }
             }
 

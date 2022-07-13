@@ -102,7 +102,7 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <br />
 
-                     <div class="row TBborder justify-content-end">
+                    <div class="row TBborder justify-content-end">
                         <div class="col-4 ContentB">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked>
@@ -123,7 +123,7 @@
                             <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <asp:DropDownList ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
+                            <asp:DropDownList CssClass="form-select" ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
                                 onchange="changeSystemId();">
                             </asp:DropDownList>
                             <p class="TableText font-red" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
@@ -136,7 +136,7 @@
                             <%=PageLangs.Get("EForm029_ApplyType", "申請類別")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <asp:DropDownList ID="ddlApplyType" runat="server" DataTextField="ApplyTypeName" DataValueField="ApplyType"
+                            <asp:DropDownList CssClass="form-select" ID="ddlApplyType" runat="server" DataTextField="ApplyTypeName" DataValueField="ApplyType"
                                 onchange="showApplyTypeContent();">
                             </asp:DropDownList>
                         </div>
@@ -150,7 +150,7 @@
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
                         <div class="col-10 ContentA BrText">
-                            <input class="w-25" id="txtUserNo" />
+                            <input class="form-control w-50 BPMelementA" id="txtUserNo" />
                         </div>
                     </div>
 
@@ -161,7 +161,7 @@
                         <div class="col-10 ContentB BrText">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked >
+                                    <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked>
                                     <label class="form-check-label" for="rbNeedless">不需要</label>
                                 </div>
                                 <div class="form-check form-check-inline">
@@ -227,10 +227,21 @@
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <div class="col-12 tr-box">
-                                <input type="date" id="cpExpStartDate" value="" defaultvalue="" onchange="expStartDateChanged();" />
+                            <div class="col-10 ContentB">
+                                <div class="DateElement">
+                                    <span class="datepicker-toggle">
+                                        <span class="datepicker-toggle-button"></span>
+                                        <input class="datepicker-input" type="date" id="cpExpStartDate" value="" defaultvalue="" 
+                                            onchange="expStartDateChanged();" />
+                                    </span>
+                                </div>
                                 <div class="symbol">&nbsp;~&nbsp;</div>
-                                <input type="date" id="cpExpEndDate" value="" defaultvalue="" />
+                                <div class="DateElement">
+                                    <span class="datepicker-toggle">
+                                        <span class="datepicker-toggle-button"></span>
+                                        <input class="datepicker-input" type="date" id="cpExpEndDate" value="" defaultvalue=""  />
+                                    </span>
+                                </div>
                                 &nbsp;
                                 <input type="button" name="btnThreeMonth" id="btnThreeMonth" runat="server" onclick="setExpDate(3);"
                                     value="三個月" />
@@ -261,7 +272,7 @@
                                     </Columns>
                                 </cc1:AutoComplete>
                                 &nbsp;
-                                <button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addUsager();" ><%= PageLangs.Get("Add1", "新增") %></button>
+                                <button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addUsager();"><%= PageLangs.Get("Add1", "新增") %></button>
                             </div>
                             <p class="TableText font-red"><%=PageLangs.Get("EForm029_EmpRemark", "可直接輸入員工編號或中英文姓名，並選擇使用人員")%></p>
                             <div class="col-10 ContentB">
@@ -282,8 +293,8 @@
 
                     <div class="not007" id="divReason">
                         <h2 class="SubTitle">請簡述申請/取消的內容及理由</h2>
-                        <h2 class="row TBborder"><span class="font-red">* 為必填欄位</span></h2>
-                        <textarea class="w-100" id="txtReason" Rows="5"></textarea>
+                        <h2 class="LeftTitle font-red">* 為必填欄位</h2>
+                        <textarea class="w-100" id="txtReason" rows="5"></textarea>
                     </div>
                     <br />
 
@@ -296,24 +307,24 @@
                     </div>
 
                     <div class="not007">
-                        <h2 class="p2-text"><%=PageLangs.Get("EForm029_Remark_1", "注意事項：")%>
+                        <h2 class="SubTitle"><%=PageLangs.Get("EForm029_Remark_1", "注意事項：")%>
                         </h2>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_2", "1.申請/取消本表項目時，需簡述理由。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_3", "2.應用系統使用者密碼會由權限管理者提供。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_4", "3.核決權限：所屬部門-部門主管；所屬事業處-事業處主管；跨事業處/群-另會簽相關事業處主管及總經理；財會系統(申請者非財會處人員)-執行長。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_5", "4.權限管理者應依據核准內容，並參酌使用者實際工作需求，審慎開立相關程式之使用權限。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_6", "5.因職務內容調整者，請重新填表申請，各權限管理者應先刪除原使用者代號後，再重新設定，以避免重複權限。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_7", "6.本表屬極機密文件，內容不得洩漏。")%>
                         </p>
                     </div>

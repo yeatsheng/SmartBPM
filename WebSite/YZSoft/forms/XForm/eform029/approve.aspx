@@ -123,18 +123,24 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
 
-                    <div class="row TBborder justify-content-end">
+                    <div class="row TBborder justify-content-start">
                         <div class="col-4 ContentB">
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked disabled>
-                                <label class="form-check-label" for="rbApply">申請</label>
+                            <div class="col"></div>
+                            <div class="col">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked disabled>
+                                    <label class="form-check-label" for="rbApply">申請</label>
+                                </div>
                             </div>
                         </div>
                         <div class="col-4 ContentB">
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1" disabled>
-                                <label class="form-check-label" for="rbCancel">取消</label>
+                            <div class="col">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1" disabled>
+                                    <label class="form-check-label" for="rbCancel">取消</label>
+                                </div>
                             </div>
+                            <div class="col"></div>
                         </div>
                     </div>
 
@@ -237,7 +243,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
-                        <div class="col-10 ContentA BrText">
+                        <div class="col-10 ContentB BrText">
                             <div class="col-12 tr-box">
                                 <label id="lblExpStartDate"></label>
                                 <div class="symbol">&nbsp;~&nbsp;</div>
@@ -329,21 +335,20 @@
                         <div class="col-5 ContentB BrText LineR">
                             <div class="w100-btn">
                                 <cc1:AutoComplete ID="acEmp" runat="server" TextField="empnamec" ValueField="empno"
-                                                    SearchField="empno,empnamec,empnamee" Height="25px"
-                                                    OnClientSelectedValueChanged="function(){$('#btnSetupUsagerAdd').focus();}">
-                                                    <Columns>
-                                                        <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="80px" />
-                                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="80px" />
-                                                        <cc1:AutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="80px" />
-                                                    </Columns>
-                                                </cc1:AutoComplete>
+                                    SearchField="empno,empnamec,empnamee" Height="25px"
+                                    OnClientSelectedValueChanged="function(){$('#btnSetupUsagerAdd').focus();}">
+                                    <Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="80px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="80px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="80px" />
+                                    </Columns>
+                                </cc1:AutoComplete>
 
                                 <!-- Button trigger modal -->
                                 <button class="btn btn-secondary" type="button" id="btnSetupUsagerAdd" runat="server" onclick="addSetupUsager();"><%= PageLangs.Get("Add1", "新增")%></button>
                             </div>
                             <p class="TableText font-red">
                                 <%=PageLangs.Get("EForm029_ManySystem", "注意:申請多個系統須分別填寫。")%>
-                           
                             </p>
                         </div>
                         <div class="col-1 ContentA">
@@ -362,27 +367,29 @@
                     </div>
 
                     <div class="not007">
-                        <h2 class="p2-text"><%=PageLangs.Get("EForm029_Remark_1", "注意事項：")%>
+                        <h2 class="SubTitle"><%=PageLangs.Get("EForm029_Remark_1", "注意事項：")%>
                         </h2>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_2", "1.申請/取消本表項目時，需簡述理由。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_3", "2.應用系統使用者密碼會由權限管理者提供。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_4", "3.核決權限：所屬部門-部門主管；所屬事業處-事業處主管；跨事業處/群-另會簽相關事業處主管及總經理；財會系統(申請者非財會處人員)-執行長。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_5", "4.權限管理者應依據核准內容，並參酌使用者實際工作需求，審慎開立相關程式之使用權限。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_6", "5.因職務內容調整者，請重新填表申請，各權限管理者應先刪除原使用者代號後，再重新設定，以避免重複權限。")%>
                         </p>
-                        <p class="p4-text">
+                        <p class="ListText font-red">
                             <%=PageLangs.Get("EForm029_Remark_7", "6.本表屬極機密文件，內容不得洩漏。")%>
                         </p>
                     </div>
+
+                    <br />
 
                     <uc3:uceFormComment ID="uceFormComment" runat="server" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
