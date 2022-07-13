@@ -233,10 +233,9 @@ body {
 }
 
     .bpm-form .SubTitle::before {
-        content: "\e472";
         font-family: "Font Awesome 5 Free";
         font-weight: 900;
-        content: "\f0c8";
+        content: "■";
         font-size: 14px;
         position: absolute;
         top: 40%;
@@ -351,26 +350,16 @@ body {
 
 .bpm-form .ContentA {
     padding: 10px;
-    text-align: center;
-    vertical-align: middle;
     /* margin: auto;*/
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
-    -ms-flex-line-pack: center;
-    align-content: center;
     -ms-flex-wrap: nowrap;
     flex-wrap: nowrap;
     -webkit-box-orient: horizontal;
     -webkit-box-direction: normal;
     -ms-flex-direction: row;
     flex-direction: row;
-    -webkit-box-pack: center;
-    -ms-flex-pack: center;
-    justify-content: center;
 }
 
 .bpm-form .ContentA1 {
@@ -815,7 +804,7 @@ body {
         }
 
             .bpm-form .steps-bar .step-item.wait > div i::before {
-                content: "";
+                content: "\f00c";
             }
 
         .bpm-form .steps-bar .step-item.success::before {
@@ -828,7 +817,7 @@ body {
         }
 
             .bpm-form .steps-bar .step-item.success > div i::before {
-                content: "";
+                content: "\f00c";
             }
 
         .bpm-form .steps-bar .step-item.Finish::before {
@@ -1303,6 +1292,26 @@ div#XDateTimePicker1, div#XTextBox1 {
 .DownText{padding: 3%;display: -webkit-box;display: -ms-flexbox; display: flex;}
 .TableText{text-align: left; margin:0 5px 0;}
 .ListText{text-align: left;text-indent: -13px;margin: 0 0 0 14px;}
+.AlignC{
+    text-align: center;vertical-align: middle;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-line-pack: center;
+}
+.AlignL{text-align: left;vertical-align: middle;
+    text-align: center;vertical-align: middle;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: left;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-line-pack: center;}
+.textarea_none{display: none;}
 .LineR{border-right: 1px solid #bbb;}
 .w-15{width: 15%!important;}
 .proxy{color: #000!important;z-index: 1!important;width: 100%!important;top: 40px!important; background: none!important;left: 20px!important;line-height: normal!important;}
