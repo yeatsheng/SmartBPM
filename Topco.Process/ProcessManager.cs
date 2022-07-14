@@ -180,9 +180,11 @@ namespace Topco.Process
         /// <param name="applyUserId"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public static bool HasNextUserId(object users, object applyUserId, object currentUserId)
+        public static bool HasNextUserId(object users, object applyUserId, object currentUserId, object taskid = null)
         {
-            var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId));
+            var tid = -1;
+            int.TryParse(Convert.ToString(taskid), out tid);
+            var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId), tid);
             return !string.IsNullOrEmpty(nextUser);
         }
         /// <summary>
@@ -192,11 +194,14 @@ namespace Topco.Process
         /// <param name="applyUserId">申請人</param>
         /// <param name="currentUserId">當前簽核人員</param>
         /// <param name="cocode">表單公司別</param>
+        /// <param name="taskid">Task Id</param>
         /// <returns></returns>
-        public static MemberCollection GetNextUserId(object users, object applyUserId, object currentUserId, object cocode)
+        public static MemberCollection GetNextUserId(object users, object applyUserId, object currentUserId, object cocode, object taskid = null)
         {
+            var tid = -1;
             var mc = new MemberCollection();
-            var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId));
+            int.TryParse(Convert.ToString(taskid), out tid);
+            var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId), tid);
 
             if (string.IsNullOrEmpty(nextUser)) return mc;
 

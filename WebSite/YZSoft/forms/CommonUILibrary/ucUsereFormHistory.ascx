@@ -8,7 +8,13 @@
         <%=PageLangs.Get("EForm_EFormHistory", "附加表單")%>  
     </div>
     <div class="col-10 ContentB BrText">
-        <cc1:AutoComplete ID="atcAttachForm" runat="server" ValueField="FormInstID" TextField="Folio"></cc1:AutoComplete>
+        <cc1:AutoComplete ID="atcAttachForm" runat="server" ValueField="FormInstID" TextField="Folio" OnClientSelectedValueChanged="UsereFormHistoryOnChange"></cc1:AutoComplete>
         <asp:HyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></asp:HyperLink>
     </div>
+    <aspxform:XTextBox ID="hidAttachFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
 </div>
+<script>
+    function UsereFormHistoryOnChange(a, b, c) {
+        debugger;
+    }
+</script>
