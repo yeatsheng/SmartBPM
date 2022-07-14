@@ -752,18 +752,28 @@ namespace Topco.Process
         /// <param name="applyUserId">申請人</param>
         /// <param name="currentUserId">當前簽核人員</param>
         /// <returns></returns>
-        public static string GetNextUserId(string users, string applyUserId, string currentUserId)
+        public static string GetNextUserId(string users, string applyUserId, string currentUserId, int taskid = -1)
         {
             if (string.IsNullOrEmpty(users)) return string.Empty;
 
+            var hasRecord = false;
             var userList = users.Split(';');
 
-            if (applyUserId == currentUserId) return userList[0];
+            if (taskid > 0)
+            {
+                var steps = BPMTask.GetAllUnFinishedSteps(taskid);
+                foreach (BPMProcStep step in steps)
+                {
+                    hasRecord = step.OwnerAccount == currentUserId;
+                }
+            }
+
+            if (applyUserId == currentUserId && !hasRecord) return userList[0];
 
             var isNext = false;
             foreach (var user in userList)
             {
-                if(user == currentUserId)
+                if (user == currentUserId)
                 {
                     isNext = true;
                     continue;

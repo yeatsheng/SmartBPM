@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Web;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
@@ -13,6 +14,8 @@ public class BaseUserControl : System.Web.UI.UserControl
     public readonly ITAMService _tamSrv;
     public readonly ICommonService _commSrv;
     public readonly IDbService _dbSrv;
+    public readonly IConfigService _config;
+    public readonly ILogService _logSrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
 
@@ -53,6 +56,8 @@ public class BaseUserControl : System.Web.UI.UserControl
         _tamSrv = new TAMService(context ?? Context);
         _dbSrv = new DbService();
         _commSrv = new CommonService();
+        _config = new ConfigService();
+        _logSrv = new LogService();
     }
 
     private void SetLoginUser()
