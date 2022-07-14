@@ -101,8 +101,12 @@ public class FRM049Service
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //母公司董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
         var appendUserId = chairman;
-        var currentUser = formData.APP_EFORM_COMMON.XUser;
+        var currentUser = loginUser.UserID;
         var signUsers = new List<string> { };
+        var outCeo = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO");
+        var outChairman = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman");
+        List<string> stationBSigners = GetAllUsersInStationB(formData).Split(';').ToList();
+        List<string> stationCSigners = GetAllUsersInStationC(formData).Split(';').ToList();
 
         if (formData.FRM049.NewCocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
         {
@@ -110,12 +114,6 @@ public class FRM049Service
         }
         if(!formData.FRM049.OutDeptno.Equals(formData.FRM049.NewDeptno))
         {
-            var outCeo = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO");
-            var outChairman = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman");
-
-            List<string> stationBSigners = GetAllUsersInStationB(formData).Split(';').ToList();
-            List<string> stationCSigners = GetAllUsersInStationC(formData).Split(';').ToList();
-
             if (stationBSigners.Contains(outCeo) && !stationCSigners.Contains(outCeo))
             {
                 nextUser = outCeo;
@@ -134,8 +132,12 @@ public class FRM049Service
         {
             if (!string.IsNullOrEmpty(formData.FRM049.NewCocode) && !string.IsNullOrEmpty(formData.FRM049.NewDeptno) && !string.IsNullOrEmpty(formData.FRM049.NewLeaderEmpno))
                 SetCustomizedApproval(formData.FRM049.NewCocode, formData.FRM049.NewLeaderEmpno, FORM_ID);
-            nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.FRM049.NewCocode, "supers-1", formData.FRM049.NewLeaderEmpno, loginUser.UserID, appendUserId);
-            nextUser = _procSrv.ChangeToGChairman(formData.FRM049.NewCocode, formData.APP_EFORM_COMMON.ApplyEmpNo, loginUser.UserID, nextUser, masterChairman, groupChairman);
+            List<string> foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, "supers-1", formData.FRM049.NewLeaderEmpno, appendUserId).Split(';').ToList();
+            if (stationCSigners.Any(x => foodchainuser.Contains(x)))
+            {
+                nextUser = string.Join(";", foodchainuser.Where(x => !stationCSigners.Contains(x)));
+            }
+            nextUser = _procSrv.ChangeToGChairman(formData.FRM049.NewCocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, nextUser, masterChairman, groupChairman);
         }
 
         if (formData.FRM049.IsReportToChairman == true)
