@@ -187,6 +187,15 @@ namespace Topco.Process
             var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId), tid);
             return !string.IsNullOrEmpty(nextUser);
         }
+        public static bool HasNextUserId(Context context, object users, object currentUserId)
+        {
+            var taskid = -1;
+            var commDt = context.FormDataSet.Tables["APP_EFORM_COMMON"];
+            int.TryParse(Convert.ToString(commDt.Rows[0]["TaskID"]), out taskid);
+            _logSrv.Log(LogLevel.Information, string.Format("GetNextUserId:{0} {1}", context.Step.NodeName, taskid));
+            var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(commDt.Rows[0]["ApplyEmpNo"]), Convert.ToString(currentUserId), taskid);
+            return !string.IsNullOrEmpty(nextUser);
+        }
         /// <summary>
         /// 依照人員資料順序取得下一位簽核人員
         /// </summary>
@@ -206,6 +215,20 @@ namespace Topco.Process
             if (string.IsNullOrEmpty(nextUser)) return mc;
 
             mc.Add(BPMHelper.GetMember(Convert.ToString(cocode), nextUser));
+            return mc;
+        }
+        public static MemberCollection GetNextUserId(Context context, object users, object currentUserId)
+        {
+            var taskid = -1;
+            var commDt = context.FormDataSet.Tables["APP_EFORM_COMMON"];
+            var mc = new MemberCollection();
+            int.TryParse(Convert.ToString(commDt.Rows[0]["TaskID"]), out taskid);
+            var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(commDt.Rows[0]["ApplyEmpNo"]), Convert.ToString(currentUserId), taskid);
+
+            _logSrv.Log(LogLevel.Information, string.Format("GetNextUserId:{0} {1}", context.Step.NodeName, taskid));
+            if (string.IsNullOrEmpty(nextUser)) return mc;
+
+            mc.Add(BPMHelper.GetMember(Convert.ToString(commDt.Rows[0]["Cocode"]), nextUser));
             return mc;
         }
         /// <summary>
