@@ -185,6 +185,7 @@ namespace Topco.Process
             var tid = -1;
             int.TryParse(Convert.ToString(taskid), out tid);
             var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId), tid);
+            _logSrv.Log(LogLevel.Information, "HasNextUserId :" + !string.IsNullOrEmpty(nextUser));
             return !string.IsNullOrEmpty(nextUser);
         }
         public static bool HasNextUserId(Context context, object users, object currentUserId)
@@ -192,7 +193,7 @@ namespace Topco.Process
             var taskid = -1;
             var commDt = context.FormDataSet.Tables["APP_EFORM_COMMON"];
             int.TryParse(Convert.ToString(commDt.Rows[0]["TaskID"]), out taskid);
-            _logSrv.Log(LogLevel.Information, string.Format("GetNextUserId:{0} {1}", context.Step.NodeName, taskid));
+            //_logSrv.Log(LogLevel.Information, string.Format("GetNextUserId:{0} {1}", context.Step.NodeName, taskid));
             var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(commDt.Rows[0]["ApplyEmpNo"]), Convert.ToString(currentUserId), taskid);
             return !string.IsNullOrEmpty(nextUser);
         }
@@ -210,11 +211,17 @@ namespace Topco.Process
             var tid = -1;
             var mc = new MemberCollection();
             int.TryParse(Convert.ToString(taskid), out tid);
-            var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId), tid);
 
-            if (string.IsNullOrEmpty(nextUser)) return mc;
-
-            mc.Add(BPMHelper.GetMember(Convert.ToString(cocode), nextUser));
+            try
+            {
+                var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(applyUserId), Convert.ToString(currentUserId), tid);
+                if (string.IsNullOrEmpty(nextUser)) return mc;
+                mc.Add(BPMHelper.GetMember(Convert.ToString(cocode), nextUser));
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, "GetNextUserId line224");
+            }
             return mc;
         }
         public static MemberCollection GetNextUserId(Context context, object users, object currentUserId)
@@ -224,10 +231,16 @@ namespace Topco.Process
             var mc = new MemberCollection();
             int.TryParse(Convert.ToString(commDt.Rows[0]["TaskID"]), out taskid);
             var nextUser = ProcessHelper.GetNextUserId(Convert.ToString(users), Convert.ToString(commDt.Rows[0]["ApplyEmpNo"]), Convert.ToString(currentUserId), taskid);
+            
+            //_logSrv.Log(LogLevel.Information, string.Format("GetNextUserId:{0} {1}", context.Step.NodeName, taskid));
+            //foreach (BPMProcStep item in context.Task.GetAllUnFinishedSteps())
+            //{
 
-            _logSrv.Log(LogLevel.Information, string.Format("GetNextUserId:{0} {1}", context.Step.NodeName, taskid));
+            //}
+
             if (string.IsNullOrEmpty(nextUser)) return mc;
 
+            _logSrv.Log(LogLevel.Information, string.Format("GetNextUserId Cocode:{0},nextUser:{1}", Convert.ToString(commDt.Rows[0]["Cocode"]), nextUser));
             mc.Add(BPMHelper.GetMember(Convert.ToString(commDt.Rows[0]["Cocode"]), nextUser));
             return mc;
         }
