@@ -35,16 +35,16 @@ public class eForm049 : YZServiceHandler
             case "A":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "B":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "C":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "D":
@@ -63,7 +63,7 @@ public class eForm049 : YZServiceHandler
             default:
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData, LoginUser);
                 break;

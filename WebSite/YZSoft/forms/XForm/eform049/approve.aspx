@@ -10,6 +10,18 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+
+<style>
+    .colmarginLeftA{
+        margin-left:100px;
+    }
+    .colmarginLeftB{
+        margin-left:103px;
+    }
+    .LineL{
+        border-left: 1px solid #bbb;
+    }
+</style>
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -111,13 +123,12 @@
                             <aspxform:XTextBox ID="hidEffectDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <h2></h2>
                     <div class="row TBborder mt-4 bg-gray">
                         <div class="col-2"></div>
-                        <div class="col-5">
+                        <div class="col-4">
                             <%=PageLangs.Get("eform049_Before", "異動前")%>
                         </div>
-                        <div class="col-5">
+                        <div class="col-4 colmarginLeftB LineL">
                             <%=PageLangs.Get("eform049_After", "異動後")%>
                         </div>
                     </div>
@@ -129,7 +140,7 @@
                             <aspxform:XLabel ID="lblOutCocodeName" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblOutDeptName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewCocodeName" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblNewDeptName" runat="server"></aspxform:XLabel>
                         </div>
@@ -141,7 +152,7 @@
                         <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewLeaderEmpName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -152,7 +163,7 @@
                         <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -164,7 +175,7 @@
                             <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidOutDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewDClass" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
@@ -176,7 +187,7 @@
                         <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewJobTypeName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -211,7 +222,9 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray"">
-                            <%=PageLangs.Get("eform049_IsReportToChairman", "是否需要經集團董事長簽核")%>
+                            <%=PageLangs.Get("eform049_IsReportToChairman_1", "是否需要經集團董事")%>
+                            <br />
+                            <%=PageLangs.Get("eform049_IsReportToChairman_2", "長簽核")%>
                         </div>
                         <div class="col-6 ContentB">
                             <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
@@ -220,8 +233,8 @@
                             </aspxform:XRadioButtonList>
                         </div>
                     </div>
-                    <h2></h2>
-                    <div class="col-12 font-red" style="text-align: left;">
+                    
+                    <div class="col-12 font-red mt-4" style="text-align: left;">
                         <%=PageLangs.Get("eform049_Desc", "說明事項")%>：
                         <br />
                         <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
@@ -234,14 +247,15 @@
                         <br />
                         <%=PageLangs.Get("eform049_Exp5", "5.海外人員異動，其駐外津貼發放或取消日以實際異動生效日為準。")%>
                     </div>
-                    <h2></h2>
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"/>
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"/>
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"/>
-                    <uc3:uceFormComment ID="uceFormComment" runat="server"/>
-                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"/>
-                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
-                    <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
+                        <uc3:uceFormComment ID="uceFormComment" runat="server" />
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
+                        <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                    </div>
                 </div>
             </SECTION>
             <FOOTER>

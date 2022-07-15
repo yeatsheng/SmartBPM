@@ -44,6 +44,7 @@ public class FRM049Service
         {
             _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO"),
             _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "GroupChairman"),
         };
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.OutCocode, bpChainId, formData.FRM049.ChangeEmpno);
         if (string.IsNullOrEmpty(nextUsers))
@@ -55,7 +56,7 @@ public class FRM049Service
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !gotoCList.Contains(x)));
         }
         //忽略在移入部門會簽核到的簽核人員
-        List<string> stationCSigners = GetAllUsersInStationC(formData).Split(';').ToList();
+        List<string> stationCSigners = GetC_Data(formData).Split(';').ToList();
         if(stationCSigners.Any(x=> nextUsers.Contains(x)))
         {
             nextUsers= string.Join(";", nextUsers.Split(';').Where(x => !stationCSigners.Contains(x)));
@@ -68,22 +69,16 @@ public class FRM049Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationC(Form049Data formData)
+    public string GetAllUsersInStationC(Form049Data formData, UserInfoModel loginUser)
     {
-        var bpChainId = "supers-3";
-        var gotoCList = new List<string>
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+        var nextUsers = GetC_Data(formData);
+        var Cdata = nextUsers.Split(';').ToList();
+        List<string> stationDSigners = GetAllUsersInStationD(formData,loginUser).Split(';').ToList();
+        if(stationDSigners[0].Contains(groupChairman))
         {
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"),
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
-        };
-        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" + _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId, formData.FRM049.NewLeaderEmpno);
-        if (string.IsNullOrEmpty(nextUsers))
-        {
-            return string.Empty;
-        }
-        if (gotoCList.Any(x => nextUsers.Contains(x)))
-        {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !gotoCList.Contains(x)));
+            List<string> filtered = Cdata.Take(Cdata.Count() - 1).ToList();
+            nextUsers = string.Join(";", filtered);
         }
         return nextUsers;
     }
@@ -106,7 +101,7 @@ public class FRM049Service
         var outCeo = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO");
         var outChairman = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman");
         List<string> stationBSigners = GetAllUsersInStationB(formData).Split(';').ToList();
-        List<string> stationCSigners = GetAllUsersInStationC(formData).Split(';').ToList();
+        List<string> stationCSigners = GetC_Data(formData).Split(';').ToList();
 
         if (formData.FRM049.NewCocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
         {
@@ -291,6 +286,27 @@ public class FRM049Service
         BPCustomizedApproval customizedAproval = new BPCustomizedApproval();
         customizedAproval = _procSrv.GetBPCustomizedApproval(cocode, userId, formId);
     }    
+
+    private string GetC_Data(Form049Data formData)
+    {
+        var bpChainId = "supers-3";
+        var gotoCList = new List<string>
+        {
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"),
+        };
+        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" + _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId, formData.FRM049.NewLeaderEmpno);
+        if (string.IsNullOrEmpty(nextUsers))
+        {
+            return string.Empty;
+        }
+        if (gotoCList.Any(x => nextUsers.Contains(x)))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !gotoCList.Contains(x)));
+        }
+        return nextUsers;
+    }
 
     #region UI Data
     /// <summary>

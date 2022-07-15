@@ -28,6 +28,9 @@ TOPCO.FnsReady.push(function () {
     $('#lblNewDClass').text(textnewclass);
 });
 function applyDoTransaction(data) {
+    var frm049 = data['FormData']['FRM049'];
+    frm049['NewLeaderEmpno'] = $('#divAtcInCocode1 div[id *= "atcNewLeaderEmpno_xtxt_Value"] input').val();
+
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
