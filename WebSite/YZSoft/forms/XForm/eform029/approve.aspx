@@ -33,15 +33,34 @@
             var bpStation = GetBPstation();
             var formData = GetFormData<Form029Data>();
 
-            if (bpStation.Equals("B"))
+            if (bpStation.Equals("B") || (bpStation.Equals("F") && !formData.FRM029.SystemId.Equals("007")))
             {
                 divReceiver.Visible = true;
                 ddlReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
                 ddlReceiver.DataBind();
                 ddlReceiver.Items.Insert(0, new ListItem("", ""));
+
+                if(!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpNo))
+                {
+                    //lblReceiver.Visible = true;
+                    receiverRequired.Visible = false;
+
+                    //string[] receiveEmpNoList = formData.FRM029.ReceiveEmpDetail.Split(new char[] { ';' });
+                    //List<string> receiveEmpNames = new List<string>();
+                    //foreach (string receiveEmp in receiveEmpNoList)
+                    //{
+                    //    string[] empInfo = receiveEmp.Split(new char[] { '_' });
+                    //    if (empInfo.Length == 2)
+                    //    {
+                    //        receiveEmpNames.Add(empInfo[1]);
+                    //    }
+                    //}
+
+                    //lblReceiver.InnerText = string.Join(", ", receiveEmpNames.ToArray());
+                }
             }
 
-            if (bpStation.Equals("F"))
+            if (bpStation.Equals("F") && !formData.FRM029.SystemId.Equals("007"))
             {
                 amsTitleRow.Visible = true;
                 amsEditRow.Visible = true;
@@ -53,7 +72,7 @@
                 acEmp.DataBind();
             }
 
-            if (!string.IsNullOrEmpty(formData.FRM029.SetupUsageUsersDetail))
+            if (!string.IsNullOrEmpty(formData.FRM029.SetupUsageUsersDetail) && !bpStation.Equals("F"))
             {
                 amsViewTitleRow.Visible = true;
             }
@@ -123,8 +142,8 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
 
-                    <div class="row TBborder justify-content-start">
-                        <div class="col-4 ContentB">
+                    <div class="row TBborder justify-content-end">
+                        <div class="col-6 ContentB">
                             <div class="col"></div>
                             <div class="col">
                                 <div class="form-check form-check-inline">
@@ -133,7 +152,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-4 ContentB">
+                        <div class="col-6 ContentB">
                             <div class="col">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1" disabled>
@@ -273,14 +292,14 @@
                     </div>
 
                     <div class="row TBborder" id="divReceiver" runat="server" visible="false">
-                        <div class="col-2B">
-                            <span class="txt_red">*</span>
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red" id="receiverRequired" runat="server">*</span>
                             <%=PageLangs.Get("EForm029_ReceiveEmployee", "接案人")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB BrText">
+                            <label id="lblReceiver" runat="server" visible="false"></label>
                             <asp:DropDownList ID="ddlReceiver" runat="server" DataTextField="empnamec" DataValueField="empno">
                             </asp:DropDownList>
-                            <label id="lblReceiver" style="display: none;"></label>
                         </div>
                     </div>
 

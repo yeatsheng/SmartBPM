@@ -60,7 +60,7 @@ public class FRM029Service
         var nextUser = GetNextUserInStationA(formData, LoginUser.UserID, out station);
 
         #region J-人事承辦
-        if (string.IsNullOrEmpty(nextUser) && formData.FRM029.MoreAccounts.Equals("YES"))
+        if (string.IsNullOrEmpty(nextUser) && formData.FRM029.MoreAccounts != null && formData.FRM029.MoreAccounts.Equals("YES"))
         {
             nextUser = GetNextUserInStationJ(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
             bpStation = station;
@@ -166,9 +166,18 @@ public class FRM029Service
     public string GetNextUserFromStationF(Form029Data formData, UserInfoModel LoginUser, out string bpStation)
     {
         var station = string.Empty;
-        var nextUser = GetNextUserInStationB(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+        var nextUser = GetNextUserInStationF(formData, LoginUser.UserID, out station);
 
         #region G-MIS主管覆核
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            nextUser = GetNextUserInStationB(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
+            bpStation = "G";
+            return nextUser;
+        }
+        #endregion
+
+        #region F-接案人
         bpStation = station;
         return nextUser;
         #endregion
@@ -186,7 +195,7 @@ public class FRM029Service
         var station = string.Empty;
         var nextUser = string.Empty;
 
-        if (!formData.FRM029.InstalSoftWare.Equals("Needless"))
+        if (!string.IsNullOrEmpty(formData.FRM029.InstalSoftWare) && !formData.FRM029.InstalSoftWare.Equals("Needless"))
         {
             nextUser = GetNextUserInStationI(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, out station);
         }
@@ -318,30 +327,6 @@ public class FRM029Service
         }
     }
 
-    ///// <summary>
-    ///// 取得使用人員名單資料
-    ///// </summary>
-    ///// <param name="coCode">公司別</param>
-    ///// <param name="empNos">使用人員工號字串以分號區隔</param>
-    ///// <returns>使用人員名單資料</returns>
-    //public DataTable GetUsagerData(string coCode, string empNos)
-    //{
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //    {
-    //        var sql = string.Format(@"
-    //                    select distinct empno,empnamec 
-    //                    from dcd003$master a
-    //                    inner join dcd001$master b on a.cocode=b.cocode
-    //                    where a.cocode not in ('C') and b.eip_active='Y' 
-	   //                     and a.quitdate is null and a.cocode='{0}' and a.empno in ('{1}')
-    //                        and instr(a.EMPNO, '$') = 0 and instr(a.EMPNO, '!') = 0 and instr(a.EMPNO, '*') = 0 
-	   //                     and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0
-    //                    order by empno", coCode, empNos.Replace(";", "','"));
-
-    //        return ee.ExecuteDataTable(sql);
-    //    }
-    //}
-
     /// <summary>
     /// 取得AMS系統負責單位資料
     /// </summary>
@@ -370,21 +355,6 @@ public class FRM029Service
             return ee.ExecuteDataTable(sql);
         }
     }
-
-    ///// <summary>
-    ///// 取得AMS系統名稱資料
-    ///// </summary>
-    ///// <returns>AMS系統名稱資料</returns>
-    //public DataTable GetAmsSystemData(List<string> amsId)
-    //{
-    //    using (var ee = _dbSrv.CreateExecutionEngine("AMSConnString"))
-    //    {
-    //        var sql = string.Format(@"select distinct ID, Sys_Name
-    //                                    from Sys_Info where ID in ('{0}')", string.Join("','", amsId.ToArray()));
-
-    //        return ee.ExecuteDataTable(sql);
-    //    }
-    //}
 
     /// <summary>
     /// 取得接案人資料
@@ -453,40 +423,6 @@ public class FRM029Service
 
         return dataTable;
     }
-
-    //public DataTable GetSetupUsagerInfo(string coCode, string setupUsagers)
-    //{
-    //    string[] amsList = setupUsagers.Split(new char[] { ';' });
-    //    Dictionary<string, string> empInfo = new Dictionary<string, string>();
-    //    Dictionary<string, SetupUsagersInfo> setupUsagersInfos = new Dictionary<string, SetupUsagersInfo>();
-    //    foreach (string ams in amsList)
-    //    {
-    //        string[] amsInfo = ams.Split(new char[] { ':' });
-    //        string amsId = amsInfo[0];
-    //        SetupUsagersInfo setupUsagersInfo = new SetupUsagersInfo()
-    //        {
-    //            AmsId = amsId,
-    //            Usagers = new List<UsagersInfo>()
-    //        };
-
-    //        string[] usagers = amsInfo[1].Split(new char[] { ',' });
-    //        foreach (string empNo in usagers)
-    //        {
-    //            if (!empInfo.ContainsKey(empNo))
-    //            {
-    //                empInfo.Add(empNo, "");
-    //            }
-    //            setupUsagersInfo.Usagers.Add(new UsagersInfo() { EmpNo = empNo });
-    //        }
-
-    //        setupUsagersInfos.Add(amsId, setupUsagersInfo);
-    //    }
-
-    //    DataTable amsData = GetAmsSystemData(setupUsagersInfos.Keys.ToList<string>());
-    //    return amsData;
-
-
-    //}
 
     /// <summary>
     /// 取得一般系統名稱的簽核層級
@@ -614,6 +550,33 @@ public class FRM029Service
         }
 
         return result != null ? result.ToString() : string.Empty;
+    }
+
+    /// <summary>
+    /// 取得接案人詳細資訊列表資料
+    /// </summary>
+    /// <param name="receiverDetail">接案人詳細資訊</param>
+    /// <returns>接案人詳細資訊列表資料</returns>
+    private List<APP_EFORM_COSIGN> GetReceiverList(string receiverDetail)
+    {
+        var receiverList = new List<APP_EFORM_COSIGN>();
+
+        string[] receiveEmpNoList = receiverDetail.Split(new char[] { ';' });
+        List<string> receiveEmpNames = new List<string>();
+        foreach (string receiveEmp in receiveEmpNoList)
+        {
+            string[] empInfo = receiveEmp.Split(new char[] { '_' });
+            if (empInfo.Length == 2)
+            {
+                receiverList.Add(new APP_EFORM_COSIGN()
+                {
+                    CosignUser = empInfo[0],
+                    CosignUserName = empInfo[1]
+                });
+            }
+        }
+
+        return receiverList;
     }
 
 
@@ -744,8 +707,17 @@ public class FRM029Service
     /// <returns>下一簽核人</returns>
     private string GetNextUserInStationF(Form029Data formData, string currentUserId, out string bpStation)
     {
+        var receiverList = GetReceiverList(formData.FRM029.ReceiveEmpDetail);
+        var nextUser = _procSrv.GetBPCoSignNextUser(receiverList, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
+
+        if (string.IsNullOrEmpty(nextUser) || formData.FRM029.IsEmptyReceiver.Equals("Y"))
+        {
+            bpStation = string.Empty;
+            return string.Empty;
+        }
+
         bpStation = "F";
-        return formData.FRM029.ReceiveEmpNo;
+        return nextUser;
     }
 
     /// <summary>
@@ -758,7 +730,7 @@ public class FRM029Service
     private string GetNextUserInStationI(Form029Data formData, string currentUserId, out string bpStation)
     {
         var bpRoleId = string.Empty;
-        if (formData.FRM029.InstalSoftWare.Contains("Taipei"))
+        if (!string.IsNullOrEmpty(formData.FRM029.InstalSoftWare) && formData.FRM029.InstalSoftWare.Contains("Taipei"))
         {
             bpRoleId = "Computer_Admin";
         }

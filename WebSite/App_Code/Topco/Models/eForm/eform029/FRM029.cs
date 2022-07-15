@@ -98,4 +98,9 @@ public class FRM029
     /// 資訊以分號間隔開，資料格式為ex: DeptNo_DeptName-ID_甲:empnoA_empnameA,empnoB_empnameB;DeptNo_DeptName-ID_乙:empnoB_empnameB,empnoC_empnameC;
     /// </summary>
     public string SetupUsageUsersDetail { get; set; }
+
+    /// <summary>
+    /// 介面的接案人是否為空，Y – 是；N – 否
+    /// </summary>
+    public string IsEmptyReceiver { get; set; }
 }

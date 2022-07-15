@@ -268,13 +268,15 @@ public class eForm029 : YZServiceHandler
 
         if (formData.FRM029 != null)
         {
-            if (string.IsNullOrEmpty(formData.APP_EFORM_COMMON.BPstation))
+            var bpStation = GetBPstation();
+
+            if (string.IsNullOrEmpty(bpStation))
             {
-                applyTypeContentResult = GetApplyContentResult(formData.FRM029, formData.APP_EFORM_COMMON.BPstation);
+                applyTypeContentResult = GetApplyContentResult(formData.FRM029, bpStation);
             }
             else
             {
-                applyTypeContentResult = GetApproveContentResult(formData.FRM029, formData.APP_EFORM_COMMON.BPstation);
+                applyTypeContentResult = GetApproveContentResult(formData.FRM029, bpStation);
             }
         }
 
@@ -282,7 +284,7 @@ public class eForm029 : YZServiceHandler
     }
 
     /// <summary>
-    /// 取得申請類別內容
+    /// 取得申請類別發起內容
     /// </summary>
     /// <param name="frm029">應用系統使用申請表物件</param>
     /// <returns>申請類別內容</returns>
@@ -293,7 +295,7 @@ public class eForm029 : YZServiceHandler
 
         if (!string.IsNullOrEmpty(frm029.Content))
         {
-            remark = string.IsNullOrEmpty(frm029.NoteTitleKey) ? string.Empty : string.Format("<p class='p4-text'>{0}</p>",
+            remark = string.IsNullOrEmpty(frm029.NoteTitleKey) ? string.Empty : string.Format("<p class='ListText font-red'>{0}</p>",
                         PageLangs.Get(frm029.NoteTitleKey, "注意事項：填具本申請表執行放行作業前，請務必依據資訊安全作業確認或提供無資安病毒依據。")).Replace("\\", "\\\\").Replace("\'", "\"");
 
             var jsonContent = frm029.Content.Replace("\\", "\\\\");
@@ -536,7 +538,7 @@ public class eForm029 : YZServiceHandler
     }
 
     /// <summary>
-    /// 取得申請類別內容
+    /// 取得申請類別簽核內容
     /// </summary>
     /// <param name="frm029">應用系統使用申請表物件</param>
     /// <returns>申請類別內容</returns>
@@ -547,7 +549,7 @@ public class eForm029 : YZServiceHandler
 
         if (!string.IsNullOrEmpty(frm029.Content))
         {
-            remark = string.IsNullOrEmpty(frm029.NoteTitleKey) ? string.Empty : string.Format("<p class='p4-text'>{0}</p>",
+            remark = string.IsNullOrEmpty(frm029.NoteTitleKey) ? string.Empty : string.Format("<p class='ListText font-red'>{0}</p>",
                         PageLangs.Get(frm029.NoteTitleKey, "注意事項：填具本申請表執行放行作業前，請務必依據資訊安全作業確認或提供無資安病毒依據。")).Replace("\\", "\\\\").Replace("\'", "\"");
 
             var jsonContent = frm029.Content.Replace("\\", "\\\\");
@@ -562,11 +564,11 @@ public class eForm029 : YZServiceHandler
 
             foreach (ApplyTypeContent applyTypeContent in data)
             {
-                content += "<div class='row'>";
+                content += "<div class='row TBborder'>";
                 var lasTagName = string.Empty;
                 foreach (ApplyTypeContentCell cell in applyTypeContent.Cell)
                 {
-                    string outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2B" : "col-10";
+                    string outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : "col-10 ContentB";
                     string outSideHtml = "<div class='{0}' {1}>";
 
                     for (int i = 0; i < cell.Control.Count; i++)
@@ -615,7 +617,7 @@ public class eForm029 : YZServiceHandler
                                     }
                                 }
 
-                                outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2B" : "col-10";
+                                outSideCssClass = cell.IsHeader.Equals("Y") ? "col-10 ContentB BrText" : "col-10 ContentB";
                                 content += string.Format(outSideHtml, outSideCssClass, string.Empty);
                                 content += string.Format("<label id='{0}' name='{0}'>{1}</label>",
                                         control.KeyName, value.Replace("\n", "<BR />"));
@@ -639,9 +641,17 @@ public class eForm029 : YZServiceHandler
                                 content += "</div>";
                                 break;
                             case "CheckBox":
-                                if (!bpStation.Equals("F"))
+                                if (bpStation.Equals("F"))
                                 {
                                     if (control.KeyName.Equals("HasOffShelf"))
+                                    {
+                                        disabledAttr = string.Empty;
+                                    }
+                                }
+                                else
+                                {
+                                    if (control.KeyName.Equals("HasOffShelf")
+                                        && !(new List<string>(new string[] { "G", "I", "Finish" }).Contains(bpStation)))
                                     {
                                         continue;
                                     }
@@ -666,7 +676,7 @@ public class eForm029 : YZServiceHandler
 
                                 if (!lasTagName.Equals(control.TagName))
                                 {
-                                    outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2B" : isRow ? "col-10 col10-boxA" : "col-10";
+                                    outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : isRow ? "col-10 ContentB BrText" : "col-10 ContentB";
                                     content += string.Format(outSideHtml, outSideCssClass, string.Empty);
                                 }
 
@@ -679,7 +689,7 @@ public class eForm029 : YZServiceHandler
                                     }
                                 }
 
-                                content += "<div>";
+                                content += "<div class='col-12 tr-box'>";
                                 for (int j = 0; j < control.ListItem.Count; j++)
                                 {
                                     ApplyTypeContentListItem listItem = control.ListItem[j];
@@ -692,10 +702,12 @@ public class eForm029 : YZServiceHandler
                                         }
                                     }
 
-                                    content += string.Format("<input type='radio' name='{0}' value='{1}' {2} {3} {4}>{5}</input>",
+                                    content += "<div class='form-check form-check-inline'>";
+                                    content += string.Format("<input class='form-check-input' type='radio' name='{0}' value='{1}' {2} {3} {4}>{5}</input>",
                                         control.KeyName, listItem.OptionValue, j == 0 ? tabTimeStyleCss : string.Format("style='margin-left: 9px;'"),
                                         disabledAttr, listItem.OptionValue.Equals(value) ? "checked" : string.Empty,
                                         PageLangs.Get(listItem.TitleKey, listItem.OptionName));
+                                    content += "</div>";
                                 }
                                 content += "</div>";
 
@@ -733,13 +745,13 @@ public class eForm029 : YZServiceHandler
                     }
                 }
                 //移除空的資料列
-                if (!content.EndsWith("<div class='row'>"))
+                if (!content.EndsWith("<div class='row TBborder'>"))
                 {
                     content += "</div>";
                 }
                 else
                 {
-                    content = content.Remove(content.Length - 17);
+                    content = content.Remove(content.Length - 26);
                 }
             }
 
