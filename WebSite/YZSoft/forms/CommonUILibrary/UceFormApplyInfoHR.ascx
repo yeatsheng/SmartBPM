@@ -122,12 +122,12 @@
     });
 
     function setHireDate(val) {
-        if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblHireDate').html(val.substring(0, 10).replaceAll('-', '/'));
+        if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblHireDate span').html(val.substring(0, 10).replaceAll('-', '/'));
         return true;
     }
 
     function setApplyDate(val) {
-        if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblApplyDate').html(val.substring(0, 10).replaceAll('-', '/'));
+        if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblApplyDate span').html(val.substring(0, 10).replaceAll('-', '/'));
         return true;
     }
 
@@ -137,7 +137,7 @@
     }
 
     function setGHireDate(val) {
-        if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblGHireDate').html(val.substring(0, 10).replaceAll('-', '/'));
+        if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblGHireDate span').html(val.substring(0, 10).replaceAll('-', '/'));
         return true;
     }
 </script>

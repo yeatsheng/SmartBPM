@@ -22,6 +22,10 @@ TOPCO.FnsReady.push(function () {
     var intoutclass = $('#hidOutDClass input').val();
     var textoutclass = TOPCO.getDClassNamec(intoutclass);
     $('#lblOutDClass').text(textoutclass);
+
+    var intnewclass = $('#hidNewDClass input').val();
+    var textnewclass = TOPCO.getDClassNamec(intnewclass);
+    $('#lblNewDClass').text(textnewclass);
 });
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
@@ -61,14 +65,13 @@ function applyDoTransaction(data) {
     return true;
 }
 function validation(data) {
-
     var msg = '';
     var frm049 = data['FormData']['FRM049'];
-    frm049['ChangeEmpno'] = $('#atcChangeEmpno_xtxt_Value input').val();
+    frm049['ChangeEmpno'] = $('#divAtcSelectCocode div[id *= "atcChangeEmpno_xtxt_Value"] input').val();
     frm049['OutCocode'] = $('#atcOutCocode_xtxt_Value input').val();
-    frm049['OutDeptName'] = $('#atcOutDeptno input[type=text]').val();
-    frm049['NewDeptName'] = $('#atcNewDeptno input[type=text]').val();
-    frm049['NewLeaderEmpName'] = $('#atcNewLeaderEmpno input[type=text]').val();
+    frm049['OutDeptName'] = $('#atcOutDeptno_txt_Text').val();
+    frm049['NewDeptName'] = $('#divAtcInCocode .ac_input').val();
+    frm049['NewLeaderEmpName'] = $('#divAtcInCocode1 .ac_input').val();
     frm049['NewJobType'] = $('#ddlNewJobType select').val();
     if (frm049['ChangeEmpCocode'] == '') {
         msg += (validateMsg['atcSelectCocodeValue'] + '\n');

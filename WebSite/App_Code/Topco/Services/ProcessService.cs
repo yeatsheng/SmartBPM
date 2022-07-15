@@ -243,7 +243,7 @@ public class ProcessService
         }
 
         if (result.FirstOrDefault() == initialUserId) result.RemoveAt(0);
-        
+
         return string.Join(";", result);
     }
     /// <summary>
@@ -309,7 +309,7 @@ public class ProcessService
         #region 取得客制的BPChain.HandleType
         if (initfoodchn != null)
         {
-            var useBPChainID = GetCustomizedBPChain(formid, cocode, initfoodchn.DEPTNO, initialUserId, bpChainId);
+            var useBPChainID = GetCustomizedBPChain(cocode, formid, initfoodchn.DEPTNO, initialUserId, bpChainId);
             bpChainId = string.IsNullOrEmpty(useBPChainID) ? bpChainId : useBPChainID;
         }
         #endregion

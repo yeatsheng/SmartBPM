@@ -36,23 +36,23 @@ public class eForm049 : YZServiceHandler
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "B":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "C":
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "D":
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "G":
             case "E":
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData, LoginUser);
                 break;
             case "F":
             case "J":
@@ -64,8 +64,8 @@ public class eForm049 : YZServiceHandler
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData, LoginUser);
                 break;
         }
 
@@ -289,8 +289,8 @@ public class eForm049 : YZServiceHandler
         //職等
         _sb.Append("<tr>");
         _sb.AppendFormat("<td width=\"120\" bgcolor=\"#F1F1F1\">職等</td>");
-        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
-        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
         _sb.Append("</tr>");
 
         //職務類別
