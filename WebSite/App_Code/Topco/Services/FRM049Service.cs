@@ -37,7 +37,107 @@ public class FRM049Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationB(Form049Data formData)
+    public string GetAllUsersInStationB(Form049Data formData, UserInfoModel loginUser)
+    {
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+        var nextUsers = GetB_Data(formData);
+        var Bdata = nextUsers.Split(';').ToList();
+        var Cdata = nextUsers.Split(';').ToList();
+        List<string> stationDSigners = GetD_Data(formData, loginUser).Split(';').ToList();
+        if (!Cdata.Any() && stationDSigners[0].Contains(groupChairman))
+        {
+            List<string> filtered = Bdata.Take(Bdata.Count() - 1).ToList();
+            nextUsers = string.Join(";", filtered);
+        }
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得移入部門主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationC(Form049Data formData, UserInfoModel loginUser)
+    {
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+        var nextUsers = GetC_Data(formData);
+        var Cdata = nextUsers.Split(';').ToList();
+        List<string> stationDSigners = GetD_Data(formData,loginUser).Split(';').ToList();
+        if(stationDSigners[0].Contains(groupChairman))
+        {
+            List<string> filtered = Cdata.Take(Cdata.Count() - 1).ToList();
+            nextUsers = string.Join(";", filtered);
+        }
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="currentUserId"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
+    {
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+        var nextUsers = GetD_Data(formData,loginUser);
+        var Bdata = GetB_Data(formData).Split(';').ToList();
+        var Cdata = GetC_Data(formData).Split(';').ToList();
+        var BUser = Bdata[Bdata.Count() - 1];
+        var CUser = Cdata[Cdata.Count() - 1];
+        BUser = !Cdata.Any() && !string.IsNullOrEmpty(BUser) ? BUser + ";" : "";
+        CUser = !string.IsNullOrEmpty(CUser) ? CUser + ";" : "";
+
+        List<string> stationDSigners = nextUsers.Split(';').ToList();
+        if (stationDSigners[0].Contains(groupChairman))
+        {
+            nextUsers = BUser + CUser;
+        }
+        nextUsers = nextUsers.TrimEnd(';');
+        return nextUsers;
+    }   
+    /// <summary>
+    /// 取得人事主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationE(Form049Data formData, UserInfoModel loginUser)
+    {
+        var sHRadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin");
+        var sHRadmin1= _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin1");
+        var HRman = "";     
+        if (formData.APP_EFORM_COMMON.Cocode.IndexOfAny(new char[] { 'X', 'T', 'Z', 'G' }) >= 0)
+        {
+            HRman = sHRadmin;
+        }
+        else
+        {
+            HRman = sHRadmin1;
+        }
+        if(loginUser.UserID.Equals(sHRadmin1) && !sHRadmin1.Equals(sHRadmin))
+        {
+            HRman = sHRadmin;
+        }
+        var nextUser = string.Join(";", HRman);
+        if (string.IsNullOrEmpty(nextUser))
+        {
+            return string.Empty;
+        }
+        return nextUser;
+    }
+
+    /// <summary>
+    /// 設定表單是否有客制流程(若未指定部門條件, 則採預設)
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="userId"></param>
+    /// <param name="formId"></param>
+    public void SetCustomizedApproval(string cocode, string userId, string formId)
+    {
+        BPCustomizedApproval customizedAproval = new BPCustomizedApproval();
+        customizedAproval = _procSrv.GetBPCustomizedApproval(cocode, userId, formId);
+    }    
+
+    private string GetB_Data(Form049Data formData)
     {
         var bpChainId = "supers-3";
         var gotoCList = new List<string>
@@ -57,39 +157,34 @@ public class FRM049Service
         }
         //忽略在移入部門會簽核到的簽核人員
         List<string> stationCSigners = GetC_Data(formData).Split(';').ToList();
-        if(stationCSigners.Any(x=> nextUsers.Contains(x)))
+        if (stationCSigners.Any(x => nextUsers.Contains(x)))
         {
-            nextUsers= string.Join(";", nextUsers.Split(';').Where(x => !stationCSigners.Contains(x)));
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !stationCSigners.Contains(x)));
         }
 
         return nextUsers;
     }
-    /// <summary>
-    /// 取得移入部門主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns> 
-    public string GetAllUsersInStationC(Form049Data formData, UserInfoModel loginUser)
+    private string GetC_Data(Form049Data formData)
     {
-        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
-        var nextUsers = GetC_Data(formData);
-        var Cdata = nextUsers.Split(';').ToList();
-        List<string> stationDSigners = GetAllUsersInStationD(formData,loginUser).Split(';').ToList();
-        if(stationDSigners[0].Contains(groupChairman))
+        var bpChainId = "supers-3";
+        var gotoCList = new List<string>
         {
-            List<string> filtered = Cdata.Take(Cdata.Count() - 1).ToList();
-            nextUsers = string.Join(";", filtered);
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"),
+        };
+        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" + _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId, formData.FRM049.NewLeaderEmpno);
+        if (string.IsNullOrEmpty(nextUsers))
+        {
+            return string.Empty;
+        }
+        if (gotoCList.Any(x => nextUsers.Contains(x)))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !gotoCList.Contains(x)));
         }
         return nextUsers;
     }
-    /// <summary>
-    /// 取得階層主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="currentUserId"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns> 
-    public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
+    private string GetD_Data(Form049Data formData, UserInfoModel loginUser)
     {
         var nextUser = "";
         var chairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman");
@@ -100,14 +195,14 @@ public class FRM049Service
         var signUsers = new List<string> { };
         var outCeo = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "CEO");
         var outChairman = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman");
-        List<string> stationBSigners = GetAllUsersInStationB(formData).Split(';').ToList();
+        List<string> stationBSigners = GetB_Data(formData).Split(';').ToList();
         List<string> stationCSigners = GetC_Data(formData).Split(';').ToList();
 
         if (formData.FRM049.NewCocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
         {
             appendUserId = formData.FRM049.IsReportToChairman == true ? groupChairman : string.Empty;
         }
-        if(!formData.FRM049.OutDeptno.Equals(formData.FRM049.NewDeptno))
+        if (!formData.FRM049.OutDeptno.Equals(formData.FRM049.NewDeptno))
         {
             if (stationBSigners.Contains(outCeo) && !stationCSigners.Contains(outCeo))
             {
@@ -181,129 +276,6 @@ public class FRM049Service
         if (string.IsNullOrEmpty(nextUsers))
         {
             return string.Empty;
-        }
-        return nextUsers;
-    }
-    /// <summary>
-    /// 取得集團董事長的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="currentUserId"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns> 
-    private string GetNextUserInStationG(Form049Data formData, string currentUserId, out string bpStation)
-    {
-        bpStation = "G";
-        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
-    }
-    /// <summary>
-    /// 取得人事主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns> 
-    public string GetAllUsersInStationE(Form049Data formData, UserInfoModel loginUser)
-    {
-        var sHRadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin");
-        var sHRadmin1= _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin1");
-        var HRman = "";     
-        if (formData.APP_EFORM_COMMON.Cocode.IndexOfAny(new char[] { 'X', 'T', 'Z', 'G' }) >= 0)
-        {
-            HRman = sHRadmin;
-        }
-        else
-        {
-            HRman = sHRadmin1;
-        }
-        if(loginUser.UserID.Equals(sHRadmin1) && !sHRadmin1.Equals(sHRadmin))
-        {
-            HRman = sHRadmin;
-        }
-        var nextUser = string.Join(";", HRman);
-        if (string.IsNullOrEmpty(nextUser))
-        {
-            return string.Empty;
-        }
-        return nextUser;
-    }
-    /// <summary>
-    /// 取得財會主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="currentUserId"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns> 
-    private string GetNextUserInStationF(Form049Data formData, string currentUserId, out string bpStation)
-    {
-        bpStation = "F";
-        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Account_Admin");
-    }
-    /// <summary>
-    /// 取得異動人員的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="currentUserId"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns> 
-    private string GetNextUserInStationJ(Form049Data formData, string currentUserId, out string bpStation)
-    {
-        bpStation = "J";
-        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1");
-    }
-    /// <summary>
-    /// 取得機票負責人的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="currentUserId"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns> 
-    private string GetNextUserInStationI(Form049Data formData, string currentUserId, out string bpStation)
-    {
-        bpStation = "I";
-        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "TicketClerk");
-    }
-    /// <summary>
-    /// 取得人事承辦的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="currentUserId"></param>
-    /// <param name="bpStation"></param>
-    /// <param name="Station"></param>
-    /// <returns></returns> 
-    private string GetNextUserInStationHR(Form049Data formData, string currentUserId, out string bpStation,string Station)
-    {
-        bpStation = Station;
-        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1");
-    }
-
-    /// <summary>
-    /// 設定表單是否有客制流程(若未指定部門條件, 則採預設)
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <param name="userId"></param>
-    /// <param name="formId"></param>
-    public void SetCustomizedApproval(string cocode, string userId, string formId)
-    {
-        BPCustomizedApproval customizedAproval = new BPCustomizedApproval();
-        customizedAproval = _procSrv.GetBPCustomizedApproval(cocode, userId, formId);
-    }    
-
-    private string GetC_Data(Form049Data formData)
-    {
-        var bpChainId = "supers-3";
-        var gotoCList = new List<string>
-        {
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"),
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"),
-        };
-        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" + _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId, formData.FRM049.NewLeaderEmpno);
-        if (string.IsNullOrEmpty(nextUsers))
-        {
-            return string.Empty;
-        }
-        if (gotoCList.Any(x => nextUsers.Contains(x)))
-        {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !gotoCList.Contains(x)));
         }
         return nextUsers;
     }
