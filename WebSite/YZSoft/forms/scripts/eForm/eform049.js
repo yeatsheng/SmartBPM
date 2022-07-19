@@ -52,6 +52,7 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM049', 'DestinationUserC', data.DestinationUserC);
                 TOPCO.setFormValue('FRM049', 'DestinationUserD', data.DestinationUserD);
                 TOPCO.setFormValue('FRM049', 'DestinationUserE', data.DestinationUserE);
+                TOPCO.setFormValue('FRM049', 'IsGoToGPChairman', data.IsGoToGPChairman);
                 setValue();
             } catch (e) {
                 return false;

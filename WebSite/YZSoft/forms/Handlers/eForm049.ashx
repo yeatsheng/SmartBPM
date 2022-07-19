@@ -42,13 +42,16 @@ public class eForm049 : YZServiceHandler
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData, LoginUser);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+                result.IsGoToGPChairman = _frmSrv.GetIsGoToGPChairman(formData, LoginUser);
                 break;
             case "C":
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+                result.IsGoToGPChairman = _frmSrv.GetIsGoToGPChairman(formData, LoginUser);
                 break;
             case "D":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+                result.IsGoToGPChairman = _frmSrv.GetIsGoToGPChairman(formData, LoginUser);
                 break;
             case "G":
             case "E":
@@ -66,6 +69,7 @@ public class eForm049 : YZServiceHandler
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData, LoginUser);
+                result.IsGoToGPChairman = _frmSrv.GetIsGoToGPChairman(formData, LoginUser);
                 break;
         }
 
