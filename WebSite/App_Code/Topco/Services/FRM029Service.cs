@@ -21,6 +21,76 @@ public class FRM029Service
         _procSrv = new ProcessService();
     }
 
+    /// <summary>
+    /// 取得所有會簽人員資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationH(Form029Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+        return nextUser;
+    }
+
+    /// <summary>
+    /// 取得階層主管所有簽核人員
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>    
+    public string GetAllUsersInStationA(Form029Data formData)
+    {
+        var bpChainId = GetFRM029R1_BPChainID(formData);
+        var deptNoT = new List<string>() { "S3000", "S3020" };
+        var deptNoOther = new List<string>() { "00180", "00220", "00221", "00222", "Z0001" };
+        if (formData.FRM029.SystemId.Equals("700") || formData.FRM029.SystemId.Equals("701"))
+        {
+            if ((formData.APP_EFORM_COMMON.Cocode.Equals("T") && deptNoT.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO))
+                || (!formData.APP_EFORM_COMMON.Cocode.Equals("T") && deptNoOther.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO)))
+            {
+                bpChainId = "supers-1";
+            }
+        }
+        else if (formData.FRM029.SystemId.Equals("007"))
+        {
+            bpChainId = GetFRM029R2_BPChainID(formData);
+        }
+
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x)
+            && nextUsers.Contains(groupChairman))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
+        }
+
+        return nextUsers;
+    }
+
+    /// <summary>
+    /// 取得MIS主管簽核角色
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    /// <returns>下一簽核人</returns>
+    public string GetMisAdminBpRoleId(Form029Data formData)
+    {
+        if (formData.FRM029.SystemId.Equals("007"))
+        {
+            return GetFRM029R2_BPRoleID(formData);
+        }
+        else
+        {
+            return GetFRM029R1_BPRoleID(formData);
+        }
+    }
 
     /// <summary>
     /// 取得表單申請送出後，下一關的簽核資訊
@@ -710,7 +780,7 @@ public class FRM029Service
         var receiverList = GetReceiverList(formData.FRM029.ReceiveEmpDetail);
         var nextUser = _procSrv.GetBPCoSignNextUser(receiverList, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
 
-        if (string.IsNullOrEmpty(nextUser) || formData.FRM029.IsEmptyReceiver.Equals("Y"))
+        if (string.IsNullOrEmpty(nextUser) || formData.FRM029.HasReceiver.Equals("N"))
         {
             bpStation = string.Empty;
             return string.Empty;

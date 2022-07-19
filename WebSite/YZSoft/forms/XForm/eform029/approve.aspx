@@ -23,15 +23,16 @@
 
         if (Request["tid"] != null)
         {
+            var bpStation = GetBPstation();
+            var formData = GetFormData<Form029Data>();
+
             hfDataTid.Value = Request["tid"].ToString();
             if (Request["pid"] != null)
             {
                 hfDataPid.Value = Request["pid"].ToString();
             }
             hfJsonFormData.Value = GetJsonFormData<Form029Data>();
-
-            var bpStation = GetBPstation();
-            var formData = GetFormData<Form029Data>();
+            hfBpStation.Value = bpStation;
 
             if (bpStation.Equals("B") || (bpStation.Equals("F") && !formData.FRM029.SystemId.Equals("007")))
             {
@@ -128,7 +129,7 @@
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/Base.js"></script>
     <script src="../../scripts/eForm/eForm029.js"></script>
 </head>
 <body>
@@ -422,6 +423,7 @@
                 <input type="hidden" id="hfDataPid" runat="server">
                 <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfJsonFormData" runat="server">
+                <input type="hidden" id="hfBpStation" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -431,7 +433,8 @@
 
             validateMsg = {
                 noReceiver: '<%= string.Format(PageLangs.Get("EForm_Msg_PleaseSelect","請選擇{0}!"), PageLangs.Get("EForm029_ReceiveEmployee","接案人")) %>',
-                noSetupUsagers: '<%= PageLangs.Get("EForm029_Msg_EForm029_UsageUsers","的使用人員名單為必填！") %>'
+                noSetupUsagers: '<%= PageLangs.Get("EForm029_Msg_EForm029_UsageUsers","的使用人員名單為必填！") %>',
+                hasOffShelf: '<%= PageLangs.Get("EForm029_Msg_HasOffShelfAlert","確認主機硬體設備清單無誤廢除，已將主機撤回下架。") %>'
             };
         });
     </script>

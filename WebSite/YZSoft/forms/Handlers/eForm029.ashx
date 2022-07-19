@@ -23,7 +23,7 @@ public class eForm029 : YZServiceHandler
     private readonly IConfigService _configSrv;
     private readonly IBPMClientService _bpmClientSrv;
     private readonly ILogService _logSrv;
-    private readonly IMsgService _MsgSrv;
+    private readonly IMsgService _msgSrv;
     private readonly FRM029Service _frmSrv;
     private readonly ProcessService _processSrv;
 
@@ -34,7 +34,7 @@ public class eForm029 : YZServiceHandler
         _configSrv = new ConfigService();
         _bpmClientSrv = new BPMClientService();
         _logSrv = new LogService();
-        _MsgSrv = new MsgService();
+        _msgSrv = new MsgService();
         _frmSrv = new FRM029Service(_dbSrv);
         _processSrv = new ProcessService();
     }
@@ -43,50 +43,27 @@ public class eForm029 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form029Data>();
-        var result = new APP_EFORM_COMMON();
+        var result = new FRM029DestinationUser();
         var bpStation = GetBPstation();
+        result.BpStation = bpStation;
+        result.HasReceiver = formData.FRM029.HasReceiver;
 
         switch (bpStation)
         {
             case "H":
-                result.DestinationUser = _frmSrv.GetNextUserFromApply(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "A":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationA(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "J":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationJ(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "K":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationK(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "B":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationB(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "F":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationF(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "G":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationG(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "I":
-                result.DestinationUser = _frmSrv.GetNextUserFromStationI(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
-                break;
             case "Finish":
-                result.BPstation = string.Empty;
-                result.DestinationUser = string.Empty;
                 break;
             default:
-                result.DestinationUser = _frmSrv.GetNextUserFromApply(formData, LoginUser, out bpStation);
-                result.BPstation = bpStation;
+                result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
         }
 
@@ -283,6 +260,59 @@ public class eForm029 : YZServiceHandler
         return applyTypeContentResult;
     }
 
+    public object SendReceiverReminderMail(HttpContext context)
+    {
+        var formData = GetFormData<Form029Data>();
+        var receiver = new List<string>();
+        var mailContent = new StringBuilder();
+
+        try
+        {
+            receiver.AddRange(formData.FRM029.ReceiveEmpNo.Split(new char[] { ';' }));
+
+            mailContent.AppendFormat("本郵件為電子表單系統自動通知，請勿回覆，謝謝<BR /><BR />");
+            mailContent.AppendFormat("長官您好! 通知您以下訊息：<BR /><BR />");
+            mailContent.AppendFormat("公司部門: ({0}){1}<BR />", formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
+            mailContent.AppendFormat("員工: {0}({1}) 於{2}日，發起應用系統使用申請表({3})<BR />",
+                formData.APP_EFORM_COMMON.ApplyEmpName, formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyDate.FormatString(),
+                formData.APP_EFORM_COMMON.FormInstID);
+            mailContent.AppendFormat("系統名稱: {0}<BR />", formData.FRM029.SystemName);
+            mailContent.AppendFormat("<font color='#FF0000'>請儘速協助處理，謝謝！</font><BR /><BR />");
+            mailContent.AppendFormat("Best Regards<BR />");
+            mailContent.AppendFormat("Information Management Div<BR />");
+            mailContent.AppendFormat("TOPCO SCIENTIFIC Co., LTD<BR />");
+
+            return new Result
+            {
+                success = _msgSrv.Send(new MessageModel
+                {
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ExtKey = formData.APP_EFORM_COMMON.FormInstID,
+                    MsgFormat = BodyFormat.Html,
+                    XUser = YZAuthHelper.LoginUserAccount,
+                    XDateTime = DateTime.Now,
+                    SUser = YZAuthHelper.LoginUserAccount,
+                    MsgStatus = RemindMessageStatus.Active,
+                    MsgType = RemindType.EMail,
+                    Category = "eForm029Reminder",
+                    ExecDate = DateTime.Now,
+                    Receiver = receiver.Last(),
+                    Subject = string.Format("【通知】({0}){1} 發起應用系統使用申請表({2}) 【已通知】",
+                                formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyEmpName,
+                                formData.APP_EFORM_COMMON.FormInstID),
+                    Body = mailContent.ToString()
+                })
+            };
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("發起應用系統使用申請表通知失敗：{0} {1}",
+                formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+
+            return new Result { success = false };
+        }
+    }
+
     /// <summary>
     /// 取得申請類別發起內容
     /// </summary>
@@ -466,7 +496,7 @@ public class eForm029 : YZServiceHandler
 
                                     content += "<div class='form-check form-check-inline'>";
                                     content += string.Format("<input class='form-check-input' type='radio' name='{0}' value='{1}' {2} {3} {4}>{5}</input>",
-                                        control.KeyName, listItem.OptionValue, j == 0 ? tabTimeStyleCss : string.Format("style='margin-left: 9px;'"),
+                                        control.KeyName, listItem.OptionValue, j == 0 ? tabTimeStyleCss : string.Empty,
                                         disabledAttr, listItem.OptionValue.Equals(value) ? "checked" : string.Empty,
                                         PageLangs.Get(listItem.TitleKey, listItem.OptionName));
                                     content += "</div>";
@@ -619,8 +649,8 @@ public class eForm029 : YZServiceHandler
 
                                 outSideCssClass = cell.IsHeader.Equals("Y") ? "col-10 ContentB BrText" : "col-10 ContentB";
                                 content += string.Format(outSideHtml, outSideCssClass, string.Empty);
-                                content += string.Format("<label id='{0}' name='{0}'>{1}</label>",
-                                        control.KeyName, value.Replace("\n", "<BR />"));
+                                content += string.Format("<label id='{0}' name='{0}' style='text-align: left;'>{1}</label>",
+                                        control.KeyName, value.Replace("\n", "<br>"));
 
                                 content += "</div>";
                                 break;
@@ -858,6 +888,7 @@ public class ApplyTypeContentControl
     public string Enabled { get; set; }
     public string Required { get; set; }
     public string TitleKey { get; set; }
+    public string EditStation { get; set; }
 
     //CalendarPicker Properties
     public string Date { get; set; }

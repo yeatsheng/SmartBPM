@@ -100,7 +100,42 @@ public class FRM029
     public string SetupUsageUsersDetail { get; set; }
 
     /// <summary>
-    /// 介面的接案人是否為空，Y – 是；N – 否
+    /// 是否有選擇接案人，Y – 是；N – 否
     /// </summary>
-    public string IsEmptyReceiver { get; set; }
+    public string HasReceiver { get; set; }
+
+    /// <summary>
+    /// MIS主管的簽核角色
+    /// </summary>
+    public string MisAdminBpRoleId { get; set; }
+
+    /// <summary>
+    /// 會簽人員關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
+    /// </summary>
+    public string DestinationUserH { get; set; }
+
+    /// <summary>
+    /// 階層主管關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
+    /// </summary>
+    public string DestinationUserA { get; set; }
+
+    /// <summary>
+    /// 接案人關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
+    /// </summary>
+    public string DestinationUserF { get; set; }
+
+    /// <summary>
+    /// 會簽人員關卡上一簽核人
+    /// </summary>
+    public string XUserH { get; set; }
+
+    /// <summary>
+    /// 階層主管關卡上一簽核人
+    /// </summary>
+    public string XUserA { get; set; }
+
+    /// <summary>
+    /// 接案人關卡上一簽核人
+    /// </summary>
+    public string XUserF { get; set; }
 }

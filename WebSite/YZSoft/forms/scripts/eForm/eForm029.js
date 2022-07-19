@@ -1,5 +1,4 @@
 ﻿var formId = "FRM029";
-var cosignFormId = "";
 
 $(document).ready(function () {
     showCoCodeColumns();
@@ -27,6 +26,7 @@ $(document).ready(function () {
 
     TOPCO.FnBeforeSubmit = function (data) {
         TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+        var bpStation = $("#hfBpStation").val();
 
         if (data.FormData.APP_EFORM_COMMON.FormInstID == "" || data.FormData.APP_EFORM_COMMON.FormInstID == undefined) {
             setValue();
@@ -35,21 +35,25 @@ $(document).ready(function () {
             var tempData = $("#hfJsonFormData").val();
             var loadedData = Ext.decode(tempData);
 
-            if (loadedData.APP_EFORM_COMMON.BPstation == "B") {
+            if (bpStation == "B") {
                 loadedData.FRM029.ReceiveEmpNo = $("#ddlReceiver").val();
                 loadedData.FRM029.ReceiveEmpDetail = $("#ddlReceiver").val() + "_" + $("#ddlReceiver option:selected").text();
-                loadedData.FRM029.IsEmptyReceiver = "N";
+                loadedData.FRM029.HasReceiver = "N";
+
+                loadedData.FRM029.DestinationUserF = loadedData.FRM029.ReceiveEmpNo;
             }
 
-            if (loadedData.APP_EFORM_COMMON.BPstation == "F") {
+            if (bpStation == "F") {
                 var nextReceiver = $("#ddlReceiver").val();
                 if (nextReceiver != "") {
-                    loadedData.FRM029.IsEmptyReceiver = "N";
+                    loadedData.FRM029.HasReceiver = "Y";
                     loadedData.FRM029.ReceiveEmpNo += ";" + nextReceiver;
                     loadedData.FRM029.ReceiveEmpDetail += ";" + nextReceiver + "_" + $("#ddlReceiver option:selected").text();
+
+                    loadedData.FRM029.DestinationUserF = loadedData.FRM029.ReceiveEmpNo;
                 }
                 else {
-                    loadedData.FRM029.IsEmptyReceiver = "Y";
+                    loadedData.FRM029.HasReceiver = "N";
                 }
 
                 var setupUsagers = [];
@@ -112,8 +116,11 @@ $(document).ready(function () {
                     }
                    
                     //將要寫入的資料補充進去
-                    TOPCO.setFormValue('APP_EFORM_COMMON', 'BPstation', data.BPstation);
-                    TOPCO.setFormValue('APP_EFORM_COMMON', 'DestinationUser', data.DestinationUser);
+                    if (data.BpStation == "") {
+                        TOPCO.setFormValue(formId, 'MisAdminBpRoleId', data.MisAdminBpRoleId);
+                        TOPCO.setFormValue(formId, 'DestinationUserH', data.DestinationUserH);
+                        TOPCO.setFormValue(formId, 'DestinationUserA', data.DestinationUserA);
+                    }
                 } catch (e) {
                     doTransactionresult = false;
                     return;
@@ -131,14 +138,27 @@ $(document).ready(function () {
         return doTransactionresult;
     }
 
+    TOPCO.FnAfterPost = function (info) {
+        if (info.success == true) {
+            var bpStation = $("#hfBpStation").val();
+            var tempData = $("#hfJsonFormData").val();
+            var loadedData = Ext.decode(tempData);
+
+            if (bpStation == "B"
+                || (bpStation == "F" && loadedData.FRM029.HasReceiver == "Y") ) {
+                sendReceiverReminder();
+            }
+        }
+    }
+
     function validation(data) {
 
         var msg = "";
         var formData = data.FormData.FRM029;
         var systemId = formData.SystemId;
-        var bpStation = data.FormData.APP_EFORM_COMMON.BPstation;
+        var bpStation = $("#hfBpStation").val();
 
-        if (bpStation == "") {
+        if (bpStation == "" || bpStation == undefined) {
             if (systemId == "") {
                 alert(validateMsg["noSystemName"]);
                 return false;
@@ -165,7 +185,7 @@ $(document).ready(function () {
                                 if (this.Value == "") {
                                     if (this.KeyName == "HasOffShelf") {
                                         if (bpStation == "F") {
-                                            msg = "確認主機硬體設備清單無誤廢除，已將主機撤回下架。";
+                                            msg = validateMsg["hasOffShelf"];
                                         }
                                     }
                                     else {
@@ -276,7 +296,7 @@ $(document).ready(function () {
 function loadApproveData() {
     var tempData = $("#hfJsonFormData").val();
     var data = Ext.decode(tempData);
-    var bpStation = data.APP_EFORM_COMMON.BPstation;
+    var bpStation = $("#hfBpStation").val();
 
     if (data.FRM029 == null)
         return;
@@ -418,7 +438,7 @@ function loadApproveData() {
 
         showCoCodeColumns();
 
-        if (data.APP_EFORM_COMMON.BPstation == "F" || data.FRM029.SetupUsageUsers != "") {
+        if (bpStation == "F" || data.FRM029.SetupUsageUsers != "") {
             $("#divSetupUsagerTable").show();
         }
         else {
@@ -465,16 +485,17 @@ function loadTempData() {
             $("#cpExpEndDate").val(data.FRM029.ExpEndDate.replaceAll("/", "-"));
         }
 
-        var usagerInfo = getUsagerInfo(data.APP_EFORM_COMMON.Cocode, data.FRM029.UsageUsers);
-        if (usagerInfo.length != 0) {
-
+        if (data.FRM029.UsageUsersDetail != "" && data.FRM029.UsageUsersDetail != undefined) {
+            var usageUsers = data.FRM029.UsageUsersDetail.split(";");
             $("#usagerTable tbody").empty();
 
             var selectedTable = $("#usagerTable > tbody:last-child");
-            $(usagerInfo).each(function () {
-                appendUsage(selectedTable, this.EmpNo, this.EmpName);
+            $(usageUsers).each(function () {
+                var empInfo = this.split("_");
+                appendUsage(selectedTable, empInfo[0], empInfo[1]);
             });
         }
+
         $("#txtReason").val(data.FRM029.Reason);
     }
 }
@@ -1016,6 +1037,28 @@ function setValue() {
                 }
             }
         }
+    }
+}
+
+function sendReceiverReminder() {
+    var tid = $("#hfDataTid").val();
+
+    if (tid != "" && tid != undefined) {
+        var pid = $("#hfDataPid").val();
+        param = "&pid=" + pid + "&tid=" + tid;
+
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm029.ashx?method=SendReceiverReminderMail' + param,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
     }
 }
 
