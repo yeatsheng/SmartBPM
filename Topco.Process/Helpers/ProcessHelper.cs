@@ -755,31 +755,33 @@ namespace Topco.Process
         public static string GetNextUserId(string users, string applyUserId, string currentUserId, int taskid = -1, Context context = null)
         {
             if (string.IsNullOrEmpty(users)) return string.Empty;
-
             var userList = users.Split(';');
+            var isGetFirst = false;
 
             if (context != null)
             {
-                _logSrv.Log(LogLevel.Information,
-                    string.Format("GetNextUserId:{0}({1})=> {2}({3}) {4} {5}",
-                    context.EnterStep.NodeName,
-                    context.EnterStep.OwnerAccount,
-                    context.Step.NodeName,
-                    currentUserId,
-                    context.EnterStep.TaskID,
-                    context.EnterStep.AutoProcess
-                    ));
-
-                if (context.EnterStep.NodeName == "開始" && !context.EnterStep.AutoProcess)
-                {                    
+                if (context.EnterStep.NodeName[0] != context.Step.NodeName[0] && !context.EnterStep.AutoProcess)
+                {
                     //申請人送件後，如果下一關的串簽內有申請人，並且該關卡如果有設定跳關時，需要做特殊紀錄處理，才不會無窮迴圈
-                    if (context.EnterStep.OwnerAccount == currentUserId && context.EnterStep.TaskID < 0 && context.Step.NodeName.Contains("-"))
+                    if (context.EnterStep.NodeName == "開始" && !context.EnterStep.AutoProcess && context.EnterStep.OwnerAccount == currentUserId && context.EnterStep.TaskID < 0 && context.Step.NodeName.Contains("-"))
                     {
                         context.EnterStep.AutoProcess = true;
                     }
-                    return userList[0];
+                    isGetFirst = true;
+
+                    var hisSteps = context.Task.GetAllUnFinishedSteps();
+                    foreach (BPMProcStep hisStep in hisSteps)
+                    {
+                        if (hisStep.OwnerAccount == currentUserId)
+                        {
+                            isGetFirst = false;
+                            break;
+                        }
+                    }
                 }
             }
+
+            if (isGetFirst) return userList[0];
 
             var isNext = false;
             foreach (var user in userList)
