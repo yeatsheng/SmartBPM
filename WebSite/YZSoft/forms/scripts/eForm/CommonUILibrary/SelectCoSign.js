@@ -187,15 +187,26 @@ TOPCO.FnsReady.push(function () {
 });
 
 $(document).ready(function () {
-    $('#ucSelectCoSign_macCoSign').blur(function () {
+
+    $('#ucSelectCoSign_macCoSign').keyup(function (event) {
+
+        if (event.keyCode != 8) return true;
 
         var textVal = $(this).val();
         if (textVal.endsWith(';') || textVal == '') {
-            debugger;
+            var users = textVal.split(';');
+            var isIllegal = true;
+            for (var i = 0; i < users.length; i++) {
+                if (users[i] == "") continue;
+                if ((users[i].match(/"/g) || []).length != 2 || (users[i].match(/\(/g) || []).length != 1 || (users[i].match(/\)/g) || []).length != 1) {
+                    isIllegal = false;
+                    break;
+                }
+            }
+
+            if (!isIllegal) return true;
 
             TOPCO.clearCosignUsers();
-
-            var users = textVal.split(';');
             users.pop();
             for (var i = 0; i < users.length; i++) {
                 var user = users[i];
