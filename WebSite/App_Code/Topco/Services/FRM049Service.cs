@@ -45,6 +45,7 @@ public class FRM049Service
         var Bdata = nextUsers.Split(';').ToList();
         var Cdata = nextUsers.Split(';').ToList();
         List<string> stationDSigners = GetD_Data(formData, loginUser).Split(';').ToList();
+        //移入部門關卡無簽核人，階層主管第一位簽核人是集董，則將移出部門關卡最後一位簽核人移至階層主管關卡簽核
         if (!Cdata.Any() && stationDSigners[0].Contains(groupChairman))
         {
             List<string> filtered = Bdata.Take(Bdata.Count() - 1).ToList();
@@ -64,7 +65,8 @@ public class FRM049Service
         var nextUsers = GetC_Data(formData);
         var Cdata = nextUsers.Split(';').ToList();
         List<string> stationDSigners = GetD_Data(formData,loginUser).Split(';').ToList();
-        if(stationDSigners[0].Contains(groupChairman))
+        //階層主管第一位簽核人是集董，則將移入部門關卡最後一位簽核人移至階層主管關卡簽核
+        if (stationDSigners[0].Contains(groupChairman))
         {
             List<string> filtered = Cdata.Take(Cdata.Count() - 1).ToList();
             nextUsers = string.Join(";", filtered);
@@ -89,6 +91,7 @@ public class FRM049Service
         CUser = !string.IsNullOrEmpty(CUser) ? CUser + ";" : "";
 
         List<string> stationDSigners = nextUsers.Split(';').ToList();
+        //階層主管第一位簽核人是集董，則將移出部門或移入部門關卡最後一位簽核人加到階層主管關卡簽核
         if (stationDSigners[0].Contains(groupChairman))
         {
             nextUsers = BUser + CUser;
@@ -137,23 +140,12 @@ public class FRM049Service
         var result = "0";
         var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
         var D_data = GetD_Data(formData, loginUser);
-        if(D_data.Contains(groupChairman))
+        //是否需要經集團董事長簽核勾選"需要"或階層主管有集董，就表示要給集董簽核
+        if (formData.FRM049.IsReportToChairman == true || D_data.Contains(groupChairman))
         {
             result = "1";
         }
         return result;
-    }
-
-    /// <summary>
-    /// 設定表單是否有客制流程(若未指定部門條件, 則採預設)
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <param name="userId"></param>
-    /// <param name="formId"></param>
-    public void SetCustomizedApproval(string cocode, string userId, string formId)
-    {
-        BPCustomizedApproval customizedAproval = new BPCustomizedApproval();
-        customizedAproval = _procSrv.GetBPCustomizedApproval(cocode, userId, formId);
     }
     /// <summary>
     /// 取得移出部門關卡簽核資料
@@ -254,8 +246,6 @@ public class FRM049Service
         }
         if (string.IsNullOrEmpty(nextUser))
         {
-            if (!string.IsNullOrEmpty(formData.FRM049.NewCocode) && !string.IsNullOrEmpty(formData.FRM049.NewDeptno) && !string.IsNullOrEmpty(formData.FRM049.NewLeaderEmpno))
-                SetCustomizedApproval(formData.FRM049.NewCocode, formData.FRM049.NewLeaderEmpno, FORM_ID);
             List<string> foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, "supers-1", formData.FRM049.NewLeaderEmpno, appendUserId).Split(';').ToList();
             nextUser = string.Join(";", foodchainuser.Where(x => !stationCSigners.Contains(x)));
             nextUser = _procSrv.ChangeToGChairman(formData.FRM049.NewCocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, nextUser, masterChairman, groupChairman);
