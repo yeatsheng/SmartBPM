@@ -176,12 +176,12 @@
                         <div class="col-4 ContentB">
                             <aspxform:XListBox ID="libEmailAnnounceCocodes" runat="server" DataTextField="DisplayText" DataValueField="EmailID" SelectionMode="Multiple"></aspxform:XListBox>
                         </div>
-                        <div class="col-2 ContentA">
+                        <div class="col-2 Title">
                             <div class="row">
-                                <div class="col-12 ContentA">
+                                <div class="col-12 Title">
                                     <button type="button" class="btn btn-secondary" onclick="addCoCodes('libEmailAnnounceCocodes','libEmailAnnounceCocodeList');">--></button>
                                 </div>
-                                <div class="col-12 ContentA">
+                                <div class="col-12 Title">
                                     <button type="button" class="btn btn-secondary" onclick="minusCoCodes('libEmailAnnounceCocodes','libEmailAnnounceCocodeList');"><--</button>
                                 </div>
                             </div>
@@ -229,12 +229,12 @@
                         <div class="col-4 ContentB">
                             <aspxform:XListBox ID="libEIPAnnounceCocodes" runat="server" DataTextField="COABBV" DataValueField="COCODE" SelectionMode="Multiple"></aspxform:XListBox>
                         </div>
-                        <div class="col-2 ContentA">
+                        <div class="col-2 Title">
                             <div class="row">
-                                <div class="col-12 ContentA">
+                                <div class="col-12 Title">
                                     <button type="button" class="btn btn-secondary" onclick="addCoCodes('libEIPAnnounceCocodes','libEIPAnnounceCocodeList');">--></button>
                                 </div>
-                                <div class="col-12 ContentA">
+                                <div class="col-12 Title">
                                     <button type="button" class="btn btn-secondary" onclick="minusCoCodes('libEIPAnnounceCocodes','libEIPAnnounceCocodeList');"><--</button>
                                 </div>
                             </div>
