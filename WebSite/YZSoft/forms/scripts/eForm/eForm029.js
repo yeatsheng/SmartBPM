@@ -25,8 +25,7 @@ $(document).ready(function () {
     TOPCO.FnAfterPost = function (info) {
         if (info.success == true) {
             var bpStation = $("#hfBpStation").val();
-            var tempData = $("#hfJsonFormData").val();
-            var loadedData = Ext.decode(tempData);
+            var loadedData = TOPCO.tempData["FormData"];
 
             if (bpStation === "B" || (bpStation === "F" && loadedData.FRM029.HasReceiver === "Y"))  {
                 sendReceiverReminder();
@@ -54,7 +53,7 @@ $(document).ready(function () {
             if (bpStation == "F") {
                 var nextReceiver = $("#ddlReceiver").val();
                 if (nextReceiver != "") {
-                    if (nextReceiver == YZSoft.Account) {
+                    if (nextReceiver == YZSoft.LoginUser.Account) {
                         alert(validateMsg["sameReceiver"]);
                         return false;
                     }
@@ -101,7 +100,7 @@ $(document).ready(function () {
                 loadedData.FRM029.SetupUsageUsersDetail = setupUsagersDetail.join(";");
             }
 
-            TOPCO.tempData['FormData'] = loadedData;
+            TOPCO.tempData["FormData"] = loadedData;
         }
 
         if (!validation(data)) return false;
@@ -132,9 +131,6 @@ $(document).ready(function () {
                         TOPCO.setFormValue(formId, 'DestinationUserA', data.DestinationUserA);
                     }
 
-                    //if (data.BpStation === "B" || (data.BpStation === "F" && data.HasReceiver === "Y")) {
-                    //    sendReceiverReminder();
-                    //}
                 } catch (e) {
                     doTransactionresult = false;
                     return;

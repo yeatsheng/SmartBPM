@@ -43,21 +43,7 @@
 
                 if(!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpNo))
                 {
-                    //lblReceiver.Visible = true;
                     receiverRequired.Visible = false;
-
-                    //string[] receiveEmpNoList = formData.FRM029.ReceiveEmpDetail.Split(new char[] { ';' });
-                    //List<string> receiveEmpNames = new List<string>();
-                    //foreach (string receiveEmp in receiveEmpNoList)
-                    //{
-                    //    string[] empInfo = receiveEmp.Split(new char[] { '_' });
-                    //    if (empInfo.Length == 2)
-                    //    {
-                    //        receiveEmpNames.Add(empInfo[1]);
-                    //    }
-                    //}
-
-                    //lblReceiver.InnerText = string.Join(", ", receiveEmpNames.ToArray());
                 }
             }
 

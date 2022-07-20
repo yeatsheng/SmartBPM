@@ -273,12 +273,12 @@ public class eForm029 : YZServiceHandler
             };
         }
 
-        var receiver = new List<string>(formData.FRM029.ReceiveEmpNo.Split(new char[] { ';' }));
         var mailContent = new StringBuilder();
 
         try
         {
-            receiver.AddRange(formData.FRM029.ReceiveEmpNo.Split(new char[] { ';' }));
+            var receiveEmpNoList = new List<string>(formData.FRM029.ReceiveEmpNo.Split(new char[] { ';' }));
+            var receiver = receiveEmpNoList.Last();
 
             mailContent.AppendFormat("本郵件為電子表單系統自動通知，請勿回覆，謝謝<BR /><BR />");
             mailContent.AppendFormat("長官您好! 通知您以下訊息：<BR /><BR />");
@@ -306,7 +306,7 @@ public class eForm029 : YZServiceHandler
                     MsgType = RemindType.EMail,
                     Category = "eForm029Reminder",
                     ExecDate = DateTime.Now,
-                    Receiver = receiver.Last(),
+                    Receiver = receiver,
                     Subject = string.Format("【通知】({0}){1} 發起應用系統使用申請表({2}) 【已通知】",
                                 formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyEmpName,
                                 formData.APP_EFORM_COMMON.FormInstID),
