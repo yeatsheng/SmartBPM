@@ -50,6 +50,16 @@
         rblIsPayrollChanged.XDataBind = rblIsPayrollChanged.GetBPMBindingString(masterTable);
         rblIsLongTermOversea.XDataBind = rblIsLongTermOversea.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+
+        var formData = GetFormData<Form049Data>();
+        var DestinationUserD = formData.FRM049.DestinationUserD; //階層主管關卡簽核人
+        var UserD = DestinationUserD.Split(';').ToList();
+        var LastUserD = UserD[UserD.Count - 1]; //取得階層主管關卡最後一位簽核人
+        //「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
+        if (formData.FRM049.IsReportToChairman == false && formData.FRM049.IsGoToGPChairman == "true" && LastUserD.Equals(LoginUser.UserID))
+        {
+            uceFormApply.HasReportTo = true;
+        }
     }
     /// <summary>
     /// 初始化多語系
