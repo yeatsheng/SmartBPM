@@ -27,6 +27,7 @@
     {
         var masterTable = "FRM049";
         var srv = new FRM049Service(_dbSrv);
+        var _procSrv = new ProcessService();
 
         // 多國語處理
         InitializeLang();
@@ -52,13 +53,19 @@
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
 
         var formData = GetFormData<Form049Data>();
+        var groupChairman=_procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
         var DestinationUserD = formData.FRM049.DestinationUserD; //階層主管關卡簽核人
         var UserD = DestinationUserD.Split(';').ToList();
         var LastUserD = UserD[UserD.Count - 1]; //取得階層主管關卡最後一位簽核人
         //「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
-        if (formData.FRM049.IsReportToChairman == false && formData.FRM049.IsGoToGPChairman == "true" && LastUserD.Equals(LoginUser.UserID))
+        if (formData.FRM049.IsReportToChairman == false && formData.FRM049.IsGoToGPChairman == "true" && LoginUser.UserID.Equals(LastUserD))
         {
             uceFormApply.HasReportTo = true;
+        }
+        //目前簽核者為集團董事長(簽核角色：GroupChairman)，簽核按鈕顯示同意、瞭解和退件
+        if (LoginUser.UserID.Equals(groupChairman))
+        {
+            uceFormApply.HasUnderstand = true;
         }
     }
     /// <summary>
