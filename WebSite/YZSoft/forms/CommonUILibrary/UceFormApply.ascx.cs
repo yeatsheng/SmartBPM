@@ -11,6 +11,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     /// 是否顯示上呈按鈕
     /// </summary>
     public bool HasReportTo { get; set; }
+    /// <summary>
+    /// 是否顯示瞭解按鈕
+    /// </summary>
+    public bool HasUnderstand { get; set; }
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -35,5 +39,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back{0}.gif", imgSuffix); ;
 
         if (HasReportTo) Custom_ReportTo_XButton.CssClass = Custom_ReportTo_XButton.CssClass.Replace("d-none", "");
+        if (HasUnderstand) Custom_Understand_XButton.CssClass = Custom_Understand_XButton.CssClass.Replace("d-none", "");
     }
 }
