@@ -248,7 +248,7 @@ agent.on({
         TOPCO.showLoading(false);
         return result;
     },
-    afterPost: function (info) {
+    afterSubmit: function (proc, info) {
         if (info.success != true) TOPCO.showLoading(false);
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
     }
