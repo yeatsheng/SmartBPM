@@ -748,22 +748,60 @@ namespace Topco.Process
         /// <summary>
         /// 依照人員資料順序取得下一位簽核人員
         /// </summary>
+        /// <param name="context"></param>
         /// <param name="users">人員資料(分號隔開)</param>
-        /// <param name="applyUserId">申請人</param>
         /// <param name="currentUserId">當前簽核人員</param>
         /// <returns></returns>
-        public static string GetNextUserId(string users, string applyUserId, string currentUserId)
+        public static string GetNextUserId(Context context, string users, string currentUserId)
         {
             if (string.IsNullOrEmpty(users)) return string.Empty;
-
             var userList = users.Split(';');
+            var isGetFirst = false;
 
-            if (applyUserId == currentUserId) return userList[0];
+            //_logSrv.Log(LogLevel.Information, string.Format("EnterStep:NodeName={0},OwnerAccount={1},TaskID={2},AutoProcess={3},currentUserId={4},Memo={5}",
+            //      context.EnterStep.NodeName,
+            //      context.EnterStep.OwnerAccount,
+            //      context.EnterStep.TaskID,
+            //      context.EnterStep.AutoProcess,
+            //      currentUserId,
+            //      context.EnterStep.Memo
+            //  ));
+
+            //_logSrv.Log(LogLevel.Information, string.Format("Step:NodeName={0},OwnerAccount={1},TaskID={2},AutoProcess={3},currentUserId={4},Memo={5}",
+            //    context.Step.NodeName,
+            //    context.Step.OwnerAccount,
+            //    context.Step.TaskID,
+            //    context.Step.AutoProcess,
+            //    currentUserId,
+            //    context.Step.Memo
+            //));
+
+            if (context.EnterStep.NodeName[0] != context.Step.NodeName[0] && context.EnterStep.Memo != "AutoProcess")
+            {
+                //申請人送件後，如果下一關的串簽內有申請人，並且該關卡如果有設定跳關時，需要做特殊紀錄處理，才不會無窮迴圈
+                if (context.EnterStep.OwnerAccount == currentUserId && context.EnterStep.TaskID < 0 && context.Step.TaskID < 0 && context.Step.NodeName.Contains("-"))
+                {
+                    context.EnterStep.Memo = "AutoProcess";
+                }
+                isGetFirst = true;
+
+                var hisSteps = context.Task.GetAllUnFinishedSteps();
+                foreach (BPMProcStep hisStep in hisSteps)
+                {
+                    if (hisStep.OwnerAccount == currentUserId)
+                    {
+                        isGetFirst = false;
+                        break;
+                    }
+                }
+            }
+
+            if (isGetFirst) return userList[0];
 
             var isNext = false;
             foreach (var user in userList)
             {
-                if(user == currentUserId)
+                if (user == currentUserId)
                 {
                     isNext = true;
                     continue;

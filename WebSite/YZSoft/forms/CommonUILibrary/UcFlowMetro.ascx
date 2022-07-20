@@ -36,8 +36,11 @@
 
             for (var i = 0; i < $trHistory.length; i++) {
                 var $signCell = $($trHistory[i]).find('td.SignCell');
+                var $actionCell = $($trHistory[i]).find('td.ActionCell');
                 var user = $signCell.html();
                 var stepName = $($trHistory[i]).find('td.StepNameCell').html();
+
+                if ($actionCell.html() === '送件(自動)') $actionCell.html('跳關');
 
                 //代理資訊調整
                 if (user.indexOf('擁有人') >= 0) {

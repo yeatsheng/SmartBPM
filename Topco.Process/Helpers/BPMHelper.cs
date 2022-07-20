@@ -22,7 +22,7 @@ namespace Topco.Process
         /// <param name="cocode"></param>
         /// <param name="empno"></param>
         /// <returns></returns>
-        public static OU GetOU(string cocode,string empno)
+        public static OU GetOU(string cocode, string empno)
         {
             var member = GetMember(cocode, empno);
             if (member == null) return new OU();
@@ -35,15 +35,27 @@ namespace Topco.Process
         /// <param name="cocode"></param>
         /// <param name="empno"></param>
         /// <returns></returns>
-        public static Member GetMember(string cocode,string empno)
+        public static Member GetMember(string cocode, string empno)
         {
+            var logsrv = new APLogService();
             var members = OrgSvr.SearchMember(empno, 100, false);
-            foreach (Member member in members)
+
+            if (members.Count == 0)
             {
-                if (member.ParentOU.Code.StartsWith(cocode)) return member;
+                logsrv.Log(LogLevel.Information, string.Format("GetMember查無此人資料: cocode={0},empno={1}", cocode, empno));
+                return new Member();
             }
 
-            return new Member();
+            foreach (Member member in members)
+            {
+                if (!member.ParentOU.Code.StartsWith(cocode)) continue;
+
+                return member;
+            }
+
+            logsrv.Log(LogLevel.Information, string.Format("GetMember查無此人在該公司資料: cocode={0},empno={1}", cocode, empno));
+
+            return members[0];
         }
         /// <summary>
         /// 取得BPM部門代號
