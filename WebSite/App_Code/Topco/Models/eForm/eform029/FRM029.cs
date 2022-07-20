@@ -120,11 +120,6 @@ public class FRM029
     public string DestinationUserA { get; set; }
 
     /// <summary>
-    /// 接案人關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
-    /// </summary>
-    public string DestinationUserF { get; set; }
-
-    /// <summary>
     /// 會簽人員關卡上一簽核人
     /// </summary>
     public string XUserH { get; set; }

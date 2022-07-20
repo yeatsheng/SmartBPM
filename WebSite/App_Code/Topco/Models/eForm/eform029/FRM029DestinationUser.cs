@@ -16,10 +16,6 @@ public class FRM029DestinationUser
     /// </summary>
     public string MisAdminBpRoleId { get; set; }
     /// <summary>
-    /// 軟體安裝者的簽核角色
-    /// </summary>
-    public string InstallersBpRoleId { get; set; }
-    /// <summary>
     /// 會簽人員關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
     /// </summary>
     public string DestinationUserH { get; set; }
@@ -27,9 +23,5 @@ public class FRM029DestinationUser
     /// 階層主管關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
     /// </summary>
     public string DestinationUserA { get; set; }
-    /// <summary>
-    /// 接案人關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
-    /// </summary>
-    public string DestinationUserF { get; set; }
 
 }

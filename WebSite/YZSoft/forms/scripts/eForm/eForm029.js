@@ -15,16 +15,26 @@ $(document).ready(function () {
     });
 
     TOPCO.FnBeforeDraft = function (data) {
-        TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
-
-        setValue();
-
-        if (!validation(TOPCO.tempData)) return false;
-
-        return true;
+        return doTrasaction(data);
     }
 
     TOPCO.FnBeforeSubmit = function (data) {
+        return doTrasaction(data);
+    }
+
+    TOPCO.FnAfterPost = function (info) {
+        if (info.success == true) {
+            var bpStation = $("#hfBpStation").val();
+            var tempData = $("#hfJsonFormData").val();
+            var loadedData = Ext.decode(tempData);
+
+            if (bpStation === "B" || (bpStation === "F" && loadedData.FRM029.HasReceiver === "Y"))  {
+                sendReceiverReminder();
+            }
+        }
+    }
+
+    function doTrasaction(data) {
         TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
         var bpStation = $("#hfBpStation").val();
 
@@ -39,18 +49,18 @@ $(document).ready(function () {
                 loadedData.FRM029.ReceiveEmpNo = $("#ddlReceiver").val();
                 loadedData.FRM029.ReceiveEmpDetail = $("#ddlReceiver").val() + "_" + $("#ddlReceiver option:selected").text();
                 loadedData.FRM029.HasReceiver = "N";
-
-                loadedData.FRM029.DestinationUserF = loadedData.FRM029.ReceiveEmpNo;
             }
 
             if (bpStation == "F") {
                 var nextReceiver = $("#ddlReceiver").val();
                 if (nextReceiver != "") {
+                    if (nextReceiver == YZSoft.Account) {
+                        alert(validateMsg["sameReceiver"]);
+                        return false;
+                    }
                     loadedData.FRM029.HasReceiver = "Y";
                     loadedData.FRM029.ReceiveEmpNo += ";" + nextReceiver;
                     loadedData.FRM029.ReceiveEmpDetail += ";" + nextReceiver + "_" + $("#ddlReceiver option:selected").text();
-
-                    loadedData.FRM029.DestinationUserF = loadedData.FRM029.ReceiveEmpNo;
                 }
                 else {
                     loadedData.FRM029.HasReceiver = "N";
@@ -114,13 +124,17 @@ $(document).ready(function () {
                         doTransactionresult = false;
                         return;
                     }
-                   
+
                     //將要寫入的資料補充進去
                     if (data.BpStation == "") {
                         TOPCO.setFormValue(formId, 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                         TOPCO.setFormValue(formId, 'DestinationUserH', data.DestinationUserH);
                         TOPCO.setFormValue(formId, 'DestinationUserA', data.DestinationUserA);
                     }
+
+                    //if (data.BpStation === "B" || (data.BpStation === "F" && data.HasReceiver === "Y")) {
+                    //    sendReceiverReminder();
+                    //}
                 } catch (e) {
                     doTransactionresult = false;
                     return;
@@ -133,22 +147,9 @@ $(document).ready(function () {
                 return;
             }
         });
-       
+
         TOPCO.showLoading(false);
         return doTransactionresult;
-    }
-
-    TOPCO.FnAfterPost = function (info) {
-        if (info.success == true) {
-            var bpStation = $("#hfBpStation").val();
-            var tempData = $("#hfJsonFormData").val();
-            var loadedData = Ext.decode(tempData);
-
-            if (bpStation == "B"
-                || (bpStation == "F" && loadedData.FRM029.HasReceiver == "Y") ) {
-                sendReceiverReminder();
-            }
-        }
     }
 
     function validation(data) {
