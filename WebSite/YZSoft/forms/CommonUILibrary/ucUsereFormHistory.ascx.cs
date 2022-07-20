@@ -151,12 +151,9 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
                     USERID = LoginUser.UserID
                 });
 
-                if (dtEF.Rows.Count > 0)
-                {
-                    dt.Columns["FormInstID"].MaxLength = dtEF.Columns["FormInstID"].MaxLength;
-                    dt.Columns["ItemClient"].MaxLength = dtEF.Columns["ItemClient"].MaxLength;
-                    dt.Merge(dtEF);
-                }
+                dt.Columns["FormInstID"].MaxLength = 200;
+                dt.Columns["ItemClient"].MaxLength = 500;
+                dt.Merge(dtEF);
             }
             #endregion
         }

@@ -7,6 +7,7 @@ using System.Web.UI.WebControls;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
 {
+    private bool _hasApprove = true;
     /// <summary>
     /// 是否顯示上呈按鈕
     /// </summary>
@@ -15,6 +16,11 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     /// 是否顯示瞭解按鈕
     /// </summary>
     public bool HasUnderstand { get; set; }
+    public bool HasApprove
+    {
+        get { return _hasApprove; }
+        set { _hasApprove = value; }
+    }
 
     protected void Page_Load(object sender, EventArgs e)
     {
