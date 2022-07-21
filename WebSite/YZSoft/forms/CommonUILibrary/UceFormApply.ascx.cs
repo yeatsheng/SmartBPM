@@ -16,6 +16,9 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     /// 是否顯示瞭解按鈕
     /// </summary>
     public bool HasUnderstand { get; set; }
+    /// <summary>
+    /// 是否顯示送件按鈕
+    /// </summary>
     public bool HasApprove
     {
         get { return _hasApprove; }
@@ -46,5 +49,8 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
 
         if (HasReportTo) Custom_ReportTo_XButton.CssClass = Custom_ReportTo_XButton.CssClass.Replace("d-none", "");
         if (HasUnderstand) Custom_Understand_XButton.CssClass = Custom_Understand_XButton.CssClass.Replace("d-none", "");
+        if (!HasApprove) Custom_Approve_XButton.Style.Add("display", "none");
+
+
     }
 }

@@ -67,4 +67,27 @@ public class SharedService
 
         return userid;
     }
+    /// <summary>
+    /// 取得轉換後的Super EF ID
+    /// </summary>
+    /// <param name="userID"></param>
+    /// <returns></returns>
+    public string GetEasyFlowSuperHashId(string userID)
+    {
+        var szPlainTextKey = string.Format("{0}@{1}#ZWlwLnRvcGNvLWdsb2JhbC5jb20=", userID, DateTime.Now.AddHours(1).ToString("yyyyMMdd"));
+
+        using (var md5Hash = System.Security.Cryptography.MD5.Create())
+        {
+
+            var data = md5Hash.ComputeHash(Encoding.UTF8.GetBytes(szPlainTextKey));
+            var sBuilder = new StringBuilder();
+            for (int i = 0; i < data.Length; i++)
+            {
+                sBuilder.Append(data[i].ToString("x2"));
+            }
+
+            return sBuilder.ToString();
+        }
+    }
+
 }
