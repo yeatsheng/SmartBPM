@@ -16,6 +16,7 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var srv = new FRM029Service(_dbSrv);
+        var processSrv = new ProcessService();
         var formName = PageLangs.Get("EFormName_029", "應用系統使用申請表");
 
         Title = formName;
@@ -34,7 +35,7 @@
             hfJsonFormData.Value = GetJsonFormData<Form029Data>();
             hfBpStation.Value = bpStation;
 
-            if (bpStation.Equals("B") || (bpStation.Equals("F") && !formData.FRM029.SystemId.Equals("007")))
+            if (bpStation.Equals("B") || bpStation.Equals("F"))
             {
                 divReceiver.Visible = true;
                 ddlReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
@@ -62,6 +63,21 @@
             if (!string.IsNullOrEmpty(formData.FRM029.SetupUsageUsersDetail) && !bpStation.Equals("F"))
             {
                 amsViewTitleRow.Visible = true;
+            }
+
+            // 集團董事長非A公司策略長室(00G00)的人員使用瞭解按鈕
+            if (LoginUser.UserID.Equals(processSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GROUPCHAIRMAN")))
+            {
+                if (!(formData.APP_EFORM_COMMON.Cocode.Equals("A")
+                    && formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G00")))
+                {
+                    uceFormApply.HasUnderstand = true;
+                }
+            }
+
+            if (bpStation.Equals("B") || bpStation.Equals("H"))
+            {
+                uceFormApply.HasUnderstand = true;
             }
         }
 
