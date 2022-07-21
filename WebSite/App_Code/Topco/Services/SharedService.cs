@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Web;
 
 /// <summary>
@@ -38,4 +39,55 @@ public class SharedService
     {
         return string.Format("{0}:{1}.{2}", sourceName, tableName, colName);
     }
+    /// <summary>
+    /// 取得轉換後EF ID
+    /// </summary>
+    /// <param name="userID"></param>
+    /// <returns></returns>
+    public string GetEasyFlowHashID(string userID)
+    {
+        var userid = string.Empty;
+        var tOriData = Encoding.UTF8.GetBytes(userID);
+        var sRet = Convert.ToBase64String(tOriData);
+        var iLength = sRet.Length;
+        var ran = new Random();
+
+        if (iLength <= 0) return userid;
+
+        for (int i = 0; i < iLength * 2; i++)
+        {
+            if (i % 2 == 0)
+            {
+                userid += sRet.Substring(i / 2, 1);
+                continue;
+            }
+
+            userid += (char)(65 + (ran.Next() % 26));
+        }
+
+        return userid;
+    }
+    /// <summary>
+    /// 取得轉換後的Super EF ID
+    /// </summary>
+    /// <param name="userID"></param>
+    /// <returns></returns>
+    public string GetEasyFlowSuperHashId(string userID)
+    {
+        var szPlainTextKey = string.Format("{0}@{1}#ZWlwLnRvcGNvLWdsb2JhbC5jb20=", userID, DateTime.Now.AddHours(1).ToString("yyyyMMdd"));
+
+        using (var md5Hash = System.Security.Cryptography.MD5.Create())
+        {
+
+            var data = md5Hash.ComputeHash(Encoding.UTF8.GetBytes(szPlainTextKey));
+            var sBuilder = new StringBuilder();
+            for (int i = 0; i < data.Length; i++)
+            {
+                sBuilder.Append(data[i].ToString("x2"));
+            }
+
+            return sBuilder.ToString();
+        }
+    }
+
 }

@@ -3201,13 +3201,13 @@ YZSoft.TOPCO.PostButtonList_init = function (Custom_PostButtonList_XDropDownList
 
                 if (btnName == '瞭解' && YZSoft.TOPCO.Custom_Understand_XButton != undefined) {
                     YZSoft.TOPCO.Custom_Understand_XButton.alt = index;
-                    YZSoft.TOPCO.Custom_Understand_XButton.classList.remove('d-none');
+                    //YZSoft.TOPCO.Custom_Understand_XButton.classList.remove('d-none');
                     return;
                 }
 
                 if (btnName == '上呈' && YZSoft.TOPCO.Custom_ReportTo_XButton != undefined) {
                     YZSoft.TOPCO.Custom_ReportTo_XButton.alt = index;
-                    YZSoft.TOPCO.Custom_ReportTo_XButton.classList.remove('d-none');
+                    //YZSoft.TOPCO.Custom_ReportTo_XButton.classList.remove('d-none');
                     return;
                 }
 
