@@ -25,7 +25,7 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
     {
         get
         {
-            return new SharedService().GetEasyFlowHashID(LoginUser.UserID);
+            return new SharedService().GetEasyFlowSuperHashId(LoginUser.UserID);
         }
     }
 
@@ -94,7 +94,7 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
 	            group by s.TaskID
             ),
             BPM as (
-	            select BPM_BASE.Cocode as 'CoCode',BPM_BASE.FormInstID,BPM_BASE.Folio,BPM_BASE.SDateTime,'../Read.aspx?pid=' + CONVERT(varchar,BPM_STEP.StepID) + '&tid=' + Convert(varchar,BPM_BASE.TaskID)  as ItemClient
+	            select BPM_BASE.Cocode as 'CoCode',BPM_BASE.FormInstID,BPM_BASE.Folio,BPM_BASE.SDateTime,'/BPM/yzsoft/forms/Read.aspx?tid=' + Convert(varchar,BPM_BASE.TaskID)  as 'ItemClient'
 	            from BPM_BASE
 	            inner join BPM_STEP on BPM_BASE.TaskID = BPM_STEP.TaskID
             ),
@@ -130,6 +130,7 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
 		                resdd004 branchNo,
 		                resdd005 serialNo,
 		                resdd006 ApproveNo,
+                        resak1.resak002 AS SUserName,
 		                Convert(DateTime, resda015) SDateTime
 	                FROM resdd AS resdd with(nolock)    
 	                INNER JOIN resda AS resda ON resdd001 = resda001 AND resdd002 = resda002
@@ -137,8 +138,8 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
 	                WHERE (resak1.resak001 = @USERID) AND (resda021 IN ('2','3','4')) 
                 )
                 SELECT 
-                cocode as CoCode,formatEFormInstID AS 'FormInstID' ,max(A.eFormInstFolio) AS 'Folio' ,max(SDateTime) AS 'SDateTime' ,
-                '/EFNET/src/_Common/AppUtil/OEMLogin/OEMLogin.aspx?Action=EIP&FormType=Reply&formStatus=Display&Subject=&Lang=Lang01&FormId='+max(A.DocID)+'&sheetNo='+eFormInstID+'&flowNo='+max(flowNo)+'&branchNo='+max(branchNo)+'&serialNo='+max(serialNo)+'&ApproveNo='+max(ApproveNo) as ItemClient
+                cocode as CoCode,formatEFormInstID AS 'FormInstID' ,CONVERT(varchar(20), max(SDateTime), 120)+' '+max(SUserName)+'::'+max(A.eFormInstFolio) AS 'Folio' ,
+                max(SDateTime) AS 'SDateTime','/EFNET/sso/sso_entry.aspx?Action=EIP&FormStatus=Display&ProgramId='+max(A.DocID)+'&SheetNo='+eFormInstID as 'ItemClient'
                 FROM A
                 where LEN(isnull(formatEFormInstID,'')) > 0 AND A.cocode = @Cocode
                 GROUP BY A.DocID,A.eFormInstID,A.formatEFormInstID,cocode  
