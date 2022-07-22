@@ -778,11 +778,15 @@ namespace Topco.Process
                 context.Step.Memo
             ));
 
-            if (context.EnterStep.NodeName[0] != context.Step.NodeName[0] && context.EnterStep.Memo != context.EnterStep.NodeName)
+            var enterStepBPStation = context.EnterStep.NodeName[0];
+            var stepBPStation = context.Step.NodeName[0];
+            char recordBPStation = string.IsNullOrEmpty(context.EnterStep.Memo) ? ' ' : context.EnterStep.Memo[0];
+
+            if (enterStepBPStation != stepBPStation && recordBPStation != stepBPStation)
             {
                 isGetFirst = true;
                 //避免BPM跳關時，前一關節點名稱辨識問題，所以在各個流程紀錄前一關的節點名稱紀錄，以便判斷該關是否執行過
-                if (string.IsNullOrEmpty(context.EnterStep.Memo)) context.EnterStep.Memo = context.EnterStep.NodeName;
+                context.EnterStep.Memo = Convert.ToString(stepBPStation);
             }
 
             if (isGetFirst) return userList[0];
