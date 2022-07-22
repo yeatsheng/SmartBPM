@@ -758,42 +758,31 @@ namespace Topco.Process
             var userList = users.Split(';');
             var isGetFirst = false;
 
-            //_logSrv.Log(LogLevel.Information, string.Format("EnterStep:NodeName={0},OwnerAccount={1},TaskID={2},AutoProcess={3},currentUserId={4},Memo={5}",
-            //      context.EnterStep.NodeName,
-            //      context.EnterStep.OwnerAccount,
-            //      context.EnterStep.TaskID,
-            //      context.EnterStep.AutoProcess,
-            //      currentUserId,
-            //      context.EnterStep.Memo
-            //  ));
+            _logSrv.Log(LogLevel.Information, string.Format("{0} EnterStep:NodeName={1},OwnerAccount={2},TaskID={3},AutoProcess={4},currentUserId={5},Memo={6}",
+                  DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fffffff"),
+                  context.EnterStep.NodeName,
+                  context.EnterStep.OwnerAccount,
+                  context.EnterStep.TaskID,
+                  context.EnterStep.AutoProcess,
+                  currentUserId,
+                  context.EnterStep.Memo
+              ));
 
-            //_logSrv.Log(LogLevel.Information, string.Format("Step:NodeName={0},OwnerAccount={1},TaskID={2},AutoProcess={3},currentUserId={4},Memo={5}",
-            //    context.Step.NodeName,
-            //    context.Step.OwnerAccount,
-            //    context.Step.TaskID,
-            //    context.Step.AutoProcess,
-            //    currentUserId,
-            //    context.Step.Memo
-            //));
+            _logSrv.Log(LogLevel.Information, string.Format("{0} Step:NodeName={1},OwnerAccount={2},TaskID={3},AutoProcess={4},currentUserId={5},Memo={6}",
+                DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fffffff"),
+                context.Step.NodeName,
+                context.Step.OwnerAccount,
+                context.Step.TaskID,
+                context.Step.AutoProcess,
+                currentUserId,
+                context.Step.Memo
+            ));
 
-            if (context.EnterStep.NodeName[0] != context.Step.NodeName[0] && context.EnterStep.Memo != "AutoProcess")
+            if (context.EnterStep.NodeName[0] != context.Step.NodeName[0] && context.EnterStep.Memo != context.EnterStep.NodeName)
             {
-                //申請人送件後，如果下一關的串簽內有申請人，並且該關卡如果有設定跳關時，需要做特殊紀錄處理，才不會無窮迴圈
-                if (context.EnterStep.OwnerAccount == currentUserId && context.EnterStep.TaskID < 0 && context.Step.TaskID < 0 && context.Step.NodeName.Contains("-"))
-                {
-                    context.EnterStep.Memo = "AutoProcess";
-                }
                 isGetFirst = true;
-
-                var hisSteps = context.Task.GetAllUnFinishedSteps();
-                foreach (BPMProcStep hisStep in hisSteps)
-                {
-                    if (hisStep.OwnerAccount == currentUserId)
-                    {
-                        isGetFirst = false;
-                        break;
-                    }
-                }
+                //避免BPM跳關時，前一關節點名稱辨識問題，所以在各個流程紀錄前一關的節點名稱紀錄，以便判斷該關是否執行過
+                if (string.IsNullOrEmpty(context.EnterStep.Memo)) context.EnterStep.Memo = context.EnterStep.NodeName;
             }
 
             if (isGetFirst) return userList[0];
