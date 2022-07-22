@@ -32,6 +32,11 @@
         var masterTable = "FRM049";
         var srv = new FRM049Service(_dbSrv);
 
+        if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
+        {
+            ScriptManager.RegisterStartupScript(this, GetType(), "showalert", "alert('" + PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！") + "');history.back();", true);
+        }
+
         // 多國語處理
         InitializeLang();
 

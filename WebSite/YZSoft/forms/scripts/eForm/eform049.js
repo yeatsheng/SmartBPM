@@ -6,7 +6,7 @@
 
     TOPCO.FnBeforeSubmit = function (data) {
         return applyDoTransaction(data);
-    }    
+    }
 });
 TOPCO.FnsReady.push(function () {
     var options = '';

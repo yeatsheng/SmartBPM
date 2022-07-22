@@ -303,6 +303,30 @@ public class FRM049Service
 
     #region UI Data
     /// <summary>
+    /// 表單載入時，逐一驗證申請人是否符合申請資格
+    /// </summary>
+    /// <param name="cocode">表單公司別</param>
+    /// <param name="empno">申請人工號</param>
+    /// <param name="date">申請日期</param>
+    /// <param name="dclass">申請人職等</param>
+    /// <returns></returns>
+    public bool CheckUserIsOK(string cocode,string empno,string date,int dclass)
+    {
+        var result = false;
+        var chairman = _procSrv.GetBPRoleUser(cocode, "Chairman");
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT * FROM FRM049_R2 WHERE CoCode=@CoCode AND Empno=@Empno AND ( @ApplyDate BETWEEN StartDateTime AND StopDateTime)");
+            var sqlParams = new { CoCode = cocode, Empno = empno , ApplyDate=date};
+            var dt = ee.ExecuteDataTable(sql, sqlParams);
+            if (dclass >= 6 && empno != (chairman) && dt.Rows.Count > 0)
+            {
+                result = true;
+            }
+        }
+        return result;
+    }
+    /// <summary>
     /// 取得公司別資料
     /// </summary>
     /// <returns></returns>
