@@ -266,6 +266,7 @@
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
+            validateMsg = undefined;
             TOPCO.FnBeforeSubmit = function (data) {
                 return doTransaction(data);
             }

@@ -30,8 +30,9 @@
             var lastUser = '';
             var appendUsers = [];
             var coSignName = '<%=PageLangs.Get("countersigned", "會簽中")%>';
+            var instSignName = '<%=PageLangs.Get("instSignName", "加簽中")%>';
             var length = $trHistory.length;
-
+           
             $('#<%= h2Status.ClientID %>').addClass('font-red');
 
             for (var i = 0; i < $trHistory.length; i++) {
@@ -58,6 +59,12 @@
                     if (stepName != undefined && stepName.indexOf('會簽') >= 0) {
                         length -= 1;
                         lastUser = coSignName;
+                        continue;
+                    }
+
+                    if (stepName != undefined && stepName.indexOf('加簽') >= 0) {
+                        length -= 1;
+                        lastUser = instSignName;
                         continue;
                     }
 
