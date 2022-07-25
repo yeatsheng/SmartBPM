@@ -9,3 +9,11 @@
         <aspxform:XAttachments ID="attAttachFiles" runat="server" Width="100%"></aspxform:XAttachments>
     </div>
 </div>
+<script>
+    agent.on({
+        ready: function () {
+            var $attAttachFiles = $('#<%= attAttachFiles.ClientID  %> input');
+            $attAttachFiles.parent().prev().html('<%= PageLangs.Get("EForm_AttachFile_Add","新增附件") %>');
+        }
+    });
+</script>

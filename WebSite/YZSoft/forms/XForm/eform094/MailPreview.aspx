@@ -48,7 +48,7 @@
         <div style='padding-bottom: 30px; width: 1024px; margin: 0 auto 0 auto;'>
             <div style='width: 1024px; margin-top: 30px;'>
                 <h3 style='display: block; margin-left: 6px; vertical-align: baseline; font-size: 1.2em; color: #027b94;'>
-                    <img src="../../images/eForm/title_mark.gif" /><%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別：") %></h3>
+                    <img src="../../images/eForm/title_mark.gif" /><%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別") %></h3>
                 <table style='width: 1024px; height: 110px; margin-top: 4px; background-color: #dcdcdc;'>
                     <tr>
                         <th style='width: 10%; height: 30px; padding: 4px 0 2px 8px; white-space: nowrap; vertical-align: middle; color: #027b94;'>
@@ -58,12 +58,12 @@
                             <asp:Label ID="lblAnnounceDeptValue" runat="server"></asp:Label>
                         </td>
                         <th style='width: 10%; height: 30px; padding: 4px 0 2px 8px; white-space: nowrap; vertical-align: middle; color: #027b94;'>
-                            <img src="../../images/eForm/th_dot.gif" /><%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別：") %></th>
+                            <img src="../../images/eForm/th_dot.gif" /><%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別") %></th>
                         <td>
                             <asp:Label ID="lblAnnounceClassValue" runat="server"></asp:Label>
                         </td>
                         <th style='width: 10%; height: 30px; padding: 4px 0 2px 8px; white-space: nowrap; vertical-align: middle; color: #027b94;'>
-                            <img src="../../images/eForm/th_dot.gif" /><%= PageLangs.Get("eform094_label_AnnouncePersion","公告人員：") %></th>
+                            <img src="../../images/eForm/th_dot.gif" /><%= PageLangs.Get("eform094_label_AnnouncePersion","公告人員") %></th>
                         <td>
                             <asp:Label ID="lblAnnouncePersion" runat="server"></asp:Label>
                         </td>
@@ -72,12 +72,12 @@
             </div>
             <div style='padding-top: 20px; clear: both; width: 1024px;'>
                 <h3 style='display: block; margin-left: 6px; vertical-align: baseline; font-size: 1.2em; color: #027b94;'>
-                    <img src="../../images/eForm/title_mark.gif" /><%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %></h3>
+                    <img src="../../images/eForm/title_mark.gif" /><%= PageLangs.Get("eform094_label_AnnounceContent","內容") %></h3>
                 <div style='solid #c8c9cb; margin-top: 4px; width: 1024px;'>
                     <table style='width: 1024px;'>
                         <tr>
                             <th style='background-color: #fcee62; border: 1; width: 93px; text-align: left;'>
-                                <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
+                                <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨") %>
                             </th>
                             <td style='background-color: #ffffcc; width: 931px;'>
                                 <asp:Label ID="lblAnnounceTopic" runat="server"></asp:Label>
@@ -85,7 +85,7 @@
                         </tr>
                         <tr>
                             <th style='background-color: #f1f1f2; text-align: left; width: 93px;'>
-                                <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
+                                <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                             </th>
                             <td style='width: 931px;'>
                                 <asp:Label ID="lblAnnounceContent" runat="server"></asp:Label>
@@ -93,7 +93,7 @@
                         </tr>
                         <tr>
                             <th style='background-color: #f1f1f2; text-align: left; width: 93px;'>
-                                <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結：") %>
+                                <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %>
                             </th>
                             <td style='width: 931px;'>
                                 <asp:HyperLink ID="hlkAnnounceLinkURL" Target="_blank" runat="server" Visible="false"><%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %></asp:HyperLink>
@@ -102,7 +102,7 @@
                         </tr>
                         <tr id="trAnnounceDate" runat="server" visible="false">
                             <th style='background-color: #ff7b0d; text-align: left; width: 93px;'>
-                                <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限：") %>
+                                <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限") %>
                             </th>
                             <td style='background-color: #fcdabf; width: 931px;'>
                                 <asp:Label ID="lblAnnounceDate" runat="server"></asp:Label>

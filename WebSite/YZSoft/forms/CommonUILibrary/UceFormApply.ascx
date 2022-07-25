@@ -43,7 +43,7 @@
 
     RecedeBack = function (btn_ele) {
 
-        if (!confirm('將表單進行退件，是否確認？')) return;
+        if (!confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return;
 
         if (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled) {
             YZSoft.TOPCO.Custom_RecedeBack_Function(this);

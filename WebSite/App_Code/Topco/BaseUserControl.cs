@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Web;
+using System.Linq;
 using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
@@ -25,6 +26,8 @@ public class BaseUserControl : System.Web.UI.UserControl
         {
             var fullName = this.GetType().Name;
             var splitNames = fullName.Split('_');
+
+            if (splitNames.Any(x => x.StartsWith("eform"))) return splitNames.FirstOrDefault(x => x.StartsWith("eform"));
 
             return splitNames[splitNames.Length - 2];
         }

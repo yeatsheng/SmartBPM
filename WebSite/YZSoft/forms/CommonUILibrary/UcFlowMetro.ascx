@@ -41,11 +41,11 @@
                 var user = $signCell.html();
                 var stepName = $($trHistory[i]).find('td.StepNameCell').html();
 
-                if ($actionCell.html() === '送件(自動)') $actionCell.html('跳關');
+                if ($actionCell.html() === '送件(自動)') $actionCell.html('<%=PageLangs.Get("EForm_Action_BYPASS", "跳關")%>');
 
                 //代理資訊調整
                 if (user.indexOf('擁有人') >= 0) {
-                    user = user.replace('擁有人', '代理');
+                    user = user.replace('擁有人', '<%=PageLangs.Get("EForm_FlowMetro_Substitute", "代理")%>');
                     $signCell.html(user);
                     user = user.replace('<span class="Owner">', '').replace('</span>', '');
                 }

@@ -110,14 +110,14 @@
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray"><%= PageLangs.Get("eform094_label_AnnounceType","申請性質") %></div>
                         <div class="col-2 Title bg-light-gray">
-                            <%= PageLangs.Get("eform094_label_AnnounceRange","公告範圍：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceRange","公告範圍") %>
                         </div>
                         <div class="col-2 ContentB">
                             <aspxform:XLabel ID="lblAnnounceRange" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
-                            <%= PageLangs.Get("eform094_label_AnnounceRangeClass","申請類型：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceRangeClass","申請類型") %>
                         </div>
                         <div class="col-6 ContentB">
                             <aspxform:XLabel ID="lblAnnounceRangeClass" runat="server"></aspxform:XLabel>
@@ -129,7 +129,7 @@
                             <%= PageLangs.Get("eform094_label_EmailAnnounce","Email 公告") %>
                         </div>
                         <div class="col-2 Title bg-light-gray">
-                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidEmailAnnounceCocodeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -137,14 +137,14 @@
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
-                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEmailAnnounceTopic" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
-                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEmailAnnounceContent" runat="server"></aspxform:XLabel>
@@ -153,21 +153,21 @@
                     <div class="row TBborder" id="divEIP" style="display: none;">
                         <div class="col-12 Title bg-gray"><%= PageLangs.Get("eform094_label_EIPAnnounce","EIP 公告") %></div>
                         <div class="col-2 Title bg-light-gray">
-                            <%= PageLangs.Get("eform094_label_AnnounceDeptValue","公告部門：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceDeptValue","公告部門") %>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
-                            <%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別") %>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
-                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidEIPAnnounceCocodeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -175,26 +175,26 @@
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
-                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceTopic" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
-                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceContent" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-light-gray">
-                            <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceLinkURL" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-light-gray">
-                            <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidEIPAnnounceDateS" runat="server" HiddenInput="true"></aspxform:XTextBox>
