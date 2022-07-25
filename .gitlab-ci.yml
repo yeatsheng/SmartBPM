@@ -34,7 +34,7 @@ dev publish:
     - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
     - cd ..
-    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server" -Recurse -Force
+    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server\\UserDll" -Recurse -Force
     - echo "==================================== process deploy ===================================="  
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
@@ -100,7 +100,7 @@ stage 10.129.1.92:
     - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
     - cd ..
-    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server" -Recurse -Force
+    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server\\UserDll" -Recurse -Force
     - echo "==================================== process deploy ===================================="
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
@@ -131,7 +131,7 @@ new stage publish:
     - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
     - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
     - echo "==================================== process dll build ===================================="    
-    - Copy-Item -Path  "Topco.Process\\bin\\Debug\\*" -Destination "Server" -Recurse -Force
+    - Copy-Item -Path  "Topco.Process\\bin\\Debug\\*" -Destination "Server\\UserDll" -Recurse -Force
     - echo "==================================== process deploy ===================================="
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
@@ -168,7 +168,7 @@ new stage publish:
     - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
     - cd ..
-    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server" -Recurse -Force
+    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "Server\\UserDll" -Recurse -Force
     - echo "==================================== process deploy ===================================="
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
