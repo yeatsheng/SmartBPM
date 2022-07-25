@@ -10,17 +10,17 @@
         return window.frameElement.containerPanel.ownerCt.ownerCt;
     },//取得BPM表單工具列物件
     getOwnerCtItems: function (targetOwnerCt) {
-        if (targetOwnerCt === undefined) targetOwnerCt = GetOwnerCt();
+        if (targetOwnerCt === undefined) targetOwnerCt = TOPCO.getOwnerCt();
         return targetOwnerCt.toolbar.items.items;
     },//取得BPM表單工具列項目
     triggerClick: function (index) {
-        var targetOwnerCt = GetOwnerCt();
-        var items = GetOwnerCtItems(targetOwnerCt);
+        var targetOwnerCt = TOPCO.getOwnerCt();
+        var items = TOPCO.getOwnerCtItems(targetOwnerCt);
         targetOwnerCt.post(items[index].link);
         return false;
     },//觸發BPM工具列按鈕
     triggerClickByName: function (name) {
-        var index = getToolBarItmeIndex(name);
+        var index = TOPCO.getToolBarItmeIndex(name);
         TOPCO.triggerClick(index);
         return false;
     },//觸發BPM工具列按鈕
