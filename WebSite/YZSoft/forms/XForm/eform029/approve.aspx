@@ -42,7 +42,7 @@
                 ddlReceiver.DataBind();
                 ddlReceiver.Items.Insert(0, new ListItem("", ""));
 
-                if(!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpNo))
+                if (!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpNo))
                 {
                     receiverRequired.Visible = false;
                 }
@@ -72,6 +72,7 @@
                     && formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G00")))
                 {
                     uceFormApply.HasUnderstand = true;
+                    uceFormApply.HasApprove = false;
                 }
             }
 
@@ -143,7 +144,7 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="true"></uc3:uceFormApplyInfoHR>
-                    <br />
+                    <br>
 
                     <div class="row TBborder justify-content-end">
                         <div class="col-6 ContentB">
@@ -312,7 +313,7 @@
                             <label id="lblReason" style="text-wrap: normal; white-space: nowrap;"></label>
                         </div>
                     </div>
-                    <br />
+                    <br>
 
                     <div class="row TBborder" id="amsViewTitleRow" runat="server" visible="false">
                         <div class="col-3 Title bg-gray LineR">
@@ -379,7 +380,7 @@
                         </div>
                     </div>
 
-                    <br />
+                    <br>
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
@@ -411,7 +412,7 @@
                         </p>
                     </div>
 
-                    <br />
+                    <br>
 
                     <uc3:uceFormComment ID="uceFormComment" runat="server" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
@@ -437,7 +438,8 @@
                 noReceiver: '<%= string.Format(PageLangs.Get("EForm_Msg_PleaseSelect","請選擇{0}!"), PageLangs.Get("EForm029_ReceiveEmployee","接案人")) %>',
                 noSetupUsagers: '<%= PageLangs.Get("EForm029_Msg_EForm029_UsageUsers","的使用人員名單為必填！") %>',
                 hasOffShelf: '<%= PageLangs.Get("EForm029_Msg_HasOffShelfAlert","確認主機硬體設備清單無誤廢除，已將主機撤回下架。") %>',
-                sameReceiver: '<%= PageLangs.Get("EForm029_Msg_SameReceiver","接案人不允許設定為目前簽核人！") %>'
+                sameReceiver: '<%= PageLangs.Get("EForm029_Msg_SameReceiver","接案人不允許設定為目前簽核人！") %>',
+                requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>'
             };
         });
     </script>

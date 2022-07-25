@@ -65,39 +65,46 @@ $(document).ready(function () {
                     loadedData.FRM029.HasReceiver = "N";
                 }
 
-                var setupUsagers = [];
-                var setupUsagersDetail = [];
-                $("[id^='amsTable_']").each(function () {
-                    var id = $(this).attr("id");
-                    var deptNo = "";
-                    var amsId = "";
-                    var ids = id.split("_");
-                    if (ids.length == 4 && ids[2].length != "") {
-                        deptNo = ids[1];
-                        amsId = ids[2];
-                        var isReuired = ids[3];
-                        var usagers = [];
-                        var usagersDetail = [];
-                        $("#" + id + " tbody tr").each(function () {
-                            var empNo = $(this).find("td:nth-child(2)").text();
-                            var empName = $(this).find("td:nth-child(3)").text();
-                            usagers.push(empNo);
-                            usagersDetail.push(empNo + "_" + empName);
-                        });
+                if (loadedData.FRM029.SystemId == "007") {
+                    var applyTypeValues = JSON.parse(loadedData.FRM029.ContentValue);
+                    var contentValue = getContentValue(bpStation, applyTypeValues);
+                    loadedData.FRM029.ContentValue = JSON.stringify(contentValue);
+                }
+                else {
+                    var setupUsagers = [];
+                    var setupUsagersDetail = [];
+                    $("[id^='amsTable_']").each(function () {
+                        var id = $(this).attr("id");
+                        var deptNo = "";
+                        var amsId = "";
+                        var ids = id.split("_");
+                        if (ids.length == 4 && ids[2].length != "") {
+                            deptNo = ids[1];
+                            amsId = ids[2];
+                            var isReuired = ids[3];
+                            var usagers = [];
+                            var usagersDetail = [];
+                            $("#" + id + " tbody tr").each(function () {
+                                var empNo = $(this).find("td:nth-child(2)").text();
+                                var empName = $(this).find("td:nth-child(3)").text();
+                                usagers.push(empNo);
+                                usagersDetail.push(empNo + "_" + empName);
+                            });
 
-                        //若AMS系統使用人員名單為空且非必填的AMS系統，則不會被加入
-                        if (usagers.length != 0 || isReuired != "N") {
-                            var amsNameId = "amsName_" + amsId;
-                            var amsName = $("#" + amsNameId).text().trim();
-                            var deptNameId = "amsDept_" + deptNo;
-                            var deptName = $("#" + deptNameId).text().trim();
-                            setupUsagers.push(amsId + ":" + usagers.join(","));
-                            setupUsagersDetail.push(deptNo + "_" + deptName + "-" + amsId + "_" + amsName + "_" + isReuired + ":" + usagersDetail.join(","));
+                            //若AMS系統使用人員名單為空且非必填的AMS系統，則不會被加入
+                            if (usagers.length != 0 || isReuired != "N") {
+                                var amsNameId = "amsName_" + amsId;
+                                var amsName = $("#" + amsNameId).text().trim();
+                                var deptNameId = "amsDept_" + deptNo;
+                                var deptName = $("#" + deptNameId).text().trim();
+                                setupUsagers.push(amsId + ":" + usagers.join(","));
+                                setupUsagersDetail.push(deptNo + "_" + deptName + "-" + amsId + "_" + amsName + "_" + isReuired + ":" + usagersDetail.join(","));
+                            }
                         }
-                    }
-                });
-                loadedData.FRM029.SetupUsageUsers = setupUsagers.join(";");
-                loadedData.FRM029.SetupUsageUsersDetail = setupUsagersDetail.join(";");
+                    });
+                    loadedData.FRM029.SetupUsageUsers = setupUsagers.join(";");
+                    loadedData.FRM029.SetupUsageUsersDetail = setupUsagersDetail.join(";");
+                }
             }
 
             TOPCO.tempData["FormData"] = loadedData;
@@ -155,55 +162,107 @@ $(document).ready(function () {
         var systemId = formData.SystemId;
         var bpStation = $("#hfBpStation").val();
 
-        if (bpStation == "" || bpStation == undefined) {
-            if (systemId == "") {
-                alert(validateMsg["noSystemName"]);
+        if (systemId == "") {
+            alert(validateMsg["noSystemName"]);
+            return false;
+        }
+
+        if (systemId == "007") {
+            var applyType = formData["ApplyType"];
+            if (applyType == "") {
+                alert(validateMsg["noApplyType"]);
                 return false;
             }
 
-            if (systemId == '007') {
-                var applyType = formData["ApplyType"];
-                if (applyType == "") {
-                    alert(validateMsg["noApplyType"]);
-                    return false;
-                }
+            if (bpStation == "" || bpStation == undefined) {
+                bpStation = "Apply";
+            }
 
-                var result = getApplyTypeValues(YZSoft.LoginUser.CoCode, applyType);
-                var contentValue = JSON.parse(formData.ContentValue);
-                var msg = "";
-                $(result.applytypevalues).each(function () {
-                    if (this["Required"] == "Y") {
-                        var headerName = this["HeaderName"];
-                        var rowIndex = this["Row_Idx"];
-                        var cellIndex = this["Cell_Idx"];
-                        var idx = this["Idx"];
-                        $(contentValue).each(function () {
-                            if (rowIndex == this.Row_Idx && cellIndex == this.Cell_Idx && idx == this.Idx) {
-                                if (this.Value == "") {
+            var result = getApplyTypeValues(YZSoft.LoginUser.CoCode, applyType);
+            var contentValue = JSON.parse(formData.ContentValue);
+            var msg = "";
+            var hasScanValue = "";
+            var scanExceptionDirValue = "";
+            var scanExceptionFileValue = "";
+            $(result.applytypevalues).each(function () {
+                var headerName = this["HeaderName"];
+                var rowIndex = this["Row_Idx"];
+                var cellIndex = this["Cell_Idx"];
+                var idx = this["Idx"];
+                var isRequired = this["Required"];
+
+                $(contentValue).each(function () {
+                    if (rowIndex == this.Row_Idx && cellIndex == this.Cell_Idx && idx == this.Idx) {
+                        if (applyType == "0") {
+                            if (this.KeyName == "ScanExceptionDir") {
+                                scanExceptionDirValue = this.Value;
+                            }
+
+                            if (this.KeyName == "ScanExceptionFile") {
+                                scanExceptionFileValue = this.Value;
+                            }
+
+                            if (this.KeyName == "HasScan") {
+                                hasScanValue = this.Value;
+                            }
+                        }
+
+                        var editStations = this.EditStation.split(",");
+                        var invisibleStation = this.InvisibleStation.split(",");
+
+                        if (invisibleStation.indexOf(bpStation) < 0) {
+                            if (editStations.indexOf(bpStation) >= 0) {
+                                if (this.Value == "" || this.Value == undefined) {
+
                                     if (this.KeyName == "HasOffShelf") {
-                                        if (bpStation == "F") {
-                                            msg = validateMsg["hasOffShelf"];
+                                        msg = validateMsg["hasOffShelf"];
+                                        return false;
+                                    }
+                                    else if (this.KeyName == "ScanResult") {
+                                        if (hasScanValue == "2") {
+                                            msg = validateMsg["VirustotalAlert1"];
+                                            return false;
                                         }
                                     }
                                     else {
-                                        msg = validateMsg["requiredInput"].replaceAll('{0}', headerName);
+                                        if (isRequired == "Y") {
+                                            msg = validateMsg["requiredInput"].replaceAll('{0}', headerName);
+                                            return false;
+                                        }
                                     }
-                                    return false;
+                                }
+                                else {
+                                    if (this.KeyName == "ScanResult" && hasScanValue == "2") {
+                                        if (TOPCO.getUploadFiles.length == 0) {
+                                            msg = validateMsg["VirustotalAlert2"];
+                                            return false;
+                                        }
+                                    }
                                 }
                             }
-                        });
-
-                        if (msg != "")
-                            return false;
+                        }
                     }
                 });
 
                 if (msg != "") {
-                    alert(msg);
                     return false;
                 }
+            });
+
+            if (msg == "") {
+                if (applyType == "0" && scanExceptionDirValue == "" && scanExceptionFileValue == "") {
+                    msg = validateMsg["ScanAlert"];
+                }
             }
-            else {
+
+            if (msg != "") {
+                alert(msg);
+                return false;
+            }
+        }
+        else {
+            //發起或暫存關卡
+            if (bpStation == "" || bpStation == undefined) {
 
                 if (formData.MoreAccounts == "") {
                     alert(validateMsg["noMoreAccounts"]);
@@ -254,34 +313,37 @@ $(document).ready(function () {
                     return false;
                 }
             }
-        }
 
-        if (bpStation == "B") {
-            if (formData.ReceiveEmpNo == '') {
-                alert(validateMsg["noReceiver"]);
-                return false;
-            }
-        }
-
-        if (bpStation == "F") {
-            if (formData.SetupUsageUsers != '') {
+            //接案人關卡
+            if (bpStation == "F") {
                 var msg = "";
-                var amsIds = formData.SetupUsageUsers.split(";");
-                $(amsIds).each(function () {
-                    var ams = this.split(":");
-                    if (ams.length == 2) {
-                        if (ams[1].length == 0) {
-                            var amsNameId = "amsName_" + ams[0];
-                            msg = $("#" + amsNameId).text() + validateMsg["noSetupUsagers"];
-                            return false;
+
+                if (formData.SetupUsageUsers != '') {
+                    var amsIds = formData.SetupUsageUsers.split(";");
+                    $(amsIds).each(function () {
+                        var ams = this.split(":");
+                        if (ams.length == 2) {
+                            if (ams[1].length == 0) {
+                                var amsNameId = "amsName_" + ams[0];
+                                msg = $("#" + amsNameId).text() + validateMsg["noSetupUsagers"];
+                                return false;
+                            }
                         }
-                    }
-                });
+                    });
+                }
 
                 if (msg != "") {
                     alert(msg);
                     return false;
                 }
+            }
+        }
+        
+        //MIS主管關卡
+        if (bpStation == "B") {
+            if (formData.ReceiveEmpNo == '') {
+                alert(validateMsg["noReceiver"]);
+                return false;
             }
         }
 
@@ -951,22 +1013,7 @@ function setValue() {
 
         if (applyType != "-1" && applyType != "") {
             var result = getApplyTypeValues(YZSoft.LoginUser.CoCode, applyType);
-            var contentValue = [];
-            $(result.applytypevalues).each(function () {
-                var value = "";
-                if (this["TagName"] == "CalendarPicker") {
-                    value = $("[name = " + this.KeyName + "]").val().replaceAll("-", "/");
-                }
-                else if (this["TagName"] == "RadioButton" || this["TagName"] == "CheckBox") {
-                    value = $("[name = " + this.KeyName + "]:checked").val() ?? "";
-                }
-                else {
-                    value = $("[name = " + this.KeyName + "]").val();
-                }
-
-                contentValue.push({ Row_Idx: this["Row_Idx"], Cell_Idx: this["Cell_Idx"], Idx: this["Idx"], KeyName: this["KeyName"], Value: value });
-
-            });
+            var contentValue = getContentValue("Apply", result.applytypevalues);
 
             TOPCO.setFormValue(formId, "Content", result.content);
             TOPCO.setFormValue(formId, "ContentValue", JSON.stringify(contentValue));
@@ -1035,6 +1082,39 @@ function setValue() {
             }
         }
     }
+}
+
+//取得資訊安全策略的ContentValue欄位值
+function getContentValue(bpStation, applyTypeValues) {
+
+    var contentValue = [];
+    $(applyTypeValues).each(function () {
+        var value = this["Value"];
+        var editStations = this.EditStation.split(",");
+        var invisibleStation = this.InvisibleStation.split(",");
+
+        if (invisibleStation.indexOf(bpStation) < 0) {
+            if (editStations.indexOf(bpStation) >= 0) {
+                value = "";
+                if (this["TagName"] == "CalendarPicker") {
+                    value = $("[name = " + this.KeyName + "]").val().replaceAll("-", "/");
+                }
+                else if (this["TagName"] == "RadioButton" || this["TagName"] == "CheckBox") {
+                    value = $("[name = " + this.KeyName + "]:checked").val() ?? "";
+                }
+                else {
+                    value = $("[name = " + this.KeyName + "]").val();
+                }
+            }
+        }
+
+        contentValue.push({
+            Row_Idx: this["Row_Idx"], Cell_Idx: this["Cell_Idx"], Idx: this["Idx"], EditStation: this["EditStation"],
+            InvisibleStation: this["InvisibleStation"], TagName: this["TagName"], KeyName: this["KeyName"], Value: value
+        });
+    });
+
+    return contentValue;
 }
 
 function sendReceiverReminder() {
