@@ -55,8 +55,8 @@ namespace YZSoft.Web.DAL
                 cmd.Connection = cn as SqlConnection;
 
                 //讀取查詢條件
-                filter = this.CombinCond("ExtDate=@ExtDate", filter);
-                cmd.Parameters.Add("@ExtDate", SqlDbType.DateTime).Value = date;
+                filter = this.CombinCond("CONVERT(varchar,LogDate,111) = @ExtDate", filter);
+                cmd.Parameters.Add("@ExtDate", SqlDbType.VarChar).Value = date.ToString("yyyy/MM/dd");
 
                 if (!sids.Contains(WellKnownSID.Administrators))
                 {

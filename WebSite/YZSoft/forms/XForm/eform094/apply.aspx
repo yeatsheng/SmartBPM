@@ -145,7 +145,7 @@
                         <div class="col-12 Title bg-gray"><%= PageLangs.Get("eform094_label_AnnounceType","申請性質") %></div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceRange","公告範圍：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceRange","公告範圍") %>
                         </div>
                         <div class="col-2 ContentB">
                             <aspxform:XDropDownList ID="ddlAnnounceRangeValue" runat="server"></aspxform:XDropDownList>
@@ -153,7 +153,7 @@
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceRangeClass","申請類型：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceRangeClass","申請類型") %>
                         </div>
                         <div class="col-2 ContentB">
                             <aspxform:XDropDownList ID="ddlAnnounceRangeClassValue" runat="server"></aspxform:XDropDownList>
@@ -171,7 +171,7 @@
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別") %>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XListBox ID="libEmailAnnounceCocodes" runat="server" DataTextField="DisplayText" DataValueField="EmailID" SelectionMode="Multiple"></aspxform:XListBox>
@@ -191,14 +191,14 @@
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtEmailAnnounceTopic" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtEmailAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
@@ -208,7 +208,7 @@
                         <div class="col-12 Title bg-gray"><%= PageLangs.Get("eform094_label_EIPAnnounce","EIP 公告") %></div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceDeptValue","公告部門：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceDeptValue","公告部門") %>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XDropDownList ID="ddlEIPAnnounceDeptValue" runat="server" DataTextField="NoticeDept" DataValueField="CateId"></aspxform:XDropDownList>
@@ -216,7 +216,7 @@
                         </div>
                         <div class="col-2 Title bg-light-gray ">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別") %>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XDropDownList ID="ddlEIPAnnounceClassValue" runat="server" DataTextField="ClassName" DataValueField="ClassNameVaue"></aspxform:XDropDownList>
@@ -224,7 +224,7 @@
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceCocodeList","公告公司別") %>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XListBox ID="libEIPAnnounceCocodes" runat="server" DataTextField="COABBV" DataValueField="COCODE" SelectionMode="Multiple"></aspxform:XListBox>
@@ -250,27 +250,27 @@
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceTopic","主旨") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtEIPAnnounceTopic" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtEIPAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
-                            <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtEIPAnnounceLinkURL" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限：") %>
+                            <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateS" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />

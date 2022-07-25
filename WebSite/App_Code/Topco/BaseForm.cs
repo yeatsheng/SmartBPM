@@ -26,9 +26,9 @@ public class BaseForm : System.Web.UI.Page
     public readonly BPMService _bpmSrv;
 
     private Dictionary<string, string> _pageLangs;
+    private Dictionary<string, string> _commonLangs;
     private UserInfoModel _loginUserVM;
     private bool _permission = true;
-    private string _permissionMsg = "您沒有該表單的使用權限";
     private bool _isShowCostInfo = true;
     /// <summary>
     /// 開始執行時間
@@ -42,7 +42,7 @@ public class BaseForm : System.Web.UI.Page
         get
         {
             var execTime = string.Format("{0:0.00}", (DateTime.Now.Ticks - BeginTime.Ticks) / 10000000.0);
-            return string.Format("執行時間：{0} sec", execTime);
+            return string.Format("{0}：{1} sec", ExecTimeMsg, execTime);
         }
     }
     /// <summary>
@@ -66,8 +66,14 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     public string PermissionMsg
     {
-        get { return _permissionMsg; }
-        set { _permissionMsg = value; }
+        get { return _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限"); }
+    }
+    /// <summary>
+    /// 執行時間訊息
+    /// </summary>
+    public string ExecTimeMsg
+    {
+        get { return _commonLangs.Get("ExecTimeMsg", "執行時間"); }
     }
     /// <summary>
     /// 登入人員資訊
@@ -125,6 +131,12 @@ public class BaseForm : System.Web.UI.Page
 
         SetPageLangs();
 
+        _commonLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        {
+            ProjName = "BPM",
+            PageName = "*",
+            Lang = LoginUser.Language,
+        });
     }
 
     protected override void OnPreRenderComplete(EventArgs e)
@@ -200,13 +212,26 @@ public class BaseForm : System.Web.UI.Page
             PageName = PageName,
             Lang = LoginUser.Language,
         });
+
+        //BPM語系同步設定
+        var lcid = 1028;
+        switch (LoginUser.Language)
+        {
+            case "zh_CN":
+                lcid = 2052;
+                break;
+            case "en_US":
+                lcid = 1033;
+                break;
+        }
+        YZAuthHelper.SetLangPersistent(lcid);
     }
     /// <summary>
     /// 取得表單相關資料(Json)
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    public string GetJsonFormData<T>() 
+    public string GetJsonFormData<T>()
     {
         if (!string.IsNullOrEmpty(did))
         {
