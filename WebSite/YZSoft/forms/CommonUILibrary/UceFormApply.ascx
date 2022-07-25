@@ -87,9 +87,12 @@
     function btnAppendSignsClick(obj) {
         var ct = TOPCO.getOwnerCt();
         var commentsPanel = ct.commentsPanel;
+        var $comment = $(commentsPanel.edtComments.bodyEl.dom).parent();
+
+        $comment.addClass('d-none');
+        $comment.prev().addClass('d-none');
 
         ct.btnComments.click();
         commentsPanel.btnConsign.click();
-        debugger;
     }
 </script>
