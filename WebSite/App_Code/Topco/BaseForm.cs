@@ -212,19 +212,6 @@ public class BaseForm : System.Web.UI.Page
             PageName = PageName,
             Lang = LoginUser.Language,
         });
-
-        //BPM語系同步設定
-        var lcid = 1028;
-        switch (LoginUser.Language)
-        {
-            case "zh_CN":
-                lcid = 2052;
-                break;
-            case "en_US":
-                lcid = 1033;
-                break;
-        }
-        YZAuthHelper.SetLangPersistent(lcid);
     }
     /// <summary>
     /// 取得表單相關資料(Json)
