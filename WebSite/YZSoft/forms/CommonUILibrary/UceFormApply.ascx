@@ -26,7 +26,8 @@
             YZSoft.TOPCO.PREFIX = "uceFormApply";
 
             var $btnAppendSigns = $('#btnAppendSigns');
-            if ($(TOPCO.getOwnerCt().commentsPanel.btnConsign.ariaEl).attr('aria-disabled') === 'false') $btnAppendSigns.removeClass('d-none');
+            var commentsPanel = TOPCO.getOwnerCt().commentsPanel;
+            if (commentsPanel !== undefined && $(commentsPanel.btnConsign.ariaEl).attr('aria-disabled') === 'false') $btnAppendSigns.removeClass('d-none');
         },
         afterSaveDraft: function (params, success, fail) {
             if (TOPCO.isSimulationMode() === true) {
