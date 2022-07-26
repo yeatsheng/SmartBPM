@@ -94,6 +94,7 @@ public class FRM049Service
         //階層主管第一位簽核人是集董，則將移出部門或移入部門關卡最後一位簽核人加到階層主管關卡簽核
         if (stationDSigners[0].Contains(groupChairman))
         {
+            //移入部門主管關卡只有一位簽核者且移入部門主管最後一位簽核者是發起人且移出部門主管關卡無簽核者
             if (Cdata.Count().Equals(1) && Cdata[Cdata.Count() - 1].Equals(formData.APP_EFORM_COMMON.ApplyEmpNo) && string.IsNullOrEmpty(GetAllUsersInStationB(formData, loginUser)))
             {
                 nextUsers = "";
@@ -147,7 +148,7 @@ public class FRM049Service
         var result = "0";
         var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
         var D_data = GetAllUsersInStationD(formData, loginUser);
-        //是否需要經集團董事長簽核勾選"需要"或階層主管有集董，就表示要給集董簽核
+        //是否需要經集團董事長簽核勾選"需要"或流程有集董，就表示要給集董簽核
         if (formData.FRM049.IsReportToChairman == true || string.IsNullOrEmpty(D_data))
         {
             result = "1";
