@@ -44,8 +44,18 @@
         if (Request["did"] != null)
         {
             hfTempDataDid.Value = Request["did"].ToString();
-            hfTempData.Value = GetJsonFormData<Form029Data>();
+            hfIsReject.Value = "N";
         }
+        else if (Request["tid"] != null)
+        {
+            hfDataTid.Value = Request["tid"].ToString();
+            if (Request["pid"] != null)
+            {
+                hfDataPid.Value = Request["pid"].ToString();
+            }
+            hfIsReject.Value = "Y";
+        }
+        hfTempData.Value = GetJsonFormData<Form029Data>();
 
         // 多國語處理
         InitializeLang();
@@ -350,6 +360,9 @@
         <div>
             <input type="hidden" id="hfTempDataDid" runat="server">
             <input type="hidden" id="hfTempData" runat="server">
+            <input type="hidden" id="hfDataPid" runat="server">
+            <input type="hidden" id="hfDataTid" runat="server">
+            <input type="hidden" id="hfIsReject" runat="server">
         </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />

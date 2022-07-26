@@ -36,8 +36,10 @@ $(document).ready(function () {
     function doTrasaction(data) {
         TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
         var bpStation = $("#hfBpStation").val();
+        var isReject = $("hfIsReject").val();
 
-        if (data.FormData.APP_EFORM_COMMON.FormInstID == "" || data.FormData.APP_EFORM_COMMON.FormInstID == undefined) {
+        if (data.FormData.APP_EFORM_COMMON.FormInstID == "" || data.FormData.APP_EFORM_COMMON.FormInstID == undefined
+            || isReject === "Y") {
             setValue();
         }
         else {
@@ -516,7 +518,15 @@ function loadApproveData() {
 //載入暫存資料
 function loadTempData() {
     var tempData = $("#hfTempData").val();
-    var data = JSON.parse(tempData);
+        var data;
+    if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
+        data = JSON.parse(tempData);
+    }
+    else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
+        //退件的處理方式
+        data = Ext.decode(tempData);
+    }
+
     if (data.FRM029 == null)
         return;
 
