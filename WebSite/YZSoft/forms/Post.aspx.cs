@@ -32,5 +32,10 @@ public partial class Forms_Post : System.Web.UI.Page
             rv[key] = this.Request.QueryString[key];
 
         this._litJS.Text = String.Format(js, rv.ToString());
+
+        #region 與EIP語系一致
+        var tamSrv = new Topco.Utility.Service.Authentication.TAMService(Context);
+        new BPMService().SetLangPersistent(tamSrv.LoginUser.Language); 
+        #endregion
     }
 }

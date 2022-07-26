@@ -284,4 +284,22 @@ public class BPMService
             return step.NodeName;
         }
     }
+    /// <summary>
+    /// 設定BPM語系
+    /// </summary>
+    /// <param name="lang"></param>
+    public void SetLangPersistent(string lang)
+    {
+        var lcid = 1028;
+        switch (lang)
+        {
+            case "zh_CN":
+                lcid = 2052;
+                break;
+            case "en_US":
+                lcid = 1033;
+                break;
+        }
+        YZAuthHelper.SetLangPersistent(lcid);
+    }
 }
