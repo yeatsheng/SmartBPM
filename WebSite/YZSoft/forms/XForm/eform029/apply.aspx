@@ -72,10 +72,16 @@
         }
         ddlApplyType.Items.Insert(0, new ListItem("", ""));
 
-        //btnAdd.Value = PageLangs.Get("Add1", "新增");
+        //使用期限
         btnThreeMonth.Value = PageLangs.Get("EForm029_ThreeMonth", "三個月");
         btnHalfYear.Value = PageLangs.Get("EForm175_rblAuditInterval_2", "半年");
         btnOneYear.Value = PageLangs.Get("EForm175_rblAuditInterval_3", "一年");
+
+        //使用人員名單
+        foreach (AutoCompleteColumn column in ccEmpList.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("EForm029_UsageUsers_{0}", column.BaseFieldName), column.Title);
+        }
     }
 </script>
 <!DOCTYPE html>
@@ -86,6 +92,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="stylesheet" href="../../style/eForm/style.css">
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
+    <link href="../../style/eForm/all.css" rel="stylesheet">
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
@@ -108,7 +115,7 @@
                             <div class="col">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="rblUseYN" id="rbApply" value="0" checked>
-                                    <label class="form-check-label" for="rbApply">申請</label>
+                                    <label class="form-check-label" for="rbApply"><%=PageLangs.Get("EForm029_UseYN_0", "申請")%></label>
                                 </div>
                             </div>
                         </div>
@@ -116,7 +123,7 @@
                             <div class="col">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1">
-                                    <label class="form-check-label" for="rbCancel">取消</label>
+                                    <label class="form-check-label" for="rbCancel"><%=PageLangs.Get("EForm029_UseYN_1", "取消")%></label>
                                 </div>
                             </div>
                         <div class="col"></div>
@@ -168,23 +175,23 @@
                         <div class="col-12 tr-box">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked>
-                                <label class="form-check-label" for="rbNeedless">不需要</label>
+                                <label class="form-check-label" for="rbNeedless"><%=PageLangs.Get("EForm029_InstalSoftWare_Needless", "不需要")%></label>
                             </div>
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbTaipeiERP" value="TaipeiERP">
-                                <label class="form-check-label" for="rbTaipeiERP">台北ERP</label>
+                                <label class="form-check-label" for="rbTaipeiERP"><%=PageLangs.Get("EForm029_InstalSoftWare_TaipeiERP", "台北ERP")%></label>
                             </div>
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbTaipeiEIS" value="TaipeiEIS">
-                                <label class="form-check-label" for="rbTaipeiEIS">台北EIS</label>
+                                <label class="form-check-label" for="rbTaipeiEIS"><%=PageLangs.Get("EForm029_InstalSoftWare_TaipeiEIS", "台北EIS")%></label>
                             </div>
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbotherERP" value="otherERP">
-                                <label class="form-check-label" for="rbotherERP">非台北ERP</label>
+                                <label class="form-check-label" for="rbotherERP"><%=PageLangs.Get("EForm029_InstalSoftWare_otherERP", "非台北ERP")%></label>
                             </div>
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbotherEIS" value="otherEIS">
-                                <label class="form-check-label" for="rbotherEIS">非台北EIS</label>
+                                <label class="form-check-label" for="rbotherEIS"><%=PageLangs.Get("EForm029_InstalSoftWare_otherEIS", "非台北EIS")%></label>
                             </div>
                         </div>
                     </div>
@@ -198,11 +205,11 @@
                         <div class="col-12 tr-box">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked>
-                                <label class="form-check-label" for="rbNeedless">不需要</label>
+                                <label class="form-check-label" for="rbNeedless"><%=PageLangs.Get("EForm029_InstalSoftWare_Needless", "不需要")%></label>
                             </div>
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeed" value="Need">
-                                <label class="form-check-label" for="rbNeed">需要</label>
+                                <label class="form-check-label" for="rbNeed"><%=PageLangs.Get("EForm029_InstalSoftWare_Need", "需要")%></label>
                             </div>
                         </div>
                     </div>
@@ -217,11 +224,11 @@
                         <div class="col-12 tr-box">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="moreAccounts" id="rbNo" value="NO">
-                                <label class="form-check-label" for="rbNo">不需要</label>
+                                <label class="form-check-label" for="rbNo"><%=PageLangs.Get("EForm029_MoreAccounts_NO", "不需要")%></label>
                             </div>
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="moreAccounts" id="rbYes" value="YES">
-                                <label class="form-check-label" for="rbYes">需要</label>
+                                <label class="form-check-label" for="rbYes"><%=PageLangs.Get("EForm029_MoreAccounts_YES", "需要")%></label>
                             </div>
                         </div>
                         <p class="TableText font-red"><%=PageLangs.Get("EForm029_MoreAccountsNote", "注意：若是需要其他公司權限，請選擇「需要」。")%></p>
@@ -287,8 +294,8 @@
                                 <thead>
                                     <tr>
                                         <th>&nbsp;</th>
-                                        <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">員工編號</th>
-                                        <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;">員工姓名</th>
+                                        <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EmpNo", "員工編號")%></th>
+                                        <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EForm_empname", "員工姓名")%></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -299,8 +306,8 @@
                 </div>
 
                 <div class="not007" id="divReason">
-                    <h2 class="SubTitle">請簡述申請/取消的內容及理由</h2>
-                    <h2 class="LeftTitle font-red">* 為必填欄位</h2>
+                    <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>
+                    <h2 class="LeftTitle font-red"><%=PageLangs.Get("EForm029_Reuired", "* 為必填欄位")%></h2>
                     <textarea class="w-100" id="txtReason" rows="5"></textarea>
                 </div>
                 <br />

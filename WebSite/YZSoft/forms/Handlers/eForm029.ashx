@@ -210,6 +210,11 @@ public class eForm029 : YZServiceHandler
         };
     }
 
+    /// <summary>
+    /// 取得AMS系統類別AutoComplete的HTML
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns>AMS系統類別AutoComplete的HTML</returns>
     public string GetAmsSystem(HttpContext context)
     {
         var content = string.Empty;
@@ -226,7 +231,7 @@ public class eForm029 : YZServiceHandler
         uc.OnClientSelectedValueChanged = "function(){$('#btnSetupUsagerAdd').focus();}";
         AutoCompleteColumn column = new AutoCompleteColumn();
         column.BaseFieldName = "Sys_Name";
-        column.Title = "系統名稱";
+        column.Title = PageLangs.Get("EForm029_SystemName", "系統名稱");
         column.Width = 250;
         uc.Columns.Add(column);
 
@@ -243,6 +248,11 @@ public class eForm029 : YZServiceHandler
         return content;
     }
 
+    /// <summary>
+    /// 載入資訊安全策略的申請類別內容
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
     public object LoadApplyTypeContent(HttpContext context)
     {
         var formData = GetFormData<Form029Data>();
@@ -267,6 +277,11 @@ public class eForm029 : YZServiceHandler
         return applyTypeContentResult;
     }
 
+    /// <summary>
+    /// 傳送接案人通知郵件
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
     public object SendReceiverReminderMail(HttpContext context)
     {
         var formData = GetFormData<Form029Data>();
@@ -276,7 +291,7 @@ public class eForm029 : YZServiceHandler
             return new Result
             {
                 success = false,
-                msg = "未有收件人工號！"
+                msg = PageLangs.Get("EForm029_NoReceiver", "未有收件人工號！")
             };
         }
 
@@ -287,14 +302,14 @@ public class eForm029 : YZServiceHandler
             var receiveEmpNoList = new List<string>(formData.FRM029.ReceiveEmpNo.Split(new char[] { ';' }));
             var receiver = receiveEmpNoList.Last();
 
-            mailContent.AppendFormat("本郵件為電子表單系統自動通知，請勿回覆，謝謝<BR /><BR />");
-            mailContent.AppendFormat("長官您好! 通知您以下訊息：<BR /><BR />");
-            mailContent.AppendFormat("公司部門: ({0}){1}<BR />", formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
-            mailContent.AppendFormat("員工: {0}({1}) 於{2}日，發起應用系統使用申請表({3})<BR />",
+            mailContent.AppendFormat("{0}<BR /><BR />", PageLangs.Get("EForm_FormApprove_RejectMail_2", "本郵件為電子表單系統自動通知，請勿回覆，謝謝!"));
+            mailContent.AppendFormat("{0}! {1}<BR /><BR />", PageLangs.Get("EForm031_Mail_UpdateInfo_1", "長官您好"), PageLangs.Get("EForm031_Mail_UpdateInfo_2", "通知您以下訊息："));
+            mailContent.AppendFormat("{0}: ({1}){2}<BR />", PageLangs.Get("EForm029_Mail_1", "公司部門"), formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
+            mailContent.AppendFormat(PageLangs.Get("EForm029_Mail_2", "員工: {0}({1}) 於{2}日，發起({3})") + "<BR />",
                 formData.APP_EFORM_COMMON.ApplyEmpName, formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyDate.FormatString(),
                 formData.APP_EFORM_COMMON.FormInstID);
-            mailContent.AppendFormat("系統名稱: {0}<BR />", formData.FRM029.SystemName);
-            mailContent.AppendFormat("<font color='#FF0000'>請儘速協助處理，謝謝！</font><BR /><BR />");
+            mailContent.AppendFormat("{0}: {1}<BR />", PageLangs.Get("EForm029_SystemName", "系統名稱"), formData.FRM029.SystemName);
+            mailContent.AppendFormat("<font color='#FF0000'>{0}</font><BR /><BR />", PageLangs.Get("EForm029_Mail_4", "請儘速協助處理，謝謝！"));
             mailContent.AppendFormat("Best Regards<BR />");
             mailContent.AppendFormat("Information Management Div<BR />");
             mailContent.AppendFormat("TOPCO SCIENTIFIC Co., LTD<BR />");
@@ -314,9 +329,13 @@ public class eForm029 : YZServiceHandler
                     Category = "eForm029Reminder",
                     ExecDate = DateTime.Now,
                     Receiver = receiver,
-                    Subject = string.Format("【通知】({0}){1} 發起應用系統使用申請表({2}) 【已通知】",
-                                formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyEmpName,
-                                formData.APP_EFORM_COMMON.FormInstID),
+                    Subject = string.Format("{0} {1} {2}",
+                                PageLangs.Get("EForm_MailTitle_1", "【通知】"),
+                                string.Format(PageLangs.Get("EForm029_Mail_5", "({0}){1} 發起{2}({3})"),
+                                    formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyEmpName,
+                                    PageLangs.Get("EFormName_029", "應用系統使用申請表"),
+                                    formData.APP_EFORM_COMMON.FormInstID),
+                                PageLangs.Get("EForm_MailTitle_2", "【已通知】")),
                     Body = mailContent.ToString()
                 })
             };
@@ -638,11 +657,6 @@ class ApplyTypeValueResult : Result
     public string content { get; set; }
     public string notetitlekey { get; set; }
     public List<ApplyTypeValue> applytypevalues { get; set; }
-}
-
-class UsagersDataResult : Result
-{
-    public List<UsagersInfo> usagersinfos { get; set; }
 }
 
 public class ApplyTypeContent

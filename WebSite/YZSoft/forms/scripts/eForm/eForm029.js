@@ -330,12 +330,18 @@ $(document).ready(function () {
                             }
                         }
                     });
+
+                    if (msg != "") {
+                        alert(msg);
+                        return false;
+                    }
                 }
 
-                if (msg != "") {
-                    alert(msg);
-                    return false;
+                if (confirm(validateMsg["amsConfirm"])) {
+                    return confirm(validateMsg["receiverConfirm"]);
                 }
+                else
+                    return false;
             }
         }
         
@@ -351,7 +357,7 @@ $(document).ready(function () {
     }
 });
 
-//載入簽核資料
+//載入簽核頁資料
 function loadApproveData() {
     var tempData = $("#hfJsonFormData").val();
     var data = Ext.decode(tempData);
@@ -626,7 +632,7 @@ function appendUsage(selectedTable, usagerNo, usagerName) {
     selectedTable.append(getAppendUsageHtml(usagerNo, usagerName));
 }
 
-//附加新增人員至使用人員名單列表
+//取得附加新增人員至使用人員名單列表的HTML
 function getAppendUsageHtml(usagerNo, usagerName) {
     var usagerHtml = "<tr>";
     usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
@@ -643,7 +649,7 @@ function removeUsager(target)
     $(target).closest("tr").remove();
 }
 
-//按下使用人員名單列表的人員刪除按鈕
+//按下AMS列的刪除按鈕
 function removeAms(target) {
     $(target).closest("div").parent().remove();
 }
@@ -814,6 +820,7 @@ function setExpDate(addMonth) {
     $("#cpExpEndDate").val(formattedDate);
 }
 
+//載入資訊安全策略的暫存或簽核內容
 function loadApplyTypeContent(tempData) {
     TOPCO.showLoading();
     var param = "";
@@ -882,6 +889,7 @@ function showApplyTypeContent() {
     });
 }
 
+//初始化資訊安全策略切換申請類別相關設定
 function setApplyTypeColumns(data) {
     $("#divApplyTypeContent").html(data.content.replaceAll("\\\\", "\\"));
     $("#divApplyTypeRemark").html("<BR />" + data.remark);
@@ -996,7 +1004,7 @@ function showExpDateRow() {
     }
 }
 
-//儲存表單欄位值
+//儲存發起表單欄位值
 function setValue() {
     
     var systemId = $("#ddlSystemId").val();
@@ -1117,6 +1125,7 @@ function getContentValue(bpStation, applyTypeValues) {
     return contentValue;
 }
 
+//傳送接案人通知郵件
 function sendReceiverReminder() {
     var tid = $("#hfDataTid").val();
 
