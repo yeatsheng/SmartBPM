@@ -6,14 +6,12 @@
         <asp:CheckBox ID="chkReminds" runat="server" AutoPostBack="false" CssClass="s9lh14ls1" Text="表單歸檔後，請通知我。" />
     </div>
 </div>
-<div class="row">
-    <div class="col-12">
-        <button type="button" id="btnAppendSigns" class="btn btn-secondary d-none" onclick="btnAppendSignsClick(this);">
+<div class="action-buttons">
+    <div class="btnAppendSigns pr-4" id="divbtnAppendSigns">
+        <button type="button" id="btnAppendSigns" class="btn d-none" onclick="btnAppendSignsClick(this);">
             <%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %>
         </button>
     </div>
-</div>
-<div class="action-buttons">
     <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
     <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
@@ -53,7 +51,7 @@
 
     RecedeBack = function (btn_ele) {
 
-        if (!confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return;
+        if (!confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
 
         if (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled) {
             YZSoft.TOPCO.Custom_RecedeBack_Function(this);
