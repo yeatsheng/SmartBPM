@@ -410,18 +410,22 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
+        <label id="lblDeleteButton" style="display: none"><%=PageLangs.Get("Delete", "刪除") %></label>
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
 
             validateMsg = {
                 noReceiver: '<%= string.Format(PageLangs.Get("EForm_Msg_PleaseSelect","請選擇{0}!"), PageLangs.Get("EForm029_ReceiveEmployee","接案人")) %>',
-                noSetupUsagers: '<%= PageLangs.Get("EForm029_Msg_EForm029_UsageUsers","的使用人員名單為必填！") %>',
+                noSetupUsagers: '<%= PageLangs.Get("EForm029_Msg_AmsNoUsageUsers","的使用人員名單為必填！") %>',
                 hasOffShelf: '<%= PageLangs.Get("EForm029_Msg_HasOffShelfAlert","確認主機硬體設備清單無誤廢除，已將主機撤回下架。") %>',
                 sameReceiver: '<%= PageLangs.Get("EForm029_Msg_SameReceiver","接案人不允許設定為目前簽核人！") %>',
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
                 amsConfirm: '<%=PageLangs.Get("EForm029_Msg_AMSConfirm", "確認實際設定的人員是否與使用人員名單欄位相同！") %>',
-                receiverConfirm: '<%=PageLangs.Get("EForm029_Msg_ReceiverConfirm", "確認無需下一位接案人設定權限！") %>'
+                receiverConfirm: '<%=PageLangs.Get("EForm029_Msg_ReceiverConfirm", "確認無需下一位接案人設定權限！") %>',
+                deleteButton: '<%=PageLangs.Get("Delete", "刪除") %>',
+                empNo: '<%=PageLangs.Get("EmpNo", "員工編號") %>',
+                empName: '<%=PageLangs.Get("EForm_empname", "員工姓名") %>'
             };
         });
     </script>

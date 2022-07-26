@@ -549,7 +549,7 @@ public class eForm029 : YZServiceHandler
                                         }
                                     }
 
-                                    content += "<div class='form-check form-check-inline'>";
+                                    content += "<div class='form-check form-check-inline' style='text-align: left;'>";
                                     content += string.Format("<input class='form-check-input' type='{0}' name='{1}' value='{2}' {3} {4} {5}>{6}</input>",
                                         inputType,
                                         control.KeyName, listItem.OptionValue, j == 0 ? tabTimeStyleCss : string.Empty,

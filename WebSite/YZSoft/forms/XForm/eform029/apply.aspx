@@ -78,10 +78,8 @@
         btnOneYear.Value = PageLangs.Get("EForm175_rblAuditInterval_3", "一年");
 
         //使用人員名單
-        foreach (AutoCompleteColumn column in ccEmpList.Columns)
-        {
-            column.Title = PageLangs.Get(string.Format("EForm029_UsageUsers_{0}", column.BaseFieldName), column.Title);
-        }
+        ccEmpList.Columns[0].Title = PageLangs.Get("JobNo", ccEmpList.Columns[0].Title);
+        ccEmpList.Columns[1].Title = PageLangs.Get("ChineseName", ccEmpList.Columns[1].Title);
     }
 </script>
 <!DOCTYPE html>
@@ -355,6 +353,7 @@
         </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
+        <label id="lblDeleteButton" style="display: none"><%=PageLangs.Get("Delete", "刪除") %></label>
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
@@ -367,13 +366,16 @@
                 overExpEndDate: '<%=PageLangs.Get("EForm029_ExpDate", "使用期限的開始日期不得大於結束日期")%>',
                 overMaxExpDate: '<%=PageLangs.Get("EForm029_OverMaxExpDate", "使用期限最長為{0}個月")%>',
                 noUsageUsers: '<%=string.Format(PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.Get("EForm029_UsageUsers", "使用人員名單"))%>',
-                noReason: '<%=string.Format(PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.Get("EForm029_Reason", "簡述申請/取消的內容及理由"))%>',
+                noReason: '<%=string.Format(PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位"), PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由"))%>',
                 noExpStartDate: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ExpStartDate", "使用期限開始日期"))%>',
                 noExpEndDate: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_ExpEndDate", "使用期限結束日期"))%>',
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
-                VirustotalAlert1: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert1", "請選取Virustotal初步判定結果。") %>',
-                VirustotalAlert2: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert2", "請附件提供Virustotal初步判定結果圖檔。") %>',
-                ScanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>'
+                virustotalAlert1: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert1", "請選取Virustotal初步判定結果。") %>',
+                virustotalAlert2: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert2", "請附件提供Virustotal初步判定結果圖檔。") %>',
+                scanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>',
+                deleteButton: '<%=PageLangs.Get("Delete", "刪除") %>',
+                empNo: '<%=PageLangs.Get("EmpNo", "員工編號") %>',
+                empName: '<%=PageLangs.Get("EForm_empname", "員工姓名") %>'
             };
         });
     </script>

@@ -220,7 +220,7 @@ $(document).ready(function () {
                                     }
                                     else if (this.KeyName == "ScanResult") {
                                         if (hasScanValue == "2") {
-                                            msg = validateMsg["VirustotalAlert1"];
+                                            msg = validateMsg["virustotalAlert1"];
                                             return false;
                                         }
                                     }
@@ -234,7 +234,7 @@ $(document).ready(function () {
                                 else {
                                     if (this.KeyName == "ScanResult" && hasScanValue == "2") {
                                         if (TOPCO.getUploadFiles.length == 0) {
-                                            msg = validateMsg["VirustotalAlert2"];
+                                            msg = validateMsg["virustotalAlert2"];
                                             return false;
                                         }
                                     }
@@ -251,7 +251,7 @@ $(document).ready(function () {
 
             if (msg == "") {
                 if (applyType == "0" && scanExceptionDirValue == "" && scanExceptionFileValue == "") {
-                    msg = validateMsg["ScanAlert"];
+                    msg = validateMsg["scanAlert"];
                 }
             }
 
@@ -338,7 +338,8 @@ $(document).ready(function () {
                 }
 
                 if (confirm(validateMsg["amsConfirm"])) {
-                    return confirm(validateMsg["receiverConfirm"]);
+                    if (formData.HasReceiver === "N")
+                        return confirm(validateMsg["receiverConfirm"]);
                 }
                 else
                     return false;
@@ -466,8 +467,8 @@ function loadApproveData() {
                             <table class='table table-bordered'>\
                                <thead class='table-secondary'>\
                                     <tr>\
-                                        <th class='tg-0pky'>員工編號</th>\
-                                        <th class='tg-0pky'>員工姓名</th>\
+                                        <th class='tg-0pky'>"+ validateMsg["empNo"] +"</th>\
+                                        <th class='tg-0pky'>"+ validateMsg["empName"] +"</th>\
                                     </tr>\
                                </thead><tbody>" + contentHtml + "</tbody></table></div>";
                     usagerHtml += "</div>";
@@ -635,7 +636,7 @@ function appendUsage(selectedTable, usagerNo, usagerName) {
 //取得附加新增人員至使用人員名單列表的HTML
 function getAppendUsageHtml(usagerNo, usagerName) {
     var usagerHtml = "<tr>";
-    usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>刪除</span></a></td>";
+    usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>" + $("#lblDeleteButton").text() + "</span></a></td>";
     usagerHtml += "<td>" + usagerNo + "</td>";
     usagerHtml += "<td>" + usagerName + "</td>";
     usagerHtml += "</tr>";
@@ -693,11 +694,11 @@ function appendSetupUsager(amsDeptNo, amsDeptName, amsSystemId, amsSystemName, u
                                <thead class='table-secondary'>\
                                     <tr>\
                                         <th class='tg-0pky'>&nbsp;</th>\
-                                        <th class='tg-0pky'>員工編號</th>\
-                                        <th class='tg-0pky'>員工姓名</th>\
+                                        <th class='tg-0pky'>"+ validateMsg["empNo"] +"</th>\
+                                        <th class='tg-0pky'>"+ validateMsg["empName"] +"</th>\
                                     </tr>\
                                </thead><tbody>" + contentHtml + "</tbody></table></div>";
-            usagerHtml += "<div class='col-1 ContentA'><a onclick='removeAms(this);' style='cursor: pointer;'><span style='padding-left: 2px;'>刪除</span></a></div>";
+            usagerHtml += "<div class='col-1 ContentA'><a onclick='removeAms(this);' style='cursor: pointer;'><span style='padding-left: 2px;'>" + validateMsg["deleteButton"] + "</span></a></div>";
             usagerHtml += "</div>";
 
             if ($(".amsRow:last").length == 0) {
