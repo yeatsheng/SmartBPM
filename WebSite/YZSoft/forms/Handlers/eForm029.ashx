@@ -305,7 +305,7 @@ public class eForm029 : YZServiceHandler
             mailContent.AppendFormat("{0}<BR /><BR />", PageLangs.Get("EForm_FormApprove_RejectMail_2", "本郵件為電子表單系統自動通知，請勿回覆，謝謝!"));
             mailContent.AppendFormat("{0}! {1}<BR /><BR />", PageLangs.Get("EForm031_Mail_UpdateInfo_1", "長官您好"), PageLangs.Get("EForm031_Mail_UpdateInfo_2", "通知您以下訊息："));
             mailContent.AppendFormat("{0}: ({1}){2}<BR />", PageLangs.Get("EForm029_Mail_1", "公司部門"), formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
-            mailContent.AppendFormat(PageLangs.Get("EForm029_Mail_2", "員工: {0}({1}) 於{2}日，發起({3})") + "<BR />",
+            mailContent.AppendFormat(PageLangs.Get("EForm029_Mail_6", "員工: {0}({1}) 於{2}日，發起({3})") + "<BR />",
                 formData.APP_EFORM_COMMON.ApplyEmpName, formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyDate.FormatString(),
                 formData.APP_EFORM_COMMON.FormInstID);
             mailContent.AppendFormat("{0}: {1}<BR />", PageLangs.Get("EForm029_SystemName", "系統名稱"), formData.FRM029.SystemName);

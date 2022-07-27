@@ -7,6 +7,10 @@ $(document).ready(function () {
         debugger;
         if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
             loadTempData();
+
+            if ($("#hfIsReject").val() === "Y") {
+                $("input,select,textarea,button").attr("disabled", true);
+            }
         }
 
         if ($("#hfJsonFormData").val() != "" && $("#hfJsonFormData").val() != undefined) {
@@ -36,7 +40,7 @@ $(document).ready(function () {
     function doTrasaction(data) {
         TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
         var bpStation = $("#hfBpStation").val();
-        var isReject = $("hfIsReject").val();
+        var isReject = $("#hfIsReject").val();
 
         if (data.FormData.APP_EFORM_COMMON.FormInstID == "" || data.FormData.APP_EFORM_COMMON.FormInstID == undefined
             || isReject === "Y") {
@@ -967,7 +971,7 @@ function showExpDateRow() {
     var defaultmonth = parseInt($("#ddlSystemId").find("option:selected").attr("defaultexpmonths"), 10);
     var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
 
-    if (systemId == "" || showExpDateType == "0") {
+    if (systemId == "" || showExpDateType == "0" || showExpDateType == undefined) {
         $("#divExpDate").hide();
         $("#cpExpStartDate").val('');
         $("#cpExpEndDate").val('');

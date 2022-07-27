@@ -23,7 +23,7 @@
 
         ddlSystemId.DataSource = dataTable;
         ddlSystemId.DataBind();
-        for (int i = 0; i < ddlSystemId.Items.Count - 1; i++)
+        for (int i = 0; i < ddlSystemId.Items.Count; i++)
         {
             ListItem item = ddlSystemId.Items[i];
             item.Attributes["ShowExpDateType"] = dataTable.Rows[i]["ShowExpDateType"].ToString();
@@ -335,7 +335,7 @@
                         <%=PageLangs.Get("EForm029_Remark_2", "1.申請/取消本表項目時，需簡述理由。")%>
                     </p>
                     <p class="ListText font-red">
-                        <%=PageLangs.Get("EForm029_Remark_3", "2.應用系統使用者密碼會由權限管理者提供。")%>
+                        <%=PageLangs.Get("EForm029_Remark_8", "2.應用系統使用者密碼會由權限管理者提供。")%>
                     </p>
                     <p class="ListText font-red">
                         <%=PageLangs.Get("EForm029_Remark_4", "3.核決權限：所屬部門-部門主管；所屬事業處-事業處主管；跨事業處/群-另會簽相關事業處主管及總經理；財會系統(申請者非財會處人員)-執行長。")%>
