@@ -7,6 +7,11 @@
     </div>
 </div>
 <div class="action-buttons">
+    <div class="btnAppendSigns pr-4" id="divbtnAppendSigns">
+        <button type="button" id="btnAppendSigns" class="btn d-none" onclick="btnAppendSignsClick(this);">
+            <%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %>
+        </button>
+    </div>
     <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
     <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
@@ -19,6 +24,10 @@
     agent.on({
         ready: function () {
             YZSoft.TOPCO.PREFIX = "uceFormApply";
+
+            var $btnAppendSigns = $('#btnAppendSigns');
+            var commentsPanel = TOPCO.getOwnerCt().commentsPanel;
+            if (commentsPanel !== undefined && $(commentsPanel.btnConsign.ariaEl).attr('aria-disabled') === 'false') $btnAppendSigns.removeClass('d-none');
         },
         afterSaveDraft: function (params, success, fail) {
             if (TOPCO.isSimulationMode() === true) {
@@ -43,7 +52,7 @@
 
     RecedeBack = function (btn_ele) {
 
-        if (!confirm('將表單進行退件，是否確認？')) return;
+        if (!confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
 
         if (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled) {
             YZSoft.TOPCO.Custom_RecedeBack_Function(this);
@@ -72,5 +81,17 @@
 
         window.frameElement.containerPanel.ownerCt.ownerCt.optButtons[postBtnIndex].click();
         return false;
+    }
+
+    function btnAppendSignsClick(obj) {
+        var ct = TOPCO.getOwnerCt();
+        var commentsPanel = ct.commentsPanel;
+        var $comment = $(commentsPanel.edtComments.bodyEl.dom).parent();
+
+        $comment.addClass('d-none');
+        $comment.prev().addClass('d-none');
+
+        ct.btnComments.click();
+        commentsPanel.btnConsign.click();
     }
 </script>

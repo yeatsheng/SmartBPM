@@ -30,8 +30,9 @@
             var lastUser = '';
             var appendUsers = [];
             var coSignName = '<%=PageLangs.Get("countersigned", "會簽中")%>';
+            var instSignName = '<%=PageLangs.Get("instSignName", "加簽中")%>';
             var length = $trHistory.length;
-
+           
             $('#<%= h2Status.ClientID %>').addClass('font-red');
 
             for (var i = 0; i < $trHistory.length; i++) {
@@ -39,12 +40,17 @@
                 var $actionCell = $($trHistory[i]).find('td.ActionCell');
                 var user = $signCell.html();
                 var stepName = $($trHistory[i]).find('td.StepNameCell').html();
-
-                if ($actionCell.html() === '送件(自動)') $actionCell.html('跳關');
+                
+                if ($actionCell.html() === '送件(自動)') $actionCell.html('<%=PageLangs.Get("EForm_Action_BYPASS", "跳關")%>');
+                if ($actionCell.html() === '送件') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Send", "送件")%>');
+                if ($actionCell.html() === '瞭解') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Understand", "瞭解")%>');
+                if ($actionCell.html() === '上呈') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_ReportTo", "上呈")%>');
 
                 //代理資訊調整
-                if (user.indexOf('擁有人') >= 0) {
-                    user = user.replace('擁有人', '代理');
+                if (user.indexOf('Owner') >= 0) {
+                    var target = user.substring(user.indexOf('(') + 1, user.indexOf(')'));
+                    var newTarget = target.replace(target.split(':')[0], '<%=PageLangs.Get("EForm_FlowMetro_Substitute", "代理")%>');
+                    user = user.replace(target, newTarget);
                     $signCell.html(user);
                     user = user.replace('<span class="Owner">', '').replace('</span>', '');
                 }
@@ -58,6 +64,12 @@
                     if (stepName != undefined && stepName.indexOf('會簽') >= 0) {
                         length -= 1;
                         lastUser = coSignName;
+                        continue;
+                    }
+                    var consignText = ['Consign', '加簽','加签'];
+                    if (stepName != undefined && consignText.filter(function (t) { return stepName.indexOf(t) >= 0 }).length  > 0) {
+                        length -= 1;
+                        lastUser = instSignName;
                         continue;
                     }
 
@@ -78,7 +90,7 @@
                 var user = appendUsers[i];
                 var agnetHtml = '';
 
-                if (user.indexOf('代理') >= 0) {
+                if (user.indexOf('(') >= 0) {
                     var splitIndex = user.indexOf('(');
                     agnetHtml = '<div class="proxy">' + user.substring(splitIndex) + '</div>';
                     user = user.substring(0, splitIndex);

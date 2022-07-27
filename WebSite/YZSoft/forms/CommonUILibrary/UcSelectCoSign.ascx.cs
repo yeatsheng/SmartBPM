@@ -19,6 +19,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
         }
 
         TitleName = TitleName ?? PageLangs.Get("EForm_CoSign", "會簽人員");
+        txtFilter.Attributes.Add("placeholder", PageLangs.Get("ucselectcosign_placeholder", "請輸入查詢的員工資料"));
 
         if (ReadOnly)
         {

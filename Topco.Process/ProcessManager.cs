@@ -145,9 +145,13 @@ namespace Topco.Process
                 var commDt = context.FormDataSet.Tables["APP_EFORM_COMMON"];
                 var nextUser = ProcessHelper.GetNextUserId(context, Convert.ToString(users), Convert.ToString(currentUserId));
 
-                if (string.IsNullOrEmpty(nextUser)) return mc;
-
-
+                if (string.IsNullOrEmpty(nextUser))
+                {
+                    _logSrv.Log(LogLevel.Information,string.Format("查無下一位簽核人員:users={0},currentUserId={1}", 
+                        Convert.ToString(users), Convert.ToString(currentUserId)));
+                    return mc;
+                }
+               
                 mc.Add(BPMHelper.GetMember(Convert.ToString(commDt.Rows[0]["Cocode"]), nextUser));
             }
             catch (Exception ex)

@@ -22,7 +22,9 @@
             </div>
             <div class="col-2 ContentB">
                 <!-- Button trigger modal -->
-                <button class="btn btn-secondary" id="btnShowModal" runat="server" type="button" data-bs-toggle="modal" data-bs-target="#coSignModal" onclick="chooseCosign();">選擇</button>
+                <button class="btn btn-secondary" id="btnShowModal" runat="server" type="button" data-bs-toggle="modal" data-bs-target="#coSignModal" onclick="chooseCosign();">
+                    <%=PageLangs.Get("EForm_CoSign_Select","選擇") %>
+                </button>
             </div>
             <div class="col-12">
                 <p id="pHint" runat="server" class="TableText font-red"><%=PageLangs.Get("EForm_CoSign_Remark_2","可直接輸入員工編號或中英文姓名，並於視窗中選擇您欲會簽人員。") %></p>
@@ -53,12 +55,12 @@
                             <tr>
                                 <td rowspan="2" style="vertical-align: middle; width: 100%; text-align: center" align="center"
                                     valign="middle" class="tdBorder">
-                                    <input type="text" id="txtFilter" runat="server" onkeyup="filter(this);" style="width: 250px" placeholder="請輸入查詢的員工資料" />
+                                    <input type="text" id="txtFilter" runat="server" onkeyup="filter(this);" style="width: 250px" />
                                     <asp:ListBox ID="lbSource" runat="server" Height="285px" Width="250px" DataTextField="empdata"
                                         DataValueField="empno" SelectionMode="Multiple" ondblclick="addCoSign(this)"></asp:ListBox>
                                 </td>
                                 <td style="vertical-align: middle; width: 100%; height: 130px; text-align: center">
-                                    <button type="button" class="btn btn-primary" onclick="addCoSign();">加入-></button>
+                                    <button type="button" class="btn btn-primary" onclick="addCoSign();"><%=PageLangs.Get("EForm_CoSignList_Add", "加入->")%></button>
                                 </td>
                                 <td style="vertical-align: middle; width: 100%; text-align: center" rowspan="2" align="center"
                                     valign="middle" class="tdBorder">
@@ -68,12 +70,12 @@
                             </tr>
                             <tr>
                                 <td style="height: 127px; vertical-align: middle; width: 100%; text-align: center;">
-                                    <button type="button" class="btn btn-danger" onclick="removeCoSign();"><-刪除</button>
+                                    <button type="button" class="btn btn-danger" onclick="removeCoSign();"><%=PageLangs.Get("EForm_CoSignList_Del", "<-刪除")%></button>
                             </tr>
                         </table>
                     </div>
                     <div class="modal-footer">
-                        <button class="btn btn-secondary" type="button" data-bs-dismiss="modal"><%=PageLangs.Get("	Close","關閉") %></button>
+                        <button class="btn btn-secondary" type="button" data-bs-dismiss="modal"><%=PageLangs.Get("Close","關閉") %></button>
                         <button class="btn btn-primary" type="button" onclick="chkSelect();"><%=PageLangs.Get("EForm_CoSignList_Confirm","確定") %></button>
                     </div>
                 </div>

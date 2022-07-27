@@ -1,7 +1,10 @@
 ﻿function validation(data) {
 
+    if (validateMsg === undefined) return true;
+
     var msg = '';
     var frm094 = data['FormData']['FRM094'];
+
     if (frm094['AnnounceRangeValue'] == '') {
         msg += (validateMsg['ddlAnnounceRangeValue'] + '\n');
         result = false;
@@ -236,7 +239,7 @@ function removeD1(obj) {
 }
 
 function doTransaction(data) {
-
+  
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
