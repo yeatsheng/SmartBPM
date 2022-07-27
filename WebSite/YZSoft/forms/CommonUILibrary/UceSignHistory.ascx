@@ -2,7 +2,7 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 
-<div class="row TBborder">
+<div class="row TBborder" id="divSignHistory">
     <div class="col-2 Title bg-gray">
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
     </div>
@@ -18,5 +18,9 @@
         $tableSign.find('td.NoColumn').hide();
         $tableSign.find('td.StepNameColumn').hide();
         $tableSign.addClass('w-100');
+
+        if ($tableSign.find('.DataRow').length === 0) {
+            $('#divSignHistory').hide();
+        }
     });
 </script>
