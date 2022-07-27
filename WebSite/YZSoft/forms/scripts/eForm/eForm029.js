@@ -1,9 +1,9 @@
 ﻿var formId = "FRM029";
 
 $(document).ready(function () {
-    showCoCodeColumns();
-
+    
     TOPCO.FnsReady.push(function () {
+        showCoCodeColumns();
         debugger;
         if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
             loadTempData();
@@ -300,11 +300,13 @@ $(document).ready(function () {
                         }
 
                         var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
-                        var maxDate = expStartDate.setMonth(expStartDate.getMonth() + maxExpmonths + 1);
-                        if (expEndDate > maxDate) {
-                            msg = validateMsg["overMaxExpDate"];
-                            alert(msg.replace("{0}", maxExpmonths));
-                            return false;
+                        if (maxExpmonths > 0) {
+                            var maxDate = expStartDate.setMonth(expStartDate.getMonth() + maxExpmonths + 1);
+                            if (expEndDate > maxDate) {
+                                msg = validateMsg["overMaxExpDate"];
+                                alert(msg.replace("{0}", maxExpmonths));
+                                return false;
+                            }
                         }
                     }
                 }
@@ -650,7 +652,12 @@ function appendUsage(selectedTable, usagerNo, usagerName) {
 //取得附加新增人員至使用人員名單列表的HTML
 function getAppendUsageHtml(usagerNo, usagerName) {
     var usagerHtml = "<tr>";
-    usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>" + $("#lblDeleteButton").text() + "</span></a></td>";
+    if ($("#hfIsReject").val() != "Y") {
+        usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>" + $("#lblDeleteButton").text() + "</span></a></td>";
+    }
+    else {
+        usagerHtml += "<td></td>";
+    }
     usagerHtml += "<td>" + usagerNo + "</td>";
     usagerHtml += "<td>" + usagerName + "</td>";
     usagerHtml += "</tr>";
