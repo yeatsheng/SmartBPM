@@ -786,7 +786,7 @@ namespace Topco.Process
             {
                 isGetFirst = true;
                 //避免BPM跳關時，前一關節點名稱辨識問題，所以在各個流程紀錄前一關的節點名稱紀錄，以便判斷該關是否執行過
-                context.EnterStep.Memo = Convert.ToString(stepBPStation);
+                if (context.Step.NodeName.Contains("-")) context.EnterStep.Memo = Convert.ToString(stepBPStation);
             }
 
             if (isGetFirst) return userList[0];
