@@ -1,23 +1,23 @@
 ﻿var formId = "FRM029";
 
+TOPCO.FnsReady.push(function () {
+    showCoCodeColumns();
+    //debugger;
+    if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
+        loadTempData();
+
+        if ($("#hfIsReject").val() === "Y") {
+            $("input,select,textarea,button").attr("disabled", true);
+        }
+    }
+
+    if ($("#hfJsonFormData").val() != "" && $("#hfJsonFormData").val() != undefined) {
+        loadApproveData();
+    }
+});
+
 $(document).ready(function () {
-    
-    TOPCO.FnsReady.push(function () {
-        showCoCodeColumns();
-        debugger;
-        if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
-            loadTempData();
-
-            if ($("#hfIsReject").val() === "Y") {
-                $("input,select,textarea,button").attr("disabled", true);
-            }
-        }
-
-        if ($("#hfJsonFormData").val() != "" && $("#hfJsonFormData").val() != undefined) {
-            loadApproveData();
-        }
-    });
-
+   
     TOPCO.FnBeforeDraft = function (data) {
         return doTrasaction(data);
     }
