@@ -1095,19 +1095,39 @@ function setValue() {
             if (systemId == "700") {
                 var accountAdmin = TOPCO.getBPRoleUser("Account_Admin", YZSoft.LoginUser.CoCode);
                 if (accountAdmin.length != 0) {
-                    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
-                        CosignUser: accountAdmin[0].userId,
-                        CosignUserName: accountAdmin[0].userName
+                    var hasAccountAdmin = false;
+                    $(TOPCO.tempData.FormData.APP_EFORM_COSIGN).each(function () {
+                        if (this.CosignUser == accountAdmin[0].userId) {
+                            hasAccountAdmin = true;
+                            return false;
+                        }
                     });
+
+                    if (!hasAccountAdmin) {
+                        TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+                            CosignUser: accountAdmin[0].userId,
+                            CosignUserName: accountAdmin[0].userName
+                        });
+                    }
                 }
             }
             else if (systemId == "701") {
                 var financialAdmin = TOPCO.getBPRoleUser("Financial_admin", YZSoft.LoginUser.CoCode);
                 if (financialAdmin.length != 0) {
-                    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
-                        CosignUser: financialAdmin[0].userId,
-                        CosignUserName: financialAdmin[0].userName
+                    var hasFinancialAdmin = false;
+                    $(TOPCO.tempData.FormData.APP_EFORM_COSIGN).each(function () {
+                        if (this.CosignUser == financialAdmin[0].userId) {
+                            hasFinancialAdmin = true;
+                            return false;
+                        }
                     });
+
+                    if (!hasFinancialAdmin) {
+                        TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+                            CosignUser: financialAdmin[0].userId,
+                            CosignUserName: financialAdmin[0].userName
+                        });
+                    }
                 }
             }
         }
