@@ -227,6 +227,12 @@ $(document).ready(function (e) {
             if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
         })
     }
+
+    //有EIP外框
+    if (window.parent.parent.location.href != window.parent.location.href) {
+        var eipPrint = window.parent.parent.document.getElementById('panelicon');
+        if (eipPrint !== null) eipPrint.remove();
+    }
 });
 
 agent.on({
