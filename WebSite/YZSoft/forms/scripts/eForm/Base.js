@@ -214,7 +214,10 @@
         if (typeof (json) == 'object') return json;
 
         return undefined;
-    }
+    },
+    print: function () {
+        TOPCO.getOwnerCt().btnPrint.click();
+    }//列印表單
 };
 
 $(document).ready(function (e) {
