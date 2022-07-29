@@ -2,12 +2,15 @@
 
 TOPCO.FnsReady.push(function () {
     showCoCodeColumns();
-    //debugger;
+
     if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
         loadTempData();
 
         if ($("#hfIsReject").val() === "Y") {
-            $("input,select,textarea,button").attr("disabled", true);
+            $(".reject-control").find("input,select,textarea,button").attr("disabled", true);
+            $("#divSelectCoSign").find("input,select,textarea,button").attr("disabled", true);
+            $("#divFormFileUpload").find("input,select,textarea,button").attr("disabled", true);
+            $("#divUsereFormHistory").find("input,select,textarea,button").attr("disabled", true);
         }
     }
 
