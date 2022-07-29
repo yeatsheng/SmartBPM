@@ -11,17 +11,6 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 
-<style>
-    .colmarginLeftA{
-        margin-left:100px;
-    }
-    .colmarginLeftB{
-        margin-left:103px;
-    }
-    .LineL{
-        border-left: 1px solid #bbb;
-    }
-</style>
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -142,10 +131,10 @@
                     </div>
                     <div class="row TBborder mt-4 bg-gray">
                         <div class="col-2"></div>
-                        <div class="col-4">
+                        <div class="col-5">
                             <%=PageLangs.Get("eform049_ChangeBefore", "異動前")%>
                         </div>
-                        <div class="col-4 colmarginLeftB LineL">
+                        <div class="col-5">
                             <%=PageLangs.Get("eform049_ChangeAfter", "異動後")%>
                         </div>
                     </div>
@@ -157,7 +146,7 @@
                             <aspxform:XLabel ID="lblOutCocodeName" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblOutDeptName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB LineL">
+                        <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblNewCocodeName" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblNewDeptName" runat="server"></aspxform:XLabel>
                         </div>
@@ -169,7 +158,7 @@
                         <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB LineL">
+                        <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblNewLeaderEmpName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -180,7 +169,7 @@
                         <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB LineL">
+                        <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -192,7 +181,7 @@
                             <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidOutDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
-                        <div class="col-5 ContentB LineL">
+                        <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblNewDClass" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
@@ -204,7 +193,7 @@
                         <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB LineL">
+                        <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblNewJobTypeName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -212,26 +201,32 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_Note", "注意事項")%>
                         </div>
-                        <div class="col-10">
-                            <div class="row row-cols-1" style="border: 0;">
-                                <div class="col-6 ContentB">
+                        <div class="col-10 ContentB">
+                            <div class="row">
+                                <div class="col-2">
                                     <aspxform:XRadioButtonList ID="rblIsPayrollChanged" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                         <asp:ListItem Value="true" Text="是"></asp:ListItem>
                                         <asp:ListItem Value="false" Text="否"></asp:ListItem>
                                     </aspxform:XRadioButtonList>
+                                </div>
+                                <div class="col-10 text-start">
                                     <aspxform:XLabel ID="lblPayrollChanged_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
                                 </div>
-                                <div class="col-8">
-                                    <aspxform:XLabel ID="lblPayrollChanged_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
+                                <div class="col-2"></div>
+                                <div class="col-10 text-start">
+                                   <aspxform:XLabel ID="lblPayrollChanged_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
                                 </div>
-                                <div class="col-6 ContentB">
+                                <div class="col-2">
                                     <aspxform:XRadioButtonList ID="rblIsLongTermOversea" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                         <asp:ListItem Value="true" Text="是"></asp:ListItem>
                                         <asp:ListItem Value="false" Text="否"></asp:ListItem>
                                     </aspxform:XRadioButtonList>
+                                </div>
+                                <div class="col-10 text-start">
                                     <aspxform:XLabel ID="lblLongTermOversea_Exp" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
                                 </div>
-                                <div class="col-8">
+                                <div class="col-2"></div>
+                                <div class="col-10 text-start">
                                     <aspxform:XLabel ID="lblLongTermOversea_Exp1" runat="server" ForeColor="Blue" Font-Bold="true"></aspxform:XLabel>
                                 </div>
                             </div>
@@ -239,11 +234,9 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray"">
-                            <%=PageLangs.Get("eform049_IsReportToChairman_1", "是否需要經集團董事")%>
-                            <br />
-                            <%=PageLangs.Get("eform049_IsReportToChairman_2", "長簽核")%>
+                            <%=PageLangs.Get("eform049_IsReportToChairman_1", "是否需要經集團董事長簽核")%>
                         </div>
-                        <div class="col-6 ContentB">
+                        <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                 <asp:ListItem Value="true" Text="需要"></asp:ListItem>
                                 <asp:ListItem Value="false" Text="不需要"></asp:ListItem>
