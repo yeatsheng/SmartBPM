@@ -454,12 +454,12 @@ public class eForm029 : YZServiceHandler
                                     bool isTextArea = control.Rows > 1;
                                     if (isTextArea)
                                     {
-                                        content += string.Format("<textarea type='text' id='{0}' name='{0}' rows='{1}' {2} {3}>{4}</textarea>",
+                                        content += string.Format("<textarea type='text' id='{0}' name='{0}' class='form-control pl-1' rows='{1}' {2} {3}>{4}</textarea>",
                                             control.KeyName, control.Rows, tabTimeStyleCss, disabledAttr, value);
                                     }
                                     else
                                     {
-                                        content += string.Format("<input type='text' id='{0}' name='{0}' style='width: 100%; {1}' {2} value='{3}' />",
+                                        content += string.Format("<input type='text' id='{0}' name='{0}' class='form-control' style='width: 100%; {1}' {2} value='{3}' />",
                                             control.KeyName, tabTimeCss, disabledAttr, value);
                                     }
                                 }

@@ -564,10 +564,12 @@ function loadTempData() {
         $("input[name = moreAccounts][value=" + data.FRM029.MoreAccounts + "]").prop('checked', true);
 
         if (data.FRM029.ExpStartDate != null) {
-            $("#cpExpStartDate").val(data.FRM029.ExpStartDate.replaceAll("/", "-"));
+            var expStartDate = new Date(data.FRM029.ExpStartDate);
+            $("#cpExpStartDate").val(formatInputDate(expStartDate).replaceAll("/", "-"));
         }
         if (data.FRM029.ExpEndDate != null) {
-            $("#cpExpEndDate").val(data.FRM029.ExpEndDate.replaceAll("/", "-"));
+            var expEndDate = new Date(data.FRM029.ExpEndDate);
+            $("#cpExpEndDate").val(formatInputDate(expEndDate).replaceAll("/", "-"));
         }
 
         if (data.FRM029.UsageUsersDetail != "" && data.FRM029.UsageUsersDetail != undefined) {

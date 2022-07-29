@@ -172,7 +172,7 @@
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <input class="form-control w-50 BPMelementA" id="txtUserNo" />
+                            <input class="form-control w-50" id="txtUserNo" />
                         </div>
                     </div>
 
@@ -272,7 +272,7 @@
                                 &nbsp;
                                 <input type="button" name="btnOneYear" id="btnOneYear" runat="server" onclick="setExpDate(12);" value="一年" />
                             </div>
-                            <p id="pExpDataTip" class="p4-text"><%=PageLangs.Get("EForm029_ExpNote", "注意：VPN帳號權限最長六個月，最短不限制。")%></p>
+                            <p id="pExpDataTip" class="TableText font-red"><%=PageLangs.Get("EForm029_ExpNote", "注意：VPN帳號權限最長六個月，最短不限制。")%></p>
                         </div>
                     </div>
 
@@ -317,7 +317,7 @@
                     <div class="not007 reject-control" id="divReason">
                         <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>
                         <h2 class="LeftTitle font-red"><%=PageLangs.Get("EForm029_Reuired", "* 為必填欄位")%></h2>
-                        <textarea class="w-100" id="txtReason" rows="5"></textarea>
+                        <textarea class="form-control w-100 pl-1" id="txtReason" rows="5"></textarea>
                     </div>
                     <br />
 
