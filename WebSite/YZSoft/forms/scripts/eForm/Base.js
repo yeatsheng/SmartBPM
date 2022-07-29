@@ -1,6 +1,4 @@
-﻿loadingModalEL = document.getElementById('loadingModal');
-
-TOPCO = {
+﻿TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     FnsReady: [],
     FnAfterPost: undefined,//送件提交後事件
@@ -221,27 +219,27 @@ TOPCO = {
         TOPCO.getOwnerCt().btnPrint.click();
     }//列印表單
 };
-
-$(document).ready(function (e) {
-    //表單送件時轉址位置設定
-    parent.yzfuncbuffer_windowclose = TOPCO.gotoInBox;    
-    if (loadingModalEL != null) {
-        loadingModal = new bootstrap.Modal(loadingModalEL);
-        loadingModalEL.addEventListener('shown.bs.modal', function (event) {
-            if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
-        })
-    }
-
-    //有EIP外框
-    if (window.parent.parent.location.href != window.parent.location.href) {
-        var eipPrint = window.parent.parent.document.getElementById('panelicon');
-        if (eipPrint !== null) eipPrint.remove();
-    }
-});
+ 
 
 agent.on({
     ready: function () {
         TOPCO.isExecDatePickerOnChange = true;
+        //表單送件時轉址位置設定
+        parent.yzfuncbuffer_windowclose = TOPCO.gotoInBox;
+        loadingModalEL = document.getElementById('loadingModal');
+        if (loadingModalEL != null) {
+            loadingModal = new bootstrap.Modal(loadingModalEL);
+            loadingModalEL.addEventListener('shown.bs.modal', function (event) {
+                if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
+            })
+        }
+
+        //有EIP外框
+        if (window.parent.parent.location.href != window.parent.location.href) {
+            var eipPrint = window.parent.parent.document.getElementById('panelicon');
+            if (eipPrint !== null) eipPrint.remove();
+        }
+
         TOPCO.FnsReady.forEach(function (f) {
             f();
         });
