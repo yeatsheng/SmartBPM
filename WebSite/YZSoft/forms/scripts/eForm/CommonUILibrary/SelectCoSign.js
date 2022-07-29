@@ -183,7 +183,8 @@ TOPCO.FnsReady.push(function () {
         return;
     }
 
-    $divCoSign.html(emps);
+    $divCoSign.addClass("text-start");
+    $divCoSign.html('<div class="col-12">' + emps.replaceAll('"', '') + '</div>');
 });
 
 $(document).ready(function () {
