@@ -90,6 +90,8 @@
     private void InitializeLang()
     {
         uceFormHeader.FormName = PageLangs.Get("eform049_FormName", "職務異動簽呈");
+        lblChangeEmpCocode.Text = PageLangs.Get("eform049_Company", "公司別") + "：";
+        lblChangeEmp.Text = PageLangs.Get("eform049_ChangeEmpName", "姓名(工號)") + "：";
         lblPayrollChanged_Exp.Text = PageLangs.Get("eform049_lblPayrollChanged_Exp", "是否需調整薪資或職務類別?");
         lblPayrollChanged_Exp1.Text = PageLangs.Get("eform049_lblPayrollChanged_Exp_1", "(若需調整，請會計部門提供薪資調整表)");
         lblLongTermOversea_Exp.Text = PageLangs.Get("eform049_lblLongOversea_Exp", "是否屬海外長期派駐?");
@@ -168,10 +170,10 @@
                             <div class="row">
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-3">
-                                            <span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span>
+                                        <div class="col-4 text-start pl-4">
+                                            <aspxform:XLabel ID="lblChangeEmpCocode" runat="server"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-4">
+                                        <div class="col-8">
                                             <cc1:AutoComplete ID="atcChangeEmpCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" OnClientSelectedValueChanged="atcSelectCocodeOnChange">
                                                 <Columns>
                                                     <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="50px" />
@@ -180,18 +182,16 @@
                                             </cc1:AutoComplete>
                                             <input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />
                                         </div>
-                                        <div class="col-5"></div>
                                     </div>
                                 </div>
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-3">
-                                            <span><%=PageLangs.Get("eform049_ChangeEmpName", "姓名(工號)")%>：</span>
+                                        <div class="col-4 text-start pl-4">
+                                            <aspxform:XLabel ID="lblChangeEmp" runat="server"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-4" id="divAtcSelectCocode">
+                                        <div class="col-8" id="divAtcSelectCocode">
                                             <uc3:UcAtcSelectEmp runat="server" ID="UcAtcSelectEmp" />
                                         </div>
-                                        <div class="col-5"></div>
                                     </div>
                                 </div>
                             </div>
@@ -233,8 +233,8 @@
                             <div class="row ContentB">
                                 <div class="col-6">
                                     <div class="row">
-                                        <div class="col-3"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
-                                        <div class="col-4">                                 
+                                        <div class="col-4 text-start pl-4"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
+                                        <div class="col-8">                                 
                                             <cc1:AutoComplete ID="atcOutCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" ReadOnly="true">
                                                 <Columns>
                                                     <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="50px" />
@@ -242,11 +242,10 @@
                                                 </Columns>
                                             </cc1:AutoComplete>
                                         </div>
-                                        <div class="col-5"></div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-3"><span><%=PageLangs.Get("eform049_Dept", "部門別")%>：</span></div>
-                                        <div class="col-4">                                    
+                                        <div class="col-4 text-start pl-4"><span><%=PageLangs.Get("eform049_Dept", "部門別")%>：</span></div>
+                                        <div class="col-8">                                    
                                             <cc1:AutoComplete ID="atcOutDeptno" runat="server" ValueField="DEPTNO" TextField="DEPTABBV" SearchField="DEPTNO,LEADER,DEPTABBV" ReadOnly="true">
                                                 <Columns>
                                                     <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門名稱" Width="150px" />
@@ -256,13 +255,12 @@
                                                 </Columns>
                                             </cc1:AutoComplete>
                                         </div>
-                                        <div class="col-5"></div>
                                     </div>        
                                 </div>
                                 <div class="col-6">
                                     <div class="row">
-                                        <div class="col-3"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
-                                        <div class="col-4">
+                                        <div class="col-4 text-start pl-4"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
+                                        <div class="col-8">
                                             <cc1:AutoComplete ID="atcNewCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" OnClientSelectedValueChanged="atcInCocodeOnChange">
                                                 <Columns>
                                                     <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="50px" />
@@ -270,16 +268,14 @@
                                                 </Columns>
                                             </cc1:AutoComplete>
                                         </div>
-                                        <div class="col-5"></div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-3"><span><%=PageLangs.Get("eform049_Dept", "部門別")%>：</span></div>
-                                        <div class="col-4">                                     
+                                        <div class="col-4 text-start pl-4"><span><%=PageLangs.Get("eform049_Dept", "部門別")%>：</span></div>
+                                        <div class="col-8">                                     
                                             <div id="divAtcInCocode">
                                                 <uc3:UcAtcInDeptno runat="server" ID="UcAtcInDeptno" />
                                             </div>
                                         </div>
-                                        <div class="col-5"></div>
                                     </div>
                                 </div>
                             </div>
@@ -294,19 +290,18 @@
                             <div class="row">
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-2">
+                                        <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidOutLeaderEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
-                                        <div class="col-10"></div>
+                                        <div class="col-8"></div>
                                     </div>
                                 </div>
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-4" id="divAtcInCocode1">
+                                        <div class="col-12" id="divAtcInCocode1">
                                             <uc3:UcAtcInLeader runat="server" ID="UcAtcInLeader" />
                                         </div>
-                                        <div class="col-8"></div>
                                     </div>
                                 </div>
                             </div>
@@ -320,18 +315,17 @@
                             <div class="row">
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-2">
+                                        <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-10"></div>
+                                        <div class="col-8"></div>
                                     </div>
                                 </div>
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-4">
+                                        <div class="col-12">
                                             <aspxform:XDropDownList ID="ddlNewDutyScript" DataValueField="DutyScript" DataTextField="DutyScript" runat="server"></aspxform:XDropDownList>
                                         </div>
-                                        <div class="col-8"></div>
                                     </div>
                                 </div>
                             </div>
@@ -345,20 +339,19 @@
                             <div class="row">
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-2">
+                                        <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidOutDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
-                                        <div class="col-10"></div>
+                                        <div class="col-8"></div>
                                     </div>
                                 </div>
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-4">
+                                        <div class="col-12">
                                             <aspxform:XDropDownList ID="ddlNewDClass" DataValueField="Value" DataTextField="Text" runat="server" Enabled="false"></aspxform:XDropDownList>
                                             <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
-                                        <div class="col-8"></div>
                                     </div>
                                 </div>
                             </div>
@@ -373,16 +366,16 @@
                             <div class="row">
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-2">
+                                        <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidOutJobType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
-                                        <div class="col-10"></div>
+                                        <div class="col-8"></div>
                                     </div>
                                 </div>
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-4">
+                                        <div class="col-12">
                                             <aspxform:XDropDownList ID="ddlNewJobType" runat="server">
                                                 <asp:ListItem Value="0" Text=""></asp:ListItem>
                                                 <asp:ListItem Value="1" Text="行政"></asp:ListItem>
@@ -390,7 +383,6 @@
                                                 <asp:ListItem Value="3" Text="工程"></asp:ListItem>
                                             </aspxform:XDropDownList>
                                         </div>
-                                        <div class="col-8"></div>
                                     </div>
                                 </div>
                             </div>
@@ -444,18 +436,24 @@
                         </div>
                     </div>
                     
-                    <div class="col-12 font-red mt-4" style="text-align: left;">
-                        <%=PageLangs.Get("eform049_Desc", "說明事項")%>：
-                        <br />
-                        <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
-                        <br>
-                        <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業群總經理)→移入部門主管→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
-                        <br />
-                        <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
-                        <br />
-                        <%=PageLangs.Get("eform049_Exp4", "4.人資處依異動生效日進行公告，若實際異動生效日變更，請務必知會移入/出部門主管、人資處主管、會計處主管。")%>
-                        <br />
-                        <%=PageLangs.Get("eform049_Exp5", "5.海外人員異動，其駐外津貼發放或取消日以實際異動生效日為準。")%>
+                    <div class="col-12">
+                        <h2 class="SubTitle"><%=PageLangs.Get("eform049_Desc", "說明事項")%>：
+                        </h2>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業群總經理)→移入部門主管→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp4", "4.人資處依異動生效日進行公告，若實際異動生效日變更，請務必知會移入/出部門主管、人資處主管、會計處主管。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp5", "5.海外人員異動，其駐外津貼發放或取消日以實際異動生效日為準。")%>
+                        </p>
                     </div>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />

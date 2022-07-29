@@ -16,12 +16,14 @@ public class eForm049 : YZServiceHandler
     private readonly IDbService _dbSrv;
     private readonly FRM049Service _frmSrv;
     private readonly IMsgService _msgSrv;
+    private readonly ILogService _logSrv;
 
     public eForm049()
     {
         _dbSrv = new DbService();
         _frmSrv = new FRM049Service(_dbSrv);
         _msgSrv = new MsgService();
+        _logSrv = new LogService();
     }
 
     public object DoTransaction(HttpContext context)
@@ -75,33 +77,39 @@ public class eForm049 : YZServiceHandler
         return result;
     }
 
-    private bool SendMail(IEnumerable<FormData> hostData, string cocode,Form049Data FRM049)
+    private object SendRemindEmail(HttpContext context)
     {
-        var mailContent = GetEmailContent_049(FRM049);
-        var formData = hostData.FirstOrDefault();
+        var formData = GetFormData<Form049Data>();
+        var mailContent = GetEmailContent_049(formData);
         var receiver = new List<string>();
         try
         {
-            return  _msgSrv.Send(new MessageModel
+            return new Result
             {
-                CoCode = cocode,
-                ExtKey = formData.APP_EFORM_COMMON.FormInstID,
-                MsgFormat = BodyFormat.Html,
-                XUser = YZAuthHelper.LoginUserAccount,
-                XDateTime = DateTime.Now,
-                SUser = YZAuthHelper.LoginUserAccount,
-                MsgStatus = RemindMessageStatus.Active,
-                MsgType = RemindType.EMail,
-                Category = "FRM049",
-                ExecDate = DateTime.Now,
-                Receiver = string.Join(";", receiver),
-                Subject = string.Format("職務異動通知_{0}({1})", formData.FRM049.ChangeEmpName,formData.FRM049.ChangeEmpno),
-                Body = mailContent.ToString()
-            });
+                success = _msgSrv.Send(new MessageModel
+                {
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ExtKey = formData.APP_EFORM_COMMON.FormInstID,
+                    MsgFormat = BodyFormat.Html,
+                    XUser = YZAuthHelper.LoginUserAccount,
+                    XDateTime = DateTime.Now,
+                    SUser = YZAuthHelper.LoginUserAccount,
+                    MsgStatus = RemindMessageStatus.Active,
+                    MsgType = RemindType.EMail,
+                    Category = "eForm049Reminder",
+                    ExecDate = DateTime.Now,
+                    Receiver = string.Join(";", receiver),
+                    Subject = string.Format("職務異動通知_{0}", formData.FRM049.ChangeEmpName),
+                    Body = mailContent.ToString()
+                })
+            };
         }
         catch (Exception ex)
         {
-            return false;
+             _logSrv.Log(LogLevel.Information, ex, string.Format("發起職務異動簽呈通知失敗：{0} {1}",
+                formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+
+            return new Result { success = false };
         }
     }
 
@@ -323,6 +331,12 @@ public class eForm049 : YZServiceHandler
 
         return _sb;
     }
+}
+
+class Result
+{
+    public bool success { get; set; }
+    public string msg { get; set; }
 }
 
 class RespData
