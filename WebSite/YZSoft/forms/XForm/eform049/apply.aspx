@@ -168,7 +168,7 @@
                             <div class="row">
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-2">
+                                        <div class="col-3">
                                             <span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span>
                                         </div>
                                         <div class="col-4">
@@ -180,18 +180,18 @@
                                             </cc1:AutoComplete>
                                             <input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />
                                         </div>
-                                        <div class="col-6"></div>
+                                        <div class="col-5"></div>
                                     </div>
                                 </div>
                                 <div class="col-6">
                                     <div class="row ContentB">
-                                        <div class="col-2">
+                                        <div class="col-3">
                                             <span><%=PageLangs.Get("eform049_ChangeEmpName", "姓名(工號)")%>：</span>
                                         </div>
                                         <div class="col-4" id="divAtcSelectCocode">
                                             <uc3:UcAtcSelectEmp runat="server" ID="UcAtcSelectEmp" />
                                         </div>
-                                        <div class="col-6"></div>
+                                        <div class="col-5"></div>
                                     </div>
                                 </div>
                             </div>
@@ -233,7 +233,7 @@
                             <div class="row ContentB">
                                 <div class="col-6">
                                     <div class="row">
-                                        <div class="col-2"><span style="width: 175px;"><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
+                                        <div class="col-3"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
                                         <div class="col-4">                                 
                                             <cc1:AutoComplete ID="atcOutCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" ReadOnly="true">
                                                 <Columns>
@@ -242,10 +242,10 @@
                                                 </Columns>
                                             </cc1:AutoComplete>
                                         </div>
-                                        <div class="col-6"></div>
+                                        <div class="col-5"></div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-2"><span style="width: 175px;"><%=PageLangs.Get("eform049_Dept", "部門別")%>：</span></div>
+                                        <div class="col-3"><span><%=PageLangs.Get("eform049_Dept", "部門別")%>：</span></div>
                                         <div class="col-4">                                    
                                             <cc1:AutoComplete ID="atcOutDeptno" runat="server" ValueField="DEPTNO" TextField="DEPTABBV" SearchField="DEPTNO,LEADER,DEPTABBV" ReadOnly="true">
                                                 <Columns>
@@ -256,12 +256,12 @@
                                                 </Columns>
                                             </cc1:AutoComplete>
                                         </div>
-                                        <div class="col-6"></div>
+                                        <div class="col-5"></div>
                                     </div>        
                                 </div>
                                 <div class="col-6">
                                     <div class="row">
-                                        <div class="col-2"><span style="width: 175px;"><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
+                                        <div class="col-3"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
                                         <div class="col-4">
                                             <cc1:AutoComplete ID="atcNewCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode" OnClientSelectedValueChanged="atcInCocodeOnChange">
                                                 <Columns>
@@ -270,16 +270,16 @@
                                                 </Columns>
                                             </cc1:AutoComplete>
                                         </div>
-                                        <div class="col-6"></div>
+                                        <div class="col-5"></div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-2"><span style="width: 175px;"><%=PageLangs.Get("eform049_Dept", "部門別")%>：</span></div>
+                                        <div class="col-3"><span><%=PageLangs.Get("eform049_Dept", "部門別")%>：</span></div>
                                         <div class="col-4">                                     
                                             <div id="divAtcInCocode">
                                                 <uc3:UcAtcInDeptno runat="server" ID="UcAtcInDeptno" />
                                             </div>
                                         </div>
-                                        <div class="col-6"></div>
+                                        <div class="col-5"></div>
                                     </div>
                                 </div>
                             </div>
@@ -434,9 +434,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform049_IsReportToChairman_1", "是否需要經集團董事")%>
-                            <br />
-                            <%=PageLangs.Get("eform049_IsReportToChairman_2", "長簽核")%>
+                            <%=PageLangs.Get("eform049_IsReportToChairman_1", "是否需要經集團董事長簽核")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal">

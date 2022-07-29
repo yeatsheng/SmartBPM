@@ -234,9 +234,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray"">
-                            <%=PageLangs.Get("eform049_IsReportToChairman_1", "是否需要經集團董事")%>
-                            <br />
-                            <%=PageLangs.Get("eform049_IsReportToChairman_2", "長簽核")%>
+                            <%=PageLangs.Get("eform049_IsReportToChairman_1", "是否需要經集團董事長簽核")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
