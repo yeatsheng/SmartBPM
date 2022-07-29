@@ -79,7 +79,7 @@
         ddlApplyType.Items.Remove(string.Empty);
         foreach (ListItem listItem in ddlApplyType.Items)
         {
-            listItem.Text = PageLangs.Get(string.Format("SA{0}", listItem.Value), listItem.Text);
+            listItem.Text = PageLangs.Get(string.Format("SA_v1_{0}", listItem.Value), listItem.Text);
         }
         ddlApplyType.Items.Insert(0, new ListItem("", ""));
 
