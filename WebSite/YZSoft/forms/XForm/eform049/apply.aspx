@@ -9,6 +9,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform049/UcAtcInLeader.ascx" TagPrefix="uc3" TagName="UcAtcInLeader" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform049/UcAtcInDeptno.ascx" TagPrefix="uc3" TagName="UcAtcInDeptno" %>
@@ -32,10 +33,11 @@
         var masterTable = "FRM049";
         var srv = new FRM049Service(_dbSrv);
 
-        if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
-        {
-            ScriptManager.RegisterStartupScript(this, GetType(), "showalert", "alert('" + PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！") + "');history.back();", true);
-        }
+        //表單權限控管
+        //if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
+        //{
+        //    ScriptManager.RegisterStartupScript(this, GetType(), "showalert", "alert('" + PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！") + "');history.back();", true);
+        //}
 
         // 多國語處理
         InitializeLang();
@@ -47,7 +49,6 @@
             UcAtcInDeptno.CoCode = formData.FRM049.NewCocode;
             UcAtcInLeader.CoCode = formData.FRM049.NewCocode;
         }
-
 
 
         atcChangeEmpCocode.XDataBindText = atcChangeEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "OutCocodeName");
@@ -173,7 +174,7 @@
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform049_Emp", "異動人員")%>
+                            <%=PageLangs.Get("eform049_ChangeEmpno", "異動人員")%>
                         </div>
                         <div class="col-3 ContentB">
                             <span style="width:100px;"><%=PageLangs.Get("eform049_Company", "公司別")%>：</span>
@@ -187,7 +188,7 @@
                         </div>
                         <div class="col-1"></div>
                         <div class="col-3 ContentB">
-                            <span style="width:165px;"><%=PageLangs.Get("eform049_EmpName", "姓名(工號)")%>：</span>
+                            <span style="width:165px;"><%=PageLangs.Get("eform049_ChangeEmpName", "姓名(工號)")%>：</span>
                             <div id="divAtcSelectCocode"><uc3:UcAtcSelectEmp runat="server" ID="UcAtcSelectEmp" /></div>
                         </div>
                     </div>
@@ -203,7 +204,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform049_EffectDate", "異動生效日")%>
+                            <%=PageLangs.Get("eform049_ChangeEffectDate", "異動生效日")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dtpEffectDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -212,10 +213,10 @@
                     <div class="row TBborder mt-4 bg-gray">
                         <div class="col-2"></div>
                         <div class="col-4">
-                            <%=PageLangs.Get("eform049_Before", "異動前")%>
+                            <%=PageLangs.Get("eform049_ChangeBefore", "異動前")%>
                         </div>
                         <div class="col-4 colmarginLeftB LineL">
-                            <%=PageLangs.Get("eform049_After", "異動後")%>
+                            <%=PageLangs.Get("eform049_ChangeAfter", "異動後")%>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -384,6 +385,7 @@
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                         <uc3:uceFormApply ID="uceFormApply" runat="server" />
                     </div>

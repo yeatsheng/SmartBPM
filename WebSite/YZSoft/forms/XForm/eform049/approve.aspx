@@ -117,7 +117,7 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform049_Emp", "異動人員")%>
+                            <%=PageLangs.Get("eform049_ChangeEmpno", "異動人員")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblChangeEmpName" runat="server"></aspxform:XLabel>
@@ -133,7 +133,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform049_EffectDate", "異動生效日")%>
+                            <%=PageLangs.Get("eform049_ChangeEffectDate", "異動生效日")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEffectDate" runat="server"></aspxform:XLabel>
@@ -143,10 +143,10 @@
                     <div class="row TBborder mt-4 bg-gray">
                         <div class="col-2"></div>
                         <div class="col-4">
-                            <%=PageLangs.Get("eform049_Before", "異動前")%>
+                            <%=PageLangs.Get("eform049_ChangeBefore", "異動前")%>
                         </div>
                         <div class="col-4 colmarginLeftB LineL">
-                            <%=PageLangs.Get("eform049_After", "異動後")%>
+                            <%=PageLangs.Get("eform049_ChangeAfter", "異動後")%>
                         </div>
                     </div>
                     <div class="row TBborder">
