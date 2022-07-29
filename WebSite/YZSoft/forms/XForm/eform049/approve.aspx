@@ -10,11 +10,24 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+
+<style>
+    .colmarginLeftA{
+        margin-left:100px;
+    }
+    .colmarginLeftB{
+        margin-left:103px;
+    }
+    .LineL{
+        border-left: 1px solid #bbb;
+    }
+</style>
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM049";
         var srv = new FRM049Service(_dbSrv);
+        var _procSrv = new ProcessService();
 
         // 多國語處理
         InitializeLang();
@@ -38,6 +51,22 @@
         rblIsPayrollChanged.XDataBind = rblIsPayrollChanged.GetBPMBindingString(masterTable);
         rblIsLongTermOversea.XDataBind = rblIsLongTermOversea.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+
+        var formData = GetFormData<Form049Data>();
+        var groupChairman=_procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+        var DestinationUserD = formData.FRM049.DestinationUserD; //階層主管關卡簽核人
+        var UserD = DestinationUserD.Split(';').ToList();
+        var LastUserD = UserD[UserD.Count - 1]; //取得階層主管關卡最後一位簽核人
+        //「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
+        if (formData.FRM049.IsReportToChairman == false && formData.FRM049.IsGoToGPChairman == "true" && GetBPstation() == "D" && LoginUser.UserID.Equals(LastUserD))
+        {
+            uceFormApply.HasReportTo = true;
+        }
+        //目前簽核者為集團董事長(簽核角色：GroupChairman)，簽核按鈕顯示同意、瞭解和退件
+        if (GetBPstation() == "G" && LoginUser.UserID.Equals(groupChairman))
+        {
+            uceFormApply.HasUnderstand = true;
+        }
     }
     /// <summary>
     /// 初始化多語系
@@ -88,7 +117,7 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform049_Emp", "異動人員")%>
+                            <%=PageLangs.Get("eform049_ChangeEmpno", "異動人員")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblChangeEmpName" runat="server"></aspxform:XLabel>
@@ -104,21 +133,20 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform049_EffectDate", "異動生效日")%>
+                            <%=PageLangs.Get("eform049_ChangeEffectDate", "異動生效日")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEffectDate" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidEffectDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <h2></h2>
                     <div class="row TBborder mt-4 bg-gray">
                         <div class="col-2"></div>
-                        <div class="col-5">
-                            <%=PageLangs.Get("eform049_Before", "異動前")%>
+                        <div class="col-4">
+                            <%=PageLangs.Get("eform049_ChangeBefore", "異動前")%>
                         </div>
-                        <div class="col-5">
-                            <%=PageLangs.Get("eform049_After", "異動後")%>
+                        <div class="col-4 colmarginLeftB LineL">
+                            <%=PageLangs.Get("eform049_ChangeAfter", "異動後")%>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -129,7 +157,7 @@
                             <aspxform:XLabel ID="lblOutCocodeName" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblOutDeptName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewCocodeName" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblNewDeptName" runat="server"></aspxform:XLabel>
                         </div>
@@ -141,7 +169,7 @@
                         <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewLeaderEmpName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -152,7 +180,7 @@
                         <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -164,7 +192,7 @@
                             <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidOutDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewDClass" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
@@ -176,7 +204,7 @@
                         <div class="col-5 ContentB">
                             <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB LineL">
                             <aspxform:XLabel ID="lblNewJobTypeName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -211,7 +239,9 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray"">
-                            <%=PageLangs.Get("eform049_IsReportToChairman", "是否需要經集團董事長簽核")%>
+                            <%=PageLangs.Get("eform049_IsReportToChairman_1", "是否需要經集團董事")%>
+                            <br />
+                            <%=PageLangs.Get("eform049_IsReportToChairman_2", "長簽核")%>
                         </div>
                         <div class="col-6 ContentB">
                             <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
@@ -220,8 +250,8 @@
                             </aspxform:XRadioButtonList>
                         </div>
                     </div>
-                    <h2></h2>
-                    <div class="col-12 font-red" style="text-align: left;">
+                    
+                    <div class="col-12 font-red mt-4" style="text-align: left;">
                         <%=PageLangs.Get("eform049_Desc", "說明事項")%>：
                         <br />
                         <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
@@ -234,14 +264,15 @@
                         <br />
                         <%=PageLangs.Get("eform049_Exp5", "5.海外人員異動，其駐外津貼發放或取消日以實際異動生效日為準。")%>
                     </div>
-                    <h2></h2>
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"/>
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"/>
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"/>
-                    <uc3:uceFormComment ID="uceFormComment" runat="server"/>
-                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"/>
-                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
-                    <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
+                        <uc3:uceFormComment ID="uceFormComment" runat="server" />
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
+                        <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                    </div>
                 </div>
             </SECTION>
             <FOOTER>

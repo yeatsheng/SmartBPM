@@ -6,7 +6,7 @@
 
     TOPCO.FnBeforeSubmit = function (data) {
         return applyDoTransaction(data);
-    }    
+    }
 });
 TOPCO.FnsReady.push(function () {
     var options = '';
@@ -28,6 +28,9 @@ TOPCO.FnsReady.push(function () {
     $('#lblNewDClass').text(textnewclass);
 });
 function applyDoTransaction(data) {
+    var frm049 = data['FormData']['FRM049'];
+    frm049['NewLeaderEmpno'] = $('#divAtcInCocode1 div[id *= "atcNewLeaderEmpno_xtxt_Value"] input').val();
+
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -49,6 +52,7 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM049', 'DestinationUserC', data.DestinationUserC);
                 TOPCO.setFormValue('FRM049', 'DestinationUserD', data.DestinationUserD);
                 TOPCO.setFormValue('FRM049', 'DestinationUserE', data.DestinationUserE);
+                TOPCO.setFormValue('FRM049', 'IsGoToGPChairman', data.IsGoToGPChairman);
                 setValue();
             } catch (e) {
                 return false;

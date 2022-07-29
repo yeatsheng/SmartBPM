@@ -32,5 +32,7 @@
         public bool? IsPayrollChanged { get; set; }
         public bool? IsLongTermOversea { get; set; }
         public bool? IsReportToChairman { get; set; }
+	    public string IsGoToGPChairman { get; set; }
+	    public string DestinationUserD { get; set; }
 }
 
