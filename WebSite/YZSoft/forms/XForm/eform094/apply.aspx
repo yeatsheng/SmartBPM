@@ -202,7 +202,7 @@
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtEmailAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtEmailAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder mt-4" id="divEIP">
@@ -261,7 +261,7 @@
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtEIPAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtEIPAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %>
