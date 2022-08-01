@@ -225,10 +225,9 @@
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
-        $('div.action-buttons').find('input').hide();
+        $('button').attr('disabled', true);
 
         $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
-        $('div.action-buttons').find('input#ibtnBack').show();
 
     }//鎖住表單上所有控件
 };
