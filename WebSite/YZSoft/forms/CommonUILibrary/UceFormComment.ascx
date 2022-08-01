@@ -17,8 +17,8 @@
             doms[doms.length - 1].value = $(this).val();
         }
     });
-    TOPCO.FnsReady.push(function () {
-        if (agent.StepName == '') {
+    TOPCO.FnsReady.push(function () {        
+        if (agent.urlParams.tid === undefined) {
             $('#<%= divComment.ClientID %>').hide();
         }
     });
