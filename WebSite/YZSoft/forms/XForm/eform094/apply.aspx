@@ -9,6 +9,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform094/UcHint.ascx" TagPrefix="uc3" TagName="UcHint" %>
@@ -202,7 +203,7 @@
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtEmailAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtEmailAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder mt-4" id="divEIP">
@@ -261,7 +262,7 @@
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtEIPAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtEIPAnnounceContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="5" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %>
@@ -335,6 +336,7 @@
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" />
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" />
+                    <uc3:uceFormComment ID="uceFormComment" runat="server" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                     <uc3:UcHint runat="server" ID="UcHint" />
 
@@ -377,11 +379,14 @@
 
         });
         TOPCO.FnsReady.push(function () {
+
             var rows = agent.FormTablesByName['FRM094_D1'].Rows;
             if (rows.length === 0) agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
 
             setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
             setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
+
+            TOPCO.lockRejectForm();
         });
     </script>
 </body>

@@ -6,6 +6,11 @@
         <asp:CheckBox ID="chkReminds" runat="server" AutoPostBack="false" CssClass="s9lh14ls1" Text="表單歸檔後，請通知我。" />
     </div>
 </div>
+
+<div id="divPrint" runat="server" class="d-none">
+    <button type="button" onclick="TOPCO.print();">print test</button>
+</div>
+
 <div class="action-buttons">
     <div class="btnAppendSigns pr-4" id="divbtnAppendSigns">
         <button type="button" id="btnAppendSigns" class="btn d-none" onclick="btnAppendSignsClick(this);">

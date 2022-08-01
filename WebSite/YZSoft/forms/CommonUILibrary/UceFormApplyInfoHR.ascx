@@ -5,7 +5,7 @@
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_ApplyInfo_Employee", "申請人員")%>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblApplyEmpName" runat="server"></aspxform:XLabel>
         <aspxform:XLabel ID="lblApplyEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
         <aspxform:XLabel ID="lblApplyEmpNo" runat="server"></aspxform:XLabel>
@@ -15,7 +15,7 @@
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_ApplyInfo_EFormSN", "申請單號")%>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblFormInstID" runat="server"></aspxform:XLabel>
     </div>
 </div>
@@ -23,14 +23,14 @@
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_ApplyInfo_Dept", "申請部門")%>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblApplyDeptName" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidApplyDeptNO" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_ApplyInfo_ApplyDate", "申請日期")%>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblApplyDate" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidApplyDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
@@ -39,14 +39,14 @@
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_ApplyInfo_HireDate", "到職日期")%>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblHireDate" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_ApplyInfo_DutyScript", "職稱")%>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblTitle" runat="server"></aspxform:XLabel>
     </div>
 </div>
@@ -54,14 +54,14 @@
     <div class="col-2 Title bg-gray">
         <aspxform:XLabel ID="lblGrpHireDate_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpHireDate", "集團到職日")%></aspxform:XLabel>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblGHireDate" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidGHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
         <aspxform:XLabel ID="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></aspxform:XLabel>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblWorkYears" runat="server"></aspxform:XLabel>
         <aspxform:XLabel ID="lblYears" runat="server">
             <%=PageLangs.Get("EForm_ApplyInfo_Year", "年")%>
@@ -75,14 +75,14 @@
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_ApplyInfo_EStatus", "職務類別")%>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblEStatusName" runat="server" Text="Label"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidEStatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
         <aspxform:XLabel ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></aspxform:XLabel>
     </div>
-    <div class="col-4 ContentA">
+    <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
@@ -92,11 +92,8 @@
         <%=PageLangs.Get("ApplyInfoPriority", "優先等級")%>
     </div>
     <div class="col-4 ContentB">
-        <span id="fontHint"></span>
-        <aspxform:XDropDownList ID="ddlPriority" runat="server" Width="100px">
-            <asp:ListItem Value="0">一般</asp:ListItem>
-            <asp:ListItem Value="1">緊急</asp:ListItem>
-        </aspxform:XDropDownList>
+        <aspxform:XLabel ID="lbPriority" runat="server"></aspxform:XLabel>
+        <aspxform:XDropDownList ID="ddlPriority" runat="server" Width="100px"></aspxform:XDropDownList>
     </div>
     <div class="col-6"></div>
 </div>
@@ -115,7 +112,7 @@
         var $ddlPriority = $divPriority.find('select');
         if ($ddlPriority.is(':disabled') === true) {
             $divPriority.hide();
-            $('#fontHint').append($ddlPriority.find("option:selected").text());
+            $('#<%= lbPriority.ClientID %> span').append($ddlPriority.find("option:selected").text());
         }
 
         var hidApplyDate = $('#<%= hidApplyDate.ClientID %> input');

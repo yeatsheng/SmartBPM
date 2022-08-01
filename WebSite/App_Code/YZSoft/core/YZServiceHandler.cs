@@ -174,26 +174,33 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
     {
         YZAuthHelper.AshxAuthCheck();
 
-        //BPM認證後進行自訂處理
-        var tamSrv = new TAMService(context);
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        try
         {
-            tamSrv.IsAuthenticated(ee);
-            LoginUser = tamSrv.LoginUser;
-
-            var request = new YZRequest(context);
-            var reqCoCode = request.GetString("cocode", string.Empty);
-            if (!string.IsNullOrEmpty(reqCoCode) && reqCoCode != tamSrv.LoginUser.CoCode)
+            //BPM認證後進行自訂處理
+            var tamSrv = new TAMService(context);
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                LoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
+                tamSrv.IsAuthenticated(ee);
+                LoginUser = tamSrv.LoginUser;
+
+                var request = new YZRequest(context);
+                var reqCoCode = request.GetString("cocode", string.Empty);
+                if (!string.IsNullOrEmpty(reqCoCode) && reqCoCode != tamSrv.LoginUser.CoCode)
+                {
+                    LoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
+                }
+
+                PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+                {
+                    ProjName = "BPM",
+                    PageName = PageName,
+                    Lang = LoginUser.Language,
+                });
             }
+        }
+        catch (Exception)
+        {
 
-            PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
-            {
-                ProjName = "BPM",
-                PageName = PageName,
-                Lang = LoginUser.Language,
-            });
         }
     }
 

@@ -25,7 +25,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
     public YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR()
     {
-       
+
     }
 
     protected void Page_Load(object sender, EventArgs e)
@@ -64,6 +64,9 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         hidApplyDate.HiddenExpress = string.Format("javascript('setApplyDate',{0})", hidApplyDate.XDataBind);
         hidDclass.HiddenExpress = string.Format("javascript('setDclass',{0})", hidDclass.XDataBind);
         hidGHireDate.HiddenExpress = string.Format("javascript('setGHireDate',{0})", hidGHireDate.XDataBind);
+
+        ddlPriority.Items.Add(new ListItem(PageLangs.Get("EForm_Priority_0", "一般"), "0"));
+        ddlPriority.Items.Add(new ListItem(PageLangs.Get("EForm_Priority_1", "緊急"), "1"));
     }
 
     private void InitControlData()

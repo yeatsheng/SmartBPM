@@ -28,7 +28,7 @@
             </div>
             <div class="col-12">
                 <p id="pHint" runat="server" class="TableText font-red"><%=PageLangs.Get("EForm_CoSign_Remark_2","可直接輸入員工編號或中英文姓名，並於視窗中選擇您欲會簽人員。") %></p>
-            </div>
+            </div>            
         </div>
         <!-- Modal -->
         <div tabindex="-1" class="modal fade" id="coSignModal" aria-hidden="true" aria-labelledby="coSignModalLabel">

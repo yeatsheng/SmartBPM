@@ -214,24 +214,44 @@
         if (typeof (json) == 'object') return json;
 
         return undefined;
-    }
+    },
+    print: function () {
+        TOPCO.getOwnerCt().btnPrint.click();
+    },//列印表單
+    lockRejectForm: function () {
+        var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
+        if (!isReject) return;
+
+        $('input').attr('disabled', true);
+        $('select').attr('disabled', true);
+        $('textarea').attr('disabled', true);
+        $('button').attr('disabled', true);
+
+        $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
+
+    }//鎖住表單上所有控件
 };
 
-$(document).ready(function (e) {
-    //表單送件時轉址位置設定
-    parent.yzfuncbuffer_windowclose = TOPCO.gotoInBox;
-    loadingModalEL = document.getElementById('loadingModal');
-    if (loadingModalEL != null) {
-        loadingModal = new bootstrap.Modal(loadingModalEL);
-        loadingModalEL.addEventListener('shown.bs.modal', function (event) {
-            if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
-        })
-    }
-});
 
 agent.on({
     ready: function () {
         TOPCO.isExecDatePickerOnChange = true;
+        //表單送件時轉址位置設定
+        parent.yzfuncbuffer_windowclose = TOPCO.gotoInBox;
+        loadingModalEL = document.getElementById('loadingModal');
+        if (loadingModalEL != null) {
+            loadingModal = new bootstrap.Modal(loadingModalEL);
+            loadingModalEL.addEventListener('shown.bs.modal', function (event) {
+                if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
+            })
+        }
+
+        //有EIP外框
+        if (window.parent.parent.location.href != window.parent.location.href) {
+            var eipPrint = window.parent.parent.document.getElementById('panelicon');
+            if (eipPrint !== null) eipPrint.remove();
+        }
+
         TOPCO.FnsReady.forEach(function (f) {
             f();
         });
