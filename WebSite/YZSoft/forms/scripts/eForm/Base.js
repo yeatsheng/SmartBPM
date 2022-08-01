@@ -217,9 +217,20 @@
     },
     print: function () {
         TOPCO.getOwnerCt().btnPrint.click();
-    }//列印表單
+    },//列印表單
+    lockRejectForm: function () {
+        var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
+        if (!isReject) return;
+
+        $('input').attr('disabled', true);
+        $('select').attr('disabled', true);
+        $('textarea').attr('disabled', true);
+        $('div.action-buttons').find('input').hide();
+        $('div.action-buttons').find('input#ibtnBack').show();
+
+    }//鎖住表單上所有控件
 };
- 
+
 
 agent.on({
     ready: function () {
