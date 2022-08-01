@@ -365,6 +365,8 @@
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
+                    <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
+                    <uc3:uceFormComment ID="uceFormComment" runat="server" />
 
                     <div id="divApplyTypeRemark" class="is007">
                     </div>
@@ -394,8 +396,6 @@
 
                     <br>
 
-                    <uc3:uceFormComment ID="uceFormComment" runat="server" />
-                    <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
                 </div>
