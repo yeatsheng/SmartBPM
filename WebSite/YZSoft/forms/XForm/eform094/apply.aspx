@@ -377,11 +377,14 @@
 
         });
         TOPCO.FnsReady.push(function () {
+
             var rows = agent.FormTablesByName['FRM094_D1'].Rows;
             if (rows.length === 0) agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
 
             setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
             setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
+
+            TOPCO.lockRejectForm();
         });
     </script>
 </body>
