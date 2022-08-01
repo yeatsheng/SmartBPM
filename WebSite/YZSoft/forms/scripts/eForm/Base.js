@@ -225,8 +225,14 @@
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
-        $('div.action-buttons').find('input').hide();
-        $('div.action-buttons').find('input#ibtnBack').show();
+        $('button').attr('disabled', true);
+        $('div.yz-xform-field-trigger-date').remove();
+
+        var $actionButtons = $('div.action-buttons');
+        $actionButtons.find('input').removeAttr('disabled');
+        $actionButtons.find('select').removeAttr('disabled');
+        $actionButtons.find('button').removeAttr('disabled');
+        $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
 
     }//鎖住表單上所有控件
 };

@@ -282,7 +282,7 @@
                         </div>
                         <div class="col-10 ContentB BrText">
                             <label id="lblReceiver" runat="server" visible="false"></label>
-                            <asp:DropDownList ID="ddlReceiver" runat="server" DataTextField="empnamec" DataValueField="empno">
+                            <asp:DropDownList ID="ddlReceiver" runat="server" DataTextField="empnamec" DataValueField="empno" CssClass="form-select">
                             </asp:DropDownList>
                         </div>
                     </div>
@@ -290,7 +290,7 @@
                     <div class="not007" id="divReason">
                         <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>
                         <div class="row TBborder" style="text-align: left;">
-                            <label id="lblReason" style="text-wrap: normal; white-space: nowrap;"></label>
+                            <label id="lblReason" class="m-2" style="text-wrap: normal; white-space: nowrap;"></label>
                         </div>
                     </div>
                     <br>
@@ -365,6 +365,8 @@
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
+                    <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
+                    <uc3:uceFormComment ID="uceFormComment" runat="server" />
 
                     <div id="divApplyTypeRemark" class="is007">
                     </div>
@@ -394,8 +396,6 @@
 
                     <br>
 
-                    <uc3:uceFormComment ID="uceFormComment" runat="server" />
-                    <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
                 </div>
@@ -411,6 +411,8 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
         <label id="lblDeleteButton" style="display: none"><%=PageLangs.Get("Delete", "刪除") %></label>
+        <label id="lblEmpNoCol" style="display: none"><%=PageLangs.Get("EmpNo", "員工編號") %></label>
+        <label id="lblEmpNameCol" style="display: none"><%=PageLangs.Get("EForm_empname", "員工姓名") %></label>
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
