@@ -335,6 +335,67 @@ public class FRM049Service
         return result;
     }
     /// <summary>
+    /// 取得Mail收件者的資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetReceiver(Form049Data formData)
+    {
+        var receiver = "";
+        if(!formData.FRM049.OutCocode.Equals(formData.FRM049.NewCocode))
+        {
+            if(formData.FRM049.OutCocode.Equals("A"))
+            {
+                if(Convert.ToInt32(formData.FRM049.OutDClass) < 7)
+                {
+                    receiver= _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
+                }
+                else
+                {
+                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
+                }
+            }
+            else
+            {
+                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
+            }
+            if(formData.FRM049.NewCocode.Equals("A"))
+            {
+                if (Convert.ToInt32(formData.FRM049.NewDClass) < 7)
+                {
+                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary");
+                }
+                else
+                {
+                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
+                }
+            }
+            else
+            {
+                receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
+            }
+        }
+        else
+        {
+            if (formData.FRM049.OutCocode.Equals("A"))
+            {
+                if (Convert.ToInt32(formData.FRM049.OutDClass) < 7)
+                {
+                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
+                }
+                else
+                {
+                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
+                }
+            }
+            else
+            {
+                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
+            }
+        }
+        return receiver;
+    }
+    /// <summary>
     /// 取得公司別資料
     /// </summary>
     /// <returns></returns>

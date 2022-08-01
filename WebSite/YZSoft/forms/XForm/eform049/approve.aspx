@@ -18,6 +18,16 @@
         var srv = new FRM049Service(_dbSrv);
         var _procSrv = new ProcessService();
 
+        if (Request["tid"] != null)
+        {
+            hfDataTid.Value = Request["tid"].ToString();
+            if (Request["pid"] != null)
+            {
+                hfDataPid.Value = Request["pid"].ToString();
+            }
+            hfBpStation.Value = GetBPstation();
+        }
+
         // 多國語處理
         InitializeLang();
 
@@ -43,7 +53,7 @@
 
         var formData = GetFormData<Form049Data>();
         var groupChairman=_procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
-        var DestinationUserD = formData.FRM049.DestinationUserD; //階層主管關卡簽核人
+        var DestinationUserD = !string.IsNullOrEmpty(formData.FRM049.DestinationUserD) ? formData.FRM049.DestinationUserD : ""; //階層主管關卡簽核人
         var UserD = DestinationUserD.Split(';').ToList();
         var LastUserD = UserD[UserD.Count - 1]; //取得階層主管關卡最後一位簽核人
         //「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
@@ -238,24 +248,30 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
-                                <asp:ListItem Value="true" Text="需要"></asp:ListItem>
+                                <asp:ListItem ID="Need" Value="true" Text="需要"></asp:ListItem>
                                 <asp:ListItem Value="false" Text="不需要"></asp:ListItem>
                             </aspxform:XRadioButtonList>
                         </div>
                     </div>
                     
-                    <div class="col-12 font-red mt-4" style="text-align: left;">
-                        <%=PageLangs.Get("eform049_Desc", "說明事項")%>：
-                        <br />
-                        <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
-                        <br>
-                        <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業群總經理)→移入部門主管→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
-                        <br />
-                        <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
-                        <br />
-                        <%=PageLangs.Get("eform049_Exp4", "4.人資處依異動生效日進行公告，若實際異動生效日變更，請務必知會移入/出部門主管、人資處主管、會計處主管。")%>
-                        <br />
-                        <%=PageLangs.Get("eform049_Exp5", "5.海外人員異動，其駐外津貼發放或取消日以實際異動生效日為準。")%>
+                    <div class="col-12">
+                        <h2 class="SubTitle"><%=PageLangs.Get("eform049_Desc", "說明事項")%>：
+                        </h2>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業群總經理)→移入部門主管→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp4", "4.人資處依異動生效日進行公告，若實際異動生效日變更，請務必知會移入/出部門主管、人資處主管、會計處主管。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <%=PageLangs.Get("eform049_Exp5", "5.海外人員異動，其駐外津貼發放或取消日以實際異動生效日為準。")%>
+                        </p>
                     </div>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
@@ -271,9 +287,20 @@
             <FOOTER>
             </FOOTER>
             <div>
+                <input type="hidden" id="hfDataPid" runat="server" />
+                <input type="hidden" id="hfDataTid" runat="server" />
+                <input type="hidden" id="hfBpStation" runat="server" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
+    <script type="text/javascript">
+        TOPCO.FnsReady.push(function () {
+            if ($("#Need input").is(":checked")) {
+                /*$("#Need").removeClass("yz-xform-field-checkradio-item-wrap");*/
+                $("#Need label").addClass("text-danger fw-bolder");
+            }
+        });        
+    </script>
 </body>
 </html>
