@@ -411,6 +411,8 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
         <label id="lblDeleteButton" style="display: none"><%=PageLangs.Get("Delete", "刪除") %></label>
+        <label id="lblEmpNoCol" style="display: none"><%=PageLangs.Get("EmpNo", "員工編號") %></label>
+        <label id="lblEmpNameCol" style="display: none"><%=PageLangs.Get("EForm_empname", "員工姓名") %></label>
     </form>
     <script type="text/javascript">
         $(document).ready(function () {

@@ -6,12 +6,7 @@ TOPCO.FnsReady.push(function () {
     if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
         loadTempData();
 
-        if ($("#hfIsReject").val() === "Y") {
-            $(".reject-control").find("input,select,textarea,button").attr("disabled", true);
-            $("#divSelectCoSign").find("input,select,textarea,button").attr("disabled", true);
-            $("#divFormFileUpload").find("input,select,textarea,button").attr("disabled", true);
-            $("#divUsereFormHistory").find("input,select,textarea,button").attr("disabled", true);
-        }
+        TOPCO.lockRejectForm();
     }
 
     if ($("#hfJsonFormData").val() != "" && $("#hfJsonFormData").val() != undefined) {
@@ -478,8 +473,8 @@ function loadApproveData() {
                             <table class='table table-bordered'>\
                                <thead class='table-secondary'>\
                                     <tr>\
-                                        <th class='tg-0pky'>"+ validateMsg["empNo"] +"</th>\
-                                        <th class='tg-0pky'>"+ validateMsg["empName"] +"</th>\
+                                        <th class='tg-0pky'>"+ $("#lblEmpNoCol").text() + "</th>\
+                                        <th class='tg-0pky'>"+ $("#lblEmpNameCol").text() +"</th>\
                                     </tr>\
                                </thead><tbody>" + contentHtml + "</tbody></table></div>";
                     usagerHtml += "</div>";
