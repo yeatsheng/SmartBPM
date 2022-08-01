@@ -282,7 +282,7 @@
                         </div>
                         <div class="col-10 ContentB BrText">
                             <label id="lblReceiver" runat="server" visible="false"></label>
-                            <asp:DropDownList ID="ddlReceiver" runat="server" DataTextField="empnamec" DataValueField="empno">
+                            <asp:DropDownList ID="ddlReceiver" runat="server" DataTextField="empnamec" DataValueField="empno" CssClass="form-select">
                             </asp:DropDownList>
                         </div>
                     </div>
@@ -290,7 +290,7 @@
                     <div class="not007" id="divReason">
                         <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>
                         <div class="row TBborder" style="text-align: left;">
-                            <label id="lblReason" style="text-wrap: normal; white-space: nowrap;"></label>
+                            <label id="lblReason" class="m-2" style="text-wrap: normal; white-space: nowrap;"></label>
                         </div>
                     </div>
                     <br>
