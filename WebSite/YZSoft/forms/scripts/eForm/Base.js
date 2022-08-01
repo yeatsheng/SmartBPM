@@ -225,8 +225,9 @@
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
-        $('div.action-buttons').find('input').hide();
-        $('div.action-buttons').find('input#ibtnBack').show();
+        $('button').attr('disabled', true);
+
+        $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
 
     }//鎖住表單上所有控件
 };
