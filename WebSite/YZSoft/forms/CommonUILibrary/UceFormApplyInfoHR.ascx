@@ -93,10 +93,7 @@
     </div>
     <div class="col-4 ContentB">
         <aspxform:XLabel ID="lbPriority" runat="server"></aspxform:XLabel>
-        <aspxform:XDropDownList ID="ddlPriority" runat="server" Width="100px">
-            <asp:ListItem Value="0">一般</asp:ListItem>
-            <asp:ListItem Value="1">緊急</asp:ListItem>
-        </aspxform:XDropDownList>
+        <aspxform:XDropDownList ID="ddlPriority" runat="server" Width="100px"></aspxform:XDropDownList>
     </div>
     <div class="col-6"></div>
 </div>
