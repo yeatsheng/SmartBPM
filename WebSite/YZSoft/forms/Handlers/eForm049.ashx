@@ -81,7 +81,7 @@ public class eForm049 : YZServiceHandler
     {
         var formData = GetFormData<Form049Data>();
         var mailContent = GetEmailContent_049(formData);
-        var receiver = new List<string>();
+        var receiver = _frmSrv.GetReceiver(formData);
         try
         {
             return new Result
