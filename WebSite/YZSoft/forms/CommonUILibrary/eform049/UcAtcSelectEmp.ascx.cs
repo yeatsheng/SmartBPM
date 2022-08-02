@@ -27,7 +27,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform049_UcAtcSelectEmp : Base
 
         foreach (AutoCompleteColumn column in atcChangeEmpno.Columns)
         {
-            column.Title = PageLangs.Get(string.Format("EForm049_ChangeEmpno_{0}", column.BaseFieldName), column.Title);
+            column.Title = PageLangs.Get(string.Format("eform049_ChangeEmpno_{0}", column.BaseFieldName), column.Title);
         }
     }
 
