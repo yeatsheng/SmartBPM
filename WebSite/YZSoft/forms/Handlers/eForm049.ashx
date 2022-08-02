@@ -242,13 +242,13 @@ public class eForm049 : YZServiceHandler
         _sb.Append("<td>" + formData.APP_EFORM_COMMON.ApplyDeptName + "</td>");
         //申請日期
         _sb.Append("<td bgcolor=\"#F1F1F1\">申請日期</td>");
-        _sb.Append("<td>" + formData.APP_EFORM_COMMON.ApplyDate + "</td>");
+        _sb.Append("<td>" + formData.APP_EFORM_COMMON.ApplyDate.FormatString() + "</td>");
         _sb.Append("</tr>");
 
         _sb.Append("<tr>");
         //異動人員
         _sb.Append("<td bgcolor=\"#F1F1F1\">異動人員</td>");
-        _sb.Append("<td colspan=\"3\">" + formData.FRM049.ChangeEmpName + "（" + formData.FRM049.ChangeEmpno + "）</td>");
+        _sb.Append("<td colspan=\"3\">" + formData.FRM049.ChangeEmpName + "</td>");
         _sb.Append("</tr>");
 
         _sb.Append("<tr>");
@@ -260,7 +260,7 @@ public class eForm049 : YZServiceHandler
         _sb.Append("<tr>");
         //異動生效日
         _sb.Append("<td bgcolor=\"#F1F1F1\">異動生效日</td>");
-        _sb.Append("<td colspan=\"3\">" + formData.FRM049.EffectDate + "</td>");
+        _sb.Append("<td colspan=\"3\">" + formData.FRM049.EffectDate.FormatString() + "</td>");
         _sb.Append("</tr>");
 
 
@@ -300,8 +300,8 @@ public class eForm049 : YZServiceHandler
         //職等
         _sb.Append("<tr>");
         _sb.AppendFormat("<td width=\"120\" bgcolor=\"#F1F1F1\">職等</td>");
-        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
-        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass))+"職等");
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass))+"職等");
         _sb.Append("</tr>");
 
         //職務類別
