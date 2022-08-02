@@ -390,7 +390,7 @@ function loadApproveData() {
 
         $("#lblUserNo").text(data.FRM029.UserNo);
 
-        if (data.APP_EFORM_COMMON.Cocode == "T") {
+        if (data.APP_EFORM_COMMON.Cocode.indexOf("T") == 0) {
             $("input[name = coCodeTInstalSoftWare][value=" + data.FRM029.InstalSoftWare + "]").prop('checked', true);
         }
         else {
@@ -550,7 +550,7 @@ function loadTempData() {
         changeSystemId();
 
         $("#txtUserNo").val(data.FRM029.UserNo);
-        if (data.APP_EFORM_COMMON.Cocode == "T") {
+        if (data.APP_EFORM_COMMON.Cocode.indexOf("T") == 0) {
             $("input[name = coCodeTInstalSoftWare][value=" + data.FRM029.InstalSoftWare + "]").prop('checked', true);
         }
         else {
@@ -719,6 +719,7 @@ function changeSystemId() {
 
     //系統名稱 - 資訊安全策略
     if (systemId == '007') {
+        var isReject = $("#hfIsReject").val();
 
         $(".not007").hide();
 
@@ -727,7 +728,9 @@ function changeSystemId() {
         $("#ddlApplyType").val("");
         $("#divApplyTypeContent").empty();
         $("#divApplyTypeRemark").empty();
-        $("#divUsereFormHistory input").val("");
+        if (isReject == "N") {
+            $("#divUsereFormHistory input").val("");
+        }
         TOPCO.clearUploadFiles();
         TOPCO.clearCosignUsers();
     }
@@ -913,7 +916,7 @@ function setApplyTypeColumns(data) {
 
 //依據公司別切換顯示的欄位
 function showCoCodeColumns() {
-    if (YZSoft.LoginUser.CoCode == "T") {
+    if (YZSoft.LoginUser.CoCode.indexOf("T") == 0) {
         $("#divMoreAccounts").hide();
         $("#defaultInstalSoftWare").hide();
         $("#coCodeTInstalSoftWare").show();
@@ -1019,14 +1022,14 @@ function setValue() {
     else {
         TOPCO.setFormValue(formId, 'UserNo', $('#txtUserNo').val());
 
-        if (YZSoft.LoginUser.CoCode == "T") {
+        if (YZSoft.LoginUser.CoCode.indexOf("T") == 0) {
             TOPCO.setFormValue(formId, 'InstalSoftWare', $("[name = 'coCodeTInstalSoftWare']:checked").val());
         }
         else {
             TOPCO.setFormValue(formId, 'InstalSoftWare', $("[name = 'instalSoftWareOptions']:checked").val());
         }
 
-        if (YZSoft.LoginUser.CoCode != "M" && YZSoft.LoginUser.CoCode != "T") {
+        if (YZSoft.LoginUser.CoCode != "M" && YZSoft.LoginUser.CoCode.indexOf("T") != 0) {
             var moreAccountsValue = $("[name = 'moreAccounts']:checked").val();
             moreAccountsValue = moreAccountsValue ?? "";
             TOPCO.setFormValue(formId, 'MoreAccounts', moreAccountsValue);
@@ -1053,8 +1056,8 @@ function setValue() {
 
         const deptNoT = ["S3000", "S3020"];
         const deptNoOther = ["00180", "00220", "00221", "00222", "Z0001"];
-        if ((YZSoft.LoginUser.CoCode == "T" && deptNoT.includes(YZSoft.LoginUser.DeptNo) == false)
-            || (YZSoft.LoginUser.CoCode != "T" && deptNoOther.includes(YZSoft.LoginUser.DeptNo) == false)) {
+        if ((YZSoft.LoginUser.CoCode.indexOf("T") == 0 && deptNoT.includes(YZSoft.LoginUser.DeptNo) == false)
+            || (YZSoft.LoginUser.CoCode.indexOf("T") != 0 && deptNoOther.includes(YZSoft.LoginUser.DeptNo) == false)) {
             if (systemId == "700") {
                 var accountAdmin = TOPCO.getBPRoleUser("Account_Admin", YZSoft.LoginUser.CoCode);
                 if (accountAdmin.length != 0) {

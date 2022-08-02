@@ -51,8 +51,8 @@ public class FRM029Service
         var deptNoOther = new List<string>() { "00180", "00220", "00221", "00222", "Z0001" };
         if (formData.FRM029.SystemId.Equals("700") || formData.FRM029.SystemId.Equals("701"))
         {
-            if ((formData.APP_EFORM_COMMON.Cocode.Equals("T") && !deptNoT.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO))
-                || (!formData.APP_EFORM_COMMON.Cocode.Equals("T") && !deptNoOther.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO)))
+            if ((formData.APP_EFORM_COMMON.Cocode.StartsWith("T") && !deptNoT.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO))
+                || (!formData.APP_EFORM_COMMON.Cocode.StartsWith("T") && !deptNoOther.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO)))
             {
                 bpChainId = "supers-1";
             }
