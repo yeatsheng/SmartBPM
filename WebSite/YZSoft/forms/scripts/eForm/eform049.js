@@ -7,6 +7,16 @@
     TOPCO.FnBeforeSubmit = function (data) {
         return applyDoTransaction(data);
     }
+
+    TOPCO.FnAfterPost = function (info) {
+        if (info.success == true) {
+            var bpStation = $("#hfBpStation").val();
+
+            if (bpStation === "E") {
+                sendHR();
+            }
+        }
+    }
 });
 TOPCO.FnsReady.push(function () {
     var options = '';
@@ -354,4 +364,26 @@ function padLeft(str, lenght) {
         return str;
     else
         return padLeft("0" + str, lenght);
+}
+
+function sendHR() {
+    var tid = $("#hfDataTid").val();
+
+    if (tid != "" && tid != undefined) {
+        var pid = $("#hfDataPid").val();
+        param = "&pid=" + pid + "&tid=" + tid;
+
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm049.ashx?method=SendRemindEmail' + param,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+    }
 }
