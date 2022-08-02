@@ -446,7 +446,7 @@ public class eForm029 : YZServiceHandler
                                     }
                                 }
 
-                                outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : hasTip ? "col-10 ContentB BrText" : isEdit ? "col-10 ContentB" : "col-10 ContentA";
+                                outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : hasTip || isEdit ? "col-10 ContentB BrText" : "col-10 ContentA";
                                 content += string.Format(outSideHtml, outSideCssClass, string.Empty);
 
                                 if (isEdit)
@@ -518,7 +518,7 @@ public class eForm029 : YZServiceHandler
 
                                 if (!lasTagName.Equals(control.TagName))
                                 {
-                                    outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : isRow ? "col-10 ContentB BrText" : "col-10 ContentB";
+                                    outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : "col-10 ContentB BrText";
                                     content += string.Format(outSideHtml, outSideCssClass, string.Empty);
                                 }
 

@@ -113,7 +113,46 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.js"></script>
-    <script src="../../scripts/eForm/eForm029.js"></script>
+    <script type="text/javascript">
+        //系統負責單位選取後動作
+        function acDeptClientSelectedValueChanged(e, row, text) {
+            TOPCO.showLoading();
+            var deptNo = row.DEPTNO;
+            $.ajax({
+                type: 'Get',
+                url: '../../Handlers/eForm029.ashx?DateFormat=text&method=GetAmsSystem&deptno=' + deptNo,
+                success: function (result) {
+
+                    try {
+
+                        if (result.indexOf('errorMessage') < 0) {
+                            var $thAcSysName = $('#thAcSysName');
+                            $thAcSysName.html(TOPCO.convertToHTML(result));
+                            TOPCO.showLoading(false);
+                            return;
+                        }
+
+                        //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
+                        var data = JSON.parse(result);
+                        if (typeof (JSON.parse(result)) == 'object') {
+                            alert(data.errorMessage);
+                            TOPCO.showLoading(false);
+                            return;
+                        }
+
+                    } catch (e) {
+                        console.log(result);
+                    }
+
+                    TOPCO.showLoading(false);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    TOPCO.showLoading(false);
+                    alert(queryFormError);
+                }
+            });
+        }
+    </script>
 </head>
 <body>
     <form runat="server">
@@ -431,5 +470,6 @@
             };
         });
     </script>
+    <script src="../../scripts/eForm/eForm029.js"></script>
 </body>
 </html>

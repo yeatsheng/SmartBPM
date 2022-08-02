@@ -582,44 +582,7 @@ function loadTempData() {
     }
 }
 
-//系統負責單位選取後動作
-function acDeptClientSelectedValueChanged(e, row, text) {
-    TOPCO.showLoading();
-    var deptNo = row.DEPTNO;
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm029.ashx?DateFormat=text&method=GetAmsSystem&deptno=' + deptNo,
-        success: function (result) {
 
-            try {
-
-                if (result.indexOf('errorMessage') < 0) {
-                    var $thAcSysName = $('#thAcSysName');
-                    $thAcSysName.html(TOPCO.convertToHTML(result));
-                    TOPCO.showLoading(false);
-                    return;
-                }
-
-                //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
-                var data = JSON.parse(result);
-                if (typeof (JSON.parse(result)) == 'object') {
-                    alert(data.errorMessage);
-                    TOPCO.showLoading(false);
-                    return;
-                }
-
-            } catch (e) {
-                console.log(result);
-            }
-
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
-}
 
 //按下使用人員名單的新增按鈕方法
 function addUsager() {
