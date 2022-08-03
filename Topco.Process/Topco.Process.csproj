@@ -62,6 +62,7 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Runtime.Caching" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -80,10 +81,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Biz\BizDCD.cs" />
+    <Compile Include="CacheManager.cs" />
     <Compile Include="Enums\BPChainHandleType.cs" />
     <Compile Include="Helpers\BPMHelper.cs" />
     <Compile Include="Helpers\CommonHelper.cs" />
     <Compile Include="Helpers\ProcessHelper.cs" />
+    <Compile Include="LangManager.cs" />
     <Compile Include="Model\BPCustomizedApproval.cs" />
     <Compile Include="Model\Common.cs" />
     <Compile Include="Model\EFormCommon.cs" />
@@ -95,10 +98,14 @@
     <Compile Include="Services\APLogService.cs" />
     <Compile Include="Services\BPMClientService.cs" />
     <Compile Include="Services\DbAPService.cs" />
+    <Compile Include="Services\LangService.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

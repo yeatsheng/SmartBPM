@@ -57,6 +57,10 @@
         return val.substring(1, val.length - 1).replaceAll('\\r', '').replaceAll('\\n', '').replaceAll('\\t', '').replaceAll('\\', '');
     },//將文字內容轉換成html
     setFormValue: function (tableName, colName, value) {
+        if (TOPCO.tempData['FormData'] === undefined) {
+            console.log('setFormValue前要設定資料給TOPCO.tempData');
+            return;
+        }
         if (TOPCO.tempData['FormData'][tableName] === undefined) TOPCO.tempData['FormData'][tableName] = {};
 
         TOPCO.tempData['FormData'][tableName][colName] = value;

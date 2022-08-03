@@ -62,5 +62,18 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>    
+    <script type="text/javascript">
+		TOPCO.FnBeforeDraft = function (data) {
+			//暫存前事件
+		}
+
+		TOPCO.FnBeforeSubmit = function (data) {
+			//送件前事件
+		}
+		
+		TOPCO.FnsReady.push(function () {
+			//表單載入後事件
+        });
+    </script>
 </body>
 </html>
