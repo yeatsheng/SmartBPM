@@ -25,7 +25,7 @@
         //表單權限控管
         if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
         {
-            ScriptManager.RegisterStartupScript(this, GetType(), "showalert", "alert('" + PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！") + "');history.back();", true);
+            ScriptManager.RegisterStartupScript(this, GetType(), "showalert", "alert('" + PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！") + "');window.close();", true);
         }
 
         // 多國語處理
