@@ -25,7 +25,8 @@
         //表單權限控管
         if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
         {
-            ScriptManager.RegisterStartupScript(this, GetType(), "showalert", "alert('" + PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！") + "');window.close();", true);
+            HasPermission = false;
+            PermissionMsg = PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！");            
         }
 
         // 多國語處理
@@ -214,7 +215,7 @@
                     </div>
                     <div class="row TBborder mt-4 bg-gray">
                         <div class="col-2"></div>
-                        <div class="col-5">
+                        <div class="col-5 Border-right">
                             <%=PageLangs.Get("eform049_ChangeBefore", "異動前")%>
                         </div>
                         <div class="col-5">
@@ -228,7 +229,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row ContentB">
-                                <div class="col-6">
+                                <div class="col-6 Border-right">
                                     <div class="row">
                                         <div class="col-4 text-start pl-4"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
                                         <div class="col-8">                                 
@@ -285,7 +286,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-6">
+                                <div class="col-6 Border-right">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
@@ -310,7 +311,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-6">
+                                <div class="col-6 Border-right">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
@@ -334,7 +335,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-6">
+                                <div class="col-6 Border-right">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
@@ -361,7 +362,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-6">
+                                <div class="col-6 Border-right">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
