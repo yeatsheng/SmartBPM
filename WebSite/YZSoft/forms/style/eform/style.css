@@ -256,7 +256,7 @@ body {
 .bpm-form .LeftTitle {
     text-align: left;
     font-size: 18px;
-    margin: 10px 0 ;
+    margin: 10px 0;
 }
 
 .bpm-form input {
@@ -282,7 +282,7 @@ body {
     text-align: center;
 }
 
-.bpm-form .TBborder{
+.bpm-form .TBborder {
     border: 1px solid #b6b6b6;
     margin-top: -1px;
     margin-right: calc(0 * var(--bs-gutter-x));
@@ -395,7 +395,7 @@ body {
     display: flex;
 }
 
-.bpm-form .ContentB{
+.bpm-form .ContentB {
     padding: 1%;
     display: -webkit-box;
     display: -ms-flexbox;
@@ -928,6 +928,10 @@ body {
     background-color: #ffffff00;
 }
 
+.yz-xform-field-wrap {
+    border-radius: 5px !important;
+}
+
 .yz-xform-dropdownlist-cnt {
     width: 100%;
 }
@@ -971,6 +975,47 @@ body {
         left: 4px;
         font-size: 24px;
     }
+
+.yz-xform-field-repeater-item-wrap > input:checked[type=radio] {
+    background-image: url(../../images/eForm/radio_img.svg);
+}
+
+.yz-xform-field-repeater-item-wrap > input:checked {
+    background-color: #0D6EFD;
+    border-color: #0D6EFD;
+}
+
+.yz-xform-field-repeater-item-wrap > input[type=radio] {
+    border-radius: 50%;
+}
+
+.yz-xform-field-repeater-item-wrap > input:checked[type=checkbox] {
+    background-image: url(../../images/eForm/check_img.svg);
+    border-radius: 0.25em;
+}
+
+.yz-xform-field-repeater-item-wrap > input:checked {
+    background-color: #0D6EFD;
+    border-color: #0D6EFD;
+}
+
+.yz-xform-field-repeater-item-wrap > input {
+    width: 1em;
+    height: 1em;
+    margin-top: 0.25em;
+    vertical-align: top;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    -webkit-print-color-adjust: exact;
+    color-adjust: exact;
+    border-radius: 0.25em;
+}
 
 input#ext-28 {
     border-radius: 6px;
@@ -1199,22 +1244,27 @@ div#XDateTimePicker1, div#XTextBox1 {
         width: 80%;
     }
 }
-@media (max-width: 1200px){
+
+@media (max-width: 1200px) {
     .bpm-form .steps-bar .step-item {
         width: 20%;
     }
 }
+
 @media (max-width: 768px) {
     .time {
         width: 50%;
     }
+
     .bpm-form {
         max-width: 90%;
         overflow-x: scroll;
     }
-    .bpm-form .BrText{
-        display: -webkit-box;
-    }
+
+        .bpm-form .BrText {
+            display: -webkit-box;
+        }
+
         .bpm-form .time .time-box {
             width: 90%;
         }
@@ -1238,9 +1288,10 @@ div#XDateTimePicker1, div#XTextBox1 {
         justify-content: flex-start;
         width: 768px;
     }
-    .logo-box img{
-    position: relative;
-    top: 0;
+
+    .logo-box img {
+        position: relative;
+        top: 0;
     }
 }
 
@@ -1282,22 +1333,84 @@ div#XDateTimePicker1, div#XTextBox1 {
 /*控件對應 end*/
 /*# sourceMappingURL=style.css.map */
 /*yamai start*/
-.buttons{display: grid;}
+.buttons {
+    display: grid;
+}
 
-.bg-white{background: #FFFFFF;}
-.bg-yellow{background:#fefcea!important}
-.bg-gray{background: #ddd!important;}
-.bg-light-gray{background: #f6f6f6;}
+.bg-white {
+    background: #FFFFFF;
+}
 
-.font-red{color: #e95266}
-.font-light-blue{color: #aebec6;}
-.font-black{color: #000;}
+.bg-yellow {
+    background: #fefcea !important
+}
 
-.DownText{padding: 3%;display: -webkit-box;display: -ms-flexbox; display: flex;}
-.TableText{text-align: left; margin:0 5px 0;}
-.ListText{text-align: left;text-indent: -13px;margin: 0 0 0 14px;}
-.AlignC{
-    text-align: center;vertical-align: middle;
+.bg-gray {
+    background: #ddd !important;
+}
+
+.bg-light-gray {
+    background: #f6f6f6;
+}
+
+.font-red {
+    color: #e95266
+}
+
+.font-light-blue {
+    color: #aebec6;
+}
+
+.font-black {
+    color: #000;
+}
+
+.DownText {
+    padding: 3%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+.TableText {
+    text-align: left;
+    margin: 0 5px 0;
+}
+
+.ListText {
+    text-align: left;
+    text-indent: -13px;
+    margin: 0 0 0 14px;
+}
+
+.TableAlignL {
+    text-align: left;
+    padding-left: 15px !important;
+}
+
+.Border-left {
+    border-left: 1px solid #b6b6b6;
+}
+
+.Border-right {
+    border-right: 1px solid #b6b6b6;
+}
+
+.Border-top {
+    border-top: 1px solid #b6b6b6;
+}
+
+.Border-bottom {
+    border-bottom: 1px solid #b6b6b6;
+}
+
+.Border-all {
+    border: 1px solid #b6b6b6;
+}
+
+.AlignC {
+    text-align: center;
+    vertical-align: middle;
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
@@ -1306,44 +1419,71 @@ div#XDateTimePicker1, div#XTextBox1 {
     align-items: center;
     -ms-flex-line-pack: center;
 }
-.AlignL{text-align: left;vertical-align: middle;
-    text-align: center;vertical-align: middle;
+
+.AlignL {
+    text-align: left;
+    vertical-align: middle;
+    text-align: center;
+    vertical-align: middle;
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: left;
     -webkit-box-align: center;
     -ms-flex-align: center;
     align-items: center;
-    -ms-flex-line-pack: center;}
-.textarea_none{display: none;}
-.LineR{border-right: 1px solid #bbb;}
-.w-15{width: 16.6%!important;}
-.proxy{color: #000!important;z-index: 1!important;width: 100%!important;top: 40px!important; background: none!important;left: 20px!important;line-height: normal!important;}
-.Title
-{
-    -webkit-box-flex: 0!important;
-    -ms-flex: 0 0 auto!important;
-    text-align: center!important;
-    padding: 10px!important;
-    line-height: 1.4!important;
-    display: -webkit-box!important;
-    display: -ms-flexbox!important;
-    display: flex!important;
-    -ms-flex-line-pack: center!important;
-    align-content: center!important;
-    -webkit-box-pack: center!important;
-    -ms-flex-pack: center!important;
-    justify-content: center!important;
-    -webkit-box-align: center!important;
-    -ms-flex-align: center!important;
-    align-items: center!important;
-    word-break: break-all!important;
+    -ms-flex-line-pack: center;
+}
+
+.textarea_none {
+    display: none;
+}
+
+.LineR {
+    border-right: 1px solid #bbb;
+}
+
+.w-15 {
+    width: 16.6% !important;
+}
+
+.proxy {
+    color: #000 !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    top: 40px !important;
+    background: none !important;
+    left: 20px !important;
+    line-height: normal !important;
+}
+
+textarea {
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+}
+
+.Title {
+    -webkit-box-flex: 0 !important;
+    -ms-flex: 0 0 auto !important;
+    text-align: center !important;
+    padding: 10px !important;
+    line-height: 1.4 !important;
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+    -ms-flex-line-pack: center !important;
+    align-content: center !important;
+    -webkit-box-pack: center !important;
+    -ms-flex-pack: center !important;
+    justify-content: center !important;
+    -webkit-box-align: center !important;
+    -ms-flex-align: center !important;
+    align-items: center !important;
+    word-break: break-all !important;
 }
 
 .bpm-form .BrText {
     display: -webkit-box;
     display: -ms-flexbox;
-    
     -webkit-box-orient: vertical;
     -webkit-box-direction: normal;
     -ms-flex-direction: column;
@@ -1391,15 +1531,14 @@ div#XDateTimePicker1, div#XTextBox1 {
 }
 
 
-.S_here
-{
-    border: 6px solid #3B9CF7!important;
-    background: #E8172F!important;
+.S_here {
+    border: 6px solid #3B9CF7 !important;
+    background: #E8172F !important;
 }
 
-.DateElement input{
-    border: 1px solid #ced4da!important;   
-    border-radius: 5px!important; 
+.DateElement input {
+    border: 1px solid #ced4da !important;
+    border-radius: 5px !important;
     padding: 0.475rem;
     width: 150px;
 }
@@ -1408,7 +1547,8 @@ div#XDateTimePicker1, div#XTextBox1 {
 .datepicker-toggle {
     display: inline-block;
     position: relative;
-  }
+}
+
 .datepicker-toggle-button {
     position: absolute;
     left: 117px;
@@ -1418,7 +1558,8 @@ div#XDateTimePicker1, div#XTextBox1 {
     background-image: url('icon/calendar_icon_24.png');
     z-index: 0;
 }
-  .datepicker-input::-webkit-calendar-picker-indicator {
+
+.datepicker-input::-webkit-calendar-picker-indicator {
     width: 18px;
     height: 18px;
     border: 1px solid rgba(255, 255, 255, 0);
@@ -1427,47 +1568,102 @@ div#XDateTimePicker1, div#XTextBox1 {
     background-color: rgba(255, 255, 255, 0);
     background-image: -webkit-linear-gradient(top, #f0f0f000, #e6e6e600);
     color: #666;
-    z-index:1;
-}
-.datepicker-input::-webkit-clear-button{
-    color: #FFF!important;
-    display: none!important;
-}
-input[type=date]::-webkit-clear-button{
-    color: #FFF!important;
-    display: none!important;
+    z-index: 1;
 }
 
-/*BPM*/
-.yz-xform-read input:disabled, .yz-xform-read textarea:disabled {
-    margin-top: 2px;
+.datepicker-input::-webkit-clear-button {
+    color: #FFF !important;
+    display: none !important;
 }
-.form-check-inline .form-check-input{
-    margin-top: 2px!important; 
+
+input[type=date]::-webkit-clear-button {
+    color: #FFF !important;
+    display: none !important;
 }
-.btnAppendSigns button
-{
+
+.Btns .btnAppendSigns {
     border: 1px solid #bbb;
     background: rgb(255,255,255); /* Old browsers */
     background: -moz-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(244,244,244,1) 38%, rgba(237,237,237,1) 66%, rgba(219,219,219,1) 90%, rgba(191,191,191,1) 100%); /* FF3.6-15 */
     background: -webkit-linear-gradient(top, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* Chrome10-25,Safari5.1-6 */
     background: linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#bfbfbf',GradientType=0 ); /* IE6-9 */
-    padding: 5px 33px!important;
-    border-radius: 6px!important;
-    margin: 0!important;
+    padding: 5px 33px !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
     font-size: 20px;
     color: #666;
-    font-style:oblique;
+    font-style: oblique;
+    box-shadow: 2px 2px 3px 1px rgb(0 0 0 / 15%);
+    font-weight: bold;
+    margin-right: 15px !important;
+}
+
+    .Btns .btnAppendSigns:hover {
+        border: 1px solid #3B9CF7;
+        background: rgb(73,155,234); /* Old browsers */
+        background: -moz-linear-gradient(top, rgba(73,155,234,1) 0%, rgba(32,124,229,1) 100%); /* FF3.6-15 */
+        background: -webkit-linear-gradient(top, rgba(73,155,234,1) 0%,rgba(32,124,229,1) 100%); /* Chrome10-25,Safari5.1-6 */
+        background: linear-gradient(to bottom, rgba(73,155,234,1) 0%,rgba(32,124,229,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', endColorstr='#207ce5',GradientType=0 ); /* IE6-9 */
+        color: #FFF;
+    }
+
+.Btns .btnPrint {
+    border: 1px solid #bbb;
+    background: rgb(255,255,255); /* Old browsers */
+    background: -moz-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(244,244,244,1) 38%, rgba(237,237,237,1) 66%, rgba(219,219,219,1) 90%, rgba(191,191,191,1) 100%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#bfbfbf',GradientType=0 ); /* IE6-9 */
+    padding: 5px 33px !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
+    font-size: 20px;
+    color: #666;
+    font-style: oblique;
     box-shadow: 2px 2px 3px 1px rgb(0 0 0 / 15%);
     font-weight: bold;
 }
-.btnAppendSigns button:hover{
-    border: 1px solid #3B9CF7;
-    background: rgb(73,155,234); /* Old browsers */
-background: -moz-linear-gradient(top, rgba(73,155,234,1) 0%, rgba(32,124,229,1) 100%); /* FF3.6-15 */
-background: -webkit-linear-gradient(top, rgba(73,155,234,1) 0%,rgba(32,124,229,1) 100%); /* Chrome10-25,Safari5.1-6 */
-background: linear-gradient(to bottom, rgba(73,155,234,1) 0%,rgba(32,124,229,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', endColorstr='#207ce5',GradientType=0 ); /* IE6-9 */
-    color: #FFF;
+
+    .Btns .btnPrint:hover {
+        background: rgb(157,213,58); /* Old browsers */
+        background: -moz-linear-gradient(top, rgba(157,213,58,1) 0%, rgba(161,213,79,1) 32%, rgba(132,201,58,1) 67%, rgba(124,188,10,1) 100%); /* FF3.6-15 */
+        background: -webkit-linear-gradient(top, rgba(157,213,58,1) 0%,rgba(161,213,79,1) 32%,rgba(132,201,58,1) 67%,rgba(124,188,10,1) 100%); /* Chrome10-25,Safari5.1-6 */
+        background: linear-gradient(to bottom, rgba(157,213,58,1) 0%,rgba(161,213,79,1) 32%,rgba(132,201,58,1) 67%,rgba(124,188,10,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#9dd53a', endColorstr='#7cbc0a',GradientType=0 ); /* IE6-9 */
+        color: #FFF;
+    }
+
+.form-check-input:disabled ~ .form-check-label, .form-check-input[disabled] ~ .form-check-label {
+    opacity: 1 !important;
+    color: #404040 !important;
+}
+
+.EipDropdown > table {
+    display: inline-block;
+    background-color: White;
+    border-width: 1px;
+    border-style: Solid;
+    margin: 0;
+    border-collapse: collapse;
+    background-size: 16px 12px !important;
+    border: 1px solid #CED4DA !important;
+    border-radius: 0.25rem !important;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: #212529 !important;
+    height: 40px !important;
+    padding: 0.375rem 0.5rem 0.375rem 0.75rem !important;
+}
+
+
+/*BPM*/
+.yz-xform-read input:disabled, .yz-xform-read textarea:disabled {
+    margin-top: 2px;
+}
+
+.form-check-inline .form-check-input {
+    margin-top: 2px !important;
 }

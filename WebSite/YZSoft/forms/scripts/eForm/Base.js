@@ -57,6 +57,10 @@
         return val.substring(1, val.length - 1).replaceAll('\\r', '').replaceAll('\\n', '').replaceAll('\\t', '').replaceAll('\\', '');
     },//將文字內容轉換成html
     setFormValue: function (tableName, colName, value) {
+        if (TOPCO.tempData['FormData'] === undefined) {
+            console.log('setFormValue前要設定資料給TOPCO.tempData');
+            return;
+        }
         if (TOPCO.tempData['FormData'][tableName] === undefined) TOPCO.tempData['FormData'][tableName] = {};
 
         TOPCO.tempData['FormData'][tableName][colName] = value;
@@ -226,7 +230,12 @@
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
         $('button').attr('disabled', true);
+        $('div.yz-xform-field-trigger-date').remove();
 
+        var $actionButtons = $('div.action-buttons');
+        $actionButtons.find('input').removeAttr('disabled');
+        $actionButtons.find('select').removeAttr('disabled');
+        $actionButtons.find('button').removeAttr('disabled');
         $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
 
     }//鎖住表單上所有控件

@@ -6,6 +6,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
@@ -46,8 +47,9 @@
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" />
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" /> 
-				    <uc3:uceSignHistory ID="uceSignHistory" runat="server" />					
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" /> 					
+				    <uc3:uceSignHistory ID="uceSignHistory" runat="server" />	
+                    <uc3:uceFormComment ID="uceFormComment" runat="server" />					
 
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
@@ -60,5 +62,18 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>    
+    <script type="text/javascript">
+		TOPCO.FnBeforeDraft = function (data) {
+			//暫存前事件
+		}
+
+		TOPCO.FnBeforeSubmit = function (data) {
+			//送件前事件
+		}
+		
+		TOPCO.FnsReady.push(function () {
+			//表單載入後事件
+        });
+    </script>
 </body>
 </html>
