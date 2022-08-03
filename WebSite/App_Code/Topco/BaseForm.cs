@@ -149,7 +149,7 @@ public class BaseForm : System.Web.UI.Page
             ClientScript.RegisterStartupScript(this.GetType(), "validePermission",
                 string.Format(@"
                 <script>
-                    handleNoPermisson('{0}');
+                    TOPCO.handleNoPermisson('{0}');
                 </script>
                 ", PermissionMsg));
         }
