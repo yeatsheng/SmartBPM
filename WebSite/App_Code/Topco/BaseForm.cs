@@ -30,6 +30,7 @@ public class BaseForm : System.Web.UI.Page
     private UserInfoModel _loginUserVM;
     private bool _permission = true;
     private bool _isShowCostInfo = true;
+    private string _permissionMsg;
     /// <summary>
     /// 開始執行時間
     /// </summary>
@@ -66,7 +67,8 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     public string PermissionMsg
     {
-        get { return _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限"); }
+        get { return _permissionMsg; }
+        set { _permissionMsg = value; }
     }
     /// <summary>
     /// 執行時間訊息
@@ -137,6 +139,7 @@ public class BaseForm : System.Web.UI.Page
             PageName = "*",
             Lang = LoginUser.Language,
         });
+        PermissionMsg = _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限");
     }
 
     protected override void OnPreRenderComplete(EventArgs e)
@@ -146,7 +149,7 @@ public class BaseForm : System.Web.UI.Page
             ClientScript.RegisterStartupScript(this.GetType(), "validePermission",
                 string.Format(@"
                 <script>
-                    handleNoPermisson('{0}');
+                    TOPCO.handleNoPermisson('{0}');
                 </script>
                 ", PermissionMsg));
         }

@@ -141,7 +141,7 @@
                     </div>
                     <div class="row TBborder mt-4 bg-gray">
                         <div class="col-2"></div>
-                        <div class="col-5">
+                        <div class="col-5 Border-right">
                             <%=PageLangs.Get("eform049_ChangeBefore", "異動前")%>
                         </div>
                         <div class="col-5">
@@ -152,11 +152,11 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_Unit", "單位")%>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB Border-right text-start pl-2">
                             <aspxform:XLabel ID="lblOutCocodeName" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblOutDeptName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB text-start pl-2">
                             <aspxform:XLabel ID="lblNewCocodeName" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblNewDeptName" runat="server"></aspxform:XLabel>
                         </div>
@@ -165,10 +165,10 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_Leader", "上層主管")%>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB Border-right text-start pl-2">
                             <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB text-start pl-2">
                             <aspxform:XLabel ID="lblNewLeaderEmpName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -176,10 +176,10 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_DutyScript", "職稱")%>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB Border-right text-start pl-2">
                             <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB text-start pl-2">
                             <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -187,11 +187,11 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_DutyClass", "職等")%>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB Border-right text-start pl-2.5">
                             <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidOutDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB text-start pl-2.5">
                             <aspxform:XLabel ID="lblNewDClass" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidNewDClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
@@ -200,10 +200,10 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_JobType", "職務類別")%>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB Border-right text-start pl-2">
                             <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-5 ContentB">
+                        <div class="col-5 ContentB text-start pl-2">
                             <aspxform:XLabel ID="lblNewJobTypeName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
