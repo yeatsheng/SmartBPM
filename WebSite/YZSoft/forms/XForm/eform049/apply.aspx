@@ -23,10 +23,10 @@
         var srv = new FRM049Service(_dbSrv);
 
         //表單權限控管
-        //if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
-        //{
-        //    ScriptManager.RegisterStartupScript(this, GetType(), "showalert", "alert('" + PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！") + "');history.back();", true);
-        //}
+        if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
+        {
+            ScriptManager.RegisterStartupScript(this, GetType(), "showalert", "alert('" + PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！") + "');history.back();", true);
+        }
 
         // 多國語處理
         InitializeLang();
@@ -147,7 +147,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform049.js?20220706"></script>
+    <script src="../../scripts/eForm/eform049.js"></script>
 </head>
 <body>
     <form runat="server">
