@@ -282,3 +282,14 @@ agent.on({
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
     }
 });
+
+
+$(document).keydown(function (e) {
+    var key = e.keyCode;
+    var targetName = $(e.target).prop("tagName");
+
+    if (targetName == 'TEXTAREA') return true;//不限制ENTER鎖定
+
+    if (key === 13) return false;
+
+})
