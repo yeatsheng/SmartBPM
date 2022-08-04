@@ -21,7 +21,6 @@
         var d1Table = "FRM094_D1";
 
         var srv = new FRM094Service(_dbSrv);
-
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
 
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
@@ -381,7 +380,8 @@
         TOPCO.FnsReady.push(function () {
 
             var rows = agent.FormTablesByName['FRM094_D1'].Rows;
-            if (rows.length === 0) agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
+            
+            if (rows.length === 0 && agent.findGridFromTableName('', 'FRM094_D1') !== undefined) agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
 
             setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
             setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
