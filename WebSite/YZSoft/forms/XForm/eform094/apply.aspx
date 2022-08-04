@@ -21,7 +21,6 @@
         var d1Table = "FRM094_D1";
 
         var srv = new FRM094Service(_dbSrv);
-        HasPermission = false;
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
 
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
