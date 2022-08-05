@@ -87,6 +87,7 @@
     <Compile Include="Helpers\CommonHelper.cs" />
     <Compile Include="Helpers\ProcessHelper.cs" />
     <Compile Include="LangManager.cs" />
+    <Compile Include="MailHelper.cs" />
     <Compile Include="Model\BPCustomizedApproval.cs" />
     <Compile Include="Model\Common.cs" />
     <Compile Include="Model\EFormCommon.cs" />
