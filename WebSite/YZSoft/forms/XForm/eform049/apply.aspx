@@ -23,11 +23,11 @@
         var srv = new FRM049Service(_dbSrv);
 
         //表單權限控管
-        if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
-        {
-            HasPermission = false;
-            PermissionMsg = PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！");            
-        }
+        //if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
+        //{
+        //    HasPermission = false;
+        //    PermissionMsg = PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！");            
+        //}
 
         // 多國語處理
         InitializeLang();
@@ -228,8 +228,8 @@
                             <%=PageLangs.Get("eform049_Unit", "單位")%>
                         </div>
                         <div class="col-10">
-                            <div class="row ContentB">
-                                <div class="col-6 Border-right">
+                            <div class="row">
+                                <div class="col-6 Border-right pt-1">
                                     <div class="row">
                                         <div class="col-4 text-start pl-4"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
                                         <div class="col-8">                                 
@@ -255,7 +255,7 @@
                                         </div>
                                     </div>        
                                 </div>
-                                <div class="col-6">
+                                <div class="col-6 pt-1">
                                     <div class="row">
                                         <div class="col-4 text-start pl-4"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
                                         <div class="col-8">

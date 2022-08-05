@@ -147,9 +147,28 @@ public class FRM049Service
     {
         var result = "0";
         var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
-        var D_data = GetAllUsersInStationD(formData, loginUser);
+        var StationD_data = GetAllUsersInStationD(formData, loginUser); //階層主管過濾後的簽核人
+        var D_data = GetD_Data(formData, loginUser); //階層主管原本的簽核人
         //是否需要經集團董事長簽核勾選"需要"或流程有集董，就表示要給集董簽核
-        if (formData.FRM049.IsReportToChairman == true || string.IsNullOrEmpty(D_data))
+        if (formData.FRM049.IsReportToChairman == true || (string.IsNullOrEmpty(StationD_data) && D_data.Contains(groupChairman)))
+        {
+            result = "1";
+        }
+        return result;
+    }
+    /// <summary>
+    /// 是否顯示上呈按鈕判斷
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetIsReportTo(Form049Data formData, UserInfoModel loginUser)
+    {
+        var result = "0";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+        var StationD_data = GetAllUsersInStationD(formData, loginUser); //階層主管過濾後的簽核人
+        var D_data = GetD_Data(formData, loginUser); //階層主管原本的簽核人
+        if (formData.FRM049.IsReportToChairman == false && !string.IsNullOrEmpty(StationD_data) && D_data.Contains(groupChairman))
         {
             result = "1";
         }

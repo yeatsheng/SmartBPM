@@ -31,6 +31,9 @@ public class eForm049 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form049Data>();
         var result = new FRM049DestinationUser();
+        var StationD = !string.IsNullOrEmpty( _frmSrv.GetAllUsersInStationD(formData, LoginUser)) ?  _frmSrv.GetAllUsersInStationD(formData, LoginUser) : ""; //階層主管關卡簽核人
+        var UserD = StationD.Split(';').ToList();
+        var LastUserD = UserD[UserD.Count - 1]; //取得階層主管關卡最後一位簽核人
 
         switch (GetBPstation())
         {
@@ -71,6 +74,8 @@ public class eForm049 : YZServiceHandler
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData, LoginUser);
                 result.IsGoToGPChairman = _frmSrv.GetIsGoToGPChairman(formData, LoginUser);
+                result.ReportToEmpno = LastUserD;
+                result.IsReportTo = _frmSrv.GetIsReportTo(formData, LoginUser);
                 break;
         }
 
@@ -106,8 +111,8 @@ public class eForm049 : YZServiceHandler
         }
         catch (Exception ex)
         {
-             _logSrv.Log(LogLevel.Information, ex, string.Format("發起職務異動簽呈通知失敗：{0} {1}",
-                formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+            _logSrv.Log(LogLevel.Information, ex, string.Format("發起職務異動簽呈通知失敗：{0} {1}",
+               formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
 
             return new Result { success = false };
         }
