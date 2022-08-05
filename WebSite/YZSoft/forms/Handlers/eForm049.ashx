@@ -33,7 +33,7 @@ public class eForm049 : YZServiceHandler
         var result = new FRM049DestinationUser();
         var StationD = !string.IsNullOrEmpty( _frmSrv.GetAllUsersInStationD(formData, LoginUser)) ?  _frmSrv.GetAllUsersInStationD(formData, LoginUser) : ""; //階層主管關卡簽核人
         var UserD = StationD.Split(';').ToList();
-        var LastUserD = UserD[UserD.Count - 1]; //取得階層主管關卡最後一位簽核人
+        var LastUserD = _frmSrv.GetIsReportTo(formData, LoginUser) == "1" ? UserD[UserD.Count - 1] : null; //取得階層主管關卡最後一位簽核人
 
         switch (GetBPstation())
         {
@@ -74,8 +74,8 @@ public class eForm049 : YZServiceHandler
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData, LoginUser);
                 result.IsGoToGPChairman = _frmSrv.GetIsGoToGPChairman(formData, LoginUser);
-                result.ReportToEmpno = LastUserD;
-                result.IsReportTo = _frmSrv.GetIsReportTo(formData, LoginUser);
+                result.ReportToPreSigner = LastUserD;
+                result.HasReportToBtn = _frmSrv.GetIsReportTo(formData, LoginUser);
                 break;
         }
 
