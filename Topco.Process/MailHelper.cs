@@ -1,4 +1,5 @@
-﻿using BPM.Server;
+﻿using BPM;
+using BPM.Server;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -118,6 +119,23 @@ namespace Topco.Process
         public static string GetPreSiteURL()
         {
             return _configSrv.GetSetting("PreSiteURL");
+        }
+        /// <summary>
+        /// 寄信給所有簽核過的人員
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="msgCat">所用的寄信範本格式</param>
+        public static void SendAllUsers(Context context, MessageCat msgCat)
+        {
+            var taskId = context.Task.TaskID;
+            var allSteps = BPMTask.GetAllHumanSteps(taskId);
+
+            foreach (BPMProcStep step in allSteps)
+            {
+                BPM.Server.OAL.User allUser = BPM.Server.OAL.User.FromAccount(step.OwnerAccount);
+                BPM.Server.Notify.NotifyManager.GenerateMessage(Context.Current.Process, msgCat, allUser);
+                BPM.Server.Notify.NotifyManager.SendMessages();
+            }
         }
     }
 
