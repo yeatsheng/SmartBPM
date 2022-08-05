@@ -55,7 +55,7 @@
         var groupChairman=_procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
 
         //「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
-        if (formData.FRM049.IsReportTo == "true" && GetBPstation() == "D" && LoginUser.UserID.Equals(formData.FRM049.ReportToEmpno))
+        if (formData.FRM049.HasReportToBtn == "true" && GetBPstation() == "D" && LoginUser.UserID.Equals(formData.FRM049.ReportToPreSigner))
         {
             uceFormApply.HasReportTo = true;
         }

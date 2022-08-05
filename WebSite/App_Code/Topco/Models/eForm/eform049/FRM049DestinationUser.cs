@@ -9,6 +9,6 @@ public class FRM049DestinationUser
     public string DestinationUserD { get; set; }
     public string DestinationUserE { get; set; }
     public string IsGoToGPChairman { get; set; }
-    public string ReportToEmpno { get; set; }
-    public string IsReportTo { get; set; }
+    public string ReportToPreSigner { get; set; }
+    public string HasReportToBtn { get; set; }
 }
