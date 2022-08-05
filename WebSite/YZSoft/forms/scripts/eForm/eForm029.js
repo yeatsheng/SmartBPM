@@ -678,11 +678,11 @@ function appendSetupUsager(amsDeptNo, amsDeptName, amsSystemId, amsSystemName, u
                                <thead class='table-secondary'>\
                                     <tr>\
                                         <th class='tg-0pky'>&nbsp;</th>\
-                                        <th class='tg-0pky'>"+ validateMsg["empNo"] +"</th>\
-                                        <th class='tg-0pky'>"+ validateMsg["empName"] +"</th>\
+                                        <th class='tg-0pky'>"+ $("#lblEmpNoCol").text() +"</th>\
+                                        <th class='tg-0pky'>"+ $("#lblEmpNameCol").text() +"</th>\
                                     </tr>\
                                </thead><tbody>" + contentHtml + "</tbody></table></div>";
-            usagerHtml += "<div class='col-1 ContentA'><a onclick='removeAms(this);' style='cursor: pointer;width: 100%;'><span style='padding-left: 2px;'>" + validateMsg["deleteButton"] + "</span></a></div>";
+            usagerHtml += "<div class='col-1 ContentA'><a onclick='removeAms(this);' style='cursor: pointer;width: 100%;'><span style='padding-left: 2px;'>" + $("#lblDeleteButton").text() + "</span></a></div>";
             usagerHtml += "</div>";
 
             if ($(".amsRow:last").length == 0) {

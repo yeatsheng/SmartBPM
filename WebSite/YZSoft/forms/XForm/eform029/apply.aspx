@@ -370,6 +370,8 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
         <label id="lblDeleteButton" style="display: none"><%=PageLangs.Get("Delete", "刪除") %></label>
+        <label id="lblEmpNoCol" style="display: none"><%=PageLangs.Get("EmpNo", "員工編號") %></label>
+        <label id="lblEmpNameCol" style="display: none"><%=PageLangs.Get("EForm_empname", "員工姓名") %></label>
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
@@ -388,10 +390,7 @@
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
                 virustotalAlert1: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert1", "請選取Virustotal初步判定結果。") %>',
                 virustotalAlert2: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert2", "請附件提供Virustotal初步判定結果圖檔。") %>',
-                scanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>',
-                deleteButton: '<%=PageLangs.Get("Delete", "刪除") %>',
-                empNo: '<%=PageLangs.Get("EmpNo", "員工編號") %>',
-                empName: '<%=PageLangs.Get("EForm_empname", "員工姓名") %>'
+                scanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>'
             };
         });
     </script>

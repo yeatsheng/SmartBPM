@@ -35,9 +35,11 @@
             hfJsonFormData.Value = GetJsonFormData<Form029Data>();
             hfBpStation.Value = bpStation;
 
+            //顯示接案人選取功能
             if (bpStation.Equals("B") || bpStation.Equals("F"))
             {
                 divReceiver.Visible = true;
+
                 ddlReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
                 ddlReceiver.DataBind();
                 ddlReceiver.Items.Insert(0, new ListItem("", ""));
@@ -48,6 +50,31 @@
                 }
             }
 
+            //顯示已處理過的接案人名字
+            if (bpStation.Equals("F") || bpStation.Equals("G"))
+            {
+                if (!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpDetail))
+                {
+                    if (bpStation.Equals("G"))
+                    {
+                        divReceiver.Visible = true;
+                        ddlReceiver.Visible = false;
+                        receiverRequired.Visible = false;
+                    }
+
+                    string[] receiveEmpDetail = formData.FRM029.ReceiveEmpDetail.Split(new char[] { ';' });
+                    List<string> receiveEmpName = new List<string>();
+                    foreach (var item in receiveEmpDetail)
+                    {
+                        receiveEmpName.Add(item.Remove(0, item.IndexOf('_') + 1));
+                    }
+
+                    lblReceiver.Visible = true;
+                    lblReceiver.InnerText = string.Join(";", receiveEmpName.ToArray());
+                }
+            }
+
+            //顯示AMS編輯區塊
             if (bpStation.Equals("F") && !formData.FRM029.SystemId.Equals("007"))
             {
                 amsTitleRow.Visible = true;
@@ -60,6 +87,7 @@
                 acEmp.DataBind();
             }
 
+            //顯示AMS已設定的資訊
             if (!string.IsNullOrEmpty(formData.FRM029.SetupUsageUsersDetail) && !bpStation.Equals("F"))
             {
                 amsViewTitleRow.Visible = true;
@@ -76,6 +104,7 @@
                 }
             }
 
+            //顯示瞭解按鈕
             if (bpStation.Equals("B") || bpStation.Equals("H"))
             {
                 uceFormApply.HasUnderstand = true;
@@ -320,7 +349,7 @@
                             <%=PageLangs.Get("EForm029_ReceiveEmployee", "接案人")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <label id="lblReceiver" runat="server" visible="false"></label>
+                            <label class="mb-1" id="lblReceiver" runat="server" visible="false"></label>
                             <asp:DropDownList ID="ddlReceiver" runat="server" DataTextField="empnamec" DataValueField="empno" CssClass="form-select">
                             </asp:DropDownList>
                         </div>
@@ -463,10 +492,7 @@
                 sameReceiver: '<%= PageLangs.Get("EForm029_Msg_SameReceiver","接案人不允許設定為目前簽核人！") %>',
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
                 amsConfirm: '<%=PageLangs.Get("EForm029_Msg_AMSConfirm", "確認實際設定的人員是否與使用人員名單欄位相同！") %>',
-                receiverConfirm: '<%=PageLangs.Get("EForm029_Msg_ReceiverConfirm", "確認無需下一位接案人設定權限！") %>',
-                deleteButton: '<%=PageLangs.Get("Delete", "刪除") %>',
-                empNo: '<%=PageLangs.Get("EmpNo", "員工編號") %>',
-                empName: '<%=PageLangs.Get("EForm_empname", "員工姓名") %>'
+                receiverConfirm: '<%=PageLangs.Get("EForm029_Msg_ReceiverConfirm", "確認無需下一位接案人設定權限！") %>'
             };
         });
     </script>
