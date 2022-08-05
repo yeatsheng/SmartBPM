@@ -33,6 +33,8 @@
         public bool? IsLongTermOversea { get; set; }
         public bool? IsReportToChairman { get; set; }
 	    public string IsGoToGPChairman { get; set; }
+	    public string ReportToEmpno { get; set; }
+	    public string IsReportTo { get; set; }
 	    public string DestinationUserD { get; set; }
 }
 
