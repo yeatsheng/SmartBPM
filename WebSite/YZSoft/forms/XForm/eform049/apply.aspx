@@ -23,11 +23,11 @@
         var srv = new FRM049Service(_dbSrv);
 
         //表單權限控管
-        //if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
-        //{
-        //    HasPermission = false;
-        //    PermissionMsg = PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！");            
-        //}
+        if (!srv.CheckUserIsOK(LoginUser.CoCode, LoginUser.UserID, DateTime.Now.ToString("yyyy/MM/dd"), Convert.ToInt32(LoginUser.Dclass)))
+        {
+            HasPermission = false;
+            PermissionMsg = PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！");
+        }
 
         // 多國語處理
         InitializeLang();
