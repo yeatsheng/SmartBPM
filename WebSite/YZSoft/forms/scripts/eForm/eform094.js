@@ -141,11 +141,11 @@ function rangeClassValueChange(val, e, target) {
 
     var $divRoutineAnnounceDeptno = $('#divRoutineAnnounceDeptno');
     if (val == "01") {
-        $divRoutineAnnounceDeptno.show();
+        $divRoutineAnnounceDeptno.children().show();
         return true;
     }
 
-    $divRoutineAnnounceDeptno.hide();
+    $divRoutineAnnounceDeptno.children().hide();
     $divRoutineAnnounceDeptno.find('input').val('');
     return true;
 }
