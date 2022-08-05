@@ -160,10 +160,8 @@
                             <aspxform:XDropDownList ID="ddlAnnounceRangeClassValue" runat="server"></aspxform:XDropDownList>
                             <aspxform:XTextBox ID="hidAnnounceRangeClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
-                        <div class="col-4 ContentB">
-                            <div id="divRoutineAnnounceDeptno">
-                                <cc1:AutoComplete ID="atcRoutineAnnounceDeptno" runat="server" ValueField="DeptNo" TextField="Deptname"></cc1:AutoComplete>
-                            </div>
+                        <div class="col-4 ContentB" id="divRoutineAnnounceDeptno">
+                            <cc1:AutoComplete ID="atcRoutineAnnounceDeptno" runat="server" ValueField="DeptNo" TextField="Deptname"></cc1:AutoComplete>
                         </div>
                     </div>
                     <div class="row TBborder mt-4" id="divMail">
@@ -380,7 +378,7 @@
         TOPCO.FnsReady.push(function () {
 
             var rows = agent.FormTablesByName['FRM094_D1'].Rows;
-            
+
             if (rows.length === 0 && agent.findGridFromTableName('', 'FRM094_D1') !== undefined) agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
 
             setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
