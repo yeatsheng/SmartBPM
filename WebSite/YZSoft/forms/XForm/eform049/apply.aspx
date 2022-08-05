@@ -164,7 +164,7 @@
                             <span class="font-red">*</span>
                             <%=PageLangs.Get("eform049_ChangeEmpno", "異動人員")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 pt-1">
                             <div class="row">
                                 <div class="col-6">
                                     <div class="row ContentB">
@@ -182,7 +182,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-6">
+                                <div class="col-6 pr-3">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblChangeEmp" runat="server"></aspxform:XLabel>
@@ -229,7 +229,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-6 Border-right pt-1">
+                                <div class="col-6 Border-right pt-2 pb-1">
                                     <div class="row">
                                         <div class="col-4 text-start pl-4"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
                                         <div class="col-8">                                 
@@ -255,7 +255,7 @@
                                         </div>
                                     </div>        
                                 </div>
-                                <div class="col-6 pt-1">
+                                <div class="col-6 pt-2 pb-1 pr-4">
                                     <div class="row">
                                         <div class="col-4 text-start pl-4"><span><%=PageLangs.Get("eform049_Company", "公司別")%>：</span></div>
                                         <div class="col-8">
@@ -286,7 +286,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-6 Border-right">
+                                <div class="col-6 Border-right pt-2">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutLeaderEmpName" runat="server"></aspxform:XLabel>
@@ -295,7 +295,7 @@
                                         <div class="col-8"></div>
                                     </div>
                                 </div>
-                                <div class="col-6">
+                                <div class="col-6 pt-1 pr-3">
                                     <div class="row ContentB">
                                         <div class="col-12" id="divAtcInCocode1">
                                             <uc3:UcAtcInLeader runat="server" ID="UcAtcInLeader" />
@@ -311,7 +311,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-6 Border-right">
+                                <div class="col-6 Border-right pt-2">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutDutyScript" runat="server"></aspxform:XLabel>
@@ -319,7 +319,7 @@
                                         <div class="col-8"></div>
                                     </div>
                                 </div>
-                                <div class="col-6">
+                                <div class="col-6 pt-1 pb-1 pr-3">
                                     <div class="row ContentB">
                                         <div class="col-12">
                                             <aspxform:XDropDownList ID="ddlNewDutyScript" DataValueField="DutyScript" DataTextField="DutyScript" runat="server"></aspxform:XDropDownList>
@@ -335,7 +335,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-6 Border-right">
+                                <div class="col-6 Border-right pt-2">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutDClass" runat="server"></aspxform:XLabel>
@@ -344,7 +344,7 @@
                                         <div class="col-8"></div>
                                     </div>
                                 </div>
-                                <div class="col-6">
+                                <div class="col-6 pt-1 pb-1 pr-3">
                                     <div class="row ContentB">
                                         <div class="col-12">
                                             <aspxform:XDropDownList ID="ddlNewDClass" DataValueField="Value" DataTextField="Text" runat="server" Enabled="false"></aspxform:XDropDownList>
@@ -362,7 +362,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-6 Border-right">
+                                <div class="col-6 Border-right pt-2">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
                                             <aspxform:XLabel ID="lblOutJobTypeName" runat="server"></aspxform:XLabel>
@@ -371,7 +371,7 @@
                                         <div class="col-8"></div>
                                     </div>
                                 </div>
-                                <div class="col-6">
+                                <div class="col-6 pt-1 pb-1 pr-3">
                                     <div class="row ContentB">
                                         <div class="col-12">
                                             <aspxform:XDropDownList ID="ddlNewJobType" runat="server">
