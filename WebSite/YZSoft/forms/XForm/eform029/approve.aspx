@@ -400,7 +400,7 @@
                             </cc1:AutoComplete>
                         </div>
                         <div class="col-3 ContentB BrText LineR" id="thAcSysName">
-                            <select class="form-select" aria-label="Default select example" style="width: 100%; height: 30px;">
+                            <select class="form-select" aria-label="Default select example" style="width: 100%; height: 27pt;">
                             </select>
                         </div>
                         <div class="col-5 ContentB BrText LineR">
