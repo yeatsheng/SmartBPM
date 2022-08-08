@@ -83,7 +83,7 @@
                 acDept.DataSource = srv.GetAmsDeptData();
                 acDept.DataBind();
 
-                acEmp.DataSource = srv.GetUsagerData(LoginUser.CoCode);
+                acEmp.DataSource = srv.GetUsagerData();
                 acEmp.DataBind();
             }
 

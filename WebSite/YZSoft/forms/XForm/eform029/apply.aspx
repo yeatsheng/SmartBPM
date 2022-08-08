@@ -40,7 +40,7 @@
         ddlApplyType.DataBind();
         ddlApplyType.Items.Insert(0, new ListItem("", ""));
 
-        ccEmpList.DataSource = srv.GetUsagerData(LoginUser.CoCode);
+        ccEmpList.DataSource = srv.GetUsagerData();
         ccEmpList.DataBind();
 
         if (Request["did"] != null)

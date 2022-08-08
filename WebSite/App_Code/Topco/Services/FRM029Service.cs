@@ -174,19 +174,26 @@ public class FRM029Service
     /// </summary>
     /// <param name="coCode">公司別</param>
     /// <returns>使用人員名單資料</returns>
-    public DataTable GetUsagerData(string coCode)
+    public DataTable GetUsagerData()
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sql = string.Format(@"
-                        select distinct empno,empnamec,empnamee 
-                        from dcd003$master a
-                        inner join dcd001$master b on a.cocode=b.cocode
-                        where a.cocode not in ('C') and b.eip_active='Y' 
-	                        and a.quitdate is null and a.cocode='{0}' 
-                            and instr(a.EMPNO, '$') = 0 and instr(a.EMPNO, '!') = 0 and instr(a.EMPNO, '*') = 0 
-	                        and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0
-                        order by empno", coCode);
+            var sql = @"
+                        select distinct empno,empnamec,empnamee from 
+                        (
+                            select distinct c.*, row_number() over(partition by c.empno order by c.cocode asc) n 
+                            from(
+                                select distinct a.cocode,a.empno,a.empnamec,a.empnamee
+                                from jps.dcd003$master a
+                                inner join jps.dcd001$master b on a.cocode=b.cocode
+                                where a.cocode not in ('C') and b.eip_active='Y' 
+                                      and a.quitdate is null 
+                                      and instr(a.EMPNO, '$') = 0 and instr(a.EMPNO, '!') = 0 and instr(a.EMPNO, '*') = 0 
+                                      and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0 
+                            ) c
+                        ) d
+                        where d.n = 1
+                        order by empno";
 
             return ee.ExecuteDataTable(sql);
         }
