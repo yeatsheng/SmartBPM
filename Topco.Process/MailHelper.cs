@@ -24,11 +24,24 @@ namespace Topco.Process
         /// <returns></returns>
         public static string GetLangs(Context context, string titleKey, string defText)
         {
-            var lang = string.Empty;
+            var lang = "zh_TW";
 
             try
             {
-                lang = Convert.ToString(context.FormDataSet["APP_EFORM_COMMON.Language"]);
+                var cocode = Convert.ToString(context.FormDataSet["APP_EFORM_COMMON.Cocode"]);
+                using (var ee = new DbAPService().CreateExecutionEngine(DAL.Services.DB.ConnStringEnum.BPMDBConnString))
+                {
+                    var sql = "select Lang from TOPCO_SYS.dbo.APP_LANG_COCODE where CoCode = @CoCode";
+                    var sqlParams = new { CoCode = cocode };
+                    var result = Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
+                    if (string.IsNullOrEmpty(result))
+                    {
+                        _logSrv.Log(LogLevel.Information, "查無此公司別語系:" + cocode);
+                        return lang;
+                    }
+
+                    lang = result;
+                }
             }
             catch (Exception ex)
             {
@@ -82,7 +95,7 @@ namespace Topco.Process
 
                     var html = new StringBuilder();
                     html.Append("<table width=\"90%\" border=\"1\" cellspacing=\"0\" cellpadding=\"0\" bordercolor=\"#f1f1f1\">");
-                   
+
                     foreach (var step in steps)
                     {
                         if (string.IsNullOrEmpty(step.SelAction)) continue;
@@ -100,7 +113,7 @@ namespace Topco.Process
                         html.AppendFormat("<td> {0}</td>", step.Comments);
                         html.Append("</tr>");
                     }
-                   
+
                     html.Append("</table>");
                     return html.ToString();
                 }
