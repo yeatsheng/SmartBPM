@@ -1167,7 +1167,7 @@ select {
 }
 
 .yz-xform-datetime-cnt .yz-xform-field-ele-input {
-    padding: 4px 4px;
+    /*padding: 4px 4px;*/
 }
 
 .yz-xform-datetime-cnt, .yz-xform-datetime-cnt-triggeronly {
@@ -1179,7 +1179,7 @@ select {
     }
 
 .yz-xform-field-split-field {
-    padding: 1% 0 !important;
+    padding: 0.1% 0 !important;
 }
 
 .yz-xform-field-disabled .yz-xform-field-trigger-date {
