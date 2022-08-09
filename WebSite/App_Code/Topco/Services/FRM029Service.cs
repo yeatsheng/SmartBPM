@@ -189,7 +189,7 @@ public class FRM029Service
                                 where a.cocode not in ('C') and b.eip_active='Y' 
                                       and a.quitdate is null 
                                       and instr(a.EMPNO, '$') = 0 and instr(a.EMPNO, '!') = 0 and instr(a.EMPNO, '*') = 0 
-                                      and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0 
+                                      and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0 and instr(a.EMPNO, '@') = 0
                             ) c
                         ) d
                         where d.n = 1
