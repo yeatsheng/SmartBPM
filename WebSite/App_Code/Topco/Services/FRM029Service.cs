@@ -258,7 +258,7 @@ public class FRM029Service
                             OR (StartDate IS NULL AND GETDATE() < EndDate) 
                             OR (EndDate IS NULL AND GETDATE() > StartDate) 
                             OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
-                        AND Status = 'Y'";
+                        AND Status = 'Y' AND CoCode = '*'";
 
                 dataTable = ee.ExecuteDataTable(sql);
             }

@@ -917,16 +917,10 @@ function setApplyTypeColumns(data) {
 //依據公司別切換顯示的欄位
 function showCoCodeColumns() {
     if (YZSoft.LoginUser.CoCode.indexOf("T") == 0) {
-        $("#divMoreAccounts").hide();
         $("#defaultInstalSoftWare").hide();
         $("#coCodeTInstalSoftWare").show();
     }
-    else if (YZSoft.LoginUser.CoCode == "M") {
-        $("#divMoreAccounts").hide();
-        $("#coCodeTInstalSoftWare").hide();
-    }
     else {
-        $("#divMoreAccounts").show();
         $("#defaultInstalSoftWare").show();
         $("#coCodeTInstalSoftWare").hide();
     }
@@ -1029,11 +1023,9 @@ function setValue() {
             TOPCO.setFormValue(formId, 'InstalSoftWare', $("[name = 'instalSoftWareOptions']:checked").val());
         }
 
-        if (YZSoft.LoginUser.CoCode != "M" && YZSoft.LoginUser.CoCode.indexOf("T") != 0) {
-            var moreAccountsValue = $("[name = 'moreAccounts']:checked").val();
-            moreAccountsValue = moreAccountsValue ?? "";
-            TOPCO.setFormValue(formId, 'MoreAccounts', moreAccountsValue);
-        }
+        var moreAccountsValue = $("[name = 'moreAccounts']:checked").val();
+        moreAccountsValue = moreAccountsValue ?? "";
+        TOPCO.setFormValue(formId, 'MoreAccounts', moreAccountsValue);
 
         TOPCO.setFormValue(formId, 'Reason', $('#txtReason').val());
 

@@ -224,7 +224,7 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder not007 reject-control" id="divMoreAccounts">
+                    <div class="row TBborder not007 reject-control">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
