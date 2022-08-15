@@ -133,4 +133,9 @@ public class FRM029
     /// 接案人關卡上一簽核人
     /// </summary>
     public string XUserF { get; set; }
+
+    /// <summary>
+    /// 指派的接案人工號，工號以分號間隔開，ex:02042;xxxx
+    /// </summary>
+    public string AssignReceivers { get; set; }
 }

@@ -48,26 +48,41 @@ $(document).ready(function () {
             var tempData = $("#hfJsonFormData").val();
             var loadedData = Ext.decode(tempData);
 
-            if (bpStation == "B") {
-                loadedData.FRM029.ReceiveEmpNo = $("#ddlReceiver").val();
-                loadedData.FRM029.ReceiveEmpDetail = $("#ddlReceiver").val() + "_" + $("#ddlReceiver option:selected").text();
-                loadedData.FRM029.HasReceiver = "N";
-            }
+            if (bpStation == "B" || bpStation == "G") {
+                var assignReceivers = [];
+                var receivers = [];
+                var receiversDetail = [];
 
-            if (bpStation == "F") {
-                var nextReceiver = $("#ddlReceiver").val();
-                if (nextReceiver != "") {
-                    if (nextReceiver == YZSoft.LoginUser.Account) {
-                        alert(validateMsg["sameReceiver"]);
-                        return false;
+                if (loadedData.FRM029.ReceiveEmpNo != null) {
+                    receivers = loadedData.FRM029.ReceiveEmpNo.split(";");
+                    receiversDetail = loadedData.FRM029.ReceiveEmpDetail.split(";");
+                }
+
+                $("#receiverTable tbody tr").each(function () {
+                    var empNo = $(this).find("td:nth-child(2)").text();
+                    var empName = $(this).find("td:nth-child(3)").text();
+
+                    assignReceivers.push(empNo);
+
+                    if (receivers.indexOf(empNo) < 0) {
+                        receivers.push(empNo);
+                        receiversDetail.push(empNo + "_" + empName);
                     }
+                });
+
+                loadedData.FRM029.AssignReceivers = assignReceivers.join(";");
+                loadedData.FRM029.ReceiveEmpNo = receivers.join(";");
+                loadedData.FRM029.ReceiveEmpDetail = receiversDetail.join(";");
+
+                if (assignReceivers.length > 0) {
                     loadedData.FRM029.HasReceiver = "Y";
-                    loadedData.FRM029.ReceiveEmpNo += ";" + nextReceiver;
-                    loadedData.FRM029.ReceiveEmpDetail += ";" + nextReceiver + "_" + $("#ddlReceiver option:selected").text();
                 }
                 else {
                     loadedData.FRM029.HasReceiver = "N";
                 }
+            }
+
+            if (bpStation == "F") {
 
                 if (loadedData.FRM029.SystemId == "007") {
                     var applyTypeValues = JSON.parse(loadedData.FRM029.ContentValue);
@@ -1145,6 +1160,27 @@ function sendReceiverReminder() {
             error: function (jqXHR, textStatus, errorThrown) {
             }
         });
+    }
+}
+
+//新增接案人
+function addReceiver() {
+    var receiver = $("#ccReceiver_txt_Value").val();
+    var receiverName = $("#ccReceiver_txt_Text").val();
+
+    if (receiver != null && receiver != "") {
+        if ($("#receiverTable td:contains('" + receiverName + "')").length > 0) {
+            alert(validateMsg["hasReceiver"]);
+            $("#ccReceiver_txt_Text").val("");
+            $("#ccReceiver input").focus();
+            return;
+        }
+
+        appendUsage($("#receiverTable > tbody:last-child"), receiver, receiverName);
+
+        $("#ccReceiver_txt_Value").val("");
+        $("#ccReceiver_txt_Text").val("");
+        $("#ccReceiver input").focus();
     }
 }
 

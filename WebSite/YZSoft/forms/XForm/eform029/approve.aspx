@@ -36,15 +36,15 @@
             hfBpStation.Value = bpStation;
 
             //顯示接案人選取功能
-            if (bpStation.Equals("B") || bpStation.Equals("F"))
+            if (bpStation.Equals("B") || bpStation.Equals("G"))
             {
+                //lblReceiver.Visible = true;
                 divReceiver.Visible = true;
 
-                ddlReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
-                ddlReceiver.DataBind();
-                ddlReceiver.Items.Insert(0, new ListItem("", ""));
+                ccReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
+                ccReceiver.DataBind();
 
-                if (!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpNo))
+                if (bpStation.Equals("G"))
                 {
                     receiverRequired.Visible = false;
                 }
@@ -58,7 +58,6 @@
                     if (bpStation.Equals("G"))
                     {
                         divReceiver.Visible = true;
-                        ddlReceiver.Visible = false;
                         receiverRequired.Visible = false;
                     }
 
@@ -145,6 +144,7 @@
     <script type="text/javascript">
         //系統負責單位選取後動作
         function acDeptClientSelectedValueChanged(e, row, text) {
+            debugger;
             TOPCO.showLoading();
             var deptNo = row.DEPTNO;
             $.ajax({
@@ -349,9 +349,34 @@
                             <%=PageLangs.Get("EForm029_ReceiveEmployee", "接案人")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <label class="mb-1" id="lblReceiver" runat="server" visible="false"></label>
-                            <asp:DropDownList ID="ddlReceiver" runat="server" DataTextField="empnamec" DataValueField="empno" CssClass="form-select">
-                            </asp:DropDownList>
+                            <label class="mb-3" id="lblReceiver" runat="server" visible="false"></label>
+                            <div>
+                                <div class="w100-btn" style="margin: 0 0 0 0;">
+                                    <cc1:AutoComplete ID="ccReceiver" TextField="empnamec" ValueField="empno"
+                                        runat="server" SearchField="empno,empnamec" class="yz-xform-field-wrap">
+                                        <Columns>
+                                            <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                                Title="工號" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
+                                                Title="中文姓名" />
+                                        </Columns>
+                                    </cc1:AutoComplete>
+                                    <button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addReceiver();"><%= PageLangs.Get("Add1", "新增") %></button>
+                                </div>
+                                <div class="mt-2">
+                                    <table class="table table-bordered" id="receiverTable">
+                                        <thead>
+                                            <tr>
+                                                <th>&nbsp;</th>
+                                                <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EmpNo", "員工編號")%></th>
+                                                <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EForm_empname", "員工姓名")%></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -492,7 +517,8 @@
                 sameReceiver: '<%= PageLangs.Get("EForm029_Msg_SameReceiver","接案人不允許設定為目前簽核人！") %>',
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
                 amsConfirm: '<%=PageLangs.Get("EForm029_Msg_AMSConfirm", "確認實際設定的人員是否與使用人員名單欄位相同！") %>',
-                receiverConfirm: '<%=PageLangs.Get("EForm029_Msg_ReceiverConfirm", "確認無需下一位接案人設定權限！") %>'
+                receiverConfirm: '<%=PageLangs.Get("EForm029_Msg_ReceiverConfirm", "確認無需下一位接案人設定權限！") %>',
+                hasReceiver: '<%= PageLangs.Get("EForm029_Msg_HasReceiver","已選取此接案人！") %>'
             };
         });
     </script>
