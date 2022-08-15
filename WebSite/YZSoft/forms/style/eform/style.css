@@ -1167,19 +1167,19 @@ select {
 }
 
 .yz-xform-datetime-cnt .yz-xform-field-ele-input {
-    padding: 4px 4px;
+    /*padding: 4px 4px;*/
 }
 
 .yz-xform-datetime-cnt, .yz-xform-datetime-cnt-triggeronly {
-    width: 120px !important;
+    width: 145px !important;
 }
 
     .yz-xform-datetime-cnt-triggeronly .yz-xform-field-split-field {
-        /*margin: 0 !important;*/
+        margin-right: 30px!important;
     }
 
 .yz-xform-field-split-field {
-    padding: 1% 0 !important;
+    padding: 0.1% 0 !important;
 }
 
 .yz-xform-field-disabled .yz-xform-field-trigger-date {
