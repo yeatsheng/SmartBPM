@@ -1171,11 +1171,11 @@ select {
 }
 
 .yz-xform-datetime-cnt, .yz-xform-datetime-cnt-triggeronly {
-    width: 120px !important;
+    width: 145px !important;
 }
 
     .yz-xform-datetime-cnt-triggeronly .yz-xform-field-split-field {
-        /*margin: 0 !important;*/
+        margin-right: 30px!important;
     }
 
 .yz-xform-field-split-field {

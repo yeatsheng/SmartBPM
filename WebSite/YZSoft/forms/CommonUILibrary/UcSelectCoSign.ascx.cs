@@ -24,7 +24,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
         if (ReadOnly)
         {
             macCoSign.ReadOnly = ReadOnly;
-            btnShowModal.Visible = false;
+            //btnShowModal.Visible = false;
             pHint.Visible = false;
             macCoSign.Visible = false;
             macCoSign.Width = Unit.Parse(Convert.ToString(macCoSign.Width.Value + 20));

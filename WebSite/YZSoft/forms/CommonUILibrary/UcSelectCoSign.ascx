@@ -8,7 +8,7 @@
     </div>
     <div class="col-10 ContentB BrText">
         <div class="row w-100" id="divCoSign">
-            <div class="col-10">
+            <div class="col-12">
                 <!--控件對應-->
                 <cc1:MultiAutoComplete ID="macCoSign" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee"
                     runat="server" Height="60px" TextMode="MultiLine" Style="word-break: break-all"
@@ -20,12 +20,12 @@
                     </Columns>
                 </cc1:MultiAutoComplete>
             </div>
-            <div class="col-2 ContentB">
+            <%--<div class="col-2 ContentB">
                 <!-- Button trigger modal -->
                 <button class="btn btn-secondary" id="btnShowModal" runat="server" type="button" data-bs-toggle="modal" data-bs-target="#coSignModal" onclick="chooseCosign();">
                     <%=PageLangs.Get("EForm_CoSign_Select","選擇") %>
                 </button>
-            </div>
+            </div>--%>
             <div class="col-12">
                 <p id="pHint" runat="server" class="TableText font-red"><%=PageLangs.Get("EForm_CoSign_Remark_2","可直接輸入員工編號或中英文姓名，並於視窗中選擇您欲會簽人員。") %></p>
             </div>            
