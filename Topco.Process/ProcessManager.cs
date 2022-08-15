@@ -147,11 +147,11 @@ namespace Topco.Process
 
                 if (string.IsNullOrEmpty(nextUser))
                 {
-                    _logSrv.Log(LogLevel.Information,string.Format("查無下一位簽核人員:users={0},currentUserId={1}", 
+                    _logSrv.Log(LogLevel.Information, string.Format("查無下一位簽核人員:users={0},currentUserId={1}",
                         Convert.ToString(users), Convert.ToString(currentUserId)));
                     return mc;
                 }
-               
+
                 mc.Add(BPMHelper.GetMember(Convert.ToString(commDt.Rows[0]["Cocode"]), nextUser));
             }
             catch (Exception ex)
@@ -179,6 +179,54 @@ namespace Topco.Process
                 _logSrv.Log(LogLevel.Information, ex, string.Format("ProcessManager.GetMember:cocode={0},empno={1}", cocode, empno));
                 throw ex;
             }
+        }
+        /// <summary>
+        /// 轉換成BPM Member格式
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="users">工號(分號隔開)</param>
+        /// <returns></returns>
+        public static MemberCollection ConvertToMembers(Context context, object users)
+        {
+            return ConvertToMembers(context, users, null);
+        }
+        /// <summary>
+        /// 轉換成BPM Member格式
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="users">工號(分號隔開)</param>
+        /// <param name="cocode">公司別</param>
+        /// <returns></returns>
+        public static MemberCollection ConvertToMembers(Context context, object users, object cocode)
+        {
+            var result = new MemberCollection();
+            var userEmpnos = Convert.ToString(users);
+
+            if (string.IsNullOrEmpty(userEmpnos)) return result;
+
+            try
+            {
+                var companyCode = Convert.ToString(cocode);
+                if (string.IsNullOrEmpty(companyCode))
+                {
+                    var commDt = context.FormDataSet.Tables["APP_EFORM_COMMON"];
+                    companyCode = Convert.ToString(commDt.Rows[0]["Cocode"]);
+                }
+
+                var empnos = userEmpnos.Split(';');
+                foreach (var empno in empnos)
+                {
+                    if (string.IsNullOrEmpty(empno)) continue;
+
+                    result.Add(BPMHelper.GetMember(Convert.ToString(cocode), Convert.ToString(empno)));
+                }
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, string.Format("cocode:{0},users:{1}", cocode, userEmpnos));
+            }
+
+            return result;
         }
     }
 }
