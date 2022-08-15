@@ -1,4 +1,14 @@
-﻿TOPCO = {
+﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert.min.js');
+
+alert = function (msg) {
+    swal({
+        title: "",
+        text: msg,
+        button: "確定"
+    });
+}
+
+TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     FnsReady: [],
     FnAfterPost: undefined,//送件提交後事件

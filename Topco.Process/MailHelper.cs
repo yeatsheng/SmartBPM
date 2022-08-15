@@ -1,4 +1,5 @@
-﻿using BPM.Server;
+﻿using BPM;
+using BPM.Server;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,11 +24,24 @@ namespace Topco.Process
         /// <returns></returns>
         public static string GetLangs(Context context, string titleKey, string defText)
         {
-            var lang = string.Empty;
+            var lang = "zh_TW";
 
             try
             {
-                lang = Convert.ToString(context.FormDataSet["APP_EFORM_COMMON.Language"]);
+                var cocode = Convert.ToString(context.FormDataSet["APP_EFORM_COMMON.Cocode"]);
+                using (var ee = new DbAPService().CreateExecutionEngine(DAL.Services.DB.ConnStringEnum.BPMDBConnString))
+                {
+                    var sql = "select Lang from TOPCO_SYS.dbo.APP_LANG_COCODE where CoCode = @CoCode";
+                    var sqlParams = new { CoCode = cocode };
+                    var result = Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
+                    if (string.IsNullOrEmpty(result))
+                    {
+                        _logSrv.Log(LogLevel.Information, "查無此公司別語系:" + cocode);
+                        return lang;
+                    }
+
+                    lang = result;
+                }
             }
             catch (Exception ex)
             {
@@ -81,7 +95,7 @@ namespace Topco.Process
 
                     var html = new StringBuilder();
                     html.Append("<table width=\"90%\" border=\"1\" cellspacing=\"0\" cellpadding=\"0\" bordercolor=\"#f1f1f1\">");
-                   
+
                     foreach (var step in steps)
                     {
                         if (string.IsNullOrEmpty(step.SelAction)) continue;
@@ -99,7 +113,7 @@ namespace Topco.Process
                         html.AppendFormat("<td> {0}</td>", step.Comments);
                         html.Append("</tr>");
                     }
-                   
+
                     html.Append("</table>");
                     return html.ToString();
                 }
@@ -118,6 +132,23 @@ namespace Topco.Process
         public static string GetPreSiteURL()
         {
             return _configSrv.GetSetting("PreSiteURL");
+        }
+        /// <summary>
+        /// 寄信給所有簽核過的人員
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="msgCat">所用的寄信範本格式</param>
+        public static void SendAllUsers(Context context, MessageCat msgCat)
+        {
+            var taskId = context.Task.TaskID;
+            var allSteps = BPMTask.GetAllHumanSteps(taskId);
+
+            foreach (BPMProcStep step in allSteps)
+            {
+                BPM.Server.OAL.User allUser = BPM.Server.OAL.User.FromAccount(step.OwnerAccount);
+                BPM.Server.Notify.NotifyManager.GenerateMessage(Context.Current.Process, msgCat, allUser);
+                BPM.Server.Notify.NotifyManager.SendMessages();
+            }
         }
     }
 
