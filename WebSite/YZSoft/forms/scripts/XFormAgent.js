@@ -3080,8 +3080,10 @@ YZSoft.TOPCO.Custom_init = function () {
 
     //// 代申請(按鈕)
     YZSoft.TOPCO.Custom_Delegation_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Delegation_XButton');
-    // 簽核(按鈕)
+    // 發起簽核(按鈕)
     YZSoft.TOPCO.Custom_Approve_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Approve_XButton');
+    // 審核簽核(按鈕)
+    YZSoft.TOPCO.Custom_Agree_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Agree_XButton');
     // 流程線清單(選單)
     YZSoft.TOPCO.Custom_PostButtonList_XDropDownList = YZSoft.TOPCO.getElementById(idPrefix + 'Custom_PostButtonList_XDropDownList');
     // 開單時儲存草稿(按鈕)
@@ -3127,7 +3129,7 @@ YZSoft.TOPCO.Custom_init = function () {
     // 依模式顯示按鈕
     if (YZSoft.TOPCO.params.pid) {
         // 簽核模式
-        if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.classList.remove('d-none');
+        if (YZSoft.TOPCO.Custom_Agree_XButton !== undefined) YZSoft.TOPCO.Custom_Agree_XButton.classList.remove('d-none');
         if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('d-none');
         if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = '';
@@ -3155,7 +3157,7 @@ YZSoft.TOPCO.Custom_init = function () {
         if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = '';
     }
 
-    if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined && YZSoft.TOPCO.Custom_Approve_XButton.alt != '') YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.add('d-none');
+    if (YZSoft.TOPCO.Custom_Agree_XButton !== undefined && YZSoft.TOPCO.Custom_Agree_XButton.alt != '') YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.add('d-none');
 
     YZSoft.TOPCO.Custom_initComplete = true;
 }
@@ -3228,7 +3230,7 @@ YZSoft.TOPCO.PostButtonList_init = function (Custom_PostButtonList_XDropDownList
         count++;
     }
 
-    if (count == 1) YZSoft.TOPCO.Custom_Approve_XButton.alt = tempIndex;
+    if (count == 1) YZSoft.TOPCO.Custom_Agree_XButton.alt = tempIndex;
 }
 
 // 選擇代申請人員

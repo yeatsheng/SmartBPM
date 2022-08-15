@@ -92,7 +92,7 @@ body {
 }
 
     .time .time-box {
-        width: 80%;
+        width: 95%;
         display: -webkit-box;
         display: -ms-flexbox;
         display: flex;
@@ -123,7 +123,7 @@ body {
 }
 
 .bpm-form {
-    max-width: 80%;
+    max-width: 95%;
     font-family: Arial, sans-serif;
     font-size: 16px;
     display: -webkit-box;
@@ -1235,7 +1235,8 @@ div#XDateTimePicker1, div#XTextBox1 {
     height: 30px;
 }
 
-@media (max-width: 1920px) {
+
+@media (min-width: 1200px) {
     .bpm-form {
         max-width: 80%;
     }
@@ -1250,11 +1251,16 @@ div#XDateTimePicker1, div#XTextBox1 {
     }
 }
 @media (max-width: 768px) {
+    .time .time-box {
+        width: 95%;
+    }
+}
+@media (max-width: 768px) {
     .time {
         width: 50%;
     }
     .bpm-form {
-        max-width: 90%;
+        max-width: 95%;
         overflow-x: scroll;
     }
     .bpm-form .BrText{
@@ -1292,7 +1298,7 @@ div#XDateTimePicker1, div#XTextBox1 {
 @media (max-width: 425px) {
     .bpm-form {
         max-width: 768px;
-        margin: 3% 10%;
+        margin: 3% 5%;
         display: -webkit-inline-box;
         display: -ms-inline-flexbox;
         display: inline-flex;
