@@ -32,7 +32,7 @@
             var coSignName = '<%=PageLangs.Get("countersigned", "會簽中")%>';
             var instSignName = '<%=PageLangs.Get("instSignName", "加簽中")%>';
             var length = $trHistory.length;
-           
+
             $('#<%= h2Status.ClientID %>').addClass('font-red');
 
             for (var i = 0; i < $trHistory.length; i++) {
@@ -40,11 +40,20 @@
                 var $actionCell = $($trHistory[i]).find('td.ActionCell');
                 var user = $signCell.html();
                 var stepName = $($trHistory[i]).find('td.StepNameCell').html();
-                
                 if ($actionCell.html() === '送件(自動)') $actionCell.html('<%=PageLangs.Get("EForm_Action_BYPASS", "跳關")%>');
-                if ($actionCell.html() === '送件') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Send", "送件")%>');
                 if ($actionCell.html() === '瞭解') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Understand", "瞭解")%>');
                 if ($actionCell.html() === '上呈') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_ReportTo", "上呈")%>');
+                if ($actionCell.html().indexOf('退回') >= 0 || $actionCell.html().indexOf('Return') >= 0 || $actionCell.html().indexOf('撤回') >= 0) {
+                    $actionCell.html('<%=PageLangs.Get("EForm_Action_REJECT", "退件")%>');
+                    $actionCell.addClass('reject');
+                }
+
+                if ($actionCell.html() === '送件') {
+                    $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Send", "送件")%>');
+                    if (i > 0 && $($trHistory[i - 1]).find('td.ActionCell').hasClass('reject') === false) {
+                        $actionCell.html('<%=PageLangs.Get("EForm_Action_AGREE", "同意")%>');
+                    }
+                }
 
                 //代理資訊調整
                 if (user.indexOf('Owner') >= 0) {
@@ -66,8 +75,8 @@
                         lastUser = coSignName;
                         continue;
                     }
-                    var consignText = ['Consign', '加簽','加签'];
-                    if (stepName != undefined && consignText.filter(function (t) { return stepName.indexOf(t) >= 0 }).length  > 0) {
+                    var consignText = ['Consign', '加簽', '加签'];
+                    if (stepName != undefined && consignText.filter(function (t) { return stepName.indexOf(t) >= 0 }).length > 0) {
                         length -= 1;
                         lastUser = instSignName;
                         continue;
