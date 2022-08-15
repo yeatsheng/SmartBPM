@@ -122,7 +122,7 @@
 <head runat="server">
     <title></title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../style/eForm/all.css">

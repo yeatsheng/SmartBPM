@@ -302,4 +302,13 @@ $(document).keydown(function (e) {
 
     if (key === 13) return false;
 
-})
+});
+
+$(window).resize(function () {
+    var win = $(this).width();
+    if (win < 768) { //宽度小于1493时，按1493和窗口实际宽度计算等比
+        $("body").css("zoom", win / 768);
+    } else {
+        $("body").css("zoom", "normal");
+    }
+}).trigger('resize');
