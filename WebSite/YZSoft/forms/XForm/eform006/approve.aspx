@@ -19,6 +19,10 @@
         uceFormHeader.FormName = PageLangs.Get("eform006_FormName", "內部通知單");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         lblDescContent.XDataBind = lblDescContent.GetBPMBindingString(masterTable);
+        if (GetBPstation() == "B")
+        {
+            uceFormApply.HasUnderstand = true;
+        }
     }
 </script>
 <!DOCTYPE html>
@@ -47,7 +51,7 @@
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            ■<%=PageLangs.Get("eform006_Topic", "主旨")%>
+                            ■<%=PageLangs.Get("EForm006_Topic", "主旨")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
@@ -56,7 +60,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            ■<%=PageLangs.Get("eform006_DescContent", "意見")%>
+                            ■<%=PageLangs.Get("EForm006_DescContent", "意見")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblDescContent" runat="server"></aspxform:XLabel>

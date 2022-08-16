@@ -48,7 +48,7 @@
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            ■<%=PageLangs.Get("eform006_Topic", "主旨")%>
+                            ■<%=PageLangs.Get("EForm006_Topic", "主旨")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtTopic" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -57,7 +57,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            ■<%=PageLangs.Get("eform006_DescContent", "意見")%>
+                            ■<%=PageLangs.Get("EForm006_DescContent", "意見")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtDescContent" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>

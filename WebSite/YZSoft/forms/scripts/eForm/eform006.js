@@ -9,7 +9,7 @@
     }
 });
 TOPCO.FnsReady.push(function () {
-
+    TOPCO.lockRejectForm();
 });
 function applyDoTransaction(data) {
 

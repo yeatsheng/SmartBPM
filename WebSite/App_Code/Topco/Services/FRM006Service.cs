@@ -7,7 +7,7 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 
 /// <summary>
-/// FRM049Service 的摘要描述
+/// FRM006Service 的摘要描述
 /// </summary>
 public class FRM006Service
 {
@@ -20,7 +20,7 @@ public class FRM006Service
         _procSrv = new ProcessService();
     }
     /// <summary>
-    /// 取得移出階層主管的簽核資訊
+    /// 取得階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
@@ -33,7 +33,7 @@ public class FRM006Service
         return nextUsers;
     }
     /// <summary>
-    /// 取得會簽人員的簽核資訊
+    /// 取得相關會簽人員的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
