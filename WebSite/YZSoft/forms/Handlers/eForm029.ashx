@@ -286,7 +286,7 @@ public class eForm029 : YZServiceHandler
     {
         var formData = GetFormData<Form029Data>();
 
-        if (formData.FRM029 == null || string.IsNullOrEmpty(formData.FRM029.ReceiveEmpNo))
+        if (formData.FRM029 == null || string.IsNullOrEmpty(formData.FRM029.AssignReceivers))
         {
             return new Result
             {
@@ -299,9 +299,6 @@ public class eForm029 : YZServiceHandler
 
         try
         {
-            var receiveEmpNoList = new List<string>(formData.FRM029.ReceiveEmpNo.Split(new char[] { ';' }));
-            var receiver = receiveEmpNoList.Last();
-
             mailContent.AppendFormat("{0}<BR /><BR />", PageLangs.Get("EForm_FormApprove_RejectMail_2", "本郵件為電子表單系統自動通知，請勿回覆，謝謝!"));
             mailContent.AppendFormat("{0}! {1}<BR /><BR />", PageLangs.Get("EForm031_Mail_UpdateInfo_1", "長官您好"), PageLangs.Get("EForm031_Mail_UpdateInfo_2", "通知您以下訊息："));
             mailContent.AppendFormat("{0}: ({1}){2}<BR />", PageLangs.Get("EForm029_Mail_1", "公司部門"), formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
@@ -328,7 +325,7 @@ public class eForm029 : YZServiceHandler
                     MsgType = RemindType.EMail,
                     Category = "eForm029Reminder",
                     ExecDate = DateTime.Now,
-                    Receiver = receiver,
+                    Receiver = formData.FRM029.AssignReceivers,
                     Subject = string.Format("{0} {1} {2}",
                                 PageLangs.Get("EForm_MailTitle_1", "【通知】"),
                                 string.Format(PageLangs.Get("EForm029_Mail_5", "({0}){1} 發起{2}({3})"),

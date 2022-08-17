@@ -29,7 +29,7 @@ $(document).ready(function () {
             var bpStation = $("#hfBpStation").val();
             var loadedData = TOPCO.tempData["FormData"];
 
-            if (bpStation === "B" || (bpStation === "F" && loadedData.FRM029.HasReceiver === "Y"))  {
+            if (bpStation === "B" || (bpStation === "G" && loadedData.FRM029.HasReceiver === "Y"))  {
                 sendReceiverReminder();
             }
         }
@@ -503,6 +503,10 @@ function loadApproveData() {
                 }
             });
         }
+
+        if (bpStation == "B" || bpStation == "G") {
+            $("#ccReceiver input").focus();
+        }
     }
 
     //系統名稱 - 資訊安全策略
@@ -631,7 +635,7 @@ function appendUsage(selectedTable, usagerNo, usagerName) {
 function getAppendUsageHtml(usagerNo, usagerName) {
     var usagerHtml = "<tr>";
     if ($("#hfIsReject").val() != "Y") {
-        usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span style='padding-left: 2px;'>" + $("#lblDeleteButton").text() + "</span></a></td>";
+        usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span>" + $("#lblDeleteButton").text() + "</span></a></td>";
     }
     else {
         usagerHtml += "<td></td>";
@@ -697,7 +701,7 @@ function appendSetupUsager(amsDeptNo, amsDeptName, amsSystemId, amsSystemName, u
                                         <th class='tg-0pky'>"+ $("#lblEmpNameCol").text() +"</th>\
                                     </tr>\
                                </thead><tbody>" + contentHtml + "</tbody></table></div>";
-            usagerHtml += "<div class='col-1 ContentA'><a onclick='removeAms(this);' style='cursor: pointer;width: 100%; height: fit-content;'><span style='padding-left: 2px;'>" + $("#lblDeleteButton").text() + "</span></a></div>";
+            usagerHtml += "<div class='col-1 ContentA'><a onclick='removeAms(this);' style='cursor: pointer;width: 100%; height: fit-content;'><span>" + $("#lblDeleteButton").text() + "</span></a></div>";
             usagerHtml += "</div>";
 
             if ($(".amsRow:last").length == 0) {
@@ -1172,7 +1176,7 @@ function addReceiver() {
         if ($("#receiverTable td:contains('" + receiverName + "')").length > 0) {
             alert(validateMsg["hasReceiver"]);
             $("#ccReceiver_txt_Text").val("");
-            $("#ccReceiver input").focus();
+            setTimeout(function () { $("#ccReceiver input").focus(); }, 3000);
             return;
         }
 
@@ -1181,6 +1185,8 @@ function addReceiver() {
         $("#ccReceiver_txt_Value").val("");
         $("#ccReceiver_txt_Text").val("");
         $("#ccReceiver input").focus();
+
+        return;
     }
 }
 

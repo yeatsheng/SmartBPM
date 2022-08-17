@@ -134,7 +134,7 @@
 <head runat="server">
     <title>應用系統使用申請表</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css">
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
     <link href="../../style/eForm/all.css" rel="stylesheet">
@@ -144,7 +144,6 @@
     <script type="text/javascript">
         //系統負責單位選取後動作
         function acDeptClientSelectedValueChanged(e, row, text) {
-            debugger;
             TOPCO.showLoading();
             var deptNo = row.DEPTNO;
             $.ajax({
@@ -180,6 +179,15 @@
                     alert(queryFormError);
                 }
             });
+        }
+
+        function acDeptClientTextDelValue(object, e) {
+            var changedText = $(object).val();
+
+            if (changedText == "" || changedText == undefined) {
+                var $thAcSysName = $('#thAcSysName');
+                $thAcSysName.html("<select class='form-select' style='width: 100%; height: 27pt;'></select>");
+            }
         }
     </script>
 </head>
@@ -418,14 +426,15 @@
                     <div class="row TBborder" id="amsEditRow" runat="server" visible="false">
                         <div class="col-3 ContentB BrText LineR">
                             <cc1:AutoComplete ID="acDept" runat="server" TextField="Dept_Name" ValueField="DeptNo"
-                                SearchField="DeptNo,Dept_Name" Height="25px" OnClientSelectedValueChanged="acDeptClientSelectedValueChanged">
+                                SearchField="DeptNo,Dept_Name" Height="25px" 
+                                OnClientSelectedValueChanged="acDeptClientSelectedValueChanged" OnClientTextDelValue="acDeptClientTextDelValue">
                                 <Columns>
                                     <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />
                                 </Columns>
                             </cc1:AutoComplete>
                         </div>
                         <div class="col-3 ContentB BrText LineR" id="thAcSysName">
-                            <select class="form-select" aria-label="Default select example" style="width: 100%; height: 27pt;">
+                            <select class="form-select" style="width: 100%; height: 27pt;">
                             </select>
                         </div>
                         <div class="col-5 ContentB BrText LineR">
