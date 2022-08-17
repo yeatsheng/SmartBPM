@@ -57,6 +57,10 @@ function validation(data) {
         msg += (validateMsg['txtDescContentValue'] + '\n');
         result = false;
     }
+    if ($('#divCoSign textarea').val() == '') {
+        msg += (validateMsg['CosignUserValue'] + '\n');
+        result = false;
+    }
 
     if (msg != '') alert(msg);
 

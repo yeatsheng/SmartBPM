@@ -85,6 +85,7 @@
         validateMsg = {
             txtTopicValue: '<%= PageLangs.Get("eform006_validate_txtTopic","請填寫主旨") %>',
             txtDescContentValue: '<%= PageLangs.Get("eform006_validate_txtDescContent","請填寫意見") %>',
+            CosignUserValue: '<%= PageLangs.Get("eform006_validate_CosignUser","請填寫會簽人員") %>',
         };      
     </script>
 </body>
