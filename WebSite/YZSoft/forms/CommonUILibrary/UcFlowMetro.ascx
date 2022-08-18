@@ -75,6 +75,13 @@
                         lastUser = coSignName;
                         continue;
                     }
+                    var $stepcells = $trHistory.parent().find('.Running');
+                    if ($stepcells.find('td.StepNameCell').html() === stepName && $stepcells.find('td.SignCell').html() !== user) {
+                        length -= 1;
+                        lastUser = coSignName;
+                        continue;
+                    }
+
                     var consignText = ['Consign', '加簽', '加签'];
                     if (stepName != undefined && consignText.filter(function (t) { return stepName.indexOf(t) >= 0 }).length > 0) {
                         length -= 1;
@@ -85,7 +92,6 @@
                     lastUser = user;
                     continue;
                 }
-
                 appendUsers.push(user);
             }
 

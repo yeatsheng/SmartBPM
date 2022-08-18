@@ -5,7 +5,7 @@
     {
         var formdata = GetFormData<Form094Data>();
         lblAnnounceDeptValue.Text = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.APP_EFORM_COMMON.ApplyDeptName : formdata.FRM094.EIPAnnounceDept;
-        lblAnnounceClassValue.Text = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.FRM094.AnnounceRangeClass : formdata.FRM094.EIPAnnounceClassValue;
+        lblAnnounceClassValue.Text = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.FRM094.AnnounceRangeClass : formdata.FRM094.EIPAnnounceClass;
         lblAnnouncePersion.Text = formdata.APP_EFORM_COMMON.ApplyEmpName;
         lblAnnounceTopic.Text = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.FRM094.EmailAnnounceTopic : formdata.FRM094.EIPAnnounceTopic;
         lblAnnounceContent.Text = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.FRM094.EmailAnnounceContent : formdata.FRM094.EIPAnnounceContent;
