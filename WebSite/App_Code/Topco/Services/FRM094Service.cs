@@ -77,24 +77,12 @@ public class FRM094Service
     public string GetAllUsersInStationC(Form094Data formData)
     {
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
-        var isCross = false;
+        var isCross = IsCrossCo(formData);
         var signUsers = new List<string>
         {
-             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman")
         };
-
-        if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
-            && !formData.FRM094.EIPAnnounceCocodeList.Split(',').Any(x => x == formData.APP_EFORM_COMMON.Cocode))
-        {
-            isCross = true;
-        }
-
-        if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList)
-            && !formData.FRM094.EmailAnnounceCocodeList.Split(',').Any(x => x == formData.APP_EFORM_COMMON.Cocode))
-        {
-            isCross = true;
-        }
 
         if (isCross || signUsers.Contains(gMan))
         {
@@ -211,6 +199,21 @@ public class FRM094Service
     {
         if (string.IsNullOrEmpty(content)) return string.Empty;
         return string.Format("<p>{0}</p>", content.Replace(" ", "&nbsp;").Replace("\r\n", "<br />").Replace("\r", "<br />").Replace("\n", "<br />"));
+    }
+    /// <summary>
+    /// 判斷該張表單是否為跨公司別
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    private bool IsCrossCo(Form094Data formData)
+    {
+        if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
+            && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+
+        if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList)
+            && formData.FRM094.EmailAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+
+        return false;
     }
 
     #region UI Data
