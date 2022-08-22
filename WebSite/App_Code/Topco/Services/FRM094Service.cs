@@ -62,7 +62,7 @@ public class FRM094Service
 
         if (gotoCList.Any(x => nextUsers.Contains(x)))
         {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoCList.Contains(u)));
         }
 
         return nextUsers;
@@ -210,8 +210,23 @@ public class FRM094Service
         if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
             && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
 
-        if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList)
-            && formData.FRM094.EmailAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+        if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList))
+        {
+            var sql = @"
+                select sum(case when SUBSTRING(GroupEmails,0,CHARINDEX('-',GroupEmails)) = CoCode then 1 else -1 end)
+                from FRM094_R4 
+                WHERE CoCode=@Cocode AND XStatus='Y' and CHARINDEX(EmailID,@EmailID) > 0
+            ";
+            var sqlParams = new {
+                Cocode = formData.APP_EFORM_COMMON.Cocode,
+                EmailID = formData.FRM094.EmailAnnounceCocodeList
+            };
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                var score = -1;
+                if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1) return true; 
+            }
+        }
 
         return false;
     }
