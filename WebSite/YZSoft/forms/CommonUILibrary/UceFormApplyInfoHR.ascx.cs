@@ -12,6 +12,8 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     private const string BindTable = "APP_EFORM_COMMON";
     private readonly BPMService _bpmSrv;
 
+    public string MultipleDeptInfos { get; set; }
+
     public bool ReadOnly { get; set; }
     public string Width { get; set; }
     /// <summary>
@@ -125,6 +127,12 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
                     });
                 }
                 hidApplyDeptName.HiddenExpress = string.Format("javascript('setApplyDeptNO',{0})", ddlApplyDeptNO.XDataBind);
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+                {
+                    var deptnos = deptDic.Select(x => x.Key).ToList();
+                    var userInfos = _tamSrv.GetUserProfiles(ee, userInfo.CoCode, userInfo.UserID).Where(x => deptnos.Contains(x.UserDeptNo));
+                    MultipleDeptInfos = YZJsonHelper.JsonSerializer(userInfos);
+                }
             }
         }
 

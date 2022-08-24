@@ -120,6 +120,13 @@
         }
 
         var hidApplyDate = $('#<%= hidApplyDate.ClientID %> input');
+
+        try {
+            multipleDeptInfos = JSON.parse('<%= MultipleDeptInfos %>');
+        }
+        catch (ex) {
+            multipleDeptInfos = undefined;
+        }
     });
 
     function setHireDate(val) {
@@ -151,10 +158,37 @@
         val = val === undefined ? $ddlApplyDeptNO.val() : val;
 
         $('#<%= hidApplyDeptName.ClientID %> input').val(text);
-        
+
         if (YZSoft.LoginUser.DeptNo === undefined) return true;
         YZSoft.LoginUser.DeptNo = val;
-        debugger;
+
+        if (multipleDeptInfos !== undefined) {
+            var matchInfo = multipleDeptInfos.filter(function (x) { return x.UserDeptNo == val });
+            if (matchInfo.length > 0) {
+                var info = matchInfo[0];
+                info.EstatusName = '';
+                info.DclassName = TOPCO.getDClassNamec(info.Dclass);
+
+                switch (info.Estatus) {
+                    case "1":
+                        info.EstatusName = "正職";
+                        break;
+                    case "2":
+                        info.EstatusName = "約聘";
+                        break;
+                    default:
+                        break;
+                }
+
+                $('#<%= lblTitle.ClientID %> span').html(info.UserDutyScript);
+                $('#<%= lblEStatusName.ClientID %> span').html(info.EstatusName);
+                $('#<%= hidEStatus.ClientID %> input').html(info.Estatus);
+                $('#<%= lblDclass.ClientID %> span').html(info.DclassName);
+                $('#<%= hidDclass.ClientID %> input').html(info.Dclass);
+            }
+        }
+
+        
         <% if (!string.IsNullOrEmpty(OnClientDeptChange)) %>
         <%{%>
         <%= OnClientDeptChange %>(text, val);
