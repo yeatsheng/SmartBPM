@@ -1,0 +1,53 @@
+﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<script runat="server">
+    protected void Page_Load(object sender, EventArgs e)
+    {
+    }
+</script>
+<!DOCTYPE html>
+<html lang="en" xmlns:xform="xmlns:xform">
+<head runat="server">
+    <title>測試表單</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="../../style/eForm/style.css">
+    <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../style/eForm/all.css">
+    <script src="../../scripts/jquery-3.5.1.min.js"></script>
+    <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
+    <script src="../../scripts/eForm/Base.min.js"></script>
+</head>
+<body>
+    <form runat="server">
+        <div class="bpm-form">
+            <HEADER class="header">
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server" FormName="測試表單" ReadOnly="true"></uc3:uceFormHeader>
+            </HEADER>
+            <SECTION class="main-box">
+                <div class="container-fluid">
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"/>
+                    <uc3:uceFormComment ID="uceFormComment" runat="server"/>
+                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"/>
+                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
+                    <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                </div>
+            </SECTION>
+            <FOOTER>
+            </FOOTER>
+            <div>
+            </div>
+        </div>
+        <uc3:loading ID="ucLoading" runat="server" />
+    </form>
+</body>
+</html>
