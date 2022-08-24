@@ -3,5 +3,5 @@
 /// </summary>
 public class Form006Data : BaseFormData
 {
-    public FRM049 FRM006 { get; set; }
+    public FRM006 FRM006 { get; set; }
 }
