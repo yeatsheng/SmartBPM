@@ -14,6 +14,18 @@
 
 <script>
     TOPCO.FnsReady.push(function () {
+        var $firstRow = $('table.SignTraceDefault tr.DataRow').first();
+        if ($firstRow.length > 0 && $firstRow.find('td.SignCell').html().indexOf('電子秘書') == 0) {
+            //批次發單歷程顯示調整
+            $firstRow.remove();
+            if ($('table.SignTraceDefault tr.DataRow').length <= 1) {
+                $('#divSignHistory').remove();
+                $('#<%= h2Status.ClientID %>').remove();
+                $('#<%= ulFlow.ClientID %>').remove();
+                return;
+            }
+        }
+
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
         var $lblStats = $('#<%= lblStats.ClientID %>');
         var $ulFlow = $('#<%= ulFlow.ClientID %>');
