@@ -32,6 +32,44 @@ public class BPMService
     }
 
     /// <summary>
+    /// 是否在同一間公司有身處不同部門
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <param name="options">不同公司別資料</param>
+    /// <returns></returns>
+    public bool HasMultipleDept(string cocode, string empno, out Dictionary<string, string> options)
+    {
+        var dic = new Dictionary<string, string>();
+        try
+        {
+            using (var conn = _bpmClientSrv.GetConnection())
+            {
+                var members = OrgSvr.SearchMember(conn, empno);
+                foreach (Member member in members)
+                {
+                    var ou = member.GetParentOU(conn);
+                    if (Convert.ToString(ou.ExtAttributes["cocode"]) != cocode) continue;
+
+                    var name = ou.Name.Substring(0, ou.Name.IndexOf('('));
+                    var deptno = Convert.ToString(ou.ExtAttributes["deptno"]);
+
+                    if (dic.ContainsKey(deptno)) continue;
+
+                    dic.Add(deptno, name);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("HasMultipleDept: cocode={0},empno={1} ", cocode, empno));
+        }
+
+        options = dic;
+        return dic.Count > 1;
+    }
+
+    /// <summary>
     /// 取得BPM部門資訊
     /// </summary>
     /// <param name="cocode"></param>
@@ -149,9 +187,9 @@ public class BPMService
         {
             var code = string.Format("{0}-00000", cocode);
             var company = OU.TryGetOUFromCode(conn, code);
-            var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);            
+            var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);
             var members = Role.GetMembers(conn, roleFullName);
-            
+
             foreach (Member member in members)
             {
                 if (member.FullName.Contains(company.FullName)) result.Add(member);

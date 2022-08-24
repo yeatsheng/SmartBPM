@@ -23,9 +23,13 @@
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_ApplyInfo_Dept", "申請部門")%>
     </div>
-    <div class="col-4 ContentA AlignC">
+    <div class="col-4 ContentA AlignC" id="divSignleDept" runat="server">
         <aspxform:XLabel ID="lblApplyDeptName" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidApplyDeptNO" runat="server" HiddenInput="true"></aspxform:XTextBox>
+    </div>
+    <div class="col-4 ContentA AlignC" id="divMutipleDept" runat="server" visible="false">
+        <aspxform:XDropDownList ID="ddlApplyDeptNO" runat="server" Width="100px"></aspxform:XDropDownList>
+        <aspxform:XTextBox ID="hidApplyDeptName" runat="server"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_ApplyInfo_ApplyDate", "申請日期")%>
@@ -135,6 +139,27 @@
 
     function setGHireDate(val) {
         if (val.indexOf('/') < 0) $('#uceFormApplyInfoHR_lblGHireDate span').html(val.substring(0, 10).replaceAll('-', '/'));
+        return true;
+    }
+    function setApplyDeptNO(val) {
+
+        var $ddlApplyDeptNO = $('#<%= ddlApplyDeptNO.ClientID %> select');
+
+        if ($ddlApplyDeptNO.length === 0) return true;
+
+        var text = $ddlApplyDeptNO.find('option:selected').text();
+        val = val === undefined ? $ddlApplyDeptNO.val() : val;
+
+        $('#<%= hidApplyDeptName.ClientID %> input').val(text);
+        
+        if (YZSoft.LoginUser.DeptNo === undefined) return true;
+        YZSoft.LoginUser.DeptNo = val;
+        debugger;
+        <% if (!string.IsNullOrEmpty(OnClientDeptChange)) %>
+        <%{%>
+        <%= OnClientDeptChange %>(text, val);
+        <%} %>
+
         return true;
     }
 </script>

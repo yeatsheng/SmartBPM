@@ -34,8 +34,10 @@ TOPCO = {
         TOPCO.triggerClick(index);
         return false;
     },//觸發BPM工具列按鈕
-    gotoInBox: function () {
-        window.parent.location.href = TOPCO.INBOX_URL;
+    gotoInBox: function (type) {
+        type = type === undefined ? 'INBOX' : type;
+        var extentParams = '?Type=' + type;
+        window.parent.location.href = TOPCO.INBOX_URL + extentParams;
     },//回到收件匣
     showLoading: function (isShow) {
         if (isShow == undefined) isShow = true;
