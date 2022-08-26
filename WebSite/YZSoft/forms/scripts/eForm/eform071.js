@@ -58,13 +58,21 @@ function getDate() {
     var nowDayOfWeek = now.getDay(); //今天是本週的第幾天
     var nowDay = now.getDate(); //當前日
     var nowMonth = now.getMonth(); //當前月
-    var nowYear = now.getYear(); //當前年
+    var nowYear = now.getFullYear(); //當前年
     var weekStartDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek);//本週第一天
     var weekEndDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek + 6);//本週最後一天
     var yearStartDate = new Date(now.getFullYear(), 0, 1);//年度第一天
     var days = Math.floor((now - yearStartDate) / (24 * 60 * 60 * 1000));
     var weekNumber = Math.ceil(days / 7);//本週是第幾週
-    $('#lblYear').text(now.getFullYear());
+
+    //當前時間的星期為週五或週六:判斷星期為：五六：抓取下週的週數
+    if (nowDayOfWeek == '5' || nowDayOfWeek == '6') {
+        weekNumber = weekNumber + 1;
+        weekStartDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek + 7);
+        weekEndDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek + 13);
+    }
+
+    $('#lblYear').text(nowYear);
     $('#lblWeekNumber').text(weekNumber);
     $('#lblWeekStartDate').text(formatDate(weekStartDate));
     $('#lblWeekEndDate').text(formatDate(weekEndDate));
@@ -72,9 +80,10 @@ function getDate() {
     $('#lblWeekNumber1').text(weekNumber);
     $('#lblWeekStartDate1').text(formatDate(weekStartDate));
     $('#lblWeekEndDate1').text(formatDate(weekEndDate));
+
     for (var i = 1; i < 8; i++) {
-        $('#lblDate' + i).text(weekStartDate.getDate() + i - 1);
-        $('#lblSbuDate' + i).text(weekStartDate.getDate() + i - 1);
+        $('#lblDate' + i).text(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
+        $('#lblSbuDate' + i).text(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
     }
 }
 function formatDate(date) {
@@ -88,4 +97,9 @@ function formatDate(date) {
         myweekday = "0" + myweekday;
     }
     return (mymonth + "/" + myweekday);
+}
+
+function AddRow() {  
+    var grid = agent.findGridFromTableName('', 'FRM071_D1');
+    grid.appendBlock(1);
 }
