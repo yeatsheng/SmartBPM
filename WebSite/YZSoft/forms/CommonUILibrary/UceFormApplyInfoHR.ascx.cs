@@ -10,6 +10,9 @@ using Topco.Utility.Service.Authentication;
 public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserControl
 {
     private const string BindTable = "APP_EFORM_COMMON";
+    private readonly BPMService _bpmSrv;
+
+    public string MultipleDeptInfos { get; set; }
 
     public bool ReadOnly { get; set; }
     public string Width { get; set; }
@@ -25,8 +28,13 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
     public YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR()
     {
-
+        _bpmSrv = new BPMService();
     }
+
+    /// <summary>
+    /// 部門切換的JS事件
+    /// </summary>
+    public string OnClientDeptChange { get; set; }
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -41,7 +49,9 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         lblApplyEmpNo.XDataBind = lblApplyEmpNo.GetBPMBindingString(BindTable);
         lblFormInstID.XDataBind = lblFormInstID.GetBPMBindingString(BindTable);
         hidApplyDeptNO.XDataBind = hidApplyDeptNO.GetBPMBindingString(BindTable);
+        ddlApplyDeptNO.XDataBind = ddlApplyDeptNO.GetBPMBindingString(BindTable);
         lblApplyDeptName.XDataBind = lblApplyDeptName.GetBPMBindingString(BindTable);
+        hidApplyDeptName.XDataBind = hidApplyDeptName.GetBPMBindingString(BindTable);
         hidApplyDate.XDataBind = hidApplyDate.GetBPMBindingString(BindTable);
         hidHireDate.XDataBind = hidHireDate.GetBPMBindingString(BindTable);
         lblTitle.XDataBind = lblTitle.GetBPMBindingString(BindTable);
@@ -82,7 +92,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             hidApplyEmpNo.Text = userInfo.UserID;
             hidApplyDate.Text = applyDate.ToString();
             hidApplyDeptNO.Text = userInfo.UserDeptNo;
-            lblApplyDeptName.Text = userInfo.UserDeptName;
+            lblApplyDeptName.Text = hidApplyDeptName.Text = userInfo.UserDeptName;
             lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
             hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
             lblTitle.Text = userInfo.UserDutyScript;
@@ -99,6 +109,31 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             hidSUserName.Text = userInfo.UserName;
             hidXUser.Text = userInfo.UserID;
             hidXUserName.Text = userInfo.UserName;
+
+            lbPriority.Visible = false;
+
+            var deptDic = new Dictionary<string, string>();
+            if (_bpmSrv.HasMultipleDept(userInfo.CoCode, userInfo.UserID, out deptDic))
+            {
+                divSignleDept.Visible = false;
+                divMutipleDept.Visible = true;
+                foreach (var item in deptDic)
+                {
+                    ddlApplyDeptNO.Items.Add(new ListItem
+                    {
+                        Text = item.Value,
+                        Value = item.Key,
+                        Selected = item.Key == userInfo.UserDeptNo
+                    });
+                }
+                hidApplyDeptName.HiddenExpress = string.Format("javascript('setApplyDeptNO',{0})", ddlApplyDeptNO.XDataBind);
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+                {
+                    var deptnos = deptDic.Select(x => x.Key).ToList();
+                    var userInfos = _tamSrv.GetUserProfiles(ee, userInfo.CoCode, userInfo.UserID).Where(x => deptnos.Contains(x.UserDeptNo));
+                    MultipleDeptInfos = YZJsonHelper.JsonSerializer(userInfos);
+                }
+            }
         }
 
         switch (DisplayStyle)

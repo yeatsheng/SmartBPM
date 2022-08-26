@@ -14,8 +14,8 @@
         msg += (validateMsg['ddlAnnounceRangeClassValue'] + '\n');
         result = false;
     }
-
-    if (!$('#divRoutineAnnounceDeptno').is(':hidden') && frm094['RoutineAnnounceDeptno'] == '') {
+ 
+    if (!$('#atcRoutineAnnounceDeptno').is(':hidden') && frm094['RoutineAnnounceDeptno'] == '') {
         msg += (validateMsg['atcRoutineAnnounceDeptno'] + '\n');
         result = false;
     }
