@@ -188,7 +188,7 @@ public class FRM049Service
             _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Chairman"),
             _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "GroupChairman"),
         };
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.OutCocode, bpChainId, formData.FRM049.ChangeEmpno);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.OutCocode, bpChainId,string.Empty, formData.FRM049.ChangeEmpno);
         if (string.IsNullOrEmpty(nextUsers))
         {
             return string.Empty;
@@ -220,7 +220,7 @@ public class FRM049Service
             _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
             _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"),
         };
-        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" + _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId, formData.FRM049.NewLeaderEmpno);
+        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" + _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId,string.Empty, formData.FRM049.NewLeaderEmpno);
         if (string.IsNullOrEmpty(nextUsers))
         {
             return string.Empty;
