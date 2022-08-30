@@ -1,7 +1,5 @@
 ﻿$(document).ready(function () {
-    if ($('#hidIsTemp').val() == 'N') {
-        getDate();
-    }
+    getDate();
 
     TOPCO.FnBeforeDraft = function (data) {
         return applyDoTransaction(data);
@@ -69,6 +67,22 @@ function setValue() {
     TOPCO.setFormValue('FRM071', 'Date6', $('#hidDate6').val());
     TOPCO.setFormValue('FRM071', 'Date7', $('#hidDate7').val());
 
+    TOPCO.setFormValue('FRM071', 'Date1_M_Desc', $('#txtDate1_M_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date1_A_Desc', $('#txtDate1_A_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date2_M_Desc', $('#txtDate2_M_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date2_A_Desc', $('#txtDate2_A_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date3_M_Desc', $('#txtDate3_M_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date3_A_Desc', $('#txtDate3_A_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date4_M_Desc', $('#txtDate4_M_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date4_A_Desc', $('#txtDate4_A_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date5_M_Desc', $('#txtDate5_M_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date5_A_Desc', $('#txtDate5_A_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date6_M_Desc', $('#txtDate6_M_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date6_A_Desc', $('#txtDate6_A_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date7_M_Desc', $('#txtDate7_M_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Date7_A_Desc', $('#txtDate7_A_Desc textarea').val());
+    TOPCO.setFormValue('FRM071', 'Important', $('#txtImportant textarea').val());
+
 
     TOPCO.setFormValue('FRM071', 'ReviewJob', $('#txtReviewJob textarea').val());
     TOPCO.setFormValue('FRM071', 'NextWeekJob', $('#txtNextWeekJob textarea').val());
@@ -84,7 +98,6 @@ function setD1Value() {
     var thur = everyDataRow['Thur'];
     var fri = everyDataRow['Fri'];
     var sat = everyDataRow['Sat'];
-    var total = everyDataRow['Total'];
 
     var grid = agent.findGridFromTableName('', 'FRM071_D1');
     var index = grid.Blocks.length - 1;
@@ -101,7 +114,6 @@ function setD1Value() {
     grid.Blocks[index].Eles[7].setValue(thur);
     grid.Blocks[index].Eles[8].setValue(fri);
     grid.Blocks[index].Eles[9].setValue(sat);
-    grid.Blocks[index].Eles[10].setValue(total);
 }
 
 function getDate() {
@@ -123,22 +135,28 @@ function getDate() {
         weekEndDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek + 13);
     }
 
-    $('#lblYear').text(nowYear);
-    $('#lblWeekNumber').text(weekNumber);
-    $('#lblWeekStartDate').text(formatDate(weekStartDate));
-    $('#lblWeekEndDate').text(formatDate(weekEndDate));
-    $('#lblYear1').text(now.getFullYear());
-    $('#lblWeekNumber1').text(weekNumber);
-    $('#lblWeekStartDate1').text(formatDate(weekStartDate));
-    $('#lblWeekEndDate1').text(formatDate(weekEndDate));
+    if ($('#hidIsTemp').val() == 'N') {
+        $('#lblYear').text(nowYear);
+        $('#lblWeekNumber').text(weekNumber);
+        $('#lblWeekStartDate').text(formatDate(weekStartDate));
+        $('#lblWeekEndDate').text(formatDate(weekEndDate));
+        $('#lblYear1').text(now.getFullYear());
+        $('#lblWeekNumber1').text(weekNumber);
+        $('#lblWeekStartDate1').text(formatDate(weekStartDate));
+        $('#lblWeekEndDate1').text(formatDate(weekEndDate));
+    }
+    
     $('#hidYear').val(nowYear);
     $('#hidWeekNumber').val(weekNumber);
     $('#hidWeekStartDate').val(formatDate(weekStartDate));
     $('#hidWeekEndDate').val(formatDate(weekEndDate));
 
     for (var i = 1; i < 8; i++) {
-        $('#lblDate' + i).text(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
-        $('#lblSbuDate' + i).text(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
+        if ($('#hidIsTemp').val() == 'N') {
+            $('#lblDate' + i).text(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
+            $('#lblSbuDate' + i).text(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
+        }
+
         $('#hidDate' + i).val(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
     }
 }
@@ -159,4 +177,12 @@ function AddRow(e, row, val) {
     var grid = agent.findGridFromTableName('', 'FRM071_D1');
     grid.appendBlock(1);
     everyDataRow = row;
+}
+
+function sum(type) {
+    var sum = parseFloat(type);
+    for (var i = 1; i < type.length; i++) {
+        sum += type[i];
+    }
+    return sum;
 }

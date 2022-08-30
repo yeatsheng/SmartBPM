@@ -13,7 +13,7 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        divSbu.Visible = false;
+        //divSbu.Visible = false;
         var masterTable = "FRM071";
         var d1Table = "FRM071_D1";
         var srv = new FRM071Service(_dbSrv);
@@ -50,15 +50,15 @@
         }
 
         //一般人內容欄位
-        txtJobTopic.XDataBind = txtJobTopic.GetBPMBindingString(d1Table);
-        txtJobScript.XDataBind = txtJobScript.GetBPMBindingString(d1Table);
-        txtSun.XDataBind = txtSun.GetBPMBindingString(d1Table);
-        txtMon.XDataBind = txtMon.GetBPMBindingString(d1Table);
-        txtTues.XDataBind = txtTues.GetBPMBindingString(d1Table);
-        txtWed.XDataBind = txtWed.GetBPMBindingString(d1Table);
-        txtThur.XDataBind = txtThur.GetBPMBindingString(d1Table);
-        txtFri.XDataBind = txtFri.GetBPMBindingString(d1Table);
-        txtSat.XDataBind = txtSat.GetBPMBindingString(d1Table);
+        //txtJobTopic.XDataBind = txtJobTopic.GetBPMBindingString(d1Table);
+        //txtJobScript.XDataBind = txtJobScript.GetBPMBindingString(d1Table);
+        //txtSun.XDataBind = txtSun.GetBPMBindingString(d1Table);
+        //txtMon.XDataBind = txtMon.GetBPMBindingString(d1Table);
+        //txtTues.XDataBind = txtTues.GetBPMBindingString(d1Table);
+        //txtWed.XDataBind = txtWed.GetBPMBindingString(d1Table);
+        //txtThur.XDataBind = txtThur.GetBPMBindingString(d1Table);
+        //txtFri.XDataBind = txtFri.GetBPMBindingString(d1Table);
+        //txtSat.XDataBind = txtSat.GetBPMBindingString(d1Table);
 
         //業務內容欄位       
         txtDate1_M_Desc.XDataBind = txtDate1_M_Desc.GetBPMBindingString(masterTable);
@@ -177,42 +177,7 @@
                             <div class="col-1 Title bg-gray">
                                 時數
                             </div>
-                        </div>
-                        <%--<div class="row TBborder border-top-0">
-                            <div class="col-1 Title">
-                                <aspxform:XButton OnClientClick="AddRow()" Text="新增" runat="server" CssClass="w-100" />
-                            </div>
-                            <div class="col-1 Title">
-                                <aspxform:XTextBox ID="XTextBox2" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-2 Title">
-                                <aspxform:XTextBox ID="XTextBox3" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-1 Title">
-                                <aspxform:XTextBox ID="XTextBox4" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-1 Title">
-                                <aspxform:XTextBox ID="XTextBox5" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-1 Title">
-                                <aspxform:XTextBox ID="XTextBox6" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-1 Title">
-                                <aspxform:XTextBox ID="XTextBox7" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-1 Title">
-                                <aspxform:XTextBox ID="XTextBox8" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-1 Title">
-                                <aspxform:XTextBox ID="XTextBox9" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-1 Title">
-                                <aspxform:XTextBox ID="XTextBox10" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                            <div class="col-1 Title">
-                                <aspxform:XTextBox ID="XTextBox11" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                        </div>--%>
+                        </div>                       
                         <table class="mt-2" xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM071_D1" dynamicarea="0,1">
                             <tbody>
                                 <tr style="height:50px;">
@@ -246,11 +211,41 @@
                                     <td style="width: 8.3%;">
                                         <aspxform:XTextBox ID="txtSat" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Sat"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
-                                        <aspxform:XTextBox ID="txtTotal" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Total"></aspxform:XTextBox>
+                                    <td style="width: 8.3%;" class="table-danger">
+                                        <aspxform:XTextBox ID="txtTotal" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Total" 
+                                            Express="BPMFORMDBConnString:FRM071_D1.Sun+BPMFORMDBConnString:FRM071_D1.Mon+BPMFORMDBConnString:FRM071_D1.Tues+BPMFORMDBConnString:FRM071_D1.Wed+BPMFORMDBConnString:FRM071_D1.Thur+BPMFORMDBConnString:FRM071_D1.Fri+BPMFORMDBConnString:FRM071_D1.Sat"></aspxform:XTextBox>
                                     </td>
                                 </tr>
                             </tbody>
+                            <tfoot>
+                                <tr class="table-warning">
+                                    <td colspan="3">合計時數</td>
+                                    <td style="width: 8.3%;">
+                                        <aspxform:XTextBox ID="txtSumSun" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sun)"></aspxform:XTextBox>
+                                    </td>
+                                    <td style="width: 8.3%;">
+                                        <aspxform:XTextBox ID="txtSumMon" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Mon)"></aspxform:XTextBox>
+                                    </td>
+                                    <td style="width: 8.3%;">
+                                        <aspxform:XTextBox ID="txtSumTues" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Tues)"></aspxform:XTextBox>
+                                    </td>
+                                    <td style="width: 8.3%;">
+                                        <aspxform:XTextBox ID="txtSumWed" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Wed)"></aspxform:XTextBox>
+                                    </td>
+                                    <td style="width: 8.3%;">
+                                        <aspxform:XTextBox ID="txtSumThur" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Thur)"></aspxform:XTextBox>
+                                    </td>
+                                    <td style="width: 8.3%;">
+                                        <aspxform:XTextBox ID="txtSumFri" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Fri)"></aspxform:XTextBox>
+                                    </td>
+                                    <td style="width: 8.3%;">
+                                        <aspxform:XTextBox ID="txtSumSat" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sat)"></aspxform:XTextBox>
+                                    </td>
+                                    <td style="width: 8.3%;">
+                                        <aspxform:XTextBox ID="txtSumTotal" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Total)"></aspxform:XTextBox>
+                                    </td>
+                                </tr>
+                            </tfoot>
                         </table>
                     </div>
                     <div id="divSbu" runat="server">
