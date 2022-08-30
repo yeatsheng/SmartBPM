@@ -1,5 +1,9 @@
 ﻿$(document).ready(function () {
     getDate();
+    TOPCO.FnBeforeDraft = function (data) {
+        debugger;
+        return applyDoTransaction(data);
+    }
     TOPCO.FnBeforeSubmit = function (data) {
         return applyDoTransaction(data);
     }
@@ -11,7 +15,7 @@ function applyDoTransaction(data) {
 
     TOPCO.tempData = data;
 
-    if (!validation(data)) return false;
+    /*if (!validation(data)) return false;*/
 
     TOPCO.showLoading();
     $.ajax({
@@ -25,8 +29,9 @@ function applyDoTransaction(data) {
                 var data = JSON.parse(result);
 
                 //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM006', 'DestinationUserA', data.DestinationUserA);
+                TOPCO.setFormValue('FRM071', 'DestinationUserA', data.DestinationUserA);
                 setValue();
+                setD1Value();
             } catch (e) {
                 return false;
             }
@@ -50,7 +55,51 @@ function validation(data) {
     return msg == '';
 }
 function setValue() {
+    TOPCO.setFormValue('FRM071', 'Year', $('#lblYear1').text().trim());
+    TOPCO.setFormValue('FRM071', 'WeekNumber', $('#lblWeekNumber1').text().trim());
+    TOPCO.setFormValue('FRM071', 'WeekStartDate', $('#lblWeekStartDate1').text().trim());
+    TOPCO.setFormValue('FRM071', 'WeekEndDate', $('#lblWeekEndDate1').text().trim());
+    TOPCO.setFormValue('FRM071', 'Date1', $('#lblSbuDate1').text().trim());
+    TOPCO.setFormValue('FRM071', 'Date2', $('#lblSbuDate2').text().trim());
+    TOPCO.setFormValue('FRM071', 'Date3', $('#lblSbuDate3').text().trim());
+    TOPCO.setFormValue('FRM071', 'Date4', $('#lblSbuDate4').text().trim());
+    TOPCO.setFormValue('FRM071', 'Date5', $('#lblSbuDate5').text().trim());
+    TOPCO.setFormValue('FRM071', 'Date6', $('#lblSbuDate6').text().trim());
+    TOPCO.setFormValue('FRM071', 'Date7', $('#lblSbuDate7').text().trim());
 
+
+    TOPCO.setFormValue('FRM071', 'ReviewJob', $('#txtReviewJob textarea').val());
+    TOPCO.setFormValue('FRM071', 'NextWeekJob', $('#txtNextWeekJob textarea').val());
+}
+function setD1Value() {
+    if (everyDataRow === undefined) return;
+    var jobtopic = everyDataRow['JobTopic'];
+    var jobscript = everyDataRow['JobScript'];
+    var sun = everyDataRow['Sun'];
+    var mon = everyDataRow['Mon'];
+    var tues = everyDataRow['Tues'];
+    var wed = everyDataRow['Wed'];
+    var thur = everyDataRow['Thur'];
+    var fri = everyDataRow['Fri'];
+    var sat = everyDataRow['Sat'];
+    var total = everyDataRow['Total'];
+
+    var grid = agent.findGridFromTableName('', 'FRM071_D1');
+    var index = grid.Blocks.length - 1;
+
+    grid.appendBlock(0);
+    index++;
+
+    grid.Blocks[index].Eles[1].setValue(cocode); jobtopic
+    grid.Blocks[index].Eles[2].setValue(jobscript);
+    grid.Blocks[index].Eles[3].setValue(sun);
+    grid.Blocks[index].Eles[4].setValue(mon);
+    grid.Blocks[index].Eles[5].setValue(tues);
+    grid.Blocks[index].Eles[6].setValue(wed);
+    grid.Blocks[index].Eles[7].setValue(thur);
+    grid.Blocks[index].Eles[8].setValue(fri);
+    grid.Blocks[index].Eles[9].setValue(sat);
+    grid.Blocks[index].Eles[10].setValue(total);
 }
 
 function getDate() {
@@ -99,7 +148,8 @@ function formatDate(date) {
     return (mymonth + "/" + myweekday);
 }
 
-function AddRow() {  
+function AddRow(e, row, val) {
     var grid = agent.findGridFromTableName('', 'FRM071_D1');
     grid.appendBlock(1);
+    everyDataRow = row;
 }
