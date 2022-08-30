@@ -1,7 +1,9 @@
 ﻿$(document).ready(function () {
-    getDate();
+    if ($('#hidIsTemp').val() == 'N') {
+        getDate();
+    }
+
     TOPCO.FnBeforeDraft = function (data) {
-        debugger;
         return applyDoTransaction(data);
     }
     TOPCO.FnBeforeSubmit = function (data) {
@@ -55,17 +57,17 @@ function validation(data) {
     return msg == '';
 }
 function setValue() {
-    TOPCO.setFormValue('FRM071', 'Year', $('#lblYear1').text().trim());
-    TOPCO.setFormValue('FRM071', 'WeekNumber', $('#lblWeekNumber1').text().trim());
-    TOPCO.setFormValue('FRM071', 'WeekStartDate', $('#lblWeekStartDate1').text().trim());
-    TOPCO.setFormValue('FRM071', 'WeekEndDate', $('#lblWeekEndDate1').text().trim());
-    TOPCO.setFormValue('FRM071', 'Date1', $('#lblSbuDate1').text().trim());
-    TOPCO.setFormValue('FRM071', 'Date2', $('#lblSbuDate2').text().trim());
-    TOPCO.setFormValue('FRM071', 'Date3', $('#lblSbuDate3').text().trim());
-    TOPCO.setFormValue('FRM071', 'Date4', $('#lblSbuDate4').text().trim());
-    TOPCO.setFormValue('FRM071', 'Date5', $('#lblSbuDate5').text().trim());
-    TOPCO.setFormValue('FRM071', 'Date6', $('#lblSbuDate6').text().trim());
-    TOPCO.setFormValue('FRM071', 'Date7', $('#lblSbuDate7').text().trim());
+    TOPCO.setFormValue('FRM071', 'Year', $('#hidYear').val());
+    TOPCO.setFormValue('FRM071', 'WeekNumber', $('#hidWeekNumber').val());
+    TOPCO.setFormValue('FRM071', 'WeekStartDate', $('#hidWeekStartDate').val());
+    TOPCO.setFormValue('FRM071', 'WeekEndDate', $('#hidWeekEndDate').val());
+    TOPCO.setFormValue('FRM071', 'Date1', $('#hidDate1').val());
+    TOPCO.setFormValue('FRM071', 'Date2', $('#hidDate2').val());
+    TOPCO.setFormValue('FRM071', 'Date3', $('#hidDate3').val());
+    TOPCO.setFormValue('FRM071', 'Date4', $('#hidDate4').val());
+    TOPCO.setFormValue('FRM071', 'Date5', $('#hidDate5').val());
+    TOPCO.setFormValue('FRM071', 'Date6', $('#hidDate6').val());
+    TOPCO.setFormValue('FRM071', 'Date7', $('#hidDate7').val());
 
 
     TOPCO.setFormValue('FRM071', 'ReviewJob', $('#txtReviewJob textarea').val());
@@ -90,7 +92,7 @@ function setD1Value() {
     grid.appendBlock(0);
     index++;
 
-    grid.Blocks[index].Eles[1].setValue(cocode); jobtopic
+    grid.Blocks[index].Eles[1].setValue(jobtopic);
     grid.Blocks[index].Eles[2].setValue(jobscript);
     grid.Blocks[index].Eles[3].setValue(sun);
     grid.Blocks[index].Eles[4].setValue(mon);
@@ -129,10 +131,15 @@ function getDate() {
     $('#lblWeekNumber1').text(weekNumber);
     $('#lblWeekStartDate1').text(formatDate(weekStartDate));
     $('#lblWeekEndDate1').text(formatDate(weekEndDate));
+    $('#hidYear').val(nowYear);
+    $('#hidWeekNumber').val(weekNumber);
+    $('#hidWeekStartDate').val(formatDate(weekStartDate));
+    $('#hidWeekEndDate').val(formatDate(weekEndDate));
 
     for (var i = 1; i < 8; i++) {
         $('#lblDate' + i).text(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
         $('#lblSbuDate' + i).text(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
+        $('#hidDate' + i).val(formatDate(new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() - weekStartDate.getDay() + i - 1)));
     }
 }
 function formatDate(date) {

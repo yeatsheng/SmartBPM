@@ -6,6 +6,7 @@
 	    public string Year { get; set; }
 	    public string WeekNumber { get; set; }
 	    public string WeekStartDate { get; set; }
+	    public string WeekEndDate { get; set; }
 	    public string Date1 { get; set; }
 	    public string Date2 { get; set; }
 	    public string Date3 { get; set; }

@@ -19,18 +19,35 @@
         var srv = new FRM071Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform071_FormName", "週行程表/週計畫表");
 
-        //一般人標題欄位
-        lblYear.XDataBind = lblYear.GetBPMBindingString(masterTable);
-        lblWeekNumber.XDataBind = lblWeekNumber.GetBPMBindingString(masterTable);
-        lblWeekStartDate.XDataBind = lblWeekStartDate.GetBPMBindingString(masterTable);
-        lblWeekEndDate.XDataBind = lblWeekEndDate.GetBPMBindingString(masterTable);
-        lblDate1.XDataBind = lblDate1.GetBPMBindingString(masterTable);
-        lblDate2.XDataBind = lblDate2.GetBPMBindingString(masterTable);
-        lblDate3.XDataBind = lblDate3.GetBPMBindingString(masterTable);
-        lblDate4.XDataBind = lblDate4.GetBPMBindingString(masterTable);
-        lblDate5.XDataBind = lblDate5.GetBPMBindingString(masterTable);
-        lblDate6.XDataBind = lblDate6.GetBPMBindingString(masterTable);
-        lblDate7.XDataBind = lblDate7.GetBPMBindingString(masterTable);
+        if (Request["did"] != null)
+        {
+            hidIsTemp.Value = "Y";
+            //一般人標題欄位
+            lblYear.XDataBind = lblYear.GetBPMBindingString(masterTable);
+            lblWeekNumber.XDataBind = lblWeekNumber.GetBPMBindingString(masterTable);
+            lblWeekStartDate.XDataBind = lblWeekStartDate.GetBPMBindingString(masterTable);
+            lblWeekEndDate.XDataBind = lblWeekEndDate.GetBPMBindingString(masterTable);
+            lblDate1.XDataBind = lblDate1.GetBPMBindingString(masterTable);
+            lblDate2.XDataBind = lblDate2.GetBPMBindingString(masterTable);
+            lblDate3.XDataBind = lblDate3.GetBPMBindingString(masterTable);
+            lblDate4.XDataBind = lblDate4.GetBPMBindingString(masterTable);
+            lblDate5.XDataBind = lblDate5.GetBPMBindingString(masterTable);
+            lblDate6.XDataBind = lblDate6.GetBPMBindingString(masterTable);
+            lblDate7.XDataBind = lblDate7.GetBPMBindingString(masterTable);
+
+            //業務標題欄位   
+            lblYear1.XDataBind = lblYear.GetBPMBindingString(masterTable);
+            lblWeekNumber1.XDataBind = lblWeekNumber.GetBPMBindingString(masterTable);
+            lblWeekStartDate1.XDataBind = lblWeekStartDate.GetBPMBindingString(masterTable);
+            lblWeekEndDate1.XDataBind = lblWeekEndDate.GetBPMBindingString(masterTable);
+            lblSbuDate1.XDataBind = lblDate1.GetBPMBindingString(masterTable);
+            lblSbuDate2.XDataBind = lblDate2.GetBPMBindingString(masterTable);
+            lblSbuDate3.XDataBind = lblDate3.GetBPMBindingString(masterTable);
+            lblSbuDate4.XDataBind = lblDate4.GetBPMBindingString(masterTable);
+            lblSbuDate5.XDataBind = lblDate5.GetBPMBindingString(masterTable);
+            lblSbuDate6.XDataBind = lblDate6.GetBPMBindingString(masterTable);
+            lblSbuDate7.XDataBind = lblDate7.GetBPMBindingString(masterTable);
+        }
 
         //一般人內容欄位
         txtJobTopic.XDataBind = txtJobTopic.GetBPMBindingString(d1Table);
@@ -43,18 +60,7 @@
         txtFri.XDataBind = txtFri.GetBPMBindingString(d1Table);
         txtSat.XDataBind = txtSat.GetBPMBindingString(d1Table);
 
-        //業務欄位
-        lblYear1.XDataBind = lblYear.GetBPMBindingString(masterTable);
-        lblWeekNumber1.XDataBind = lblWeekNumber.GetBPMBindingString(masterTable);
-        lblWeekStartDate1.XDataBind = lblWeekStartDate.GetBPMBindingString(masterTable);
-        lblWeekEndDate1.XDataBind = lblWeekEndDate.GetBPMBindingString(masterTable);
-        lblSbuDate1.XDataBind = lblDate1.GetBPMBindingString(masterTable);
-        lblSbuDate2.XDataBind = lblDate2.GetBPMBindingString(masterTable);
-        lblSbuDate3.XDataBind = lblDate3.GetBPMBindingString(masterTable);
-        lblSbuDate4.XDataBind = lblDate4.GetBPMBindingString(masterTable);
-        lblSbuDate5.XDataBind = lblDate5.GetBPMBindingString(masterTable);
-        lblSbuDate6.XDataBind = lblDate6.GetBPMBindingString(masterTable);
-        lblSbuDate7.XDataBind = lblDate7.GetBPMBindingString(masterTable);
+        //業務內容欄位       
         txtDate1_M_Desc.XDataBind = txtDate1_M_Desc.GetBPMBindingString(masterTable);
         txtDate1_A_Desc.XDataBind = txtDate1_A_Desc.GetBPMBindingString(masterTable);
         txtDate2_M_Desc.XDataBind = txtDate2_M_Desc.GetBPMBindingString(masterTable);
@@ -71,6 +77,7 @@
         txtDate7_A_Desc.XDataBind = txtDate7_A_Desc.GetBPMBindingString(masterTable);
         txtImportant.XDataBind = txtImportant.GetBPMBindingString(masterTable);
 
+        //共有欄位
         txtReviewJob.XDataBind = txtReviewJob.GetBPMBindingString(masterTable);
         txtNextWeekJob.XDataBind = txtNextWeekJob.GetBPMBindingString(masterTable);
     }
@@ -388,6 +395,18 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidIsTemp" value="N" runat="server" />
+                <input type="hidden" id="hidYear" />
+                <input type="hidden" id="hidWeekNumber" />
+                <input type="hidden" id="hidWeekStartDate" />
+                <input type="hidden" id="hidWeekEndDate" />
+                <input type="hidden" id="hidDate1" />
+                <input type="hidden" id="hidDate2" />
+                <input type="hidden" id="hidDate3" />
+                <input type="hidden" id="hidDate4" />
+                <input type="hidden" id="hidDate5" />
+                <input type="hidden" id="hidDate6" />
+                <input type="hidden" id="hidDate7" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
