@@ -244,7 +244,7 @@ function doTransaction(data) {
 
     if (!validation(data)) return false;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', JSON.stringify(data['FormData']));
+    var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
         return false;
