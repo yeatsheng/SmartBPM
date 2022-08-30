@@ -209,11 +209,23 @@ $(document).ready(function () {
 
             TOPCO.clearCosignUsers();
             users.pop();
+
+            var $macCoSign = $('#ucSelectCoSign_macCoSign');
+            var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
+            var cosigns = '';
             for (var i = 0; i < users.length; i++) {
                 var user = users[i];
-                users[i] = user.substring(user.indexOf('(') + 1, user.length - 1);
+                var name = user.substring(user.indexOf('"') + 1, user.lastIndexOf('"'));
+                var empno = user.substring(user.indexOf('(') + 1, user.length - 1);
+
+                grid.appendBlock(0);
+                grid.Blocks[i].Eles[1].setValue(empno);
+                grid.Blocks[i].Eles[2].setValue(name);
+               
+                cosigns += user + ';';
             }
-            TOPCO.appendCosignUsers(users.join(','));
+
+            $macCoSign.val(cosigns);
         }
 
         return true;
