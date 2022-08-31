@@ -13,7 +13,7 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        //divSbu.Visible = false;
+        divSbu.Visible = false;
         var masterTable = "FRM071";
         var d1Table = "FRM071_D1";
         var srv = new FRM071Service(_dbSrv);
@@ -106,147 +106,106 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <div id="divNormal" runat="server">
-                        <aspxform:XButton OnClientClick="AddRow()" runat="server" Text="新增" CssClass="mt-4" />
-                        <div class="row TBborder mt-4">
-                            <div class="col-4 Title bg-gray">
-                                <aspxform:XLabel ID="lblYear" runat="server"></aspxform:XLabel>
-                                年 第
-                                <aspxform:XLabel ID="lblWeekNumber" runat="server"></aspxform:XLabel>
-                                週 (
-                                <aspxform:XLabel ID="lblWeekStartDate" runat="server"></aspxform:XLabel>
-                                ~
-                                <aspxform:XLabel ID="lblWeekEndDate" runat="server"></aspxform:XLabel>
-                                )
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                <aspxform:XLabel ID="lblDate1" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                <aspxform:XLabel ID="lblDate2" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                <aspxform:XLabel ID="lblDate3" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                <aspxform:XLabel ID="lblDate4" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                <aspxform:XLabel ID="lblDate5" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                <aspxform:XLabel ID="lblDate6" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                <aspxform:XLabel ID="lblDate7" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                累計
+                        <div class="row mt-4">
+                            <div class="col-12 text-start mb-2">
+                                <button class="btn btn-secondary text-start" type="button" onclick="AddRow()">新增</button>
                             </div>
                         </div>
-                        <div class="row TBborder border-top-0">
-                            <div class="col-1 Title bg-gray">
-                                項次
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                主題
-                            </div>
-                            <div class="col-2 Title bg-gray">
-                                內容說明
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                (日)
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                (一)
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                (二)
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                (三)
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                (四)
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                (五)
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                (六)
-                            </div>
-                            <div class="col-1 Title bg-gray">
-                                時數
-                            </div>
-                        </div>                       
-                        <table class="mt-2" xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM071_D1" dynamicarea="0,1">
+                        <table class="table" id="tableD1" runat="server" xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM071_D1" dynamicarea="2,1">
+                            <thead>
+                                <tr class="bg-gray">
+                                    <th scope="col" colspan="11">
+                                        <aspxform:XLabel ID="lblYear" runat="server"></aspxform:XLabel>
+                                        年 第
+                                <aspxform:XLabel ID="lblWeekNumber" runat="server"></aspxform:XLabel>
+                                        週 (
+                                <aspxform:XLabel ID="lblWeekStartDate" runat="server"></aspxform:XLabel>
+                                        ~
+                                <aspxform:XLabel ID="lblWeekEndDate" runat="server"></aspxform:XLabel>
+                                        )</th>                                   
+                                </tr>
+                                <tr class="bg-gray">
+                                    <th scope="col">項次</th>
+                                    <th scope="col">主題</th>
+                                    <th scope="col">內容說明</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate1" runat="server"></aspxform:XLabel>(日)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate2" runat="server"></aspxform:XLabel>(一)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate3" runat="server"></aspxform:XLabel>(二)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate4" runat="server"></aspxform:XLabel>(三)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate5" runat="server"></aspxform:XLabel>(四)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate6" runat="server"></aspxform:XLabel>(五)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate7" runat="server"></aspxform:XLabel>(六)</th>
+                                    <th scope="col" style="width:5%;">累計時數</th>
+                                </tr>
+                            </thead>
                             <tbody>
-                                <tr style="height:50px;">
+                                <tr>
                                     <td>
                                         <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtJobTopic" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.JobTopic"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtJobTopic" MaxLength="50" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.JobTopic"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtJobScript" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.JobScript"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtJobScript" MaxLength="200" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.JobScript"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
-                                        <aspxform:XTextBox ID="txtSun" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Sun"></aspxform:XTextBox>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtSun" MaxLength="5" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Sun"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
-                                        <aspxform:XTextBox ID="txtMon" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Mon"></aspxform:XTextBox>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtMon" MaxLength="5" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Mon"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
-                                        <aspxform:XTextBox ID="txtTues" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Tues"></aspxform:XTextBox>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtTues" MaxLength="5" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Tues"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
-                                        <aspxform:XTextBox ID="txtWed" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Wed"></aspxform:XTextBox>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtWed" MaxLength="5" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Wed"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
-                                        <aspxform:XTextBox ID="txtThur" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Thur"></aspxform:XTextBox>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtThur" MaxLength="5" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Thur"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
-                                        <aspxform:XTextBox ID="txtFri" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Fri"></aspxform:XTextBox>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtFri" MaxLength="5" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Fri"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
-                                        <aspxform:XTextBox ID="txtSat" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Sat"></aspxform:XTextBox>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtSat" MaxLength="5" runat="server" CssClass="w-75" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Sat"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;" class="table-danger">
+                                    <td class="table-danger">
                                         <aspxform:XTextBox ID="txtTotal" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Total" 
-                                            Express="BPMFORMDBConnString:FRM071_D1.Sun+BPMFORMDBConnString:FRM071_D1.Mon+BPMFORMDBConnString:FRM071_D1.Tues+BPMFORMDBConnString:FRM071_D1.Wed+BPMFORMDBConnString:FRM071_D1.Thur+BPMFORMDBConnString:FRM071_D1.Fri+BPMFORMDBConnString:FRM071_D1.Sat"></aspxform:XTextBox>
+                                            Express="javascript('everysum',BPMFORMDBConnString:FRM071_D1.Sun,BPMFORMDBConnString:FRM071_D1.Mon,BPMFORMDBConnString:FRM071_D1.Tues,BPMFORMDBConnString:FRM071_D1.Wed,BPMFORMDBConnString:FRM071_D1.Thur,BPMFORMDBConnString:FRM071_D1.Fri,BPMFORMDBConnString:FRM071_D1.Sat)"></aspxform:XTextBox>
                                     </td>
                                 </tr>
                             </tbody>
                             <tfoot>
                                 <tr class="table-warning">
                                     <td colspan="3">合計時數</td>
-                                    <td style="width: 8.3%;">
+                                    <td>
                                         <aspxform:XTextBox ID="txtSumSun" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sun)"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
+                                    <td>
                                         <aspxform:XTextBox ID="txtSumMon" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Mon)"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
+                                    <td>
                                         <aspxform:XTextBox ID="txtSumTues" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Tues)"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
+                                    <td>
                                         <aspxform:XTextBox ID="txtSumWed" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Wed)"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
+                                    <td>
                                         <aspxform:XTextBox ID="txtSumThur" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Thur)"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
+                                    <td>
                                         <aspxform:XTextBox ID="txtSumFri" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Fri)"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
+                                    <td>
                                         <aspxform:XTextBox ID="txtSumSat" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sat)"></aspxform:XTextBox>
                                     </td>
-                                    <td style="width: 8.3%;">
+                                    <td>
                                         <aspxform:XTextBox ID="txtSumTotal" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Total)"></aspxform:XTextBox>
                                     </td>
                                 </tr>
                             </tfoot>
-                        </table>
+                        </table>                        
                     </div>
                     <div id="divSbu" runat="server">
                         <div class="row TBborder mt-4">
@@ -265,90 +224,88 @@
                             <div class="col-2 Title bg-gray">
                                 日期
                             </div>
-                            <div class="col-10 Title bg-gray">
-                                <div class="row w-100">
-                                    <div class="col">
-                                        <aspxform:XLabel ID="lblSbuDate1" runat="server"></aspxform:XLabel>(日)
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XLabel ID="lblSbuDate2" runat="server"></aspxform:XLabel>(一)
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XLabel ID="lblSbuDate3" runat="server"></aspxform:XLabel>(二)
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XLabel ID="lblSbuDate4" runat="server"></aspxform:XLabel>(三)
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XLabel ID="lblSbuDate5" runat="server"></aspxform:XLabel>(四)
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XLabel ID="lblSbuDate6" runat="server"></aspxform:XLabel>(五)
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XLabel ID="lblSbuDate7" runat="server"></aspxform:XLabel>(六)
-                                    </div>
-                                </div>
+                            <div class="col-5 Title bg-gray">
+                                上午
+                            </div>
+                            <div class="col-5 Title bg-gray">
+                                下午
                             </div>
                         </div>
                         <div class="row TBborder border-top-0 border-bottom-0">
                             <div class="col-2 Title">
-                                上午
+                                <aspxform:XLabel ID="lblSbuDate1" runat="server"></aspxform:XLabel>(日)
                             </div>
-                            <div class="col-10 Title">
-                                <div class="row">
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate1_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate2_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate3_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate4_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate5_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate6_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate7_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate1_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate1_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="row TBborder border-top-0 border-bottom-0">
+                            <div class="col-2 Title">
+                                <aspxform:XLabel ID="lblSbuDate2" runat="server"></aspxform:XLabel>(一)
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate2_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate2_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="row TBborder border-top-0 border-bottom-0">
+                            <div class="col-2 Title">
+                                <aspxform:XLabel ID="lblSbuDate3" runat="server"></aspxform:XLabel>(二)
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate3_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate3_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="row TBborder border-top-0 border-bottom-0">
+                            <div class="col-2 Title">
+                                <aspxform:XLabel ID="lblSbuDate4" runat="server"></aspxform:XLabel>(三)
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate4_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate4_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="row TBborder border-top-0 border-bottom-0">
+                            <div class="col-2 Title">
+                                <aspxform:XLabel ID="lblSbuDate5" runat="server"></aspxform:XLabel>(四)
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate5_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate5_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="row TBborder border-top-0 border-bottom-0">
+                            <div class="col-2 Title">
+                                <aspxform:XLabel ID="lblSbuDate6" runat="server"></aspxform:XLabel>(五)
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate6_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate6_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder border-top-0">
                             <div class="col-2 Title">
-                                下午
+                                <aspxform:XLabel ID="lblSbuDate7" runat="server"></aspxform:XLabel>(六)
                             </div>
-                            <div class="col-10 Title">
-                                <div class="row">
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate1_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate2_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate3_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate4_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate5_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate6_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                    <div class="col">
-                                        <aspxform:XTextBox ID="txtDate7_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate7_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-5 Title">
+                                <aspxform:XTextBox ID="txtDate7_A_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder mt-4">

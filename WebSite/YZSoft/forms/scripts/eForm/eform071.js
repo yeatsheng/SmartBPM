@@ -1,4 +1,5 @@
-﻿$(document).ready(function () {
+﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
+$(document).ready(function () {
     getDate();
 
     TOPCO.FnBeforeDraft = function (data) {
@@ -67,6 +68,15 @@ function setValue() {
     TOPCO.setFormValue('FRM071', 'Date6', $('#hidDate6').val());
     TOPCO.setFormValue('FRM071', 'Date7', $('#hidDate7').val());
 
+    TOPCO.setFormValue('FRM071', 'SumSun', $('#txtSumSun input').val());
+    TOPCO.setFormValue('FRM071', 'SumMon', $('#txtSumMon input').val());
+    TOPCO.setFormValue('FRM071', 'SumTues', $('#txtSumTues input').val());
+    TOPCO.setFormValue('FRM071', 'SumWed', $('#txtSumWed input').val());
+    TOPCO.setFormValue('FRM071', 'SumThur', $('#txtSumThur input').val());
+    TOPCO.setFormValue('FRM071', 'SumFri', $('#txtSumFri input').val());
+    TOPCO.setFormValue('FRM071', 'SumSat', $('#txtSumSat input').val());
+    TOPCO.setFormValue('FRM071', 'SumTotal', $('#txtSumTotal input').val());
+
     TOPCO.setFormValue('FRM071', 'Date1_M_Desc', $('#txtDate1_M_Desc textarea').val());
     TOPCO.setFormValue('FRM071', 'Date1_A_Desc', $('#txtDate1_A_Desc textarea').val());
     TOPCO.setFormValue('FRM071', 'Date2_M_Desc', $('#txtDate2_M_Desc textarea').val());
@@ -98,6 +108,7 @@ function setD1Value() {
     var thur = everyDataRow['Thur'];
     var fri = everyDataRow['Fri'];
     var sat = everyDataRow['Sat'];
+    var total = everyDataRow['Total'];
 
     var grid = agent.findGridFromTableName('', 'FRM071_D1');
     var index = grid.Blocks.length - 1;
@@ -114,6 +125,7 @@ function setD1Value() {
     grid.Blocks[index].Eles[7].setValue(thur);
     grid.Blocks[index].Eles[8].setValue(fri);
     grid.Blocks[index].Eles[9].setValue(sat);
+    grid.Blocks[index].Eles[10].setValue(total);
 }
 
 function getDate() {
@@ -180,9 +192,18 @@ function AddRow(e, row, val) {
 }
 
 function sum(type) {
-    var sum = parseFloat(type);
+    var sum = numeral(parseFloat(type));
     for (var i = 1; i < type.length; i++) {
-        sum += type[i];
+        sum = sum.add(type[i]);
     }
-    return sum;
+    return sum.value();
+}
+
+function everysum(sun, mon, tues, wed, thur, fri, sat) {
+    var arr = [sun, mon, tues, wed, thur, fri, sat];
+    var sum = numeral(0);
+    for (var i = 0; i < arr.length; i++) {
+        sum = sum.add(arr[i]);
+    }
+    return sum.value();
 }
