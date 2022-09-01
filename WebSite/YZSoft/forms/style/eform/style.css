@@ -1298,7 +1298,7 @@ div#XDateTimePicker1, div#XTextBox1 {
 @media (max-width: 425px) {
     .bpm-form {
         max-width: 768px;
-        margin: 3% 5%;
+        margin: 3% 1%;
         display: -webkit-inline-box;
         display: -ms-inline-flexbox;
         display: inline-flex;

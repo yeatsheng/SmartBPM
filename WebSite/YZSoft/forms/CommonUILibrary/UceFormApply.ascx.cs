@@ -55,7 +55,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         if (HasReportTo) Custom_ReportTo_XButton.CssClass = Custom_ReportTo_XButton.CssClass.Replace("d-none", "");
         if (HasUnderstand) Custom_Understand_XButton.CssClass = Custom_Understand_XButton.CssClass.Replace("d-none", "");
         if (!HasApprove) Custom_Agree_XButton.Style.Add("display", "none");
-        if (HasPrint) divPrint.Attributes["class"] = divPrint.Attributes["class"].Replace("d-none", "");
+        if (HasPrint) btnPrint.Attributes["class"] = btnPrint.Attributes["class"].Replace("d-none", "");
 
 
     }

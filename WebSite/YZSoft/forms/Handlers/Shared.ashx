@@ -3,7 +3,9 @@
 using System;
 using System.Web;
 using System.Linq;
+using System.Collections.Generic;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 public class Shared : YZServiceHandler
 {
@@ -26,4 +28,19 @@ public class Shared : YZServiceHandler
 
         return JsonConvert.SerializeObject(data);
     }
+
+    public object GetCoSigns(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var data = yzReq.GetFromPostData<CoSignPostModel>();
+        var result = new SelectCoSignService().GetCoSigns(data.formCocode, data.userids);
+
+        return result;
+    }
+}
+
+class CoSignPostModel
+{
+    public string formCocode { get; set; }
+    public List<string> userids { get; set; }
 }

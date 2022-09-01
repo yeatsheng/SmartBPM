@@ -6,17 +6,11 @@
         <asp:CheckBox ID="chkReminds" runat="server" AutoPostBack="false" CssClass="s9lh14ls1" Text="表單歸檔後，請通知我。" />
     </div>
 </div>
-
-<div id="divPrint" runat="server" class="d-none">
-    <button type="button" onclick="TOPCO.print();">print test</button>
+<div class="Btns">
+    <button type="button" id="btnAppendSigns" class="btnAppendSigns btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
+    <button type="button" id="btnPrint" runat="server" class="d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
 </div>
-
 <div class="action-buttons">
-    <div class="btnAppendSigns pr-4" id="divbtnAppendSigns">
-        <button type="button" id="btnAppendSigns" class="btn d-none" onclick="btnAppendSignsClick(this);">
-            <%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %>
-        </button>
-    </div>
     <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
     <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Agree_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
@@ -24,7 +18,7 @@
     <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="d-none pr-4" />
-    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="TOPCO.gotoInBox();" />
+    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="TOPCO.gotoInBox('TEMP');" />
 </div>
 <script>
     agent.on({
@@ -38,7 +32,7 @@
         afterSaveDraft: function (params, success, fail) {
             if (TOPCO.isSimulationMode() === true) {
                 //開遮罩
-                TOPCO.gotoInBox();
+                TOPCO.gotoInBox('TEMP');
             }
         }
     });

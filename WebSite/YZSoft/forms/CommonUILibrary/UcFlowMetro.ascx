@@ -14,6 +14,18 @@
 
 <script>
     TOPCO.FnsReady.push(function () {
+        var $firstRow = $('table.SignTraceDefault tr.DataRow').first();
+        if ($firstRow.length > 0 && $firstRow.find('td.SignCell').html().indexOf('電子秘書') == 0) {
+            //批次發單歷程顯示調整
+            $firstRow.remove();
+            if ($('table.SignTraceDefault tr.DataRow').length <= 1) {
+                $('#divSignHistory').remove();
+                $('#<%= h2Status.ClientID %>').remove();
+                $('#<%= ulFlow.ClientID %>').remove();
+                return;
+            }
+        }
+
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
         var $lblStats = $('#<%= lblStats.ClientID %>');
         var $ulFlow = $('#<%= ulFlow.ClientID %>');
@@ -75,6 +87,13 @@
                         lastUser = coSignName;
                         continue;
                     }
+                    var $stepcells = $trHistory.parent().find('.Running');
+                    if ($stepcells.find('td.StepNameCell').html() === stepName && $stepcells.find('td.SignCell').html() !== user) {
+                        length -= 1;
+                        lastUser = coSignName;
+                        continue;
+                    }
+
                     var consignText = ['Consign', '加簽', '加签'];
                     if (stepName != undefined && consignText.filter(function (t) { return stepName.indexOf(t) >= 0 }).length > 0) {
                         length -= 1;
@@ -85,7 +104,6 @@
                     lastUser = user;
                     continue;
                 }
-
                 appendUsers.push(user);
             }
 
