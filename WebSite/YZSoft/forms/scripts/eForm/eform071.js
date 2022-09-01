@@ -191,6 +191,13 @@ function AddRow(e, row, val) {
     everyDataRow = row;
 }
 
+function DelRow(obj) {
+    var index = parseInt($(obj).parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+    var grid = agent.findGridFromTableName('', 'FRM071_D1');
+    grid.deleteBlocks(index - 1, 1);
+}
+
 function sum(type) {
     var sum = numeral(parseFloat(type));
     for (var i = 1; i < type.length; i++) {

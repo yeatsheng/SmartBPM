@@ -28,7 +28,21 @@ public class FRM071Service
     public string GetAllUsersInStationA(Form071Data formData)
     {
         var bpChainId = "supers-6";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        if (formData.APP_EFORM_COMMON.ApplyDeptNO.Substring(0,2).Equals("07")||formData.APP_EFORM_COMMON.Cocode.Equals("R")||formData.APP_EFORM_COMMON.Cocode.Equals("P"))
+        {
+            bpChainId = "supers-3";
+        }
+        if(formData.APP_EFORM_COMMON.Cocode.Equals("J11"))
+        {
+            bpChainId = "supers-1";
+        }
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if(nextUsers.Contains(groupChairman))
+        {
+            List<string> filtered = nextUsers.Split(';').ToList().Where(x => x == groupChairman).ToList();
+            nextUsers = string.Join(";", filtered);
+        }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     } 

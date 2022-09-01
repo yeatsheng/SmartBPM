@@ -114,7 +114,7 @@
                         <table class="table" id="tableD1" runat="server" xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM071_D1" dynamicarea="2,1">
                             <thead>
                                 <tr class="bg-gray">
-                                    <th scope="col" colspan="11">
+                                    <th scope="col" colspan="12">
                                         <aspxform:XLabel ID="lblYear" runat="server"></aspxform:XLabel>
                                         年 第
                                 <aspxform:XLabel ID="lblWeekNumber" runat="server"></aspxform:XLabel>
@@ -125,6 +125,7 @@
                                         )</th>                                   
                                 </tr>
                                 <tr class="bg-gray">
+                                    <th scope="col" style="width:3%;"></th>
                                     <th scope="col">項次</th>
                                     <th scope="col">主題</th>
                                     <th scope="col">內容說明</th>
@@ -135,11 +136,16 @@
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate5" runat="server"></aspxform:XLabel>(四)</th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate6" runat="server"></aspxform:XLabel>(五)</th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate7" runat="server"></aspxform:XLabel>(六)</th>
-                                    <th scope="col" style="width:5%;">累計時數</th>
+                                    <th scope="col" style="width:6%;">累計時數</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
+                                    <td class="text-start">
+                                        <a onclick="DelRow(this);" style="cursor: pointer;">
+                                            <img src="../../images/eform/trash.gif" style="border-width: 0px;">
+                                        </a>
+                                    </td>
                                     <td>
                                         <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
                                     </td>
@@ -178,7 +184,7 @@
                             </tbody>
                             <tfoot>
                                 <tr class="table-warning">
-                                    <td colspan="3">合計時數</td>
+                                    <td colspan="4">合計時數</td>
                                     <td>
                                         <aspxform:XTextBox ID="txtSumSun" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sun)"></aspxform:XTextBox>
                                     </td>
