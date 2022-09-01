@@ -181,9 +181,16 @@ public class ProcessService
     /// <param name="currentUserId"></param>
     /// <param name="appendUserId"></param>
     /// <returns></returns>
-    public string GetFoodChainNextUser(string formid, string cocode, string bpChainId, string initialUserId, string currentUserId, string appendUserId = "")
+    public string GetFoodChainNextUser(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string currentUserId, string appendUserId = "")
     {
-        var users = GetFoodChainAllUsers(formid, cocode, bpChainId, initialUserId, appendUserId);
+        var users = GetFoodChainAllUsers(
+           formid: formid,
+           cocode: cocode,
+           bpChainId: bpChainId,
+           initialDeptno: initialDeptno,
+           initialUserId: initialUserId,
+           appendUserId: appendUserId
+        );
         return GetNextUserId(users, initialUserId, currentUserId);
     }
     /// <summary>
@@ -195,9 +202,16 @@ public class ProcessService
     /// <param name="initialUserId"></param>
     /// <param name="appendUserId"></param>
     /// <returns></returns>
-    public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialUserId, string appendUserId = "")
+    public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "")
     {
-        var users = GetFoodChainPureAllUsers(formid, cocode, bpChainId, initialUserId, appendUserId);
+        var users = GetFoodChainPureAllUsers(
+            formid: formid,
+            cocode: cocode,
+            bpChainId: bpChainId,
+            initialDeptno: initialDeptno,
+            initialUserId: initialUserId,
+            appendUserId: appendUserId
+        );
         var result = users.Select(x => x).ToList();
 
         foreach (var user in users)
@@ -255,7 +269,7 @@ public class ProcessService
     /// <param name="initialUserId"></param>
     /// <param name="appendUserId"></param>
     /// <returns></returns>
-    private List<string> GetFoodChainPureAllUsers(string formid, string cocode, string bpChainId, string initialUserId, string appendUserId = "")
+    private List<string> GetFoodChainPureAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "")
     {
         var currentUserId = initialUserId;
         var custApproval = GetBPCustomizedApproval(cocode, currentUserId, formid);
@@ -272,7 +286,14 @@ public class ProcessService
 
         do
         {
-            currentUserId = nextUser = GetFoodChainPureNextUser(formid, cocode, bpChainId, initialUserId, currentUserId, appendUserId);
+            currentUserId = nextUser = GetFoodChainPureNextUser(
+                formid: formid,
+                cocode: cocode,
+                bpChainId: bpChainId,
+                initialDeptno: initialDeptno,
+                initialUserId: initialUserId,
+                currentUserId: currentUserId, appendUserId: appendUserId
+            );
 
             if (!string.IsNullOrEmpty(nextUser)) users.Add(nextUser);
 
@@ -298,12 +319,12 @@ public class ProcessService
     /// <param name="currentUserId"></param>
     /// <param name="appendUserId"></param>
     /// <returns></returns>
-    private string GetFoodChainPureNextUser(string formid, string cocode, string bpChainId, string initialUserId, string currentUserId, string appendUserId = "")
+    private string GetFoodChainPureNextUser(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string currentUserId, string appendUserId = "")
     {
         var returnValue = string.Empty;
 
         //依據公司別與發起人取得FoodChain
-        var foodchnList = GetFoodChain(cocode, initialUserId);
+        var foodchnList = GetFoodChain(cocode, userId: initialUserId, deptno: initialDeptno);
         var initfoodchn = foodchnList.FirstOrDefault();
 
         #region 取得客制的BPChain.HandleType
@@ -328,7 +349,7 @@ public class ProcessService
         {
             #region 控制型態:目標部門層級
             case BPChainHandleType.TargetDeptType:     //往上到達的部門類別(群、處、部)
-                foodchn = GetNextSpecies(cocode, initialUserId, currentUserId);
+                foodchn = GetNextSpecies(cocode: cocode, initialDeptno: initialDeptno, initialUserId: initialUserId, currentUserId: currentUserId);
                 if (foodchn == null)
                 {
                     returnValue = string.Empty;
@@ -363,7 +384,7 @@ public class ProcessService
             case BPChainHandleType.UpperDeptLevel:         //往上到達的部門層數(1、2、3)
                                                            //BPChain 以往上層級為控制型態.
                                                            //比較發起人第一層主管的層級差異數.
-                foodchn = GetNextSpecies(cocode, initialUserId, currentUserId);
+                foodchn = GetNextSpecies(cocode: cocode, initialDeptno: initialDeptno, initialUserId: initialUserId, currentUserId: currentUserId);
 
                 if (foodchnList.Any())
                 {
@@ -392,7 +413,7 @@ public class ProcessService
             case BPChainHandleType.TargetUser:        //往上值到某人.(這種用法通常只有最頂層有用)
                                                       //BPChain 以目標User為控制型態.
                                                       //這種型態在FoodChn的架構下, 應該只能設定為CEO(最頂端的人)
-                foodchn = GetNextSpecies(cocode, initialUserId, currentUserId);
+                foodchn = GetNextSpecies(cocode: cocode, initialDeptno: initialDeptno, initialUserId: initialUserId, currentUserId: currentUserId);
                 var supervisor = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                 if (supervisor != bpchain.TargetUser)
                 {
@@ -409,14 +430,14 @@ public class ProcessService
             case BPChainHandleType.TargetRankType:            //設定到哪個管理層級.
 
                 var hasGroupChairmanInFoodChn = foodchnList.Any(x => x.SUPERVISOR == groupChairman.FirstOrDefault().UserAccount);
-                foodchn = GetNextSpecies(cocode, initialUserId, currentUserId);//設定要簽核到哪個職級.
+                foodchn = GetNextSpecies(cocode: cocode, initialDeptno: initialDeptno, initialUserId: initialUserId, currentUserId: currentUserId);//設定要簽核到哪個職級.
                 if (!hasGroupChairmanInFoodChn && !string.IsNullOrEmpty(appendUserId)
                     && appendUserId.Equals(chairman) && !currentUserId.Equals(groupChairman)) //20210304 by barbara: 若人事架構最高主管為集董且指定加簽人員(AppendUser)為該公司董事長,則將該公司董事長提至集董前面簽核
                 {
                     HaveGroupChain = true;
-                    foodchnList_New = GetFoodChain(cocode, supervisor: appendUserId).ToList();
+                    foodchnList_New = GetFoodChain(cocode, supervisor: appendUserId, deptno: initialDeptno).ToList();
                     foodchnList = BPFoodChainAdd(foodchnList.ToList(), foodchnList_New);
-                    foodchn = GetNextSpecies(cocode, initialUserId, currentUserId, foodchnList);
+                    foodchn = GetNextSpecies(cocode: cocode, initialDeptno: initialDeptno, initialUserId: initialUserId, currentUserId: currentUserId, foodChainArray: foodchnList);
                 }
 
                 var inFoodChain = false;
@@ -499,8 +520,8 @@ public class ProcessService
             case BPChainHandleType.UpperRankLevel:
                 //設定要往上簽幾個人
                 //1.先取得發起人主管的ADM_RANK
-                foodchnList = GetFoodChain(cocode, initialUserId);
-                foodchn = GetNextSpecies(cocode, initialUserId, cocode);
+                foodchnList = GetFoodChain(cocode, userId: initialUserId, deptno: initialDeptno);
+                foodchn = GetNextSpecies(cocode: cocode, initialDeptno: initialDeptno, initialUserId: initialUserId, currentUserId: currentUserId);
 
                 if (foodchn == null)
                 {
@@ -530,8 +551,8 @@ public class ProcessService
             #region 控制型態: 往上簽核人數.
             case BPChainHandleType.UpperPeopleCount://設定往上簽幾個人.
 
-                foodchnList = GetFoodChain(cocode, initialUserId);
-                foodchn = GetNextSpecies(cocode, initialUserId, currentUserId);
+                foodchnList = GetFoodChain(cocode, userId: initialUserId, deptno: initialDeptno);
+                foodchn = GetNextSpecies(cocode, initialDeptno, initialUserId, currentUserId);
 
                 if (!foodchnList.Any())
                 {
@@ -578,7 +599,14 @@ public class ProcessService
         // 就再往下取一個使用者
         if (returnValue == currentUserId)
         {
-            returnValue = GetFoodChainPureNextUser(formid, cocode, bpChainId, initialUserId, returnValue);
+            returnValue = GetFoodChainPureNextUser(
+               formid: formid,
+               cocode: cocode,
+               bpChainId: bpChainId,
+               initialDeptno: initialDeptno,
+               initialUserId: initialUserId,
+               currentUserId: returnValue
+            );
         }
 
         return returnValue;
@@ -711,37 +739,6 @@ public class ProcessService
 
         return string.Empty;
     }
-    public bool IsUserNotInFoodChain(List<BPFoodChain> foodChnList, string currentUserId, string appendUserId)
-    {
-        var returnValue = true;
-        var isExtendUserPassed = false;
-
-        if (string.IsNullOrEmpty(appendUserId)) { return returnValue; }
-        if (currentUserId == appendUserId) { return false; }
-        if (foodChnList != null)
-        {
-            foreach (BPFoodChain foodchnObj in foodChnList)
-            {
-                isExtendUserPassed = appendUserId.Equals(_sharedSrv.ToCorrectUserId(foodchnObj.SUPERVISOR));
-
-                if (!isExtendUserPassed || !currentUserId.Equals(_sharedSrv.ToCorrectUserId(foodchnObj.SUPERVISOR))) continue;
-
-                returnValue = false;
-                break;
-            }
-        }
-        return returnValue;
-    }
-    /// <summary>
-    /// 取得某員工GroupFoodChn(食物鏈)的往上一個Species(物種)
-    /// </summary>
-    /// <param name="_cocode">公司碼</param>
-    /// <param name="_userId">員工代碼</param>
-    /// <returns></returns>
-    public BPFoodChain GetNextSpecies(string cocode, string userId)
-    {
-        return GetFoodChain(cocode, userId).FirstOrDefault();
-    }
     /// <summary>
     /// 取得某員工GroupFoodChn(食物鏈)的上一個Species(物種)
     /// </summary>
@@ -749,9 +746,9 @@ public class ProcessService
     /// <param name="initialUserId">食物鏈的最下層</param>
     /// <param name="currentUserId">食物鏈的第n層(往上)</param>
     /// <returns></returns>
-    public BPFoodChain GetNextSpecies(string cocode, string initialUserId, string currentUserId, IEnumerable<BPFoodChain> foodChainArray = null)
+    public BPFoodChain GetNextSpecies(string cocode, string initialDeptno, string initialUserId, string currentUserId, IEnumerable<BPFoodChain> foodChainArray = null)
     {
-        foodChainArray = foodChainArray ?? GetFoodChain(cocode, initialUserId);
+        foodChainArray = foodChainArray ?? GetFoodChain(cocode, userId: initialUserId, deptno: initialDeptno);
 
         if (initialUserId == currentUserId) return foodChainArray.FirstOrDefault();
 
@@ -763,7 +760,7 @@ public class ProcessService
     /// <param name="_cocode">公司碼</param>
     /// <param name="_userId">員工代碼</param>
     /// <returns></returns>
-    public IEnumerable<BPFoodChain> GetFoodChain(string cocode, string userId = "", string supervisor = "")
+    public IEnumerable<BPFoodChain> GetFoodChain(string cocode, string userId = "", string deptno = "", string supervisor = "")
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
@@ -773,8 +770,14 @@ public class ProcessService
 
             if (!string.IsNullOrEmpty(userId))
             {
-                sql += " and empno =:empno ";
-                sqlParams.empno = userId;
+                sql += " and empno like '_' ||:empno ";
+                sqlParams.empno = userId.Substring(1);
+            }
+
+            if (!string.IsNullOrEmpty(deptno))
+            {
+                sql += " and deptno = :deptno ";
+                sqlParams.deptno = deptno;
             }
 
             if (!string.IsNullOrEmpty(supervisor))

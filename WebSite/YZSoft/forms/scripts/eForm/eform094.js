@@ -14,8 +14,8 @@
         msg += (validateMsg['ddlAnnounceRangeClassValue'] + '\n');
         result = false;
     }
-
-    if (!$('#divRoutineAnnounceDeptno').is(':hidden') && frm094['RoutineAnnounceDeptno'] == '') {
+ 
+    if (!$('#atcRoutineAnnounceDeptno').is(':hidden') && frm094['RoutineAnnounceDeptno'] == '') {
         msg += (validateMsg['atcRoutineAnnounceDeptno'] + '\n');
         result = false;
     }
@@ -244,7 +244,7 @@ function doTransaction(data) {
 
     if (!validation(data)) return false;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', JSON.stringify(data['FormData']));
+    var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
         return false;

@@ -86,3 +86,4 @@ WebSite/packages/Oracle.ManagedDataAccess.19.13.0/content/net40/Web.config.trans
 WebSite/packages/Oracle.ManagedDataAccess.19.13.0/PerfCounters/register_odpm_perfmon_counters.ps1
 WebSite/packages/Oracle.ManagedDataAccess.19.13.0/PerfCounters/unregister_odpm_perfmon_counters.ps1
 .vs/WebSite/config/applicationhost.config
+Topco.Process/bin/

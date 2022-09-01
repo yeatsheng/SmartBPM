@@ -56,13 +56,13 @@ public class FRM094Service
         if (formData.APP_EFORM_COMMON.Cocode != "M"
             && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
 
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
 
         if (gotoCList.Any(x => nextUsers.Contains(x)))
         {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoCList.Contains(u)));
         }
 
         return nextUsers;
@@ -77,24 +77,12 @@ public class FRM094Service
     public string GetAllUsersInStationC(Form094Data formData)
     {
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
-        var isCross = false;
+        var isCross = IsCrossCo(formData);
         var signUsers = new List<string>
         {
-             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman")
         };
-
-        if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
-            && !formData.FRM094.EIPAnnounceCocodeList.Split(',').Any(x => x == formData.APP_EFORM_COMMON.Cocode))
-        {
-            isCross = true;
-        }
-
-        if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList)
-            && !formData.FRM094.EmailAnnounceCocodeList.Split(',').Any(x => x == formData.APP_EFORM_COMMON.Cocode))
-        {
-            isCross = true;
-        }
 
         if (isCross || signUsers.Contains(gMan))
         {
@@ -211,6 +199,36 @@ public class FRM094Service
     {
         if (string.IsNullOrEmpty(content)) return string.Empty;
         return string.Format("<p>{0}</p>", content.Replace(" ", "&nbsp;").Replace("\r\n", "<br />").Replace("\r", "<br />").Replace("\n", "<br />"));
+    }
+    /// <summary>
+    /// 判斷該張表單是否為跨公司別
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    private bool IsCrossCo(Form094Data formData)
+    {
+        if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
+            && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+
+        if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList))
+        {
+            var sql = @"
+                select sum(case when SUBSTRING(GroupEmails,0,CHARINDEX('-',GroupEmails)) = CoCode then 1 else -1 end)
+                from FRM094_R4 
+                WHERE CoCode=@Cocode AND XStatus='Y' and CHARINDEX(EmailID,@EmailID) > 0
+            ";
+            var sqlParams = new {
+                Cocode = formData.APP_EFORM_COMMON.Cocode,
+                EmailID = formData.FRM094.EmailAnnounceCocodeList
+            };
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                var score = -1;
+                if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1) return true; 
+            }
+        }
+
+        return false;
     }
 
     #region UI Data

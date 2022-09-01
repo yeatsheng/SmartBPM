@@ -34,8 +34,10 @@ TOPCO = {
         TOPCO.triggerClick(index);
         return false;
     },//觸發BPM工具列按鈕
-    gotoInBox: function () {
-        window.parent.location.href = TOPCO.INBOX_URL;
+    gotoInBox: function (type) {
+        type = type === undefined ? 'INBOX' : type;
+        var extentParams = '?Type=' + type;
+        window.parent.location.href = TOPCO.INBOX_URL + extentParams;
     },//回到收件匣
     showLoading: function (isShow) {
         if (isShow == undefined) isShow = true;
@@ -137,25 +139,35 @@ TOPCO = {
             userids = userids.filter(function (u) { return u != coUsers[i].CosignUser });
         }
 
-        $sourceData = $('#ucSelectCoSign_lbSource');
-        $macCoSign = $('#ucSelectCoSign_macCoSign');
-        coSignUserGrid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
-        coSignUserGridIndex = coSignUserGrid.Blocks.length - 1;
+        var postData = {
+            formCocode: YZSoft.LoginUser.CoCode,
+            userids: userids
+        };
 
-        userids.forEach(function (u) {
-            var data = $sourceData.find('option[value="' + u + '"]').text().split(' ');
-            var cosignUser = data[2];
-            var cosignUserName = data[3];
+        try {
 
-            coSignUserGrid.appendBlock(0);
-            coSignUserGridIndex++;
+            var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=GetCoSigns', postData);
 
-            coSignUserGrid.Blocks[coSignUserGridIndex].Eles[1].setValue(cosignUser);
-            coSignUserGrid.Blocks[coSignUserGridIndex].Eles[2].setValue(cosignUserName);
+            $sourceData = $('#ucSelectCoSign_lbSource');
+            $macCoSign = $('#ucSelectCoSign_macCoSign');
+            coSignUserGrid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
+            coSignUserGridIndex = coSignUserGrid.Blocks.length - 1;
 
-            $macCoSign.val($macCoSign.val() + '"' + cosignUserName + '"(' + cosignUser + ');');
-        });
+            data.forEach(function (d) {
+                var cosignUser = d.empno;
+                var cosignUserName = d.empnamec;
 
+                coSignUserGrid.appendBlock(0);
+                coSignUserGridIndex++;
+
+                coSignUserGrid.Blocks[coSignUserGridIndex].Eles[1].setValue(cosignUser);
+                coSignUserGrid.Blocks[coSignUserGridIndex].Eles[2].setValue(cosignUserName);
+
+                $macCoSign.val($macCoSign.val() + '"' + cosignUserName + '"(' + cosignUser + ');');
+            })
+        } catch (e) {
+            console.log(e);
+        }
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
@@ -192,7 +204,7 @@ TOPCO = {
             type: type,
             url: url,
             async: async,
-            data: postData,
+            data: JSON.stringify(postData),
             success: function (result) {
                 try {
                     var data = TOPCO.jsonStringToObj(result);
