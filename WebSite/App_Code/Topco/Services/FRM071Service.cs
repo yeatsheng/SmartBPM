@@ -28,6 +28,8 @@ public class FRM071Service
     public string GetAllUsersInStationA(Form071Data formData)
     {
         var bpChainId = "supers-6";
+        var appendUserId = "";
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
         if (formData.APP_EFORM_COMMON.ApplyDeptNO.Substring(0,2).Equals("07")||formData.APP_EFORM_COMMON.Cocode.Equals("R")||formData.APP_EFORM_COMMON.Cocode.Equals("P"))
         {
@@ -37,10 +39,23 @@ public class FRM071Service
         {
             bpChainId = "supers-1";
         }
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if(nextUsers.Contains(groupChairman))
+        if(formData.APP_EFORM_COMMON.DutyScript.Equals("教練"))
         {
-            List<string> filtered = nextUsers.Split(';').ToList().Where(x => x == groupChairman).ToList();
+            appendUserId = chairman;
+        }
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        if (formData.APP_EFORM_COMMON.DutyScript.Equals("球員"))
+        {
+            if (nextUsers.Contains(chairman))
+            {
+                List<string> filtered = nextUsers.Split(';').ToList().Where(x => x != chairman).ToList();
+                nextUsers = string.Join(";", filtered);
+            }
+        }
+        // 特別排除董事長, 除了客制流程
+        if (nextUsers.Contains(groupChairman))
+        {
+            List<string> filtered = nextUsers.Split(';').ToList().Where(x => x != groupChairman).ToList();
             nextUsers = string.Join(";", filtered);
         }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
