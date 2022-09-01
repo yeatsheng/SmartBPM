@@ -43,7 +43,7 @@ public class FRM071Service
         {
             appendUserId = chairman;
         }
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         if (formData.APP_EFORM_COMMON.DutyScript.Equals("球員"))
         {
             if (nextUsers.Contains(chairman))
