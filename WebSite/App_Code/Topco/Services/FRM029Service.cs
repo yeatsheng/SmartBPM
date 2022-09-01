@@ -550,7 +550,7 @@ public class FRM029Service
         {
             currentUserId = formData.APP_EFORM_COMMON.ApplyEmpNo;
         }
-        var nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
+        var nextUser = _procSrv.GetFoodChainNextUser(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUserId);
 
         if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x)
             && nextUser.Equals(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")))
