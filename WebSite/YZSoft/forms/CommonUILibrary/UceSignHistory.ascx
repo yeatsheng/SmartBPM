@@ -21,6 +21,25 @@
 
         if ($tableSign.find('.DataRow').length === 0) {
             $('#divSignHistory').hide();
+            return;
         }
+
+        var $trHistory = $('table.SignTraceDefault tr.DataRow');
+        $trHistory.remove();
+        $trHistory.sort(function (a, b) {
+
+            var x = $(a).find('td.DateCell').html();
+            var y = $(b).find('td.DateCell').html();
+            debugger;
+            if ($(a).find('td.DateCell').html() == '&nbsp;') return 1;
+
+            if ($(b).find('td.DateCell').html() == '&nbsp;') return -1;
+
+            if ($(a).find('td.DateCell').html() == $(b).find('td.DateCell').html()) return 0;
+
+            return $(a).find('td.DateCell').html() > $(b).find('td.DateCell').html() ? 1 : -1;
+        }).each(function (index,dom) {
+            $('table.SignTraceDefault tbody').append(dom);
+        })
     });
 </script>
