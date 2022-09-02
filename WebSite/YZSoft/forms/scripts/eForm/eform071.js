@@ -16,7 +16,7 @@ function applyDoTransaction(data) {
 
     TOPCO.tempData = data;
 
-    /*if (!validation(data)) return false;*/
+    if (!validation(data)) return false;
 
     TOPCO.showLoading();
     $.ajax({
@@ -48,8 +48,47 @@ function applyDoTransaction(data) {
     return true;
 }
 function validation(data) {
+    var issbu = false;
     var msg = '';
-
+    var frm071 = data['FormData']['FRM071'];
+    frm071['SumSun'] = $('#txtSumSun input').val();
+    frm071['SumMon'] = $('#txtSumMon input').val();
+    frm071['SumTues'] = $('#txtSumTues input').val();
+    frm071['SumWed'] = $('#txtSumWed input').val();
+    frm071['SumThur'] = $('#txtSumThur input').val();
+    frm071['SumFri'] = $('#txtSumFri input').val();
+    frm071['SumSat'] = $('#txtSumSat input').val();
+    var hours = 24;
+    if (!issbu) {
+        if (parseFloat(frm071['SumSun']) > hours) {
+            msg += (validateMsg['txtSumSunValue'] + '\n');
+            result = false;
+        }
+        if (parseFloat(frm071['SumMon']) > hours) {
+            msg += (validateMsg['txtSumMonValue'] + '\n');
+            result = false;
+        }
+        if (parseFloat(frm071['SumTues']) > hours) {
+            msg += (validateMsg['txtSumTuesValue'] + '\n');
+            result = false;
+        }
+        if (parseFloat(frm071['SumWed']) > hours) {
+            msg += (validateMsg['txtSumWedValue'] + '\n');
+            result = false;
+        }
+        if (parseFloat(frm071['SumThur']) > hours) {
+            msg += (validateMsg['txtSumThurValue'] + '\n');
+            result = false;
+        }
+        if (parseFloat(frm071['SumFri']) > hours) {
+            msg += (validateMsg['txtSumFriValue'] + '\n');
+            result = false;
+        }
+        if (parseFloat(frm071['SumSat']) > hours) {
+            msg += (validateMsg['txtSumSatValue'] + '\n');
+            result = false;
+        }
+    }    
 
     if (msg != '') alert(msg);
 
@@ -203,7 +242,7 @@ function sum(type) {
     for (var i = 1; i < type.length; i++) {
         sum = sum.add(type[i]);
     }
-    return sum.value();
+    return format(sum.value());
 }
 
 function everysum(sun, mon, tues, wed, thur, fri, sat) {
@@ -212,5 +251,9 @@ function everysum(sun, mon, tues, wed, thur, fri, sat) {
     for (var i = 0; i < arr.length; i++) {
         sum = sum.add(arr[i]);
     }
-    return sum.value();
+    return format(sum.value());
+}
+
+function format(number) {
+    return numeral(number).format('0.0');
 }

@@ -108,7 +108,7 @@
                     <div id="divNormal" runat="server">
                         <div class="row mt-4">
                             <div class="col-12 text-start mb-2">
-                                <button class="btn btn-secondary text-start" type="button" onclick="AddRow()">新增</button>
+                                <button class="btn btn-secondary text-start" type="button" onclick="AddRow()"><%=PageLangs.Get("eform071_Add", "新增")%></button>
                             </div>
                         </div>
                         <table class="table" id="tableD1" runat="server" xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM071_D1" dynamicarea="2,1">
@@ -116,9 +116,9 @@
                                 <tr class="bg-gray">
                                     <th scope="col" colspan="12">
                                         <aspxform:XLabel ID="lblYear" runat="server"></aspxform:XLabel>
-                                        年 第
+                                        <%=PageLangs.Get("eform071_Year", "年")%> <%=PageLangs.Get("eform071_The", "第")%>
                                 <aspxform:XLabel ID="lblWeekNumber" runat="server"></aspxform:XLabel>
-                                        週 (
+                                        <%=PageLangs.Get("eform071_Week", "週")%> (
                                 <aspxform:XLabel ID="lblWeekStartDate" runat="server"></aspxform:XLabel>
                                         ~
                                 <aspxform:XLabel ID="lblWeekEndDate" runat="server"></aspxform:XLabel>
@@ -126,17 +126,17 @@
                                 </tr>
                                 <tr class="bg-gray">
                                     <th scope="col" style="width:3%;"></th>
-                                    <th scope="col">項次</th>
-                                    <th scope="col">主題</th>
-                                    <th scope="col">內容說明</th>
-                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate1" runat="server"></aspxform:XLabel>(日)</th>
-                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate2" runat="server"></aspxform:XLabel>(一)</th>
-                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate3" runat="server"></aspxform:XLabel>(二)</th>
-                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate4" runat="server"></aspxform:XLabel>(三)</th>
-                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate5" runat="server"></aspxform:XLabel>(四)</th>
-                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate6" runat="server"></aspxform:XLabel>(五)</th>
-                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate7" runat="server"></aspxform:XLabel>(六)</th>
-                                    <th scope="col" style="width:6%;">累計時數</th>
+                                    <th scope="col"><%=PageLangs.Get("eform071_GridLineNo", "項次")%></th>
+                                    <th scope="col"><%=PageLangs.Get("eform071_Topic", "主題")%></th>
+                                    <th scope="col"><%=PageLangs.Get("eform071_Script", "內容說明")%></th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate1" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sun", "日")%>)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate2" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Mon", "一")%>)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate3" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Tues", "二")%>)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate4" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Wed", "三")%>)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate5" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Thur", "四")%>)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate6" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Fri", "五")%>)</th>
+                                    <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate7" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sat", "六")%>)</th>
+                                    <th scope="col" style="width:6%;"><%=PageLangs.Get("eform071_CumulativeHours", "累計時數")%></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -184,7 +184,7 @@
                             </tbody>
                             <tfoot>
                                 <tr class="table-warning">
-                                    <td colspan="4">合計時數</td>
+                                    <td colspan="4"><%=PageLangs.Get("eform071_TotalHours", "合計時數")%></td>
                                     <td>
                                         <aspxform:XTextBox ID="txtSumSun" runat="server" CssClass="w-75 bg-white" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sun)"></aspxform:XTextBox>
                                     </td>
@@ -217,9 +217,9 @@
                         <div class="row TBborder mt-4">
                             <div class="col-12 Title bg-gray">
                                 <aspxform:XLabel ID="lblYear1" runat="server"></aspxform:XLabel>
-                                年 第
+                                <%=PageLangs.Get("eform071_Year", "年")%> <%=PageLangs.Get("eform071_The", "第")%>
                                 <aspxform:XLabel ID="lblWeekNumber1" runat="server"></aspxform:XLabel>
-                                週 (
+                                <%=PageLangs.Get("eform071_Week", "週")%> (
                                 <aspxform:XLabel ID="lblWeekStartDate1" runat="server"></aspxform:XLabel>
                                 ~
                                 <aspxform:XLabel ID="lblWeekEndDate1" runat="server"></aspxform:XLabel>
@@ -228,18 +228,18 @@
                         </div>
                         <div class="row TBborder border-top-0">
                             <div class="col-2 Title bg-gray">
-                                日期
+                                <%=PageLangs.Get("eform071_Date", "日期")%>
                             </div>
                             <div class="col-5 Title bg-gray">
-                                上午
+                                <%=PageLangs.Get("eform071_Morning", "上午")%>
                             </div>
                             <div class="col-5 Title bg-gray">
-                                下午
+                                <%=PageLangs.Get("eform071_Afternoon", "下午")%>
                             </div>
                         </div>
                         <div class="row TBborder border-top-0 border-bottom-0">
                             <div class="col-2 Title">
-                                <aspxform:XLabel ID="lblSbuDate1" runat="server"></aspxform:XLabel>(日)
+                                <aspxform:XLabel ID="lblSbuDate1" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sun", "日")%>)
                             </div>
                             <div class="col-5 Title">
                                 <aspxform:XTextBox ID="txtDate1_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -250,7 +250,7 @@
                         </div>
                         <div class="row TBborder border-top-0 border-bottom-0">
                             <div class="col-2 Title">
-                                <aspxform:XLabel ID="lblSbuDate2" runat="server"></aspxform:XLabel>(一)
+                                <aspxform:XLabel ID="lblSbuDate2" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Mon", "一")%>)
                             </div>
                             <div class="col-5 Title">
                                 <aspxform:XTextBox ID="txtDate2_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -261,7 +261,7 @@
                         </div>
                         <div class="row TBborder border-top-0 border-bottom-0">
                             <div class="col-2 Title">
-                                <aspxform:XLabel ID="lblSbuDate3" runat="server"></aspxform:XLabel>(二)
+                                <aspxform:XLabel ID="lblSbuDate3" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Tues", "二")%>)
                             </div>
                             <div class="col-5 Title">
                                 <aspxform:XTextBox ID="txtDate3_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -272,7 +272,7 @@
                         </div>
                         <div class="row TBborder border-top-0 border-bottom-0">
                             <div class="col-2 Title">
-                                <aspxform:XLabel ID="lblSbuDate4" runat="server"></aspxform:XLabel>(三)
+                                <aspxform:XLabel ID="lblSbuDate4" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Wed", "三")%>)
                             </div>
                             <div class="col-5 Title">
                                 <aspxform:XTextBox ID="txtDate4_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -283,7 +283,7 @@
                         </div>
                         <div class="row TBborder border-top-0 border-bottom-0">
                             <div class="col-2 Title">
-                                <aspxform:XLabel ID="lblSbuDate5" runat="server"></aspxform:XLabel>(四)
+                                <aspxform:XLabel ID="lblSbuDate5" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Thur", "四")%>)
                             </div>
                             <div class="col-5 Title">
                                 <aspxform:XTextBox ID="txtDate5_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -294,7 +294,7 @@
                         </div>
                         <div class="row TBborder border-top-0 border-bottom-0">
                             <div class="col-2 Title">
-                                <aspxform:XLabel ID="lblSbuDate6" runat="server"></aspxform:XLabel>(五)
+                                <aspxform:XLabel ID="lblSbuDate6" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Fri", "五")%>)
                             </div>
                             <div class="col-5 Title">
                                 <aspxform:XTextBox ID="txtDate6_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -305,7 +305,7 @@
                         </div>
                         <div class="row TBborder border-top-0">
                             <div class="col-2 Title">
-                                <aspxform:XLabel ID="lblSbuDate7" runat="server"></aspxform:XLabel>(六)
+                                <aspxform:XLabel ID="lblSbuDate7" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sat", "六")%>)
                             </div>
                             <div class="col-5 Title">
                                 <aspxform:XTextBox ID="txtDate7_M_Desc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -316,7 +316,7 @@
                         </div>
                         <div class="row TBborder mt-4">
                             <div class="col-12 Title table-warning">
-                                重要訊息（客戶、競爭者以及市場…等等)
+                                <%=PageLangs.Get("eform071_Important", "重要訊息（客戶、競爭者以及市場…等等)")%>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -327,10 +327,10 @@
                     </div>
                     <div class="row TBborder mt-4">
                         <div class="col-6 Title bg-gray Border-right">
-                            本週工作檢討 (字數請於250字內)
+                            <%=PageLangs.Get("eform071_ReviewJob", "本週工作檢討 (字數請於250字內)")%>
                         </div>
                         <div class="col-6 Title bg-gray">
-                            下週工作重點 (字數請於250字內)
+                            <%=PageLangs.Get("eform071_NextWeekJob", "下週工作重點 (字數請於250字內)")%>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -369,5 +369,16 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
+    <script type="text/javascript">
+        validateMsg = {
+            txtSumSunValue: '<%= PageLangs.Get("eform071_validate_txtSumSunValue","週日合計時數超過24小時") %>',
+            txtSumMonValue: '<%= PageLangs.Get("eform071_validate_txtSumMonValue","週一合計時數超過24小時") %>',
+            txtSumTuesValue: '<%= PageLangs.Get("eform071_validate_txtSumTuesValue","週二合計時數超過24小時") %>',
+            txtSumWedValue: '<%= PageLangs.Get("eform071_validate_txtSumWedValue","週三合計時數超過24小時") %>',
+            txtSumThurValue: '<%= PageLangs.Get("eform071_validate_txtSumThurValue","週四合計時數超過24小時") %>',
+            txtSumFriValue: '<%= PageLangs.Get("eform071_validate_txtSumFriValue","週五合計時數超過24小時") %>',
+            txtSumSatValue: '<%= PageLangs.Get("eform071_validate_txtSumSatValue","週六合計時數超過24小時") %>',
+        };      
+    </script>
 </body>
 </html>
