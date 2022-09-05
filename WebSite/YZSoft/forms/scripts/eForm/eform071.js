@@ -159,13 +159,13 @@ function setD1Value() {
 
     grid.Blocks[index].Eles[1].setValue(jobtopic);
     grid.Blocks[index].Eles[2].setValue(jobscript);
-    grid.Blocks[index].Eles[3].setValue(sun);
-    grid.Blocks[index].Eles[4].setValue(mon);
-    grid.Blocks[index].Eles[5].setValue(tues);
-    grid.Blocks[index].Eles[6].setValue(wed);
-    grid.Blocks[index].Eles[7].setValue(thur);
-    grid.Blocks[index].Eles[8].setValue(fri);
-    grid.Blocks[index].Eles[9].setValue(sat);
+    grid.Blocks[index].Eles[3].setValue(format(sun));
+    grid.Blocks[index].Eles[4].setValue(format(mon));
+    grid.Blocks[index].Eles[5].setValue(format(tues));
+    grid.Blocks[index].Eles[6].setValue(format(wed));
+    grid.Blocks[index].Eles[7].setValue(format(thur));
+    grid.Blocks[index].Eles[8].setValue(format(fri));
+    grid.Blocks[index].Eles[9].setValue(format(sat));
     grid.Blocks[index].Eles[10].setValue(total);
 }
 
