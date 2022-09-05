@@ -95,17 +95,19 @@ function validation(data) {
     return msg == '';
 }
 function setValue() {
-    TOPCO.setFormValue('FRM071', 'Year', $('#hidYear').val());
-    TOPCO.setFormValue('FRM071', 'WeekNumber', $('#hidWeekNumber').val());
-    TOPCO.setFormValue('FRM071', 'WeekStartDate', $('#hidWeekStartDate').val());
-    TOPCO.setFormValue('FRM071', 'WeekEndDate', $('#hidWeekEndDate').val());
-    TOPCO.setFormValue('FRM071', 'Date1', $('#hidDate1').val());
-    TOPCO.setFormValue('FRM071', 'Date2', $('#hidDate2').val());
-    TOPCO.setFormValue('FRM071', 'Date3', $('#hidDate3').val());
-    TOPCO.setFormValue('FRM071', 'Date4', $('#hidDate4').val());
-    TOPCO.setFormValue('FRM071', 'Date5', $('#hidDate5').val());
-    TOPCO.setFormValue('FRM071', 'Date6', $('#hidDate6').val());
-    TOPCO.setFormValue('FRM071', 'Date7', $('#hidDate7').val());
+    if ($('#hidIsTemp').val() === 'N') {
+        TOPCO.setFormValue('FRM071', 'Year', $('#hidYear').val());
+        TOPCO.setFormValue('FRM071', 'WeekNumber', $('#hidWeekNumber').val());
+        TOPCO.setFormValue('FRM071', 'WeekStartDate', $('#hidWeekStartDate').val());
+        TOPCO.setFormValue('FRM071', 'WeekEndDate', $('#hidWeekEndDate').val());
+        TOPCO.setFormValue('FRM071', 'Date1', $('#hidDate1').val());
+        TOPCO.setFormValue('FRM071', 'Date2', $('#hidDate2').val());
+        TOPCO.setFormValue('FRM071', 'Date3', $('#hidDate3').val());
+        TOPCO.setFormValue('FRM071', 'Date4', $('#hidDate4').val());
+        TOPCO.setFormValue('FRM071', 'Date5', $('#hidDate5').val());
+        TOPCO.setFormValue('FRM071', 'Date6', $('#hidDate6').val());
+        TOPCO.setFormValue('FRM071', 'Date7', $('#hidDate7').val());
+    }   
 
     TOPCO.setFormValue('FRM071', 'SumSun', $('#txtSumSun input').val());
     TOPCO.setFormValue('FRM071', 'SumMon', $('#txtSumMon input').val());
@@ -175,7 +177,7 @@ function getDate() {
     var nowYear = now.getFullYear(); //當前年
     var weekStartDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek);//本週第一天
     var weekEndDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek + 6);//本週最後一天
-    var yearStartDate = new Date(now.getFullYear(), 0, 1);//年度第一天
+    var yearStartDate = new Date(nowYear, 0, 1);//年度第一天
     var days = Math.floor((now - yearStartDate) / (24 * 60 * 60 * 1000));
     var weekNumber = Math.ceil(days / 7);//本週是第幾週
 
@@ -191,7 +193,7 @@ function getDate() {
         $('#lblWeekNumber').text(weekNumber);
         $('#lblWeekStartDate').text(formatDate(weekStartDate));
         $('#lblWeekEndDate').text(formatDate(weekEndDate));
-        $('#lblYear1').text(now.getFullYear());
+        $('#lblYear1').text(nowYear);
         $('#lblWeekNumber1').text(weekNumber);
         $('#lblWeekStartDate1').text(formatDate(weekStartDate));
         $('#lblWeekEndDate1').text(formatDate(weekEndDate));
