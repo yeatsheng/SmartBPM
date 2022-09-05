@@ -115,7 +115,7 @@ public class FRM029Service
                             GROUP BY A.SystemId, A.Count
                        ) B ON FRM029_R1.SystemId = B.SystemId 
                         WHERE FRM029_R1.Status = 'Y' AND FRM029_R1.CoCode = '{0}' 
-                        ORDER BY B.Count DESC, FRM029_R1.OderNo ASC", coCode);
+                        ORDER BY B.Count DESC, FRM029_R1.OrderNo ASC", coCode);
 
             if (ee.ExecuteDataTable(sql).Rows.Count == 0) //特殊公司別找不到資料時，使用一般公司別的系統類別
             {
@@ -131,7 +131,7 @@ public class FRM029Service
                            ) A GROUP BY A.SystemId, A.Count
                          ) B ON FRM029_R1.SystemId = B.SystemId 
                         WHERE FRM029_R1.Status = 'Y' AND FRM029_R1.CoCode = '*' 
-                        ORDER BY B.Count DESC, FRM029_R1.OderNo ASC";
+                        ORDER BY B.Count DESC, FRM029_R1.OrderNo ASC";
             }
 
             return ee.ExecuteDataTable(sql);
@@ -307,7 +307,7 @@ public class FRM029Service
         string sql = string.Format(@"
             SELECT BPChainID FROM FRM029_R1 
             WHERE Status = 'Y' AND CoCode='{0}' AND SystemId = '{1}' 
-            ORDER BY OderNo ASC", formData.APP_EFORM_COMMON.Cocode, formData.FRM029.SystemId);
+            ORDER BY OrderNo ASC", formData.APP_EFORM_COMMON.Cocode, formData.FRM029.SystemId);
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -318,7 +318,7 @@ public class FRM029Service
                 sql = string.Format(@"
                     SELECT BPChainID FROM FRM029_R1 
                     WHERE Status = 'Y' AND CoCode='*' AND SystemId = '{0}' 
-                    ORDER BY OderNo ASC", formData.FRM029.SystemId);
+                    ORDER BY OrderNo ASC", formData.FRM029.SystemId);
                 result = ee.ExecuteScalar(sql);
             }
         }
