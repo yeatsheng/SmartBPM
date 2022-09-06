@@ -53,7 +53,15 @@ public class Shared : YZServiceHandler
 
         using (var conn = _bpmClientSrv.GetConnection())
         {
-            _bpmClientSrv.HandleTask(conn, data.taskid, Topco.Utility.Services.TaskAction.Delete);
+            if (data.taskid.HasValue)
+            {
+                _bpmClientSrv.HandleTask(conn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+            }
+
+            if (!string.IsNullOrEmpty(data.dfaftid))
+            {
+                _bpmClientSrv.DeleteDraft(conn, data.dfaftid);
+            }
         }
         return null;
     }
@@ -67,5 +75,6 @@ class CoSignPostModel
 
 class HandleFormModel
 {
-    public int taskid { get; set; }
+    public int? taskid { get; set; }
+    public string dfaftid { get; set; }
 }

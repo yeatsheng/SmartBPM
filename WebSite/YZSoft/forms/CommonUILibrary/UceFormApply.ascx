@@ -31,10 +31,16 @@
             var commentsPanel = TOPCO.getOwnerCt().commentsPanel;
             if (commentsPanel !== undefined && $(commentsPanel.btnConsign.ariaEl).attr('aria-disabled') === 'false') $btnAppendSigns.removeClass('d-none');
 
-            if (TOPCO.getUrlParams().tid !== undefined && agent.StepName === '開始') {
-                $('#<%= btnDelete.ClientID %>').removeClass('d-none');
+            var isReject = TOPCO.getUrlParams().tid !== undefined && agent.StepName === '開始';
+            var isTemp = TOPCO.getUrlParams().did !== undefined;
+
+            if (isReject) {
                 $('#<%= Custom_Resend_XButton%>').removeClass('d-none');
                 $('#<%= Custom_Approve_XButton%>').remove();
+            }
+
+            if (isReject || isTemp) {
+                $('#<%= btnDelete.ClientID %>').removeClass('d-none');
             }
         },
         afterSave: function (actioName, result) {
@@ -42,7 +48,7 @@
             if (TOPCO.isSimulationMode() === true) return true;
 
             var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
-           
+
             if (result.success === true) {
                 TOPCO.showLoading();
                 TOPCO.gotoInBox(inboxType);
@@ -56,7 +62,7 @@
         if (!YZSoft.TOPCO.Custom_initComplete) return;
 
         var btn = YZSoft.TOPCO.getPostSaveDraftButton();
-        
+
         if (TOPCO.getUrlParams().tid !== undefined) {
             //已經進流程的表單，就用BPM的儲存功能處理資料
             Ext.each(window.frameElement.containerPanel.ownerCt.ownerCt.toolbar.items.items, function (targetBtn, index, countriesItSelf) {
@@ -65,7 +71,7 @@
                 }
             });
         }
-       
+
         if (btn) {
             TOPCO.showLoading();
             btn.click();
@@ -125,15 +131,17 @@
             if (!isConfirm) return;
 
             var postData = {
-                taskid: TOPCO.getUrlParams().tid
+                taskid: TOPCO.getUrlParams().tid,
+                dfaftid: TOPCO.getUrlParams().did
             };
             var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=DeleteForm', postData);
 
             if (data == null || data.success == false) return;
 
+            var inboxType = postData.dfaftid !== undefined ? 'TEMP' : undefined;
             TOPCO.alert('<%= PageLangs.Get("DeleteOK","刪除成功") %>', function () {
                 TOPCO.showLoading();
-                TOPCO.gotoInBox();
+                TOPCO.gotoInBox(inboxType);
             });
         });
     }
