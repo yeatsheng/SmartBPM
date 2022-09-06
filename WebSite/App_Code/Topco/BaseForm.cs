@@ -164,6 +164,9 @@ public class BaseForm : System.Web.UI.Page
                 ", CostInfo));
         }
 
+        ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.hasSendFormMsg={0}</script>",
+            hasSendFormMsg("0", PageName.Substring(PageName.Length - 3), LoginUser.CoCode, LoginUser.UserID).ToString().ToLower()));
+
         var waData = new WAModel
         {
             Action = Request.AppRelativeCurrentExecutionFilePath.Replace("~/YZSoft/Forms/XForm/", ""),
@@ -206,7 +209,53 @@ public class BaseForm : System.Web.UI.Page
             return;
         }
     }
-
+    /// <summary>
+    /// 是否顯示表單送件後彈跳訊息
+    /// </summary>
+    /// <returns></returns>
+    private bool hasSendFormMsg(string msgType, string formid, string cocode, string empno)
+    {
+        var sql = @"
+            with A as (
+	            select Cocode,eFormID,Empno
+	            from TOPCO_EFORM.dbo.APP_EFORM_MSGCTRL 
+	            where Convert(nvarchar(10), getdate(), 112) BETWEEN Convert(nvarchar(10), StartDateTime, 112) AND Convert(nvarchar(10),StopDateTime, 112) and MessageType =@msgType
+            ),
+            B as (
+	            select * from A where A.Cocode =@cocode and Empno=@empno and eFormID=@eformid
+	            union
+	            select * from A where A.Cocode =@cocode and Empno=@empno and eFormID='*'
+	            union
+	            select * from A where A.Cocode ='*' and Empno=@empno and eFormID='*'
+	            union
+	            select * from A where A.Cocode ='*' and Empno='*' and eFormID='*'
+            )
+            select count(*) as total from B
+        ";
+        var sqlParams = new
+        {
+            msgType = msgType,
+            cocode = cocode,
+            empno = empno,
+            eformid = formid
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            try
+            {
+                var count = 0;
+                return int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out count) && count > 0;
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, string.Format("cocode:{0},empno:{1},formid:{2}", cocode, empno, formid));
+            }
+        }
+        return true;
+    }
+    /// <summary>
+    /// 設定多語化處理
+    /// </summary>
     private void SetPageLangs()
     {
         PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
