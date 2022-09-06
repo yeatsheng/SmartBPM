@@ -7,9 +7,9 @@
     </div>
 </div>
 <div class="Btns">
-    <button type="button" id="btnAppendSigns" class="btnAppendSigns btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
-    <button type="button" id="btnPrint" runat="server" class="d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
-    <button type="button" id="btnDelete" runat="server" class="d-none" onclick="doDeleteForm();"><%= PageLangs.Get("Delete", "刪除") %></button>
+    <button type="button" id="btnAppendSigns" name="btnAppendSigns" class="btnAppendSigns btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
+    <button type="button" id="btnPrint" name="btnPrint" runat="server" class="d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
+    <button type="button" id="btnDelete" name="btnDelete" runat="server" class="d-none" onclick="doDeleteForm();"><%= PageLangs.Get("Delete", "刪除") %></button>
 </div>
 <div class="action-buttons">
     <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
@@ -26,22 +26,6 @@
     agent.on({
         ready: function () {
             YZSoft.TOPCO.PREFIX = "uceFormApply";
-
-            var $btnAppendSigns = $('#btnAppendSigns');
-            var commentsPanel = TOPCO.getOwnerCt().commentsPanel;
-            if (commentsPanel !== undefined && $(commentsPanel.btnConsign.ariaEl).attr('aria-disabled') === 'false') $btnAppendSigns.removeClass('d-none');
-
-            var isReject = TOPCO.getUrlParams().tid !== undefined && agent.StepName === '開始';
-            var isTemp = TOPCO.getUrlParams().did !== undefined;
-
-            if (isReject) {
-                $('#<%= Custom_Resend_XButton%>').removeClass('d-none');
-                $('#<%= Custom_Approve_XButton%>').remove();
-            }
-
-            if (isReject || isTemp) {
-                $('#<%= btnDelete.ClientID %>').removeClass('d-none');
-            }
         },
         afterSave: function (actioName, result) {
 
@@ -58,12 +42,11 @@
 
     PostSave = function (btn_ele) {
 
-
         if (!YZSoft.TOPCO.Custom_initComplete) return;
 
         var btn = YZSoft.TOPCO.getPostSaveDraftButton();
 
-        if (TOPCO.getUrlParams().tid !== undefined) {
+        if (TOPCO.getUrlParams().pid !== undefined) {
             //已經進流程的表單，就用BPM的儲存功能處理資料
             Ext.each(window.frameElement.containerPanel.ownerCt.ownerCt.toolbar.items.items, function (targetBtn, index, countriesItSelf) {
                 if (targetBtn.config.iconCls == 'yz-glyph yz-glyph-save') {
