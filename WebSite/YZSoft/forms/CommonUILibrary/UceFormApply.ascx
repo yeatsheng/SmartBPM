@@ -9,9 +9,11 @@
 <div class="Btns">
     <button type="button" id="btnAppendSigns" class="btnAppendSigns btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
     <button type="button" id="btnPrint" runat="server" class="d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
+    <button type="button" id="btnDelete" runat="server" class="d-none" onclick="doDeleteForm();"><%= PageLangs.Get("Delete", "刪除") %></button>
 </div>
 <div class="action-buttons">
     <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
+    <asp:ImageButton ID="Custom_Resend_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Agree_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
@@ -28,6 +30,13 @@
             var $btnAppendSigns = $('#btnAppendSigns');
             var commentsPanel = TOPCO.getOwnerCt().commentsPanel;
             if (commentsPanel !== undefined && $(commentsPanel.btnConsign.ariaEl).attr('aria-disabled') === 'false') $btnAppendSigns.removeClass('d-none');
+
+            debugger;
+            if (TOPCO.getUrlParams().tid !== undefined && agent.StepName === '開始') {
+                $('#<%= btnDelete.ClientID %>').removeClass('d-none');
+                $('#<%= Custom_Resend_XButton%>').removeClass('d-none');
+                $('#<%= Custom_Approve_XButton%>').remove();
+            }
         },
         afterSaveDraft: function (params, success, fail) {
             if (TOPCO.isSimulationMode() === true) {
@@ -93,5 +102,24 @@
 
         ct.btnComments.click();
         commentsPanel.btnConsign.click();
+    }
+
+    function doDeleteForm() {
+        TOPCO.confirm('<%= PageLangs.Get("Confirm DeleteForm","確認刪除表單?") %>', function (isConfirm) {
+
+            if (!isConfirm) return;
+
+            var postData = {
+                taskid: TOPCO.getUrlParams().tid
+            };
+            var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=DeleteForm', postData);
+
+            if (data == null || data.success == false) return;
+
+            TOPCO.alert('<%= PageLangs.Get("DeleteOK","刪除成功") %>', function () {
+                TOPCO.showLoading();
+                TOPCO.gotoInBox();
+            });
+        });
     }
 </script>

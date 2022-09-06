@@ -1,11 +1,21 @@
-﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert.min.js');
+﻿var confirmButtonText = '確認';
+var cancelButtonText = '取消';
 
-alert = function (msg) {
-    swal({
-        title: "",
-        text: msg,
-        button: "確定"
-    });
+try {
+    $.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert2.min.js');
+
+    $('<link/>', {
+        rel: 'stylesheet',
+        type: 'text/css',
+        href: '/BPM/YZSoft/forms/style/eForm/sweetalert2.min.css'
+    }).appendTo('head');
+
+    alert = function (msg, func, icon) {
+        TOPCO.alert(msg, func, icon);
+    }
+
+} catch (e) {
+    console.log(e);
 }
 
 TOPCO = {
@@ -254,13 +264,37 @@ TOPCO = {
         $('button').attr('disabled', true);
         $('div.yz-xform-field-trigger-date').remove();
 
+        var $extraButtons = $('div.Btns');
+        $extraButtons.find('input').removeAttr('disabled');
+        $extraButtons.find('select').removeAttr('disabled');
+        $extraButtons.find('button').removeAttr('disabled');
         var $actionButtons = $('div.action-buttons');
         $actionButtons.find('input').removeAttr('disabled');
         $actionButtons.find('select').removeAttr('disabled');
         $actionButtons.find('button').removeAttr('disabled');
         $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
 
-    }//鎖住表單上所有控件
+    },//鎖住表單上所有控件
+    alert: function (msg, func, icon) {
+        Swal.fire({
+            icon: icon,
+            text: msg,
+            confirmButtonText: confirmButtonText
+        }).then((result) => {
+            func(result.isConfirmed, result);
+        });
+    },//跳出提示訊息
+    confirm: function (msg, func, icon) {
+        Swal.fire({
+            icon: icon,
+            text: msg,
+            showCancelButton: true,
+            confirmButtonText: confirmButtonText,
+            cancelButtonText: cancelButtonText
+        }).then((result) => {
+            func(result.isConfirmed, result);
+        });
+    }
 };
 
 
