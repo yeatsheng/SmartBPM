@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Globalization;
+using Topco.Utility.Extends;
 
+//TODO:邏輯處理改成呼叫Topco.Utility.Extends裡的函式
 public static class DateTimeExt
 {
     /// <summary>
