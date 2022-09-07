@@ -13,7 +13,15 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        divSbu.Visible = false;
+        var formData = GetFormData<Form071Data>();
+        if(formData.FRM071.IsSbu)
+        {
+            divNormal.Visible = false;
+        }
+        else
+        {
+            divSbu.Visible = false;
+        }
         var masterTable = "FRM071";
         var d1Table = "FRM071_D1";
         var srv = new FRM071Service(_dbSrv);

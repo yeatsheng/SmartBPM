@@ -25,5 +25,6 @@
 	    public string ReviewJob { get; set; }
 	    public string NextWeekJob { get; set; }
 	    public string Important{get; set;}
+	    public bool IsSbu { get; set; }
 }
 
