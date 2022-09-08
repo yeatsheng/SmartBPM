@@ -35,16 +35,16 @@ public class FRM071Service
         {
             bpChainId = "supers-3";
         }
-        if(formData.APP_EFORM_COMMON.Cocode.Equals("J11"))
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J11"))
         {
             bpChainId = "supers-1";
         }
-        if(loginUser.UserDutyScript.Equals("教練"))
+        if (loginUser.UserDutyScript.Contains("教練"))
         {
             appendUserId = chairman;
         }
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
-        if (loginUser.UserDutyScript.Equals("球員"))
+        if (loginUser.UserDutyScript.Contains("球員"))
         {
             if (nextUsers.Contains(chairman))
             {
