@@ -7,9 +7,9 @@
     </div>
 </div>
 <div class="Btns">
-    <button type="button" id="btnAppendSigns" name="btnAppendSigns" class="btnAppendSigns btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
-    <button type="button" id="btnPrint" name="btnPrint" runat="server" class="d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
-    <button type="button" id="btnDelete" name="btnDelete" runat="server" class="d-none" onclick="doDeleteForm();"><%= PageLangs.Get("Delete", "刪除") %></button>
+    <button type="button" id="btnAppendSigns" name="btnAppendSigns" class="btnAll btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
+    <button type="button" id="btnPrint" name="btnPrint" runat="server" class="btnAll d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
+    <button type="button" id="btnDelete" name="btnDelete" runat="server" class="btnAll d-none" onclick="doDeleteForm();"><%= PageLangs.Get("Delete", "刪除") %></button>
 </div>
 <div class="action-buttons">
     <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
