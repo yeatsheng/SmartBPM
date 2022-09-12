@@ -85,12 +85,20 @@ public class BaseUserControl : System.Web.UI.UserControl
 
     private void SetPageLangs()
     {
-        var uid = LoginUser.UserID;
-        _pageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        var cache = HttpRuntime.Cache;
+        var query = new LangQueryModel
         {
             ProjName = "BPM",
             PageName = ControlName,
             Lang = LoginUser.Language,
-        });
+        };
+        var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
+
+        if (cache.Get(cacheKey) == null)
+            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query));
+
+        PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
+
+        if (PageLangs == null) PageLangs = new Dictionary<string, string>();
     }
 }
