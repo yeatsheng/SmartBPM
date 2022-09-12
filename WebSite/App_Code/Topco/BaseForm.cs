@@ -268,7 +268,7 @@ public class BaseForm : System.Web.UI.Page
         var cache = HttpRuntime.Cache;
 
         if (cache.Get(cacheKey) == null)
-            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query));
+            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
 
         PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
 
