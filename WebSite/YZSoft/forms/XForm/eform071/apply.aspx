@@ -13,6 +13,7 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
+        uceFormApply.HasSave = true;
         var formData = GetFormData<Form071Data>();
         if(formData.FRM071.IsSbu)
         {
@@ -27,7 +28,7 @@
         var srv = new FRM071Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform071_FormName", "週行程表/週計畫表");
 
-        if (Request["did"] != null)
+        if (formData.FRM071_D1.Count > 0)
         {
             hidIsTemp.Value = "Y";
             //一般人標題欄位
