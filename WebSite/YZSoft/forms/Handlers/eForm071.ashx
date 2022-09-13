@@ -8,6 +8,7 @@ using System.Web.UI;
 using System.Web.SessionState;
 using System.Collections.Generic;
 using System.Linq;
+using System.Data;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
@@ -45,5 +46,29 @@ public class eForm071 : YZServiceHandler
         }
 
         return result;
-    }    
+    }
+
+    public object GetPlan(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Cocode = yz.GetString("CoCode");
+        var Empno = yz.GetString("EmpNo");
+        var RespData = new RespData();
+
+        var dt = _frmSrv.GetPlan(Cocode,Empno);
+        var str = string.Join(",", dt.Rows.OfType<DataRow>().Select(r => r["PLAN_SUBJ_C"].ToString()));
+        return new RespData
+        {
+            success = true,
+            jobtopic = str,
+            count = dt.Rows.Count
+        };
+    }
+}
+
+class RespData
+{
+    public bool success { get; set; }
+    public string jobtopic { get; set; }
+    public int count { get; set; }
 }

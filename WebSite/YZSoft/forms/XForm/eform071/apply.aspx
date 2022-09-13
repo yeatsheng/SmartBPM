@@ -378,6 +378,11 @@
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
+        TOPCO.FnsReady.push(function () {
+            if ($('#hidIsTemp').val() === 'N') {
+                GetPlan();
+            }
+        });
         validateMsg = {
             txtSumSunValue: '<%= PageLangs.Get("eform071_validate_txtSumSunValue","週日合計時數超過24小時") %>',
             txtSumMonValue: '<%= PageLangs.Get("eform071_validate_txtSumMonValue","週一合計時數超過24小時") %>',

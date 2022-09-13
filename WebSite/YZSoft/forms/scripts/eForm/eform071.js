@@ -9,9 +9,7 @@ $(document).ready(function () {
         return applyDoTransaction(data);
     }
 });
-TOPCO.FnsReady.push(function () {
 
-});
 function applyDoTransaction(data) {
 
     TOPCO.tempData = data;
@@ -258,4 +256,35 @@ function everysum(sun, mon, tues, wed, thur, fri, sat) {
 
 function format(number) {
     return numeral(number).format('0.0');
+}
+
+function GetPlan() {
+    var cocode = YZSoft.LoginUser.CoCode;
+    var empno = YZSoft.LoginUser.Account;
+
+    if (cocode == "" && empno == "") return;
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm071.ashx?method=GetPlan&CoCode=' + cocode + '&EmpNo=' + empno,
+        success: function (result) {
+            var data = JSON.parse(result);
+            if (data.success != true) {
+                TOPCO.showLoading(false);
+                return;
+            }
+            var grid = agent.findGridFromTableName('', 'FRM071_D1');
+            var jobtopicary = data.jobtopic.split(',');
+            for (var i = 0; i < data.count; i++) {
+                grid.appendBlock(0);
+                grid.Blocks[i].Eles[1].setValue(jobtopicary[i]);
+            }
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
 }

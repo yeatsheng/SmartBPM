@@ -60,5 +60,19 @@ public class FRM071Service
         }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
-    } 
+    }
+
+    #region UI Data
+    public DataTable GetPlan(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"SELECT planno,plan_subj_c,plan_date2 FROM tjp_master a
+                                      WHERE cocode = :cocode AND empno = :empno AND plan_date2 >= :plandate AND status IS NULL
+                                      GROUP BY planno,plan_subj_c,plan_date2 ORDER BY plan_date2");
+            var sqlParams = new { cocode = cocode , empno = empno , plandate = DateTime.Now.ToString("yyyyMMdd")};
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+    #endregion
 }
