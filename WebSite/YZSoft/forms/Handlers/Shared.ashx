@@ -28,7 +28,11 @@ public class Shared : YZServiceHandler
 
         return JsonConvert.SerializeObject(data);
     }
-
+    /// <summary>
+    /// 取得會簽人員資訊
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
     public object GetCoSigns(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -37,10 +41,40 @@ public class Shared : YZServiceHandler
 
         return result;
     }
+    /// <summary>
+    /// 刪除表單
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object DeleteForm(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var data = yzReq.GetFromPostData<HandleFormModel>();
+
+        using (var conn = _bpmClientSrv.GetConnection())
+        {
+            if (data.taskid.HasValue)
+            {
+                _bpmClientSrv.HandleTask(conn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+            }
+
+            if (!string.IsNullOrEmpty(data.dfaftid))
+            {
+                _bpmClientSrv.DeleteDraft(conn, data.dfaftid);
+            }
+        }
+        return null;
+    }
 }
 
 class CoSignPostModel
 {
     public string formCocode { get; set; }
     public List<string> userids { get; set; }
+}
+
+class HandleFormModel
+{
+    public int? taskid { get; set; }
+    public string dfaftid { get; set; }
 }

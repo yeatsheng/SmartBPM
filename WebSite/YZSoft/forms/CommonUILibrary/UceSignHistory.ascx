@@ -30,7 +30,7 @@
 
             var x = $(a).find('td.DateCell').html();
             var y = $(b).find('td.DateCell').html();
-            debugger;
+           
             if ($(a).find('td.DateCell').html() == '&nbsp;') return 1;
 
             if ($(b).find('td.DateCell').html() == '&nbsp;') return -1;
