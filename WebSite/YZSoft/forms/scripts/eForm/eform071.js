@@ -3,6 +3,8 @@ $(document).ready(function () {
     getDate();
 
     TOPCO.FnBeforeDraft = function (data) {
+
+        TOPCO.clearEmptyItem(data, 'FRM071_D1', ['JobTopic']);
         return applyDoTransaction(data);
     }
     TOPCO.FnBeforeSubmit = function (data) {
