@@ -20,7 +20,7 @@
     <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSave(this);" CssClass="d-none pr-4" />
-    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="TOPCO.gotoInBox('TEMP');" />
+    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="backTo();" />
 </div>
 <script>
     agent.on({
@@ -30,7 +30,7 @@
         afterSave: function (actioName, result) {
 
             if (TOPCO.isSimulationMode() === true) return true;
-
+           
             var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
 
             if (result.success === true) {
@@ -120,12 +120,30 @@
             var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=DeleteForm', postData);
 
             if (data == null || data.success == false) return;
-
+            
             var inboxType = postData.dfaftid !== undefined ? 'TEMP' : undefined;
             TOPCO.alert('<%= PageLangs.Get("DeleteOK","刪除成功") %>', function () {
                 TOPCO.showLoading();
                 TOPCO.gotoInBox(inboxType);
             });
         });
+    }
+
+    function backTo() {
+        var matchCookies = decodeURIComponent(document.cookie).split(';').filter(function (c) { return c.indexOf('INBOX_QUERY=') >= 0 });
+
+        if (matchCookies.length == 0) {
+            TOPCO.gotoInBox();
+            return;
+        }
+
+        var matchItems = matchCookies[0].split('&').filter(function (p) { return p.indexOf('Type=') == 0 });
+        if (matchItems.length == 0) {
+            TOPCO.gotoInBox();
+            return;
+        }
+
+        var inboxType = matchItems[0].replaceAll('Type=', '');
+        TOPCO.gotoInBox(inboxType);
     }
 </script>

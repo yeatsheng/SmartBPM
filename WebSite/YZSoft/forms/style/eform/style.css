@@ -357,7 +357,7 @@ body {
 */
 
 .bpm-form .ContentA {
-    padding: 10px;
+    padding: 7px;
     /* margin: auto;*/
     display: -webkit-box;
     display: -ms-flexbox;
@@ -369,7 +369,12 @@ body {
     -ms-flex-direction: row;
     flex-direction: row;
 }
-
+.bpm-form .ContentA span{
+    vertical-align: middle!important;
+}
+.yz-xform-field-content-wrap1{
+    vertical-align: middle!important;
+}
 .bpm-form .ContentA1 {
     background: #fff;
     padding: 10px;
@@ -402,7 +407,7 @@ body {
 }
 
 .bpm-form .ContentB{
-    padding: 1%;
+    padding: 0.5%;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -1345,7 +1350,7 @@ div#XDateTimePicker1, div#XTextBox1 {
 .font-light-blue{color: #aebec6;}
 .font-black{color: #000;}
 
-.DownText{padding: 3%;display: -webkit-box;display: -ms-flexbox; display: flex;}
+.DownText{padding: 2%;display: -webkit-box;display: -ms-flexbox; display: flex;}
 .TableText{text-align: left; margin:0 5px 0;}
 .ListText{text-align: left;text-indent: -13px;margin: 0 0 0 14px;}
 
