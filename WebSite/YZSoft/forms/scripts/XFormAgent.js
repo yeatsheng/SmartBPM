@@ -3078,6 +3078,12 @@ YZSoft.TOPCO.Custom_init = function () {
     var namePrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "$";
     var idPrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "_";
 
+    //// 加簽(按鈕)
+    YZSoft.TOPCO.btnAppendSigns = YZSoft.TOPCO.getElementsByName('btnAppendSigns');
+    //// 刪除(按鈕)
+    YZSoft.TOPCO.btnDelete = YZSoft.TOPCO.getElementsByName('btnDelete');
+    //// 重送(按鈕)
+    YZSoft.TOPCO.Custom_Resend_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Resend_XButton');
     //// 代申請(按鈕)
     YZSoft.TOPCO.Custom_Delegation_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Delegation_XButton');
     // 發起簽核(按鈕)
@@ -3129,7 +3135,20 @@ YZSoft.TOPCO.Custom_init = function () {
     // 依模式顯示按鈕
     if (YZSoft.TOPCO.params.pid) {
         // 簽核模式
-        if (YZSoft.TOPCO.Custom_Agree_XButton !== undefined) YZSoft.TOPCO.Custom_Agree_XButton.classList.remove('d-none');
+        var isReject = agent.StepName == '開始';//是否退件
+        var commentsPanel = window.frameElement.containerPanel.ownerCt.ownerCt.commentsPanel;
+        if (commentsPanel !== undefined && $(commentsPanel.btnConsign.ariaEl).attr('aria-disabled') === 'false') {
+            if (YZSoft.TOPCO.btnAppendSigns !== undefined) YZSoft.TOPCO.btnAppendSigns.classList.remove('d-none');
+        }
+            
+        if (isReject) {
+            if (YZSoft.TOPCO.Custom_Resend_XButton !== undefined) YZSoft.TOPCO.Custom_Resend_XButton.classList.remove('d-none');
+            if (YZSoft.TOPCO.btnDelete !== undefined) YZSoft.TOPCO.btnDelete.classList.remove('d-none');
+        }
+        else {
+            if (YZSoft.TOPCO.Custom_Agree_XButton !== undefined) YZSoft.TOPCO.Custom_Agree_XButton.classList.remove('d-none');
+        }
+
         if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('d-none');
         if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = '';
@@ -3149,6 +3168,12 @@ YZSoft.TOPCO.Custom_init = function () {
     }
     else if (YZSoft.TOPCO.params.pn) {
         // 起單模式
+        var isTemp = YZSoft.TOPCO.params.did !== undefined;//是否暫存
+
+        if (isTemp) {
+            if (YZSoft.TOPCO.btnDelete !== undefined) YZSoft.TOPCO.btnDelete.classList.remove('d-none');
+        }
+        
         if (YZSoft.TOPCO.Custom_Delegation_XButton !== undefined) YZSoft.TOPCO.Custom_Delegation_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_PostSaveDraft_XButton !== undefined) YZSoft.TOPCO.Custom_PostSaveDraft_XButton.classList.remove('d-none');
         if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.classList.remove('d-none');

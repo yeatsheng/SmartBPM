@@ -7,41 +7,54 @@
     </div>
 </div>
 <div class="Btns">
-    <button type="button" id="btnAppendSigns" class="btnAppendSigns btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
-    <button type="button" id="btnPrint" runat="server" class="d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
+    <button type="button" id="btnAppendSigns" name="btnAppendSigns" class="btnAll btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
+    <button type="button" id="btnPrint" name="btnPrint" runat="server" class="btnAll d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
+    <button type="button" id="btnDelete" name="btnDelete" runat="server" class="btnAll d-none" onclick="doDeleteForm();"><%= PageLangs.Get("Delete", "刪除") %></button>
 </div>
 <div class="action-buttons">
     <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
+    <asp:ImageButton ID="Custom_Resend_XButton" runat="server" ImageUrl="../images/eform/form_icon_resend.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Agree_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="d-none pr-4" />
-    <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="d-none pr-4" />
-    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="TOPCO.gotoInBox('TEMP');" />
+    <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSave(this);" CssClass="d-none pr-4" />
+    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="TOPCO.gotoInBox();" />
 </div>
 <script>
     agent.on({
         ready: function () {
             YZSoft.TOPCO.PREFIX = "uceFormApply";
-
-            var $btnAppendSigns = $('#btnAppendSigns');
-            var commentsPanel = TOPCO.getOwnerCt().commentsPanel;
-            if (commentsPanel !== undefined && $(commentsPanel.btnConsign.ariaEl).attr('aria-disabled') === 'false') $btnAppendSigns.removeClass('d-none');
         },
-        afterSaveDraft: function (params, success, fail) {
-            if (TOPCO.isSimulationMode() === true) {
-                //開遮罩
-                TOPCO.gotoInBox('TEMP');
+        afterSave: function (actioName, result) {
+
+            if (TOPCO.isSimulationMode() === true) return true;
+           
+            var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
+
+            if (result.success === true) {
+                TOPCO.showLoading();
+                TOPCO.gotoInBox(inboxType);
             }
         }
     });
 
-    PostSaveDraft = function (btn_ele) {
+    PostSave = function (btn_ele) {
 
         if (!YZSoft.TOPCO.Custom_initComplete) return;
 
         var btn = YZSoft.TOPCO.getPostSaveDraftButton();
+
+        if (TOPCO.getUrlParams().pid !== undefined) {
+            //已經進流程的表單，就用BPM的儲存功能處理資料
+            Ext.each(window.frameElement.containerPanel.ownerCt.ownerCt.toolbar.items.items, function (targetBtn, index, countriesItSelf) {
+                if (targetBtn.config.iconCls == 'yz-glyph yz-glyph-save') {
+                    btn = targetBtn;
+                }
+            });
+        }
+
         if (btn) {
             TOPCO.showLoading();
             btn.click();
@@ -93,5 +106,26 @@
 
         ct.btnComments.click();
         commentsPanel.btnConsign.click();
+    }
+
+    function doDeleteForm() {
+        TOPCO.confirm('<%= PageLangs.Get("Confirm DeleteForm","確認刪除表單?") %>', function (isConfirm) {
+
+            if (!isConfirm) return;
+
+            var postData = {
+                taskid: TOPCO.getUrlParams().tid,
+                dfaftid: TOPCO.getUrlParams().did
+            };
+            var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=DeleteForm', postData);
+
+            if (data == null || data.success == false) return;
+            
+            var inboxType = postData.dfaftid !== undefined ? 'TEMP' : undefined;
+            TOPCO.alert('<%= PageLangs.Get("DeleteOK","刪除成功") %>', function () {
+                TOPCO.showLoading();
+                TOPCO.gotoInBox(inboxType);
+            });
+        });
     }
 </script>

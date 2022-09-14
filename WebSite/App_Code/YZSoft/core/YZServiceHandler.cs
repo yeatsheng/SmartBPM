@@ -65,7 +65,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         _encryptSrv = new EncryptService();
         _configSrv = new ConfigService();
         _bpmClientSrv = new BPMClientService();
-        _bpmSrv = new BPMService(_dbSrv);
+        _bpmSrv = new BPMService();
 
         PageLangs = new Dictionary<string, string>();
     }
@@ -173,6 +173,9 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
     protected virtual void AuthCheck(HttpContext context)
     {
         YZAuthHelper.AshxAuthCheck();
+
+        //非表單相關的handler不用進行後續的程式處理
+        if (!context.Request.Path.StartsWith("/BPM/YZSoft/Forms/Handlers/")) return;
 
         try
         {
