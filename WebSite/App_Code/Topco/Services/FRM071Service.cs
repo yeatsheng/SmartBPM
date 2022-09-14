@@ -31,20 +31,18 @@ public class FRM071Service
         var appendUserId = "";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
-        if (formData.APP_EFORM_COMMON.ApplyDeptNO.Substring(0,2).Equals("07")||formData.APP_EFORM_COMMON.Cocode.Equals("R")||formData.APP_EFORM_COMMON.Cocode.Equals("P"))
+
+        //原本程式公司別為J11新越能源、R崇太能源、部門別開頭兩位為07的，查無這些公司別和部門別的人員，將這些條件拿掉
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("P"))
         {
             bpChainId = "supers-3";
         }
-        if (formData.APP_EFORM_COMMON.Cocode.Equals("J11"))
-        {
-            bpChainId = "supers-1";
-        }
-        if (loginUser.UserDutyScript.Contains("教練"))
+        if (formData.APP_EFORM_COMMON.Title.Contains("教練"))
         {
             appendUserId = chairman;
         }
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
-        if (loginUser.UserDutyScript.Contains("球員"))
+        if (formData.APP_EFORM_COMMON.Title.Contains("球員"))
         {
             if (nextUsers.Contains(chairman))
             {

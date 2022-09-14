@@ -3,16 +3,22 @@ $(document).ready(function () {
     getDate();
 
     TOPCO.FnBeforeDraft = function (data) {
-
-        TOPCO.clearEmptyItem(data, 'FRM071_D1', ['JobTopic']);
+        if ($('#hidIsSbu').val() == 'False') {
+            TOPCO.clearEmptyItem(data, 'FRM071_D1', ['JobTopic']);
+        }
         return applyDoTransaction(data);
     }
     TOPCO.FnBeforeSubmit = function (data) {
+        if ($('#hidIsSbu').val() == 'False') {
+            TOPCO.clearEmptyItem(data, 'FRM071_D1', ['JobTopic']);
+        }
         return applyDoTransaction(data);
     }
 });
 
 function applyDoTransaction(data) {
+    var common = data['FormData']['APP_EFORM_COMMON'];
+    common['Title'] = $('#hidTitle').val();
 
     TOPCO.tempData = data;
 

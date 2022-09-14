@@ -31,5 +31,6 @@
 		public string AttachFiles { get; set; }
 		public string DestinationUser { get; set; }
 		public string BPstation { get; set; }
+	    public string Title { get; set; }
 	}
 

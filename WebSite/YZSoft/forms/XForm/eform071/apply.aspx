@@ -15,6 +15,8 @@
     {
         uceFormApply.HasSave = true;
         var formData = GetFormData<Form071Data>();
+        hidIsSbu.Value = formData.FRM071.IsSbu.ToString();
+        hidTitle.Value = formData.APP_EFORM_COMMON.Title;
         if(formData.FRM071.IsSbu)
         {
             divNormal.Visible = false;
@@ -363,6 +365,8 @@
             </footer>
             <div>
                 <input type="hidden" id="hidIsTemp" value="N" runat="server" />
+                <input type="hidden" id="hidIsSbu" runat="server" />
+                <input type="hidden" id="hidTitle" runat="server" />
                 <input type="hidden" id="hidYear" />
                 <input type="hidden" id="hidWeekNumber" />
                 <input type="hidden" id="hidWeekStartDate" />
