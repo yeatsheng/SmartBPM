@@ -20,7 +20,7 @@
     <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSave(this);" CssClass="d-none pr-4" />
-    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="TOPCO.gotoInBox();" />
+    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="backTo();" />
 </div>
 <script>
     agent.on({
@@ -127,5 +127,23 @@
                 TOPCO.gotoInBox(inboxType);
             });
         });
+    }
+
+    function backTo() {
+        var matchCookies = decodeURIComponent(document.cookie).split(';').filter(function (c) { return c.indexOf('INBOX_QUERY=') >= 0 });
+
+        if (matchCookies.length == 0) {
+            TOPCO.gotoInBox();
+            return;
+        }
+
+        var matchItems = matchCookies[0].split('&').filter(function (p) { return p.indexOf('Type=') == 0 });
+        if (matchItems.length == 0) {
+            TOPCO.gotoInBox();
+            return;
+        }
+
+        var inboxType = matchItems[0].replaceAll('Type=', '');
+        TOPCO.gotoInBox(inboxType);
     }
 </script>
