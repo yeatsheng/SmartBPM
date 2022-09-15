@@ -622,12 +622,6 @@ public class eForm029 : YZServiceHandler
     }
 }
 
-class Result
-{
-    public bool success { get; set; }
-    public string msg { get; set; }
-}
-
 class ApplyTypeContentResult : Result
 {
     public string attacklistvisible { get; set; }
