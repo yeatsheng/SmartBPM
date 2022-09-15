@@ -85,4 +85,57 @@ public class FRM029
     /// ID與工號組合，資料格式為ex: ID甲:empnoA,empnoB,empnoC;ID乙:empnoB,empnoC;
     /// </summary>
     public string SetupUsageUsers { get; set; }
+    /// <summary>
+    /// 接案人詳細資訊，資訊以分號間隔開，ex:02042_XXX;03372_OOO
+    /// </summary>
+    public string ReceiveEmpDetail { get; set; }
+    /// <summary>
+    /// 使用人員詳細資訊，資訊以分號間隔開，ex:02042_XXX;03372_OOO
+    /// </summary>
+    public string UsageUsersDetail { get; set; }
+    /// <summary>
+    /// 接案人設定的使用人員詳細資訊，
+    /// 資訊以分號間隔開，資料格式為ex: DeptNo_DeptName-ID_甲:empnoA_empnameA,empnoB_empnameB;DeptNo_DeptName-ID_乙:empnoB_empnameB,empnoC_empnameC;
+    /// </summary>
+    public string SetupUsageUsersDetail { get; set; }
+
+    /// <summary>
+    /// 是否有選擇接案人，Y – 是；N – 否
+    /// </summary>
+    public string HasReceiver { get; set; }
+
+    /// <summary>
+    /// MIS主管的簽核角色
+    /// </summary>
+    public string MisAdminBpRoleId { get; set; }
+
+    /// <summary>
+    /// 會簽人員關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
+    /// </summary>
+    public string DestinationUserH { get; set; }
+
+    /// <summary>
+    /// 階層主管關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
+    /// </summary>
+    public string DestinationUserA { get; set; }
+
+    /// <summary>
+    /// 會簽人員關卡上一簽核人
+    /// </summary>
+    public string XUserH { get; set; }
+
+    /// <summary>
+    /// 階層主管關卡上一簽核人
+    /// </summary>
+    public string XUserA { get; set; }
+
+    /// <summary>
+    /// 接案人關卡上一簽核人
+    /// </summary>
+    public string XUserF { get; set; }
+
+    /// <summary>
+    /// 指派的接案人工號，工號以分號間隔開，ex:02042;xxxx
+    /// </summary>
+    public string AssignReceivers { get; set; }
 }

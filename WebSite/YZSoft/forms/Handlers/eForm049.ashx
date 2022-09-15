@@ -16,12 +16,14 @@ public class eForm049 : YZServiceHandler
     private readonly IDbService _dbSrv;
     private readonly FRM049Service _frmSrv;
     private readonly IMsgService _msgSrv;
+    private readonly ILogService _logSrv;
 
     public eForm049()
     {
         _dbSrv = new DbService();
         _frmSrv = new FRM049Service(_dbSrv);
         _msgSrv = new MsgService();
+        _logSrv = new LogService();
     }
 
     public object DoTransaction(HttpContext context)
@@ -29,26 +31,31 @@ public class eForm049 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form049Data>();
         var result = new FRM049DestinationUser();
+        var StationD = !string.IsNullOrEmpty( _frmSrv.GetAllUsersInStationD(formData, LoginUser)) ?  _frmSrv.GetAllUsersInStationD(formData, LoginUser) : ""; //階層主管關卡簽核人
+        var UserD = StationD.Split(';').ToList();
+        var LastUserD = _frmSrv.GetIsReportTo(formData, LoginUser) == "1" ? UserD[UserD.Count - 1] : null; //取得階層主管關卡最後一位簽核人
 
         switch (GetBPstation())
         {
             case "A":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData, LoginUser);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "B":
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData, LoginUser);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "C":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
             case "D":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData, LoginUser);
+                result.IsGoToGPChairman = _frmSrv.GetIsGoToGPChairman(formData, LoginUser);
                 break;
             case "G":
             case "E":
@@ -62,43 +69,52 @@ public class eForm049 : YZServiceHandler
                 break;
             default:
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData, LoginUser);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData, LoginUser);
+                result.IsGoToGPChairman = _frmSrv.GetIsGoToGPChairman(formData, LoginUser);
+                result.ReportToPreSigner = LastUserD;
+                result.HasReportToBtn = _frmSrv.GetIsReportTo(formData, LoginUser);
                 break;
         }
 
         return result;
     }
 
-    private bool SendMail(IEnumerable<FormData> hostData, string cocode,Form049Data FRM049)
+    private object SendRemindEmail(HttpContext context)
     {
-        var mailContent = GetEmailContent_049(FRM049);
-        var formData = hostData.FirstOrDefault();
-        var receiver = new List<string>();
+        var formData = GetFormData<Form049Data>();
+        var mailContent = GetEmailContent_049(formData);
+        var receiver = _frmSrv.GetReceiver(formData);
         try
         {
-            return  _msgSrv.Send(new MessageModel
+            return new Result
             {
-                CoCode = cocode,
-                ExtKey = formData.APP_EFORM_COMMON.FormInstID,
-                MsgFormat = BodyFormat.Html,
-                XUser = YZAuthHelper.LoginUserAccount,
-                XDateTime = DateTime.Now,
-                SUser = YZAuthHelper.LoginUserAccount,
-                MsgStatus = RemindMessageStatus.Active,
-                MsgType = RemindType.EMail,
-                Category = "FRM049",
-                ExecDate = DateTime.Now,
-                Receiver = string.Join(";", receiver),
-                Subject = string.Format("職務異動通知_{0}({1})", formData.FRM049.ChangeEmpName,formData.FRM049.ChangeEmpno),
-                Body = mailContent.ToString()
-            });
+                success = _msgSrv.Send(new MessageModel
+                {
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ExtKey = formData.APP_EFORM_COMMON.FormInstID,
+                    MsgFormat = BodyFormat.Html,
+                    XUser = YZAuthHelper.LoginUserAccount,
+                    XDateTime = DateTime.Now,
+                    SUser = YZAuthHelper.LoginUserAccount,
+                    MsgStatus = RemindMessageStatus.Active,
+                    MsgType = RemindType.EMail,
+                    Category = "eForm049Reminder",
+                    ExecDate = DateTime.Now,
+                    Receiver = string.Join(";", receiver),
+                    Subject = string.Format("職務異動通知_{0}", formData.FRM049.ChangeEmpName),
+                    Body = mailContent.ToString()
+                })
+            };
         }
         catch (Exception ex)
         {
-            return false;
+            _logSrv.Log(LogLevel.Information, ex, string.Format("發起職務異動簽呈通知失敗：{0} {1}",
+               formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+
+            return new Result { success = false };
         }
     }
 
@@ -231,13 +247,13 @@ public class eForm049 : YZServiceHandler
         _sb.Append("<td>" + formData.APP_EFORM_COMMON.ApplyDeptName + "</td>");
         //申請日期
         _sb.Append("<td bgcolor=\"#F1F1F1\">申請日期</td>");
-        _sb.Append("<td>" + formData.APP_EFORM_COMMON.ApplyDate + "</td>");
+        _sb.Append("<td>" + formData.APP_EFORM_COMMON.ApplyDate.FormatString() + "</td>");
         _sb.Append("</tr>");
 
         _sb.Append("<tr>");
         //異動人員
         _sb.Append("<td bgcolor=\"#F1F1F1\">異動人員</td>");
-        _sb.Append("<td colspan=\"3\">" + formData.FRM049.ChangeEmpName + "（" + formData.FRM049.ChangeEmpno + "）</td>");
+        _sb.Append("<td colspan=\"3\">" + formData.FRM049.ChangeEmpName + "</td>");
         _sb.Append("</tr>");
 
         _sb.Append("<tr>");
@@ -249,7 +265,7 @@ public class eForm049 : YZServiceHandler
         _sb.Append("<tr>");
         //異動生效日
         _sb.Append("<td bgcolor=\"#F1F1F1\">異動生效日</td>");
-        _sb.Append("<td colspan=\"3\">" + formData.FRM049.EffectDate + "</td>");
+        _sb.Append("<td colspan=\"3\">" + formData.FRM049.EffectDate.FormatString() + "</td>");
         _sb.Append("</tr>");
 
 
@@ -289,8 +305,8 @@ public class eForm049 : YZServiceHandler
         //職等
         _sb.Append("<tr>");
         _sb.AppendFormat("<td width=\"120\" bgcolor=\"#F1F1F1\">職等</td>");
-        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass)));
-        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass)));
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.OutDClass))+"職等");
+        _sb.AppendFormat("<td width=\"190\" >{0}</td>", _frmSrv.GetDClassNamec(Convert.ToInt16(formData.FRM049.NewDClass))+"職等");
         _sb.Append("</tr>");
 
         //職務類別
@@ -320,6 +336,12 @@ public class eForm049 : YZServiceHandler
 
         return _sb;
     }
+}
+
+class Result
+{
+    public bool success { get; set; }
+    public string msg { get; set; }
 }
 
 class RespData
