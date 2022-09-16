@@ -234,13 +234,13 @@
                         </div>
                         <div class="row TBborder border-top-0">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("eform071_Date", "日期")%>
+                                <%=PageLangs.Get("Date", "日期")%>
                             </div>
                             <div class="col-5 Title bg-gray">
-                                <%=PageLangs.Get("eform071_Morning", "上午")%>
+                                <%=PageLangs.Get("AM", "上午")%>
                             </div>
                             <div class="col-5 Title bg-gray">
-                                <%=PageLangs.Get("eform071_Afternoon", "下午")%>
+                                <%=PageLangs.Get("PM", "下午")%>
                             </div>
                         </div>
                         <div class="row TBborder">
