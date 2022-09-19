@@ -51,7 +51,7 @@ public class FRM071Service
             }
         }
         // 特別排除董事長, 除了客制流程
-        if (nextUsers.Contains(groupChairman))
+        if (nextUsers.Contains(groupChairman) && !nextUsers.Split(';').ToList().Count().Equals(1))
         {
             List<string> filtered = nextUsers.Split(';').ToList().Where(x => x != groupChairman).ToList();
             nextUsers = string.Join(";", filtered);
