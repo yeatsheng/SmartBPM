@@ -33,8 +33,8 @@ public class eForm213 : YZServiceHandler
     public object GetPWD(HttpContext context)
     {
         var taskId = context.Request.QueryString["taskId"];
-        var hostData = new List<FormData>().AsEnumerable();
-        var formData = new FormData();
+        var hostData = new List<Form213Data>().AsEnumerable();
+        var formData = new Form213Data();
 
         var sql = @"
             select m.*,r1.Host,r1.ServiceName
@@ -49,13 +49,13 @@ public class eForm213 : YZServiceHandler
 
         using (var _ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            hostData = _ee.Query<FormData>(sql, sqlParams);
+            hostData = _ee.Query<Form213Data>(sql, sqlParams);
             formData = hostData.FirstOrDefault();
         }
 
         if (!formData.IsApproved.HasValue || !formData.IsApproved.Value)
         {
-            return new Result
+            return new 
             {
                 msg = "DBA主管尚未審核，無法取得密碼"
             };
@@ -64,7 +64,7 @@ public class eForm213 : YZServiceHandler
         var today = DateTime.Now.Date;
         if (formData.ValidityDateS.Value > today)
         {
-            return new Result
+            return new 
             {
                 msg = "尚未開放取得密碼，請確認密碼有效期限"
             };
@@ -72,7 +72,7 @@ public class eForm213 : YZServiceHandler
 
         if (today > formData.ValidityDateE.Value)
         {
-            return new Result
+            return new 
             {
                 msg = "密碼有效期限已過期，無法取得密碼"
             };
@@ -80,7 +80,7 @@ public class eForm213 : YZServiceHandler
 
         if (!string.IsNullOrEmpty(formData.NewPWD))
         {
-            return new Result
+            return new 
             {
                 success = true,
                 pwd = _encryptSrv.Decrypt(formData.NewPWD)
@@ -90,20 +90,20 @@ public class eForm213 : YZServiceHandler
         var pwd = string.Empty;
         if (ChangePWD(hostData, out pwd))
         {
-            return new Result
+            return new 
             {
                 success = true,
                 pwd = pwd
             };
         }
 
-        return new Result
+        return new 
         {
             msg = "取得密碼失敗",
         };
     }
 
-    private bool ChangePWD(IEnumerable<FormData> hostData, out string pwd)
+    private bool ChangePWD(IEnumerable<Form213Data> hostData, out string pwd)
     {
         var sql = string.Empty;
         pwd = GenPWD();
@@ -165,7 +165,7 @@ public class eForm213 : YZServiceHandler
         }
     }
 
-    private bool SendMail(IEnumerable<FormData> hostData, string providerName)
+    private bool SendMail(IEnumerable<Form213Data> hostData, string providerName)
     {
         var mailContent = new StringBuilder();
         var formData = hostData.FirstOrDefault();
@@ -240,27 +240,3 @@ public class eForm213 : YZServiceHandler
 
 }
 
-class Result
-{
-    public bool success { get; set; }
-    public string msg { get; set; }
-    public string pwd { get; set; }
-}
-
-class FormData
-{
-    public int TaskID { get; set; }
-    public string CoCode { get; set; }
-    public string FormInstID { get; set; }
-    public string TargetDB { get; set; }
-    public string DBUserID { get; set; }
-    public string Comment { get; set; }
-    public string NewPWD { get; set; }
-    public System.DateTime? ChangPWDDate { get; set; }
-    public string ChangePWDUser { get; set; }
-    public System.DateTime? ValidityDateS { get; set; }
-    public System.DateTime? ValidityDateE { get; set; }
-    public bool? IsApproved { get; set; }
-    public string Host { get; set; }
-    public string ServiceName { get; set; }
-}

@@ -338,12 +338,6 @@ public class eForm049 : YZServiceHandler
     }
 }
 
-class Result
-{
-    public bool success { get; set; }
-    public string msg { get; set; }
-}
-
 class RespData
 {
     public bool success { get; set; }

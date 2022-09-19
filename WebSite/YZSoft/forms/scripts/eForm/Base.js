@@ -305,6 +305,7 @@ TOPCO = {
             text: msg,
             confirmButtonText: confirmButtonText
         }).then((result) => {
+            if (func === undefined) return;
             func(result.isConfirmed, result);
         });
     },//跳出提示訊息

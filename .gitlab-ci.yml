@@ -23,8 +23,9 @@ dev publish:
   variables:
     URL: "http://10.129.8.62:5010/v3/index.json" 
   script:      
-    - echo "==================================== website deploy ===================================="
+    - echo "==================================== website deploy ===================================="    
     - IISReset /STOP
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Include * | remove-Item -recurse     
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
     - IISReset /START
@@ -49,6 +50,7 @@ uat publish:
   script:        
     - echo "==================================== website deploy ===================================="
     - IISReset /STOP
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Include * | remove-Item -recurse 
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
     - IISReset /START
@@ -76,6 +78,7 @@ stage 10.129.1.92:
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
     - echo "==================================== website deploy ===================================="
     - IISReset /STOP
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Include * | remove-Item -recurse 
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Remove-Item -Path "$env:TARGET_PATH\\\WebSite\\App_Code\\Topco" -Recurse -Force
     - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
@@ -113,6 +116,7 @@ new stage publish:
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
     - echo "==================================== website deploy ===================================="
     - IISReset /STOP
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Include * | remove-Item -recurse 
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Remove-Item -Path "$env:TARGET_PATH\\\WebSite\\App_Code\\Topco" -Recurse -Force
     - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
@@ -145,7 +149,8 @@ new stage publish:
   script:    
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
     - echo "==================================== website deploy ===================================="
-    - IISReset /STOP    
+    - IISReset /STOP 
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Include * | remove-Item -recurse     
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Remove-Item -Path "$env:TARGET_PATH\\\WebSite\\App_Code\\Topco" -Recurse -Force
     - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
