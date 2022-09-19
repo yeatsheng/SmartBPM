@@ -24,8 +24,9 @@ dev publish:
     URL: "http://10.129.8.62:5010/v3/index.json" 
   script:      
     - echo "==================================== website deploy ===================================="
+    - $MSBUILD_PATH WebSite\website.publishproj /p:DeployOnBuild=true
     - IISReset /STOP
-    #- msbuild WebSite\website.publishproj /p:DeployOnBuild=true
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Include * | remove-Item -recurse     
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
     - IISReset /START
