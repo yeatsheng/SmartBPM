@@ -25,7 +25,7 @@ public class FRM071Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationA(Form071Data formData, UserInfoModel loginUser)
+    public string GetAllUsersInStationA(Form071Data formData)
     {
         var bpChainId = "supers-6";
         var appendUserId = "";
