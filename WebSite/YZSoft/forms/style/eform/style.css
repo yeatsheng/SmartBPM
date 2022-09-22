@@ -47,11 +47,11 @@ q:after {
 table {
     border-collapse: collapse;
     border-spacing: 0;
+    margin-bottom: 0!important;
 }
 
 a {
     text-decoration: none;
-    noFocusline: expression(this.onFocus=this.blur());
     outline: 0;
 }
 
@@ -66,7 +66,6 @@ a {
 /*img*/
 img {
     max-width: 100%;
-    width: expression(document.body.clientWidth>100?"100%": "auto");
     overflow: hidden;
 }
 
@@ -578,6 +577,11 @@ body {
     opacity: .9;
 }
 
+.bpm-form button.btn.btn-danger{
+    border-radius: 0px;
+    opacity: .9;
+}
+
 .bpm-form button.btn.btn-new {
     color: #fff;
     background-color: #6c757d;
@@ -754,7 +758,7 @@ body {
     .bpm-form .steps-bar .step-item {
         display: inline-block;
         position: relative;
-        width: 10%;
+        width: 12%;
         text-align: center;
         height: 6px;
         margin: 0 0 80px 0;
@@ -1342,6 +1346,7 @@ div#XDateTimePicker1, div#XTextBox1 {
 
 .bg-white{background: #FFFFFF;}
 .bg-yellow{background:#fefcea!important}
+.bg-red{background:#FFF4F2!important}
 .bg-gray{background: #ddd!important;}
 .bg-light-gray{background: #f6f6f6!important;}
 .bg-min-gray{background: #e2e3e5!important;border:1px solid #ccc!important;}
@@ -1355,6 +1360,10 @@ div#XDateTimePicker1, div#XTextBox1 {
 .ListText{text-align: left;text-indent: -13px;margin: 0 0 0 14px;}
 
 .TableAlignL{text-align: left; padding-left: 10px!important;}
+.TL{text-align: left; padding-left: 20px;}
+.MB5{margin-bottom:5px;}
+.MB15{margin-bottom: 15px;}
+.MA5{margin: 5px;}
 /*BPM*/.CommentsCell{text-align: left; padding-left: 10px!important;}
 
 .Border-left{border-left:1px solid #b6b6b6;}
@@ -1408,6 +1417,27 @@ textarea {
     -webkit-box-align: center!important;
     -ms-flex-align: center!important;
     align-items: center!important;
+    word-break: break-all!important;
+}
+
+.TitleTleft
+{
+    -webkit-box-flex: 0!important;
+    -ms-flex: 0 0 auto!important;
+    text-align: left!important;
+    padding: 10px!important;
+    line-height: 1.4!important;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-line-pack: left!important;
+    align-content: left!important;
+    -webkit-box-pack: left!important;
+    -ms-flex-pack: left!important;
+    justify-content: left!important;
+    -webkit-box-align: left!important;
+    -ms-flex-align: left!important;
+    align-items: left!important;
     word-break: break-all!important;
 }
 
@@ -1640,3 +1670,5 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
     margin-top: 2px!important; 
 }
 .Tb-middle{vertical-align: middle;}
+
+
