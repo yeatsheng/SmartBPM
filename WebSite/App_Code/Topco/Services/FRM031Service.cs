@@ -49,6 +49,28 @@ public class FRM031Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    /// <summary>
+    /// 取得發起人主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationF(Form031Data formData)
+    {
+        var nextUsers = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var bpChainId = "supers-6";
+        if(formData.APP_EFORM_COMMON.Cocode.Equals("T"))
+        {
+            bpChainId = "supers-5";
+        }
+        nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
+        }
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
 
     #region UI Data
     /// <summary>

@@ -25,6 +25,14 @@
         ddlFrequency.DataSource = srv.GetFrequency();
         ddlFrequency.DataBind();
         ddlFrequency.Items.Insert(0, "");
+
+        ddlSystemName.XDataBind = ddlSystemName.GetBPMBindingString(masterTable);
+        rblRequireClassName.XDataBind = rblRequireClassName.GetBPMBindingString(masterTable);
+        ddlFrequency.XDataBind = ddlFrequency.GetBPMBindingString(masterTable);
+        dtpFinishDate.XDataBind = dtpFinishDate.GetBPMBindingString(masterTable);
+        txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
+        txtRequireList.XDataBind = txtRequireList.GetBPMBindingString(masterTable);
+        txtBenefit.XDataBind = txtBenefit.GetBPMBindingString(masterTable);
     }
 
 </script>

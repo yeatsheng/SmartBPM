@@ -18,6 +18,14 @@
         var masterTable = "FRM031";
         var srv = new FRM031Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform031_FormName", "電腦程式需求單");
+
+        lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
+        lblRequireClassName.XDataBind = lblRequireClassName.GetBPMBindingString(masterTable);
+        lblFrequency.XDataBind = lblFrequency.GetBPMBindingString(masterTable);
+        lblFinishDate.XDataBind = lblFinishDate.GetBPMBindingString(masterTable);
+        lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
+        lblRequireList.XDataBind = lblRequireList.GetBPMBindingString(masterTable);
+        lblBenefit.XDataBind = lblBenefit.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -45,14 +53,86 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm031_System", "系統類別")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblSystemName" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_RequireClass", "需求種類")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblRequireClassName" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm031_Frequency", "使用頻率")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblFrequency" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_FinishDate", "期望完成日")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblFinishDate" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm031_Gist", "主旨")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblGist" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm031_RequireList", "需求說明")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblRequireList" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm031_Benefit", "效益說明")%>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblBenefit" runat="server"></aspxform:XLabel>                                                       
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <div class="col-12">
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform031_Desc", "注意事項")%>：
+                            </h2>
+                            <p class="ListText font-red">
+                                <%=PageLangs.Get("eform031_Exp1", "1.請申請人員填寫需求說明，並於程式完成後，驗收時填寫驗收意見。")%>
+                            </p>
+                            <p class="ListText font-red">
+                                <%=PageLangs.Get("eform031_Exp2", "2.處理與影響說明，請程式設計人員詳實填寫。")%>
+                            </p>
+                        </div>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>                    
                 </div>
             </section>
             <footer>
