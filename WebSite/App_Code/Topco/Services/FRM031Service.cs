@@ -34,11 +34,121 @@ public class FRM031Service
     /// 取得階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
     /// <returns></returns> 
     public string GetAllUsersInStationB(Form031Data formData)
     {
         var nextUsers = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var bpChainId = GetBPChainID(formData.APP_EFORM_COMMON.Cocode,formData.FRM031.SystemId);
+        var empno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin") : formData.APP_EFORM_COMMON.ApplyEmpNo;
+        nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, empno);
+        if(new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
+        }
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
-    } 
+    }
+
+    #region UI Data
+    /// <summary>
+    /// 取得系統類別資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetSystem(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT SystemId, SystemName FROM FRM031_R1 WHERE Status = 'Y' AND CoCode = @CoCode ORDER BY OrderNo");
+            var sqlParams = new { CoCode = cocode };
+            var dt = ee.ExecuteDataTable(sql,sqlParams);
+            if(dt.Rows.Count.Equals(0))
+            {
+                sql = string.Format(@"SELECT SystemId, SystemName FROM FRM031_R1 WHERE Status = 'Y' AND CoCode = '*' ORDER BY OrderNo");
+                dt = ee.ExecuteDataTable(sql);
+            }
+            return dt;
+        }
+    }
+    /// <summary>
+    /// 取得階層主管關卡簽核層級資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="systemid"></param>
+    /// <returns></returns>
+    public string GetBPChainID(string cocode , string systemid)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT BPChainID FROM FRM031_R1 WHERE Status = 'Y' AND CoCode = @CoCode AND SystemId=@SystemId");
+            var sqlParams = new { CoCode = cocode , SystemId = systemid };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            if (result == null)
+            {
+                sql = string.Format(@"SELECT BPChainID FROM FRM031_R1 WHERE Status = 'Y' AND CoCode = '*' AND SystemId=@SystemId");
+                result = ee.ExecuteScalar(sql, sqlParams);
+            }
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+    /// <summary>
+    /// 取得MIS主管關卡簽核角色資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="systemid"></param>
+    /// <returns></returns>
+    public string GetBPRoleID(string cocode , string systemid)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT BPRoleID FROM FRM031_R1 WHERE Status = 'Y' AND CoCode = @CoCode AND SystemId=@SystemId");
+            var sqlParams = new { CoCode = cocode , SystemId = systemid };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            if (result == null)
+            {
+                sql = string.Format(@"SELECT BPRoleID FROM FRM031_R1 WHERE Status = 'Y' AND CoCode = '*' AND SystemId=@SystemId");
+                result = ee.ExecuteScalar(sql, sqlParams);
+            }
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+    /// <summary>
+    /// 取得使用頻率資料
+    /// </summary>
+    /// <returns></returns>
+    public DataTable GetFrequency()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"select TypeId, TypeText from frm031_r3
+                                      where (CONVERT(varchar(10), GETDATE(), 111) BETWEEN CONVERT(varchar(10), StartDateTime, 111) AND CONVERT(varchar(10), EndDateTime, 111))
+                                      OR (StartDateTime IS NULL AND EndDateTime IS NULL)
+                                      OR (StartDateTime IS NULL AND CONVERT(varchar(10), GETDATE(), 111) <= CONVERT(varchar(10), EndDateTime, 111))
+                                      OR (EndDateTime IS NULL AND CONVERT(varchar(10), GETDATE(), 111) >= CONVERT(varchar(10), StartDateTime, 111))
+                                      order by SortNo asc");
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+    /// <summary>
+    /// 判斷是否為MIS人員
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public bool GetIsMIS(string empno)
+    {
+        var IsMIS = false;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select distinct empno,empnamec,deptno from dcd003$master where cocode='A' and ( deptno like '0025_' or deptno in ('00263', '00050')) and quitdate is null and estatus in ('1', '2') and empno = :empno");
+            var sqlParams = new { empno = empno };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            if (result != null)
+            {
+                IsMIS = true;
+            }
+        }
+        return IsMIS;
+    }
+    #endregion
 }
