@@ -78,19 +78,21 @@ public class FRM031Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public DataTable GetSystem(string cocode)
+    public IEnumerable<FRM031_R1> GetSystem(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"SELECT SystemId, SystemName FROM FRM031_R1 WHERE Status = 'Y' AND CoCode = @CoCode ORDER BY OrderNo");
-            var sqlParams = new { CoCode = cocode };
-            var dt = ee.ExecuteDataTable(sql,sqlParams);
-            if(dt.Rows.Count.Equals(0))
+            var sql = string.Format(@"SELECT SystemId, SystemName FROM FRM031_R1 WHERE Status = 'Y' AND CoCode=@CoCode ORDER BY OrderNo");
+            dynamic sqlParams = new System.Dynamic.ExpandoObject();
+            sqlParams.CoCode = cocode;
+            var result = new List<FRM031_R1>().AsEnumerable();
+            result = ee.Query<FRM031_R1>(sql, sqlParams);
+            if (!result.Any())
             {
-                sql = string.Format(@"SELECT SystemId, SystemName FROM FRM031_R1 WHERE Status = 'Y' AND CoCode = '*' ORDER BY OrderNo");
-                dt = ee.ExecuteDataTable(sql);
+                sqlParams.CoCode = "*";
+                result= ee.Query<FRM031_R1>(sql, sqlParams);
             }
-            return dt;
+            return result;
         }
     }
     /// <summary>
@@ -139,7 +141,7 @@ public class FRM031Service
     /// 取得使用頻率資料
     /// </summary>
     /// <returns></returns>
-    public DataTable GetFrequency()
+    public IEnumerable<FRM031_R3> GetFrequency()
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -149,7 +151,9 @@ public class FRM031Service
                                       OR (StartDateTime IS NULL AND CONVERT(varchar(10), GETDATE(), 111) <= CONVERT(varchar(10), EndDateTime, 111))
                                       OR (EndDateTime IS NULL AND CONVERT(varchar(10), GETDATE(), 111) >= CONVERT(varchar(10), StartDateTime, 111))
                                       order by SortNo asc");
-            return ee.ExecuteDataTable(sql);
+            var result = new List<FRM031_R3>().AsEnumerable();
+            result = ee.Query<FRM031_R3>(sql);
+            return result;
         }
     }
     /// <summary>

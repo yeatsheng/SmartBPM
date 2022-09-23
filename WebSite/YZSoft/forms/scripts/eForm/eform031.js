@@ -1,15 +1,6 @@
 ﻿$(document).ready(function () {
 
-    TOPCO.FnBeforeDraft = function (data) {
-        return applyDoTransaction(data);
-    }
 
-    TOPCO.FnBeforeSubmit = function (data) {
-        return applyDoTransaction(data);
-    }
-});
-TOPCO.FnsReady.push(function () {
-    TOPCO.lockRejectForm();
 });
 function applyDoTransaction(data) {
 
