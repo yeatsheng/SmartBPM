@@ -19,20 +19,33 @@
         var srv = new FRM031Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform031_FormName", "電腦程式需求單");
 
-        ddlSystemName.DataSource = srv.GetSystem(LoginUser.CoCode);
-        ddlSystemName.DataBind();
-        ddlSystemName.Items.Insert(0, "");
-        ddlFrequency.DataSource = srv.GetFrequency();
-        ddlFrequency.DataBind();
-        ddlFrequency.Items.Insert(0, "");
+        ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
+        ddlSystemId.DataBind();
+        ddlSystemId.Items.Insert(0, "");
+        ddlFrequencyType.DataSource = srv.GetFrequency();
+        ddlFrequencyType.DataBind();
+        ddlFrequencyType.Items.Insert(0, "");
 
-        ddlSystemName.XDataBind = ddlSystemName.GetBPMBindingString(masterTable);
-        rblRequireClassName.XDataBind = rblRequireClassName.GetBPMBindingString(masterTable);
-        ddlFrequency.XDataBind = ddlFrequency.GetBPMBindingString(masterTable);
+        ddlSystemId.XDataBind = ddlSystemId.GetBPMBindingString(masterTable);
+        rblRequireClass.XDataBind = rblRequireClass.GetBPMBindingString(masterTable);
+        ddlFrequencyType.XDataBind = ddlFrequencyType.GetBPMBindingString(masterTable);
         dtpFinishDate.XDataBind = dtpFinishDate.GetBPMBindingString(masterTable);
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtRequireList.XDataBind = txtRequireList.GetBPMBindingString(masterTable);
         txtBenefit.XDataBind = txtBenefit.GetBPMBindingString(masterTable);
+
+        foreach (ListItem listItem in ddlSystemId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform031_System_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlFrequencyType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform031_Frequency_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblRequireClass.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform031_RequireClass_{0}", listItem.Value), listItem.Text);
+        }
     }
 
 </script>
@@ -66,7 +79,7 @@
                             <%=PageLangs.Get("EForm031_System", "系統類別")%>
                         </div>
                         <div class="col-10 ContentB">
-                             <aspxform:XDropDownList ID="ddlSystemName" DataValueField="SystemId" DataTextField="SystemName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                             <aspxform:XDropDownList ID="ddlSystemId" DataValueField="SystemId" DataTextField="SystemName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -74,7 +87,7 @@
                             <%=PageLangs.Get("EForm031_RequireClass", "需求種類")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XRadioButtonList ID="rblRequireClassName" runat="server" RepeatDirection="Horizontal">
+                            <aspxform:XRadioButtonList ID="rblRequireClass" runat="server" RepeatDirection="Horizontal">
                                 <asp:ListItem Value="0" Text="新增程式"></asp:ListItem>
                                 <asp:ListItem Value="1" Text="修改程式"></asp:ListItem>
                             </aspxform:XRadioButtonList>
@@ -86,7 +99,7 @@
                             <%=PageLangs.Get("EForm031_Frequency", "使用頻率")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddlFrequency" DataValueField="TypeId" DataTextField="TypeText" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList ID="ddlFrequencyType" DataValueField="TypeId" DataTextField="TypeText" runat="server" CssClass="w-25"></aspxform:XDropDownList>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -172,7 +185,11 @@
                 TOPCO.lockRejectForm();
             });
             validateMsg = {
-            
+                ddlSystemNameValue: '<%= PageLangs.Get("eform031_validate_ddlSystem","請選擇系統類別") %>',
+                ddlFrequencyValue: '<%= PageLangs.Get("eform031_validate_ddlFrequency","請選擇使用頻率") %>',
+                txtGistValue: '<%= PageLangs.Get("eform031_validate_txtGist","請填寫主旨") %>',
+                txtRequireListValue: '<%= PageLangs.Get("eform031_validate_txtRequireList","請填寫需求說明") %>',
+                txtBenefitValue: '<%= PageLangs.Get("eform031_validate_txtBenefit","請填寫效益說明") %>',
             };
         </script>
     </form>

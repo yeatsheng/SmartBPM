@@ -4,5 +4,6 @@
 		public string CoCode { get; set; }
 		public string FormInstID { get; set; }
 	    public string SystemId { get; set; }
+	    public string SystemName { get; set; }
 }
 

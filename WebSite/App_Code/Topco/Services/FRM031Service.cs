@@ -39,9 +39,11 @@ public class FRM031Service
     {
         var nextUsers = "";
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //技術長
         var bpChainId = GetBPChainID(formData.APP_EFORM_COMMON.Cocode,formData.FRM031.SystemId);
-        var empno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin") : formData.APP_EFORM_COMMON.ApplyEmpNo;
-        nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, empno);
+        var deptno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? GetDeptNo(formData.APP_EFORM_COMMON.Cocode, misadmin) : formData.APP_EFORM_COMMON.ApplyDeptNO;
+        var empno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? misadmin : formData.APP_EFORM_COMMON.ApplyEmpNo;
+        nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
         if(new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
@@ -175,6 +177,16 @@ public class FRM031Service
             }
         }
         return IsMIS;
+    }
+    public string GetDeptNo(string cocode , string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select deptno from dcd003$master where cocode=:cocode and empno=:empno");
+            var sqlParams = new { cocode=cocode , empno = empno };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result != null ? result.ToString() : string.Empty;
+        }
     }
     #endregion
 }
