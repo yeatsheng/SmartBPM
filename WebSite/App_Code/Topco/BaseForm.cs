@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web;
+using System.Web.UI;
 using Topco.DAL.Services.DB;
 using Topco.DAL.Services.Encrypt;
 using Topco.Utility.Service.Authentication;
@@ -30,6 +31,7 @@ public class BaseForm : System.Web.UI.Page
     private UserInfoModel _loginUserVM;
     private bool _permission = true;
     private bool _isShowCostInfo = true;
+    private string jsVersion = "20220926001";//JS共用函式庫統一版本
     private string _permissionMsg;
     /// <summary>
     /// 開始執行時間
@@ -166,6 +168,22 @@ public class BaseForm : System.Web.UI.Page
 
         try
         {
+            foreach (var item in Header.Controls)
+            {
+                var ctrl = item as LiteralControl;
+                if (ctrl == null) continue;
+
+                var text = ctrl.Text;
+
+                if (string.IsNullOrEmpty(text) || !text.Contains("Base.min.js")) continue;
+                var jss = text.Split(new string[] { "\r\n" }, System.StringSplitOptions.None);
+                var baseJS = jss.FirstOrDefault(x => x.Contains("Base.min.js"));
+
+                ctrl.Text = text.Replace(baseJS, string.Format("    <script src=\"../../scripts/eForm/Base.min.js?{0}\"></script>", jsVersion));
+
+                break;
+            }
+
             ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.hasSendFormMsg={0}</script>",
                hasSendFormMsg("0", PageName.Substring(PageName.Length - 3), LoginUser.CoCode, LoginUser.UserID).ToString().ToLower()));
         }
