@@ -50,6 +50,7 @@ public class eForm031 : YZServiceHandler
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
                 break;
         }
 

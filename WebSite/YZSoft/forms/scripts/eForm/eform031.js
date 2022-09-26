@@ -23,6 +23,7 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
                 TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
                 TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
+                TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 setValue();
             } catch (e) {
                 return false;

@@ -74,6 +74,11 @@ public class FRM031Service
         return nextUsers;
     }
 
+    public string GetMisAdminBpRoleId(Form031Data formData)
+    {
+        return GetBPRoleID(formData.APP_EFORM_COMMON.Cocode, formData.FRM031.SystemId);
+    }
+
     #region UI Data
     /// <summary>
     /// 取得系統類別資料
