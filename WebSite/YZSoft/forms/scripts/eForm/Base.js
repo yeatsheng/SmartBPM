@@ -2,13 +2,8 @@
 var cancelButtonText = '取消';
 
 try {
-    $.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert2.min.js');
 
-    $('<link/>', {
-        rel: 'stylesheet',
-        type: 'text/css',
-        href: '/BPM/YZSoft/forms/style/eForm/sweetalert2.min.css'
-    }).appendTo('head');
+    TOPCO.initSwal();
 
     alert = function (msg, func, icon) {
         TOPCO.alert(msg, func, icon);
@@ -70,9 +65,11 @@ TOPCO = {
         return -1;
     }, //依照BPM工具列按鈕名稱取得索引位置
     handleNoPermisson: function (msg) {
-        alert(msg);
-        $('form').remove();
-        window.parent.history.go(-1);
+        $(document).ready(function () {
+            alert(msg);
+            $('form').remove();
+            window.parent.history.go(-1);
+        });
     },//沒有權限的表單處理
     convertToHTML: function (val) {
         if (val === undefined || val == null) return "";
@@ -277,6 +274,7 @@ TOPCO = {
 
     },//鎖住表單上所有控件
     alert: function (msg, func, icon) {
+        TOPCO.initSwal();
         Swal.fire({
             icon: icon,
             text: msg,
@@ -287,6 +285,7 @@ TOPCO = {
         });
     },//跳出提示訊息
     confirm: function (msg, func, icon) {
+        TOPCO.initSwal();
         Swal.fire({
             icon: icon,
             text: msg,
@@ -296,6 +295,17 @@ TOPCO = {
         }).then((result) => {
             func(result.isConfirmed, result);
         });
+    },
+    initSwal() {
+        if (typeof (Swal) != 'undefined') return;
+
+        $.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert2.min.js');
+
+        $('<link/>', {
+            rel: 'stylesheet',
+            type: 'text/css',
+            href: '/BPM/YZSoft/forms/style/eForm/sweetalert2.min.css'
+        }).appendTo('head');
     }
 };
 
