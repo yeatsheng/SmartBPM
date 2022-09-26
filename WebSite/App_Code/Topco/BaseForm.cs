@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
+using System.Web.UI.HtmlControls;
 using Topco.DAL.Services.DB;
 using Topco.DAL.Services.Encrypt;
 using Topco.Utility.Service.Authentication;
@@ -26,12 +27,14 @@ public class BaseForm : System.Web.UI.Page
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
 
+    private const string JS_VERSION = "20220926001";//JS共用函式庫統一版本
+    private const string CSS_VERSION = "20220926001";//css共用函式庫統一版本
+
     private Dictionary<string, string> _pageLangs;
     private Dictionary<string, string> _commonLangs;
     private UserInfoModel _loginUserVM;
     private bool _permission = true;
     private bool _isShowCostInfo = true;
-    private string jsVersion = "20220926001";//JS共用函式庫統一版本
     private string _permissionMsg;
     /// <summary>
     /// 開始執行時間
@@ -170,18 +173,26 @@ public class BaseForm : System.Web.UI.Page
         {
             foreach (var item in Header.Controls)
             {
-                var ctrl = item as LiteralControl;
-                if (ctrl == null) continue;
+                if ((item as LiteralControl) != null)
+                {
+                    var ctrl = item as LiteralControl;
+                    var text = ctrl.Text;
+                    if (string.IsNullOrEmpty(text) || !text.Contains("Base.min.js")) continue;
+                    var jss = text.Split(new string[] { "\r\n" }, System.StringSplitOptions.None);
+                    var baseJS = jss.FirstOrDefault(x => x.Contains("Base.min.js"));
 
-                var text = ctrl.Text;
+                    ctrl.Text = text.Replace(baseJS, string.Format("    <script src=\"../../scripts/eForm/Base.min.js?{0}\"></script>", JS_VERSION));
 
-                if (string.IsNullOrEmpty(text) || !text.Contains("Base.min.js")) continue;
-                var jss = text.Split(new string[] { "\r\n" }, System.StringSplitOptions.None);
-                var baseJS = jss.FirstOrDefault(x => x.Contains("Base.min.js"));
+                    continue;
+                }
 
-                ctrl.Text = text.Replace(baseJS, string.Format("    <script src=\"../../scripts/eForm/Base.min.js?{0}\"></script>", jsVersion));
+                if ((item as HtmlLink) != null)
+                {
+                    var link = item as HtmlLink;
+                    if (!link.Href.Contains("style.css")) continue;
 
-                break;
+                    link.Href = string.Format("../../style/eForm/style.css?{0}", CSS_VERSION);
+                }
             }
 
             ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.hasSendFormMsg={0}</script>",
