@@ -17,6 +17,7 @@
     {
         var masterTable = "FRM031";
         var srv = new FRM031Service(_dbSrv);
+        var formData = GetFormData<Form031Data>();
         uceFormHeader.FormName = PageLangs.Get("eform031_FormName", "電腦程式需求單");
 
         ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
@@ -33,6 +34,10 @@
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtRequireList.XDataBind = txtRequireList.GetBPMBindingString(masterTable);
         txtBenefit.XDataBind = txtBenefit.GetBPMBindingString(masterTable);
+        if (formData != null && formData.FRM031.FrequencyType.Equals("5"))
+        {
+            txtFrequency.XDataBind = txtFrequency.GetBPMBindingString(masterTable);
+        }
 
         foreach (ListItem listItem in ddlSystemId.Items)
         {
@@ -46,6 +51,8 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform031_RequireClass_{0}", listItem.Value), listItem.Text);
         }
+
+        txtFrequency.HiddenExpress = string.Format("javascript('isHidetxtFrequency',{0})", ddlFrequencyType.XDataBind);
     }
 
 </script>
@@ -100,6 +107,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDropDownList ID="ddlFrequencyType" DataValueField="TypeId" DataTextField="TypeText" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="txtFrequency" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50 pl-2"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">

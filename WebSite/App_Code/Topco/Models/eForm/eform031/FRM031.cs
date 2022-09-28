@@ -5,5 +5,6 @@
 		public string FormInstID { get; set; }
 	    public string SystemId { get; set; }
 	    public string SystemName { get; set; }
+	    public string FrequencyType { get; set; }
 }
 
