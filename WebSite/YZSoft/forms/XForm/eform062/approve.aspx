@@ -16,6 +16,16 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM062";
+        var srv = new FRM062Service(_dbSrv);
+
+        var formInfos = srv.GetForm(Request["tid"]);
+        List<string> formlist = new List<string>();
+        foreach(var item in formInfos)
+        {
+            formlist.Add("<a target='_blank' href=" + item.URL + ">" + item.FormName + "(" + item.Forminstid + ")" + "</a>");
+        }
+        lblAttachList.Text = string.Join("<br />", formlist);
+
         uceFormHeader.FormName = PageLangs.Get("eform062_FormName", "員工匯款明細");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         lblScript.XDataBind = lblScript.GetBPMBindingString(masterTable);
@@ -62,9 +72,14 @@
                         </div>
                     </div>
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm062_UsereFormHistory", "附加表單")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblAttachList" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
