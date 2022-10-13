@@ -3288,7 +3288,8 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
         success: function (action) {
             Ext.each(action.result.children, function (data, index, countriesItSelf) {
                 if (data) {
-                    var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(data.NodeName, data.StepID);
+                    //TODO 串接API置換
+                    var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(data.NodeName + ' - ' + data.OwnerDisplayName, data.StepID);
                     agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).addOption(newOp);
                 }
             });

@@ -1,18 +1,6 @@
 ﻿var confirmButtonText = '確認';
 var cancelButtonText = '取消';
 
-try {
-
-    TOPCO.initSwal();
-
-    alert = function (msg, func, icon) {
-        TOPCO.alert(msg, func, icon);
-    }
-
-} catch (e) {
-    console.log(e);
-}
-
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     FnsReady: [],
@@ -309,6 +297,18 @@ TOPCO = {
     }
 };
 
+try {
+
+    TOPCO.initSwal();
+
+    alert = function (msg, func, icon) {
+        TOPCO.alert(msg, func, icon);
+    }
+
+} catch (e) {
+    console.log(e);
+}
+
 
 agent.on({
     ready: function () {
@@ -335,6 +335,7 @@ agent.on({
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
+
         if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data);
         TOPCO.showLoading(false);
         return result;
@@ -361,7 +362,7 @@ $(document).keydown(function (e) {
     if (key === 13) return false;
 
 });
-
+ 
 $(window).resize(function () {
     var win = $(this).width();
     if (win < 768) { //宽度小于1493时，按1493和窗口实际宽度计算等比
