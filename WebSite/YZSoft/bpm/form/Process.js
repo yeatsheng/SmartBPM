@@ -715,19 +715,28 @@ Ext.define('YZSoft.bpm.form.Process', {
                             params: rv,
                             success: function () {
                                 var msg = me.getPostResultMessage(rv);
-                                Ext.Msg.show({
-                                    title: RS.$('Form_PostSuccess_Title'),
-                                    msg: RS.$1(msg),
-                                    buttons: Ext.Msg.OK,
-                                    icon: Ext.Msg.INFO,
-                                    fn: function () {
-                                        me.fireEventExt('afterProcess', rv);
-                                        me.fireEventExt('afterSubmit', 'Process', rv);
-                                        me.fireEventExt('modified', 'Process', rv);
-                                        me.fireEventExt('submit', 'Process', rv);
-                                        me.close();
-                                    }
-                                });
+
+                                if (me.items.items[0].items.items[1].contentWindow.YZSoft.TOPCO.HiddenPostResultMessage) {
+                                    me.fireEventExt('afterProcess', rv);
+                                    me.fireEventExt('afterSubmit', 'Process', rv);
+                                    me.fireEventExt('modified', 'Process', rv);
+                                    me.fireEventExt('submit', 'Process', rv);
+                                    me.close();
+                                } else {
+                                    Ext.Msg.show({
+                                        title: RS.$('Form_PostSuccess_Title'),
+                                        msg: RS.$1(msg),
+                                        buttons: Ext.Msg.OK,
+                                        icon: Ext.Msg.INFO,
+                                        fn: function () {
+                                            me.fireEventExt('afterProcess', rv);
+                                            me.fireEventExt('afterSubmit', 'Process', rv);
+                                            me.fireEventExt('modified', 'Process', rv);
+                                            me.fireEventExt('submit', 'Process', rv);
+                                            me.close();
+                                        }
+                                    });
+                                }
                             }
                         });
                     }
