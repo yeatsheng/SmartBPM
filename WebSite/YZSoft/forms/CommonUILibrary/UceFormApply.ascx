@@ -69,7 +69,7 @@
 
     RecedeBack = function (btn_ele) {
 
-        if (!confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
+        if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
 
         var $txtComment = $('#uceFormComment_txtComment');
         YZSoft.TOPCO.RecedeComment = $txtComment.val();

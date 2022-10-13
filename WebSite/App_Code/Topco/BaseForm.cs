@@ -195,7 +195,7 @@ public class BaseForm : System.Web.UI.Page
                 }
             }
 
-            ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.hasSendFormMsg={0}</script>",
+            ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.HiddenPostResultMessage={0}</script>",
                hasSendFormMsg("0", PageName.Substring(PageName.Length - 3), LoginUser.CoCode, LoginUser.UserID).ToString().ToLower()));
         }
         catch (Exception ex)
