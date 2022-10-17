@@ -1,18 +1,6 @@
 ﻿var confirmButtonText = '確認';
 var cancelButtonText = '取消';
 
-try {
-
-    TOPCO.initSwal();
-
-    alert = function (msg, func, icon) {
-        TOPCO.alert(msg, func, icon);
-    }
-     
-} catch (e) {
-    console.log(e);
-}
-
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     FnsReady: [],
@@ -309,6 +297,17 @@ TOPCO = {
     }
 };
 
+try {
+
+    TOPCO.initSwal();
+
+    alert = function (msg, func, icon) {
+        TOPCO.alert(msg, func, icon);
+    }
+
+} catch (e) {
+    console.log(e);
+}
 
 agent.on({
     ready: function () {
