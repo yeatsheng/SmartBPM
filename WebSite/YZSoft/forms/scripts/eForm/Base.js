@@ -8,7 +8,7 @@ try {
     alert = function (msg, func, icon) {
         TOPCO.alert(msg, func, icon);
     }
-
+     
 } catch (e) {
     console.log(e);
 }
