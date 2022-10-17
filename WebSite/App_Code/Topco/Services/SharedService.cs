@@ -1,17 +1,24 @@
-﻿using System;
+﻿using BPM.Client;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using System.Web;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Services;
 
 /// <summary>
 /// CommonService 的摘要描述
 /// </summary>
 public class SharedService
 {
+    private readonly IDbService _dbSrv;
+    private readonly ILogService _logSrv;
     public SharedService()
     {
-
+        _dbSrv = new DbService();
+        _logSrv = new LogService();
     }
 
     /// <summary>
@@ -89,5 +96,34 @@ public class SharedService
             return sBuilder.ToString();
         }
     }
+    /// <summary>
+    /// 設定關卡補充資訊
+    /// </summary>
+    /// <param name="data"></param>
+    /// <returns></returns>
+    public bool SetExtraStepInfo(ExtraStepDataModel data)
+    {
+        try
+        {
+            var sql = @"
+                INSERT INTO TOPCO_BPM.dbo.App_BPM_ExtraInstProcSteps([StepID],[TaskID],[HasReportTo])
+                select (select max(StepID) from BPMDB.dbo.BPMInstProcSteps where TaskID = @TaskID) as 'StepID',@TaskID as 'TaskID', @HasReportTo as 'HasReportTo'
+            ";
+            var sqlParams = new
+            {
+                TaskID = data.TaskID,
+                HasReportTo = data.HasReportTo.Value
+            };
 
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                return ee.Execute(sql, sqlParams) > 0;
+            }            
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+        return false;
+    }
 }
