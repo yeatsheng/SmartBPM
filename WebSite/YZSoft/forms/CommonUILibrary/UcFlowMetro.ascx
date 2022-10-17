@@ -38,7 +38,6 @@
 
         if ($trHistory.length > 0) {
 
-
             var lastUser = '';
             var appendUsers = [];
             var coSignName = '<%=PageLangs.Get("countersigned", "會簽中")%>';
@@ -125,6 +124,12 @@
 
                 $ulFlow.append('<li class="' + className + '" step-name="' + user + '">' + contentHtml + agnetHtml + '</li>');
             }
+
+            if ($trHistory.length > 0 && $($trHistory[$trHistory.length - 1]).hasClass('TaskState_Approved')) {
+                $($trHistory[$trHistory.length - 2]).find('.ActionCell').html('<%=PageLangs.Get("Archive", "歸檔")%>');
+                $($trHistory[$trHistory.length - 1]).remove();
+            }
+            debugger;
         }
     });
 </script>
