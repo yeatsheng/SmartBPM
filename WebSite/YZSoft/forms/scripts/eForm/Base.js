@@ -346,6 +346,14 @@ agent.on({
     },
     afterSubmit: function (proc, info) {
         if (info.success != true) TOPCO.showLoading(false);
+
+        var postData = {
+            TaskID: info.TaskID,
+            HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
+        };
+
+        if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
+
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
     }
 });

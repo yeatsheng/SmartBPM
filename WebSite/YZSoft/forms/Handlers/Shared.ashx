@@ -9,6 +9,13 @@ using Newtonsoft.Json.Linq;
 
 public class Shared : YZServiceHandler
 {
+    private readonly SharedService _sharedSrv;
+
+    public Shared()
+    {
+        _sharedSrv = new SharedService();
+    }
+
     /// <summary>
     /// 取得簽核腳色
     /// </summary>
@@ -63,6 +70,20 @@ public class Shared : YZServiceHandler
                 _bpmClientSrv.DeleteDraft(conn, data.dfaftid);
             }
         }
+        return null;
+    }
+    /// <summary>
+    /// 設定關卡補充資訊
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object SetExtraStepInfo(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var data = yzReq.GetFromPostData<ExtraStepDataModel>();
+
+        _sharedSrv.SetExtraStepInfo(data);
+
         return null;
     }
 }
