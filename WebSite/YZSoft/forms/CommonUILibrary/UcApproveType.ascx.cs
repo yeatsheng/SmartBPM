@@ -34,7 +34,6 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
                 var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
                 var responsedata = data["ResponseData"].ToString();
                 var ProjectsData = JsonConvert.DeserializeObject<ProjectsObj[]>(responsedata);
-                ddlProjects.Items.Insert(0, new ListItem(PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…"), "0"));
                 foreach (var item in ProjectsData)
                 {
                     ddlProjects.Items.Add(new ListItem
@@ -46,6 +45,10 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
             }
         }
 
+        rblApproveType.XDataBind = rblApproveType.GetBPMBindingString("");
+        ddlProjects.PromptText = PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…");
+        ddlProjects.Express = string.Format("javascript('Resetddl',{0})", rblApproveType.XDataBind);
+        ddlProjects.DisableExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
 
         rblApproveType.Enabled = !ReadOnly;
         if (!ReadOnly) ddlProjects.CssClass = ddlProjects.CssClass.Replace("d-none", "");

@@ -17,12 +17,12 @@
     </div>
 </div>
 <script>
-    var $divApproveType = $('#<%= rblApproveType.ClientID %>');
-    var $rblApproveType = $divApproveType.find('input:checked');
-    var $divProjects = $('#<%= ddlProjects.ClientID %>');
-    var $ddlProjects = $divProjects.find('select');
-    $divApproveType.on('change', function (e) {
-        console.log($rblApproveType);
-        $ddlProjects.val(0);
-    }); 
+    function Resetddl() {
+        return '';
+    }
+    function Disableddl(val) {
+        if (val != 'true') {
+            return true;
+        }
+    }
 </script>
