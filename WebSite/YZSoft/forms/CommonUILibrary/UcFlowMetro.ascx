@@ -17,7 +17,13 @@
         var $firstRow = $('table.SignTraceDefault tr.DataRow').first();
         if ($firstRow.length > 0 && $firstRow.find('td.SignCell').html().indexOf('電子秘書') == 0) {
             //批次發單歷程顯示調整
-            $firstRow.remove();
+            var applyName = $firstRow.find('td.SignCell').html().split(':')[1];
+            applyName = applyName.substr(0, applyName.indexOf(')'));
+            var receiverName = $($('table.SignTraceDefault tr.DataRow')[$('table.SignTraceDefault tr.DataRow').length - 1]).find('.SignCell').html();
+
+            if (applyName == receiverName) $firstRow.remove();
+            else $firstRow.find('td.SignCell').html(applyName);
+           
             if ($('table.SignTraceDefault tr.DataRow').length <= 1) {
                 $('#divSignHistory').remove();
                 $('#<%= h2Status.ClientID %>').remove();
@@ -129,7 +135,6 @@
                 $($trHistory[$trHistory.length - 2]).find('.ActionCell').html('<%=PageLangs.Get("Archive", "歸檔")%>');
                 $($trHistory[$trHistory.length - 1]).remove();
             }
-            debugger;
         }
     });
 </script>
