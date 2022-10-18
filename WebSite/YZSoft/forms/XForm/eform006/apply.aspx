@@ -21,6 +21,9 @@
         uceFormHeader.FormName = PageLangs.Get("eform006_FormName", "內部通知單");
         //txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtDescContent.XDataBind = txtDescContent.GetBPMBindingString(masterTable);
+
+        ucApproveType1.CoCode = LoginUser.CoCode;
+        ucApproveType1.EmpNo = LoginUser.UserID;
     }
 </script>
 <!DOCTYPE html>

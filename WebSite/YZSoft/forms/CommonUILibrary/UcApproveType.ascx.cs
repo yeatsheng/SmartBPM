@@ -18,13 +18,16 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
     public string SelectedText { get; set; }
     public string SelectedValue { get; set; }
     public bool ReadOnly { get; set; }
+    public string CoCode { get; set; }
+    public string EmpNo { get; set; }
+    private string BindTable { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjects");
-        object postdata = new { CoCode = "H", EmpNo = "02006", QueryDate = "20210125" };
+        object postdata = new { CoCode = CoCode, EmpNo = EmpNo, QueryDate = DateTime.Now.ToString("yyyyMMdd") };
         if (_commonSrv.PostAPI(LoginUser.UserID, LoginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
         {
             JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
@@ -32,20 +35,23 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
             if (jsonTextReader.Read())
             {
                 var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                var responsedata = data["ResponseData"].ToString();
-                var ProjectsData = JsonConvert.DeserializeObject<ProjectsObj[]>(responsedata);
-                foreach (var item in ProjectsData)
+                if (data["ResponseData"] != null)
                 {
-                    ddlProjects.Items.Add(new ListItem
+                    var responsedata = data["ResponseData"].ToString();
+                    var ProjectsData = JsonConvert.DeserializeObject<ProjectsObj[]>(responsedata);
+                    foreach (var item in ProjectsData)
                     {
-                        Text = item.PROJNO+" "+item.DSC,
-                        Value = item.PROJNO
-                    });
-                }
+                        ddlProjects.Items.Add(new ListItem
+                        {
+                            Text = item.PROJNO + " " + item.DSC,
+                            Value = item.PROJNO
+                        });
+                    }
+                }               
             }
         }
 
-        rblApproveType.XDataBind = rblApproveType.GetBPMBindingString("");
+        rblApproveType.XDataBind = rblApproveType.GetBPMBindingString(BindTable);
         ddlProjects.PromptText = PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…");
         ddlProjects.Express = string.Format("javascript('Resetddl',{0})", rblApproveType.XDataBind);
         ddlProjects.DisableExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
@@ -53,13 +59,20 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         rblApproveType.Enabled = !ReadOnly;
         if (!ReadOnly) ddlProjects.CssClass = ddlProjects.CssClass.Replace("d-none", "");
         if (!ReadOnly) lblExp.CssClass = lblExp.CssClass.Replace("d-none", "");
-        if (ReadOnly) lblProjects.CssClass = lblProjects.CssClass.Replace("d-none", "");
+        if (ReadOnly) lblProjName.CssClass = lblProjName.CssClass.Replace("d-none", "");
         lblExp.Text = PageLangs.Get("EForm_SelectApproveType", "(請務必選取簽核流程路徑)");
+        lblProjName.XDataBind = lblProjName.GetBPMBindingString(BindTable);
         foreach (ListItem listItem in ddlProjects.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm_Projects_{0}", listItem.Value), listItem.Text);
         }
     }
+    /// <summary>
+    /// 是否顯示簽核類別
+    /// </summary>
+    /// <param name="coCode">表單公司別</param>
+    /// <param name="deptNo">申請部門代碼</param>
+    /// <returns></returns>
     public bool HasApproveType(string coCode, string deptNo)
     {
         object result = null;
