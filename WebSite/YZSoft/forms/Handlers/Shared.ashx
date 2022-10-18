@@ -10,10 +10,12 @@ using Newtonsoft.Json.Linq;
 public class Shared : YZServiceHandler
 {
     private readonly SharedService _sharedSrv;
+    private readonly ProcessService _procSrv;
 
     public Shared()
     {
         _sharedSrv = new SharedService();
+        _procSrv = new ProcessService();
     }
 
     /// <summary>
@@ -86,6 +88,29 @@ public class Shared : YZServiceHandler
 
         return null;
     }
+
+    public object OrderEmp(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<OrderEmpModel>();
+            var consignData = data.empnos.Split(';').Select(x => new APP_EFORM_COSIGN
+            {
+                CosignUser = x
+            });
+
+            data.empnos = _procSrv.GetBPCoSignAllUsers(consignData);
+            return data;
+        }
+        catch (Exception ex)
+        {
+            var errMsg = string.Empty;
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex, errMsg);
+            throw ex;
+        }
+    }
+
 }
 
 class CoSignPostModel
@@ -98,4 +123,9 @@ class HandleFormModel
 {
     public int? taskid { get; set; }
     public string dfaftid { get; set; }
+}
+
+class OrderEmpModel
+{
+    public string empnos { get; set; }
 }
