@@ -38,39 +38,35 @@
             //顯示接案人選取功能
             if (bpStation.Equals("B") || bpStation.Equals("G"))
             {
-                //lblReceiver.Visible = true;
                 divReceiver.Visible = true;
+                if (!string.IsNullOrEmpty(hfDataPid.Value))
+                {
+                    divEditReceiver.Visible = true;
+                }
 
                 ccReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
                 ccReceiver.DataBind();
 
-                if (bpStation.Equals("G"))
+                if (bpStation.Equals("B"))
                 {
-                    receiverRequired.Visible = false;
+                    receiverRequired.Visible = true;
                 }
             }
 
             //顯示已處理過的接案人名字
-            if (bpStation.Equals("F") || bpStation.Equals("G"))
+            if (!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpDetail))
             {
-                if (!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpDetail))
+                divReceiver.Visible = true;
+
+                string[] receiveEmpDetail = formData.FRM029.ReceiveEmpDetail.Split(new char[] { ';' });
+                List<string> receiveEmpName = new List<string>();
+                foreach (var item in receiveEmpDetail)
                 {
-                    if (bpStation.Equals("G"))
-                    {
-                        divReceiver.Visible = true;
-                        receiverRequired.Visible = false;
-                    }
-
-                    string[] receiveEmpDetail = formData.FRM029.ReceiveEmpDetail.Split(new char[] { ';' });
-                    List<string> receiveEmpName = new List<string>();
-                    foreach (var item in receiveEmpDetail)
-                    {
-                        receiveEmpName.Add(item.Remove(0, item.IndexOf('_') + 1));
-                    }
-
-                    lblReceiver.Visible = true;
-                    lblReceiver.InnerText = string.Join(";", receiveEmpName.ToArray());
+                    receiveEmpName.Add(item.Remove(0, item.IndexOf('_') + 1));
                 }
+
+                lblReceiver.Visible = true;
+                lblReceiver.InnerText = string.Join(";", receiveEmpName.ToArray());
             }
 
             //顯示AMS編輯區塊
@@ -227,7 +223,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
                         </div>
-                        <div class="col-10 ContentA BrText">
+                        <div class="col-10 ContentA BrText AlignL">
                             <label id="lblSystemName"></label>
                         </div>
                     </div>
@@ -236,7 +232,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_ApplyType", "申請類別")%>
                         </div>
-                        <div class="col-10 ContentA BrText">
+                        <div class="col-10 ContentA BrText AlignL">
                             <label id="lblApplyType"></label>
                         </div>
                     </div>
@@ -247,7 +243,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
-                        <div class="col-10 ContentA BrText">
+                        <div class="col-10 ContentA BrText AlignL">
                             <label id="lblUserNo"></label>
                         </div>
                     </div>
@@ -256,7 +252,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked disabled>
@@ -286,7 +282,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked disabled>
@@ -304,7 +300,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="moreAccounts" id="rbNo" value="NO" disabled>
@@ -322,7 +318,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <label id="lblExpStartDate"></label>
                                 <div class="symbol">&nbsp;~&nbsp;</div>
@@ -353,12 +349,12 @@
 
                     <div class="row TBborder" id="divReceiver" runat="server" visible="false">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red" id="receiverRequired" runat="server">*</span>
+                            <span class="font-red" id="receiverRequired" runat="server" visible="false">*</span>
                             <%=PageLangs.Get("EForm029_ReceiveEmployee", "接案人")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
-                            <label class="mb-3" id="lblReceiver" runat="server" visible="false"></label>
-                            <div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <label id="lblReceiver" runat="server" visible="false"></label>
+                            <div class="mt-3" id="divEditReceiver" runat="server" visible="false">
                                 <div class="w100-btn" style="margin: 0 0 0 0;">
                                     <cc1:AutoComplete ID="ccReceiver" TextField="empnamec" ValueField="empno"
                                         runat="server" SearchField="empno,empnamec" class="yz-xform-field-wrap">

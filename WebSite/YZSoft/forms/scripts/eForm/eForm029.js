@@ -1065,7 +1065,7 @@ function setValue() {
             TOPCO.setFormValue(formId, 'ExpEndDate', $('#cpExpEndDate').val().replaceAll("-", "/"));
         }
 
-        const deptNoT = ["S3000", "S3020"];
+        const deptNoT = ["S3000", "S3020", "S3010"];
         const deptNoOther = ["00180", "00220", "00221", "00222", "Z0001"];
         if ((YZSoft.LoginUser.CoCode.indexOf("T") == 0 && deptNoT.includes(YZSoft.LoginUser.DeptNo) == false)
             || (YZSoft.LoginUser.CoCode.indexOf("T") != 0 && deptNoOther.includes(YZSoft.LoginUser.DeptNo) == false)) {
