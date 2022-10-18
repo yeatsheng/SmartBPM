@@ -64,7 +64,7 @@
                         </div>
                     </div>
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" HasOption="true"/>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
