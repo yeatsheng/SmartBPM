@@ -198,6 +198,10 @@ public class ProcessService
             return string.Join(";", data.Select(x => x.CosignUser));
         }
     }
+    public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns, bool? IsCosignByAdd)
+    {
+        return GetBPCoSignAllUsers(cosigns, IsCosignByAdd.HasValue ? IsCosignByAdd.Value : false);
+    }
     #endregion
 
     #region 階層主管
