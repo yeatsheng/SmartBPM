@@ -175,7 +175,8 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         YZAuthHelper.AshxAuthCheck();
 
         //非表單相關的handler不用進行後續的程式處理
-        if (!context.Request.Path.StartsWith("/BPM/YZSoft/Forms/Handlers/")) return;
+        if (!context.Request.Path.StartsWith("/BPM/YZSoft/Forms/Handlers/")
+            && !context.Request.UrlReferrer.AbsolutePath.Contains("TaskTraceInfo.aspx")) return;
 
         try
         {
