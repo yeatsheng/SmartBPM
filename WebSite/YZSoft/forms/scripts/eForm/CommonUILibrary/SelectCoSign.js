@@ -168,12 +168,24 @@ TOPCO.FnsReady.push(function () {
 
     if (rows.length === 0 && grid !== undefined) grid.clearBlocks();
 
-    rows.forEach(function (row) {
-        var cosignUser = row['CosignUser'];
-        var cosignUserName = row['CosignUserName'];
-        if (cosignUser == '') return;
-        emps += ('"' + cosignUserName + '"(' + cosignUser + ');');
-    });
+    var empnos = rows.map(r => r.CosignUser);
+
+    if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].IsCosignByAdd !== true) {
+
+        var result = TOPCO.ajax('../../Handlers/Shared.ashx?method=OrderEmp'
+            , { empnos: empnos.join(';') });
+
+        if (result != null) empnos = result.empnos.split(';');
+    }
+
+    for (var i = 0; i < empnos.length; i++) {
+        var empno = empnos[i];
+        var matchInfo = rows.filter(function (f) { return f['CosignUser'] == empno });
+
+        if (matchInfo.length === 0) continue;
+
+        emps += ('"' + matchInfo[0].CosignUserName + '"(' + matchInfo[0].CosignUser + ');');
+    }
 
     var $divCoSign = $('#divCoSign');
     var $textarea = $divCoSign.find('textarea');
@@ -184,7 +196,7 @@ TOPCO.FnsReady.push(function () {
     }
 
     $divCoSign.addClass("text-start");
-    $divCoSign.html('<div class="col-12">' + emps.replaceAll('"', '') + '</div>');
+    $divCoSign.html('<div class="col-12 ContentA AlignL" style="padding-left: 15px;">' + emps.replaceAll('"', '') + '</div>');
 });
 
 $(document).ready(function () {
@@ -221,7 +233,7 @@ $(document).ready(function () {
                 grid.appendBlock(0);
                 grid.Blocks[i].Eles[1].setValue(empno);
                 grid.Blocks[i].Eles[2].setValue(name);
-               
+
                 cosigns += user + ';';
             }
 

@@ -322,6 +322,10 @@ agent.on({
             })
         }
 
+        if (TOPCO.getUrlParams().did !== undefined) {
+            $('#uceFormApplyInfoHR_lblFormInstID span').html(TOPCO.getUrlParams().did);
+        }
+
         //有EIP外框
         if (window.parent.parent.location.href != window.parent.location.href) {
             var eipPrint = window.parent.parent.document.getElementById('panelicon');
