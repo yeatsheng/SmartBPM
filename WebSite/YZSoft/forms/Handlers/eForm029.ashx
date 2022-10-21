@@ -55,10 +55,12 @@ public class eForm029 : YZServiceHandler
             case "J":
             case "K":
             case "B":
-            case "F":
             case "G":
             case "I":
             case "Finish":
+                break;
+            case "F":
+                result.SetupUsageUsers = GetSetupUsageUsers(formData);
                 break;
             default:
                 result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
@@ -620,6 +622,96 @@ public class eForm029 : YZServiceHandler
             content = content
         };
     }
+    /// <summary>
+    /// 取得AMS功能編輯功能資料
+    /// </summary>
+    /// <param name="formData">表單資料</param>
+    public string GetSetupUsageUsers(Form029Data formData)
+    {
+        var tableData = GetFormData<Form029Data>(); //取得資料表資料
+        var formUsers = formData.FRM029.SetupUsageUsers.Split(';');
+        List<AMSData> tableAll = new List<AMSData>();
+        List<AMSData> formAll = new List<AMSData>();
+        var users = "";
+        List<string> table = new List<string>();
+        List<string> form = new List<string>();
+        List<string> tablenotform = new List<string>();
+        List<string> formnottable = new List<string>();
+        if (tableData.FRM029.SetupUsageUsers != null)
+        {
+            var tableUsers = tableData.FRM029.SetupUsageUsers.Split(';');
+            for (var i = 0; i < tableUsers.Length; i++)
+            {
+                var tableams = tableUsers[i].Split(':');
+                table.Add(tableams[0]);
+                tableAll.Add(new AMSData() { AMSSystem = tableams[0], AMSUsers = tableams[1] });
+            }
+            for (var j = 0; j < formUsers.Length; j++)
+            {
+                var formams = formUsers[j].Split(':');
+                form.Add(formams[0]);
+                formAll.Add(new AMSData() { AMSSystem = formams[0], AMSUsers = formams[1] });
+            }
+
+            tablenotform = table.Except(form).ToList(); //資料表和表單不同的AMS系統號
+            formnottable = form.Except(table).ToList(); //表單和資料表不同的AMS系統號
+
+
+            for (var i = 0; i < tableUsers.Length; i++)
+            {
+                var tableams = tableUsers[i].Split(':');
+                for (var j = 0; j < formUsers.Length; j++)
+                {
+                    var formams = formUsers[j].Split(':');
+                    //資料表系統號等於表單系統號
+                    if (tableams[0].Equals(formams[0]))
+                    {
+                        var formemp = formams[1].Split(',');
+                        for (var k = 0; k < formemp.Length; k++)
+                        {
+                            if (!tableams[1].Contains(formemp[k]))
+                                users += tableams[0] + ":" + tableams[1] + "," + formemp[k] + ";";
+                        }
+                    }
+                }
+            }
+            users = users.TrimEnd(';');
+            //撈取資料表系統號和表單系統號不同的資料
+            foreach(var a in tablenotform)
+            {
+                foreach(var b in tableAll)
+                {
+                    if(a.Equals(b.AMSSystem))
+                    {
+                        users += ";" + b.AMSSystem + ":" + b.AMSUsers;
+                    }
+                }
+            }
+            //撈取表單系統號和資料表系統號不同的資料
+            foreach(var c in formnottable)
+            {
+                foreach(var d in formAll)
+                {
+                    if(c.Equals(d.AMSSystem))
+                    {
+                        users += ";" + d.AMSSystem + ":" + d.AMSUsers;
+                    }
+                }
+            }
+            users = users.TrimEnd(',');
+        }
+        else
+        {
+            users = formData.FRM029.SetupUsageUsers;
+        }
+
+        return users;
+    }
+}
+class AMSData
+{
+    public string AMSSystem { get; set; }
+    public string AMSUsers { get; set; }
 }
 
 class ApplyTypeContentResult : Result
