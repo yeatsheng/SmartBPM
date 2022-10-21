@@ -3286,9 +3286,20 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
             method: 'GetRecedeBackSteps'
         },
         success: function (action) {
+
+            var langData = undefined;
+            if (YZSoft.LoginUser.Lang !== 'zh_TW') {
+                var apiUrl = TOPCO.API_URL + '/Lang?ProjName=BPM&PageName=ProcNodeName&Lang=' + YZSoft.LoginUser.Lang + '&OutType=keyByCht';
+                langData = TOPCO.ajax(apiUrl);
+            }
+
             Ext.each(action.result.children, function (data, index, countriesItSelf) {
                 if (data) {
-                    //TODO 串接API置換
+                    //進行關卡選項內容多語化置換
+                    if (langData !== undefined && langData[data.NodeName] !== undefined) {
+                        data.NodeName = langData[data.NodeName];
+                    }
+
                     var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(data.NodeName + ' - ' + data.OwnerDisplayName, data.StepID);
                     agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).addOption(newOp);
                 }
