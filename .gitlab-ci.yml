@@ -110,7 +110,7 @@ new stage publish:
     - web
     - win 
   variables:
-    URL: "http://microservice.topco-global.com:5010/v3/index.json" 
+    URL: "http://10.129.10.65:5010/v3/index.json" 
   when: manual    
   script:    
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
@@ -123,6 +123,11 @@ new stage publish:
     - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
     - IISReset /START    
     - echo "==================================== process dll build ===================================="    
+    - cd Topco.Process
+    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
+    - '& "$env:NUGET_PATH" restore'
+    - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
+    - cd ..
     - Copy-Item -Path  "Topco.Process\\bin\\Debug\\*" -Destination "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force
     - echo "==================================== process deploy ===================================="
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
