@@ -24,4 +24,5 @@ public class FRM029DestinationUser
     /// </summary>
     public string DestinationUserA { get; set; }
     public string SetupUsageUsers { get; set; }
+    public string SetupUsageUsersDetail { get; set; }
 }

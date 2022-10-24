@@ -43,6 +43,7 @@ public class eForm029 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form029Data>();
+        var tableData = GetFormData<Form029Data>(); //取得資料表資料
         var result = new FRM029DestinationUser();
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
@@ -60,7 +61,8 @@ public class eForm029 : YZServiceHandler
             case "Finish":
                 break;
             case "F":
-                result.SetupUsageUsers = GetSetupUsageUsers(formData);
+                result.SetupUsageUsers = GetSetupUsageData(formData.FRM029.SetupUsageUsers,tableData.FRM029.SetupUsageUsers);
+                result.SetupUsageUsersDetail = GetSetupUsageData(formData.FRM029.SetupUsageUsersDetail,tableData.FRM029.SetupUsageUsersDetail);
                 break;
             default:
                 result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
@@ -625,21 +627,21 @@ public class eForm029 : YZServiceHandler
     /// <summary>
     /// 取得AMS功能編輯功能資料
     /// </summary>
-    /// <param name="formData">表單資料</param>
-    public string GetSetupUsageUsers(Form029Data formData)
+    /// <param name="fUsers">表單資料</param>
+    /// <param name="tUsers">資料表資料</param>
+    public string GetSetupUsageData(string fUsers,string tUsers)
     {
-        var tableData = GetFormData<Form029Data>(); //取得資料表資料
-        var formUsers = formData.FRM029.SetupUsageUsers.Split(';');
+        var formUsers = fUsers.Split(';');
         List<AMSData> tableAll = new List<AMSData>();
         List<AMSData> formAll = new List<AMSData>();
-        var users = "";
+        var result = "";
         List<string> table = new List<string>();
         List<string> form = new List<string>();
         List<string> tablenotform = new List<string>();
         List<string> formnottable = new List<string>();
-        if (tableData.FRM029.SetupUsageUsers != null)
+        if (tUsers != null)
         {
-            var tableUsers = tableData.FRM029.SetupUsageUsers.Split(';');
+            var tableUsers = tUsers.Split(';');
             for (var i = 0; i < tableUsers.Length; i++)
             {
                 var tableams = tableUsers[i].Split(':');
@@ -667,15 +669,17 @@ public class eForm029 : YZServiceHandler
                     if (tableams[0].Equals(formams[0]))
                     {
                         var formemp = formams[1].Split(',');
+                        var empnos = "";
                         for (var k = 0; k < formemp.Length; k++)
                         {
                             if (!tableams[1].Contains(formemp[k]))
-                                users += tableams[0] + ":" + tableams[1] + "," + formemp[k] + ";";
+                                empnos += formemp[k] + ",";
                         }
+                        result += tableams[0] + ":" + tableams[1] + "," + empnos.TrimEnd(',') + ";";
                     }
                 }
             }
-            users = users.TrimEnd(';');
+            result = result.TrimEnd(';');
             //撈取資料表系統號和表單系統號不同的資料
             foreach(var a in tablenotform)
             {
@@ -683,7 +687,7 @@ public class eForm029 : YZServiceHandler
                 {
                     if(a.Equals(b.AMSSystem))
                     {
-                        users += ";" + b.AMSSystem + ":" + b.AMSUsers;
+                        result += ";" + b.AMSSystem + ":" + b.AMSUsers;
                     }
                 }
             }
@@ -694,18 +698,18 @@ public class eForm029 : YZServiceHandler
                 {
                     if(c.Equals(d.AMSSystem))
                     {
-                        users += ";" + d.AMSSystem + ":" + d.AMSUsers;
+                        result += ";" + d.AMSSystem + ":" + d.AMSUsers;
                     }
                 }
             }
-            users = users.TrimEnd(',');
+            result = result.TrimEnd(',');
         }
         else
         {
-            users = formData.FRM029.SetupUsageUsers;
+            result = fUsers;
         }
 
-        return users;
+        return result;
     }
 }
 class AMSData

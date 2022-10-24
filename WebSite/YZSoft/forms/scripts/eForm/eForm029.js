@@ -159,7 +159,7 @@ $(document).ready(function () {
 
                     if (data.BpStation == "F") {
                         TOPCO.setFormValue(formId, 'SetupUsageUsers', data.SetupUsageUsers);
-                        return false;
+                        TOPCO.setFormValue(formId, 'SetupUsageUsersDetail', data.SetupUsageUsersDetail);
                     }
 
                 } catch (e) {
