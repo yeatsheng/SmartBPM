@@ -170,8 +170,8 @@ TOPCO.FnsReady.push(function () {
 
     var empnos = rows.map(r => r.CosignUser);
 
-    if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].IsCosignByAdd !== true) {
-
+    if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].IsCosignByAdd !== true
+        && TOPCO.getUrlParams().tid !== undefined) {
         var result = TOPCO.ajax('../../Handlers/Shared.ashx?method=OrderEmp'
             , { empnos: empnos.join(';') });
 
