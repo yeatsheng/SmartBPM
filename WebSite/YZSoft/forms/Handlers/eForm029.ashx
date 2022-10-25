@@ -61,8 +61,8 @@ public class eForm029 : YZServiceHandler
             case "Finish":
                 break;
             case "F":
-                result.SetupUsageUsers = GetSetupUsageData(formData.FRM029.SetupUsageUsers,tableData.FRM029.SetupUsageUsers);
-                result.SetupUsageUsersDetail = GetSetupUsageData(formData.FRM029.SetupUsageUsersDetail,tableData.FRM029.SetupUsageUsersDetail);
+                result.SetupUsageUsers = GetSetupUsageData(formData.FRM029.SetupUsageUsers,tableData.FRM029.SetupUsageUsers,"SetupUsageUsers");
+                result.SetupUsageUsersDetail = GetSetupUsageData(formData.FRM029.SetupUsageUsersDetail,tableData.FRM029.SetupUsageUsersDetail,"SetupUsageUsersDetail");
                 break;
             default:
                 result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
@@ -629,7 +629,7 @@ public class eForm029 : YZServiceHandler
     /// </summary>
     /// <param name="fUsers">表單資料</param>
     /// <param name="tUsers">資料表資料</param>
-    public string GetSetupUsageData(string fUsers,string tUsers)
+    public string GetSetupUsageData(string fUsers,string tUsers,string type)
     {
         var formUsers = fUsers.Split(';');
         List<AMSData> tableAll = new List<AMSData>();
@@ -680,6 +680,10 @@ public class eForm029 : YZServiceHandler
                 }
             }
             result = result.TrimEnd(';');
+
+            if (!string.IsNullOrEmpty(result))
+                result += ";";
+
             //撈取資料表系統號和表單系統號不同的資料
             foreach(var a in tablenotform)
             {
@@ -687,7 +691,7 @@ public class eForm029 : YZServiceHandler
                 {
                     if(a.Equals(b.AMSSystem))
                     {
-                        result += ";" + b.AMSSystem + ":" + b.AMSUsers;
+                        result += b.AMSSystem + ":" + b.AMSUsers + ";";
                     }
                 }
             }
@@ -698,16 +702,18 @@ public class eForm029 : YZServiceHandler
                 {
                     if(c.Equals(d.AMSSystem))
                     {
-                        result += ";" + d.AMSSystem + ":" + d.AMSUsers;
+                        result += d.AMSSystem + ":" + d.AMSUsers + ";";
                     }
                 }
             }
-            result = result.TrimEnd(',');
+            result = result.TrimEnd(';');
         }
         else
         {
             result = fUsers;
         }
+
+        _logSrv.Log(LogLevel.Information, string.Format("Current {2}: {0}, Add {2}: {1}", fUsers, tUsers, type));
 
         return result;
     }
