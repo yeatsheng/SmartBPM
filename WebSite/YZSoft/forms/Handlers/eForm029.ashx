@@ -677,7 +677,10 @@ public class eForm029 : YZServiceHandler
                                 if (!tableams[1].Contains(formemp[k]))
                                     empnos += formemp[k] + ",";
                             }
-                            result += tableams[0] + ":" + tableams[1] + "," + empnos.TrimEnd(',') + ";";
+                            if (!string.IsNullOrEmpty(empnos))
+                                result += tableams[0] + ":" + tableams[1] + "," + empnos.TrimEnd(',') + ";";
+                            else
+                                result += tableUsers[i] + ";";
                         }
                     }
                 }
