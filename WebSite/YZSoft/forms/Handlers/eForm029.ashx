@@ -631,86 +631,93 @@ public class eForm029 : YZServiceHandler
     /// <param name="tUsers">資料表資料</param>
     public string GetSetupUsageData(string fUsers,string tUsers,string type)
     {
-        var formUsers = fUsers.Split(';');
-        List<AMSData> tableAll = new List<AMSData>();
-        List<AMSData> formAll = new List<AMSData>();
         var result = "";
-        List<string> table = new List<string>();
-        List<string> form = new List<string>();
-        List<string> tablenotform = new List<string>();
-        List<string> formnottable = new List<string>();
-        if (tUsers != null)
+        if (!string.IsNullOrEmpty(fUsers))
         {
-            var tableUsers = tUsers.Split(';');
-            for (var i = 0; i < tableUsers.Length; i++)
+            var formUsers = fUsers.Split(';');
+            List<AMSData> tableAll = new List<AMSData>();
+            List<AMSData> formAll = new List<AMSData>();
+            List<string> table = new List<string>();
+            List<string> form = new List<string>();
+            List<string> tablenotform = new List<string>();
+            List<string> formnottable = new List<string>();
+            if (!string.IsNullOrEmpty(tUsers))
             {
-                var tableams = tableUsers[i].Split(':');
-                table.Add(tableams[0]);
-                tableAll.Add(new AMSData() { AMSSystem = tableams[0], AMSUsers = tableams[1] });
-            }
-            for (var j = 0; j < formUsers.Length; j++)
-            {
-                var formams = formUsers[j].Split(':');
-                form.Add(formams[0]);
-                formAll.Add(new AMSData() { AMSSystem = formams[0], AMSUsers = formams[1] });
-            }
-
-            tablenotform = table.Except(form).ToList(); //資料表和表單不同的AMS系統號
-            formnottable = form.Except(table).ToList(); //表單和資料表不同的AMS系統號
-
-
-            for (var i = 0; i < tableUsers.Length; i++)
-            {
-                var tableams = tableUsers[i].Split(':');
+                var tableUsers = tUsers.Split(';');
+                for (var i = 0; i < tableUsers.Length; i++)
+                {
+                    var tableams = tableUsers[i].Split(':');
+                    table.Add(tableams[0]);
+                    tableAll.Add(new AMSData() { AMSSystem = tableams[0], AMSUsers = tableams[1] });
+                }
                 for (var j = 0; j < formUsers.Length; j++)
                 {
                     var formams = formUsers[j].Split(':');
-                    //資料表系統號等於表單系統號
-                    if (tableams[0].Equals(formams[0]))
+                    form.Add(formams[0]);
+                    formAll.Add(new AMSData() { AMSSystem = formams[0], AMSUsers = formams[1] });
+                }
+
+                tablenotform = table.Except(form).ToList(); //資料表和表單不同的AMS系統號
+                formnottable = form.Except(table).ToList(); //表單和資料表不同的AMS系統號
+
+
+                for (var i = 0; i < tableUsers.Length; i++)
+                {
+                    var tableams = tableUsers[i].Split(':');
+                    for (var j = 0; j < formUsers.Length; j++)
                     {
-                        var formemp = formams[1].Split(',');
-                        var empnos = "";
-                        for (var k = 0; k < formemp.Length; k++)
+                        var formams = formUsers[j].Split(':');
+                        //資料表系統號等於表單系統號
+                        if (tableams[0].Equals(formams[0]))
                         {
-                            if (!tableams[1].Contains(formemp[k]))
-                                empnos += formemp[k] + ",";
+                            var formemp = formams[1].Split(',');
+                            var empnos = "";
+                            for (var k = 0; k < formemp.Length; k++)
+                            {
+                                if (!tableams[1].Contains(formemp[k]))
+                                    empnos += formemp[k] + ",";
+                            }
+                            result += tableams[0] + ":" + tableams[1] + "," + empnos.TrimEnd(',') + ";";
                         }
-                        result += tableams[0] + ":" + tableams[1] + "," + empnos.TrimEnd(',') + ";";
                     }
                 }
-            }
-            result = result.TrimEnd(';');
+                result = result.TrimEnd(';');
 
-            if (!string.IsNullOrEmpty(result))
-                result += ";";
+                if (!string.IsNullOrEmpty(result))
+                    result += ";";
 
-            //撈取資料表系統號和表單系統號不同的資料
-            foreach(var a in tablenotform)
-            {
-                foreach(var b in tableAll)
+                //撈取資料表系統號和表單系統號不同的資料
+                foreach (var a in tablenotform)
                 {
-                    if(a.Equals(b.AMSSystem))
+                    foreach (var b in tableAll)
                     {
-                        result += b.AMSSystem + ":" + b.AMSUsers + ";";
+                        if (a.Equals(b.AMSSystem))
+                        {
+                            result += b.AMSSystem + ":" + b.AMSUsers + ";";
+                        }
                     }
                 }
-            }
-            //撈取表單系統號和資料表系統號不同的資料
-            foreach(var c in formnottable)
-            {
-                foreach(var d in formAll)
+                //撈取表單系統號和資料表系統號不同的資料
+                foreach (var c in formnottable)
                 {
-                    if(c.Equals(d.AMSSystem))
+                    foreach (var d in formAll)
                     {
-                        result += d.AMSSystem + ":" + d.AMSUsers + ";";
+                        if (c.Equals(d.AMSSystem))
+                        {
+                            result += d.AMSSystem + ":" + d.AMSUsers + ";";
+                        }
                     }
                 }
+                result = result.TrimEnd(';');
             }
-            result = result.TrimEnd(';');
+            else
+            {
+                result = fUsers;
+            }
         }
         else
         {
-            result = fUsers;
+            result = tUsers;
         }
 
         _logSrv.Log(LogLevel.Information, string.Format("Current {2}: {0}, Add {2}: {1}", tUsers, fUsers, type));
