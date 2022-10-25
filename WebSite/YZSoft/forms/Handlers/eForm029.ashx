@@ -713,7 +713,7 @@ public class eForm029 : YZServiceHandler
             result = fUsers;
         }
 
-        _logSrv.Log(LogLevel.Information, string.Format("Current {2}: {0}, Add {2}: {1}", fUsers, tUsers, type));
+        _logSrv.Log(LogLevel.Information, string.Format("Current {2}: {0}, Add {2}: {1}", tUsers, fUsers, type));
 
         return result;
     }
