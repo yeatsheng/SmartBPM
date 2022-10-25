@@ -23,5 +23,6 @@ public class FRM029DestinationUser
     /// 階層主管關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
     /// </summary>
     public string DestinationUserA { get; set; }
-
+    public string SetupUsageUsers { get; set; }
+    public string SetupUsageUsersDetail { get; set; }
 }

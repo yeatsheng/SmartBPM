@@ -154,7 +154,12 @@ $(document).ready(function () {
                     if (data.BpStation == "") {
                         TOPCO.setFormValue(formId, 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                         TOPCO.setFormValue(formId, 'DestinationUserH', data.DestinationUserH);
-                        TOPCO.setFormValue(formId, 'DestinationUserA', data.DestinationUserA);
+                        TOPCO.setFormValue(formId, 'DestinationUserA', data.DestinationUserA);                             
+                    }                                      
+
+                    if (data.BpStation == "F") {
+                        TOPCO.setFormValue(formId, 'SetupUsageUsers', data.SetupUsageUsers);
+                        TOPCO.setFormValue(formId, 'SetupUsageUsersDetail', data.SetupUsageUsersDetail);
                     }
 
                 } catch (e) {
