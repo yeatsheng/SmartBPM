@@ -105,6 +105,11 @@
             {
                 uceFormApply.HasUnderstand = true;
             }
+
+            if (string.IsNullOrEmpty(hfDataPid.Value))
+            {
+                uceFormComment.Visible = false;
+            }
         }
 
         // 多國語處理
@@ -184,6 +189,7 @@
             if (changedText == "" || changedText == undefined) {
                 var $thAcSysName = $('#thAcSysName');
                 $thAcSysName.html("<select class='form-select' style='width: 100%; height: 27pt;'></select>");
+                $("#acDept_txt_Value").val("");
             }
         }
     </script>

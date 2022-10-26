@@ -340,6 +340,9 @@ $(document).ready(function () {
             if (bpStation == "F") {
                 var msg = "";
 
+                if (reloadAms())
+                    return false;
+
                 if (formData.SetupUsageUsers != '') {
                     var amsIds = formData.SetupUsageUsers.split(";");
                     $(amsIds).each(function () {
