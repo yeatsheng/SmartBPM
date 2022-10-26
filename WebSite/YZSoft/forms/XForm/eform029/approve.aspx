@@ -34,6 +34,7 @@
             }
             hfJsonFormData.Value = GetJsonFormData<Form029Data>();
             hfBpStation.Value = bpStation;
+            hfSetupUsageUsersDetail.Value = formData.FRM029.SetupUsageUsersDetail;
 
             //顯示接案人選取功能
             if (bpStation.Equals("B") || bpStation.Equals("G"))
@@ -505,6 +506,7 @@
                 <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfJsonFormData" runat="server">
                 <input type="hidden" id="hfBpStation" runat="server">
+                <input type="hidden" id="hfSetupUsageUsersDetail" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -523,7 +525,8 @@
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
                 amsConfirm: '<%=PageLangs.Get("EForm029_Msg_AMSConfirm", "確認實際設定的人員是否與使用人員名單欄位相同！") %>',
                 receiverConfirm: '<%=PageLangs.Get("EForm029_Msg_ReceiverConfirm", "確認無需下一位接案人設定權限！") %>',
-                hasReceiver: '<%= PageLangs.Get("EForm029_Msg_HasReceiver","已選取此接案人！") %>'
+                hasReceiver: '<%= PageLangs.Get("EForm029_Msg_HasReceiver","已選取此接案人！") %>',
+                hasAmsUpdate: '<%= PageLangs.Get("EForm029_Msg_HasAmsUpdate","已有接案人更新AMS，煩請重新確認AMS設定內容！") %>'
             };
         });
     </script>
