@@ -55,27 +55,27 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="true"></uc3:uceFormApplyInfoHR>
 
                     <h2></h2>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform213_TargetDB", "變更DB")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XCheckBoxList ID="chkTargetDB" runat="server" DataTextField="txt" DataValueField="val"></aspxform:XCheckBoxList>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform213_DBUserID", "DBA帳號")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtDBUserID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="20"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform213_ValidityDate", "密碼有效期限")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dtpValidityDateS" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             <div class="symbol">&nbsp;~&nbsp;</div>
                             <aspxform:XDateTimePicker ID="dtpValidityDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -83,11 +83,11 @@
                             <input type="text" value="" id="txtTmpPWD" style="color:white;border:0px;z-index:-1;">
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-2B">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform213_Comment", "變更原因")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblComment" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -112,20 +112,20 @@
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
-        FnsReady.push(function () {
+        TOPCO.FnsReady.push(function () {
             agent.FormTablesByName["FRM213"].Rows[0].IsApproved == true && YZSoft.LoginUser.Account == agent.FormTablesByName["APP_EFORM_COMMON"].Rows[0].SUser ? $('#btnPWD').show() : $('#btnPWD').remove();
         });
 
         function getPWD() {
             var taskId = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID;
-            showLoading();
+            TOPCO.showLoading();
             $.ajax({
                 type: 'Get',
                 url: '../../Handlers/eForm213.ashx?method=GetPWD&taskId=' + taskId,
                 success: function (result) {
                     var data = JSON.parse(result);
                     if (data.success != true) {
-                        showLoading(false);
+                        TOPCO.showLoading(false);
                         alert(data.msg);
                         return;
                     }
@@ -135,12 +135,12 @@
                     copyText.select();
                     copyText.setSelectionRange(0, 99999); 
                     navigator.clipboard.writeText(copyText.value);
-                    showLoading(false);
+                    TOPCO.showLoading(false);
 
                     alert('<%=PageLangs.Get("eform213_CopyPWD", "密碼已經複製到剪貼簿")%>');
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
-                    showLoading(false);
+                    TOPCO.showLoading(false);
                     alert(queryFormError);
                 }
             });

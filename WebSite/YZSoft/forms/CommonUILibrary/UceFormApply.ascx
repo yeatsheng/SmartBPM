@@ -1,43 +1,66 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UceFormApply.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UceFormApply" ClientIDMode="Static" %>
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
-<style type="text/css">
-    .hidden {
-        display: none;
-    }
-</style>
 
 <div class="row" runat="server" id="dibRemind" visible="false">
     <div class="col-12">
         <asp:CheckBox ID="chkReminds" runat="server" AutoPostBack="false" CssClass="s9lh14ls1" Text="表單歸檔後，請通知我。" />
     </div>
 </div>
-<div class="action-buttons">
-    <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="hidden"></aspxform:XDropDownList>
-    <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="hidden" />
-    <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
-    <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="hidden" />
-    <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="hidden" />
-    <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSaveDraft(this);" CssClass="hidden" />
-    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="gotoInBox();" />
+<div class="Btns">
+    <button type="button" id="btnAppendSigns" name="btnAppendSigns" class="btnAll btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
+    <button type="button" id="btnPrint" name="btnPrint" runat="server" class="btnAll d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
+    <button type="button" id="btnDelete" name="btnDelete" runat="server" class="btnAll d-none" onclick="doDeleteForm();"><%= PageLangs.Get("Delete", "刪除") %></button>
 </div>
-
+<div class="action-buttons">
+    <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
+    <asp:ImageButton ID="Custom_Resend_XButton" runat="server" ImageUrl="../images/eform/form_icon_resend.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
+    <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
+    <asp:ImageButton ID="Custom_Agree_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
+    <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
+    <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
+    <asp:ImageButton ID="Custom_RecedeBack_XButton" runat="server" ImageUrl="../images/eform/form_icon_reject.gif" OnClientClick="return RecedeBack(this);" CssClass="d-none pr-4" />
+    <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSave(this);" CssClass="d-none pr-4" />
+    <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="backTo();" />
+</div>
+<div class="w-100 text-center d-none" id="divRecedeBack">
+    <span id="lblDesignatedReturnee"><%= PageLangs.Get("DesignatedReturnee","指定退件人：") %></span>
+    <aspxform:XDropDownList ID="Custom_RecedeBack_XDropDownList" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+</div>
 <script>
     agent.on({
         ready: function () {
             YZSoft.TOPCO.PREFIX = "uceFormApply";
         },
-        afterSaveDraft: function (params, success, fail) {
-            //開遮罩
-            gotoInBox();
+        afterSave: function (actioName, result) {
+
+            if (TOPCO.isSimulationMode() === true) return true;
+
+            var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
+
+            if (result.success === true) {
+                TOPCO.showLoading();
+                TOPCO.gotoInBox(inboxType);
+            }
         }
     });
 
-    PostSaveDraft = function (btn_ele) {
+    PostSave = function (btn_ele) {
 
         if (!YZSoft.TOPCO.Custom_initComplete) return;
 
         var btn = YZSoft.TOPCO.getPostSaveDraftButton();
+
+        if (TOPCO.getUrlParams().pid !== undefined) {
+            //已經進流程的表單，就用BPM的儲存功能處理資料
+            Ext.each(window.frameElement.containerPanel.ownerCt.ownerCt.toolbar.items.items, function (targetBtn, index, countriesItSelf) {
+                if (targetBtn.config.iconCls == 'yz-glyph yz-glyph-save') {
+                    btn = targetBtn;
+                }
+            });
+        }
+
         if (btn) {
+            TOPCO.showLoading();
             btn.click();
         }
 
@@ -45,6 +68,12 @@
     }
 
     RecedeBack = function (btn_ele) {
+
+        if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
+
+        var $txtComment = $('#uceFormComment_txtComment');
+        YZSoft.TOPCO.RecedeComment = $txtComment.val();
+        if (YZSoft.TOPCO.RecedeComment == '') YZSoft.TOPCO.RecedeComment = ' ';
 
         if (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled) {
             YZSoft.TOPCO.Custom_RecedeBack_Function(this);
@@ -65,6 +94,7 @@
             else return false;
         }
 
+        TOPCO.showLoading();
         if (postBtnIndex == 'DirectSend') {
             window.frameElement.containerPanel.ownerCt.ownerCt.btnDirectSend.click();
             return false;
@@ -72,5 +102,56 @@
 
         window.frameElement.containerPanel.ownerCt.ownerCt.optButtons[postBtnIndex].click();
         return false;
+    }
+
+    function btnAppendSignsClick(obj) {
+        var ct = TOPCO.getOwnerCt();
+        var commentsPanel = ct.commentsPanel;
+        var $comment = $(commentsPanel.edtComments.bodyEl.dom).parent();
+
+        $comment.addClass('d-none');
+        $comment.prev().addClass('d-none');
+
+        ct.btnComments.click();
+        commentsPanel.btnConsign.click();
+    }
+
+    function doDeleteForm() {
+        TOPCO.confirm('<%= PageLangs.Get("Confirm DeleteForm","確認刪除表單?") %>', function (isConfirm) {
+
+            if (!isConfirm) return;
+
+            var postData = {
+                taskid: TOPCO.getUrlParams().tid,
+                dfaftid: TOPCO.getUrlParams().did
+            };
+            var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=DeleteForm', postData);
+
+            if (data == null || data.success == false) return;
+
+            var inboxType = postData.dfaftid !== undefined ? 'TEMP' : undefined;
+            TOPCO.alert('<%= PageLangs.Get("DeleteOK","刪除成功") %>', function () {
+                TOPCO.showLoading();
+                TOPCO.gotoInBox(inboxType);
+            });
+        });
+    }
+
+    function backTo() {
+        var matchCookies = decodeURIComponent(document.cookie).split(';').filter(function (c) { return c.indexOf('INBOX_QUERY=') >= 0 });
+
+        if (matchCookies.length == 0) {
+            TOPCO.gotoInBox();
+            return;
+        }
+
+        var matchItems = matchCookies[0].split('&').filter(function (p) { return p.indexOf('Type=') == 0 });
+        if (matchItems.length == 0) {
+            TOPCO.gotoInBox();
+            return;
+        }
+
+        var inboxType = matchItems[0].replaceAll('Type=', '');
+        TOPCO.gotoInBox(inboxType);
     }
 </script>

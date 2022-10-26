@@ -4,12 +4,13 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using XFormDesigner.Framework;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserControl
 {
-    private const string BindDB = "BPMFORMDBConnString";
+    private const int MaxFileSize = 15;//單筆檔案限制15MB
     private const string BindTable = "APP_EFORM_COMMON";
-    private string _fileTypes = "*.pptx;*.ppt;*.doc;*.docx;*.xls;*.xlsx;*.pdf;*.png;*.jpg;*.jpeg;*.gif";
+    private string _fileTypes = "*.*";
 
     public string FileTypes
     {
@@ -20,7 +21,8 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
     public bool ReadOnly { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
-        attAttachFiles.XDataBind = attAttachFiles.GetBPMBindingString(BindDB, BindTable);
+        attAttachFiles.XDataBind = attAttachFiles.GetBPMBindingString(BindTable);
+        attAttachFiles.MaximumFileSize = new XFileSize(MaxFileSize, XFileSizeUnit.MB);
         attAttachFiles.Enabled = !ReadOnly;
         attAttachFiles.FileTypes = FileTypes;
     }

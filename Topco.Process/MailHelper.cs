@@ -1,0 +1,164 @@
+﻿using BPM;
+using BPM.Server;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Topco.DAL;
+using Topco.Utility.Services;
+
+namespace Topco.Process
+{
+    public class MailHelper
+    {
+        private static readonly ILogService _logSrv = new APLogService();
+        private static readonly IConfigService _configSrv = new ConfigService();
+
+        /// <summary>
+        /// 取得對應的語系文字
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="titleKey"></param>
+        /// <param name="defText"></param>
+        /// <returns></returns>
+        public static string GetLangs(Context context, string titleKey, string defText)
+        {
+            var lang = "zh_TW";
+
+            try
+            {
+                var cocode = Convert.ToString(context.FormDataSet["APP_EFORM_COMMON.Cocode"]);
+                using (var ee = new DbAPService().CreateExecutionEngine(DAL.Services.DB.ConnStringEnum.BPMDBConnString))
+                {
+                    var sql = "select Lang from TOPCO_SYS.dbo.APP_LANG_COCODE where CoCode = @CoCode";
+                    var sqlParams = new { CoCode = cocode };
+                    var result = Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
+                    if (string.IsNullOrEmpty(result))
+                    {
+                        _logSrv.Log(LogLevel.Information, "查無此公司別語系:" + cocode);
+                        return lang;
+                    }
+
+                    lang = result;
+                }
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex);
+            }
+            return GetLangs(lang, titleKey, defText);
+        }
+        /// <summary>
+        /// 取得對應的語系文字
+        /// </summary>
+        /// <param name="lang"></param>
+        /// <param name="titleKey"></param>
+        /// <param name="defText"></param>
+        /// <returns></returns>
+        public static string GetLangs(object lang, string titleKey, string defText)
+        {
+            return LangManager.Get("BPM", "Mail", lang, titleKey, defText);
+        }
+        /// <summary>
+        /// 取得對應的簽核歷程
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="lang"></param>
+        /// <returns></returns>
+        public static string GetHistory(Context context, object lang = null)
+        {
+            var taskId = context.Step.TaskID;
+            try
+            {
+                var send = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_Send", "送件");
+                var reportTo = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_ReportTo", "上呈");
+                var understand = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_Understand", "瞭解");
+                var agent = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_Owner", "代理");
+                var appendSigns = LangManager.Get("BPM", "Mail", lang, "uceformapply_btnAppendSigns", "加簽");
+                var reject = LangManager.Get("BPM", "Mail", lang, "EForm_Action_REJECT", "退件");
+                using (var ee = new DbAPService().CreateExecutionEngine(DAL.Services.DB.ConnStringEnum.BPMDBConnString))
+                {
+                    var sql = @"
+                        select o.DisplayName as 'OwnerName',a.DisplayName as 'AgentName',c.DisplayName as 'ConsignOwnerName',step.SelAction,CONVERT(varchar,step.FinishAt,121) as 'XDateTime',step.Comments
+                        from BPMDB.dbo.BPMInstProcSteps step
+                        left join BPMDB.dbo.BPMSysUsers o on o.Account = step.OwnerAccount
+                        left join BPMDB.dbo.BPMSysUsers a on a.Account = step.AgentAccount
+                        left join BPMDB.dbo.BPMSysUsers c on c.Account = step.ConsignOwnerAccount
+                        where step.HumanStep = 1 and step.TaskID = @TaskID
+                        order by step.StepID
+                    ";
+
+                    var sqlParams = new { TaskID = taskId };
+                    var steps = ee.Query<StepHistory>(sql, sqlParams);
+                    if (!steps.Any()) return string.Empty;
+
+                    var html = new StringBuilder();
+                    html.Append("<table width=\"90%\" border=\"1\" cellspacing=\"0\" cellpadding=\"0\" bordercolor=\"#f1f1f1\">");
+
+                    foreach (var step in steps)
+                    {
+                        if (string.IsNullOrEmpty(step.SelAction)) continue;
+
+                        var action = step.SelAction.Replace("送件", send).Replace("上呈", reportTo).Replace("瞭解", understand).Replace("sysRecedeRestart", reject);
+                        var name = step.OwnerName;
+
+                        if (!string.IsNullOrEmpty(step.ConsignOwnerName)) name = string.Format("{0}({1}:{2})", step.ConsignOwnerName, appendSigns, step.OwnerName);
+                        if (string.IsNullOrEmpty(step.ConsignOwnerName) && !string.IsNullOrEmpty(step.AgentName)) name = string.Format("{0}({1}:{2})", step.AgentName, agent, step.OwnerName);
+
+                        html.Append("<tr>");
+                        html.AppendFormat("<td> {0}</td>", name);
+                        html.AppendFormat("<td> {0}</td>", action);
+                        html.AppendFormat("<td> {0}</td>", step.XDateTime);
+                        html.AppendFormat("<td> {0}</td>", step.Comments);
+                        html.Append("</tr>");
+                    }
+
+                    html.Append("</table>");
+                    return html.ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, taskId.ToString());
+            }
+
+            return string.Empty;
+        }
+        /// <summary>
+        /// 該得該環境的域名
+        /// </summary>
+        /// <returns></returns>
+        public static string GetPreSiteURL()
+        {
+            return _configSrv.GetSetting("PreSiteURL");
+        }
+        /// <summary>
+        /// 寄信給所有簽核過的人員
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="msgCat">所用的寄信範本格式</param>
+        public static void SendAllUsers(Context context, MessageCat msgCat)
+        {
+            var taskId = context.Task.TaskID;
+            var allSteps = BPMTask.GetAllHumanSteps(taskId);
+
+            foreach (BPMProcStep step in allSteps)
+            {
+                BPM.Server.OAL.User allUser = BPM.Server.OAL.User.FromAccount(step.OwnerAccount);
+                BPM.Server.Notify.NotifyManager.GenerateMessage(Context.Current.Process, msgCat, allUser);
+                BPM.Server.Notify.NotifyManager.SendMessages();
+            }
+        }
+    }
+
+    class StepHistory
+    {
+        public string OwnerName { get; set; }
+        public string AgentName { get; set; }
+        public string ConsignOwnerName { get; set; }
+        public string SelAction { get; set; }
+        public string XDateTime { get; set; }
+        public string Comments { get; set; }
+    }
+}
