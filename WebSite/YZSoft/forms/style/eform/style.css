@@ -47,11 +47,11 @@ q:after {
 table {
     border-collapse: collapse;
     border-spacing: 0;
+    margin-bottom: 0!important;
 }
 
 a {
     text-decoration: none;
-    noFocusline: expression(this.onFocus=this.blur());
     outline: 0;
 }
 
@@ -66,7 +66,6 @@ a {
 /*img*/
 img {
     max-width: 100%;
-    width: expression(document.body.clientWidth>100?"100%": "auto");
     overflow: hidden;
 }
 
@@ -357,7 +356,7 @@ body {
 */
 
 .bpm-form .ContentA {
-    padding: 10px;
+    padding: 7px;
     /* margin: auto;*/
     display: -webkit-box;
     display: -ms-flexbox;
@@ -369,7 +368,12 @@ body {
     -ms-flex-direction: row;
     flex-direction: row;
 }
-
+.bpm-form .ContentA span{
+    vertical-align: middle!important;
+}
+.yz-xform-field-content-wrap1{
+    vertical-align: middle!important;
+}
 .bpm-form .ContentA1 {
     background: #fff;
     padding: 10px;
@@ -402,7 +406,7 @@ body {
 }
 
 .bpm-form .ContentB{
-    padding: 1%;
+    padding: 0.5%;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -569,6 +573,11 @@ body {
 
 .bpm-form button.btn.btn-secondary, .bpm-form button.btn.btn-primary {
     margin: 0px 0px 0px 10px;
+    border-radius: 0px;
+    opacity: .9;
+}
+
+.bpm-form button.btn.btn-danger{
     border-radius: 0px;
     opacity: .9;
 }
@@ -749,7 +758,7 @@ body {
     .bpm-form .steps-bar .step-item {
         display: inline-block;
         position: relative;
-        width: 10%;
+        width: 12%;
         text-align: center;
         height: 6px;
         margin: 0 0 80px 0;
@@ -1337,18 +1346,24 @@ div#XDateTimePicker1, div#XTextBox1 {
 
 .bg-white{background: #FFFFFF;}
 .bg-yellow{background:#fefcea!important}
+.bg-red{background:#FFF4F2!important}
 .bg-gray{background: #ddd!important;}
-.bg-light-gray{background: #f6f6f6;}
+.bg-light-gray{background: #f6f6f6!important;}
+.bg-min-gray{background: #e2e3e5!important;border:1px solid #ccc!important;}
 
 .font-red{color: #e95266}
 .font-light-blue{color: #aebec6;}
 .font-black{color: #000;}
 
-.DownText{padding: 3%;display: -webkit-box;display: -ms-flexbox; display: flex;}
+.DownText{padding: 2%;display: -webkit-box;display: -ms-flexbox; display: flex;}
 .TableText{text-align: left; margin:0 5px 0;}
 .ListText{text-align: left;text-indent: -13px;margin: 0 0 0 14px;}
 
 .TableAlignL{text-align: left; padding-left: 10px!important;}
+.TL{text-align: left; padding-left: 20px;}
+.MB5{margin-bottom:5px;}
+.MB15{margin-bottom: 15px;}
+.MA5{margin: 5px;}
 /*BPM*/.CommentsCell{text-align: left; padding-left: 10px!important;}
 
 .Border-left{border-left:1px solid #b6b6b6;}
@@ -1391,9 +1406,9 @@ textarea {
     text-align: center!important;
     padding: 10px!important;
     line-height: 1.4!important;
-    display: -webkit-box!important;
-    display: -ms-flexbox!important;
-    display: flex!important;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
     -ms-flex-line-pack: center!important;
     align-content: center!important;
     -webkit-box-pack: center!important;
@@ -1402,6 +1417,27 @@ textarea {
     -webkit-box-align: center!important;
     -ms-flex-align: center!important;
     align-items: center!important;
+    word-break: break-all!important;
+}
+
+.TitleTleft
+{
+    -webkit-box-flex: 0!important;
+    -ms-flex: 0 0 auto!important;
+    text-align: left!important;
+    padding: 10px!important;
+    line-height: 1.4!important;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-line-pack: left!important;
+    align-content: left!important;
+    -webkit-box-pack: left!important;
+    -ms-flex-pack: left!important;
+    justify-content: left!important;
+    -webkit-box-align: left!important;
+    -ms-flex-align: left!important;
+    align-items: left!important;
     word-break: break-all!important;
 }
 
@@ -1547,6 +1583,7 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
     font-style:oblique;
     box-shadow: 2px 2px 3px 1px rgb(0 0 0 / 15%);
     font-weight: bold;
+    margin-right: 15px!important;
 }
 .Btns .btnPrint:hover{
     background: rgb(157,213,58); /* Old browsers */
@@ -1556,6 +1593,34 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#9dd53a', endColorstr='#7cbc0a',GradientType=0 ); /* IE6-9 */
     color: #FFF;
 }
+
+.Btns .btnAll
+{
+    border: 1px solid #bbb;
+    background: rgb(255,255,255); /* Old browsers */
+    background: -moz-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(244,244,244,1) 38%, rgba(237,237,237,1) 66%, rgba(219,219,219,1) 90%, rgba(191,191,191,1) 100%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#bfbfbf',GradientType=0 ); /* IE6-9 */
+    padding: 5px 33px!important;
+    border-radius: 6px!important;
+    margin: 0!important;
+    font-size: 20px;
+    color: #666;
+    font-style:oblique;
+    box-shadow: 2px 2px 3px 1px rgb(0 0 0 / 15%);
+    font-weight: bold;
+    margin-right: 15px!important;
+}
+.Btns .btnAll:hover{
+    background: rgb(238,238,238); /* Old browsers */
+    background: -moz-linear-gradient(top, rgba(238,238,238,1) 0%, rgba(204,204,204,1) 100%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top, rgba(238,238,238,1) 0%,rgba(204,204,204,1) 100%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom, rgba(238,238,238,1) 0%,rgba(204,204,204,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#eeeeee', endColorstr='#cccccc',GradientType=0 ); /* IE6-9 */
+    color: #333;
+}
+
 .form-check-input:disabled~.form-check-label, .form-check-input[disabled]~.form-check-label {
     opacity:1!important;
     color: #404040!important;
@@ -1604,3 +1669,6 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
 .form-check-inline .form-check-input{
     margin-top: 2px!important; 
 }
+.Tb-middle{vertical-align: middle;}
+
+

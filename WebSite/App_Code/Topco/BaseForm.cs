@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
 using Topco.DAL.Services.DB;
 using Topco.DAL.Services.Encrypt;
 using Topco.Utility.Service.Authentication;
@@ -24,6 +26,9 @@ public class BaseForm : System.Web.UI.Page
     public readonly IEncryptService _encrySrv;
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
+
+    private const string JS_VERSION = "20221018001";//JS共用函式庫統一版本
+    private const string CSS_VERSION = "20220926001";//css共用函式庫統一版本
 
     private Dictionary<string, string> _pageLangs;
     private Dictionary<string, string> _commonLangs;
@@ -164,6 +169,40 @@ public class BaseForm : System.Web.UI.Page
                 ", CostInfo));
         }
 
+        try
+        {
+            foreach (var item in Header.Controls)
+            {
+                if ((item as LiteralControl) != null)
+                {
+                    var ctrl = item as LiteralControl;
+                    var text = ctrl.Text;
+                    if (string.IsNullOrEmpty(text) || !text.Contains("Base.min.js")) continue;
+                    var jss = text.Split(new string[] { "\r\n" }, System.StringSplitOptions.None);
+                    var baseJS = jss.FirstOrDefault(x => x.Contains("Base.min.js"));
+
+                    ctrl.Text = text.Replace(baseJS, string.Format("    <script src=\"../../scripts/eForm/Base.min.js?{0}\"></script>", JS_VERSION));
+
+                    continue;
+                }
+
+                if ((item as HtmlLink) != null)
+                {
+                    var link = item as HtmlLink;
+                    if (!link.Href.Contains("style.css")) continue;
+
+                    link.Href = string.Format("../../style/eForm/style.css?{0}", CSS_VERSION);
+                }
+            }
+
+            ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.HiddenPostResultMessage={0}</script>",
+               hasSendFormMsg("0", PageName.Substring(PageName.Length - 3), LoginUser.CoCode, LoginUser.UserID).ToString().ToLower()));
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("PageName:{0}", PageName));
+        }
+
         var waData = new WAModel
         {
             Action = Request.AppRelativeCurrentExecutionFilePath.Replace("~/YZSoft/Forms/XForm/", ""),
@@ -206,15 +245,70 @@ public class BaseForm : System.Web.UI.Page
             return;
         }
     }
-
+    /// <summary>
+    /// 是否顯示表單送件後彈跳訊息
+    /// </summary>
+    /// <returns></returns>
+    private bool hasSendFormMsg(string msgType, string formid, string cocode, string empno)
+    {
+        var sql = @"
+            with A as (
+	            select Cocode,eFormID,Empno
+	            from TOPCO_EFORM.dbo.APP_EFORM_MSGCTRL 
+	            where Convert(nvarchar(10), getdate(), 112) BETWEEN Convert(nvarchar(10), StartDateTime, 112) AND Convert(nvarchar(10),StopDateTime, 112) and MessageType =@msgType
+            ),
+            B as (
+	            select * from A where A.Cocode =@cocode and Empno=@empno and eFormID=@eformid
+	            union
+	            select * from A where A.Cocode =@cocode and Empno=@empno and eFormID='*'
+	            union
+	            select * from A where A.Cocode ='*' and Empno=@empno and eFormID='*'
+	            union
+	            select * from A where A.Cocode ='*' and Empno='*' and eFormID='*'
+            )
+            select count(*) as total from B
+        ";
+        var sqlParams = new
+        {
+            msgType = msgType,
+            cocode = cocode,
+            empno = empno,
+            eformid = formid
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            try
+            {
+                var count = 0;
+                return int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out count) && count > 0;
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, string.Format("cocode:{0},empno:{1},formid:{2}", cocode, empno, formid));
+            }
+        }
+        return true;
+    }
+    /// <summary>
+    /// 設定多語化處理
+    /// </summary>
     private void SetPageLangs()
     {
-        PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        var query = new LangQueryModel
         {
             ProjName = "BPM",
             PageName = PageName,
             Lang = LoginUser.Language,
-        });
+        };
+        var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
+        var cache = HttpRuntime.Cache;
+
+        if (cache.Get(cacheKey) == null)
+            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+
+        PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
+
+        if (PageLangs == null) PageLangs = new Dictionary<string, string>();
     }
     /// <summary>
     /// 取得表單相關資料(Json)

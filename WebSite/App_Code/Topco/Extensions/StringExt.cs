@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Text;
 
+//TODO:邏輯處理改成呼叫Topco.Utility.Extends裡的函式
 public static class StringExt
 {
     public static string FormatDateDisplay(this string dateStr)

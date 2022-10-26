@@ -28,6 +28,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         get { return _hasApprove; }
         set { _hasApprove = value; }
     }
+    /// <summary>
+    /// 是否顯示暫存按鈕
+    /// </summary>
+    public bool HasSave { get; set; }  
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -45,6 +49,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         }
 
         Custom_Approve_XButton.ImageUrl = string.Format("../images/eform/form_icon_send{0}.gif", imgSuffix);
+        Custom_Resend_XButton.ImageUrl = string.Format("../images/eform/form_icon_resend{0}.gif", imgSuffix);
         Custom_Agree_XButton.ImageUrl = string.Format("../images/eform/form_icon_agree{0}.gif", imgSuffix);
         Custom_Understand_XButton.ImageUrl = string.Format("../images/eform/form_icon_agree3{0}.gif", imgSuffix);
         Custom_ReportTo_XButton.ImageUrl = string.Format("../images/eform/form_icon_mboupto{0}.gif", imgSuffix);
@@ -56,7 +61,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         if (HasUnderstand) Custom_Understand_XButton.CssClass = Custom_Understand_XButton.CssClass.Replace("d-none", "");
         if (!HasApprove) Custom_Agree_XButton.Style.Add("display", "none");
         if (HasPrint) btnPrint.Attributes["class"] = btnPrint.Attributes["class"].Replace("d-none", "");
-
-
+        if(HasSave) Custom_PostSaveDraft_XButton.CssClass = Custom_PostSaveDraft_XButton.CssClass.Replace("d-none", "");
     }
 }

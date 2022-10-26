@@ -12,6 +12,11 @@ public partial class YZSoft_forms_TaskTraceInfo : System.Web.UI.Page
             return;
         }
 
+        #region 與EIP語系一致
+        var tamSrv = new Topco.Utility.Service.Authentication.TAMService(Context);
+        new BPMService().SetLangPersistent(tamSrv.LoginUser.Language);
+        #endregion
+
         string js =
             "<script type=\"text/javascript\">" +
                 "var params={0};" +
