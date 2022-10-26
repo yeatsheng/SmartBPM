@@ -8,18 +8,18 @@ namespace Topco.Process
     public class APLogService : ILogService
     {
         private readonly IDbService _dbSrv;
-        private readonly IBPMClientService _bpmSrv;
+        private readonly BatchClientService _bpmSrv;
         private readonly BPM.Client.BPMConnection _bpmConn;
 
         public APLogService(BPM.Client.BPMConnection bpmConn = null)
         {
             _dbSrv = new DbService();
-            _bpmSrv = new BPMClientService();
+            _bpmSrv = new BatchClientService();
             _bpmConn = bpmConn;
 
             if(_bpmConn == null)
             {
-                _bpmConn = new BPMClientService().GetConnection();
+                _bpmConn = new BatchClientService().GetConnection();
             }
         }
 

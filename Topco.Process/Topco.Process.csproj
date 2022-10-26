@@ -97,7 +97,7 @@
     <Compile Include="ProcessManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\APLogService.cs" />
-    <Compile Include="Services\BPMClientService.cs" />
+    <Compile Include="Services\BatchClientService.cs" />
     <Compile Include="Services\DbAPService.cs" />
     <Compile Include="Services\LangService.cs" />
   </ItemGroup>
