@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Topco.DAL;
 using Topco.DAL.Services.Encrypt;
+using Topco.Utility.Services;
 
 namespace Topco.Process
 {
@@ -80,6 +81,21 @@ namespace Topco.Process
         }
 
         public PostResult PostForm(BPMConnection conn, string processName, string actionName, string recevierFullName, params DataTable[] dts)
+        {
+            throw new NotImplementedException();
+        }
+
+        public PostResult PostForm<T>(BPMConnection conn, string procName, string cocode, string applyDeptno, string applyUserId, T formData, APP_EFORM_COMMON commonData = null)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void HandleTask(BPMConnection conn, int taskid, TaskAction action)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void DeleteDraft(BPMConnection conn, string draftGuid)
         {
             throw new NotImplementedException();
         }
