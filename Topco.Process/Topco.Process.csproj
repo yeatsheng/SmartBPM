@@ -73,7 +73,8 @@
       <HintPath>C:\Users\04077\source\repos\BPM\packages\Topco.DAL.1.1.1.3\lib\net40\Topco.DAL.dll</HintPath>
     </Reference>
     <Reference Include="Topco.Utility, Version=1.0.1.11, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>C:\Users\04077\source\repos\BPM\packages\Topco.Utility.1.0.1.11\lib\net40\Topco.Utility.dll</HintPath>
+      <HintPath>C:\Users\04023\source\repos\BPM\packages\Topco.Utility.1.0.1.26\lib\net40\Topco.Utility.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="UAParser, Version=3.1.47.0, Culture=neutral, PublicKeyToken=f7377bf021646069, processorArchitecture=MSIL">
       <HintPath>packages\UAParser.3.1.47\lib\net45\UAParser.dll</HintPath>
