@@ -76,26 +76,27 @@
     }
     protected void PageInit(FRM207Service srv)
     {
+        var formData = GetFormData<Form207Data>();
         var idx = 0;
-
-        var nowYear = DateTime.Now.Year;
-        var nowMonth = DateTime.Now.Month.ToString("00");
+        
+        var nowYear = Convert.ToInt16(formData.FRM207.Year);
+        var nowMonth = Convert.ToInt16(formData.FRM207.Month).ToString("00");
         var nowDT = Convert.ToDateTime(nowYear + "/" + nowMonth + "/01");
         txtYear.Text = nowYear.ToString("0000");
         txtMonth.Text = nowMonth;
         leftMonth = nowDT.ToString("yyyy年MM月");
         middleMonth = nowDT.AddMonths(1).ToString("yyyy年MM月");
         rightMonth = nowDT.AddMonths(2).ToString("yyyy年MM月");
+        var yms = new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") };
 
-        var formData = GetFormData<Form207Data>();
         var cocode = formData.FRM207.CoCode;
         var deptno = formData.FRM207.DeptNo;
         var deptname = formData.FRM207.DeptName;
 
         currency = srv.GetCurrencyByCocode(cocode);
 
-        System.Data.DataTable dt = srv.GetMainItemByDept(cocode, new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") }, deptno, deptname);
-        var lastestis = srv.GetLastEstimate(cocode, deptno);
+        System.Data.DataTable dt = srv.GetMainItemByDept(cocode, yms, deptno, deptname);
+        var lastestis = srv.GetLastEstimate(cocode, deptno, yms);
 
         dt = srv.AppendLastEstimate(dt, lastestis);
         dt = srv.AppendThisEstimate(dt, formData);
@@ -107,7 +108,8 @@
         mainitemCount.Value = (dt.Rows.Count * 3 + 9).ToString();
 
         //部門營業費用/收入/利益 目標
-        var deptInfo = srv.GetDeptBudgetInfo(cocode, new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") }, deptno).ToList();
+        var deptInfo = srv.GetDeptBudgetInfo(cocode, yms, deptno).ToList();
+        
         targetLeftDeptCost = deptInfo[0].ExpBudget.ToString("N0");
         targetLeftDeptRev = deptInfo[0].RevBG.ToString("N0");
         targetLeftDeptProfit = deptInfo[0].ProfitBG.ToString("N0");
@@ -333,7 +335,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform207.js?20221020002"></script>
+    <script src="../../scripts/eForm/eform207.js?20221026003"></script>
 </head>
 <body>
     <form runat="server">
@@ -678,7 +680,7 @@
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
-                return doTransaction(data);
+                return validation(data);
             }
 
             TOPCO.FnsReady.push(function () {

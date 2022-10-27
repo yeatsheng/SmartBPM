@@ -86,6 +86,7 @@
         leftMonth = nowDT.ToString("yyyy年MM月");
         middleMonth = nowDT.AddMonths(1).ToString("yyyy年MM月");
         rightMonth = nowDT.AddMonths(2).ToString("yyyy年MM月");
+        var yms = new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") };
 
         var cocode = formData.FRM207.CoCode;
         var deptno = formData.FRM207.DeptNo;
@@ -93,8 +94,8 @@
 
         currency = srv.GetCurrencyByCocode(cocode);
 
-        System.Data.DataTable dt = srv.GetMainItemByDept(cocode, new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") }, deptno, deptname);
-        var lastestis = srv.GetLastEstimate(cocode, deptno);
+        System.Data.DataTable dt = srv.GetMainItemByDept(cocode, yms, deptno, deptname);
+        var lastestis = srv.GetLastEstimate(cocode, deptno, yms);
 
         dt = srv.AppendLastEstimate(dt, lastestis);
         dt = srv.AppendThisEstimate(dt, formData);
@@ -106,7 +107,8 @@
         mainitemCount.Value = (dt.Rows.Count * 3 + 9).ToString();
 
         //部門營業費用/收入/利益 目標
-        var deptInfo = srv.GetDeptBudgetInfo(cocode, new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") }, deptno).ToList();
+        var deptInfo = srv.GetDeptBudgetInfo(cocode, yms, deptno).ToList();
+
         targetLeftDeptCost = deptInfo[0].ExpBudget.ToString("N0");
         targetLeftDeptRev = deptInfo[0].RevBG.ToString("N0");
         targetLeftDeptProfit = deptInfo[0].ProfitBG.ToString("N0");

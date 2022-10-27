@@ -209,6 +209,30 @@ function doTransaction(data) {
     return true;
 }
 function validation(data) {
+    let alertMsg = '';
 
-    return false;
+    TOPCO.tempData = data;
+
+    var mainitemInputs = $('#divMainProduct input')
+    for (var i = 0; i < mainitemInputs.length; i++) {
+        if ($('#' + mainitemInputs[i].id).val().length == 0) {
+            alertMsg += '主要產品預估資訊有未填欄位! \r';
+            break;
+        }
+    }
+    var deptInputs = $('#divDeptEsti input')
+    for (var i = 0; i < deptInputs.length; i++) {
+        if ($('#' + deptInputs[i].id).val().length == 0) {
+            alertMsg += '部門預估資訊有未填欄位! \r';
+            break;
+        }
+    }
+    if (alertMsg.length > 0) {
+        alert(alertMsg);
+        return false;
+    }
+    else {
+        return true;
+    }
+
 }

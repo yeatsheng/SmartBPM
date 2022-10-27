@@ -45,7 +45,13 @@ mainitem_third_month as (
 	WHERE ym = ('{2}')
 	GROUP BY CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, YM
 )
-select a.DeptNo, a.DeptAbbv, a.ProdGroup, a.ProdGroupName, a.RevBG as LeftRevBG, a.GrossBG as LeftGrossBG, b.RevBG as MiddleRevBG, b.GrossBG as MiddleGrossBG, c.RevBG as RightRevBG, c.GrossBG as RightGrossBG
+select a.DeptNo, a.DeptAbbv, a.ProdGroup, a.ProdGroupName, 
+case when a.RevBG is not null then a.RevBG else 0 end as LeftRevBG, 
+case when a.GrossBG is not null then a.GrossBG else 0 end as LeftGrossBG, 
+case when b.RevBG is not null then b.RevBG else 0 end as MiddleRevBG, 
+case when b.GrossBG is not null then b.GrossBG else 0 end as MiddleGrossBG, 
+case when c.RevBG is not null then c.RevBG else 0 end  as RightRevBG, 
+case when c.GrossBG is not null then c.GrossBG else 0 end as RightGrossBG
 from mainitem_first_month a
 left join mainitem_second_month b on a.CoCode=b.CoCode and a.GroupNo=b.GroupNo and a.DivNo=b.DivNo and a.DeptNo=b.DeptNo and a.ProdGroup=b.ProdGroup
 left join mainitem_third_month c on a.CoCode=c.CoCode and a.GroupNo=c.GroupNo and a.DivNo=c.DivNo and a.DeptNo=c.DeptNo and a.ProdGroup=c.ProdGroup
@@ -83,20 +89,37 @@ where a.DeptNo in ('{3}') order by case when a.ProdGroup = 'OTHER' then 999 end,
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"with budget_rev_profit_dept as (
-    select distinct year, Month, YM, Sum(RevBG) as RevBG, Sum(ProfitBG) as ProfitBG from k2_prod.TOPCO_WARROOM.dbo.MEA_PERFORMANCE where cocode = '{0}' and deptno in ('{2}') and ym in ('{1}') group by year, Month, YM 
+    select distinct year, Month, YM, Sum(RevBG) as RevBG, Sum(ProfitBG) as ProfitBG from TOPCO_WARROOM.dbo.MEA_PERFORMANCE where cocode = '{0}' and deptno in ('{2}') and ym in ('{1}') group by year, Month, YM 
 ), 
 budget_expense as (
-    select YM,Year,Month,Sum(ExpAmt) as ExpAmt,Sum(ExpBudget) as ExpBudget from k2_prod.TOPCO_WARROOM.dbo.mea_expense where cocode = '{0}' and deptno in ('{2}') and ym in ('{1}') GROUP BY YM,Year,Month 
+    select YM,Year,Month,Sum(ExpAmt) as ExpAmt,Sum(ExpBudget) as ExpBudget from TOPCO_WARROOM.dbo.mea_expense where cocode = '{0}' and deptno in ('{2}') and ym in ('{1}') GROUP BY YM,Year,Month 
 ) 
 select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left join budget_expense b on a.YM = b.YM", cocode, string.Join("','", ym), string.Join("','", deptno));
-            return ee.Query<DeptBudgetInfo>(sql).OrderBy(o => o.YM);
+            List<DeptBudgetInfo> dbis = ee.Query<DeptBudgetInfo>(sql).OrderBy(o => o.YM).ToList();
+            if (dbis.Count() < 3)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    if (dbis.Count() == i)
+                    {
+                        dbis.Add(new DeptBudgetInfo
+                        {
+                            YM = ym[i],
+                            RevBG = 0,
+                            ProfitBG = 0,
+                            ExpBudget = 0
+                        });
+                    }
+                }
+            }
+            return dbis.OrderBy(o => o.YM);
         }
     }
-    public IEnumerable<FRM207_D1_Last> GetLastEstimate(string cocode, string deptno)
+    public IEnumerable<FRM207_D1_Last> GetLastEstimate(string cocode, string deptno, List<string> ym)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"select CoCode, DeptNo, DeptName, ProductNo, ProductName, Year, Month, RevEsti, GrossEsti from TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 where cocode = @cocode and deptno = @deptno");
+            var sql = string.Format(@"select CoCode, DeptNo, DeptName, ProductNo, ProductName, Year, Month, RevEsti, GrossEsti from TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 where cocode = @cocode and deptno = @deptno and [Year] + [Month] in ('{0}')", string.Join("','", ym));
             var sqlParams = new
             {
                 cocode = cocode,
