@@ -538,6 +538,11 @@ function loadTempData() {
 }
 
 function reloadAms() {
+    var tid = $("#hfDataTid").val();
+    if (tid == "" || tid == undefined) {
+        return false;
+    }
+
     var tableAmsData = getSetupUsageUsersDetail();
     var data = $("#hfSetupUsageUsersDetail").val();
     var bpStation = $("#hfBpStation").val();
