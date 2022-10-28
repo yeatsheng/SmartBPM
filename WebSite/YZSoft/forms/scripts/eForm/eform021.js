@@ -56,5 +56,21 @@ function delD1Row(obj) {
     grid.deleteBlocks(index - 1, 1);
 }
 
+function showdelBtn() {
+    var grid = agent.findGridFromTableName('', 'FRM021_D1');
+    var index = parseInt(grid.Blocks.length - 1);
+    if (index == 0) {
+        $('#tableD1 div button').hide();
+    }
+}
 
-
+function showReturnDate(val) {
+    if (val != '0') {
+        $('#tableD1 .bg-show021').removeClass('bg-gray');
+        return true;
+    }
+    else {
+        $('#tableD1 .bg-show021').addClass('bg-gray');
+        return false;
+    }
+}

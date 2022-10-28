@@ -29,6 +29,9 @@
         dtpNeedDate.XDataBind = dtpNeedDate.GetBPMBindingString(d1Table);
         dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(d1Table);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
+        lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
+        lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
+        dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
     }
 
 </script>
@@ -125,9 +128,9 @@
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpNeedDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                         </div>
-                                        <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
-                                            <%=PageLangs.Get("EForm021_ReturnDate", "預計歸還日期")%>
+                                        <div class="col-2 Title bg-show021">
+                                            <aspxform:XLabel ID="lblReturnDateStar" CssClass="font-red" runat="server" Text="*"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Text="預計歸還日期"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -176,7 +179,7 @@
 		}
 		
 		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
+            showdelBtn();
         });
         </script>
     </form>
