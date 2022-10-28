@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UCApproveType.ascx" TagName="ucApproveType" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -34,6 +35,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform021.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -62,17 +64,17 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>

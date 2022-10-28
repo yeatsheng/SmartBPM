@@ -11,13 +11,24 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UCApproveType.ascx" TagName="ucApproveType" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM021";
+        var d1Table = "FRM021_D1";
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
+
+        tableD1.SetGridAttr(d1Table);
+        rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
+        ddlDocNo.XDataBind = ddlDocNo.GetBPMBindingString(d1Table);
+        ddlFormatType.XDataBind = ddlFormatType.GetBPMBindingString(d1Table);
+        txtQty.XDataBind = txtQty.GetBPMBindingString(d1Table);
+        dtpNeedDate.XDataBind = dtpNeedDate.GetBPMBindingString(d1Table);
+        dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(d1Table);
+        txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
     }
 
 </script>
@@ -34,45 +45,140 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform021.js"></script>
 </head>
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
-            <HEADER class="header">
+            <header class="header">
                 <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
-            </HEADER>
-            <SECTION class="main-box">
+            </header>
+            <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
+                    <div class="row TBborder mt-4">
+                    </div>
+                     <table class="table table-bordered" id="tableD1" runat="server">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th class="d-none">#</th>
+                                <th colspan="2" class="pt-0 pl-0 pb-0 pr-0">
+                                    <div class="row TBborder">
+                                        <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
+                                            <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
+                                        </div>
+                                        <div class="col-10 ContentB">
+                                            <uc3:ucApproveType ID="ucApproveType" runat="server" ReadOnly="false" />
+                                        </div>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                <td colspan="2" class="pt-0 pl-0 pb-0 pr-0">
+                                    <div class="row TBborder">
+                                        <div class="col-2 Title bg-gray">
+                                            <%=PageLangs.Get("EForm021_IsShowDocClass", "文件類型")%>
+                                        </div>
+                                        <div class="col-9 ContentB">
+                                            <aspxform:XRadioButtonList ID="rblDocClass" runat="server" RepeatDirection="Horizontal">
+                                                <asp:ListItem Value="0" Text="原件"></asp:ListItem>
+                                                <asp:ListItem Value="1" Text="複印件"></asp:ListItem>
+                                            </aspxform:XRadioButtonList>
+                                        </div>
+                                        <div class="col-1 pt-1">
+                                            <button class="btn btn-secondary" type="button" onclick="delD1Row(this);">刪除</button>
+                                        </div>
+                                    </div>
+                                    <div class="row TBborder">
+                                        <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
+                                            <%=PageLangs.Get("EForm021_Doc", "申請種類")%>
+                                        </div>
+                                        <div class="col-10 ContentB">
+                                            <aspxform:XDropDownList ID="ddlDocNo" runat="server"></aspxform:XDropDownList>
+                                        </div>
+                                    </div>
+                                    <div class="row TBborder">
+                                        <div class="col-2 Title bg-gray">
+                                            <%=PageLangs.Get("EForm021_FormatType", "格式")%>
+                                        </div>
+                                        <div class="col-4 ContentB">
+                                            <aspxform:XDropDownList ID="ddlFormatType" runat="server"></aspxform:XDropDownList>
+                                        </div>
+                                        <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
+                                            <%=PageLangs.Get("EForm021_Qty", "份數")%>
+                                        </div>
+                                        <div class="col-4 ContentB">
+                                            <aspxform:XTextBox ID="txtQty" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        </div>
+                                    </div>
+                                    <div class="row TBborder">
+                                        <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
+                                            <%=PageLangs.Get("EForm021_NeedDate", "需用日期")%>
+                                        </div>
+                                        <div class="col-4 ContentB">
+                                            <aspxform:XDateTimePicker ID="dtpNeedDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                        </div>
+                                        <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
+                                            <%=PageLangs.Get("EForm021_ReturnDate", "預計歸還日期")%>
+                                        </div>
+                                        <div class="col-4 ContentB">
+                                            <aspxform:XDateTimePicker ID="dtpReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                        </div>
+                                    </div>
+                                    <div class="row TBborder">
+                                        <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
+                                            <%=PageLangs.Get("EForm021_Remark", "用途說明")%>
+                                        </div>
+                                        <div class="col-10 ContentB">
+                                            <aspxform:XTextBox ID="txtRemark" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        </div>
+                                    </div>                                    
+                                </td>                                
+                            </tr>                           
+                         </tbody>
+                         <tfoot>
+                             <tr><td colspan="3"><button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm021_AddApply", "新增申請")%></button></td></tr>
+                        </tfoot>
+                    </table>
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
                 </div>
-            </SECTION>
-            <FOOTER>
-            </FOOTER>
+            </section>
+            <footer>
+            </footer>
             <div>
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>

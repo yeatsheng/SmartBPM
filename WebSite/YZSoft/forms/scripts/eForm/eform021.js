@@ -45,4 +45,16 @@ function setValue() {
 
 }
 
+function addD1Row() {
+    var grid = agent.findGridFromTableName('', 'FRM021_D1');//取得BPM明細物件
+    grid.appendBlock(0);//增加一行明細
+}
+function delD1Row(obj) {
+    var index = parseInt($(obj).parent().parent().parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+    var grid = agent.findGridFromTableName('', 'FRM021_D1');
+    grid.deleteBlocks(index - 1, 1);
+}
+
+
 
