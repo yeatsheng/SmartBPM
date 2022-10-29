@@ -253,7 +253,7 @@ $(document).ready(function () {
                                 }
                                 else {
                                     if (this.KeyName == "ScanResult" && hasScanValue == "2") {
-                                        if (TOPCO.getUploadFiles.length == 0) {
+                                        if (TOPCO.getUploadFiles().length == 0) {
                                             msg = validateMsg["virustotalAlert2"];
                                             return false;
                                         }
