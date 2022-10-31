@@ -249,6 +249,34 @@ public class eForm029 : YZServiceHandler
     }
 
     /// <summary>
+    /// 取得接案人設定的使用人員詳細資料
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object GetSetupUsageUsersDetailData(HttpContext context)
+    {
+        var formData = GetFormData<Form029Data>();
+        var data = string.Empty;
+
+        if (formData != null)
+        {
+            if (formData.FRM029 != null)
+            {
+                if (formData.FRM029.SetupUsageUsersDetail != null)
+                {
+                    data = formData.FRM029.SetupUsageUsersDetail;
+                }
+            }
+        }
+
+        return new SetupUsageUsersDetailResult()
+        {
+            success = true,
+            SetupUsageUsersDetail = data
+        };
+    }
+
+    /// <summary>
     /// 載入資訊安全策略的申請類別內容
     /// </summary>
     /// <param name="context"></param>
@@ -389,7 +417,7 @@ public class eForm029 : YZServiceHandler
                 foreach (ApplyTypeContentCell cell in applyTypeContent.Cell)
                 {
                     var colSizeCss = cell.HasSpan.Equals("Y") ? "col-12" : cell.IsHeader.Equals("Y") ? "col-2" : "col-10";
-                    var outSideCssClass = string.Format("{0} {1}", colSizeCss, cell.IsHeader.Equals("Y") ? "Title bg-gray" : isEdit ? "ContentB" : "ContentA");
+                    var outSideCssClass = string.Format("{0} {1}", colSizeCss, cell.IsHeader.Equals("Y") ? "Title bg-gray" : isEdit ? "ContentB" : "ContentA BrText AlignL");
                     var outSideHtml = "<div class='{0}' {1}>";
 
                     for (int i = 0; i < cell.Control.Count; i++)
@@ -443,7 +471,7 @@ public class eForm029 : YZServiceHandler
                                     }
                                 }
 
-                                outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : hasTip || isEdit ? "col-10 ContentB BrText" : "col-10 ContentA";
+                                outSideCssClass = cell.IsHeader.Equals("Y") ? "col-2 Title bg-gray" : hasTip || isEdit ? "col-10 ContentB BrText" : "col-10 ContentA BrText AlignL";
                                 content += string.Format(outSideHtml, outSideCssClass, string.Empty);
 
                                 if (isEdit)
@@ -636,6 +664,11 @@ class ApplyTypeContentResult : Result
 class BPRoleUserResult : Result
 {
     public string roleNo { get; set; }
+}
+
+class SetupUsageUsersDetailResult : Result
+{
+    public string SetupUsageUsersDetail { get; set; }
 }
 
 class ApplyTypeValueResult : Result

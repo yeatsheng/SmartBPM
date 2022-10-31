@@ -30,7 +30,7 @@ public class FRM029Service
     /// <returns></returns>
     public string GetAllUsersInStationH(Form029Data formData)
     {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
 
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
@@ -47,7 +47,7 @@ public class FRM029Service
     public string GetAllUsersInStationA(Form029Data formData)
     {
         var bpChainId = GetFRM029R1_BPChainID(formData);
-        var deptNoT = new List<string>() { "S3000", "S3020" };
+        var deptNoT = new List<string>() { "S3000", "S3020", "S3010" };
         var deptNoOther = new List<string>() { "00180", "00220", "00221", "00222", "Z0001" };
         if (formData.FRM029.SystemId.Equals("700") || formData.FRM029.SystemId.Equals("701"))
         {

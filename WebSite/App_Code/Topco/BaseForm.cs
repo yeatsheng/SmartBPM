@@ -91,6 +91,13 @@ public class BaseForm : System.Web.UI.Page
         {
             if (_loginUserVM == null) SetLoginUser();
 
+            if (_loginUserVM == null)
+            {
+                var request = new YZRequest(Context);
+                _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：reqCoCode={0},empno={1}", request.GetString("cocode", string.Empty), _tamSrv.LoginUser.UserID));
+                _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：CoCode={0},empno={1}", _tamSrv.LoginUser.CoCode, _tamSrv.LoginUser.UserID));
+            }
+
             return _loginUserVM;
         }
         set { _loginUserVM = value; }
