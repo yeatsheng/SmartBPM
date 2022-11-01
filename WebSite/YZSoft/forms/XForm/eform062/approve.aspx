@@ -17,6 +17,7 @@
     {
         var masterTable = "FRM062";
         var srv = new FRM062Service(_dbSrv);
+        var formData = GetFormData<Form062Data>();
 
         var formInfos = srv.GetForm(Request["tid"]);
         List<string> formlist = new List<string>();
@@ -28,7 +29,7 @@
 
         uceFormHeader.FormName = PageLangs.Get("eform062_FormName", "員工匯款明細");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
-        lblScript.XDataBind = lblScript.GetBPMBindingString(masterTable);
+        lblScript.Text = formData.FRM062.Script.Replace("\r\n","<br />");
     }
 
 </script>
@@ -105,7 +106,7 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>
