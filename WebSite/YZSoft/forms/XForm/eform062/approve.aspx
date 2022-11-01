@@ -17,7 +17,6 @@
     {
         var masterTable = "FRM062";
         var srv = new FRM062Service(_dbSrv);
-        var formData = GetFormData<Form062Data>();
 
         var formInfos = srv.GetForm(Request["tid"]);
         List<string> formlist = new List<string>();
