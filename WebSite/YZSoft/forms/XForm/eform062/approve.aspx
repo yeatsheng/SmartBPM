@@ -29,7 +29,8 @@
 
         uceFormHeader.FormName = PageLangs.Get("eform062_FormName", "員工匯款明細");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
-        lblScript.Text = formData.FRM062.Script.Replace("\r\n","<br />");
+        hidScript.XDataBind = hidScript.GetBPMBindingString(masterTable);
+        lblScript.Express = string.Format("javascript('GetScript',{0})", hidScript.XDataBind);
     }
 
 </script>
@@ -70,6 +71,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblScript" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidScript" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="mt-4">
@@ -103,9 +105,17 @@
 			//送件前事件
 		}
 		
-		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
+        TOPCO.FnsReady.push(function () {
+                
         });
+        var script = '';
+        function GetScript() {
+            var rows = agent.FormTablesByName['FRM062'].Rows;
+            rows.forEach(function (row) {
+                script += row['Script'];
+            });
+            return script.replace(/\r\n/g, '<br />');
+        }
         </script>
     </form>
 </body>
