@@ -13,7 +13,7 @@
 </div>
 
 <script>
-    TOPCO.FnsReady.push(function () {
+    function handleBatchHistory() {
         var $firstRow = $('table.SignTraceDefault tr.DataRow').first();
         if ($firstRow.length > 0 && $firstRow.find('td.SignCell').html().indexOf('電子秘書') == 0) {
             //批次發單歷程顯示調整
@@ -25,7 +25,7 @@
                 $firstRow.find('td.SignCell').html(sign1st);
                 return;
             }
-           
+
             if ($('table.SignTraceDefault tr.DataRow').length <= 1) {
                 $('#divSignHistory').remove();
                 $('#<%= h2Status.ClientID %>').remove();
@@ -33,6 +33,10 @@
                 return;
             }
         }
+    }
+    TOPCO.FnsReady.push(function () {
+
+        handleBatchHistory();
 
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
         var $lblStats = $('#<%= lblStats.ClientID %>');
