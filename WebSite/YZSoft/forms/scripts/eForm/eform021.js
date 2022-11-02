@@ -64,13 +64,13 @@ function showdelBtn() {
     }
 }
 
-function showReturnDate(val) {
+function showReturnDate(val, str, el) {
     if (val != '0') {
-        $('#tableD1 .bg-show021').removeClass('bg-gray');
+        $(el).parent().closest('.col-2').removeClass('bg-gray');
         return true;
     }
     else {
-        $('#tableD1 .bg-show021').addClass('bg-gray');
+        $(el).parent().closest('.col-2').addClass('bg-gray');
         return false;
     }
 }

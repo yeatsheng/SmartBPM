@@ -128,7 +128,7 @@
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpNeedDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                         </div>
-                                        <div class="col-2 Title bg-show021">
+                                        <div class="col-2 Title">
                                             <aspxform:XLabel ID="lblReturnDateStar" CssClass="font-red" runat="server" Text="*"></aspxform:XLabel>
                                             <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Text="預計歸還日期"></aspxform:XLabel>
                                         </div>
