@@ -163,10 +163,44 @@ public class ProcessService
     /// 取得所有會簽人員
     /// </summary>
     /// <param name="cosigns"></param>
+    /// <param name="IsCosignByAdd">是否依照當前順序簽核</param>
     /// <returns></returns>
-    public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns)
+    public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns, bool IsCosignByAdd = false)
     {
-        return string.Join(";", cosigns.Select(x => x.CosignUser));
+        if (IsCosignByAdd) return string.Join(";", cosigns.Select(x => x.CosignUser));
+
+        #region 依照組織階層層級進行人員排序
+        var sql = @"
+            with t as (
+              select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel
+              from dcd003$master
+              where length(empno) > 0 and instr('1,2',estatus) > 0  and instr(:empnos,empno) > 0
+            ),
+            a as (
+              select empno,empnamec,cocode,xdatetime,adm_rank,dclass,dlevel
+              ,ROW_NUMBER() OVER (PARTITION BY empno ORDER BY empno,xdatetime,adm_rank DESC, dclass ASC, dlevel ASC) as rid
+              from t
+            )
+            select empno as CosignUser,empnamec as CosignUserName,cocode as CoCode
+            from a
+            where rid = 1
+            order by adm_rank DESC, dclass ASC, dlevel ASC
+        ";
+        var sqlParams = new
+        {
+            empnos = string.Join(";", cosigns.Select(x => x.CosignUser))
+        }; 
+        #endregion
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var data = ee.Query<APP_EFORM_COSIGN>(sql, sqlParams);
+            return string.Join(";", data.Select(x => x.CosignUser));
+        }
+    }
+    public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns, bool? IsCosignByAdd)
+    {
+        return GetBPCoSignAllUsers(cosigns, IsCosignByAdd.HasValue ? IsCosignByAdd.Value : false);
     }
     #endregion
 

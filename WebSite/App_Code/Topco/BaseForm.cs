@@ -27,7 +27,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
 
-    private const string JS_VERSION = "20220926001";//JS共用函式庫統一版本
+    private const string JS_VERSION = "20221018001";//JS共用函式庫統一版本
     private const string CSS_VERSION = "20220926001";//css共用函式庫統一版本
 
     private Dictionary<string, string> _pageLangs;
@@ -90,6 +90,13 @@ public class BaseForm : System.Web.UI.Page
         get
         {
             if (_loginUserVM == null) SetLoginUser();
+
+            if (_loginUserVM == null)
+            {
+                var request = new YZRequest(Context);
+                _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：reqCoCode={0},empno={1}", request.GetString("cocode", string.Empty), _tamSrv.LoginUser.UserID));
+                _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：CoCode={0},empno={1}", _tamSrv.LoginUser.CoCode, _tamSrv.LoginUser.UserID));
+            }
 
             return _loginUserVM;
         }
@@ -195,7 +202,7 @@ public class BaseForm : System.Web.UI.Page
                 }
             }
 
-            ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.hasSendFormMsg={0}</script>",
+            ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.HiddenPostResultMessage={0}</script>",
                hasSendFormMsg("0", PageName.Substring(PageName.Length - 3), LoginUser.CoCode, LoginUser.UserID).ToString().ToLower()));
         }
         catch (Exception ex)

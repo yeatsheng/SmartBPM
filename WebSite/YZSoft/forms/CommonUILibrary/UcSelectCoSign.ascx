@@ -20,6 +20,9 @@
                     </Columns>
                 </cc1:MultiAutoComplete>
             </div>
+            <div class="col-12" id="divChooseOption" runat="server" visible="false">
+                <aspxform:XCheckBox ID="chkIsCosignByAdd" runat="server" />
+            </div>
             <div class="col-12">
                 <p id="pHint" runat="server" class="TableText font-red"><%=PageLangs.Get("EForm_CoSign_Remark_2","可直接輸入員工編號或中英文姓名，並於視窗中選擇您欲會簽人員。") %></p>
             </div>            

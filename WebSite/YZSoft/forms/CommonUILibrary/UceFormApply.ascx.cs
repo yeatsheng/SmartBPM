@@ -31,7 +31,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     /// <summary>
     /// 是否顯示暫存按鈕
     /// </summary>
-    public bool HasSave { get; set; }
+    public bool HasSave { get; set; }  
 
     protected void Page_Load(object sender, EventArgs e)
     {

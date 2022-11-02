@@ -22,6 +22,10 @@
     <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSave(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="backTo();" />
 </div>
+<div class="w-100 text-center d-none" id="divRecedeBack">
+    <span id="lblDesignatedReturnee"><%= PageLangs.Get("DesignatedReturnee","指定退件人：") %></span>
+    <aspxform:XDropDownList ID="Custom_RecedeBack_XDropDownList" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+</div>
 <script>
     agent.on({
         ready: function () {
@@ -30,7 +34,7 @@
         afterSave: function (actioName, result) {
 
             if (TOPCO.isSimulationMode() === true) return true;
-           
+
             var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
 
             if (result.success === true) {
@@ -65,7 +69,11 @@
 
     RecedeBack = function (btn_ele) {
 
-        if (!confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
+        if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
+
+        var $txtComment = $('#uceFormComment_txtComment');
+        YZSoft.TOPCO.RecedeComment = $txtComment.val();
+        if (YZSoft.TOPCO.RecedeComment == '') YZSoft.TOPCO.RecedeComment = ' ';
 
         if (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled) {
             YZSoft.TOPCO.Custom_RecedeBack_Function(this);
@@ -120,7 +128,7 @@
             var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=DeleteForm', postData);
 
             if (data == null || data.success == false) return;
-            
+
             var inboxType = postData.dfaftid !== undefined ? 'TEMP' : undefined;
             TOPCO.alert('<%= PageLangs.Get("DeleteOK","刪除成功") %>', function () {
                 TOPCO.showLoading();

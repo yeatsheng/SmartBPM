@@ -1,18 +1,6 @@
 ﻿var confirmButtonText = '確認';
 var cancelButtonText = '取消';
 
-try {
-
-    TOPCO.initSwal();
-
-    alert = function (msg, func, icon) {
-        TOPCO.alert(msg, func, icon);
-    }
-
-} catch (e) {
-    console.log(e);
-}
-
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     FnsReady: [],
@@ -332,6 +320,17 @@ TOPCO = {
     }
 };
 
+try {
+
+    TOPCO.initSwal();
+
+    alert = function (msg, func, icon) {
+        TOPCO.alert(msg, func, icon);
+    }
+
+} catch (e) {
+    console.log(e);
+}
 
 agent.on({
     ready: function () {
@@ -344,6 +343,10 @@ agent.on({
             loadingModalEL.addEventListener('shown.bs.modal', function (event) {
                 if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
             })
+        }
+
+        if (TOPCO.getUrlParams().did !== undefined) {
+            $('#uceFormApplyInfoHR_lblFormInstID span').html(TOPCO.getUrlParams().did);
         }
 
         //有EIP外框
@@ -370,6 +373,14 @@ agent.on({
     },
     afterSubmit: function (proc, info) {
         if (info.success != true) TOPCO.showLoading(false);
+
+        var postData = {
+            TaskID: info.TaskID,
+            HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
+        };
+
+        if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
+
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
     }
 });

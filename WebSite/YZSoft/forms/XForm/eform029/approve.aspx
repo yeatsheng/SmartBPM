@@ -34,43 +34,40 @@
             }
             hfJsonFormData.Value = GetJsonFormData<Form029Data>();
             hfBpStation.Value = bpStation;
+            hfSetupUsageUsersDetail.Value = formData.FRM029.SetupUsageUsersDetail;
 
             //顯示接案人選取功能
             if (bpStation.Equals("B") || bpStation.Equals("G"))
             {
-                //lblReceiver.Visible = true;
                 divReceiver.Visible = true;
+                if (!string.IsNullOrEmpty(hfDataPid.Value))
+                {
+                    divEditReceiver.Visible = true;
+                }
 
                 ccReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
                 ccReceiver.DataBind();
 
-                if (bpStation.Equals("G"))
+                if (bpStation.Equals("B"))
                 {
-                    receiverRequired.Visible = false;
+                    receiverRequired.Visible = true;
                 }
             }
 
             //顯示已處理過的接案人名字
-            if (bpStation.Equals("F") || bpStation.Equals("G"))
+            if (!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpDetail))
             {
-                if (!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpDetail))
+                divReceiver.Visible = true;
+
+                string[] receiveEmpDetail = formData.FRM029.ReceiveEmpDetail.Split(new char[] { ';' });
+                List<string> receiveEmpName = new List<string>();
+                foreach (var item in receiveEmpDetail)
                 {
-                    if (bpStation.Equals("G"))
-                    {
-                        divReceiver.Visible = true;
-                        receiverRequired.Visible = false;
-                    }
-
-                    string[] receiveEmpDetail = formData.FRM029.ReceiveEmpDetail.Split(new char[] { ';' });
-                    List<string> receiveEmpName = new List<string>();
-                    foreach (var item in receiveEmpDetail)
-                    {
-                        receiveEmpName.Add(item.Remove(0, item.IndexOf('_') + 1));
-                    }
-
-                    lblReceiver.Visible = true;
-                    lblReceiver.InnerText = string.Join(";", receiveEmpName.ToArray());
+                    receiveEmpName.Add(item.Remove(0, item.IndexOf('_') + 1));
                 }
+
+                lblReceiver.Visible = true;
+                lblReceiver.InnerText = string.Join(";", receiveEmpName.ToArray());
             }
 
             //顯示AMS編輯區塊
@@ -107,6 +104,11 @@
             if (bpStation.Equals("B") || bpStation.Equals("H"))
             {
                 uceFormApply.HasUnderstand = true;
+            }
+
+            if (string.IsNullOrEmpty(hfDataPid.Value))
+            {
+                uceFormComment.Visible = false;
             }
         }
 
@@ -187,6 +189,7 @@
             if (changedText == "" || changedText == undefined) {
                 var $thAcSysName = $('#thAcSysName');
                 $thAcSysName.html("<select class='form-select' style='width: 100%; height: 27pt;'></select>");
+                $("#acDept_txt_Value").val("");
             }
         }
     </script>
@@ -227,7 +230,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
                         </div>
-                        <div class="col-10 ContentA BrText">
+                        <div class="col-10 ContentA BrText AlignL">
                             <label id="lblSystemName"></label>
                         </div>
                     </div>
@@ -236,7 +239,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_ApplyType", "申請類別")%>
                         </div>
-                        <div class="col-10 ContentA BrText">
+                        <div class="col-10 ContentA BrText AlignL">
                             <label id="lblApplyType"></label>
                         </div>
                     </div>
@@ -247,7 +250,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
-                        <div class="col-10 ContentA BrText">
+                        <div class="col-10 ContentA BrText AlignL">
                             <label id="lblUserNo"></label>
                         </div>
                     </div>
@@ -256,7 +259,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked disabled>
@@ -286,7 +289,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked disabled>
@@ -304,7 +307,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_MoreAccounts", "跨公司帳號")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="moreAccounts" id="rbNo" value="NO" disabled>
@@ -322,7 +325,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <label id="lblExpStartDate"></label>
                                 <div class="symbol">&nbsp;~&nbsp;</div>
@@ -353,12 +356,12 @@
 
                     <div class="row TBborder" id="divReceiver" runat="server" visible="false">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red" id="receiverRequired" runat="server">*</span>
+                            <span class="font-red" id="receiverRequired" runat="server" visible="false">*</span>
                             <%=PageLangs.Get("EForm029_ReceiveEmployee", "接案人")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
-                            <label class="mb-3" id="lblReceiver" runat="server" visible="false"></label>
-                            <div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <label id="lblReceiver" runat="server" visible="false"></label>
+                            <div class="mt-3" id="divEditReceiver" runat="server" visible="false">
                                 <div class="w100-btn" style="margin: 0 0 0 0;">
                                     <cc1:AutoComplete ID="ccReceiver" TextField="empnamec" ValueField="empno"
                                         runat="server" SearchField="empno,empnamec" class="yz-xform-field-wrap">
@@ -509,6 +512,7 @@
                 <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfJsonFormData" runat="server">
                 <input type="hidden" id="hfBpStation" runat="server">
+                <input type="hidden" id="hfSetupUsageUsersDetail" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -527,7 +531,8 @@
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
                 amsConfirm: '<%=PageLangs.Get("EForm029_Msg_AMSConfirm", "確認實際設定的人員是否與使用人員名單欄位相同！") %>',
                 receiverConfirm: '<%=PageLangs.Get("EForm029_Msg_ReceiverConfirm", "確認無需下一位接案人設定權限！") %>',
-                hasReceiver: '<%= PageLangs.Get("EForm029_Msg_HasReceiver","已選取此接案人！") %>'
+                hasReceiver: '<%= PageLangs.Get("EForm029_Msg_HasReceiver","已選取此接案人！") %>',
+                hasAmsUpdate: '<%= PageLangs.Get("EForm029_Msg_HasAmsUpdate","已有接案人更新AMS，煩請重新確認AMS設定內容！") %>'
             };
         });
     </script>
