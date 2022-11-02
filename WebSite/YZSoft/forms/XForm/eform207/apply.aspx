@@ -616,7 +616,7 @@
                             <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div style="display: block;">
+                    <div style="display: none;">
                         <input id="mainitemCount" runat="server" />
                         <aspxform:XTextBox ID="txtYear" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="txtMonth" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
