@@ -30,6 +30,17 @@
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         hidScript.XDataBind = hidScript.GetBPMBindingString(masterTable);
         lblScript.Express = string.Format("javascript('GetScript',{0})", hidScript.XDataBind);
+        if (Request["tid"] != null)
+        {
+            if (Request["pid"] != null)
+            {
+                hfDataPid.Value = Request["pid"].ToString();
+            }
+        }
+        if (string.IsNullOrEmpty(hfDataPid.Value))
+        {
+            uceFormComment.Visible = false;
+        }
     }
 
 </script>
@@ -50,10 +61,10 @@
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
-            <HEADER class="header">
+            <header class="header">
                 <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
-            </HEADER>
-            <SECTION class="main-box">
+            </header>
+            <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
@@ -88,10 +99,11 @@
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
                 </div>
-            </SECTION>
-            <FOOTER>
-            </FOOTER>
+            </section>
+            <footer>
+            </footer>
             <div>
+                <input type="hidden" id="hfDataPid" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
