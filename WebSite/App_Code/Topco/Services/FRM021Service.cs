@@ -20,6 +20,16 @@ public class FRM021Service
         _procSrv = new ProcessService();
     }
     /// <summary>
+    /// 取得專案簽核的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationP(Form021Data formData)
+    {
+        var nextUser = "";
+        return nextUser;
+    }
+    /// <summary>
     /// 取得會簽人員的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
@@ -39,8 +49,68 @@ public class FRM021Service
     public string GetAllUsersInStationA(Form021Data formData)
     {
         var bpChainId = "supers-6";
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if(formData.FRM021.DocType.Equals("E"))
+        {
+            bpChainId = "supers-1";
+        }
+        if(GetIsSbu(formData) && formData.FRM021.GroupType.Equals("T*"))
+        {
+            bpChainId = "supers-3";
+        }
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
-    } 
+    }
+    /// <summary>
+    /// 取得專案簽核人員資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string GetProjectData(Form021Data formData)
+    {
+        DataTable dt ;
+        List<string> list = new List<string>();
+        var sql = string.Format(@"select resaq.resaq003 as empno, resaq.resaq005, resaq.c_resaq001 as admlevel  
+                                      from resaq
+                                      inner join resak on resak.resak001 = resaq.resaq003
+                                      where resaq001 = @ProjNo
+	                                  and (resak.resak898 is null or resak.resak898 = '') 
+	                                  and c_resaq003 is null and resaq.c_resaq001 in ('A', 'B')
+                                      order by resaq005");
+        var sqlParams = new { ProjNo= formData.FRM021.ProjNo};
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {           
+            dt = ee.ExecuteDataTable(sql,sqlParams);
+        }
+        foreach (DataRow row in dt.Rows)
+        {
+            if (!string.IsNullOrEmpty(row["empno"].ToString()))
+                list.Add(row["empno"].ToString());
+        }
+        var empnos = string.Join(";", list);
+        return empnos;
+    }
+    /// <summary>
+    /// 取得是否為幕僚單位SQL語法
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    /// true是業務 false是其他部門
+    private bool GetIsSbu(Form021Data formData)
+    {
+        object result = null;
+        var issbu = false;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select sbu from DCD002$master 
+                                      where cocode=:cocode and deptno=:deptno");
+            var sqlParams = new { cocode=formData.APP_EFORM_COMMON.Cocode,deptno=formData.APP_EFORM_COMMON.ApplyDeptNO };
+            result = ee.ExecuteScalar(sql, sqlParams);
+            if(result.ToString().Equals("1"))
+            {
+                issbu = true;
+            }
+        }
+        return issbu;
+    }
 }

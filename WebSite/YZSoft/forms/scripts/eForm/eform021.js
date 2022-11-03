@@ -16,6 +16,7 @@
                 var data = JSON.parse(result);
 
                 //將要寫入的資料補充進去
+                TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
                 TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                 TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
                 setValue();
