@@ -29,8 +29,6 @@
 
         uceFormHeader.FormName = PageLangs.Get("eform062_FormName", "員工匯款明細");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
-        hidScript.XDataBind = hidScript.GetBPMBindingString(masterTable);
-        lblScript.Express = string.Format("javascript('GetScript',{0})", hidScript.XDataBind);
         if (Request["tid"] != null)
         {
             if (Request["pid"] != null)
@@ -43,7 +41,7 @@
             uceFormComment.Visible = false;
         }
 
-        uctScript.XDataBind = uctScript.GetBPMBindingString(masterTable);//Sample Code
+        uctScript.XDataBind = uctScript.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -78,16 +76,6 @@
                             <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm062_Script", "說明")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblScript" runat="server"></aspxform:XLabel>
-                            <aspxform:XTextBox ID="hidScript" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <!-- Sample Code Start -->
                      <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm062_Script", "說明")%>
@@ -96,7 +84,6 @@
                             <uc3:ucHtmlText ID="uctScript" runat="server" />
                         </div>
                     </div>
-                    <!-- Sample Code End -->
                     <div class="mt-4">
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
@@ -132,14 +119,6 @@
         TOPCO.FnsReady.push(function () {
                 
         });
-        var script = '';
-        function GetScript() {
-            var rows = agent.FormTablesByName['FRM062'].Rows;
-            rows.forEach(function (row) {
-                script += row['Script'];
-            });
-            return script.replace(/\r\n/g, '<br />');
-        }
         </script>
     </form>
 </body>
