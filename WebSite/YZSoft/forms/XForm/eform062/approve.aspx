@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -41,6 +42,8 @@
         {
             uceFormComment.Visible = false;
         }
+
+        uctScript.XDataBind = uctScript.GetBPMBindingString(masterTable);//Sample Code
     }
 
 </script>
@@ -84,6 +87,16 @@
                             <aspxform:XTextBox ID="hidScript" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
+                    <!-- Sample Code Start -->
+                     <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm062_Script", "說明")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <uc3:ucHtmlText ID="uctScript" runat="server" />
+                        </div>
+                    </div>
+                    <!-- Sample Code End -->
                     <div class="mt-4">
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
