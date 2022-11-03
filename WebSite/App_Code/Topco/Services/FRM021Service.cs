@@ -1,4 +1,5 @@
-﻿using System;
+﻿using iTextSharp.text;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -27,6 +28,15 @@ public class FRM021Service
     public string GetAllUsersInStationP(Form021Data formData)
     {
         var nextUser = "";
+        List<string> projempnolist = GetProjectData(formData).Split(';').ToList(); //專案簽核人員資料
+        List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
+        var projlist = projempnolist.Except(stationASigners); //撈取專案人員不存在階層主管的人員，專案人員存在階層主管的，這邊不管，反正階層主管那邊會撈到
+        var projempno = string.Join(";", projlist);
+        if (!string.IsNullOrEmpty(formData.FRM021.ProjNo))
+        {
+            nextUser = projempno;
+        }
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
     /// <summary>
@@ -66,7 +76,7 @@ public class FRM021Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string GetProjectData(Form021Data formData)
+    private string GetProjectData(Form021Data formData)
     {
         DataTable dt ;
         List<string> list = new List<string>();
