@@ -114,12 +114,12 @@
                             <div class="col-12 tr-box">
                                 
                                 <div class="form-check form-check-inline" >
-<%--                                    <asp:RadioButton CssClass="form-check-label" ID="rbIn" runat="server" name="rblMailSource" value="01"/>--%>
+                                    <aspxform:XRadioButton ID="XRadioButton1" runat="server" />
                                    <input class="form-check-input" type="radio" name="rblMailSource" id="rbIn" value="01" checked>
                                     <label class="form-check-label" for="rbIn"><%=PageLangs.Get("EForm112_MailSource_inside", "內部")%></label>
                                 </div>
                                 <div class="form-check form-check-inline">
-<%--                                    <asp:RadioButton CssClass="form-check-label" ID="rbOut" runat="server" type="radio" name="rblMailSource" value="02"/>--%>
+                                    <aspxform:XRadioButton ID="XRadioButton2" runat="server" />
                                     <input class="form-check-input" type="radio" name="rblMailSource" id="rbOut" value="02">
                                     <label class="form-check-label" for="rbOut"><%=PageLangs.Get("EForm112_MailSource_outside", "外部")%></label>
                                 </div>                              
