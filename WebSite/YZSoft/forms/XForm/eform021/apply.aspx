@@ -21,17 +21,53 @@
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
 
+        ddlDocNo.DataSource = srv.GetDoc(LoginUser.CoCode);
+        ddlDocNo.DataValueField = "DocNo";
+        ddlDocNo.DataTextField = "DocName";
+        ddlDocNo.DataBind();
+        ddlDocNo.Items.Insert(0, "");
+
+        var docclass = srv.GetDocClass("T");
+        foreach (var item in docclass)
+        {
+            var formattype = item.FormatOptions.Split(';');
+            foreach (var type in formattype)
+            {
+                var typeitem = type.Split('_');
+                var formattypeval = typeitem[0];
+                var formmattypetext = typeitem[1];
+                ddlFormatType.Items.Add(new ListItem(formmattypetext, formattypeval));
+            }
+
+            if (item.IsShowDocClass.Equals("Y"))
+            {
+                divDocClass.Visible = true;
+                var docclassoptons = item.DocClassOptions.Split(';');
+                foreach (var text in docclassoptons)
+                {
+                    var textitem = text.Split('_');
+                    rblDocClass.Items.Add(new ListItem(textitem[1], textitem[0]));
+                }
+                rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
+                lblReturnDateStar.Visible = true;
+                lblReturnDateTitle.Visible = true;
+                dtpReturnDate.Visible = true;
+                divDocDel.Visible = false;
+                lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
+                lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
+                dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
+                txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
+            }
+        }
+
+
         tableD1.SetGridAttr(d1Table);
-        rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
         ddlDocNo.XDataBind = ddlDocNo.GetBPMBindingString(d1Table);
         ddlFormatType.XDataBind = ddlFormatType.GetBPMBindingString(d1Table);
         txtQty.XDataBind = txtQty.GetBPMBindingString(d1Table);
         dtpNeedDate.XDataBind = dtpNeedDate.GetBPMBindingString(d1Table);
         dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(d1Table);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
-        lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
-        lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
-        dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
     }
 
 </script>
@@ -82,14 +118,12 @@
                             <tr>
                                 <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td colspan="2" class="pt-0 pl-0 pb-0 pr-0">
-                                    <div class="row TBborder">
+                                    <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_IsShowDocClass", "文件類型")%>
                                         </div>
                                         <div class="col-9 ContentB">
                                             <aspxform:XRadioButtonList ID="rblDocClass" runat="server" RepeatDirection="Horizontal">
-                                                <asp:ListItem Value="0" Text="原件"></asp:ListItem>
-                                                <asp:ListItem Value="1" Text="複印件"></asp:ListItem>
                                             </aspxform:XRadioButtonList>
                                         </div>
                                         <div class="col-1 pt-1">
@@ -101,8 +135,11 @@
                                             <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_Doc", "申請種類")%>
                                         </div>
-                                        <div class="col-10 ContentB">
+                                        <div class="col-9 ContentB">
                                             <aspxform:XDropDownList ID="ddlDocNo" runat="server"></aspxform:XDropDownList>
+                                        </div>
+                                        <div id="divDocDel" class="col-1 pt-1" runat="server">
+                                            <button class="btn btn-secondary" type="button" onclick="delD1Row(this);">刪除</button>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -129,11 +166,11 @@
                                             <aspxform:XDateTimePicker ID="dtpNeedDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                         </div>
                                         <div class="col-2 Title">
-                                            <aspxform:XLabel ID="lblReturnDateStar" CssClass="font-red" runat="server" Text="*"></aspxform:XLabel>
-                                            <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Text="預計歸還日期"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblReturnDateStar" CssClass="font-red" runat="server" Text="*" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Text="預計歸還日期" Visible="false"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
-                                            <aspxform:XDateTimePicker ID="dtpReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                            <aspxform:XDateTimePicker ID="dtpReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -180,6 +217,7 @@
 		
 		TOPCO.FnsReady.push(function () {
             showdelBtn();
+            TOPCO.lockRejectForm();
         });
         </script>
     </form>

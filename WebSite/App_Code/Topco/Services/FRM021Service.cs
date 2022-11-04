@@ -123,4 +123,110 @@ public class FRM021Service
         }
         return issbu;
     }
+    /// <summary>
+    /// 取得集董前一個簽核人
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string ReportToPreSigner(Form021Data formData)
+    {
+        var reporttopresigner = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
+        for (var i = 0; i < stationASigners.Count; i++)
+        {
+            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationASigners[i - 1];
+        }
+        return reporttopresigner;
+    }
+    /// <summary>
+    /// 取得申請種類
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public IEnumerable<FRM021_R1> GetDoc(string cocode)
+    {
+        var sql = "";
+        var result = new List<FRM021_R1>().AsEnumerable();
+        var sqlParams = new { cocode = cocode };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            sql = string.Format(@"SELECT DocNo, DocName, DocType, IsPersonal
+                                  FROM FRM021_R1
+                                  WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                          OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                          OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                          OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                              AND Status = 'Y' AND CoCode = @cocode
+                                  ORDER BY OrderNo");
+            if (ee.Query<FRM021_R1>(sql,sqlParams).Count().Equals(0))
+            {
+                sql = string.Format(@"SELECT DocNo, DocName, DocType, IsPersonal
+                                      FROM FRM021_R1
+                                      WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                              OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                              OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                              OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                                  AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0
+                                      ORDER BY OrderNo");
+                if (ee.Query<FRM021_R1>(sql, sqlParams).Count().Equals(0))
+                {
+                    sql = string.Format(@"SELECT DocNo, DocName, DocType, IsPersonal
+                                          FROM FRM021_R1
+                                          WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                                      AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*'
+                                          ORDER BY OrderNo");
+                }
+            }
+            result = ee.Query<FRM021_R1>(sql, sqlParams);
+        }
+        return result;
+    }
+    /// <summary>
+    /// 取得文件類型
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public IEnumerable<FRM021_R2> GetDocClass(string cocode)
+    {
+        var sql = "";
+        var result = new List<FRM021_R2>().AsEnumerable();
+        var sqlParams = new { cocode = cocode };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            sql = string.Format(@"SELECT *
+                                  FROM FRM021_R2
+                                  WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                          OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                          OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                          OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                              AND Status = 'Y' AND CoCode = @cocode");
+            if (ee.Query<FRM021_R2>(sql, sqlParams).Count().Equals(0))
+            {
+                sql = string.Format(@"SELECT *
+                                      FROM FRM021_R2
+                                      WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                              OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                              OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                              OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                                  AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0");
+                if (ee.Query<FRM021_R2>(sql, sqlParams).Count().Equals(0))
+                {
+                    sql = string.Format(@"SELECT *
+                                          FROM FRM021_R2
+                                          WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                                      AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*'");
+                }
+            }
+            result = ee.Query<FRM021_R2>(sql, sqlParams);
+        }
+        return result;
+    }
 }

@@ -68,10 +68,22 @@ function showdelBtn() {
 function showReturnDate(val, str, el) {
     if (val != '0') {
         $(el).parent().closest('.col-2').removeClass('bg-gray');
+        $(el).parent().closest('.col-4').find('input').val('');//清空原先輸入資料
         return true;
     }
     else {
         $(el).parent().closest('.col-2').addClass('bg-gray');
         return false;
+    }
+}
+
+function showQty(val, str, el) {
+    if (val != '0') {
+        $(el).parent().closest('.col-4').find('input').val('');//清空原先輸入資料
+        return false;
+    }
+    else {
+        $(el).parent().closest('.col-4').find('input').val('1');
+        return true;
     }
 }
