@@ -69,7 +69,7 @@ namespace YZSoft.Services.REST.BPM
                 //↑↑流程圖新增流程預示 ↑↑
             }
 
-            if (context.Request.UrlReferrer.AbsolutePath.Contains("TaskTraceInfo.aspx"))
+            if (context.Request.UrlReferrer.AbsolutePath.Contains("TaskTraceInfo.aspx") && LoginUser.Language != "zh_TW")
             {
                 #region 只有透過流程圖網址開啟才需要做多語化處理
                 PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
