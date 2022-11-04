@@ -171,7 +171,7 @@ public class BaseForm : System.Web.UI.Page
             ClientScript.RegisterStartupScript(this.GetType(), "showCostInfo",
                string.Format(@"
                 <script>
-                    $('div.bpm-form').before('<div class=""time""><div class=""time-box"" style=""text-align:left;"">{0}</div></div>');
+                    $('div.bpm-form').before('<div class=""time d-none""><div class=""time-box"" style=""text-align:left;"">{0}</div></div>');
                    </script>
                 ", CostInfo));
         }
