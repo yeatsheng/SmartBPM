@@ -15,34 +15,20 @@
 <script runat="server">
     //業績預估年月
     public string leftMonth = "";
-    public string middleMonth = "";
-    public string rightMonth = "";
     //目標
     //部門營業費用
     public string targetLeftDeptCost = "-";
-    public string targetMiddleDeptCost = "-";
-    public string targetRightDeptCost = "-";
     //部門營業收入
     public string targetLeftDeptRev = "-";
-    public string targetMiddleDeptRev = "-";
-    public string targetRightDeptRev = "-";
     //部門營業利益
     public string targetLeftDeptProfit = "-";
-    public string targetMiddleDeptProfit = "-";
-    public string targetRightDeptProfit = "-";
     //上次預估
     //部門營業費用
     public string lastestiLeftDeptCost = "-";
-    public string lastestiMiddleDeptCost = "-";
-    public string lastestiRightDeptCost = "-";
     //部門營業收入
     public string lastestiLeftDeptRev = "-";
-    public string lastestiMiddleDeptRev = "-";
-    public string lastestiRightDeptRev = "-";
     //部門營業利益
     public string lastestiLeftDeptProfit = "-";
-    public string lastestiMiddleDeptProfit = "-";
-    public string lastestiRightDeptProfit = "-";
     //使用貨幣
     public string currency = "新台幣";
 
@@ -78,16 +64,14 @@
     {
         var formData = GetFormData<Form210Data>();
         var idx = 0;
-        
+
         var nowYear = Convert.ToInt16(formData.FRM210.Year);
         var nowMonth = Convert.ToInt16(formData.FRM210.Month).ToString("00");
         var nowDT = Convert.ToDateTime(nowYear + "/" + nowMonth + "/01");
         txtYear.Text = nowYear.ToString("0000");
         txtMonth.Text = nowMonth;
         leftMonth = nowDT.ToString("yyyy年MM月");
-        middleMonth = nowDT.AddMonths(1).ToString("yyyy年MM月");
-        rightMonth = nowDT.AddMonths(2).ToString("yyyy年MM月");
-        var yms = new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") };
+        var ym = nowDT.ToString("yyyyMM");
 
         var cocode = formData.FRM210.CoCode;
         var deptno = formData.FRM210.DeptNo;
@@ -95,8 +79,8 @@
 
         currency = srv.GetCurrencyByCocode(cocode);
 
-        System.Data.DataTable dt = srv.GetMainItemByDept(cocode, yms, deptno, deptname);
-        var lastestis = srv.GetLastEstimate(cocode, deptno, yms);
+        System.Data.DataTable dt = srv.GetMainItemByDept(cocode, ym, deptno, deptname);
+        var lastestis = srv.GetLastEstimate(cocode, deptno, ym);
 
         dt = srv.AppendLastEstimate(dt, lastestis);
         dt = srv.AppendThisEstimate(dt, formData);
@@ -108,19 +92,11 @@
         mainitemCount.Value = (dt.Rows.Count + 3).ToString();
 
         //部門營業費用/收入/利益 目標
-        var deptInfo = srv.GetDeptBudgetInfo(cocode, yms, deptno).ToList();
-        
+        var deptInfo = srv.GetDeptBudgetInfo(cocode, ym, deptno).ToList();
+
         targetLeftDeptCost = deptInfo[0].ExpBudget.ToString("N0");
         targetLeftDeptRev = deptInfo[0].RevBG.ToString("N0");
         targetLeftDeptProfit = deptInfo[0].ProfitBG.ToString("N0");
-
-        targetMiddleDeptCost = deptInfo[1].ExpBudget.ToString("N0");
-        targetMiddleDeptRev = deptInfo[1].RevBG.ToString("N0");
-        targetMiddleDeptProfit = deptInfo[1].ProfitBG.ToString("N0");
-
-        targetRightDeptCost = deptInfo[2].ExpBudget.ToString("N0");
-        targetRightDeptRev = deptInfo[2].RevBG.ToString("N0");
-        targetRightDeptProfit = deptInfo[2].ProfitBG.ToString("N0");
 
         //部門營業費用/收入/利益 上次預估
         if (lastestis.Any())
@@ -133,15 +109,6 @@
                 {
                     lastestiLeftDeptCost = item.RevEsti.ToString("N0");
                 }
-
-                if (idx == 1)
-                {
-                    lastestiMiddleDeptCost = item.RevEsti.ToString("N0");
-                }
-                if (idx == 2)
-                {
-                    lastestiRightDeptCost = item.RevEsti.ToString("N0");
-                }
                 idx++;
             }
             idx = 0;
@@ -151,14 +118,6 @@
                 {
                     lastestiLeftDeptRev = item.RevEsti.ToString("N0");
                 }
-                if (idx == 1)
-                {
-                    lastestiMiddleDeptRev = item.RevEsti.ToString("N0");
-                }
-                if (idx == 2)
-                {
-                    lastestiRightDeptRev = item.RevEsti.ToString("N0");
-                }
                 idx++;
             }
             idx = 0;
@@ -167,14 +126,6 @@
                 if (idx == 0)
                 {
                     lastestiLeftDeptProfit = item.RevEsti.ToString("N0");
-                }
-                if (idx == 1)
-                {
-                    lastestiMiddleDeptProfit = item.RevEsti.ToString("N0");
-                }
-                if (idx == 2)
-                {
-                    lastestiRightDeptProfit = item.RevEsti.ToString("N0");
                 }
                 idx++;
             }
@@ -269,6 +220,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/eform210.js?20221028001"></script>
+    <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -282,8 +234,8 @@
 
                     <div class="row TBborder mt-4" id="divMainProduct">
                         <%--標題--%>
-                        <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform207_label_MainitemEstimate", "主要產品預估") %></div>
-                        <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform207_label_Unit", "單位") %>:<%= PageLangs.Get("eform207_Currency", currency) %><%= PageLangs.Get("eform207_label_Thousand_unit", "千元") %></div>
+                        <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform210_label_MainitemEstimate", "主要產品預估") %></div>
+                        <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform210_label_Unit", "單位") %>:<%= PageLangs.Get("eform210_Currency", currency) %><%= PageLangs.Get("eform210_label_Thousand_unit", "千元") %></div>
                         <%--年月--%>
                         <div class="col-6 Title bg-light-gray">產品名</div>
                         <div class="col-6 bg-light-gray">
@@ -333,8 +285,8 @@
                     </div>
                     <div class="row TBborder mt-4" id="divDeptEsti">
                         <%--標題--%>
-                        <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform207_label_DeptEstimate","部門本月預估") %></div>
-                        <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform207_label_Unit", "單位") %>:<%= PageLangs.Get("eform207_Currency", currency) %><%= PageLangs.Get("eform207_label_Thousand_unit", "千元") %></div>
+                        <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform210_label_DeptEstimate","部門本月預估") %></div>
+                        <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform210_label_Unit", "單位") %>:<%= PageLangs.Get("eform210_Currency", currency) %><%= PageLangs.Get("eform210_label_Thousand_unit", "千元") %></div>
                         <%--年月--%>
                         <div class="col-6 Title bg-light-gray">部門名稱</div>
                         <div class="col-6 Title bg-light-gray"><%=(leftMonth) %></div>
@@ -408,13 +360,13 @@
                     </div>
                     <div class="row TBborder mt-4" id="divRemark" style="margin-bottom: 1rem;">
                         <div class="col-2 Title bg-light-gray">
-                            <%= PageLangs.Get("eform207_label_Remark", "說明欄") %>
+                            <%= PageLangs.Get("eform210_label_Remark", "說明欄") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div style="display: block;">
+                    <div style="display: none;">
                         <input id="mainitemCount" runat="server" />
                         <aspxform:XTextBox ID="txtYear" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="txtMonth" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -472,15 +424,21 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
-        <script type="text/javascript">
-            TOPCO.FnBeforeDraft = function (data) {
-                //暫存前事件
-            }
+        <script type="text/javascript">            
+            $(document).ready(function () {
+                validateMsg = {
+                    mainitem_empty_msg: '<%= PageLangs.Get("eform207_validate_mainitem","主要產品預估資訊有未填欄位") %>',
+                    deptinfo_empty_msg: '<%= PageLangs.Get("eform207_validate_deptinfo","部門預估資訊有未填欄位") %>',
+                };
 
-            TOPCO.FnBeforeSubmit = function (data) {
-                //送件前事件
-                return doTransaction(data);
-            }
+                TOPCO.FnBeforeDraft = function (data) {
+                    //暫存前事件
+                }
+                TOPCO.FnBeforeSubmit = function (data) {
+                    //送件前事件
+                    return doTransaction(data);
+                }
+            });
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件

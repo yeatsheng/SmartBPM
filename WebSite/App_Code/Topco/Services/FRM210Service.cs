@@ -23,7 +23,7 @@ public class FRM210Service
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
     }
-    public DataTable GetMainItemByDept(string cocode, List<string> ym, string deptno, string deptname)
+    public DataTable GetMainItemByDept(string cocode, string ym, string deptno, string deptname)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -32,30 +32,12 @@ public class FRM210Service
 	FROM TOPCO_WARROOM.dbo.mea_mainitem
 	WHERE ym = ('{0}')
 	GROUP BY CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, YM
-),
-mainitem_second_month as (
-	SELECT CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, Sum(RevBG) as RevBG, Sum(GrossBG) as GrossBG, YM
-	FROM TOPCO_WARROOM.dbo.mea_mainitem
-	WHERE ym = ('{1}')
-	GROUP BY CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, YM
-),
-mainitem_third_month as (
-	SELECT CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, Sum(RevBG) as RevBG, Sum(GrossBG) as GrossBG, YM
-	FROM TOPCO_WARROOM.dbo.mea_mainitem
-	WHERE ym = ('{2}')
-	GROUP BY CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, YM
 )
-select a.DeptNo, a.DeptAbbv, a.ProdGroup, a.ProdGroupName, 
-case when a.RevBG is not null then a.RevBG else 0 end as LeftRevBG, 
-case when a.GrossBG is not null then a.GrossBG else 0 end as LeftGrossBG, 
-case when b.RevBG is not null then b.RevBG else 0 end as MiddleRevBG, 
-case when b.GrossBG is not null then b.GrossBG else 0 end as MiddleGrossBG, 
-case when c.RevBG is not null then c.RevBG else 0 end  as RightRevBG, 
-case when c.GrossBG is not null then c.GrossBG else 0 end as RightGrossBG
-from mainitem_first_month a
-left join mainitem_second_month b on a.CoCode=b.CoCode and a.GroupNo=b.GroupNo and a.DivNo=b.DivNo and a.DeptNo=b.DeptNo and a.ProdGroup=b.ProdGroup
-left join mainitem_third_month c on a.CoCode=c.CoCode and a.GroupNo=c.GroupNo and a.DivNo=c.DivNo and a.DeptNo=c.DeptNo and a.ProdGroup=c.ProdGroup
-where a.DeptNo in ('{3}') order by case when a.ProdGroup = 'OTHER' then 999 end, ProdGroup", ym[0], ym[1], ym[2], deptno);
+select DeptNo, DeptAbbv, ProdGroup, ProdGroupName, 
+case when RevBG is not null then RevBG else 0 end as LeftRevBG, 
+case when GrossBG is not null then GrossBG else 0 end as LeftGrossBG
+from mainitem_first_month 
+where DeptNo in ('{1}') order by case when ProdGroup = 'OTHER' then 999 end, ProdGroup", ym, deptno);
             DataTable dtMainitemBudget = ee.ExecuteDataTable(sql);
 
             var dt = dtMainitemBudget;
@@ -69,22 +51,17 @@ where a.DeptNo in ('{3}') order by case when a.ProdGroup = 'OTHER' then 999 end,
                 drOther["ProdGroupName"] = "其他";
                 drOther["LeftRevBG"] = 0;
                 drOther["LeftGrossBG"] = 0;
-                drOther["MiddleRevBG"] = 0;
-                drOther["MiddleGrossBG"] = 0;
-                drOther["RightRevBG"] = 0;
-                drOther["RightGrossBG"] = 0;
                 dt.Rows.Add(drOther);
                 dt.AcceptChanges();
             }
-
             return dt;
         }
     }
-    public IEnumerable<DeptBudgetInfo> GetDeptBudgetInfo(string cocode, List<string> ym, string deptno)
+    public IEnumerable<DeptBudgetInfo> GetDeptBudgetInfo(string cocode, string ym, string deptno)
     {
         return GetDeptBudgetInfo(cocode, ym, new List<string> { deptno });
     }
-    public IEnumerable<DeptBudgetInfo> GetDeptBudgetInfo(string cocode, List<string> ym, List<string> deptno)
+    public IEnumerable<DeptBudgetInfo> GetDeptBudgetInfo(string cocode, string ym, List<string> deptno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -94,59 +71,58 @@ where a.DeptNo in ('{3}') order by case when a.ProdGroup = 'OTHER' then 999 end,
 budget_expense as (
     select YM,Year,Month,Sum(ExpAmt) as ExpAmt,Sum(ExpBudget) as ExpBudget from TOPCO_WARROOM.dbo.mea_expense where cocode = '{0}' and deptno in ('{2}') and ym in ('{1}') GROUP BY YM,Year,Month 
 ) 
-select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left join budget_expense b on a.YM = b.YM", cocode, string.Join("','", ym), string.Join("','", deptno));
+select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left join budget_expense b on a.YM = b.YM", cocode, ym, string.Join("','", deptno));
             List<DeptBudgetInfo> dbis = ee.Query<DeptBudgetInfo>(sql).OrderBy(o => o.YM).ToList();
-            if (dbis.Count() < 3)
+            if (dbis.Count() < 1)
             {
-                for (int i = 0; i < 3; i++)
+                dbis.Add(new DeptBudgetInfo
                 {
-                    if (dbis.Count() == i)
-                    {
-                        dbis.Add(new DeptBudgetInfo
-                        {
-                            YM = ym[i],
-                            RevBG = 0,
-                            ProfitBG = 0,
-                            ExpBudget = 0
-                        });
-                    }
-                }
+                    YM = ym,
+                    RevBG = 0,
+                    ProfitBG = 0,
+                    ExpBudget = 0
+                });
             }
             return dbis.OrderBy(o => o.YM);
         }
     }
-    public IEnumerable<FRM210_D1_Last> GetLastEstimate(string cocode, string deptno, List<string> ym)
+    /// <summary>
+    /// 取得上次業績預估資料(抓戰情室預估資料表)
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="deptno"></param>
+    /// <param name="ym"></param>
+    /// <returns></returns>
+    public IEnumerable<FRM210_D1_Last> GetLastEstimate(string cocode, string deptno, string ym)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"select CoCode, DeptNo, DeptName, ProductNo, ProductName, Year, Month, RevEsti, GrossEsti from TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 where cocode = @cocode and deptno = @deptno and [Year] + [Month] in ('{0}')", string.Join("','", ym));
+            var sql = @"select CoCode, DeptNo, DeptName, ProductNo, ProductName, Year, Month, RevEsti, GrossEsti from TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 where cocode = @cocode and deptno = @deptno and [Year] + [Month] = @ym";
             var sqlParams = new
             {
                 cocode = cocode,
-                deptno = deptno
+                deptno = deptno,
+                ym = ym
             };
             return ee.Query<FRM210_D1_Last>(sql, sqlParams);
         }
     }
+    /// <summary>
+    /// 附加上次營收預估(來自戰情室MEA_FORECAST_EFORM207)
+    /// </summary>
+    /// <param name="dt"></param>
+    /// <param name="lastEstimates"></param>
+    /// <returns></returns>
     public DataTable AppendLastEstimate(DataTable dt, IEnumerable<FRM210_D1_Last> lastEstimates)
     {
         var idx = 0;
-        //附加上次營收預估(來自戰情室MEA_FORECAST_EFORM207)
         dt.Columns.Add("LeftRevLastesti");
         dt.Columns.Add("LeftGrossLastesti");
-        dt.Columns.Add("MiddleRevLastesti");
-        dt.Columns.Add("MiddleGrossLastesti");
-        dt.Columns.Add("RightRevLastesti");
-        dt.Columns.Add("RightGrossLastesti");
 
         foreach (DataRow dr in dt.Rows)
         {
             dr["LeftRevLastesti"] = "-";
             dr["LeftGrossLastesti"] = "-";
-            dr["MiddleRevLastesti"] = "-";
-            dr["MiddleGrossLastesti"] = "-";
-            dr["RightRevLastesti"] = "-";
-            dr["RightGrossLastesti"] = "-";
 
             idx = 0;
             foreach (var item in lastEstimates.Where(w => w.ProductNo == dr["ProdGroup"].ToString()).OrderBy(o => o.Year).ThenBy(o => o.Month))
@@ -156,55 +132,35 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
                     dr["LeftRevLastesti"] = item.RevEsti;
                     dr["LeftGrossLastesti"] = item.GrossEsti;
                 }
-                else if (idx == 1)
-                {
-                    dr["MiddleRevLastesti"] = item.RevEsti;
-                    dr["MiddleGrossLastesti"] = item.GrossEsti;
-                }
-                else if (idx == 2)
-                {
-                    dr["RightRevLastesti"] = item.RevEsti;
-                    dr["RightGrossLastesti"] = item.GrossEsti;
-                }
                 idx++;
             }
         }
 
         return dt;
     }
+    /// <summary>
+    /// 附加上主要產品營收預估
+    /// </summary>
+    /// <param name="dt"></param>
+    /// <param name="formData"></param>
+    /// <returns></returns>
     public DataTable AppendThisEstimate(DataTable dt, Form210Data formData)
     {
         var idx = 0;
-        //附加上主要產品營收預估
+
         dt.Columns.Add("LeftRevThisEsti");
         dt.Columns.Add("LeftGrossThisEsti");
-        dt.Columns.Add("MiddleRevThisEsti");
-        dt.Columns.Add("MiddleGrossThisEsti");
-        dt.Columns.Add("RightRevThisEsti");
-        dt.Columns.Add("RightGrossThisEsti");
 
         dt.Columns.Add("LeftRevRate");
         dt.Columns.Add("LeftGrossRate");
-        dt.Columns.Add("MiddleRevRate");
-        dt.Columns.Add("MiddleGrossRate");
-        dt.Columns.Add("RightRevRate");
-        dt.Columns.Add("RightGrossRate");
         foreach (DataRow dr in dt.Rows)
         {
             if (dr["LeftRevLastesti"].ToString() != "-")
             {
                 dr["LeftRevThisEsti"] = dr["LeftRevLastesti"];
                 dr["LeftGrossThisEsti"] = dr["LeftGrossLastesti"];
-                dr["MiddleRevThisEsti"] = dr["MiddleRevLastesti"];
-                dr["MiddleGrossThisEsti"] = dr["MiddleGrossLastesti"];
-                dr["RightRevThisEsti"] = dr["RightRevLastesti"];
-                dr["RightGrossThisEsti"] = dr["RightGrossLastesti"];
                 dr["LeftRevRate"] = Convert.ToDouble(dr["LeftRevBG"]) > 0 && Convert.ToDouble(dr["LeftRevLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
                 dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && Convert.ToDouble(dr["LeftGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftGrossLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["MiddleRevRate"] = Convert.ToDouble(dr["MiddleRevBG"]) > 0 && Convert.ToDouble(dr["MiddleRevLastesti"]) > 0 ? (Convert.ToDouble(dr["MiddleRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["MiddleGrossRate"] = Convert.ToDouble(dr["MiddleGrossBG"]) > 0 && Convert.ToDouble(dr["MiddleGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["MiddleGrossLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["RightRevRate"] = Convert.ToDouble(dr["RightRevBG"]) > 0 && Convert.ToDouble(dr["RightRevLastesti"]) > 0 ? (Convert.ToDouble(dr["RightRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["RightGrossRate"] = Convert.ToDouble(dr["RightGrossBG"]) > 0 && Convert.ToDouble(dr["RightGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["RightGrossLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
             }
 
             idx = 0;
@@ -216,20 +172,6 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
                     dr["LeftGrossThisEsti"] = item.GrossEsti;
                     dr["LeftRevRate"] = Convert.ToDouble(dr["LeftRevBG"]) > 0 && item.RevEsti > 0 ? (item.RevEsti / Convert.ToDecimal(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
                     dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && item.GrossEsti > 0 ? (item.GrossEsti / Convert.ToDecimal(dr["LeftGrossBG"]) * 100).ToString("F0") + "%" : "-";
-                }
-                else if (idx == 1)
-                {
-                    dr["MiddleRevThisEsti"] = item.RevEsti;
-                    dr["MiddleGrossThisEsti"] = item.GrossEsti;
-                    dr["MiddleRevRate"] = Convert.ToDouble(dr["MiddleRevBG"]) > 0 && item.RevEsti > 0 ? (item.RevEsti / Convert.ToDecimal(dr["MiddleRevBG"]) * 100).ToString("F0") + "%" : "-";
-                    dr["MiddleGrossRate"] = Convert.ToDouble(dr["MiddleGrossBG"]) > 0 && item.GrossEsti > 0 ? (item.GrossEsti / Convert.ToDecimal(dr["MiddleGrossBG"]) * 100).ToString("F0") + "%" : "-";
-                }
-                else if (idx == 2)
-                {
-                    dr["RightRevThisEsti"] = item.RevEsti;
-                    dr["RightGrossThisEsti"] = item.GrossEsti;
-                    dr["RightRevRate"] = Convert.ToDouble(dr["RightRevBG"]) > 0 && item.RevEsti > 0 ? (item.RevEsti / Convert.ToDecimal(dr["RightRevBG"]) * 100).ToString("F0") + "%" : "-";
-                    dr["RightGrossRate"] = Convert.ToDouble(dr["RightGrossBG"]) > 0 && item.GrossEsti > 0 ? (item.GrossEsti / Convert.ToDecimal(dr["RightGrossBG"]) * 100).ToString("F0") + "%" : "-";
                 }
                 idx++;
             }
