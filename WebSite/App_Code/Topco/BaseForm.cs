@@ -142,15 +142,22 @@ public class BaseForm : System.Web.UI.Page
         _encrySrv = new EncryptService();
         _wamSrv = new WAMService(Context);
         _bpmSrv = new BPMService(_dbSrv);
+        _commonLangs = new Dictionary<string, string>();
+
 
         SetPageLangs();
 
-        _commonLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        //繁體語系吃預設文字
+        if (LoginUser.Language != "zh_TW")
         {
-            ProjName = "BPM",
-            PageName = "*",
-            Lang = LoginUser.Language,
-        });
+            _commonLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+            {
+                ProjName = "BPM",
+                PageName = "*",
+                Lang = LoginUser.Language,
+            });
+        }
+
         PermissionMsg = _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限");
     }
 
@@ -301,6 +308,8 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     private void SetPageLangs()
     {
+        if (LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
+
         var query = new LangQueryModel
         {
             ProjName = "BPM",

@@ -85,6 +85,8 @@ public class BaseUserControl : System.Web.UI.UserControl
 
     private void SetPageLangs()
     {
+        if (LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
+
         var cache = HttpRuntime.Cache;
         var query = new LangQueryModel
         {
