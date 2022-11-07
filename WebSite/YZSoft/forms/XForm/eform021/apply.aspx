@@ -56,14 +56,14 @@
                 lblReturnDateTitle.Visible = true;
                 dtpReturnDate.Visible = true;
                 divDocDel.Visible = false;
-                ddlDocNo.Express = string.Format("javascript('showDoc',{0})", rblDocClass.XDataBind);
+                ddlDocName.Express = string.Format("javascript('showDoc',{0})", rblDocClass.XDataBind);
                 lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
                 lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
                 dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
                 txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
             }
         }
-        ddlDocNo.XDataBind = ddlDocNo.GetBPMBindingString(d1Table);
+        ddlDocName.XDataBind = ddlDocName.GetBPMBindingString(d1Table);
     }
 
 </script>
@@ -132,7 +132,7 @@
                                             <%=PageLangs.Get("EForm021_Doc", "申請種類")%>
                                         </div>
                                         <div class="col-9 ContentB">
-                                            <aspxform:XDropDownList ID="ddlDocNo" runat="server"></aspxform:XDropDownList>
+                                            <aspxform:XDropDownList ID="ddlDocName" runat="server"></aspxform:XDropDownList>
                                         </div>
                                         <div id="divDocDel" class="col-1 pt-1" runat="server">
                                             <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>

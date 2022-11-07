@@ -88,7 +88,7 @@ function showQty(val, str, el) {
     }
 }
 
-function showDoc(val) {
+function showDoc(val, str, el) {
     if (val == "") return;
     TOPCO.showLoading();
     $.ajax({
@@ -109,7 +109,7 @@ function showDoc(val) {
                 if (item[1] != undefined)
                     options += "<option value='" + item[0] + "'>" + item[1] + "</option>";
             }
-            $('#ddlDocNo select').html(options);
+            $(el).find('select').html(options);
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
