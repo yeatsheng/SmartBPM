@@ -54,4 +54,24 @@ public class eForm021 : YZServiceHandler
 
         return result;
     }
+
+    public object GetDoc(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Cocode = LoginUser.CoCode;
+        var docclass = yz.GetString("docclass");
+        var RespData = new RespData();
+
+        var str = _frmSrv.GetDoc(Cocode,docclass);
+        return new RespData
+        {
+            success = true,
+            text = str
+        };
+    }
+}
+class RespData
+{
+    public bool success { get; set; }
+    public string text { get; set; }
 }

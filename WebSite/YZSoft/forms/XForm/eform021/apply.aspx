@@ -21,11 +21,14 @@
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
 
-        ddlDocNo.DataSource = srv.GetDoc(LoginUser.CoCode);
-        ddlDocNo.DataValueField = "DocNo";
-        ddlDocNo.DataTextField = "DocName";
-        ddlDocNo.DataBind();
-        ddlDocNo.Items.Insert(0, "");
+        tableD1.SetGridAttr(d1Table);
+        rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
+        ddlDocNo.XDataBind = ddlDocNo.GetBPMBindingString(d1Table);
+        ddlFormatType.XDataBind = ddlFormatType.GetBPMBindingString(d1Table);
+        txtQty.XDataBind = txtQty.GetBPMBindingString(d1Table);
+        dtpNeedDate.XDataBind = dtpNeedDate.GetBPMBindingString(d1Table);
+        dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(d1Table);
+        txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
 
         var docclass = srv.GetDocClass("T");
         foreach (var item in docclass)
@@ -48,26 +51,17 @@
                     var textitem = text.Split('_');
                     rblDocClass.Items.Add(new ListItem(textitem[1], textitem[0]));
                 }
-                rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
                 lblReturnDateStar.Visible = true;
                 lblReturnDateTitle.Visible = true;
                 dtpReturnDate.Visible = true;
                 divDocDel.Visible = false;
+                ddlDocNo.Express = string.Format("javascript('showDoc',{0})", rblDocClass.XDataBind);
                 lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
                 lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
                 dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
                 txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
             }
         }
-
-
-        tableD1.SetGridAttr(d1Table);
-        ddlDocNo.XDataBind = ddlDocNo.GetBPMBindingString(d1Table);
-        ddlFormatType.XDataBind = ddlFormatType.GetBPMBindingString(d1Table);
-        txtQty.XDataBind = txtQty.GetBPMBindingString(d1Table);
-        dtpNeedDate.XDataBind = dtpNeedDate.GetBPMBindingString(d1Table);
-        dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(d1Table);
-        txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
     }
 
 </script>

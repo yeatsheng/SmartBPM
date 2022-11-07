@@ -87,3 +87,34 @@ function showQty(val, str, el) {
         return true;
     }
 }
+
+function showDoc(val) {
+    if (val == "") return;
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm021.ashx?DateFormat=text&method=GetDoc&docclass=' + val,
+        success: function (result) {
+            var data = JSON.parse(result);
+            if (data.success != true) {
+                TOPCO.showLoading(false);
+                return;
+            }
+            var str = data.text;
+            var strs = str.split(';');
+            var options = '';
+            options += "<option value=''></option>";
+            for (var i = 0; i < strs.length; i++) {
+                var item = strs[i].split('_');
+                if (item[1] != undefined)
+                    options += "<option value='" + item[0] + "'>" + item[1] + "</option>";
+            }
+            $('#ddlDocNo select').html(options);
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+}

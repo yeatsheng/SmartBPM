@@ -145,11 +145,13 @@ public class FRM021Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns> 
-    public IEnumerable<FRM021_R1> GetDoc(string cocode)
+    public string GetDoc(string cocode,string docclass="")
     {
         var sql = "";
         var result = new List<FRM021_R1>().AsEnumerable();
-        var sqlParams = new { cocode = cocode };
+        List<string> list = new List<string>();
+        var sqlParams = new { cocode = cocode, docclass = docclass };
+        var DocClass = !string.IsNullOrEmpty(docclass) ? "AND DocClass=@docclass" : "";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             sql = string.Format(@"SELECT DocNo, DocName, DocType, IsPersonal
@@ -158,8 +160,7 @@ public class FRM021Service
 		                          OR (StartDate IS NULL AND GETDATE() < EndDate)
 		                          OR (EndDate IS NULL AND GETDATE() > StartDate)
 		                          OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                              AND Status = 'Y' AND CoCode = @cocode
-                                  ORDER BY OrderNo");
+	                              AND Status = 'Y' AND CoCode = @cocode " + DocClass + " ORDER BY OrderNo");
             if (ee.Query<FRM021_R1>(sql,sqlParams).Count().Equals(0))
             {
                 sql = string.Format(@"SELECT DocNo, DocName, DocType, IsPersonal
@@ -168,8 +169,7 @@ public class FRM021Service
 		                              OR (StartDate IS NULL AND GETDATE() < EndDate)
 		                              OR (EndDate IS NULL AND GETDATE() > StartDate)
 		                              OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                                  AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0
-                                      ORDER BY OrderNo");
+	                                  AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0 " + DocClass + " ORDER BY OrderNo");
                 if (ee.Query<FRM021_R1>(sql, sqlParams).Count().Equals(0))
                 {
                     sql = string.Format(@"SELECT DocNo, DocName, DocType, IsPersonal
@@ -178,13 +178,17 @@ public class FRM021Service
 		                                  OR (StartDate IS NULL AND GETDATE() < EndDate)
 		                                  OR (EndDate IS NULL AND GETDATE() > StartDate)
 		                                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                                      AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*'
-                                          ORDER BY OrderNo");
+	                                      AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*' "+ DocClass + " ORDER BY OrderNo");
                 }
             }
             result = ee.Query<FRM021_R1>(sql, sqlParams);
         }
-        return result;
+        foreach(var item in result)
+        {
+            list.Add(item.DocNo + "_" + item.DocName);
+        }
+        var str = string.Join(";", list);
+        return str;
     }
     /// <summary>
     /// 取得文件類型
