@@ -21,9 +21,10 @@
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
 
+        ucApproveType.BindTable = masterTable;
+
         tableD1.SetGridAttr(d1Table);
-        rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
-        ddlDocNo.XDataBind = ddlDocNo.GetBPMBindingString(d1Table);
+        rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);       
         ddlFormatType.XDataBind = ddlFormatType.GetBPMBindingString(d1Table);
         txtQty.XDataBind = txtQty.GetBPMBindingString(d1Table);
         dtpNeedDate.XDataBind = dtpNeedDate.GetBPMBindingString(d1Table);
@@ -62,6 +63,7 @@
                 txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
             }
         }
+        ddlDocNo.XDataBind = ddlDocNo.GetBPMBindingString(d1Table);
     }
 
 </script>
@@ -121,7 +123,7 @@
                                             </aspxform:XRadioButtonList>
                                         </div>
                                         <div class="col-1 pt-1">
-                                            <button class="btn btn-secondary" type="button" onclick="delD1Row(this);">刪除</button>
+                                            <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -133,7 +135,7 @@
                                             <aspxform:XDropDownList ID="ddlDocNo" runat="server"></aspxform:XDropDownList>
                                         </div>
                                         <div id="divDocDel" class="col-1 pt-1" runat="server">
-                                            <button class="btn btn-secondary" type="button" onclick="delD1Row(this);">刪除</button>
+                                            <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>
                                         </div>
                                     </div>
                                     <div class="row TBborder">

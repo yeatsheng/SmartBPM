@@ -20,7 +20,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
     public bool ReadOnly { get; set; }
     public string CoCode { get; set; }
     public string EmpNo { get; set; }
-    private string BindTable { get; set; }
+    public string BindTable { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         var result = string.Empty;

@@ -140,6 +140,8 @@ public class FRM021Service
         }
         return reporttopresigner;
     }
+
+    #region UI Data
     /// <summary>
     /// 取得申請種類
     /// </summary>
@@ -233,4 +235,5 @@ public class FRM021Service
         }
         return result;
     }
+    #endregion
 }
