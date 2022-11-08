@@ -198,6 +198,10 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
                             dr[dc] = Convert.ToDecimal(dr[dc].ToString()).ToString("N0");
                         }
                     }
+                    else
+                    {
+                        dr[dc] = "-";
+                    }
                 }
             }
         }
