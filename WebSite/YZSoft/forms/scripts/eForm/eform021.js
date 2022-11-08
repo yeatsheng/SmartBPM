@@ -118,3 +118,8 @@ function showDoc(val, str, el) {
         }
     });
 }
+
+function DocNoValueChange(val, e, target) {
+    $(target).find('input').val($('#ddlDocNo select option:selected').text());
+    return true;
+}

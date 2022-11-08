@@ -53,6 +53,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
 
         rblApproveType.XDataBind = rblApproveType.GetBPMBindingString(BindTable);
         ddlProjects.PromptText = PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…");
+        ddlProjects.XDataBind = ddlProjects.GetBPMBindingString(BindTable);
         ddlProjects.Express = string.Format("javascript('Resetddl',{0})", rblApproveType.XDataBind);
         ddlProjects.DisableExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
 
