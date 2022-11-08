@@ -28,7 +28,7 @@ function CalculateRate(budget, esti) {
 }
 function fillD1Table() {
     let $mainitemCount = $('#mainitemCount').val();
-    $mainitemCount = numeral($mainitemCount).subtract(9).divide(3).value();
+    $mainitemCount = numeral(numeral($mainitemCount).subtract(9).divide(3).format('0')).value();
     for (var i = 0; i < $mainitemCount; i++) {
         // row
         // 3 * i
