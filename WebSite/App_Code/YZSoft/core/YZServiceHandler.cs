@@ -193,13 +193,22 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
                 {
                     LoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
                 }
-
-                PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+                var query = new LangQueryModel
                 {
                     ProjName = "BPM",
                     PageName = PageName,
                     Lang = LoginUser.Language,
-                });
+                };
+
+                var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
+                var cache = HttpRuntime.Cache;
+
+                if (cache.Get(cacheKey) == null)
+                    cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+                
+                PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
+
+                if (PageLangs == null) PageLangs = new Dictionary<string, string>();
             }
         }
         catch (Exception)

@@ -214,7 +214,7 @@ TOPCO = {
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                returnData = result;
+                returnData = null;
                 return;
             }
         });

@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -28,7 +29,19 @@
 
         uceFormHeader.FormName = PageLangs.Get("eform062_FormName", "員工匯款明細");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
-        lblScript.XDataBind = lblScript.GetBPMBindingString(masterTable);
+        if (Request["tid"] != null)
+        {
+            if (Request["pid"] != null)
+            {
+                hfDataPid.Value = Request["pid"].ToString();
+            }
+        }
+        if (string.IsNullOrEmpty(hfDataPid.Value))
+        {
+            uceFormComment.Visible = false;
+        }
+
+        uctScript.XDataBind = uctScript.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -49,10 +62,10 @@
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
-            <HEADER class="header">
+            <header class="header">
                 <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
-            </HEADER>
-            <SECTION class="main-box">
+            </header>
+            <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
@@ -63,12 +76,12 @@
                             <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row TBborder">
+                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm062_Script", "說明")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblScript" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctScript" runat="server" />
                         </div>
                     </div>
                     <div class="mt-4">
@@ -86,10 +99,11 @@
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
                 </div>
-            </SECTION>
-            <FOOTER>
-            </FOOTER>
+            </section>
+            <footer>
+            </footer>
             <div>
+                <input type="hidden" id="hfDataPid" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -102,10 +116,10 @@
 			//送件前事件
 		}
 		
-		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
+        TOPCO.FnsReady.push(function () {
+                
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>

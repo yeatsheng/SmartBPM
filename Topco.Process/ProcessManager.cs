@@ -13,7 +13,7 @@ namespace Topco.Process
     public class ProcessManager
     {
         private static readonly IDbService _dbSrv = new DbAPService();
-        private static readonly ILogService _logSrv = new APLogService();
+        private static readonly ILogService _logSrv;
 
         #region 腳色相關
         /// <summary>
