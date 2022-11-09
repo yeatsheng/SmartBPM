@@ -36,6 +36,7 @@
         hidDocName.Express = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
         hidDocName.HiddenExpress = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
 
+        var doc = srv.GetDoc("T");
         var docclass = srv.GetDocClass("T");
         foreach (var item in docclass)
         {
@@ -61,7 +62,7 @@
                 lblReturnDateTitle.Visible = true;
                 dtpReturnDate.Visible = true;
                 divDocDel.Visible = false;
-                ddlDocNo.Express = string.Format("javascript('showDoc',{0})", rblDocClass.XDataBind);
+                ddlDocNo.HiddenExpress = string.Format("javascript('showDoc',{0},'{1}')", rblDocClass.XDataBind,doc);
                 lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
                 lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
                 dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);

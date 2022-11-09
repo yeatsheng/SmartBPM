@@ -1,4 +1,5 @@
 ﻿using iTextSharp.text;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -147,50 +148,48 @@ public class FRM021Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns> 
-    public string GetDoc(string cocode,string docclass="")
+    public string GetDoc(string cocode)
     {
         var sql = "";
-        var result = new List<FRM021_R1>().AsEnumerable();
-        List<string> list = new List<string>();
-        var sqlParams = new { cocode = cocode, docclass = docclass };
-        var DocClass = !string.IsNullOrEmpty(docclass) ? "AND DocClass=@docclass" : "";
+        var dt = new DataTable();
+        var sqlParams = new { cocode = cocode };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            sql = string.Format(@"SELECT DocNo, DocName, DocType, IsPersonal
+            sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
                                   FROM FRM021_R1
                                   WHERE ((StartDate IS NULL AND EndDate IS NULL)
 		                          OR (StartDate IS NULL AND GETDATE() < EndDate)
 		                          OR (EndDate IS NULL AND GETDATE() > StartDate)
 		                          OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                              AND Status = 'Y' AND CoCode = @cocode " + DocClass + " ORDER BY OrderNo");
-            if (ee.Query<FRM021_R1>(sql,sqlParams).Count().Equals(0))
+	                              AND Status = 'Y' AND CoCode = @cocode ORDER BY OrderNo");
+            if (ee.ExecuteDataTable(sql,sqlParams).Rows.Count.Equals(0))
             {
-                sql = string.Format(@"SELECT DocNo, DocName, DocType, IsPersonal
+                sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
                                       FROM FRM021_R1
                                       WHERE ((StartDate IS NULL AND EndDate IS NULL)
 		                              OR (StartDate IS NULL AND GETDATE() < EndDate)
 		                              OR (EndDate IS NULL AND GETDATE() > StartDate)
 		                              OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                                  AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0 " + DocClass + " ORDER BY OrderNo");
-                if (ee.Query<FRM021_R1>(sql, sqlParams).Count().Equals(0))
+	                                  AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0 ORDER BY OrderNo");
+                if (ee.ExecuteDataTable(sql, sqlParams).Rows.Count.Equals(0))
                 {
-                    sql = string.Format(@"SELECT DocNo, DocName, DocType, IsPersonal
+                    sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
                                           FROM FRM021_R1
                                           WHERE ((StartDate IS NULL AND EndDate IS NULL)
 		                                  OR (StartDate IS NULL AND GETDATE() < EndDate)
 		                                  OR (EndDate IS NULL AND GETDATE() > StartDate)
 		                                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                                      AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*' "+ DocClass + " ORDER BY OrderNo");
+	                                      AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*' ORDER BY OrderNo");
                 }
             }
-            result = ee.Query<FRM021_R1>(sql, sqlParams);
+            dt = ee.ExecuteDataTable(sql, sqlParams);
         }
-        foreach(var item in result)
+        var strJson = "";
+        if (dt.Rows.Count > 0)
         {
-            list.Add(item.DocNo + "_" + item.DocName);
+            strJson = JsonConvert.SerializeObject(dt);
         }
-        var str = string.Join(";", list);
-        return str;
+        return strJson;
     }
     /// <summary>
     /// 取得文件類型

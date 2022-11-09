@@ -88,38 +88,23 @@ function showQty(val, str, el) {
     }
 }
 
-function showDoc(val, str, el) {
-    if (val == "") return;
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm021.ashx?DateFormat=text&method=GetDoc&docclass=' + val,
-        success: function (result) {
-            var data = JSON.parse(result);
-            if (data.success != true) {
-                TOPCO.showLoading(false);
-                return;
-            }
-            var str = data.text;
-            var strs = str.split(';');
-            var options = '';
-            options += "<option value=''></option>";
-            for (var i = 0; i < strs.length; i++) {
-                var item = strs[i].split('_');
-                if (item[1] != undefined)
-                    options += "<option value='" + item[0] + "'>" + item[1] + "</option>";
-            }
-            $(el).find('select').html(options);
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
+function showDoc(val, doc, str, el) {
+    var options = "<option value=''></option>";
+    var data = JSON.parse(doc);
+    var docno = data.filter(function (obj) {
+        return obj.DocClass === val;
+    }).map(obj => { return obj.DocNo });
+    var docname = data.filter(function (obj) {
+        return obj.DocClass === val;
+    }).map(obj => { return obj.DocName });
+    for (var i = 0; i < docno.length; i++) {
+        options += "<option value='" + docno[i] + "'>" + docname[i] + "</option>";
+    }
+    $(el).find('select').html(options);
+    return false;
 }
 
 function DocNoValueChange(val, e, target) {
-    $(target).find('input').val($('#ddlDocNo select option:selected').text());
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
