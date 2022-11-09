@@ -214,7 +214,7 @@ TOPCO = {
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                returnData = result;
+                returnData = null;
                 return;
             }
         });
@@ -259,8 +259,31 @@ TOPCO = {
         $actionButtons.find('select').removeAttr('disabled');
         $actionButtons.find('button').removeAttr('disabled');
         $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
-
+         
     },//鎖住表單上所有控件
+    clearEmptyItem: function(data, tableName, mustHasValColNames) {
+        var items = data.FormData[tableName];
+
+        if (mustHasValColNames === undefined) mustHasValColNames = [];
+
+        for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+            var keys = Object.keys(item);
+            var hasData = true;
+
+            for (var k = 0; k < keys.length; k++) {
+                var key = keys[k];
+
+                if (mustHasValColNames.indexOf(key) < 0) continue;
+
+                if (item[key] != '') continue;
+                hasData = false;
+            }
+
+            if (hasData) continue;
+            items.splice(i, 1);
+        }
+    },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
         TOPCO.initSwal();
         Swal.fire({
@@ -342,7 +365,7 @@ agent.on({
         TOPCO.showLoading(false);
         return result;
     },
-    SaveDraft: function (event, data) {
+    Save: function (event, data) {
         var result = true;
         if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
         TOPCO.showLoading(false);

@@ -176,7 +176,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
         //非表單相關的handler不用進行後續的程式處理
         if (!context.Request.Path.StartsWith("/BPM/YZSoft/Forms/Handlers/")
-            && !context.Request.UrlReferrer.AbsolutePath.Contains("TaskTraceInfo.aspx")) return;
+            && (context.Request.UrlReferrer == null || !context.Request.UrlReferrer.AbsolutePath.Contains("TaskTraceInfo.aspx"))) return;
 
         try
         {
@@ -205,7 +205,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
                 if (cache.Get(cacheKey) == null)
                     cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
-                
+
                 PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
 
                 if (PageLangs == null) PageLangs = new Dictionary<string, string>();
