@@ -58,11 +58,7 @@ function delD1Row(obj) {
 }
 
 function showdelBtn() {
-    var grid = agent.findGridFromTableName('', 'FRM021_D1');
-    var index = parseInt(grid.Blocks.length - 1);
-    if (index == 0) {
-        $('#tableD1 div button').hide();
-    }
+    $('#tableD1 tr:eq(2) div button').addClass('d-none');
 }
 
 function showReturnDate(val,docno, str, el) {   

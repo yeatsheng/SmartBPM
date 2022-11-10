@@ -18,8 +18,20 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM021";
+        var d1Table = "FRM021_D1";
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
+
+        ucApproveType.BindTable = masterTable;
+
+        tableD1.SetGridAttr(d1Table);
+        rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
+        lblDocName.XDataBind = lblDocName.GetBPMBindingString(d1Table);
+        lblFormatType.XDataBind = lblFormatType.GetBPMBindingString(d1Table);
+        lblQty.XDataBind = lblQty.GetBPMBindingString(d1Table);
+        lblNeedDate.XDataBind = lblNeedDate.GetBPMBindingString(d1Table);
+        lblReturnDate.XDataBind = lblReturnDate.GetBPMBindingString(d1Table);
+        uctRemark.XDataBind = uctRemark.GetBPMBindingString(d1Table);
     }
 
 </script>
@@ -53,10 +65,9 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="d-none">#</th>
-                                <th colspan="2" class="pt-0 pl-0 pb-0 pr-0">
+                                <th class="pt-0 pl-0 pb-0 pr-0">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -69,7 +80,7 @@
                         <tbody>
                             <tr>
                                 <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                <td colspan="2" class="pt-0 pl-0 pb-0 pr-0">
+                                <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_IsShowDocClass", "文件類型")%>
@@ -84,7 +95,6 @@
                                     </div>
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_Doc", "申請種類")%>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -99,7 +109,6 @@
                                             <aspxform:XLabel ID="lblFormatType" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_Qty", "份數")%>
                                         </div>
                                         <div class="col-4 ContentB">
@@ -108,7 +117,6 @@
                                     </div>
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_NeedDate", "需用日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
@@ -123,13 +131,26 @@
                                     </div>
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_Remark", "用途說明")%>
                                         </div>
                                         <div class="col-10 ContentB">
                                              <uc3:ucHtmlText ID="uctRemark" runat="server" />
                                         </div>
-                                    </div>                                    
+                                    </div>
+                                    <div class="row TBborder" runat="server" visible="false"> 
+                                        <div class="col-2 Title bg-gray">
+                                            <%=PageLangs.Get("EForm021_NeedDate", "借出日期")%>
+                                        </div>
+                                        <div class="col-4 ContentB">
+                                            <aspxform:XLabel ID="lblLendDate" runat="server"></aspxform:XLabel>
+                                        </div>
+                                        <div class="col-2 Title">
+                                            <%=PageLangs.Get("EForm021_NeedDate", "歸還日期")%>
+                                        </div>
+                                        <div class="col-4 ContentB">
+                                            <aspxform:XLabel ID="lblRealReturnDate" runat="server"></aspxform:XLabel>
+                                        </div>
+                                    </div>
                                 </td>                                
                             </tr>                           
                          </tbody>
