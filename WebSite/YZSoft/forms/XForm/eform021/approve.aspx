@@ -46,7 +46,7 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                     </div>
                      <table class="table table-bordered" id="tableD1" runat="server">

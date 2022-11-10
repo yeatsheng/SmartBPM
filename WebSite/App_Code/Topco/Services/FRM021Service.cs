@@ -147,50 +147,99 @@ public class FRM021Service
     /// 取得申請種類
     /// </summary>
     /// <param name="cocode"></param>
-    /// <returns></returns> 
-    public string GetDoc(string cocode)
+    /// <returns></returns>
+    public IEnumerable<FRM021_R1> GetDoc(string cocode)
     {
         var sql = "";
-        var dt = new DataTable();
+        var result = new List<FRM021_R1>().AsEnumerable();
         var sqlParams = new { cocode = cocode };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
-                                  FROM FRM021_R1
-                                  WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		                          OR (StartDate IS NULL AND GETDATE() < EndDate)
-		                          OR (EndDate IS NULL AND GETDATE() > StartDate)
-		                          OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                              AND Status = 'Y' AND CoCode = @cocode ORDER BY OrderNo");
-            if (ee.ExecuteDataTable(sql,sqlParams).Rows.Count.Equals(0))
+            sql = string.Format(@"SELECT FRM021_R1.DocNo, FRM021_R1.DocName, FRM021_R1.DocType, FRM021_R1.IsPersonal
+                                  FROM FRM021_R3
+                                  INNER JOIN FRM021_R1 ON FRM021_R3.GroupDoc = FRM021_R1.GroupDoc 
+	                              AND ((FRM021_R1.StartDate IS NULL AND FRM021_R1.EndDate IS NULL)
+		                          OR (FRM021_R1.StartDate IS NULL AND GETDATE() < FRM021_R1.EndDate)
+		                          OR (FRM021_R1.EndDate IS NULL AND GETDATE() > FRM021_R1.StartDate)
+		                          OR (FRM021_R1.StartDate IS NOT NULL AND FRM021_R1.EndDate IS NOT NULL 
+			                      AND GETDATE() BETWEEN FRM021_R1.StartDate AND FRM021_R1.EndDate))
+	                              AND FRM021_R1.Status = 'Y' 
+                                  WHERE ((FRM021_R3.StartDate IS NULL AND FRM021_R3.EndDate IS NULL)
+		                          OR (FRM021_R3.StartDate IS NULL AND GETDATE() < FRM021_R3.EndDate)
+		                          OR (FRM021_R3.EndDate IS NULL AND GETDATE() > FRM021_R3.StartDate)
+		                          OR (FRM021_R3.StartDate IS NOT NULL AND FRM021_R3.EndDate IS NOT NULL 
+			                      AND GETDATE() BETWEEN FRM021_R3.StartDate AND FRM021_R3.EndDate))
+	                              AND FRM021_R3.Status = 'Y' AND FRM021_R3.CoCode = @cocode
+                                  ORDER BY FRM021_R1.OrderNo");
+            if (ee.Query<FRM021_R1>(sql, sqlParams).Count().Equals(0))
             {
-                sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
-                                      FROM FRM021_R1
-                                      WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		                              OR (StartDate IS NULL AND GETDATE() < EndDate)
-		                              OR (EndDate IS NULL AND GETDATE() > StartDate)
-		                              OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                                  AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0 ORDER BY OrderNo");
-                if (ee.ExecuteDataTable(sql, sqlParams).Rows.Count.Equals(0))
-                {
-                    sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
-                                          FROM FRM021_R1
-                                          WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		                                  OR (StartDate IS NULL AND GETDATE() < EndDate)
-		                                  OR (EndDate IS NULL AND GETDATE() > StartDate)
-		                                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                                      AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*' ORDER BY OrderNo");
-                }
+                sql = string.Format(@"SELECT FRM021_R1.DocNo, FRM021_R1.DocName, FRM021_R1.DocType, FRM021_R1.IsPersonal
+                                      FROM FRM021_R3
+                                      INNER JOIN FRM021_R1 ON FRM021_R3.GroupDoc = FRM021_R1.GroupDoc 
+	                                  AND ((FRM021_R1.StartDate IS NULL AND FRM021_R1.EndDate IS NULL)
+		                              OR (FRM021_R1.StartDate IS NULL AND GETDATE() < FRM021_R1.EndDate)
+		                              OR (FRM021_R1.EndDate IS NULL AND GETDATE() > FRM021_R1.StartDate)
+		                              OR (FRM021_R1.StartDate IS NOT NULL AND FRM021_R1.EndDate IS NOT NULL 
+			                          AND GETDATE() BETWEEN FRM021_R1.StartDate AND FRM021_R1.EndDate))
+	                                  AND FRM021_R1.Status = 'Y' 
+                                      WHERE ((FRM021_R3.StartDate IS NULL AND FRM021_R3.EndDate IS NULL)
+		                              OR (FRM021_R3.StartDate IS NULL AND GETDATE() < FRM021_R3.EndDate)
+		                              OR (FRM021_R3.EndDate IS NULL AND GETDATE() > FRM021_R3.StartDate)
+		                              OR (FRM021_R3.StartDate IS NOT NULL AND FRM021_R3.EndDate IS NOT NULL 
+			                          AND GETDATE() BETWEEN FRM021_R3.StartDate AND FRM021_R3.EndDate))
+	                                  AND FRM021_R3.Status = 'Y' AND FRM021_R3.CoCode = '*'
+                                      ORDER BY FRM021_R1.OrderNo");
             }
-            dt = ee.ExecuteDataTable(sql, sqlParams);
+            result = ee.Query<FRM021_R1>(sql, sqlParams);
         }
-        var strJson = "";
-        if (dt.Rows.Count > 0)
-        {
-            strJson = JsonConvert.SerializeObject(dt);
-        }
-        return strJson;
+
+        return result;
     }
+    #region JSON格式回傳的作法(先保留)
+    //public string GetDoc(string cocode)
+    //{
+    //    var sql = "";
+    //    var dt = new DataTable();
+    //    var sqlParams = new { cocode = cocode };
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
+    //                              FROM FRM021_R1
+    //                              WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		  //                        OR (StartDate IS NULL AND GETDATE() < EndDate)
+		  //                        OR (EndDate IS NULL AND GETDATE() > StartDate)
+		  //                        OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	   //                           AND Status = 'Y' AND CoCode = @cocode ORDER BY OrderNo");
+    //        if (ee.ExecuteDataTable(sql,sqlParams).Rows.Count.Equals(0))
+    //        {
+    //            sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
+    //                                  FROM FRM021_R1
+    //                                  WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		  //                            OR (StartDate IS NULL AND GETDATE() < EndDate)
+		  //                            OR (EndDate IS NULL AND GETDATE() > StartDate)
+		  //                            OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	   //                               AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0 ORDER BY OrderNo");
+    //            if (ee.ExecuteDataTable(sql, sqlParams).Rows.Count.Equals(0))
+    //            {
+    //                sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
+    //                                      FROM FRM021_R1
+    //                                      WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		  //                                OR (StartDate IS NULL AND GETDATE() < EndDate)
+		  //                                OR (EndDate IS NULL AND GETDATE() > StartDate)
+		  //                                OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	   //                                   AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*' ORDER BY OrderNo");
+    //            }
+    //        }
+    //        dt = ee.ExecuteDataTable(sql, sqlParams);
+    //    }
+    //    var strJson = "";
+    //    if (dt.Rows.Count > 0)
+    //    {
+    //        strJson = JsonConvert.SerializeObject(dt);
+    //    }
+    //    return strJson;
+    //}
+    #endregion
     /// <summary>
     /// 取得文件類型
     /// </summary>
@@ -203,32 +252,38 @@ public class FRM021Service
         var sqlParams = new { cocode = cocode };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            sql = string.Format(@"SELECT *
-                                  FROM FRM021_R2
-                                  WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		                          OR (StartDate IS NULL AND GETDATE() < EndDate)
-		                          OR (EndDate IS NULL AND GETDATE() > StartDate)
-		                          OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                              AND Status = 'Y' AND CoCode = @cocode");
+            sql = string.Format(@"SELECT FRM021_R2.*
+                                  FROM FRM021_R3
+                                  INNER JOIN FRM021_R2 ON FRM021_R3.GroupForm = FRM021_R2.GroupForm
+	                              AND ((FRM021_R2.StartDate IS NULL AND FRM021_R2.EndDate IS NULL)
+		                          OR (FRM021_R2.StartDate IS NULL AND GETDATE() < FRM021_R2.EndDate)
+		                          OR (FRM021_R2.EndDate IS NULL AND GETDATE() > FRM021_R2.StartDate)
+		                          OR (FRM021_R2.StartDate IS NOT NULL AND FRM021_R2.EndDate IS NOT NULL 
+			                      AND GETDATE() BETWEEN FRM021_R2.StartDate AND FRM021_R2.EndDate))
+	                              AND FRM021_R2.Status = 'Y' 
+                                  WHERE ((FRM021_R3.StartDate IS NULL AND FRM021_R3.EndDate IS NULL)
+		                          OR (FRM021_R3.StartDate IS NULL AND GETDATE() < FRM021_R3.EndDate)
+		                          OR (FRM021_R3.EndDate IS NULL AND GETDATE() > FRM021_R3.StartDate)
+		                          OR (FRM021_R3.StartDate IS NOT NULL AND FRM021_R3.EndDate IS NOT NULL 
+				                  AND GETDATE() BETWEEN FRM021_R3.StartDate AND FRM021_R3.EndDate))
+	                              AND FRM021_R3.Status = 'Y' AND FRM021_R3.CoCode = @cocode");
             if (ee.Query<FRM021_R2>(sql, sqlParams).Count().Equals(0))
             {
-                sql = string.Format(@"SELECT *
-                                      FROM FRM021_R2
-                                      WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		                              OR (StartDate IS NULL AND GETDATE() < EndDate)
-		                              OR (EndDate IS NULL AND GETDATE() > StartDate)
-		                              OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                                  AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0");
-                if (ee.Query<FRM021_R2>(sql, sqlParams).Count().Equals(0))
-                {
-                    sql = string.Format(@"SELECT *
-                                          FROM FRM021_R2
-                                          WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		                                  OR (StartDate IS NULL AND GETDATE() < EndDate)
-		                                  OR (EndDate IS NULL AND GETDATE() > StartDate)
-		                                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	                                      AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*'");
-                }
+                sql = string.Format(@"SELECT FRM021_R2.*
+                                      FROM FRM021_R3
+                                      INNER JOIN FRM021_R2 ON FRM021_R3.GroupForm = FRM021_R2.GroupForm
+	                                  AND ((FRM021_R2.StartDate IS NULL AND FRM021_R2.EndDate IS NULL)
+		                              OR (FRM021_R2.StartDate IS NULL AND GETDATE() < FRM021_R2.EndDate)
+		                              OR (FRM021_R2.EndDate IS NULL AND GETDATE() > FRM021_R2.StartDate)
+		                              OR (FRM021_R2.StartDate IS NOT NULL AND FRM021_R2.EndDate IS NOT NULL 
+			                          AND GETDATE() BETWEEN FRM021_R2.StartDate AND FRM021_R2.EndDate))
+	                                  AND FRM021_R2.Status = 'Y' 
+                                      WHERE ((FRM021_R3.StartDate IS NULL AND FRM021_R3.EndDate IS NULL)
+		                              OR (FRM021_R3.StartDate IS NULL AND GETDATE() < FRM021_R3.EndDate)
+		                              OR (FRM021_R3.EndDate IS NULL AND GETDATE() > FRM021_R3.StartDate)
+		                              OR (FRM021_R3.StartDate IS NOT NULL AND FRM021_R3.EndDate IS NOT NULL 
+				                      AND GETDATE() BETWEEN FRM021_R3.StartDate AND FRM021_R3.EndDate))
+	                                  AND FRM021_R3.Status = 'Y' AND FRM021_R3.CoCode = '*'");                
             }
             result = ee.Query<FRM021_R2>(sql, sqlParams);
         }

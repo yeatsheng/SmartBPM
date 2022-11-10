@@ -51,7 +51,7 @@ function addD1Row() {
     grid.appendBlock(0);//增加一行明細
 }
 function delD1Row(obj) {
-    var index = parseInt($(obj).parent().parent().parent().parent().find('td span').first().html());
+    var index = parseInt($(obj).parent().parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     var grid = agent.findGridFromTableName('', 'FRM021_D1');
     grid.deleteBlocks(index - 1, 1);
@@ -65,15 +65,15 @@ function showdelBtn() {
     }
 }
 
-function showReturnDate(val, str, el) {
-    if (val != '0') {
+function showReturnDate(val,docno, str, el) {   
+    if (val == '0' && docno != '28') {
+        $(el).parent().closest('.col-2').addClass('bg-gray');
+        return false;
+    }
+    else {
         $(el).parent().closest('.col-2').removeClass('bg-gray');
         $(el).parent().closest('.col-4').find('input').val('');//清空原先輸入資料
         return true;
-    }
-    else {
-        $(el).parent().closest('.col-2').addClass('bg-gray');
-        return false;
     }
 }
 
@@ -88,21 +88,22 @@ function showQty(val, str, el) {
     }
 }
 
-function showDoc(val, doc, str, el) {
-    var options = "<option value=''></option>";
-    var data = JSON.parse(doc);
-    var docno = data.filter(function (obj) {
-        return obj.DocClass === val;
-    }).map(obj => { return obj.DocNo });
-    var docname = data.filter(function (obj) {
-        return obj.DocClass === val;
-    }).map(obj => { return obj.DocName });
-    for (var i = 0; i < docno.length; i++) {
-        options += "<option value='" + docno[i] + "'>" + docname[i] + "</option>";
-    }
-    $(el).find('select').html(options);
-    return false;
-}
+//JS Filter並組成下拉選項的作法(先保留)
+//function showDoc(val, doc, str, el) {
+//    var options = "<option value=''></option>";
+//    var data = JSON.parse(doc);
+//    var docno = data.filter(function (obj) {
+//        return obj.DocClass === val;
+//    }).map(obj => { return obj.DocNo });
+//    var docname = data.filter(function (obj) {
+//        return obj.DocClass === val;
+//    }).map(obj => { return obj.DocName });
+//    for (var i = 0; i < docno.length; i++) {
+//        options += "<option value='" + docno[i] + "'>" + docname[i] + "</option>";
+//    }
+//    $(el).find('select').html(options);
+//    return false;
+//}
 
 function DocNoValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());

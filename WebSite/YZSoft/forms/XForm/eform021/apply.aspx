@@ -36,8 +36,13 @@
         hidDocName.Express = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
         hidDocName.HiddenExpress = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
 
-        var doc = srv.GetDoc("T");
-        var docclass = srv.GetDocClass("T");
+        var doc = srv.GetDoc("Z");
+        ddlDocNo.Items.Add(new ListItem("",""));
+        foreach(var item in doc)
+        {
+            ddlDocNo.Items.Add(new ListItem(item.DocName, item.DocNo));
+        }
+        var docclass = srv.GetDocClass("Z");
         foreach (var item in docclass)
         {
             var formattype = item.FormatOptions.Split(';');
@@ -61,11 +66,12 @@
                 lblReturnDateStar.Visible = true;
                 lblReturnDateTitle.Visible = true;
                 dtpReturnDate.Visible = true;
-                divDocDel.Visible = false;
-                ddlDocNo.HiddenExpress = string.Format("javascript('showDoc',{0},'{1}')", rblDocClass.XDataBind,doc);
-                lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
-                lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
-                dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0})", rblDocClass.XDataBind);
+                #region RadioButton切換動態組成下拉選項的作法(先保留)
+                //ddlDocNo.HiddenExpress = string.Format("javascript('showDoc',{0},'{1}')", rblDocClass.XDataBind,doc);
+                #endregion
+                lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
+                lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
+                dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
                 txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
             }
         }
@@ -102,7 +108,7 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="d-none">#</th>
-                                <th colspan="2" class="pt-0 pl-0 pb-0 pr-0">
+                                <th class="pt-0 pl-0 pb-0 pr-0">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
                                             <span class="font-red">*</span>
@@ -113,22 +119,21 @@
                                         </div>
                                     </div>
                                 </th>
+                                <th class="TBborder" style="width:100px;">
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                <td colspan="2" class="pt-0 pl-0 pb-0 pr-0">
+                                <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_IsShowDocClass", "文件類型")%>
                                         </div>
-                                        <div class="col-9 ContentB">
+                                        <div class="col-10 ContentB">
                                             <aspxform:XRadioButtonList ID="rblDocClass" runat="server" RepeatDirection="Horizontal">
                                             </aspxform:XRadioButtonList>
-                                        </div>
-                                        <div class="col-1 pt-1">
-                                            <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -136,12 +141,9 @@
                                             <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_Doc", "申請種類")%>
                                         </div>
-                                        <div class="col-9 ContentB">
+                                        <div class="col-10 ContentB">
                                             <aspxform:XDropDownList ID="ddlDocNo" runat="server"></aspxform:XDropDownList>
                                             <aspxform:XTextBox ID="hidDocName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                        </div>
-                                        <div id="divDocDel" class="col-1 pt-1" runat="server">
-                                            <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -184,7 +186,12 @@
                                             <aspxform:XTextBox ID="txtRemark" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                         </div>
                                     </div>                                    
-                                </td>                                
+                                </td>
+                                <td class="TBborder">
+                                    <div class="Title" style="margin-top:120px;">
+                                        <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>
+                                    </div>
+                                </td>
                             </tr>                           
                          </tbody>
                          <tfoot>
