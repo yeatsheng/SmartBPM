@@ -120,19 +120,6 @@ public class BaseForm : System.Web.UI.Page
         }
     }
     /// <summary>
-    /// 取得表單編號，WEBERP待續
-    /// </summary>
-    public string FormId
-    {
-        get
-        {
-            var pName = PageName;
-            if (pName.Contains("eform")) return pName.Replace("eform", "");
-
-            return pName;
-        }
-    }
-    /// <summary>
     /// 表單暫存編號
     /// </summary>
     public string did { get; set; }
@@ -376,44 +363,5 @@ public class BaseForm : System.Web.UI.Page
         if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
 
         return result.Split('-').FirstOrDefault();
-    }
-    /// <summary>
-    /// 判斷該公司別表單是否需要處理細部功能權限
-    /// </summary>
-    /// <returns></returns>
-    private bool isCheckFormPermission()
-    {
-        var result = false;
-        var sql = @"
-            WITH t AS (
-	            SELECT CoCode,eFormID,CheckCopy,CheckPrint,CheckReadFiles 
-	            FROM TOPCO_EFORM.dbo.APP_EFORMSNID 
-	            WHERE CoCode=@CoCode and eFormID=@FormID
-            )
-            SELECT 1 FROM t WHERE ISNULL(t.CheckCopy,'') = 'Y'
-            UNION
-            SELECT 1 FROM t WHERE ISNULL(t.CheckPrint,'') = 'Y'
-            UNION
-            SELECT 1 FROM t WHERE ISNULL(t.CheckReadFiles,'') = 'Y'
-        ";
-        var sqlParams = new
-        {
-            CoCode = LoginUser.CoCode,
-            FormID = FormId
-        };
-
-        try
-        {
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-            {
-                return Convert.ToInt16(Convert.ToString(ee.ExecuteScalar(sql, sqlParams))) > 0;
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex, string.Format("CoCode:{0} FormID:{1}", LoginUser.CoCode, FormId));
-        }
-
-        return result;
-    }
+    }    
 }
