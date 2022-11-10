@@ -27,7 +27,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
 
-    private const string JS_VERSION = "20221018001";//JS共用函式庫統一版本
+    private const string JS_VERSION = "20221108001";//JS共用函式庫統一版本
     private const string CSS_VERSION = "20220926001";//css共用函式庫統一版本
 
     private Dictionary<string, string> _pageLangs;
@@ -142,15 +142,22 @@ public class BaseForm : System.Web.UI.Page
         _encrySrv = new EncryptService();
         _wamSrv = new WAMService(Context);
         _bpmSrv = new BPMService(_dbSrv);
+        _commonLangs = new Dictionary<string, string>();
+
 
         SetPageLangs();
 
-        _commonLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        //繁體語系吃預設文字
+        if (LoginUser.Language != "zh_TW")
         {
-            ProjName = "BPM",
-            PageName = "*",
-            Lang = LoginUser.Language,
-        });
+            _commonLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+            {
+                ProjName = "BPM",
+                PageName = "*",
+                Lang = LoginUser.Language,
+            });
+        }
+
         PermissionMsg = _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限");
     }
 
@@ -171,7 +178,7 @@ public class BaseForm : System.Web.UI.Page
             ClientScript.RegisterStartupScript(this.GetType(), "showCostInfo",
                string.Format(@"
                 <script>
-                    $('div.bpm-form').before('<div class=""time""><div class=""time-box"" style=""text-align:left;"">{0}</div></div>');
+                    $('div.bpm-form').before('<div class=""time d-none""><div class=""time-box"" style=""text-align:left;"">{0}</div></div>');
                    </script>
                 ", CostInfo));
         }
@@ -301,6 +308,8 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     private void SetPageLangs()
     {
+        if (LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
+
         var query = new LangQueryModel
         {
             ProjName = "BPM",

@@ -56,23 +56,23 @@
 </div>
 <div class="row TBborder" id="trEmpInfo4" runat="server">
     <div class="col-2 Title bg-gray">
-        <aspxform:XLabel ID="lblGrpHireDate_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpHireDate", "集團到職日")%></aspxform:XLabel>
+        <%=PageLangs.Get("EForm_ApplyInfo_GrpHireDate", "集團到職日")%>
     </div>
     <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblGHireDate" runat="server"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidGHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
-        <aspxform:XLabel ID="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></aspxform:XLabel>
+        <span ID="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></span>
     </div>
     <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblWorkYears" runat="server"></aspxform:XLabel>
-        <aspxform:XLabel ID="lblYears" runat="server">
+        <span ID="lblYears" runat="server">
             <%=PageLangs.Get("EForm_ApplyInfo_Year", "年")%>
-        </aspxform:XLabel>
-        <aspxform:XLabel ID="lblGrpWorkYearsRemark" runat="server" ForeColor="Maroon">
+        </span>
+        <span ID="lblGrpWorkYearsRemark" runat="server" ForeColor="Maroon">
             <%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYearsRemark", "(不含留職停薪期間)")%>
-        </aspxform:XLabel>
+        </span>
     </div>
 </div>
 <div class="row TBborder" id="trEmpInfo2" runat="server">
@@ -84,7 +84,7 @@
         <aspxform:XTextBox ID="hidEStatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
-        <aspxform:XLabel ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></aspxform:XLabel>
+        <span ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></span>
     </div>
     <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>
