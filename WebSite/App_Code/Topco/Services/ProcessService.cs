@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BPM.Client;
+using System;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
@@ -189,7 +190,7 @@ public class ProcessService
         var sqlParams = new
         {
             empnos = string.Join(";", cosigns.Select(x => x.CosignUser))
-        }; 
+        };
         #endregion
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -247,47 +248,47 @@ public class ProcessService
             appendUserId: appendUserId
         );
         var result = users.Select(x => x).ToList();
+        var custApproval = GetBPCustomizedApproval(cocode, initialUserId, formid);
 
-        foreach (var user in users)
+        if (custApproval != null)
         {
-            var custApproval = GetBPCustomizedApproval(cocode, user, formid);
-            if (custApproval == null) continue;
-
-            #region 插入人員處理
-            // >> 插入人員之簽核完畢後要走正常流程
-            var insetAfterUser = Convert.ToString(custApproval.InsetAfterUser ?? "").Trim();
-            var insetUsers = Convert.ToString(custApproval.InsetUsers ?? "").Trim();
-            if (!string.IsNullOrEmpty(insetAfterUser) && !string.IsNullOrEmpty(insetUsers))
+            foreach (var user in users)
             {
-                var insertIndex = result.IndexOf(insetAfterUser) + 1;
-                result.InsertRange(insertIndex, insetUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
-            }
-            #endregion
-
-            #region 附加人員處理
-            // >> 附加人員之簽核完畢後要走正常流程, 有問題!
-            // AppendUsers可能不在原本簽核路徑當中.
-            var appendPreUser = Convert.ToString(custApproval.AppendPreUser ?? "").Trim();
-            var appendUsers = Convert.ToString(custApproval.AppendUsers ?? "").Trim();
-            if (!string.IsNullOrEmpty(appendPreUser) && !string.IsNullOrEmpty(appendUsers))
-            {
-                var appendIndex = result.IndexOf(appendPreUser);
-                result.InsertRange(appendIndex, appendUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
-            }
-            #endregion
-
-            #region 排除人員處理
-            var excludeUsers = Convert.ToString(custApproval.ExcludeUsers ?? "").Trim();
-            if (!string.IsNullOrEmpty(excludeUsers))
-            {
-                var exUsers = excludeUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
-                foreach (var exUser in exUsers)
+                #region 插入人員處理
+                // >> 插入人員之簽核完畢後要走正常流程
+                var insetAfterUser = Convert.ToString(custApproval.InsetUsers ?? "").Trim();
+                var insetUsers = Convert.ToString(custApproval.InsetAfterUser ?? "").Trim();
+                if (!string.IsNullOrEmpty(insetAfterUser) && !string.IsNullOrEmpty(insetUsers))
                 {
-                    result.Remove(exUser);
+                    var insertIndex = result.IndexOf(insetAfterUser) + 1;
+                    result.InsertRange(insertIndex, insetUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
                 }
-            }
-            #endregion
+                #endregion
 
+                #region 附加人員處理
+                // >> 附加人員之簽核完畢後要走正常流程, 有問題!
+                // AppendUsers可能不在原本簽核路徑當中.
+                var appendPreUser = Convert.ToString(custApproval.AppendUsers ?? "").Trim();
+                var appendUsers = Convert.ToString(custApproval.AppendPreUser ?? "").Trim();
+                if (!string.IsNullOrEmpty(appendPreUser) && !string.IsNullOrEmpty(appendUsers))
+                {
+                    var appendIndex = result.IndexOf(appendPreUser);
+                    result.InsertRange(appendIndex, appendUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+                }
+                #endregion
+
+                #region 排除人員處理
+                var excludeUsers = Convert.ToString(custApproval.ExcludeUsers ?? "").Trim();
+                if (!string.IsNullOrEmpty(excludeUsers))
+                {
+                    var exUsers = excludeUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
+                    foreach (var exUser in exUsers)
+                    {
+                        result.Remove(exUser);
+                    }
+                }
+                #endregion
+            }
         }
 
         if (result.FirstOrDefault() == initialUserId) result.RemoveAt(0);
