@@ -30,6 +30,7 @@
         hidDocType.XDataBind = hidDocType.GetBPMBindingString(d1Table);
         hidIsPersonal.XDataBind = hidIsPersonal.GetBPMBindingString(d1Table);
         ddlFormatType.XDataBind = ddlFormatType.GetBPMBindingString(d1Table);
+        hidFormatName.XDataBind = hidFormatName.GetBPMBindingString(d1Table);
         txtQty.XDataBind = txtQty.GetBPMBindingString(d1Table);
         dtpNeedDate.XDataBind = dtpNeedDate.GetBPMBindingString(d1Table);
         dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(d1Table);
@@ -41,8 +42,10 @@
         hidDocType.HiddenExpress = string.Format("javascript('DocTypeValueChange',{0})", ddlDocNo.XDataBind);
         hidIsPersonal.Express = string.Format("javascript('IsPersonalValueChange',{0})", ddlDocNo.XDataBind);
         hidIsPersonal.HiddenExpress = string.Format("javascript('IsPersonalValueChange',{0})", ddlDocNo.XDataBind);
+        hidFormatName.Express = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
+        hidFormatName.HiddenExpress = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
 
-        var doc = srv.GetDoc("Z");
+        var doc = srv.GetDoc("J10");
         ddlDocNo.Items.Add(new ListItem("",""));
         foreach(var item in doc)
         {
@@ -163,6 +166,7 @@
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XDropDownList ID="ddlFormatType" runat="server"></aspxform:XDropDownList>
+                                            <aspxform:XTextBox ID="hidFormatName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                         <div class="col-2 Title bg-gray">
                                             <span class="font-red">*</span>

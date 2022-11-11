@@ -1,8 +1,9 @@
 ﻿function applyDoTransaction(data) {
-
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
+
+    setD1ToValue(data);
 
     TOPCO.showLoading();
     $.ajax({
@@ -20,7 +21,6 @@
                 TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                 TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
                 TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
-                setValue();
             } catch (e) {
                 return false;
             }
@@ -55,8 +55,30 @@ function validation(data) {
 
     return msg == '';
 }
-function setValue() {
-
+function setD1ToValue(data) {
+    //取得頁面上明細的資料
+    var frm021_d1 = data['FormData']["FRM021_D1"];
+    var set = new Set();
+    //比對明細資料不重複的部分，出現1筆以上，就表示有兩筆不同的資料
+    var result = frm021_d1.filter(item => !set.has(item.IsPersonal) ? set.add(item.IsPersonal) : false);
+    //若明細資料筆數大於1筆，DcoType和DocNo都存入空值到主表
+    if (frm021_d1.length > 1) {
+        TOPCO.setFormValue('FRM021', 'DocType', '');
+        TOPCO.setFormValue('FRM021', 'DocNo', '');
+        //IsPersonal兩筆此欄位值不同，存入'N'到主表
+        if (result.length > 1) {
+            TOPCO.setFormValue('FRM021', 'IsPersonal', 'N');
+        }
+        //IsPersonal都相同，直接撈取第1筆的資料存入主表
+        else {
+            TOPCO.setFormValue('FRM021', 'IsPersonal', result[0]['IsPersonal']);
+        }
+    }
+    //若明細資料筆數等於1筆，直接撈取第1筆的資料存入主表
+    else {
+        TOPCO.setFormValue('FRM021', 'DocType', frm021_d1[0]['DocType']);
+        TOPCO.setFormValue('FRM021', 'DocNo', frm021_d1[0]['DocNo']);
+    }
 }
 
 function addD1Row() {
@@ -107,6 +129,10 @@ function DocTypeValueChange(val, e, target) {
 }
 function IsPersonalValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').attr('ispersonal'));
+    return true;
+}
+function FormatTypeValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
 
