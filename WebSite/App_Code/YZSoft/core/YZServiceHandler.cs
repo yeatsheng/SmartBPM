@@ -114,6 +114,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
             }
             catch (Exception exp)
             {
+                _logSrv.Log(LogLevel.Warning, exp.InnerException, string.Format("{0}.{1} 出現例外錯誤", this.GetType().FullName, context.Request.Params["method"]));
                 throw exp.InnerException;
             }
 
@@ -161,7 +162,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
             JObject rv = new JObject();
             rv["success"] = false;
             rv["errorMessage"] = HttpUtility.HtmlEncode(YZSetting.Debug ? String.Format("{0}.{1}\n{2}", this.GetType().FullName, context.Request.Params["method"], e.Message) : e.Message);
-            context.Response.Write(rv.ToString(Formatting.Indented, request.Converters));
+            context.Response.Write(rv.ToString(Formatting.Indented, request.Converters));           
         }
     }
 
