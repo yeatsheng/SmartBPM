@@ -222,4 +222,57 @@ public class SharedService
         }
         return new PermissionModel();
     }
+    /// <summary>
+    /// 取得共用設定檔資料
+    /// </summary>
+    /// <param name="ee">K2 MSSQL資料庫連線</param>
+    /// <param name="keyCode"></param>
+    /// <param name="isFuzzy">是否模糊比對</param>
+    /// <returns></returns>
+    public IEnumerable<CommonSettingModel> GetCommonSettings(IExecutionEngine ee, string keyCode, bool isFuzzy = false)
+    {
+        var sql = "select * from TOPCO_SYS.dbo.APP_CommonSetting where 1=1 ";
+        var qSql = "and KeyCode = @KeyCode ";
+        var sqlParams = new
+        {
+            KeyCode = keyCode
+        };
+
+        if (isFuzzy) qSql = "and CHARINDEX(@KeyCode,KeyCode) > 0";
+
+        return ee.Query<CommonSettingModel>(sql, sqlParams);
+    }
+    /// <summary>
+    /// 是否主要職務為稽核人員
+    /// </summary>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    public bool IsAudit(string empno)
+    {
+        var sql = @"
+            with t1 as (
+              select cocode,empno from groupmember where empno = :empno
+              union all
+              select N'A' as cocode, N''||:empno as empno from dual
+            ),
+            t2 as (
+              select * from t1 where rownum  = 1
+            )
+            select count(*)
+            from t2 m
+            inner join dcd003$master m3 on m3.cocode = m.cocode and m3.empno = m.empno
+            where m.empno = :empno and m3.deptno = '00020'
+        ";
+        var sqlParams = new
+        {
+            empno = empno
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
+            var count = -1;
+
+            return int.TryParse(result, out count) && count > 0;
+        }
+    }
 }

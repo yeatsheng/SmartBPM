@@ -111,6 +111,57 @@ public class Shared : YZServiceHandler
         }
     }
 
+
+    public object GetPermission(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var qData = yzReq.GetFromPostData<PermissionQueryModel>();
+
+            using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMDBConnString))
+            {
+                #region 稽核判斷與處理
+                var isAudit = _sharedSrv.IsAudit(qData.Empno);
+
+                if (!isAudit)
+                {
+                    var fakeAuditEmpnos = _sharedSrv.GetCommonSettings(ee, "FormPermission_Ignore").FirstOrDefault().Value1;
+                    isAudit = fakeAuditEmpnos.Contains(qData.Empno);
+                }
+
+                if (isAudit)
+                {
+                    return new PermissionModel
+                    {
+                        AllowCopy = "Y",
+                        AllowPrint = "Y",
+                        AllowReadFiles = "Y"
+                    };
+                } 
+                #endregion
+
+                var isCheck = _sharedSrv.HasCheckFormPermission(ee, qData);
+
+                if (!isCheck)
+                {
+                    return new PermissionModel
+                    {
+                        AllowCopy = "Y",
+                        AllowPrint = "Y",
+                        AllowReadFiles = "Y"
+                    };
+                }
+
+                return _sharedSrv.GetFormPermission(ee, qData);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+            throw ex;
+        }
+    }
 }
 
 class CoSignPostModel
