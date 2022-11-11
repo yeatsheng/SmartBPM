@@ -13,17 +13,19 @@
 </div>
 
 <script>
-    TOPCO.FnsReady.push(function () {
+    function handleBatchHistory() {
         var $firstRow = $('table.SignTraceDefault tr.DataRow').first();
         if ($firstRow.length > 0 && $firstRow.find('td.SignCell').html().indexOf('電子秘書') == 0) {
             //批次發單歷程顯示調整
-            var applyName = $firstRow.find('td.SignCell').html().split(':')[1];
-            applyName = applyName.substr(0, applyName.indexOf(')'));
-            var receiverName = $($('table.SignTraceDefault tr.DataRow')[$('table.SignTraceDefault tr.DataRow').length - 1]).find('.SignCell').html();
+            var sign1st = $firstRow.find('span.Owner').html();
+            var sign2nd = $firstRow.next().find('td.SignCell').html();
+            sign1st = sign1st.substring(sign1st.indexOf(':') + 1).replace(')', '');
 
-            if (applyName == receiverName) $firstRow.remove();
-            else $firstRow.find('td.SignCell').html(applyName);
-           
+            if (sign1st != sign2nd) {
+                $firstRow.find('td.SignCell').html(sign1st);
+                return;
+            }
+
             if ($('table.SignTraceDefault tr.DataRow').length <= 1) {
                 $('#divSignHistory').remove();
                 $('#<%= h2Status.ClientID %>').remove();
@@ -31,6 +33,10 @@
                 return;
             }
         }
+    }
+    TOPCO.FnsReady.push(function () {
+
+        handleBatchHistory();
 
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
         var $lblStats = $('#<%= lblStats.ClientID %>');
