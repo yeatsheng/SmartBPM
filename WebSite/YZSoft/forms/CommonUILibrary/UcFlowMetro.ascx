@@ -26,6 +26,8 @@
                 return;
             }
 
+            $firstRow.remove();
+
             if ($('table.SignTraceDefault tr.DataRow').length <= 1) {
                 $('#divSignHistory').remove();
                 $('#<%= h2Status.ClientID %>').remove();
