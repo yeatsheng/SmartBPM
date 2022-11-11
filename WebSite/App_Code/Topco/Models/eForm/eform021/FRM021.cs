@@ -5,6 +5,6 @@
 		public string FormInstID { get; set; }
         public string ProjNo { get; set; }
         public string DocType { get; set; }
-        public string GroupType { get; set; }
+        public string GroupForm { get; set; }
 }
 

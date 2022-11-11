@@ -21,12 +21,14 @@
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
 
-        ucApproveType.BindTable = masterTable;
+        uctApproveType.BindTable = masterTable;
 
         tableD1.SetGridAttr(d1Table);
         rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
         ddlDocNo.XDataBind = ddlDocNo.GetBPMBindingString(d1Table);
         hidDocName.XDataBind = hidDocName.GetBPMBindingString(d1Table);
+        hidDocType.XDataBind = hidDocType.GetBPMBindingString(d1Table);
+        hidIsPersonal.XDataBind = hidIsPersonal.GetBPMBindingString(d1Table);
         ddlFormatType.XDataBind = ddlFormatType.GetBPMBindingString(d1Table);
         txtQty.XDataBind = txtQty.GetBPMBindingString(d1Table);
         dtpNeedDate.XDataBind = dtpNeedDate.GetBPMBindingString(d1Table);
@@ -35,12 +37,19 @@
 
         hidDocName.Express = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
         hidDocName.HiddenExpress = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
+        hidDocType.Express = string.Format("javascript('DocTypeValueChange',{0})", ddlDocNo.XDataBind);
+        hidDocType.HiddenExpress = string.Format("javascript('DocTypeValueChange',{0})", ddlDocNo.XDataBind);
+        hidIsPersonal.Express = string.Format("javascript('IsPersonalValueChange',{0})", ddlDocNo.XDataBind);
+        hidIsPersonal.HiddenExpress = string.Format("javascript('IsPersonalValueChange',{0})", ddlDocNo.XDataBind);
 
         var doc = srv.GetDoc("Z");
         ddlDocNo.Items.Add(new ListItem("",""));
         foreach(var item in doc)
         {
-            ddlDocNo.Items.Add(new ListItem(item.DocName, item.DocNo));
+            ListItem listitem = new ListItem(item.DocName, item.DocNo);
+            listitem.Attributes.Add("doctype", item.DocType);
+            listitem.Attributes.Add("ispersonal", item.IsPersonal);
+            ddlDocNo.Items.Add(listitem);
         }
         var docclass = srv.GetDocClass("Z");
         foreach (var item in docclass)
@@ -115,7 +124,7 @@
                                             <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <uc3:ucApproveType ID="ucApproveType" runat="server" ReadOnly="false" />
+                                            <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="false" />
                                         </div>
                                     </div>
                                 </th>
@@ -144,6 +153,8 @@
                                         <div class="col-10 ContentB">
                                             <aspxform:XDropDownList ID="ddlDocNo" runat="server"></aspxform:XDropDownList>
                                             <aspxform:XTextBox ID="hidDocName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidDocType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidIsPersonal" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -228,6 +239,11 @@
             showdelBtn();
             TOPCO.lockRejectForm();
         });
+
+            validateMsg = {
+                uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別") %>',
+                ddlDocNoValue: '<%= PageLangs.Get("eform021_validate_ddlDocNo","請選擇申請種類") %>',
+            };
         </script>
     </form>
 </body>

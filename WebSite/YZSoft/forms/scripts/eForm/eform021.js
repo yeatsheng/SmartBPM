@@ -19,6 +19,7 @@
                 TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
                 TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                 TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
+                TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
                 setValue();
             } catch (e) {
                 return false;
@@ -36,7 +37,19 @@
 }
 function validation(data) {
     var msg = '';
-    
+    var frm021 = data['FormData']['FRM021'];
+    var frm021_d1 = data['FormData']['FRM021_D1'];
+    if (frm021['ApproveType'] == '') {
+        msg += (validateMsg['uctApproveTypeValue'] + '\n');
+        result = false;
+    }
+    for (var i = 0; i < frm021_d1.length; i++) {
+        if (frm021_d1[i]['DocNo'] == '') {
+            msg += (validateMsg['ddlDocNoValue'] + '\n');
+            result = false;
+        }
+    }
+
 
     if (msg != '') alert(msg);
 
@@ -84,6 +97,19 @@ function showQty(val, str, el) {
     }
 }
 
+function DocNoValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function DocTypeValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').attr('doctype'));
+    return true;
+}
+function IsPersonalValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').attr('ispersonal'));
+    return true;
+}
+
 //JS Filter並組成下拉選項的作法(先保留)
 //function showDoc(val, doc, str, el) {
 //    var options = "<option value=''></option>";
@@ -100,8 +126,3 @@ function showQty(val, str, el) {
 //    $(el).find('select').html(options);
 //    return false;
 //}
-
-function DocNoValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}

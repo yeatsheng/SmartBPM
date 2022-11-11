@@ -64,13 +64,22 @@ public class FRM021Service
         {
             bpChainId = "supers-1";
         }
-        if(GetIsSbu(formData) && formData.FRM021.GroupType.Equals("T*"))
+        if(GetIsSbu(formData) && formData.FRM021.GroupForm.Equals("T*"))
         {
             bpChainId = "supers-3";
         }
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
+    }
+    /// <summary>
+    /// 取得會計處主管，崇越公司會計處(00220)的主管工號
+    /// </summary>
+    /// <returns></returns> 
+    public string GetAccountingLeader()
+    {
+        var nextUser = _procSrv.GetBPRoleUser("A", "Account_Admin");
+        return nextUser;
     }
     /// <summary>
     /// 取得專案簽核人員資料
