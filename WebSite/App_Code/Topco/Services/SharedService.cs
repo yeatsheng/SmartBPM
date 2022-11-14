@@ -240,6 +240,8 @@ public class SharedService
 
         if (isFuzzy) qSql = "and CHARINDEX(@KeyCode,KeyCode) > 0";
 
+        sql += qSql;
+
         return ee.Query<CommonSettingModel>(sql, sqlParams);
     }
     /// <summary>

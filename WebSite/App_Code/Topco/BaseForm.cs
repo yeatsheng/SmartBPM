@@ -119,6 +119,17 @@ public class BaseForm : System.Web.UI.Page
             return this.GetType().Name.Replace("yzsoft_forms_xform_", "").Split('_').FirstOrDefault();
         }
     }
+    public string FormID
+    {
+        get
+        {
+            var result = PageName;
+
+            if (result.StartsWith("eform")) return result.Replace("eform", "");
+
+            return PageName;
+        }
+    }
     /// <summary>
     /// 表單暫存編號
     /// </summary>
@@ -212,6 +223,8 @@ public class BaseForm : System.Web.UI.Page
 
             ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.HiddenPostResultMessage={0}</script>",
                hasSendFormMsg("0", PageName.Substring(PageName.Length - 3), LoginUser.CoCode, LoginUser.UserID).ToString().ToLower()));
+
+            ClientScript.RegisterStartupScript(this.GetType(), "FormID", string.Format(@"<script>YZSoft.TOPCO.FORMID='{0}'</script>", FormID));
         }
         catch (Exception ex)
         {
@@ -363,5 +376,5 @@ public class BaseForm : System.Web.UI.Page
         if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
 
         return result.Split('-').FirstOrDefault();
-    }    
+    }
 }

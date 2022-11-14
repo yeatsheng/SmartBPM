@@ -119,6 +119,9 @@ public class Shared : YZServiceHandler
             var yzReq = new YZRequest(context);
             var qData = yzReq.GetFromPostData<PermissionQueryModel>();
 
+            qData.Empno = qData.Empno ?? LoginUser.UserID;
+            qData.Detpno = qData.Detpno ?? LoginUser.UserDeptNo;
+
             using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMDBConnString))
             {
                 #region 稽核判斷與處理
@@ -138,7 +141,7 @@ public class Shared : YZServiceHandler
                         AllowPrint = "Y",
                         AllowReadFiles = "Y"
                     };
-                } 
+                }
                 #endregion
 
                 var isCheck = _sharedSrv.HasCheckFormPermission(ee, qData);

@@ -259,9 +259,9 @@ TOPCO = {
         $actionButtons.find('select').removeAttr('disabled');
         $actionButtons.find('button').removeAttr('disabled');
         $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
-         
+
     },//鎖住表單上所有控件
-    clearEmptyItem: function(data, tableName, mustHasValColNames) {
+    clearEmptyItem: function (data, tableName, mustHasValColNames) {
         var items = data.FormData[tableName];
 
         if (mustHasValColNames === undefined) mustHasValColNames = [];
@@ -317,7 +317,13 @@ TOPCO = {
             type: 'text/css',
             href: '/BPM/YZSoft/forms/style/eForm/sweetalert2.min.css'
         }).appendTo('head');
-    }
+    },
+    banFormCopy: function () {
+        $('body').addClass('no-select');
+    },//禁止頁面選取功能
+    banFormReadFiles: function () {
+        $('#divFormFileUpload').find('a').removeClass('link');
+    }//禁止附加檔案下載
 };
 
 try {
@@ -358,6 +364,44 @@ agent.on({
         TOPCO.FnsReady.forEach(function (f) {
             f();
         });
+
+        if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
+
+        function handlerPermission() {
+            var postData = {
+                CoCode: YZSoft.LoginUser.CoCode,
+                Formid: YZSoft.TOPCO.FORMID,
+                Empno: YZSoft.LoginUser.Account,
+                Detpno: YZSoft.LoginUser.DeptNo
+            };
+            $.ajax({
+                type: 'Post',
+                url: '../../Handlers/Shared.ashx?method=GetPermission',
+                data: JSON.stringify(postData),
+                success: function (result) {
+                    try {
+                        var data = TOPCO.jsonStringToObj(result);
+                        if (data.success !== undefined && !data.success) {
+                            alert(data.errorMessage);
+                            return;
+                        }
+
+                        YZSoft.TOPCO.AllowCopy = data.AllowCopy;
+                        YZSoft.TOPCO.AllowPrint = data.AllowPrint;
+                        YZSoft.TOPCO.AllowReadFiles = data.AllowReadFiles;
+
+                        if (YZSoft.TOPCO.AllowCopy != 'Y') TOPCO.banFormCopy();
+                        if (YZSoft.TOPCO.AllowReadFiles != 'Y') TOPCO.banFormReadFiles();
+
+                    } catch (e) {
+                        return;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    return;
+                }
+            });
+        }
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
