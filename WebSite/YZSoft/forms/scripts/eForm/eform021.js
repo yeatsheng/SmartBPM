@@ -41,11 +41,12 @@ function validation(data) {
     var msg = '';
     var frm021 = data['FormData']['FRM021'];
     var frm021_d1 = data['FormData']['FRM021_D1'];
+    frm021['ProjNo'] = $('#uctApproveType_ddlProjects select').val();
     if ($('#hidIsShowApproveType').val() == '' && frm021['ApproveType'] == '') {
         msg += (validateMsg['uctApproveTypeValue'] + '\n');
         result = false;
     }
-    if ($('#hidIsShowApproveType').val() == '' && frm021['ApproveType'] == 'true' && frm021['ProjName'] == '') {
+    if ($('#hidIsShowApproveType').val() == '' && frm021['ApproveType'] == 'true' && frm021['ProjNo'] == '') {
         msg += (validateMsg['uctProjValue'] + '\n');
         result = false;
     }

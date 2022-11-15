@@ -9,7 +9,7 @@
         </aspxform:XRadioButtonList>
     </div>
     <div class="col-9 pl-5">
-        <aspxform:XDropDownList ID="ddlProjects" DataValueField="Value" DataTextField="Text" runat="server" CssClass="d-none"></aspxform:XDropDownList>
+        <aspxform:XDropDownList ID="ddlProjNo" DataValueField="Value" DataTextField="Text" runat="server" CssClass="d-none"></aspxform:XDropDownList>
          <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none"></aspxform:XLabel>
     </div>
     <div class="col-12 TableText font-red">

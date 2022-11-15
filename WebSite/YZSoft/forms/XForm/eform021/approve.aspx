@@ -20,9 +20,18 @@
         var masterTable = "FRM021";
         var d1Table = "FRM021_D1";
         var srv = new FRM021Service(_dbSrv);
+        var _procSrv = new ProcessService();
+        var formData = GetFormData<Form021Data>();
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
 
-        ucApproveType.BindTable = masterTable;
+        uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
+        uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        uctApproveType.EmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        if (!uctApproveType.HasApproveType())
+        {
+            thContent.Visible = false;
+        }
+        uctApproveType.BindTable = masterTable;
 
         tableD1.SetGridAttr(d1Table);
         rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
@@ -32,6 +41,16 @@
         lblNeedDate.XDataBind = lblNeedDate.GetBPMBindingString(d1Table);
         lblReturnDate.XDataBind = lblReturnDate.GetBPMBindingString(d1Table);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(d1Table);
+
+        //在集團董事長的前一個簽核者關卡顯示上呈按鈕
+        if (GetBPstation() == "A" && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
+        {
+            uceFormApply.HasReportTo = true;
+        }
+        if (GetBPstation() == "B")
+        {
+
+        }
     }
 
 </script>
@@ -65,13 +84,13 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="d-none">#</th>
-                                <th class="pt-0 pl-0 pb-0 pr-0">
+                                <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <uc3:ucApproveType ID="ucApproveType" runat="server" ReadOnly="true" />
+                                            <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true" />
                                         </div>
                                     </div>
                                 </th>
@@ -139,16 +158,18 @@
                                     </div>
                                     <div class="row TBborder" runat="server" visible="false"> 
                                         <div class="col-2 Title bg-gray">
-                                            <%=PageLangs.Get("EForm021_NeedDate", "借出日期")%>
+                                            <%=PageLangs.Get("EForm021_LendDate", "借出日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
-                                            <aspxform:XLabel ID="lblLendDate" runat="server"></aspxform:XLabel>
+                                            <aspxform:XDateTimePicker ID="dtpLendDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                                            <aspxform:XLabel ID="lblLendDate" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                         <div class="col-2 Title">
-                                            <%=PageLangs.Get("EForm021_NeedDate", "歸還日期")%>
+                                            <%=PageLangs.Get("EForm021_RealReturnDate", "歸還日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
-                                            <aspxform:XLabel ID="lblRealReturnDate" runat="server"></aspxform:XLabel>
+                                            <aspxform:XDateTimePicker ID="dtpRealReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                                            <aspxform:XLabel ID="lblRealReturnDate" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                     </div>
                                 </td>                                

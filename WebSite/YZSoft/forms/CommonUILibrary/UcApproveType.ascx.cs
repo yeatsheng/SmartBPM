@@ -42,7 +42,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
                     var ProjectsData = JsonConvert.DeserializeObject<ProjectsObj[]>(responsedata);
                     foreach (var item in ProjectsData)
                     {
-                        ddlProjects.Items.Add(new ListItem
+                        ddlProjNo.Items.Add(new ListItem
                         {
                             Text = item.PROJNO + " " + item.DSC,
                             Value = item.PROJNO
@@ -53,18 +53,18 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         }
 
         rblApproveType.XDataBind = rblApproveType.GetBPMBindingString(BindTable);
-        ddlProjects.PromptText = PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…");
-        ddlProjects.XDataBind = ddlProjects.GetBPMBindingString(BindTable);
-        ddlProjects.Express = string.Format("javascript('Resetddl',{0})", rblApproveType.XDataBind);
-        ddlProjects.DisableExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
+        ddlProjNo.PromptText = PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…");
+        ddlProjNo.XDataBind = ddlProjNo.GetBPMBindingString(BindTable);
+        ddlProjNo.Express = string.Format("javascript('Resetddl',{0})", rblApproveType.XDataBind);
+        ddlProjNo.DisableExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
 
         rblApproveType.Enabled = !ReadOnly;
-        if (!ReadOnly) ddlProjects.CssClass = ddlProjects.CssClass.Replace("d-none", "");
+        if (!ReadOnly) ddlProjNo.CssClass = ddlProjNo.CssClass.Replace("d-none", "");
         if (!ReadOnly) lblExp.CssClass = lblExp.CssClass.Replace("d-none", "");
         if (ReadOnly) lblProjName.CssClass = lblProjName.CssClass.Replace("d-none", "");
         lblExp.Text = PageLangs.Get("EForm_SelectApproveType", "(請務必選取簽核流程路徑)");
         lblProjName.XDataBind = lblProjName.GetBPMBindingString(BindTable);
-        foreach (ListItem listItem in ddlProjects.Items)
+        foreach (ListItem listItem in ddlProjNo.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm_Projects_{0}", listItem.Value), listItem.Text);
         }
