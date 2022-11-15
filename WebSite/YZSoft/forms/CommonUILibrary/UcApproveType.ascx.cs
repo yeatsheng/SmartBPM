@@ -20,6 +20,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
     public bool ReadOnly { get; set; }
     public string CoCode { get; set; }
     public string EmpNo { get; set; }
+    public string DeptNo { get; set; }
     public string BindTable { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -74,7 +75,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
     /// <param name="coCode">表單公司別</param>
     /// <param name="deptNo">申請部門代碼</param>
     /// <returns></returns>
-    public bool HasApproveType(string coCode, string deptNo)
+    public bool HasApproveType()
     {
         object result = null;
         var hasapprovetype = false;
@@ -83,7 +84,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
             var sql = string.Format(@"select CoCode, DeptNo from App_ApproveType
                                   where Status = 'Y' and Cocode = @cocode
 		                          and (DeptNo = '*' or DeptNo = @deptno)");
-            var sqlParams = new {cocode=coCode,deptno=deptNo };
+            var sqlParams = new { cocode = CoCode, deptno = DeptNo };
             result = ee.ExecuteScalar(sql, sqlParams);
             if (result != null)
                 hasapprovetype = true;

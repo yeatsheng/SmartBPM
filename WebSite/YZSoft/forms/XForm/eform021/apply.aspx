@@ -21,6 +21,15 @@
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
 
+        uctApproveType.CoCode = LoginUser.CoCode;
+        uctApproveType.DeptNo = LoginUser.UserDeptNo;
+        uctApproveType.EmpNo = LoginUser.UserID;
+        if (!uctApproveType.HasApproveType())
+        {
+            thContent.Visible = false;
+            thDelete.Visible = false;
+            hidIsShowApproveType.Value = "false";
+        }
         uctApproveType.BindTable = masterTable;
 
         tableD1.SetGridAttr(d1Table);
@@ -120,7 +129,7 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="d-none">#</th>
-                                <th class="pt-0 pl-0 pb-0 pr-0">
+                                <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
                                             <span class="font-red">*</span>
@@ -131,7 +140,7 @@
                                         </div>
                                     </div>
                                 </th>
-                                <th class="TBborder" style="width:100px;">
+                                <th class="TBborder" style="width:100px;" id="thDelete" runat="server">
                                 </th>
                             </tr>
                         </thead>
@@ -202,7 +211,7 @@
                                         </div>
                                     </div>                                    
                                 </td>
-                                <td class="TBborder">
+                                <td class="TBborder" style="width:100px;">
                                     <div class="Title" style="margin-top:120px;">
                                         <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>
                                     </div>
@@ -227,6 +236,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidIsShowApproveType" runat="server" />
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>

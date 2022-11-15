@@ -41,11 +41,11 @@ function validation(data) {
     var msg = '';
     var frm021 = data['FormData']['FRM021'];
     var frm021_d1 = data['FormData']['FRM021_D1'];
-    if (frm021['ApproveType'] == '') {
+    if ($('#hidIsShowApproveType').val() == '' && frm021['ApproveType'] == '') {
         msg += (validateMsg['uctApproveTypeValue'] + '\n');
         result = false;
     }
-    if (frm021['ApproveType'] == 'true' && frm021['ProjName'] == '') {
+    if ($('#hidIsShowApproveType').val() == '' && frm021['ApproveType'] == 'true' && frm021['ProjName'] == '') {
         msg += (validateMsg['uctProjValue'] + '\n');
         result = false;
     }
@@ -66,7 +66,7 @@ function validation(data) {
             msg += (validateMsg['txtRemarkValue'] + '\n');
             result = false;
         }
-        if (new Date(frm021_d1[i]['NeedDate']) < new Date(today)) {
+        if (frm021_d1[i]['NeedDate'] < today) {
             msg += (validateMsg['dtpNeedDateValue'] + '\n');
             result = false;
         }
@@ -122,6 +122,9 @@ function delD1Row(obj) {
 
 //預設明細第一筆資料刪除鈕不顯示
 function showdelBtn() {
+    //無專案簽核時的設定
+    $('#tableD1 tr:eq(1) div button').addClass('d-none'); 
+    //有專案簽核時的設定
     $('#tableD1 tr:eq(2) div button').addClass('d-none'); 
 }
 
