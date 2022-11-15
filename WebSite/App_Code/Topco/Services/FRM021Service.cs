@@ -78,7 +78,7 @@ public class FRM021Service
     /// <returns></returns> 
     public string GetAccountingLeader()
     {
-        var nextUser = _procSrv.GetBPRoleUser("A", "Account_Admin");
+        var nextUser = _procSrv.GetLeader("A", "00220");
         return nextUser;
     }
     /// <summary>

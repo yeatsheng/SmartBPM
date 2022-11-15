@@ -36,6 +36,8 @@
     return true;
 }
 function validation(data) {
+    var now = new Date(); //當前日期
+    var today = formatInputDate(now);
     var msg = '';
     var frm021 = data['FormData']['FRM021'];
     var frm021_d1 = data['FormData']['FRM021_D1'];
@@ -43,9 +45,35 @@ function validation(data) {
         msg += (validateMsg['uctApproveTypeValue'] + '\n');
         result = false;
     }
+    if (frm021['ApproveType'] == 'true' && frm021['ProjName'] == '') {
+        msg += (validateMsg['uctProjValue'] + '\n');
+        result = false;
+    }
     for (var i = 0; i < frm021_d1.length; i++) {
         if (frm021_d1[i]['DocNo'] == '') {
             msg += (validateMsg['ddlDocNoValue'] + '\n');
+            result = false;
+        }
+        if (frm021_d1[i]['Qty'] == '') {
+            msg += (validateMsg['txtQtyValue'] + '\n');
+            result = false;
+        }
+        if (isNaN(frm021_d1[i]['Qty']) == true) {
+            msg += (validateMsg['txtQtyIsNaNValue'] + '\n');
+            result = false;
+        }
+        if (frm021_d1[i]['Remark'] == '') {
+            msg += (validateMsg['txtRemarkValue'] + '\n');
+            result = false;
+        }
+        if (new Date(frm021_d1[i]['NeedDate']) < new Date(today)) {
+            msg += (validateMsg['dtpNeedDateValue'] + '\n');
+            result = false;
+        }
+        var set = new Set();
+        var result = frm021_d1.filter(item => !set.has(item.DocNo) ? set.add(item.DocNo) : false);
+        if (frm021_d1[i]['DocType'] == 'E' && result.length > 1) {
+            msg += (validateMsg['DocTypeValue'] + '\n');
             result = false;
         }
     }
@@ -92,29 +120,34 @@ function delD1Row(obj) {
     grid.deleteBlocks(index - 1, 1);
 }
 
+//預設明細第一筆資料刪除鈕不顯示
 function showdelBtn() {
-    $('#tableD1 tr:eq(2) div button').addClass('d-none');
+    $('#tableD1 tr:eq(2) div button').addClass('d-none'); 
 }
 
-function showReturnDate(val,docno, str, el) {   
+function showReturnDate(val, docno, str, el) {
+    //若選取為"原件"且文件種類代碼 <>"28"則顯示
     if (val == '0' && docno != '28') {
         $(el).parent().closest('.col-2').addClass('bg-gray');
         return false;
     }
+    //否則隱藏且清空欄位值
     else {
         $(el).parent().closest('.col-2').removeClass('bg-gray');
-        $(el).parent().closest('.col-4').find('input').val('');//清空原先輸入資料
+        $(el).parent().closest('.col-4').find('input').val('');
         return true;
     }
 }
 
 function showQty(val, str, el) {
+    //否則清空欄位且開啟可修改
     if (val != '0') {
-        $(el).parent().closest('.col-4').find('input').val('');//清空原先輸入資料
+        $(el).parent().closest('.col-4').find('input').val('');
         return false;
     }
+    //若選取"原件"，則設定為1且設為唯讀
     else {
-        $(el).parent().closest('.col-4').find('input').val('1');
+        $(el).parent().closest('.col-4').find('input').val('1'); 
         return true;
     }
 }
@@ -134,6 +167,15 @@ function IsPersonalValueChange(val, e, target) {
 function FormatTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
+}
+
+//格式化日期字串為yyyy-MM-dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
 }
 
 //JS Filter並組成下拉選項的作法(先保留)

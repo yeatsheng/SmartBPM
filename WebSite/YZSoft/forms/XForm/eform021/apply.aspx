@@ -45,7 +45,7 @@
         hidFormatName.Express = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
         hidFormatName.HiddenExpress = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
 
-        var doc = srv.GetDoc("J10");
+        var doc = srv.GetDoc("Z");
         ddlDocNo.Items.Add(new ListItem("",""));
         foreach(var item in doc)
         {
@@ -245,8 +245,14 @@
         });
 
             validateMsg = {
-                uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別") %>',
-                ddlDocNoValue: '<%= PageLangs.Get("eform021_validate_ddlDocNo","請選擇申請種類") %>',
+                uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別！") %>',
+                uctProjValue: '<%= PageLangs.Get("eform021_validate_uctProj","請選擇專案案號！") %>',
+                ddlDocNoValue: '<%= PageLangs.Get("eform021_validate_ddlDocNo","申請種類為必填！") %>',
+                txtQtyValue: '<%= PageLangs.Get("eform021_validate_txtQty","份數為必填！") %>',
+                txtQtyIsNaNValue: '<%= PageLangs.Get("eform021_validate_txtQty","份數需為數字！") %>',
+                dtpNeedDateValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDate","需用日期需大於等於系統日！") %>',
+                txtRemarkValue: '<%= PageLangs.Get("eform021_validate_txtRemark","用途說明為必填！") %>',
+                DocTypeValue: '<%= PageLangs.Get("eform021_validate_DocType","因為核准主管層級有所不同，申請類型選擇「法人身份」時，請勿再選擇其他種類的申請類型！") %>',
             };
         </script>
     </form>
