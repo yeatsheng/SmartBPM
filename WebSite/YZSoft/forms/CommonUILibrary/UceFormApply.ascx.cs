@@ -8,6 +8,7 @@ using System.Web.UI.WebControls;
 public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
 {
     private bool _hasApprove = true;
+    private bool _hasRemind = false;
     /// <summary>
     /// 是否顯示上呈按鈕
     /// </summary>
@@ -31,12 +32,18 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     /// <summary>
     /// 是否顯示暫存按鈕
     /// </summary>
-    public bool HasSave { get; set; }  
+    public bool HasSave { get; set; }
+    /// <summary>
+    /// 是否顯示歸檔通知選項
+    /// </summary>
+    public bool HasRemind
+    {
+        get { return _hasRemind; }
+        set { _hasRemind = value; }
+    }
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        chkReminds.Text = PageLangs.Get("EForm_FormApply_Msg_1", "表單歸檔後，請通知我。");
-
         var imgSuffix = string.Empty;
         switch (LoginUser.Language)
         {
@@ -61,6 +68,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         if (HasUnderstand) Custom_Understand_XButton.CssClass = Custom_Understand_XButton.CssClass.Replace("d-none", "");
         if (!HasApprove) Custom_Agree_XButton.Style.Add("display", "none");
         if (HasPrint) btnPrint.Attributes["class"] = btnPrint.Attributes["class"].Replace("d-none", "");
-        if(HasSave) Custom_PostSaveDraft_XButton.CssClass = Custom_PostSaveDraft_XButton.CssClass.Replace("d-none", "");
+        if (HasSave) Custom_PostSaveDraft_XButton.CssClass = Custom_PostSaveDraft_XButton.CssClass.Replace("d-none", "");
     }
 }
