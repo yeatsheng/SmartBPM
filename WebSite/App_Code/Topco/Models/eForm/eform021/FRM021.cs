@@ -6,5 +6,7 @@
         public string ProjNo { get; set; }
         public string DocType { get; set; }
         public string GroupForm { get; set; }
+        public string IsShowDocClass { get; set; }
+        public string DocClassOptions { get; set; }
 }
 

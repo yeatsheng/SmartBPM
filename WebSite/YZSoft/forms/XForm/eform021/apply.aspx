@@ -66,6 +66,9 @@
         var docclass = srv.GetDocClass("Z");
         foreach (var item in docclass)
         {
+            hidGroupForm.Text = item.GroupForm;
+            hidIsShowDocClass.Text = item.IsShowDocClass;
+            hidDocClassOptions.Text = item.DocClassOptions;
             var formattype = item.FormatOptions.Split(';');
             foreach (var type in formattype)
             {
@@ -155,6 +158,9 @@
                                         <div class="col-10 ContentB">
                                             <aspxform:XRadioButtonList ID="rblDocClass" runat="server" RepeatDirection="Horizontal">
                                             </aspxform:XRadioButtonList>
+                                            <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidIsShowDocClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidDocClassOptions" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">

@@ -1,4 +1,9 @@
 ﻿function applyDoTransaction(data) {
+    var frm021 = data['FormData']['FRM021'];
+    frm021['ProjNo'] = $('#uctApproveType_ddlProjNo select').val();
+    frm021['ProjName'] = $('#uctApproveType_ddlProjNo select :selected').text();
+    frm021['GroupForm'] = $('#hidGroupForm input').val();
+
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -17,6 +22,11 @@
                 var data = JSON.parse(result);
 
                 //將要寫入的資料補充進去
+                TOPCO.setFormValue('FRM021', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
+                TOPCO.setFormValue('FRM021', 'ProjName', $('#uctApproveType_ddlProjNo select :selected').text());
+                TOPCO.setFormValue('FRM021', 'GroupForm', $('#hidGroupForm input').val());
+                TOPCO.setFormValue('FRM021', 'IsShowDocClass', $('#hidIsShowDocClass input').val());
+                TOPCO.setFormValue('FRM021', 'DocClassOptions', $('#hidDocClassOptions input').val());
                 TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
                 TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                 TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
@@ -41,7 +51,7 @@ function validation(data) {
     var msg = '';
     var frm021 = data['FormData']['FRM021'];
     var frm021_d1 = data['FormData']['FRM021_D1'];
-    frm021['ProjNo'] = $('#uctApproveType_ddlProjects select').val();
+
     if ($('#hidIsShowApproveType').val() == '' && frm021['ApproveType'] == '') {
         msg += (validateMsg['uctApproveTypeValue'] + '\n');
         result = false;
@@ -180,6 +190,11 @@ function formatInputDate(date) {
     var day = date.getDate();
 
     return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+}
+
+function GetFormatDate(val, stre, el) {
+    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+    return false;
 }
 
 //JS Filter並組成下拉選項的作法(先保留)

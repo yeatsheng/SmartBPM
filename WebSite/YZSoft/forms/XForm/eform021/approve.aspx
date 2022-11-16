@@ -36,11 +36,34 @@
         tableD1.SetGridAttr(d1Table);
         rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
         lblDocName.XDataBind = lblDocName.GetBPMBindingString(d1Table);
-        lblFormatType.XDataBind = lblFormatType.GetBPMBindingString(d1Table);
+        hidDocNo.XDataBind = hidDocNo.GetBPMBindingString(d1Table);
+        lblFormatName.XDataBind = lblFormatName.GetBPMBindingString(d1Table);
         lblQty.XDataBind = lblQty.GetBPMBindingString(d1Table);
-        lblNeedDate.XDataBind = lblNeedDate.GetBPMBindingString(d1Table);
-        lblReturnDate.XDataBind = lblReturnDate.GetBPMBindingString(d1Table);
+        hidNeedDate.XDataBind = hidNeedDate.GetBPMBindingString(d1Table);
+        hidReturnDate.XDataBind = hidReturnDate.GetBPMBindingString(d1Table);
+        hidLendDate.XDataBind = hidLendDate.GetBPMBindingString(d1Table);
+        hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(d1Table);
+
+        if (formData.FRM021.IsShowDocClass.Equals("Y"))
+        {
+            divDocClass.Visible = true;
+            var docclassoptons = formData.FRM021.DocClassOptions.Split(';');
+            foreach (var text in docclassoptons)
+            {
+                var textitem = text.Split('_');
+                rblDocClass.Items.Add(new ListItem(textitem[1], textitem[0]));
+            }
+            lblReturnDateTitle.Visible = true;
+            lblReturnDate.Visible = true;
+            lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, hidDocNo.XDataBind);
+            lblReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, hidDocNo.XDataBind);
+        }
+
+        lblNeedDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidNeedDate.XDataBind);
+        lblReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidReturnDate.XDataBind);
+        lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
+        lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
 
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
         if (GetBPstation() == "A" && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
@@ -104,12 +127,9 @@
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_IsShowDocClass", "文件類型")%>
                                         </div>
-                                        <div class="col-9 ContentB">
+                                        <div class="col-10 ContentB">
                                             <aspxform:XRadioButtonList ID="rblDocClass" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                             </aspxform:XRadioButtonList>
-                                        </div>
-                                        <div class="col-1 pt-1">
-                                            <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -118,6 +138,7 @@
                                         </div>
                                         <div class="col-10 ContentB">
                                             <aspxform:XLabel ID="lblDocName" runat="server"></aspxform:XLabel>
+                                            <aspxform:XTextBox ID="hidDocNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -125,7 +146,7 @@
                                             <%=PageLangs.Get("EForm021_FormatType", "格式")%>
                                         </div>
                                         <div class="col-4 ContentB">
-                                            <aspxform:XLabel ID="lblFormatType" runat="server"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblFormatName" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_Qty", "份數")%>
@@ -140,12 +161,14 @@
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XLabel ID="lblNeedDate" runat="server"></aspxform:XLabel>
+                                            <aspxform:XTextBox ID="hidNeedDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                         <div class="col-2 Title">
                                             <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Text="預計歸還日期" Visible="false"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XLabel ID="lblReturnDate" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XTextBox ID="hidReturnDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -163,6 +186,7 @@
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpLendDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                             <aspxform:XLabel ID="lblLendDate" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XTextBox ID="hidLendDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                         <div class="col-2 Title">
                                             <%=PageLangs.Get("EForm021_RealReturnDate", "歸還日期")%>
@@ -170,6 +194,7 @@
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpRealReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                             <aspxform:XLabel ID="lblRealReturnDate" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XTextBox ID="hidRealReturnDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                 </td>                                

@@ -60,7 +60,7 @@ public class FRM021Service
     public string GetAllUsersInStationA(Form021Data formData)
     {
         var bpChainId = "supers-6";
-        if(formData.FRM021.DocType.Equals("E"))
+        if(!string.IsNullOrEmpty(formData.FRM021.DocType) && formData.FRM021.DocType.Equals("E"))
         {
             bpChainId = "supers-1";
         }

@@ -29,7 +29,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         var _configSrv = new ConfigService();
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjects");
         object postdata = new { CoCode = CoCode, EmpNo = EmpNo, QueryDate = DateTime.Now.ToString("yyyyMMdd") };
-        if (_commonSrv.PostAPI(LoginUser.UserID, LoginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
+        if (_commonSrv.PostAPI(EmpNo, LoginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
         {
             JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
             jsonTextReader.SupportMultipleContent = true;
