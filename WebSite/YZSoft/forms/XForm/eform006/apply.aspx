@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UCApproveType.ascx" TagName="ucApproveType" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -18,8 +19,11 @@
         var masterTable = "FRM006";
         var srv = new FRM006Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform006_FormName", "內部通知單");
-        txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
+        //txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtDescContent.XDataBind = txtDescContent.GetBPMBindingString(masterTable);
+
+        ucApproveType1.CoCode = LoginUser.CoCode;
+        ucApproveType1.EmpNo = LoginUser.UserID;
     }
 </script>
 <!DOCTYPE html>
@@ -51,7 +55,8 @@
                             <%=PageLangs.Get("EForm006_Topic", "主旨")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtTopic" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <uc3:ucApproveType ID="ucApproveType1" runat="server" ReadOnly="false" />
+                            <%--<aspxform:XTextBox ID="txtTopic" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>--%>
                         </div>
                     </div>
                     <div class="row TBborder">
