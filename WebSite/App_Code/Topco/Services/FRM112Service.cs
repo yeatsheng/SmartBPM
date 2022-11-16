@@ -46,6 +46,7 @@ public class FRM112Service
                                     AND A.QUITDATE IS NULL AND A.ESTATUS IN ('1','2') 
                                     ORDER BY A.COCODE, A.DEPTNO, A.EMPNO
                                      ");
+
             return ee.ExecuteDataTable(sql);
         }
 
@@ -100,7 +101,6 @@ public class FRM112Service
     {
         var sql = string.Format(@"
                         select A.deptno,B.deptabbv,A.empno,A.empnamec empdata,A.empnamec,A.empno,B.cocode empvalues
-
 from dcd003$master A,dcd002$master B
             where A.cocode=B.cocode 
 and A.deptno=B.deptno 
