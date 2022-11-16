@@ -30,7 +30,7 @@ function CalculateRate(budget, esti) {
 }
 function fillD1Table() {
     let $mainitemCount = $('#mainitemCount').val();
-    $mainitemCount = numeral(numeral($mainitemCount).divide(3).format('0')).value();
+    $mainitemCount = numeral(numeral($mainitemCount).subtract(3)).value();
     for (var i = 0; i < $mainitemCount; i++) {
         let product = document.querySelector('#divMainProduct :nth-child(' + (4 * i + 5) + ')').getAttribute("name");
         let productName = document.querySelector('#divMainProduct :nth-child(' + (4 * i + 5) + ')').innerHTML;
