@@ -78,7 +78,7 @@
     {
         var formData = GetFormData<Form207Data>();
         var idx = 0;
-        
+
         var nowYear = Convert.ToInt16(formData.FRM207.Year);
         var nowMonth = Convert.ToInt16(formData.FRM207.Month).ToString("00");
         var nowDT = Convert.ToDateTime(nowYear + "/" + nowMonth + "/01");
@@ -109,7 +109,7 @@
 
         //部門營業費用/收入/利益 目標
         var deptInfo = srv.GetDeptBudgetInfo(cocode, yms, deptno).ToList();
-        
+
         targetLeftDeptCost = deptInfo[0].ExpBudget.ToString("N0");
         targetLeftDeptRev = deptInfo[0].RevBG.ToString("N0");
         targetLeftDeptProfit = deptInfo[0].ProfitBG.ToString("N0");
@@ -336,6 +336,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/eform207.js?20221026003"></script>
+    <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -395,7 +396,7 @@
                                             <input id="txtLeftRevEsti" name="leftRevEsti" onkeyup="MainitemChange(this);" class="w-75" value="<%#Eval("LeftRevThisEsti") != "-" ? Eval("LeftRevThisEsti").ToString().Replace(",", "") : "" %>" />
                                             <span class="font-red">*</span>
                                         </div>
-                                        <div class="col-12"><span id="lblLeftRevRate"><%#Eval("LeftRevRate") %></span></div>
+                                        <div class="col-12"><span><%#Eval("LeftRevRate") %></span></div>
                                     </div>
                                 </div>
                                 <div class="col-1 ContentB">
@@ -406,7 +407,7 @@
                                             <input id="txtLeftGrossEsti" name="leftGrossEsti" onkeyup="MainitemChange(this);" class="w-75" value="<%#Eval("LeftGrossThisEsti") != "-" ? Eval("LeftGrossThisEsti").ToString().Replace(",", "") : ""%>" />
                                             <span class="font-red">*</span>
                                         </div>
-                                        <div class="col-12"><span id="lblLeftGrossRate"><%#Eval("LeftGrossRate") %></span></div>
+                                        <div class="col-12"><span><%#Eval("LeftGrossRate") %></span></div>
                                     </div>
                                 </div>
                                 <div class="col-1 ContentB">
@@ -417,7 +418,7 @@
                                             <input id="txtMiddleRevEsti" name="middleRevEsti" onkeyup="MainitemChange(this);" class="w-75" value="<%#Eval("MiddleRevThisEsti") != "-" ? Eval("MiddleRevThisEsti").ToString().Replace(",", "") : "" %>" />
                                             <span class="font-red">*</span>
                                         </div>
-                                        <div class="col-12"><span id="lblMiddleRevRate"><%#Eval("MiddleRevRate") %></span></div>
+                                        <div class="col-12"><span><%#Eval("MiddleRevRate") %></span></div>
                                     </div>
                                 </div>
                                 <div class="col-1 ContentB">
@@ -428,7 +429,7 @@
                                             <input id="txtMiddleGrossEsti" name="middleGrossEsti" onkeyup="MainitemChange(this);" class="w-75" value="<%#Eval("MiddleGrossThisEsti") != "-" ? Eval("MiddleGrossThisEsti").ToString().Replace(",", "") : "" %>" />
                                             <span class="font-red">*</span>
                                         </div>
-                                        <div class="col-12"><span id="lblMiddleGrossRate"><%#Eval("MiddleGrossRate") %></span></div>
+                                        <div class="col-12"><span><%#Eval("MiddleGrossRate") %></span></div>
                                     </div>
                                 </div>
                                 <div class="col-1 ContentB">
@@ -439,7 +440,7 @@
                                             <input id="txtRightRevEsti" name="rightRevEsti" onkeyup="MainitemChange(this);" class="w-75" value="<%#Eval("RightRevThisEsti") != "-" ? Eval("RightRevThisEsti").ToString().Replace(",", "") : "" %>" />
                                             <span class="font-red">*</span>
                                         </div>
-                                        <div class="col-12"><span id="lblRightRevRate"><%#Eval("RightRevRate") %></span></div>
+                                        <div class="col-12"><span><%#Eval("RightRevRate") %></span></div>
                                     </div>
                                 </div>
                                 <div class="col-1 ContentB">
@@ -450,7 +451,7 @@
                                             <input id="txtRightGrossEsti" name="rightGrossEsti" onkeyup="MainitemChange(this);" class="w-75" value="<%#Eval("RightGrossThisEsti") != "-" ? Eval("RightGrossThisEsti").ToString().Replace(",", "") : "" %>" />
                                             <span class="font-red">*</span>
                                         </div>
-                                        <div class="col-12"><span id="lblRightGrossRate"><%#Eval("RightGrossRate") %></span></div>
+                                        <div class="col-12"><span><%#Eval("RightGrossRate") %></span></div>
                                     </div>
                                 </div>
                             </ItemTemplate>
@@ -674,14 +675,21 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
-            TOPCO.FnBeforeDraft = function (data) {
-                //暫存前事件
-            }
+            $(document).ready(function () {
+                validateMsg = {
+                    mainitem_empty_msg: '<%= PageLangs.Get("eform207_validate_mainitem","主要產品預估資訊有未填欄位") %>',
+                    deptinfo_empty_msg: '<%= PageLangs.Get("eform207_validate_deptinfo","部門預估資訊有未填欄位") %>',
+                };
 
-            TOPCO.FnBeforeSubmit = function (data) {
-                //送件前事件
-                return validation(data);
-            }
+                TOPCO.FnBeforeDraft = function (data) {
+                    //暫存前事件
+                }
+
+                TOPCO.FnBeforeSubmit = function (data) {
+                    //送件前事件
+                    return validation(data);
+                }
+            });
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
