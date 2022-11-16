@@ -83,10 +83,7 @@
         var nowYear = Convert.ToInt16(formData.FRM210.Year);
         var nowMonth = Convert.ToInt16(formData.FRM210.Month).ToString("00");
         var nowDT = Convert.ToDateTime(nowYear + "/" + nowMonth + "/01");
-        leftMonth = nowDT.ToString("yyyy年MM月");
-        middleMonth = nowDT.AddMonths(1).ToString("yyyy年MM月");
-        rightMonth = nowDT.AddMonths(2).ToString("yyyy年MM月");
-        var yms = new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") };
+        var ym = nowDT.ToString("yyyyMM");
 
         var cocode = formData.FRM210.CoCode;
         var deptno = formData.FRM210.DeptNo;
@@ -94,8 +91,8 @@
 
         currency = srv.GetCurrencyByCocode(cocode);
 
-        System.Data.DataTable dt = srv.GetMainItemByDept(cocode, yms, deptno, deptname);
-        var lastestis = srv.GetLastEstimate(cocode, deptno, yms);
+        System.Data.DataTable dt = srv.GetMainItemByDept(cocode, ym, deptno, deptname);
+        var lastestis = srv.GetLastEstimate(cocode, deptno, ym);
 
         dt = srv.AppendLastEstimate(dt, lastestis);
         dt = srv.AppendThisEstimate(dt, formData);
@@ -107,7 +104,7 @@
         mainitemCount.Value = (dt.Rows.Count * 3 + 9).ToString();
 
         //部門營業費用/收入/利益 目標
-        var deptInfo = srv.GetDeptBudgetInfo(cocode, yms, deptno).ToList();
+        var deptInfo = srv.GetDeptBudgetInfo(cocode, ym, deptno).ToList();
 
         targetLeftDeptCost = deptInfo[0].ExpBudget.ToString("N0");
         targetLeftDeptRev = deptInfo[0].RevBG.ToString("N0");
@@ -124,15 +121,6 @@
                 {
                     lastestiLeftDeptCost = item.RevEsti.ToString("N0");
                 }
-
-                if (idx == 1)
-                {
-                    lastestiMiddleDeptCost = item.RevEsti.ToString("N0");
-                }
-                if (idx == 2)
-                {
-                    lastestiRightDeptCost = item.RevEsti.ToString("N0");
-                }
                 idx++;
             }
             idx = 0;
@@ -142,14 +130,6 @@
                 {
                     lastestiLeftDeptRev = item.RevEsti.ToString("N0");
                 }
-                if (idx == 1)
-                {
-                    lastestiMiddleDeptRev = item.RevEsti.ToString("N0");
-                }
-                if (idx == 2)
-                {
-                    lastestiRightDeptRev = item.RevEsti.ToString("N0");
-                }
                 idx++;
             }
             idx = 0;
@@ -158,14 +138,6 @@
                 if (idx == 0)
                 {
                     lastestiLeftDeptProfit = item.RevEsti.ToString("N0");
-                }
-                if (idx == 1)
-                {
-                    lastestiMiddleDeptProfit = item.RevEsti.ToString("N0");
-                }
-                if (idx == 2)
-                {
-                    lastestiRightDeptProfit = item.RevEsti.ToString("N0");
                 }
                 idx++;
             }
