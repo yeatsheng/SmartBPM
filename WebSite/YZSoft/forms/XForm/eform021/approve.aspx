@@ -41,8 +41,6 @@
         lblQty.XDataBind = lblQty.GetBPMBindingString(d1Table);
         hidNeedDate.XDataBind = hidNeedDate.GetBPMBindingString(d1Table);
         hidReturnDate.XDataBind = hidReturnDate.GetBPMBindingString(d1Table);
-        hidLendDate.XDataBind = hidLendDate.GetBPMBindingString(d1Table);
-        hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(d1Table);
 
         if (formData.FRM021.IsShowDocClass.Equals("Y"))
@@ -62,17 +60,33 @@
 
         lblNeedDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidNeedDate.XDataBind);
         lblReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidReturnDate.XDataBind);
-        lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
-        lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
 
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
-        if (GetBPstation() == "A" && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
+        if (GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
         {
             uceFormApply.HasReportTo = true;
         }
-        if (GetBPstation() == "B")
+        if (!string.IsNullOrEmpty(formData.FRM021.ApproveType) && formData.FRM021.ApproveType.Equals("false") && !formData.FRM021.DocNo.Equals("28") && GetBPstation().Equals("B"))
         {
-
+            divBStation.Visible = true;
+            dtpLendDate.Visible = true;
+            dtpRealReturnDate.Visible = true;
+            dtpLendDate.XDataBind = dtpLendDate.GetBPMBindingString(d1Table);
+            dtpRealReturnDate.XDataBind = dtpRealReturnDate.GetBPMBindingString(d1Table);
+        }
+        var ListD1 = formData.FRM021_D1;
+        foreach(var item in ListD1)
+        {
+            if (!string.IsNullOrEmpty(item.LendDate.ToString()) && !string.IsNullOrEmpty(item.RealReturnDate.ToString()))
+            {
+                divBStation.Visible = true;
+                lblLendDate.Visible = true;
+                hidLendDate.XDataBind = hidLendDate.GetBPMBindingString(d1Table);
+                lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
+                lblRealReturnDate.Visible = true;
+                hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
+                lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
+            }
         }
     }
 
@@ -179,7 +193,7 @@
                                              <uc3:ucHtmlText ID="uctRemark" runat="server" />
                                         </div>
                                     </div>
-                                    <div class="row TBborder" runat="server" visible="false"> 
+                                    <div id="divBStation" class="row TBborder" runat="server" visible="false"> 
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_LendDate", "借出日期")%>
                                         </div>
@@ -188,7 +202,7 @@
                                             <aspxform:XLabel ID="lblLendDate" runat="server" Visible="false"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidLendDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
-                                        <div class="col-2 Title">
+                                        <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_RealReturnDate", "歸還日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
@@ -232,6 +246,13 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
         });
+
+            validateMsg = {
+                dtpLendDateValue: '<%= PageLangs.Get("eform021_validate_dtpLendDate","借出日期為必填！") %>',
+                dtpLendDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpLendDateError","借出日期需大於等於系統日！") %>',
+                dtpRealReturnDateValue: '<%= PageLangs.Get("eform021_validate_dtpRealReturnDate","歸還日期為必填！") %>',
+                dtpRealReturnDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpRealReturnDateError","歸還日期需大於等於系統日！") %>',
+            };
         </script>
     </form>
 </body>

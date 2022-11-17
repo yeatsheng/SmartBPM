@@ -64,7 +64,7 @@ public class FRM021Service
         {
             bpChainId = "supers-1";
         }
-        if(GetIsSbu(formData) && formData.FRM021.GroupForm.Equals("T*"))
+        if(GetIsSbu(formData) && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
         {
             bpChainId = "supers-3";
         }

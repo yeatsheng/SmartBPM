@@ -54,7 +54,7 @@
         hidFormatName.Express = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
         hidFormatName.HiddenExpress = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
 
-        var doc = srv.GetDoc("Z");
+        var doc = srv.GetDoc(LoginUser.CoCode);
         ddlDocNo.Items.Add(new ListItem("",""));
         foreach(var item in doc)
         {
@@ -63,7 +63,7 @@
             listitem.Attributes.Add("ispersonal", item.IsPersonal);
             ddlDocNo.Items.Add(listitem);
         }
-        var docclass = srv.GetDocClass("Z");
+        var docclass = srv.GetDocClass(LoginUser.CoCode);
         foreach (var item in docclass)
         {
             hidGroupForm.Text = item.GroupForm;
@@ -158,9 +158,6 @@
                                         <div class="col-10 ContentB">
                                             <aspxform:XRadioButtonList ID="rblDocClass" runat="server" RepeatDirection="Horizontal">
                                             </aspxform:XRadioButtonList>
-                                            <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            <aspxform:XTextBox ID="hidIsShowDocClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            <aspxform:XTextBox ID="hidDocClassOptions" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -173,6 +170,9 @@
                                             <aspxform:XTextBox ID="hidDocName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             <aspxform:XTextBox ID="hidDocType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             <aspxform:XTextBox ID="hidIsPersonal" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidIsShowDocClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidDocClassOptions" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -266,7 +266,8 @@
                 ddlDocNoValue: '<%= PageLangs.Get("eform021_validate_ddlDocNo","申請種類為必填！") %>',
                 txtQtyValue: '<%= PageLangs.Get("eform021_validate_txtQty","份數為必填！") %>',
                 txtQtyIsNaNValue: '<%= PageLangs.Get("eform021_validate_txtQty","份數需為數字！") %>',
-                dtpNeedDateValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDate","需用日期需大於等於系統日！") %>',
+                dtpNeedDateValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDate","需用日期為必填！") %>',
+                dtpNeedDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDateError","需用日期需大於等於系統日！") %>',
                 txtRemarkValue: '<%= PageLangs.Get("eform021_validate_txtRemark","用途說明為必填！") %>',
                 DocTypeValue: '<%= PageLangs.Get("eform021_validate_DocType","因為核准主管層級有所不同，申請類型選擇「法人身份」時，請勿再選擇其他種類的申請類型！") %>',
             };

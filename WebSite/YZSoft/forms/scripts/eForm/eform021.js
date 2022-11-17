@@ -1,8 +1,10 @@
 ﻿function applyDoTransaction(data) {
     var frm021 = data['FormData']['FRM021'];
-    frm021['ProjNo'] = $('#uctApproveType_ddlProjNo select').val();
-    frm021['ProjName'] = $('#uctApproveType_ddlProjNo select :selected').text();
-    frm021['GroupForm'] = $('#hidGroupForm input').val();
+    if (frm021 != null) {
+        frm021['ProjNo'] = $('#uctApproveType_ddlProjNo select').val();
+        frm021['ProjName'] = $('#uctApproveType_ddlProjNo select :selected').text();
+        frm021['GroupForm'] = $('#hidGroupForm input').val();
+    }
 
     TOPCO.tempData = data;
 
@@ -77,9 +79,35 @@ function validation(data) {
             msg += (validateMsg['txtRemarkValue'] + '\n');
             result = false;
         }
-        if (frm021_d1[i]['NeedDate'] < today) {
+        if (frm021_d1[i]['NeedDate'] == '') {
             msg += (validateMsg['dtpNeedDateValue'] + '\n');
             result = false;
+        }
+        else {
+            if (frm021_d1[i]['NeedDate'] < today) {
+                msg += (validateMsg['dtpNeedDateErrorValue'] + '\n');
+                result = false;
+            }
+        }
+        if (frm021_d1[i]['LendDate'] == '') {
+            msg += (validateMsg['dtpLendDateValue'] + '\n');
+            result = false;
+        }
+        else {
+            if (frm021_d1[i]['LendDate'] < today) {
+                msg += (validateMsg['dtpLendDateErrorValue'] + '\n');
+                result = false;
+            }
+        }
+        if (frm021_d1[i]['RealReturnDate'] == '') {
+            msg += (validateMsg['dtpRealReturnDateValue'] + '\n');
+            result = false;
+        }
+        else {
+            if (frm021_d1[i]['RealReturnDate'] < today) {
+                msg += (validateMsg['dtpRealReturnDateErrorValue'] + '\n');
+                result = false;
+            }
         }
         var set = new Set();
         var result = frm021_d1.filter(item => !set.has(item.DocNo) ? set.add(item.DocNo) : false);
@@ -136,7 +164,8 @@ function showdelBtn() {
     //無專案簽核時的設定
     $('#tableD1 tr:eq(1) div button').addClass('d-none'); 
     //有專案簽核時的設定
-    $('#tableD1 tr:eq(2) div button').addClass('d-none'); 
+    if ($('#hidIsShowApproveType').val() == '')
+        $('#tableD1 tr:eq(2) div button').addClass('d-none'); 
 }
 
 function showReturnDate(val, docno, str, el) {
