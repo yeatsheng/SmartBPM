@@ -292,7 +292,7 @@
                         </div>
                     <div class="row TBborder">
                         <div class="col-12 Title bg-gray">
-                            <%=PageLangs.Get("EForm006_DescContent", "說明")%>：
+                            <%=PageLangs.Get("EForm112_caption", "說明")%>：
                         </div>
                         <div class="col-12 ContentB">
                             <aspxform:XTextBox ID="txtFromDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -311,7 +311,7 @@
                         <p class="ListText font-red" >
                             <span style="color:#831E16"><%=PageLangs.Get("EForm112_caption_31", "3、請於")%></span>
                             <span style="color:red"><%=PageLangs.Get("EForm112_caption_32", "下午四點")%></span>
-                            <span style="color:#831E16"><%=PageLangs.Get("EForm112_caption_32", "前填寫完畢後將公務車文件交與總收發人員。")%></span>
+                            <span style="color:#831E16"><%=PageLangs.Get("EForm112_caption_33", "前填寫完畢後將公務車文件交與總收發人員。")%></span>
                         </p>
                         <p class="ListText font-red" style="color:red">
                             <%=PageLangs.Get("EForm112_caption_4", "4、請於確定收到文件後按同意。")%>

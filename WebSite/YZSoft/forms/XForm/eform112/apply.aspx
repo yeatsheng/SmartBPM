@@ -46,8 +46,17 @@
         ddlToLocation.XDataBind = ddlToLocation.GetBPMBindingString(masterTable);
         atcFrom.XDataBindText = atcFrom.GetBPMBindingString(tableName: masterTable, colName: "FromName");
         atcFrom.XDataBindValue = atcFrom.GetBPMBindingString(tableName: masterTable, colName: "FromID");
+        atcFrom.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
+        atcFrom.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文")});
+        atcFrom.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
+        atcFrom.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+
         atcTo.XDataBindText = atcTo.GetBPMBindingString(tableName: masterTable, colName: "ToName");
         atcTo.XDataBindValue = atcTo.GetBPMBindingString(tableName: masterTable, colName: "ToID");
+        atcTo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
+        atcTo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文")});
+        atcTo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
+        atcTo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
         //11/11新增
         //hidMailSource.Express = string.Format("javascript('MailsourceSelectChange123',{0})", rblMailSource.XDataBind);
@@ -100,11 +109,6 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm112_MailType_{0}", listItem.Value), listItem.Text);
         }
-        //EForm112_MailType_01", "公務車文件"
-        //EForm112_MailType_02", "掛號"
-        //EForm112_MailType_03", "快遞"
-        //EForm112_MailType_04", "資產標籤"
-
     }
 
 </script>
@@ -162,7 +166,6 @@
                                     <asp:ListItem Value="3" id="rblMailType_3" name="MailTypeOptions" Text="快遞" ></asp:ListItem>
                                     <asp:ListItem Value="4" id="rblMailType_4" name="MailTypeOptions" Text="資產標籤" ></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-
                             </div>
                         </div>
                     </div>
@@ -208,7 +211,7 @@
                                 <div class="DownText">
                                     <cc1:AutoComplete ID="atcFrom" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee" 
                                     OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
-                                    <Columns>
+                                    <%--<Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px"
                                             Title="部門簡稱" />
                                         <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="100px"
@@ -217,7 +220,7 @@
                                             Title="工號" />
                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
                                             Title="中文姓名" />
-                                    </Columns>
+                                    </Columns>--%>
                                 </cc1:AutoComplete>
                                 </div>
                             </div>
@@ -230,7 +233,6 @@
                         </div>
                     </div>
             
-
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm112_receive", "收信人")%>：                           
@@ -239,7 +241,7 @@
                             <div class="col-9">
                                 <div class="DownText">
                                     <cc1:AutoComplete ID="atcTo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee" >
-                                    <Columns>
+                                    <%--<Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px"
                                             Title="部門簡稱" />
                                         <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="100px"
@@ -248,7 +250,7 @@
                                             Title="工號" />
                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
                                             Title="中文姓名" />
-                                    </Columns>
+                                    </Columns>--%>
                                 </cc1:AutoComplete>
                                 </div>
                             </div>
@@ -269,7 +271,7 @@
                         </div>
                     <div class="row TBborder">
                         <div class="col-12 Title bg-gray">
-                            <%=PageLangs.Get("EForm006_DescContent", "說明")%>：
+                            <%=PageLangs.Get("EForm112_caption", "說明")%>：
                         </div>
                         <div class="col-12 ContentB">
                             <aspxform:XTextBox ID="txtFromDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -288,7 +290,7 @@
                         <p class="ListText font-red" >
                             <span style="color:#831E16"><%=PageLangs.Get("EForm112_caption_31", "3、請於")%></span>
                             <span style="color:red"><%=PageLangs.Get("EForm112_caption_32", "下午四點")%></span>
-                            <span style="color:#831E16"><%=PageLangs.Get("EForm112_caption_32", "前填寫完畢後將公務車文件交與總收發人員。")%></span>
+                            <span style="color:#831E16"><%=PageLangs.Get("EForm112_caption_33", "前填寫完畢後將公務車文件交與總收發人員。")%></span>
                         </p>
                         <p class="ListText font-red" style="color:red">
                             <%=PageLangs.Get("EForm112_caption_4", "4、請於確定收到文件後按同意。")%>
@@ -326,7 +328,6 @@
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-
                 rblMailTypeValue: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm112_MailType", "郵件類別"))%>',
                 <%--rblMailTypeValue: '<%= PageLangs.Get("eform112_validate_rblMailType","請選擇郵件類別") %>',--%>
                 txtMailNumberValue: '<%= PageLangs.Get("eform112_validate_txtMailNumberValue","請填寫郵件號碼") %>',              
@@ -334,13 +335,11 @@
                 atcToIDValue: '<%= PageLangs.Get("eform112_validate_atcToID","請選擇收信人") %>',
                 ddlFromLocationValue: '<%= PageLangs.Get("eform112_validate_ddlFromLocation","請選擇寄信人所在地") %>',
                 ddlToLocationValue: '<%= PageLangs.Get("eform112_validate_ddlToLocation","請選擇收信人所在地") %>',
-
                 txtPiecesValue: '<%= PageLangs.Get("eform112_validate_txtPieces","件數未填") %>',
                 noFromLocation: '<%= PageLangs.Get("eform112_validate_noFromLocation","請選擇寄信人所在地") %>',
                 noToLocation: '<%= PageLangs.Get("eform112_validate_noToLocation","請選擇收信人所在地") %>',
-
-                checkrblMailSource: '<%= PageLangs.Get("eform112_validate_NOFromLocation","郵件來源為內部，只能選擇公務車文件") %>',
-                checkrblMailSource2: '<%= PageLangs.Get("eform112_validate_NOFromLocation","測試看看件數的數值") %>',
+                checkrblMailSource: '<%= PageLangs.Get("eform112_validate_checkrblMailSource","郵件來源為內部，只能選擇公務車文件") %>',
+                checkrblMailSource2: '<%= PageLangs.Get("eform112_NOFromLocation","件數請填數值") %>',
                
             };
         });
