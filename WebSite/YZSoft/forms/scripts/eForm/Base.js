@@ -259,6 +259,8 @@ TOPCO = {
         $actionButtons.find('select').removeAttr('disabled');
         $actionButtons.find('button').removeAttr('disabled');
         $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
+        $('div[id*="divRecedeBack"]').find('select').removeAttr('disabled');
+        $('div[id*="divRemind"]').find('input').removeAttr('disabled');
 
     },//鎖住表單上所有控件
     clearEmptyItem: function (data, tableName, mustHasValColNames) {

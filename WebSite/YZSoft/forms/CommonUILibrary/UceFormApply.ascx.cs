@@ -8,7 +8,6 @@ using System.Web.UI.WebControls;
 public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
 {
     private bool _hasApprove = true;
-    private bool _hasRemind = false;
     /// <summary>
     /// 是否顯示上呈按鈕
     /// </summary>
@@ -38,8 +37,8 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     /// </summary>
     public bool HasRemind
     {
-        get { return _hasRemind; }
-        set { _hasRemind = value; }
+        get { return divRemind.Visible; }
+        set { divRemind.Visible = value; }
     }
 
     protected void Page_Load(object sender, EventArgs e)
@@ -54,7 +53,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
                 imgSuffix = "_US";
                 break;
         }
-
+        
         Custom_Approve_XButton.ImageUrl = string.Format("../images/eform/form_icon_send{0}.gif", imgSuffix);
         Custom_Resend_XButton.ImageUrl = string.Format("../images/eform/form_icon_resend{0}.gif", imgSuffix);
         Custom_Agree_XButton.ImageUrl = string.Format("../images/eform/form_icon_agree{0}.gif", imgSuffix);
