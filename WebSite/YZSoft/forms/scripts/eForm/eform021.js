@@ -136,7 +136,7 @@ function validation(data) {
             result = false;
         }
     }
-
+    if (msg != '') alert(msg);
 
     return msg == '';
 }
