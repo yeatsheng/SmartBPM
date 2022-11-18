@@ -245,6 +245,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>

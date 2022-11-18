@@ -88,6 +88,11 @@
                 lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
             }
         }
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
     }
 
 </script>
@@ -195,6 +200,7 @@
                                     </div>
                                     <div id="divBStation" class="row TBborder" runat="server" visible="false"> 
                                         <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_LendDate", "借出日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
@@ -203,6 +209,7 @@
                                             <aspxform:XTextBox ID="hidLendDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                         <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_RealReturnDate", "歸還日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
@@ -231,6 +238,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
