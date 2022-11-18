@@ -45,6 +45,8 @@
         dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(d1Table);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
 
+        txtQty.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtQty.XDataBind);
+
         hidDocName.Express = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
         hidDocName.HiddenExpress = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
         hidDocType.Express = string.Format("javascript('DocTypeValueChange',{0})", ddlDocNo.XDataBind);

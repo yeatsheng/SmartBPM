@@ -63,17 +63,21 @@ function validation(data) {
         result = false;
     }
     for (var i = 0; i < frm021_d1.length; i++) {
+        var index = i + 1;
+        $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(2)').removeClass('border border-danger border-5');
+        $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(4)').removeClass('border border-danger border-5');
         if (frm021_d1[i]['DocNo'] == '') {
             msg += (validateMsg['ddlDocNoValue'] + '\n');
-            result = false;
+            $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(2)').addClass('border border-danger border-5');
+            if (msg != '') alert(msg);
+            return false;
         }
         if (frm021_d1[i]['Qty'] == '') {
             msg += (validateMsg['txtQtyValue'] + '\n');
             result = false;
-        }
-        if (isNaN(frm021_d1[i]['Qty']) == true) {
-            msg += (validateMsg['txtQtyIsNaNValue'] + '\n');
-            result = false;
+            $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(4)').addClass('border border-danger border-5');
+            if (msg != '') alert(msg);
+            return false;
         }
         if (frm021_d1[i]['Remark'] == '') {
             msg += (validateMsg['txtRemarkValue'] + '\n');
@@ -117,8 +121,6 @@ function validation(data) {
         }
     }
 
-
-    if (msg != '') alert(msg);
 
     return msg == '';
 }
@@ -193,6 +195,14 @@ function showQty(val, str, el) {
         $(el).parent().closest('.col-4').find('input').val('1'); 
         return true;
     }
+}
+//判斷是否為數字
+function IsNaN(val, str, el) {
+    if (isNaN(val) == true) {
+        alert(validateMsg['txtQtyIsNaNValue'] + '\n');
+        $(el).find('input').val('');
+    }
+    return false;
 }
 
 function DocNoValueChange(val, e, target) {
