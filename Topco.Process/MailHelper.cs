@@ -34,11 +34,7 @@ namespace Topco.Process
                     var sql = "select Lang from TOPCO_SYS.dbo.APP_LANG_COCODE where CoCode = @CoCode";
                     var sqlParams = new { CoCode = cocode };
                     var result = Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
-                    if (string.IsNullOrEmpty(result))
-                    {
-                        _logSrv.Log(LogLevel.Information, "查無此公司別語系:" + cocode);
-                        return lang;
-                    }
+                    if (string.IsNullOrEmpty(result)) _logSrv.Log(LogLevel.Information, "查無此公司別語系:" + cocode);
 
                     lang = result;
                 }

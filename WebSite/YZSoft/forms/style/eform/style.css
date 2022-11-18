@@ -294,6 +294,13 @@ body {
     margin-left: calc(0 * var(--bs-gutter-x));
 }
 
+.bpm-form .TBLastborder{
+    border-left:1px solid #b6b6b6;
+    border-right:1px solid #b6b6b6;
+    margin-right: calc(0 * var(--bs-gutter-x));
+    margin-left: calc(0 * var(--bs-gutter-x));
+}
+
 .bpm-form .row-form-control {
     border: 0px solid #b6b6b6;
     padding-right: var(--bs-gutter-x, 0rem);
@@ -1670,5 +1677,4 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
     margin-top: 2px!important; 
 }
 .Tb-middle{vertical-align: middle;}
-
-
+.yz-xform-field-repeater-cnt td, .yz-xform-field-radiobuttonlist-cnt td{border:0 !important;}
