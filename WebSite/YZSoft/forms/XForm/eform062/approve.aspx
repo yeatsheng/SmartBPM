@@ -23,7 +23,7 @@
         List<string> formlist = new List<string>();
         foreach(var item in formInfos)
         {
-            formlist.Add("<a target='_blank' href=" + item.URL + ">" + item.FormName + "(" + item.Forminstid + ")" + "</a>");
+            formlist.Add("<a target='_blank' href=.." + item.URL + ">" + item.FormName + "(" + item.Forminstid + ")" + "</a>");
         }
         lblAttachList.Text = string.Join("<br />", formlist);
 
