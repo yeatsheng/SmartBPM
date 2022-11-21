@@ -1678,3 +1678,14 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
 }
 .Tb-middle{vertical-align: middle;}
 .yz-xform-field-repeater-cnt td, .yz-xform-field-radiobuttonlist-cnt td{border:0 !important;}
+
+.Tb-middle {
+    vertical-align: middle;
+}
+
+.no-select {
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
