@@ -31,7 +31,7 @@ dev publish:
     - IISReset /START
     - echo "==================================== process deploy ===================================="  
     - Remove-Item -Path "Server\\Process" -Recurse -Force
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
+    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force   
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
   
 uat publish:
@@ -56,7 +56,7 @@ uat publish:
     - IISReset /START
     - echo "==================================== process deploy ===================================="  
     - Remove-Item -Path "Server\\Process" -Recurse -Force
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force      
+    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force      
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
 
 
