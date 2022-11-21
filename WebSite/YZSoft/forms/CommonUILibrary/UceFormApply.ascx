@@ -36,14 +36,13 @@
             var $hidFinishRemiderJson = $('div[id*="hidFinishRemiderJson"] input');
             if ($hidFinishRemiderJson.length > 0 && $hidFinishRemiderJson.val() != '') {
                 try {
-                    var data = data = TOPCO.jsonStringToObj(reminderJson);
-                    var matchData = data.filter(function (x) { return handlerData.stepName == x.stepName && handlerData.userId == x.userId });
-                    if (matchData > 0) $('#chkReminds').attr('checked', true);
+                    var data = data = TOPCO.jsonStringToObj($hidFinishRemiderJson.val());
+                    var matchData = data.filter(function (x) { return agent.StepName == x.stepName && YZSoft.LoginUser.Account == x.userId });
+                    if (matchData.length > 0) $('#chkReminds').attr('checked', true);
                 } catch (e) {
 
                 }
             }
-            debugger;
         },
         afterSave: function (actioName, result) {
 
@@ -186,6 +185,7 @@
             var data = [];
             data.push(handlerData);
             agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson = JSON.stringify(data);
+            $hidFinishRemiderJson.val(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson);
             return;
         }
 
@@ -195,11 +195,13 @@
 
             if (!isCheck) {
                 agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson = data.length != 0 ? JSON.stringify(data) : '';
+                $hidFinishRemiderJson.val(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson);
                 return;
             }
 
             data.push(handlerData);
             agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson = JSON.stringify(data);
+            $hidFinishRemiderJson.val(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson);
             return;
 
         } catch (e) {
