@@ -3,10 +3,13 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Web;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 
 /// <summary>
 /// FRM021Service 的摘要描述
@@ -26,10 +29,10 @@ public class FRM021Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationP(Form021Data formData)
+    public string GetAllUsersInStationP(Form021Data formData, UserInfoModel loginUser)
     {
         var nextUser = "";
-        List<string> projempnolist = GetProjectData(formData).Split(';').ToList(); //專案簽核人員資料
+        List<string> projempnolist = GetProjectData(formData,loginUser).Split(';').ToList(); //專案簽核人員資料
         List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
         var projlist = projempnolist.Except(stationASigners); //撈取專案人員不存在階層主管的人員，專案人員存在階層主管的，這邊不管，反正階層主管那邊會撈到
         var projempno = string.Join(";", projlist);
@@ -86,28 +89,34 @@ public class FRM021Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    private string GetProjectData(Form021Data formData)
+    private string GetProjectData(Form021Data formData, UserInfoModel loginUser)
     {
-        DataTable dt ;
+        var empnos = "";
         List<string> list = new List<string>();
-        var sql = string.Format(@"select resaq.resaq003 as empno, resaq.resaq005, resaq.c_resaq001 as admlevel  
-                                      from resaq
-                                      inner join resak on resak.resak001 = resaq.resaq003
-                                      where resaq001 = @ProjNo
-	                                  and (resak.resak898 is null or resak.resak898 = '') 
-	                                  and c_resaq003 is null and resaq.c_resaq001 in ('A', 'B')
-                                      order by resaq005");
-        var sqlParams = new { ProjNo= formData.FRM021.ProjNo};
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
-        {           
-            dt = ee.ExecuteDataTable(sql,sqlParams);
-        }
-        foreach (DataRow row in dt.Rows)
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjEmpNo");
+        object postdata = new { ProjNo = formData.FRM021.ProjNo };
+        if (_commonSrv.PostAPI(formData.APP_EFORM_COMMON.ApplyEmpNo, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
         {
-            if (!string.IsNullOrEmpty(row["empno"].ToString()))
-                list.Add(row["empno"].ToString());
+            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+            jsonTextReader.SupportMultipleContent = true;
+            if (jsonTextReader.Read())
+            {
+                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                if (data["ResponseData"] != null)
+                {
+                    var responsedata = data["ResponseData"].ToString();
+                    var ProjEmpNoData = JsonConvert.DeserializeObject<ProjEmpNoObj[]>(responsedata);
+                    foreach (var item in ProjEmpNoData)
+                    {
+                        list.Add(item.EmpNo);
+                    }
+                    empnos = string.Join(";", list);
+                }
+            }
         }
-        var empnos = string.Join(";", list);
         return empnos;
     }
     /// <summary>
@@ -299,4 +308,9 @@ public class FRM021Service
         return result;
     }
     #endregion
+}
+
+class ProjEmpNoObj
+{
+    public string EmpNo { get; set; }
 }
