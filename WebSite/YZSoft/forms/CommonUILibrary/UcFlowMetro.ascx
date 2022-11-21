@@ -1,6 +1,7 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UcFlowMetro.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UcFlowMetro" %>
 
-<div class="dottedline">
+<div class="dottedline"></div>
+<%--<div class="dottedline">
     <span>……………………………………………………………………………………………</span>
 </div>
 <h2 id="h2Status" class="CenterTitle " runat="server">
@@ -10,7 +11,7 @@
 <div class="custom-container">
     <ul class="steps-bar" id="ulFlow" runat="server">
     </ul>
-</div>
+</div>--%>
 
 <script>
     function handleBatchHistory() {
@@ -30,8 +31,8 @@
 
             if ($('table.SignTraceDefault tr.DataRow').length <= 1) {
                 $('#divSignHistory').remove();
-                $('#<%= h2Status.ClientID %>').remove();
-                $('#<%= ulFlow.ClientID %>').remove();
+               <%-- $('#<%= h2Status.ClientID %>').remove();
+                $('#<%= ulFlow.ClientID %>').remove();--%>
                 return;
             }
         }
@@ -41,14 +42,14 @@
         handleBatchHistory();
 
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
-        var $lblStats = $('#<%= lblStats.ClientID %>');
-        var $ulFlow = $('#<%= ulFlow.ClientID %>');
+       <%-- var $lblStats = $('#<%= lblStats.ClientID %>');
+        var $ulFlow = $('#<%= ulFlow.ClientID %>');--%>
 
-        if ($trHistory.length === 0) {
+        <%--if ($trHistory.length === 0) {
             $lblStats.html('<%=PageLangs.Get("EForm_ApplyStatus", "目前狀態：發起")%>');
-            $('#<%= h2Status.ClientID %>').addClass('font-black');
+          $('#<%= h2Status.ClientID %>').addClass('font-black');
             $ulFlow.remove();
-        }
+        }--%>
 
         if ($trHistory.length > 0) {
 
@@ -58,7 +59,7 @@
             var instSignName = '<%=PageLangs.Get("instSignName", "加簽中")%>';
             var length = $trHistory.length;
 
-            $('#<%= h2Status.ClientID %>').addClass('font-red');
+           <%--$('#<%= h2Status.ClientID %>').addClass('font-red');--%>
 
             for (var i = 0; i < $trHistory.length; i++) {
                 var $signCell = $($trHistory[i]).find('td.SignCell');
@@ -129,14 +130,14 @@
                 var contentHtml = isLast && isRunning ? '<div class="S_here"></div>' : '<div><i class="fa fa-check"></i></div>';
                 var user = appendUsers[i];
                 var agnetHtml = '';
-
+                    
                 if (user.indexOf('(') >= 0) {
                     var splitIndex = user.indexOf('(');
                     agnetHtml = '<div class="proxy">' + user.substring(splitIndex) + '</div>';
                     user = user.substring(0, splitIndex);
                 }
 
-                $ulFlow.append('<li class="' + className + '" step-name="' + user + '">' + contentHtml + agnetHtml + '</li>');
+                /*$ulFlow.append('<li class="' + className + '" step-name="' + user + '">' + contentHtml + agnetHtml + '</li>');*/
             }
 
             if ($trHistory.length > 0 && $($trHistory[$trHistory.length - 1]).hasClass('TaskState_Approved')) {

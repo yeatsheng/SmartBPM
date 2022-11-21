@@ -31,7 +31,6 @@ function applyDoTransaction(data) {
                 //將要寫入的資料補充進去
                 TOPCO.setFormValue('FRM006', 'DestinationUserA', data.DestinationUserA);
                 TOPCO.setFormValue('FRM006', 'DestinationUserB', data.DestinationUserB);
-                setValue();
             } catch (e) {
                 return false;
             }
@@ -66,9 +65,3 @@ function validation(data) {
 
     return msg == '';
 }
-function setValue() {
-    TOPCO.setFormValue('FRM006', 'Topic', $('#txtTopic input').val());
-    TOPCO.setFormValue('FRM006', 'DescContent', $('#txtDescContent textarea').val());
-}
-
-
