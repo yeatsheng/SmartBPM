@@ -67,6 +67,7 @@ namespace Topco.Process
             var taskId = context.Step.TaskID;
             try
             {
+                var agree = LangManager.Get("BPM", "Mail", lang, "EForm_Action_AGREE", "同意");
                 var send = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_Send", "送件");
                 var reportTo = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_ReportTo", "上呈");
                 var understand = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_Understand", "瞭解");
@@ -76,7 +77,7 @@ namespace Topco.Process
                 using (var ee = new DbAPService().CreateExecutionEngine(DAL.Services.DB.ConnStringEnum.BPMDBConnString))
                 {
                     var sql = @"
-                        select o.DisplayName as 'OwnerName',a.DisplayName as 'AgentName',c.DisplayName as 'ConsignOwnerName',step.SelAction,CONVERT(varchar,step.FinishAt,121) as 'XDateTime',step.Comments
+                        select o.DisplayName as 'OwnerName',a.DisplayName as 'AgentName',c.DisplayName as 'ConsignOwnerName',step.SelAction,CONVERT(varchar,step.FinishAt,121) as 'XDateTime',step.Comments,step.Comments,step.NodeName
                         from BPMDB.dbo.BPMInstProcSteps step
                         left join BPMDB.dbo.BPMSysUsers o on o.Account = step.OwnerAccount
                         left join BPMDB.dbo.BPMSysUsers a on a.Account = step.AgentAccount
@@ -96,8 +97,10 @@ namespace Topco.Process
                     {
                         if (string.IsNullOrEmpty(step.SelAction)) continue;
 
-                        var action = step.SelAction.Replace("送件", send).Replace("上呈", reportTo).Replace("瞭解", understand).Replace("sysRecedeRestart", reject);
+                        var action = step.SelAction.Replace("送件", agree).Replace("上呈", reportTo).Replace("瞭解", understand).Replace("sysRecedeRestart", reject).Replace("sysRecedeBack", reject);
                         var name = step.OwnerName;
+
+                        if (step.NodeName == "開始") action = send;
 
                         if (!string.IsNullOrEmpty(step.ConsignOwnerName)) name = string.Format("{0}({1}:{2})", step.ConsignOwnerName, appendSigns, step.OwnerName);
                         if (string.IsNullOrEmpty(step.ConsignOwnerName) && !string.IsNullOrEmpty(step.AgentName)) name = string.Format("{0}({1}:{2})", step.AgentName, agent, step.OwnerName);
@@ -156,5 +159,6 @@ namespace Topco.Process
         public string SelAction { get; set; }
         public string XDateTime { get; set; }
         public string Comments { get; set; }
+        public string NodeName { get; set; }
     }
 }
