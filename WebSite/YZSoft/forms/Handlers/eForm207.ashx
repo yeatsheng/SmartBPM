@@ -82,7 +82,7 @@ public class eForm207 : YZServiceHandler
                 Year = detail.Year_D,
                 Month = detail.Month_D,
                 RevEsti = detail.RevEsti,
-                GrossEsti = detail.RevEsti,
+                GrossEsti = detail.GrossEsti,
                 XUser = header.LeaderNo,
                 XUserName = header.LeaderName
             };
