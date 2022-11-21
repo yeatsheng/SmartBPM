@@ -8,7 +8,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=0.5">
 
-    <link href="style/eForm/bootstrap.min.css" rel="stylesheet">
     <script src="scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="scripts/jquery-3.5.1.min.js"></script>
     <!--icon font-awesome-->
@@ -16,69 +15,98 @@
     <link href="style/eForm/fontawesome/all.min.css" rel="stylesheet" />
     <style>
         body {
-            vertical-align: middle;
+            margin: 0;
             background: #fdfdfd;
+            font-family: Microsoft JhengHei;
         }
 
-        .container img {
-            width: 100%;
+        .container {
+            margin: 0 17%;
         }
 
-        .title_quare {
-            margin: 5vh 0;
-        }
-
-            .title_quare h1 {
-                color: #a6b726;
-                font-weight: bold;
+            .container img {
+                width: 100%;
             }
-
-            .title_quare p {
-                font-size: 22px;
-                color: #444;
-                font-weight: bold;
-            }
-
-            .title_quare span {
-                font-size: 15px;
-                color: #666;
-            }
-
-        .title {
-            padding-top: 15vh;
-        }
-
-        @media (max-width: 991px) {
-            .title {
-                padding-top: 3vh;
-            }
-        }
 
         .header_quare {
             background: #eee;
             text-align: right;
         }
 
-        .box {
-            border: 1px solid #ddd;
-            background: #eee;
-            padding: 15px 20px;
+        .title_quare {
+            float: left;
+            margin-top: 5%;
+            width: 100%;
         }
 
-            .box:hover {
+            .title_quare .img {
+                width: 40%;
+                float: left;
+            }
+
+            .title_quare .title {
+                padding-top: 5%;
+                float: left;
+                width: 60%;
+            }
+
+            .title_quare h1 {
+                color: #a6b726;
+                font-weight: bold;
+                margin-bottom: 0;
+                font-size: 40px;
+            }
+
+            .title_quare p {
+                font-size: 24px;
+                color: #444;
+                font-weight: bold;
+                margin: 5px 0 20px;
+            }
+
+            .title_quare span {
+                font-size: 18px;
+                color: #666;
+            }
+
+        .row {
+            float: left;
+            width: 100%;
+        }
+
+            .row .box {
+                width: 25%;
+                border: 1px solid #ddd;
+                background: #eee;
+                padding: 1% 3%;
+                float: left;
+                margin-right: 1%;
+            }
+
+                .row .box .b_left {
+                    width: 15%;
+                    float: left;
+                }
+
+                .row .box .b_right {
+                    float: left;
+                    margin-left: 15px;
+                }
+
+            .row a .box:hover {
                 border: 1px solid #a6b726;
                 background: #faffef;
             }
 
-            .box a {
+            .row a .box {
                 text-decoration: none;
             }
 
-                .box a h4 {
-                    margin-bottom: 0;
+                .row a .box .b_right h4 {
+                    margin: 0;
                 }
 
-                .box a span {
+                .row a .box .b_right span {
                     color: #666;
                 }
     </style>
@@ -91,68 +119,52 @@
     </div>
     <div class="container">
         <div class="title_quare">
-            <div class="row">
-                <div class="col-md-6 col-sm-12">
-                    <img src="images/eForm/11132.png" />
-                </div>
-                <div class="col-md-6 col-sm-12 title">
-                    <h1><%= PageLangs.Get("UnsupportedBrowser","瀏覽器已不受支援") %></h1>
-                    <p><%= PageLangs.Get("UnsupportedMemo","為了您的安全，請改使用其他瀏覽器，謝謝") %></p>
-                </div>
+            <div class="img">
+                <img src="images/eForm/11132.png" />
+            </div>
+            <div class="title">
+                <h1><%= PageLangs.Get("UnsupportedBrowser","瀏覽器已不受支援") %></h1>
+                <p><%= PageLangs.Get("UnsupportedMemo","為了您的安全，請改使用其他瀏覽器，謝謝") %></p>
             </div>
         </div>
         <div class="row">
-            <div class="col-12">
-                <h5><%= PageLangs.Get("GetLatestBroswer","取得最新版本的瀏覽器") %></h5>
-            </div>
-            <div class="col-lg-3 col-md-4 col-sm-12">
+            <h3><%= PageLangs.Get("GetLatestBroswer","取得最新版本的瀏覽器") %></h3>
+            <a href="https://www.microsoft.com/zh-tw/windows/microsoft-edge" target="_blank">
                 <div class="box">
-                    <a href="https://www.microsoft.com/zh-tw/windows/microsoft-edge" target="_blank">
-                        <div class="row">
-                            <div class="col-md-3 col-sm-2 col-2">
-                                <img src="images/eForm/Edge.png">
-                            </div>
-                            <div class="col-md-9 col-sm-10 col-10">
-                                <h4>Edge</h4>
-                                <span>Microsoft</span>
-                            </div>
-                        </div>
-                    </a>
+                    <div class="b_left">
+                        <img src="images/eForm/Edge.png">
+                    </div>
+                    <div class="b_right">
+                        <h4>Edge</h4>
+                        <span>Microsoft</span>
+                    </div>
                 </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-sm-12">
+            </a>
+            <a href="https://www.google.com.tw/chrome/" target="_blank">
                 <div class="box">
-                    <a href="https://www.google.com.tw/chrome/" target="_blank">
-                        <div class="row">
-                            <div class="col-md-3 col-sm-2 col-2">
-                                <img src="./images/eForm/Chrome.png">
-                            </div>
-                            <div class="col-md-9 col-sm-10 col-10">
-                                <h4>Chrome</h4>
-                                <span>Google</span>
-                            </div>
-                        </div>
-                    </a>
+                    <div class="b_left">
+                        <img src="./images/eForm/Chrome.png">
+                    </div>
+                    <div class="b_right">
+                        <h4>Chrome</h4>
+                        <span>Google</span>
+                    </div>
                 </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-sm-12">
+            </a>
+            <a href="https://www.mozilla.org/zh-TW/firefox/" target="_blank">
                 <div class="box">
-                    <a href="https://www.mozilla.org/zh-TW/firefox/" target="_blank">
-                        <div class="row">
-                            <div class="col-md-3 col-sm-2 col-2">
-                                <img src="images/eForm/firefox.png">
-                            </div>
-                            <div class="col-md-9 col-sm-10 col-10">
-                                <h4>FireFox</h4>
-                                <span>Mozilla</span>
-                            </div>
-                        </div>
-                    </a>
+                    <div class="b_left">
+                        <img src="images/eForm/firefox.png">
+                    </div>
+                    <div class="b_right">
+                        <h4>FireFox</h4>
+                        <span>Mozilla</span>
+                    </div>
                 </div>
-            </div>
+            </a>
         </div>
     </div>
-<script>
+    <script>
         $(window).resize(function () {
             var win = $(this).width();
             if (win < 768) { //宽度小于1493时，按1493和窗口实际宽度计算等比
@@ -161,7 +173,7 @@
                 $("body").css("zoom", "normal");
             }
         }).trigger('resize');
-</script>
+    </script>
 </body>
 </html>
 
