@@ -1,4 +1,5 @@
 ﻿using BPM.Client;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -26,7 +27,7 @@ public class FRM062Service
         _commonSrv = new CommonService();
         _bpmClientSrv = new BPMClientService();
     }
-    public IEnumerable<FormInfoModel> GetForm(string taskid)
+    public string GetForm(string taskid)
     {
         var model = new List<FormInfoModel>().AsEnumerable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -45,7 +46,8 @@ public class FRM062Service
         using (var conn = _bpmClientSrv.GetConnection())
         {
             var result = _commonSrv.GetFormInfo(conn, model);
-            return result;
+            var strJson = JsonConvert.SerializeObject(result);
+            return strJson;
         }
     }
 }
