@@ -66,17 +66,20 @@
         {
             uceFormApply.HasReportTo = true;
         }
-        if (!string.IsNullOrEmpty(formData.FRM021.ApproveType) && formData.FRM021.ApproveType.Equals("false") && !formData.FRM021.DocNo.Equals("28") && GetBPstation().Equals("B"))
-        {
-            divBStation.Visible = true;
-            dtpLendDate.Visible = true;
-            dtpRealReturnDate.Visible = true;
-            dtpLendDate.XDataBind = dtpLendDate.GetBPMBindingString(d1Table);
-            dtpRealReturnDate.XDataBind = dtpRealReturnDate.GetBPMBindingString(d1Table);
-        }
+
         var ListD1 = formData.FRM021_D1;
         foreach(var item in ListD1)
         {
+            if (!string.IsNullOrEmpty(item.DocClass) && item.DocClass.Equals("0") && !item.DocNo.Equals("28") && GetBPstation().Equals("B"))
+            {
+                divBStation.Visible = true;
+                dtpLendDate.Visible = true;
+                dtpRealReturnDate.Visible = true;
+                lblLendDateStar.Visible = true;
+                lblRealReturnDateStar.Visible = true;
+                dtpLendDate.XDataBind = dtpLendDate.GetBPMBindingString(d1Table);
+                dtpRealReturnDate.XDataBind = dtpRealReturnDate.GetBPMBindingString(d1Table);
+            }
             if (!string.IsNullOrEmpty(item.LendDate.ToString()) && !string.IsNullOrEmpty(item.RealReturnDate.ToString()))
             {
                 divBStation.Visible = true;
@@ -200,7 +203,7 @@
                                     </div>
                                     <div id="divBStation" class="row TBborder" runat="server" visible="false"> 
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
+                                            <aspxform:XLabel ID="lblLendDateStar" CssClass="font-red" runat="server" Text="*" Visible="false"></aspxform:XLabel>
                                             <%=PageLangs.Get("EForm021_LendDate", "借出日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
@@ -209,7 +212,7 @@
                                             <aspxform:XTextBox ID="hidLendDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
+                                            <aspxform:XLabel ID="lblRealReturnDateStar" CssClass="font-red" runat="server" Text="*" Visible="false"></aspxform:XLabel>
                                             <%=PageLangs.Get("EForm021_RealReturnDate", "歸還日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
