@@ -23,6 +23,7 @@
         var _procSrv = new ProcessService();
         var formData = GetFormData<Form021Data>();
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
+        lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
 
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
@@ -186,7 +187,7 @@
                                             <aspxform:XTextBox ID="hidNeedDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                         <div class="col-2 Title">
-                                            <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Text="預計歸還日期" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XLabel ID="lblReturnDate" runat="server" Visible="false"></aspxform:XLabel>
