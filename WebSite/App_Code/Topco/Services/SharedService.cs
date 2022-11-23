@@ -118,12 +118,163 @@ public class SharedService
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
                 return ee.Execute(sql, sqlParams) > 0;
-            }            
+            }
         }
         catch (Exception ex)
         {
             _logSrv.Log(LogLevel.Information, ex);
         }
         return false;
+    }
+    /// <summary>
+    /// 表單是否需要做功能檢核
+    /// </summary>
+    /// <param name="ee">BPM資料庫連線</param>
+    /// <param name="queryModel"></param>
+    /// <returns></returns>
+    public bool HasCheckFormPermission(IExecutionEngine ee, PermissionQueryModel queryModel)
+    {
+        var result = false;
+        var sql = @"
+            WITH t AS (
+	            SELECT CoCode,eFormID,CheckCopy,CheckPrint,CheckReadFiles 
+	            FROM TOPCO_EFORM.dbo.APP_EFORMSNID 
+	            WHERE CoCode=@CoCode and eFormID=@FormID
+            )
+            SELECT 1 FROM t WHERE ISNULL(t.CheckCopy,'') = 'Y'
+            UNION
+            SELECT 1 FROM t WHERE ISNULL(t.CheckPrint,'') = 'Y'
+            UNION
+            SELECT 1 FROM t WHERE ISNULL(t.CheckReadFiles,'') = 'Y'
+        ";
+        var sqlParams = new
+        {
+            CoCode = queryModel.CoCode,
+            FormID = queryModel.Formid
+        };
+
+        try
+        {
+            return Convert.ToInt16(Convert.ToString(ee.ExecuteScalar(sql, sqlParams))) > 0;
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("CoCode:{0} FormID:{1}", queryModel.CoCode, queryModel.Formid));
+        }
+        return result;
+    }
+    /// <summary>
+    /// 取得表單權限表
+    /// </summary>
+    /// <param name="ee"></param>
+    /// <param name="queryModel"></param>
+    /// <returns></returns>
+    public PermissionModel GetFormPermission(IExecutionEngine ee, PermissionQueryModel queryModel)
+    {
+        var sql = @"
+        with t as (
+	        SELECT *
+	        FROM TOPCO_EFORM.dbo.APP_EFORM_PERMS 
+	        WHERE Cocode=@Cocode and eFormID=@eFormID AND GETDATE() BETWEEN StartDateTime AND StopDateTime
+        ),
+        d as (
+	        SELECT * FROM t WHERE CoCode = @Cocode AND Deptno = @Deptno AND ISNULL(Empno, '') = ''  AND ISNULL(eFormCoCode, '') = '' AND  ISNULL(eFormInstID, '') = '' 
+        ),
+        e as (
+	        SELECT * FROM t WHERE CoCode = @Cocode AND Empno = @Empno AND ISNULL(eFormCoCode, '') = '' AND  ISNULL(eFormInstID, '') = '' 
+        ),
+        f as (
+	        SELECT * FROM t WHERE CoCode = @Cocode AND Empno = @Empno AND ISNULL(eFormCoCode, '') = @eFormCoCode AND  ISNULL(eFormInstID, '') = @eFormInstID 
+        )
+        SELECT AllowCopy,AllowPrint,AllowReadFiles FROM d
+        UNION
+        SELECT AllowCopy,AllowPrint,AllowReadFiles FROM e
+        UNION
+        SELECT AllowCopy,AllowPrint,AllowReadFiles FROM f
+        ";
+        var sqlParams = new
+        {
+            Cocode = queryModel.CoCode,
+            eFormID = queryModel.Formid,
+            Deptno = queryModel.Detpno,
+            Empno = queryModel.Empno,
+            eFormCoCode = queryModel.AssignFormCoCode,
+            eFormInstID = queryModel.AssignFormInstID
+        };
+
+        try
+        {
+            var permissions = ee.Query<PermissionModel>(sql, sqlParams);
+
+            if (!permissions.Any()) return new PermissionModel();
+
+            return new PermissionModel
+            {
+                AllowPrint = permissions.Any(x => !string.IsNullOrEmpty(x.AllowPrint) && x.AllowPrint == "Y") ? "Y" : "N",
+                AllowCopy = permissions.Any(x => !string.IsNullOrEmpty(x.AllowCopy) && x.AllowCopy == "Y") ? "Y" : "N",
+                AllowReadFiles = permissions.Any(x => !string.IsNullOrEmpty(x.AllowReadFiles) && x.AllowReadFiles == "Y") ? "Y" : "N"
+            };
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("CoCode:{0} FormID:{1} Detpno:{2} Empno:{3} eFormCoCode:{4} eFormInstID:{5}",
+                queryModel.CoCode, queryModel.Formid, queryModel.Detpno, queryModel.Empno, queryModel.AssignFormCoCode, queryModel.AssignFormInstID));
+        }
+        return new PermissionModel();
+    }
+    /// <summary>
+    /// 取得共用設定檔資料
+    /// </summary>
+    /// <param name="ee">K2 MSSQL資料庫連線</param>
+    /// <param name="keyCode"></param>
+    /// <param name="isFuzzy">是否模糊比對</param>
+    /// <returns></returns>
+    public IEnumerable<CommonSettingModel> GetCommonSettings(IExecutionEngine ee, string keyCode, bool isFuzzy = false)
+    {
+        var sql = "select * from TOPCO_SYS.dbo.APP_CommonSetting where 1=1 ";
+        var qSql = "and KeyCode = @KeyCode ";
+        var sqlParams = new
+        {
+            KeyCode = keyCode
+        };
+
+        if (isFuzzy) qSql = "and CHARINDEX(@KeyCode,KeyCode) > 0";
+
+        sql += qSql;
+
+        return ee.Query<CommonSettingModel>(sql, sqlParams);
+    }
+    /// <summary>
+    /// 是否主要職務為稽核人員
+    /// </summary>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    public bool IsAudit(string empno)
+    {
+        var sql = @"
+            with t1 as (
+              select cocode,empno from groupmember where empno = :empno
+              union all
+              select N'A' as cocode, N''||:empno as empno from dual
+            ),
+            t2 as (
+              select * from t1 where rownum  = 1
+            )
+            select count(*)
+            from t2 m
+            inner join dcd003$master m3 on m3.cocode = m.cocode and m3.empno = m.empno
+            where m.empno = :empno and m3.deptno = '00020'
+        ";
+        var sqlParams = new
+        {
+            empno = empno
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
+            var count = -1;
+
+            return int.TryParse(result, out count) && count > 0;
+        }
     }
 }
