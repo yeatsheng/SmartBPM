@@ -15,7 +15,7 @@
     TOPCO.showLoading();
     $.ajax({
         type: 'Post',
-        url: '../../Handlers/eForm021.ashx?method=DoTransaction',
+        url: '../../Handlers/eForm021.ashx' + window.location.search + '&method=DoTransaction',
         async: false,
         data: JSON.stringify(data['FormData']),
         success: function (result) {
@@ -24,15 +24,17 @@
                 var data = JSON.parse(result);
 
                 //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM021', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
-                TOPCO.setFormValue('FRM021', 'ProjName', $('#uctApproveType_ddlProjNo select :selected').text());
-                TOPCO.setFormValue('FRM021', 'GroupForm', $('#hidGroupForm input').val());
-                TOPCO.setFormValue('FRM021', 'IsShowDocClass', $('#hidIsShowDocClass input').val());
-                TOPCO.setFormValue('FRM021', 'DocClassOptions', $('#hidDocClassOptions input').val());
-                TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
-                TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
-                TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
-                TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
+                if (data.BpStation == "") {
+                    TOPCO.setFormValue('FRM021', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
+                    TOPCO.setFormValue('FRM021', 'ProjName', $('#uctApproveType_ddlProjNo select :selected').text());
+                    TOPCO.setFormValue('FRM021', 'GroupForm', $('#hidGroupForm input').val());
+                    TOPCO.setFormValue('FRM021', 'IsShowDocClass', $('#hidIsShowDocClass input').val());
+                    TOPCO.setFormValue('FRM021', 'DocClassOptions', $('#hidDocClassOptions input').val());
+                    TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
+                    TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
+                    TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
+                    TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
+                }
             } catch (e) {
                 return false;
             }
