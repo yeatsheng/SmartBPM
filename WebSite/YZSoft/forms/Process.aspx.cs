@@ -78,9 +78,14 @@ public partial class Forms_Process : System.Web.UI.Page
 
         this._litJS.Text = String.Format(js, rv.ToString());
 
-        #region 與EIP語系一致
+        #region 額外擴充
         var tamSrv = new Topco.Utility.Service.Authentication.TAMService(Context);
-        new BPMService().SetLangPersistent(tamSrv.LoginUser.Language);
+        new BPMService().SetLangPersistent(tamSrv.LoginUser.Language);//與EIP語系一致
+
+        if (tamSrv.GetClientBroswer().ToUpper().Contains("IE"))
+        {
+            Response.Redirect("Unsupported.aspx");
+        }
         #endregion
     }
 }
