@@ -8,6 +8,8 @@ using System.Web.UI.WebControls;
 public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
 {
     private bool _hasApprove = true;
+    private bool _hasPrint = true;
+    private bool _isManualPrint = false;
     /// <summary>
     /// 是否顯示上呈按鈕
     /// </summary>
@@ -19,14 +21,18 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     /// <summary>
     /// 是否顯示列印按鈕
     /// </summary>
-    public bool HasPrint { get; set; }
+    public bool HasPrint
+    {
+        get { return _hasPrint; }
+        set { _hasPrint = value; }
+    }
     /// <summary>
     /// 是否顯示送件按鈕
     /// </summary>
     public bool HasApprove
     {
         get { return _hasApprove; }
-        set { _hasApprove = value; }
+        set { _hasApprove = value; _isManualPrint = true; }
     }
     /// <summary>
     /// 是否顯示暫存按鈕
@@ -53,7 +59,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
                 imgSuffix = "_US";
                 break;
         }
-        
+
         Custom_Approve_XButton.ImageUrl = string.Format("../images/eform/form_icon_send{0}.gif", imgSuffix);
         Custom_Resend_XButton.ImageUrl = string.Format("../images/eform/form_icon_resend{0}.gif", imgSuffix);
         Custom_Agree_XButton.ImageUrl = string.Format("../images/eform/form_icon_agree{0}.gif", imgSuffix);
@@ -61,12 +67,28 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         Custom_ReportTo_XButton.ImageUrl = string.Format("../images/eform/form_icon_mboupto{0}.gif", imgSuffix);
         Custom_RecedeBack_XButton.ImageUrl = string.Format("../images/eform/form_icon_reject{0}.gif", imgSuffix);
         Custom_PostSaveDraft_XButton.ImageUrl = string.Format("../images/eform/form_icon_temp{0}.gif", imgSuffix);
-        ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back{0}.gif", imgSuffix); ;
+        ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back{0}.gif", imgSuffix);
 
         if (HasReportTo) Custom_ReportTo_XButton.CssClass = Custom_ReportTo_XButton.CssClass.Replace("d-none", "");
         if (HasUnderstand) Custom_Understand_XButton.CssClass = Custom_Understand_XButton.CssClass.Replace("d-none", "");
         if (!HasApprove) Custom_Agree_XButton.Style.Add("display", "none");
-        if (HasPrint) btnPrint.Attributes["class"] = btnPrint.Attributes["class"].Replace("d-none", "");
         if (HasSave) Custom_PostSaveDraft_XButton.CssClass = Custom_PostSaveDraft_XButton.CssClass.Replace("d-none", "");
+
+        SetBtnPrint();
+    }
+
+    private void SetBtnPrint()
+    {
+        if (_isManualPrint == true)
+        {
+            if (HasPrint) btnPrint.Attributes["class"] = btnPrint.Attributes["class"].Replace("d-none", "");
+            return;
+        }
+
+        if (tid > 0)
+        {
+            btnPrint.Attributes["class"] = btnPrint.Attributes["class"].Replace("d-none", "");
+            return;
+        }
     }
 }
