@@ -32,9 +32,12 @@ public class FRM021Service
     public string GetAllUsersInStationP(Form021Data formData, UserInfoModel loginUser)
     {
         var nextUser = "";
+        List<string> applylist = new List<string>();
+        applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
         List<string> projempnolist = GetProjectData(formData,loginUser).Split(';').ToList(); //專案簽核人員資料
         List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
-        var projlist = projempnolist.Except(stationASigners); //撈取專案人員不存在階層主管的人員，專案人員存在階層主管的，這邊不管，反正階層主管那邊會撈到
+        var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
+        projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
         var projempno = string.Join(";", projlist);
         if (!string.IsNullOrEmpty(formData.FRM021.ProjNo))
         {
