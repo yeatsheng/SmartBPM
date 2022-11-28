@@ -413,7 +413,12 @@ agent.on({
     },
     Save: function (event, data) {
         var result = true;
+
+        if (!(TOPCO.isFromPostSave === true)) return result;
+
+        TOPCO.isFromPostSave = undefined;
         if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+
         TOPCO.showLoading(false);
         return result;
     },
