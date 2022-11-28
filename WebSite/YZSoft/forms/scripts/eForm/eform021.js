@@ -64,8 +64,10 @@ function validation(data) {
         msg += (validateMsg['uctProjValue'] + '\n');
         result = false;
     }
-    for (var i = 0; i < frm021_d1.length; i++) {
-        var index = i + 1;
+    var index = 1;
+    if ($('#hidIsShowApproveType').val() == '')
+        index = index + 1;
+    for (var i = 0; i < frm021_d1.length; i++) {        
         $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #dtpNeedDate').parent().parent().find('div:nth-child(1)').removeClass('font-red');
@@ -137,6 +139,10 @@ function validation(data) {
             msg += (validateMsg['DocTypeValue'] + '\n');
             result = false;
         }
+        if ($('#hidIsShowApproveType').val() == '' || $('#hidIsShowDocClass input').val() == 'N')
+            index = index + 1;
+        else
+            index = index + 2;
     }
     if (msg != '') alert(msg);
 
