@@ -24,7 +24,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
     {
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "SelectCoSign")) // 嵌入js
         {
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../../scripts/eForm/CommonUILibrary/SelectCoSign.min.js?20221018");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../../scripts/eForm/CommonUILibrary/SelectCoSign.min.js?20221128");
         }
 
         TitleName = TitleName ?? PageLangs.Get("EForm_CoSign", "會簽人員");

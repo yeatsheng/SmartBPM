@@ -196,7 +196,7 @@ TOPCO.FnsReady.push(function () {
     }
 
     $divCoSign.addClass("text-start");
-    $divCoSign.html('<div class="col-12 ContentA AlignL" style="padding-left: 15px;">' + emps.replaceAll('"', '') + '</div>');
+    $divCoSign.html('<div class="col-12 ContentA AlignL text-start" style="padding-left: 15px;">' + emps.replaceAll('"', '') + '</div>');
 });
 
 $(document).ready(function () {
