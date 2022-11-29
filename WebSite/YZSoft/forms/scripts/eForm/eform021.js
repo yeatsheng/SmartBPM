@@ -67,7 +67,9 @@ function validation(data) {
     var index = 1;
     if ($('#hidIsShowApproveType').val() == '')
         index = index + 1;
-    for (var i = 0; i < frm021_d1.length; i++) {        
+    for (var i = 0; i < frm021_d1.length; i++) {
+        frm021_d1[i]['LendDate'] = $("div[id=dtpLendDate]").eq(i).find('input').val();
+        frm021_d1[i]['RealReturnDate'] = $("div[id=dtpRealReturnDate]").eq(i).find('input').val();
         $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #dtpNeedDate').parent().parent().find('div:nth-child(1)').removeClass('font-red');

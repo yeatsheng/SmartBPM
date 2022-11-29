@@ -43,6 +43,8 @@
         hidNeedDate.XDataBind = hidNeedDate.GetBPMBindingString(d1Table);
         hidReturnDate.XDataBind = hidReturnDate.GetBPMBindingString(d1Table);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(d1Table);
+        dtpLendDate.XDataBind = dtpLendDate.GetBPMBindingString(d1Table);
+        dtpRealReturnDate.XDataBind = dtpRealReturnDate.GetBPMBindingString(d1Table);
 
         if (formData.FRM021.IsShowDocClass.Equals("Y"))
         {
@@ -68,8 +70,6 @@
             uceFormApply.HasReportTo = true;
         }
 
-        dtpLendDate.XDataBind = dtpLendDate.GetBPMBindingString(d1Table);
-        dtpRealReturnDate.XDataBind = dtpRealReturnDate.GetBPMBindingString(d1Table);
         hidLendDate.XDataBind = hidLendDate.GetBPMBindingString(d1Table);
         lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
         hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
