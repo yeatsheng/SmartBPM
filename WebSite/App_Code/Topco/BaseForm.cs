@@ -159,7 +159,7 @@ public class BaseForm : System.Web.UI.Page
         SetPageLangs();
 
         //繁體語系吃預設文字
-        if (LoginUser.Language != "zh_TW")
+        if (LoginUser == null && LoginUser.Language != "zh_TW")
         {
             _commonLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
             {
@@ -228,7 +228,7 @@ public class BaseForm : System.Web.UI.Page
         }
         catch (Exception ex)
         {
-            _logSrv.Log(LogLevel.Information, ex, string.Format("PageName:{0}", PageName));
+            _logSrv.Log(LogLevel.Information, ex, string.Format("{0} PageName:{1}", LoginUser.UserID, PageName));
         }
 
         var waData = new WAModel
@@ -322,7 +322,7 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     private void SetPageLangs()
     {
-        if (LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
+        if (LoginUser == null || LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
 
         var query = new LangQueryModel
         {
