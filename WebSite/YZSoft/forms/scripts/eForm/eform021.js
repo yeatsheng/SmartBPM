@@ -71,6 +71,7 @@ function validation(data) {
         $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #dtpNeedDate').parent().parent().find('div:nth-child(1)').removeClass('font-red');
+        $('#tableD1 tr:eq(' + index + ') #dtpReturnDate').parent().parent().find('div:nth-child(3)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #txtRemark').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #dtpLendDate').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #dtpRealReturnDate').parent().parent().find('div:nth-child(3)').removeClass('font-red');
@@ -97,6 +98,19 @@ function validation(data) {
         else {
             if ($('#hidBpStation').val() == '' && frm021_d1[i]['NeedDate'] < today) {
                 msg += (validateMsg['dtpNeedDateErrorValue'] + '\n');
+                result = false;
+            }
+        }
+        if (frm021_d1[i]['ReturnDate'] == '') {
+            msg += (validateMsg['dtpReturnDateValue'] + '\n');
+            result = false;
+            $('#tableD1 tr:eq(' + index + ') #dtpReturnDate').parent().parent().find('div:nth-child(3)').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        else {
+            if ($('#hidBpStation').val() == '' && frm021_d1[i]['ReturnDate'] < today) {
+                msg += (validateMsg['dtpReturnDateErrorValue'] + '\n');
                 result = false;
             }
         }

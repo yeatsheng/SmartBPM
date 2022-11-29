@@ -272,6 +272,8 @@
                 txtQtyIsNaNValue: '<%= PageLangs.Get("eform021_validate_txtQtyError","份數需為數字！") %>',
                 dtpNeedDateValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDate","需用日期為必填！") %>',
                 dtpNeedDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDateError","需用日期需大於等於系統日！") %>',
+                dtpReturnDateValue: '<%= PageLangs.Get("eform021_validate_dtpReturnDate","預計歸還日期為必填！") %>',
+                dtpReturnDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpReturnDateError","預計歸還日期需大於等於系統日！") %>',
                 txtRemarkValue: '<%= PageLangs.Get("eform021_validate_txtRemark","用途說明為必填！") %>',
                 DocTypeValue: '<%= PageLangs.Get("eform021_validate_DocType","因為核准主管層級有所不同，申請類型選擇「法人身份」時，請勿再選擇其他種類的申請類型！") %>',
             };
