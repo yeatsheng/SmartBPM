@@ -101,19 +101,21 @@ function validation(data) {
                 result = false;
             }
         }
-        if (frm021_d1[i]['ReturnDate'] == '') {
-            msg += (validateMsg['dtpReturnDateValue'] + '\n');
-            result = false;
-            $('#tableD1 tr:eq(' + index + ') #dtpReturnDate').parent().parent().find('div:nth-child(3)').addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        else {
-            if ($('#hidBpStation').val() == '' && frm021_d1[i]['ReturnDate'] < today) {
-                msg += (validateMsg['dtpReturnDateErrorValue'] + '\n');
+        if ($('#hidBpStation').val() == '' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
+            if (frm021_d1[i]['ReturnDate'] == '') {
+                msg += (validateMsg['dtpReturnDateValue'] + '\n');
                 result = false;
+                $('#tableD1 tr:eq(' + index + ') #dtpReturnDate').parent().parent().find('div:nth-child(3)').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
             }
-        }
+            else {
+                if (frm021_d1[i]['ReturnDate'] < today) {
+                    msg += (validateMsg['dtpReturnDateErrorValue'] + '\n');
+                    result = false;
+                }
+            }
+        }        
         if (frm021_d1[i]['Remark'] == '') {
             msg += (validateMsg['txtRemarkValue'] + '\n');
             result = false;
@@ -121,32 +123,34 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
-        if (frm021_d1[i]['LendDate'] == '') {
-            msg += (validateMsg['dtpLendDateValue'] + '\n');
-            result = false;
-            $('#tableD1 tr:eq(' + index + ') #dtpLendDate').parent().parent().find('div:nth-child(1)').addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        else {
-            if (frm021_d1[i]['LendDate'] < today) {
-                msg += (validateMsg['dtpLendDateErrorValue'] + '\n');
+        if ($('#hidBpStation').val() == 'B' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
+            if (frm021_d1[i]['LendDate'] == '') {
+                msg += (validateMsg['dtpLendDateValue'] + '\n');
                 result = false;
+                $('#tableD1 tr:eq(' + index + ') #dtpLendDate').parent().parent().find('div:nth-child(1)').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
             }
-        }
-        if (frm021_d1[i]['RealReturnDate'] == '') {
-            msg += (validateMsg['dtpRealReturnDateValue'] + '\n');
-            result = false;
-            $('#tableD1 tr:eq(' + index + ') #dtpRealReturnDate').parent().parent().find('div:nth-child(3)').addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        else {
-            if (frm021_d1[i]['RealReturnDate'] < today) {
-                msg += (validateMsg['dtpRealReturnDateErrorValue'] + '\n');
+            else {
+                if (frm021_d1[i]['LendDate'] < today) {
+                    msg += (validateMsg['dtpLendDateErrorValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm021_d1[i]['RealReturnDate'] == '') {
+                msg += (validateMsg['dtpRealReturnDateValue'] + '\n');
                 result = false;
+                $('#tableD1 tr:eq(' + index + ') #dtpRealReturnDate').parent().parent().find('div:nth-child(3)').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
             }
-        }
+            else {
+                if (frm021_d1[i]['RealReturnDate'] < today) {
+                    msg += (validateMsg['dtpRealReturnDateErrorValue'] + '\n');
+                    result = false;
+                }
+            }
+        }       
         var set = new Set();
         var result = frm021_d1.filter(item => !set.has(item.DocNo) ? set.add(item.DocNo) : false);
         if (frm021_d1[i]['DocType'] == 'E' && result.length > 1) {

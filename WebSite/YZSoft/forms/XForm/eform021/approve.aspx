@@ -68,30 +68,12 @@
             uceFormApply.HasReportTo = true;
         }
 
-        var ListD1 = formData.FRM021_D1;
-        foreach(var item in ListD1)
-        {
-            if (!string.IsNullOrEmpty(item.DocClass) && item.DocClass.Equals("0") && !item.DocNo.Equals("28") && GetBPstation().Equals("B"))
-            {
-                divBStation.Visible = true;
-                dtpLendDate.Visible = true;
-                dtpRealReturnDate.Visible = true;
-                lblLendDateStar.Visible = true;
-                lblRealReturnDateStar.Visible = true;
-                dtpLendDate.XDataBind = dtpLendDate.GetBPMBindingString(d1Table);
-                dtpRealReturnDate.XDataBind = dtpRealReturnDate.GetBPMBindingString(d1Table);
-            }
-            if (!string.IsNullOrEmpty(item.LendDate.ToString()) && !string.IsNullOrEmpty(item.RealReturnDate.ToString()))
-            {
-                divBStation.Visible = true;
-                lblLendDate.Visible = true;
-                hidLendDate.XDataBind = hidLendDate.GetBPMBindingString(d1Table);
-                lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
-                lblRealReturnDate.Visible = true;
-                hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
-                lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
-            }
-        }
+        dtpLendDate.XDataBind = dtpLendDate.GetBPMBindingString(d1Table);
+        dtpRealReturnDate.XDataBind = dtpRealReturnDate.GetBPMBindingString(d1Table);
+        hidLendDate.XDataBind = hidLendDate.GetBPMBindingString(d1Table);
+        lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
+        hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
+        lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
 
         if (Request["tid"] != null)
         {
@@ -202,23 +184,23 @@
                                              <uc3:ucHtmlText ID="uctRemark" runat="server" />
                                         </div>
                                     </div>
-                                    <div id="divBStation" class="row TBborder" runat="server" visible="false"> 
+                                    <div id="divBStation" class="row TBborder d-none" runat="server"> 
                                         <div class="col-2 Title bg-gray">
-                                            <aspxform:XLabel ID="lblLendDateStar" CssClass="font-red" runat="server" Text="*" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblLendDateStar" CssClass="font-red d-none" runat="server" Text="*"></aspxform:XLabel>
                                             <%=PageLangs.Get("EForm021_LendDate", "借出日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
-                                            <aspxform:XDateTimePicker ID="dtpLendDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
-                                            <aspxform:XLabel ID="lblLendDate" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XDateTimePicker ID="dtpLendDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="d-none" />
+                                            <aspxform:XLabel ID="lblLendDate" runat="server" CssClass="d-none"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidLendDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                         <div class="col-2 Title bg-gray">
-                                            <aspxform:XLabel ID="lblRealReturnDateStar" CssClass="font-red" runat="server" Text="*" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblRealReturnDateStar" CssClass="font-red d-none" runat="server" Text="*"></aspxform:XLabel>
                                             <%=PageLangs.Get("EForm021_RealReturnDate", "歸還日期")%>
                                         </div>
                                         <div class="col-4 ContentB">
-                                            <aspxform:XDateTimePicker ID="dtpRealReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
-                                            <aspxform:XLabel ID="lblRealReturnDate" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XDateTimePicker ID="dtpRealReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="d-none" />
+                                            <aspxform:XLabel ID="lblRealReturnDate" runat="server" CssClass="d-none"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidRealReturnDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
@@ -255,9 +237,24 @@
             return applyDoTransaction(data);
 		}
 		
-		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
-        });
+            TOPCO.FnsReady.push(function () {
+                var rows = agent.FormTablesByName['FRM021_D1'].Rows;
+                var count = rows.length;
+                for (var i = 0; i < count; i++) {
+                    if ($('#hidBpStation').val() == 'B' && rows[i]['DocClass'] == '0' && rows[i]['DocNo'] != '28') {
+                        $("div[id=divBStation]").eq(i).removeClass('d-none');
+                        $("div[id=lblLendDateStar]").eq(i).removeClass('d-none');
+                        $("div[id=lblRealReturnDateStar]").eq(i).removeClass('d-none');
+                        $("div[id=dtpLendDate]").eq(i).removeClass('d-none');
+                        $("div[id=dtpRealReturnDate]").eq(i).removeClass('d-none');
+                    }
+                    if (rows[i]['LendDate'] != '' && rows[i]['RealReturnDate'] != '') {
+                        $("div[id=divBStation]").eq(i).removeClass('d-none');
+                        $("div[id=lblLendDate]").eq(i).removeClass('d-none');
+                        $("div[id=lblRealReturnDate]").eq(i).removeClass('d-none');
+                    }
+                }
+            });
 
             validateMsg = {
                 dtpLendDateValue: '<%= PageLangs.Get("eform021_validate_dtpLendDate","借出日期為必填！") %>',
