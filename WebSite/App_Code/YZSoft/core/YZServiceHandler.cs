@@ -114,6 +114,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
             }
             catch (Exception exp)
             {
+                _logSrv.Log(LogLevel.Warning, exp.InnerException, string.Format("{0} {1}.{2} 出現例外錯誤", YZAuthHelper.LoginUserAccount, this.GetType().FullName, context.Request.Params["method"]));
                 throw exp.InnerException;
             }
 

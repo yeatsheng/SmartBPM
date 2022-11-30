@@ -61,6 +61,7 @@
         txtCocode.XDataBind = txtCocode.GetBPMBindingString(masterTable);
         txtDeptNo.XDataBind = txtDeptNo.GetBPMBindingString(masterTable);
         txtDeptName.XDataBind = txtDeptName.GetBPMBindingString(masterTable);
+        lblDeptName.XDataBind = lblDeptName.GetBPMBindingString(masterTable);
         txtLeaderNo.XDataBind = txtLeaderNo.GetBPMBindingString(masterTable);
         txtLeaderName.XDataBind = txtLeaderName.GetBPMBindingString(masterTable);
 
@@ -84,10 +85,10 @@
         var nowDT = Convert.ToDateTime(nowYear + "/" + nowMonth + "/01");
         txtYear.Text = nowYear.ToString("0000");
         txtMonth.Text = nowMonth;
-        leftMonth = nowDT.ToString("yyyy年MM月");
-        middleMonth = nowDT.AddMonths(1).ToString("yyyy年MM月");
-        rightMonth = nowDT.AddMonths(2).ToString("yyyy年MM月");
-        var yms = new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") };
+        leftMonth = nowDT.AddMonths(1).ToString("yyyy年MM月");
+        middleMonth = nowDT.AddMonths(2).ToString("yyyy年MM月");
+        rightMonth = nowDT.AddMonths(3).ToString("yyyy年MM月");
+        var yms = new List<string> { nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM"), nowDT.AddMonths(3).ToString("yyyyMM") };
 
         var cocode = formData.FRM207.CoCode;
         var deptno = formData.FRM207.DeptNo;
@@ -461,8 +462,10 @@
                         <%--標題--%>
                         <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform207_label_DeptEstimate","部門下三個月預估") %></div>
                         <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform207_label_Unit", "單位") %>:<%= PageLangs.Get("eform207_Currency", currency) %><%= PageLangs.Get("eform207_label_Thousand_unit", "千元") %></div>
-                        <%--年月--%>
-                        <div class="col-6 Title bg-light-gray">部門名稱</div>
+                        <%--年月--%>                        
+                        <div class="col-6 Title bg-light-gray">
+                            <aspxform:XLabel ID="lblDeptName" runat="server"></aspxform:XLabel>
+                        </div>
                         <div class="col-2 Title bg-light-gray"><%=(leftMonth) %></div>
                         <div class="col-2 Title bg-light-gray"><%=(middleMonth) %></div>
                         <div class="col-2 Title bg-light-gray"><%=(rightMonth) %></div>

@@ -83,10 +83,10 @@
         var nowYear = Convert.ToInt16(formData.FRM207.Year);
         var nowMonth = Convert.ToInt16(formData.FRM207.Month).ToString("00");
         var nowDT = Convert.ToDateTime(nowYear + "/" + nowMonth + "/01");
-        leftMonth = nowDT.ToString("yyyy年MM月");
-        middleMonth = nowDT.AddMonths(1).ToString("yyyy年MM月");
-        rightMonth = nowDT.AddMonths(2).ToString("yyyy年MM月");
-        var yms = new List<string> { nowDT.ToString("yyyyMM"), nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM") };
+        leftMonth = nowDT.AddMonths(1).ToString("yyyy年MM月");
+        middleMonth = nowDT.AddMonths(2).ToString("yyyy年MM月");
+        rightMonth = nowDT.AddMonths(3).ToString("yyyy年MM月");
+        var yms = new List<string> { nowDT.AddMonths(1).ToString("yyyyMM"), nowDT.AddMonths(2).ToString("yyyyMM"), nowDT.AddMonths(3).ToString("yyyyMM") };
 
         var cocode = formData.FRM207.CoCode;
         var deptno = formData.FRM207.DeptNo;

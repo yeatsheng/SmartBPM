@@ -27,7 +27,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
 
-    private const string JS_VERSION = "20221108001";//JS共用函式庫統一版本
+    private const string JS_VERSION = "20221124001";//JS共用函式庫統一版本
     private const string CSS_VERSION = "20220926001";//css共用函式庫統一版本
 
     private Dictionary<string, string> _pageLangs;
@@ -119,6 +119,17 @@ public class BaseForm : System.Web.UI.Page
             return this.GetType().Name.Replace("yzsoft_forms_xform_", "").Split('_').FirstOrDefault();
         }
     }
+    public string FormID
+    {
+        get
+        {
+            var result = PageName;
+
+            if (result.StartsWith("eform")) return result.Replace("eform", "");
+
+            return PageName;
+        }
+    }
     /// <summary>
     /// 表單暫存編號
     /// </summary>
@@ -148,7 +159,7 @@ public class BaseForm : System.Web.UI.Page
         SetPageLangs();
 
         //繁體語系吃預設文字
-        if (LoginUser.Language != "zh_TW")
+        if (LoginUser == null && LoginUser.Language != "zh_TW")
         {
             _commonLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
             {
@@ -159,6 +170,7 @@ public class BaseForm : System.Web.UI.Page
         }
 
         PermissionMsg = _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限");
+
     }
 
     protected override void OnPreRenderComplete(EventArgs e)
@@ -211,10 +223,12 @@ public class BaseForm : System.Web.UI.Page
 
             ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.HiddenPostResultMessage={0}</script>",
                hasSendFormMsg("0", PageName.Substring(PageName.Length - 3), LoginUser.CoCode, LoginUser.UserID).ToString().ToLower()));
+
+            ClientScript.RegisterStartupScript(this.GetType(), "FormID", string.Format(@"<script>YZSoft.TOPCO.FORMID='{0}'</script>", FormID));
         }
         catch (Exception ex)
         {
-            _logSrv.Log(LogLevel.Information, ex, string.Format("PageName:{0}", PageName));
+            _logSrv.Log(LogLevel.Information, ex, string.Format("{0} PageName:{1}", LoginUser.UserID, PageName));
         }
 
         var waData = new WAModel
@@ -308,7 +322,7 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     private void SetPageLangs()
     {
-        if (LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
+        if (LoginUser == null || LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
 
         var query = new LangQueryModel
         {

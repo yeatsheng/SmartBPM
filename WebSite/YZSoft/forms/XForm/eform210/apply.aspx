@@ -47,6 +47,7 @@
         txtCocode.XDataBind = txtCocode.GetBPMBindingString(masterTable);
         txtDeptNo.XDataBind = txtDeptNo.GetBPMBindingString(masterTable);
         txtDeptName.XDataBind = txtDeptName.GetBPMBindingString(masterTable);
+        lblDeptName.XDataBind = lblDeptName.GetBPMBindingString(masterTable);
         txtLeaderNo.XDataBind = txtLeaderNo.GetBPMBindingString(masterTable);
         txtLeaderName.XDataBind = txtLeaderName.GetBPMBindingString(masterTable);
 
@@ -219,7 +220,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform210.js?20221108001"></script>
+    <script src="../../scripts/eForm/eform210.js?20221116001"></script>
     <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
@@ -288,7 +289,9 @@
                         <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform210_label_DeptEstimate","部門本月預估") %></div>
                         <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform210_label_Unit", "單位") %>:<%= PageLangs.Get("eform210_Currency", currency) %><%= PageLangs.Get("eform210_label_Thousand_unit", "千元") %></div>
                         <%--年月--%>
-                        <div class="col-6 Title bg-light-gray">部門名稱</div>
+                        <div class="col-6 Title bg-light-gray">
+                            <aspxform:XLabel ID="lblDeptName" runat="server"></aspxform:XLabel>
+                        </div>
                         <div class="col-6 Title bg-light-gray"><%=(leftMonth) %></div>
                         <%--部門營業費用--%>
                         <div class="col-3 Title bg-light-gray" name="DEPTCOST">部門營業費用</div>

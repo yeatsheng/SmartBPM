@@ -20,12 +20,7 @@
         var srv = new FRM062Service(_dbSrv);
 
         var formInfos = srv.GetForm(Request["tid"]);
-        List<string> formlist = new List<string>();
-        foreach(var item in formInfos)
-        {
-            formlist.Add("<a target='_blank' href=" + item.URL + ">" + item.FormName + "(" + item.Forminstid + ")" + "</a>");
-        }
-        lblAttachList.Text = string.Join("<br />", formlist);
+        hidAttachFormUrl.Text = formInfos;
 
         uceFormHeader.FormName = PageLangs.Get("eform062_FormName", "員工匯款明細");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
@@ -91,6 +86,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblAttachList" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidAttachFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
@@ -117,8 +113,15 @@
 		}
 		
         TOPCO.FnsReady.push(function () {
-                
+            showAttachList();
         });
+            function showAttachList() {
+                var data = $('#hidAttachFormUrl input').val();
+                var json = JSON.parse(data);
+                $(json).each(function (i, val) {
+                    $('#lblAttachList span').append('<a target=blank href=' + val.URL + '>' + val.FormName + '(' + val.Forminstid +')</a><br />');
+                }); 
+            }
         </script>
     </form>
 </body>
