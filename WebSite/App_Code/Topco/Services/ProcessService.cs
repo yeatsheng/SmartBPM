@@ -256,8 +256,8 @@ public class ProcessService
             {
                 #region 插入人員處理
                 // >> 插入人員之簽核完畢後要走正常流程
-                var insetAfterUser = Convert.ToString(custApproval.InsetUsers ?? "").Trim();
-                var insetUsers = Convert.ToString(custApproval.InsetAfterUser ?? "").Trim();
+                var insetAfterUser = Convert.ToString(custApproval.AppendPreUser ?? "").Trim();
+                var insetUsers = Convert.ToString(custApproval.AppendUsers ?? "").Trim();
                 if (!string.IsNullOrEmpty(insetAfterUser) && !string.IsNullOrEmpty(insetUsers))
                 {
                     var insertIndex = result.IndexOf(insetAfterUser) + 1;
@@ -268,8 +268,8 @@ public class ProcessService
                 #region 附加人員處理
                 // >> 附加人員之簽核完畢後要走正常流程, 有問題!
                 // AppendUsers可能不在原本簽核路徑當中.
-                var appendPreUser = Convert.ToString(custApproval.AppendUsers ?? "").Trim();
-                var appendUsers = Convert.ToString(custApproval.AppendPreUser ?? "").Trim();
+                var appendPreUser = Convert.ToString(custApproval.InsetAfterUser ?? "").Trim();
+                var appendUsers = Convert.ToString(custApproval.InsetUsers ?? "").Trim();
                 if (!string.IsNullOrEmpty(appendPreUser) && !string.IsNullOrEmpty(appendUsers))
                 {
                     var appendIndex = result.IndexOf(appendPreUser);
@@ -692,19 +692,21 @@ public class ProcessService
     public BPCustomizedApproval GetBPCustomizedApproval(string cocode, string userId, string formId)
     {
         var sql = @"
-                with t as (
-	                select * 
-	                from APP_BPAPPROVAL_CUSTOMIZED
-	                where CoCode = @CoCode and eFormID = @eFormID
-                )
-                select top(1)* 
-                from t
-                where UserID = @UserID
-                union
-                select top(1)*
-                from t
-                where Deptno = @Deptno
-            ";
+            with a as (
+                select c.*,1 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and UserID=@UserID and eFormID=@eFormID
+                union  
+                select c.*,2 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and Deptno=@Deptno and eFormID=@eFormID
+                union  
+                select c.*,3 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and eFormID=@eFormID and ISNULL(UserID,'') = '' and ISNULL(Deptno,'') = ''
+                union  
+                select c.*,4 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and Deptno=@Deptno and UserID=@UserID and ISNULL(eFormID,'') = ''
+                union  
+                select c.*,5 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and Deptno=@Deptno and ISNULL(eFormID,'') = '' and ISNULL(UserID,'') = ''
+                union  
+                select c.*,6 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and ISNULL(eFormID,'') = '' and ISNULL(UserID,'') = '' and ISNULL(Deptno,'') = ''
+            )
+            select top(1)* from a order by lv
+        ";
         var sqlParams = new
         {
             CoCode = cocode,
