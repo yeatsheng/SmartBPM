@@ -692,17 +692,20 @@ public class ProcessService
     public BPCustomizedApproval GetBPCustomizedApproval(string cocode, string userId, string formId)
     {
         var sql = @"
-            select * from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED where CoCode=@CoCode and UserID=@UserID and eFormID=@eFormID
-            union
-            select * from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED where CoCode=@CoCode and Deptno=@Deptno and eFormID=@eFormID
-            union
-            select * from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED where CoCode=@CoCode and eFormID=@eFormID and ISNULL(UserID,'') = '' and ISNULL(Deptno,'') = ''
-            union
-            select * from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED where CoCode=@CoCode and Deptno=@Deptno and UserID=@UserID and ISNULL(eFormID,'') = ''
-            union
-            select * from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED where CoCode=@CoCode and Deptno=@Deptno and ISNULL(eFormID,'') = '' and ISNULL(UserID,'') = ''
-            union
-            select * from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED where CoCode=@CoCode and ISNULL(eFormID,'') = '' and ISNULL(UserID,'') = '' and ISNULL(Deptno,'') = ''
+            with a as (
+                select c.*,1 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and UserID=@UserID and eFormID=@eFormID
+                union  
+                select c.*,2 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and Deptno=@Deptno and eFormID=@eFormID
+                union  
+                select c.*,3 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and eFormID=@eFormID and ISNULL(UserID,'') = '' and ISNULL(Deptno,'') = ''
+                union  
+                select c.*,4 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and Deptno=@Deptno and UserID=@UserID and ISNULL(eFormID,'') = ''
+                union  
+                select c.*,5 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and Deptno=@Deptno and ISNULL(eFormID,'') = '' and ISNULL(UserID,'') = ''
+                union  
+                select c.*,6 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and ISNULL(eFormID,'') = '' and ISNULL(UserID,'') = '' and ISNULL(Deptno,'') = ''
+            )
+            select top(1)* from a order by lv
         ";
         var sqlParams = new
         {
