@@ -21,7 +21,7 @@
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
         lblNeedDateTitle.Text = PageLangs.Get("EForm021_NeedDate", "需用日期");
-        lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
+        lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");        
 
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
@@ -102,6 +102,10 @@
                 dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
                 txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
             }
+        }
+        foreach (ListItem listItem in rblDocClass.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
         }
     }
 

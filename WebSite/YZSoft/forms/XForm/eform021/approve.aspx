@@ -81,6 +81,11 @@
         {
             hidBpStation.Value = GetBPstation();
         }
+
+        foreach (ListItem listItem in rblDocClass.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
+        }
     }
 
 </script>
