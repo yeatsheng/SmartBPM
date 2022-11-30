@@ -20,6 +20,7 @@
         var d1Table = "FRM021_D1";
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
+        lblNeedDateTitle.Text = PageLangs.Get("EForm021_NeedDate", "需用日期");
         lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
 
         uctApproveType.CoCode = LoginUser.CoCode;
@@ -197,7 +198,7 @@
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
                                             <span class="font-red">*</span>
-                                            <%=PageLangs.Get("EForm021_NeedDate", "需用日期")%>
+                                            <aspxform:XLabel ID="lblNeedDateTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpNeedDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />

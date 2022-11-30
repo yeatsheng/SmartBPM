@@ -72,8 +72,8 @@ function validation(data) {
         frm021_d1[i]['RealReturnDate'] = $("div[id=dtpRealReturnDate]").eq(i).find('input').val();
         $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').removeClass('font-red');
-        $('#tableD1 tr:eq(' + index + ') #dtpNeedDate').parent().parent().find('div:nth-child(1)').removeClass('font-red');
-        $('#tableD1 tr:eq(' + index + ') #dtpReturnDate').parent().parent().find('div:nth-child(3)').removeClass('font-red');
+        $("div[id=lblNeedDateTitle]").eq(i).find('span').removeClass('font-red');
+        $("div[id=lblReturnDateTitle]").eq(i).find('span').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #txtRemark').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #dtpLendDate').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #dtpRealReturnDate').parent().parent().find('div:nth-child(3)').removeClass('font-red');
@@ -93,7 +93,7 @@ function validation(data) {
         if (frm021_d1[i]['NeedDate'] == '') {
             msg += (validateMsg['dtpNeedDateValue'] + '\n');
             result = false;
-            $('#tableD1 tr:eq(' + index + ') #dtpNeedDate').parent().parent().find('div:nth-child(1)').addClass('font-red');
+            $("div[id=lblNeedDateTitle]").eq(i).find('span').addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }
@@ -107,7 +107,7 @@ function validation(data) {
             if (frm021_d1[i]['ReturnDate'] == '') {
                 msg += (validateMsg['dtpReturnDateValue'] + '\n');
                 result = false;
-                $('#tableD1 tr:eq(' + index + ') #dtpReturnDate').parent().parent().find('div:nth-child(3)').addClass('font-red');
+                $("div[id=lblReturnDateTitle]").eq(i).find('span').addClass('font-red');
                 if (msg != '') alert(msg);
                 return false;
             }
