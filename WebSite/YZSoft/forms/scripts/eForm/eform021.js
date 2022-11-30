@@ -75,8 +75,8 @@ function validation(data) {
         $("div[id=lblNeedDateTitle]").eq(i).find('span').removeClass('font-red');
         $("div[id=lblReturnDateTitle]").eq(i).find('span').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #txtRemark').parent().parent().find('div:nth-child(1)').removeClass('font-red');
-        $('#tableD1 tr:eq(' + index + ') #dtpLendDate').parent().parent().find('div:nth-child(1)').removeClass('font-red');
-        $('#tableD1 tr:eq(' + index + ') #dtpRealReturnDate').parent().parent().find('div:nth-child(3)').removeClass('font-red');
+        $("div[id=lblLendDateTitle]").eq(i).find('span').removeClass('font-red');
+        $("div[id=lblRealReturnDateTitle]").eq(i).find('span').removeClass('font-red');
         if (frm021_d1[i]['DocNo'] == '') {
             msg += (validateMsg['ddlDocNoValue'] + '\n');
             $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(1)').addClass('font-red');
@@ -129,7 +129,7 @@ function validation(data) {
             if (frm021_d1[i]['LendDate'] == '') {
                 msg += (validateMsg['dtpLendDateValue'] + '\n');
                 result = false;
-                $('#tableD1 tr:eq(' + index + ') #dtpLendDate').parent().parent().find('div:nth-child(1)').addClass('font-red');
+                $("div[id=lblLendDateTitle]").eq(i).find('span').addClass('font-red');
                 if (msg != '') alert(msg);
                 return false;
             }
@@ -142,7 +142,7 @@ function validation(data) {
             if (frm021_d1[i]['RealReturnDate'] == '') {
                 msg += (validateMsg['dtpRealReturnDateValue'] + '\n');
                 result = false;
-                $('#tableD1 tr:eq(' + index + ') #dtpRealReturnDate').parent().parent().find('div:nth-child(3)').addClass('font-red');
+                $("div[id=lblRealReturnDateTitle]").eq(i).find('span').addClass('font-red');
                 if (msg != '') alert(msg);
                 return false;
             }

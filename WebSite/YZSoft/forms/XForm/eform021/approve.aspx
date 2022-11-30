@@ -24,6 +24,8 @@
         var formData = GetFormData<Form021Data>();
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
         lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
+        lblLendDateTitle.Text = PageLangs.Get("EForm021_LendDate", "借出日期");
+        lblRealReturnDateTitle.Text = PageLangs.Get("EForm021_RealReturnDate", "歸還日期");
 
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
@@ -187,7 +189,7 @@
                                     <div id="divBStation" class="row TBborder d-none" runat="server"> 
                                         <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblLendDateStar" CssClass="font-red d-none" runat="server" Text="*"></aspxform:XLabel>
-                                            <%=PageLangs.Get("EForm021_LendDate", "借出日期")%>
+                                            <aspxform:XLabel ID="lblLendDateTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpLendDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="d-none" />
@@ -196,7 +198,7 @@
                                         </div>
                                         <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblRealReturnDateStar" CssClass="font-red d-none" runat="server" Text="*"></aspxform:XLabel>
-                                            <%=PageLangs.Get("EForm021_RealReturnDate", "歸還日期")%>
+                                            <aspxform:XLabel ID="lblRealReturnDateTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpRealReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="d-none" />
