@@ -3295,11 +3295,14 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
 
             Ext.each(action.result.children, function (data, index, countriesItSelf) {
                 if (data) {
+
+                    //批次發單申請人同收件人，不顯示第一關選項
+                    if (index === 0 && data.AgentAccount == 'sa' && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
+
                     //進行關卡選項內容多語化置換
                     if (langData !== undefined && langData[data.NodeName] !== undefined) {
                         data.NodeName = langData[data.NodeName];
-                    }
-
+                    }                    
                     var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(data.NodeName + ' - ' + data.OwnerDisplayName, data.StepID);
                     agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).addOption(newOp);
                 }

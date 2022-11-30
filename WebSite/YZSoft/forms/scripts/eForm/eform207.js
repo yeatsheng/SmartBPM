@@ -1,10 +1,11 @@
 ﻿function MainitemChange(trigger) {
     let budget = trigger.parentElement.parentElement.firstElementChild.innerHTML;
-    budget = parseFloat(budget.replace(/[,]+/g, ""));
-    let esti = trigger.value.replace(/[,]+/g, "");
-    esti = parseFloat(esti);
-    let rate = CalculateRate(budget, esti);
-    trigger.parentElement.parentElement.lastElementChild.innerHTML = rate;
+    let esti = trigger.value;
+    if (numeral(esti).value() == null) {
+        $(trigger).val('');
+        return false;
+    }
+    trigger.parentElement.parentElement.lastElementChild.innerHTML = CalculateRate(budget, esti);
 
     if (trigger.id.indexOf('Rev') > 0) {
         SumDeptRev(trigger.id.replace('txt', ''));
@@ -14,47 +15,20 @@
     }
     fillD1Table();
     fillD1TableByDeptInfo();
-
-}
-function DeptCostChange(trigger) {
-    input = input.toString();
-    let esti;
-    if (input != '') esti = parseFloat(input.replace(/[,]+/g, ""));
-    let id = listener.dom.id;
-    let budget = listener.dom.parentElement.parentElement.firstElementChild.innerHTML;
-    budget = parseFloat(fixedCurrency(budget));
-    $('#' + id).html(CalculateRate(budget, esti))
 }
 function CalculateRate(budget, esti) {
-    budget = parseInt(budget);
-    esti = parseInt(esti);
-    if (budget != undefined && esti != undefined && budget != NaN && esti != NaN) {
-        if (budget == 0 || esti == 0) {
-            return '0%';
-        } else {
-            return (esti / budget * 100).toFixed(0) + '%';
+    budget = numeral(budget);
+    esti = numeral(esti);
+    if (budget._value != null && esti._value != null) {
+        if (budget.value() > 0 && esti.value() > 0) {
+            return esti.divide(budget.value()).format('0%');
         }
     }
-    else {
-        return '-';
-    }
-}
-function fixedCurrency(num) {
-    let nums = num.split(',');
-    let num2 = '';
-    for (let i = 0; i < nums.length; i++) {
-        num2 += nums[i];
-    }
-    return num2;
-}
-function toCurrency(num) {
-    let parts = num.toString().split('.');
-    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return parts.join('.');
+    return '-';
 }
 function fillD1Table() {
     let $mainitemCount = $('#mainitemCount').val();
-    $mainitemCount = (parseInt($mainitemCount) - 9) / 3;
+    $mainitemCount = numeral(numeral($mainitemCount).subtract(9).divide(3).format('0')).value();
     for (var i = 0; i < $mainitemCount; i++) {
         // row
         // 3 * i
@@ -88,8 +62,8 @@ function fillD1Table() {
             agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * (i + 3) + j)].Eles[2].setValue(productName);
             agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * (i + 3) + j)].Eles[3].setValue(year);
             agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * (i + 3) + j)].Eles[4].setValue(month);
-            agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * (i + 3) + j)].Eles[5].setValue(fixedCurrency(revEsti));
-            agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * (i + 3) + j)].Eles[6].setValue(fixedCurrency(grossEsti));
+            agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * (i + 3) + j)].Eles[5].setValue(numeral(revEsti).value());
+            agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * (i + 3) + j)].Eles[6].setValue(numeral(grossEsti).value());
 
         }
     }
@@ -107,91 +81,75 @@ function fillD1TableByDeptInfo() {
 
         let product = document.querySelector('#divDeptEsti :nth-child(' + (5 * i + 7) + ')').getAttribute("name");
         let productName = document.querySelector('#divDeptEsti :nth-child(' + (5 * i + 7) + ')').innerHTML;
-        let revEsti;
         for (var j = 0; j < 3; j++) {
             let year = document.querySelector('#divDeptEsti :nth-child(' + (4 + j) + ')').innerHTML.substr(0, 4);
             let month = document.querySelector('#divDeptEsti :nth-child(' + (4 + j) + ')').innerHTML.substr(5, 2);
-            if (i == 0) {
-                if (j == 0) {
-                    revEsti = document.querySelector('#txtLeftDeptCostEsti').value;
-                }
-                else if (j == 1) {
-                    revEsti = document.querySelector('#txtMiddleDeptCostEsti').value;
-                }
-                else if (j == 2) {
-                    revEsti = document.querySelector('#txtRightDeptCostEsti').value;
-                }
-            }
-            else if (i == 1) {
-                if (j == 0) {
-                    revEsti = document.querySelector('#lblLeftRevEsti').innerHTML;
-                }
-                else if (j == 1) {
-                    revEsti = document.querySelector('#lblMiddleRevEsti').innerHTML;
-                }
-                else if (j == 2) {
-                    revEsti = document.querySelector('#lblRightRevEsti').innerHTML;
-                }
-            }
-            else if (i == 2) {
-                if (j == 0) {
-                    revEsti = document.querySelector('#lblLeftProfitEsti').innerHTML;
-                }
-                else if (j == 1) {
-                    revEsti = document.querySelector('#lblMiddleProfitEsti').innerHTML;
-                }
-                else if (j == 2) {
-                    revEsti = document.querySelector('#lblRightProfitEsti').innerHTML;
-                }
-            }
+
             agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * i + j)].Eles[1].setValue(product);
             agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * i + j)].Eles[2].setValue(productName);
             agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * i + j)].Eles[3].setValue(year);
             agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * i + j)].Eles[4].setValue(month);
-            agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * i + j)].Eles[5].setValue(fixedCurrency(revEsti));
+            agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * i + j)].Eles[5].setValue(getRevEsti(i, j));
             agent.findGridFromTableName('', 'FRM207_D1').Blocks[(3 * i + j)].Eles[6].setValue(0);
         }
     }
 }
+function getRevEsti(i, j) {
+    let returnValue;
+    if (i == 0) {
+        if (j == 0) returnValue = document.querySelector('#txtLeftDeptCostEsti').value;
+        if (j == 1) returnValue = document.querySelector('#txtMiddleDeptCostEsti').value;
+        if (j == 2) returnValue = document.querySelector('#txtRightDeptCostEsti').value;
+    }
+    if (i == 1) {
+        if (j == 0) returnValue = document.querySelector('#lblLeftRevEsti').innerHTML;
+        if (j == 1) returnValue = document.querySelector('#lblMiddleRevEsti').innerHTML;
+        if (j == 2) returnValue = document.querySelector('#lblRightRevEsti').innerHTML;
+    }
+    if (i == 2) {
+        if (j == 0) returnValue = document.querySelector('#lblLeftProfitEsti').innerHTML;
+        if (j == 1) returnValue = document.querySelector('#lblMiddleProfitEsti').innerHTML;
+        if (j == 2) returnValue = document.querySelector('#lblRightProfitEsti').innerHTML;
+    }
+    return numeral(returnValue).value();
+}
 function SumDeptRev(id) {
     let inputId = id.replace(id[0], id[0].toLowerCase());
-    let total = 0;
+    let total = numeral(0);
     let revs = $('input[name="' + inputId + '"]')
     for (var i = 0; i < revs.length; i++) {
         if (revs[i].value != '') {
-            total += parseInt(revs[i].value);
+            total = total.add(numeral(revs[i].value).value());
         }
     }
-    debugger;
-    $('#lbl' + id).html(toCurrency(total));
+    $('#lbl' + id).html(total.format('0,0'));
 
     let budget = $('#lbl' + id.replace('Esti', 'BG')).html();
-    $('#lbl' + id.replace('Esti', 'Rate')).html(CalculateRate(fixedCurrency(budget), total));
+    $('#lbl' + id.replace('Esti', 'Rate')).html(CalculateRate(budget, total));
 }
 function SumDeptGross(id) {
     let inputId = id.replace(id[0], id[0].toLowerCase()).replace('DeptCost', 'Gross');
-    let total = 0;
+    let total = numeral(0);
     let grosses = $('input[name="' + inputId + '"]')
     for (var i = 0; i < grosses.length; i++) {
         if (grosses[i].value != '') {
-            total += parseInt(grosses[i].value);
+            total = total.add(numeral(grosses[i].value).value());
         }
     }
     let deptCost = $('#txt' + id.replace('Gross', 'DeptCost')).val();
     if (deptCost != "") {
-        total -= parseInt(deptCost);
+        total = total.subtract(numeral(deptCost).value());
     }
-
-    debugger;
+    total = total.value();
     if (id.indexOf('Gross') > 0) {
         $('#lbl' + id.replace('Gross', 'Profit')).html(total);
         let budget = $('#lbl' + id.replace('GrossEsti', 'ProfitBG')).html();
-        $('#lbl' + id.replace('GrossEsti', 'ProfitRate')).html(CalculateRate(fixedCurrency(budget), total));
+        $('#lbl' + id.replace('GrossEsti', 'ProfitRate')).html(CalculateRate(budget, total));
     }
     else if (id.indexOf('DeptCost') > 0) {
         $('#lbl' + id.replace('DeptCost', 'Profit')).html(total);
         let budget = $('#lbl' + id.replace('DeptCostEsti', 'ProfitBG')).html();
-        $('#lbl' + id.replace('DeptCostEsti', 'ProfitRate')).html(CalculateRate(fixedCurrency(budget), total));
+        $('#lbl' + id.replace('DeptCostEsti', 'ProfitRate')).html(CalculateRate(budget, total));
     }
 
 }
@@ -216,14 +174,14 @@ function validation(data) {
     var mainitemInputs = $('#divMainProduct input')
     for (var i = 0; i < mainitemInputs.length; i++) {
         if ($('#' + mainitemInputs[i].id).val().length == 0) {
-            alertMsg += '主要產品預估資訊有未填欄位! \r';
+            alertMsg += (validateMsg['mainitem_empty_msg'] + '\n');
             break;
         }
     }
     var deptInputs = $('#divDeptEsti input')
     for (var i = 0; i < deptInputs.length; i++) {
         if ($('#' + deptInputs[i].id).val().length == 0) {
-            alertMsg += '部門預估資訊有未填欄位! \r';
+            alertMsg += (validateMsg['deptinfo_empty_msg'] + '\n');
             break;
         }
     }
@@ -231,8 +189,5 @@ function validation(data) {
         alert(alertMsg);
         return false;
     }
-    else {
-        return true;
-    }
-
+    return true;
 }
