@@ -25,7 +25,10 @@
         }
 
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
+         
         $trHistory.remove();
+
+        ignoreSysAction = ['作廢申請', '復原', '修復'];
         $trHistory.sort(function (a, b) {
 
             var x = $(a).find('td.DateCell').html();
@@ -43,6 +46,8 @@
 
             var $dom = $(dom)
             if ($dom.hasClass('Running') === true) $dom.addClass('table-warning');
+
+            if (ignoreSysAction.indexOf($dom.find('.ActionCell').text()) >= 0) $dom.hide();      
         })
     });
 </script>
