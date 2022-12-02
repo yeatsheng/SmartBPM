@@ -15,7 +15,31 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        var masterTable = "FRM011";
+        var srv = new FRM011Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform011_FormName", "名片印製申請表");
+        lblEmpNameC.Text = LoginUser.UserName;
+        lblDutyScriptC.Text = LoginUser.UserDutyScript;
+        lblDeptNameC.Text = LoginUser.UserDeptName;
+        lblEMail.Text = LoginUser.Mail;
+
+        var PrintQty = srv.GetPrintQty(LoginUser.CoCode);
+        foreach(var item in PrintQty)
+        {
+            lblPrintQtyTip.Text = item.PrintQtyTip;
+        }
+        atcCompanyAddressC.DataSource = srv.GetCompanyAddress(LoginUser.CoCode);
+        atcCompanyAddressC.DataBind();
+        atcCompanyTelephone.DataSource = srv.GetCompanyTelephone(LoginUser.CoCode);
+        atcCompanyTelephone.DataBind();
+        atcCompanyFax.DataSource = srv.GetCompanyFax(LoginUser.CoCode);
+        atcCompanyFax.DataBind();
+        atcCompanyAddressE.DataSource = srv.GetCompanyAddress(LoginUser.CoCode);
+        atcCompanyAddressE.DataBind();
+
+        ddlPrintValue.XDataBind = ddlPrintValue.GetBPMBindingString(masterTable);
+
+        txtEmpNameE.HiddenExpress = string.Format("javascript('showEng',{0})", ddlPrintValue.XDataBind);
     }
 
 </script>
@@ -32,24 +56,189 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform011.js"></script>
 </head>
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
             <header class="header">
-                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_PrintValue", "印製版本")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XDropDownList ID="ddlPrintValue" runat="server">
+                                <asp:ListItem Value="1" Text="中、英文"></asp:ListItem>
+                                <asp:ListItem Value="2" Text="中文"></asp:ListItem>
+                            </aspxform:XDropDownList>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_PrintQty", "印製數量")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XDropDownList ID="ddlPrintQty" runat="server" CssClass="w-15">
+                                <asp:ListItem Value="2" Text="2"></asp:ListItem>
+                                <asp:ListItem Value="5" Text="5"></asp:ListItem>
+                            </aspxform:XDropDownList>
+                            <aspxform:XLabel ID="lblPrintQtyTip" runat="server" CssClass="font-red pl-3"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_EmpNameC", "中文姓名")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblEmpNameC" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_DutyScriptCt", "中文職稱")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblDutyScriptC" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_DeptNameC", "中文部門")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblDeptNameC" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm011_CompanyAddressC", "中文地址")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <cc1:AutoComplete ID="atcCompanyAddressC" runat="server" ValueField="CompanyAddressC" TextField="CompanyAddressC" SearchField="CompanyAddressC">
+                                <Columns>
+                                    <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressC" Title="中文地址" Width="500px" />
+                                </Columns>
+                            </cc1:AutoComplete>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm011_CompanyTelephone", "公司電話")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <cc1:AutoComplete ID="atcCompanyTelephone" runat="server" ValueField="CompanyTelephone" TextField="CompanyTelephone" SearchField="CompanyTelephone">
+                                <Columns>
+                                    <cc1:AutoCompleteColumn BaseFieldName="CompanyTelephone" Title="公司電話" Width="300px" />
+                                </Columns>
+                            </cc1:AutoComplete>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_Extn", "分機")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XTextBox ID="txtExtn" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_FixTel", "專線電話")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XTextBox ID="txtFixTel" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm011_CompanyFax", "傳真")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <cc1:AutoComplete ID="atcCompanyFax" runat="server" ValueField="CompanyFax" TextField="CompanyFax" SearchField="CompanyFax">
+                                <Columns>
+                                    <cc1:AutoCompleteColumn BaseFieldName="CompanyFax" Title="傳真" Width="300px" />
+                                </Columns>
+                            </cc1:AutoComplete>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            E-Mail
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblEMail" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_Mobilephone", "手機")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XTextBox ID="txtMobilephone" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row TBborder mt-4">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm011_EmpNameE", "英文姓名")%>
+                            </div>
+                            <div class="col-4 ContentB">
+                                <aspxform:XTextBox ID="txtEmpNameE" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm011_DutyScriptE", "英文職稱")%>
+                            </div>
+                            <div class="col-4 ContentB">
+                                <aspxform:XLabel ID="lblDutyScriptE" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm011_DeptNameE", "英文部門")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblDeptNameE" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm011_CompanyAddressE", "英文地址")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <cc1:AutoComplete ID="atcCompanyAddressE" runat="server" ValueField="CompanyAddressE" TextField="CompanyAddressE" SearchField="CompanyAddressE">
+                                    <Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressE" Title="英文地址" Width="500px" />
+                                    </Columns>
+                                </cc1:AutoComplete>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm011_Remark", "其他說明")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtRemark" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <div class="col-12">
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform011_Desc", "注意事項")%>：
+                            </h2>
+                            <p class="ListText font-red">
+                                <%=PageLangs.Get("eform011_Exp1", "1.請申請同仁確認無誤後，按「送件」予總務，反映意見，由總務「歸檔」。")%>
+                            </p>
+                            <p class="ListText font-red">
+                                <%=PageLangs.Get("eform011_Exp2", "2.交貨天數：一般3～5天，緊急1～3天(排版確認回覆後之工作天)。")%>
+                            </p>
+                        </div>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
                 </div>
             </section>
             <footer>

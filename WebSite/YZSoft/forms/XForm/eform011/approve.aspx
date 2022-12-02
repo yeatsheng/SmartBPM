@@ -15,6 +15,8 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        var masterTable = "FRM011";
+        var srv = new FRM011Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform011_FormName", "名片印製申請表");
     }
 
@@ -32,6 +34,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform011.js"></script>
 </head>
 <body>
     <form runat="server">
