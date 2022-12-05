@@ -63,17 +63,17 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>

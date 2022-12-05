@@ -17,7 +17,6 @@
     {
         var masterTable = "FRM011";
         var srv = new FRM011Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform011_FormName", "名片印製申請表");
         lblEmpNameC.Text = LoginUser.UserName;
         lblDutyScriptC.Text = LoginUser.UserDutyScript;
         lblDeptNameC.Text = LoginUser.UserDeptName;
@@ -28,6 +27,40 @@
         {
             lblPrintQtyTip.Text = item.PrintQtyTip;
         }
+        // 多國語處理
+        InitializeLang();
+
+        ddlPrintValue.XDataBind = ddlPrintValue.GetBPMBindingString(masterTable);
+        lblEmpNameC.XDataBind = lblEmpNameC.GetBPMBindingString(masterTable);
+        lblDutyScriptC.XDataBind = lblDutyScriptC.GetBPMBindingString(masterTable);
+        lblDeptNameC.XDataBind = lblDeptNameC.GetBPMBindingString(masterTable);
+        atcCompanyAddressC.XDataBindText = atcCompanyAddressC.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressC");
+        atcCompanyAddressC.XDataBindValue= atcCompanyAddressC.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressC");
+        atcCompanyTelephone.XDataBindText = atcCompanyTelephone.GetBPMBindingString(tableName: masterTable, colName: "CompanyTelephone");
+        atcCompanyTelephone.XDataBindValue= atcCompanyTelephone.GetBPMBindingString(tableName: masterTable, colName: "CompanyTelephone");
+        txtExtn.XDataBind = txtExtn.GetBPMBindingString(masterTable);
+        txtFixTel.XDataBind = txtFixTel.GetBPMBindingString(masterTable);
+        atcCompanyFax.XDataBindText = atcCompanyFax.GetBPMBindingString(tableName: masterTable, colName: "CompanyFax");
+        atcCompanyFax.XDataBindValue= atcCompanyFax.GetBPMBindingString(tableName: masterTable, colName: "CompanyFax");
+        lblEMail.XDataBind = lblEMail.GetBPMBindingString(masterTable);
+        txtMobilephone.XDataBind = txtMobilephone.GetBPMBindingString(masterTable);
+
+        txtEmpNameE.XDataBind = txtEmpNameE.GetBPMBindingString(masterTable);
+        lblDutyScriptE.XDataBind = lblDutyScriptE.GetBPMBindingString(masterTable);
+        lblDeptNameE.XDataBind = lblDeptNameE.GetBPMBindingString(masterTable);
+        atcCompanyAddressE.XDataBindText = atcCompanyAddressE.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressE");
+        atcCompanyAddressE.XDataBindValue= atcCompanyAddressE.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressE");
+        txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
+
+        txtEmpNameE.HiddenExpress = string.Format("javascript('showEng',{0})", ddlPrintValue.XDataBind);
+
+        Bind(srv);
+    }
+    /// <summary>
+    /// 資料繫結
+    /// </summary>
+    private void Bind(FRM011Service srv)
+    {
         atcCompanyAddressC.DataSource = srv.GetCompanyAddress(LoginUser.CoCode);
         atcCompanyAddressC.DataBind();
         atcCompanyTelephone.DataSource = srv.GetCompanyTelephone(LoginUser.CoCode);
@@ -36,12 +69,19 @@
         atcCompanyFax.DataBind();
         atcCompanyAddressE.DataSource = srv.GetCompanyAddress(LoginUser.CoCode);
         atcCompanyAddressE.DataBind();
-
-        ddlPrintValue.XDataBind = ddlPrintValue.GetBPMBindingString(masterTable);
-
-        txtEmpNameE.HiddenExpress = string.Format("javascript('showEng',{0})", ddlPrintValue.XDataBind);
     }
-
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+        uceFormHeader.FormName = PageLangs.Get("eform011_FormName", "名片印製申請表");
+        lblCompanyAddressCTitle.Text = PageLangs.Get("EForm011_CompanyAddressC", "中文地址");
+        lblCompanyTelephoneTitle.Text = PageLangs.Get("EForm011_CompanyTelephone", "公司電話");
+        lblCompanyFaxTitle.Text = PageLangs.Get("EForm011_CompanyFax", "傳真");
+        lblEmpNameETitle.Text = PageLangs.Get("EForm011_EmpNameE", "英文姓名");
+        lblCompanyAddressETitle.Text = PageLangs.Get("EForm011_CompanyAddressE", "英文地址");
+    }
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -113,7 +153,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm011_CompanyAddressC", "中文地址")%>
+                            <aspxform:XLabel ID="lblCompanyAddressCTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <cc1:AutoComplete ID="atcCompanyAddressC" runat="server" ValueField="CompanyAddressC" TextField="CompanyAddressC" SearchField="CompanyAddressC">
@@ -126,7 +166,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm011_CompanyTelephone", "公司電話")%>
+                            <aspxform:XLabel ID="lblCompanyTelephoneTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-4 ContentB">
                             <cc1:AutoComplete ID="atcCompanyTelephone" runat="server" ValueField="CompanyTelephone" TextField="CompanyTelephone" SearchField="CompanyTelephone">
@@ -151,7 +191,7 @@
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm011_CompanyFax", "傳真")%>
+                            <aspxform:XLabel ID="lblCompanyFaxTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-4 ContentB">
                             <cc1:AutoComplete ID="atcCompanyFax" runat="server" ValueField="CompanyFax" TextField="CompanyFax" SearchField="CompanyFax">
@@ -179,7 +219,7 @@
                         <div class="row TBborder mt-4">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm011_EmpNameE", "英文姓名")%>
+                                <aspxform:XLabel ID="lblEmpNameETitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtEmpNameE" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -202,7 +242,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm011_CompanyAddressE", "英文地址")%>
+                                <aspxform:XLabel ID="lblCompanyAddressETitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <cc1:AutoComplete ID="atcCompanyAddressE" runat="server" ValueField="CompanyAddressE" TextField="CompanyAddressE" SearchField="CompanyAddressE">
@@ -249,17 +289,25 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
+            TOPCO.lockRejectForm();
         });
-    </script>
+            validateMsg = {
+                atcCompanyAddressCValue: '<%= PageLangs.Get("eform011_validate_atcCompanyAddressC","中文地址為必填！") %>',
+                atcCompanyTelephoneValue: '<%= PageLangs.Get("eform011_validate_CompanyTelephone","公司電話為必填！") %>',
+                atcCompanyFaxValue: '<%= PageLangs.Get("eform011_validate_CompanyFax","傳真為必填！") %>',
+                txtEmpNameEValue: '<%= PageLangs.Get("eform011_validate_EmpNameE","英文姓名為必填！") %>',
+                atcCompanyAddressEValue: '<%= PageLangs.Get("eform011_validate_CompanyAddressE","英文地址為必填！") %>',
+            };
+
+        </script>
     </form>
 </body>
 </html>

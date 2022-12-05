@@ -1,4 +1,9 @@
 ﻿function applyDoTransaction(data) {
+    var frm011 = data['FormData']['FRM011'];
+    frm011['CompanyAddressC'] = $('#atcCompanyAddressC input').val();
+    frm011['CompanyTelephone'] = $('#atcCompanyTelephone input').val();
+    frm011['CompanyFax'] = $('#atcCompanyFax input').val();
+    frm011['CompanyAddressE'] = $('#atcCompanyAddressE input').val();
 
     TOPCO.tempData = data;
 
@@ -33,6 +38,48 @@
 }
 function validation(data) {
     var msg = '';  
+    var frm011 = data['FormData']['FRM011'];
+
+    $("div[id=lblCompanyAddressCTitle]").find('span').removeClass('font-red');
+    $("div[id=lblCompanyTelephoneTitle]").find('span').removeClass('font-red');
+    $("div[id=lblCompanyFaxTitle]").find('span').removeClass('font-red');
+    if (frm011['CompanyAddressC'] == '') {
+        msg += (validateMsg['atcCompanyAddressCValue'] + '\n');
+        result = false;
+        $("div[id=lblCompanyAddressCTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm011['CompanyTelephone'] == '') {
+        msg += (validateMsg['atcCompanyTelephoneValue'] + '\n');
+        result = false;
+        $("div[id=lblCompanyTelephoneTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm011['CompanyFax'] == '') {
+        msg += (validateMsg['atcCompanyFaxValue'] + '\n');
+        result = false;
+        $("div[id=lblCompanyFaxTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm011['PrintValue'] == '1') {
+        if (frm011['EmpNameE'] == '') {
+            msg += (validateMsg['txtEmpNameEValue'] + '\n');
+            result = false;
+            $("div[id=lblEmpNameETitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm011['CompanyAddressE'] == '') {
+            msg += (validateMsg['atcCompanyAddressEValue'] + '\n');
+            result = false;
+            $("div[id=lblCompanyAddressETitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
 
     if (msg != '') alert(msg);
 
@@ -46,6 +93,12 @@ function showEng(val, str, el) {
     }
     else {
         $(el).parent().parent().parent().addClass('d-none');
+        //清除英文欄位資料
+        $(el).find('input').val('');
+        $(el).parent().parent().parent().find('#lblDutyScriptE span').html('');
+        $(el).parent().parent().parent().find('#lblDeptNameE span').html('');
+        $(el).parent().parent().parent().find('#atcCompanyAddressE input').val('');
+        $(el).parent().parent().parent().find('#txtRemark textarea').val('');
         return true;
     }
 }
