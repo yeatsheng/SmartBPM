@@ -26,11 +26,18 @@
         foreach(var item in PrintQty)
         {
             lblPrintQtyTip.Text = item.PrintQtyTip;
+            hidPrintQtyTipTitleKey.Text = item.PrintQtyTipTitleKey;
+            hidGroupForm.Text = item.GroupForm;
         }
         // 多國語處理
         InitializeLang();
 
         ddlPrintValue.XDataBind = ddlPrintValue.GetBPMBindingString(masterTable);
+        hidPrintText.XDataBind = hidPrintText.GetBPMBindingString(masterTable);
+        ddlPrintQty.XDataBind = ddlPrintQty.GetBPMBindingString(masterTable);
+        lblPrintQtyTip.XDataBind = lblPrintQtyTip.GetBPMBindingString(masterTable);
+        hidPrintQtyTipTitleKey.XDataBind = hidPrintQtyTipTitleKey.GetBPMBindingString(masterTable);
+        hidGroupForm.XDataBind = hidGroupForm.GetBPMBindingString(masterTable);
         lblEmpNameC.XDataBind = lblEmpNameC.GetBPMBindingString(masterTable);
         lblDutyScriptC.XDataBind = lblDutyScriptC.GetBPMBindingString(masterTable);
         lblDeptNameC.XDataBind = lblDeptNameC.GetBPMBindingString(masterTable);
@@ -53,6 +60,8 @@
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
 
         txtEmpNameE.HiddenExpress = string.Format("javascript('showEng',{0})", ddlPrintValue.XDataBind);
+        hidPrintText.Express = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
+        hidPrintText.HiddenExpress = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
 
         Bind(srv);
     }
@@ -116,6 +125,8 @@
                                 <asp:ListItem Value="1" Text="中、英文"></asp:ListItem>
                                 <asp:ListItem Value="2" Text="中文"></asp:ListItem>
                             </aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidPrintText" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm011_PrintQty", "印製數量")%>
@@ -126,6 +137,7 @@
                                 <asp:ListItem Value="5" Text="5"></asp:ListItem>
                             </aspxform:XDropDownList>
                             <aspxform:XLabel ID="lblPrintQtyTip" runat="server" CssClass="font-red pl-3"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidPrintQtyTipTitleKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder mt-4">

@@ -102,3 +102,8 @@ function showEng(val, str, el) {
         return true;
     }
 }
+function PrintValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+
