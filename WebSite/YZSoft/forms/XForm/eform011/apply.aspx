@@ -15,12 +15,14 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        uceFormApply.HasSave = true;
+        var formData = GetFormData<Form011Data>();
         var masterTable = "FRM011";
         var srv = new FRM011Service(_dbSrv);
-        lblEmpNameC.Text = LoginUser.UserName;
-        lblDutyScriptC.Text = LoginUser.UserDutyScript;
-        lblDeptNameC.Text = LoginUser.UserDeptName;
-        lblEMail.Text = LoginUser.Mail;
+        //lblEmpNameC.Text = LoginUser.UserName;
+        //lblDutyScriptC.Text = LoginUser.UserDutyScript;
+        //lblDeptNameC.Text = LoginUser.UserDeptName;
+        //lblEMail.Text = LoginUser.Mail;
 
         var PrintQty = srv.GetPrintQty(LoginUser.CoCode);
         foreach(var item in PrintQty)
@@ -42,13 +44,13 @@
         lblDutyScriptC.XDataBind = lblDutyScriptC.GetBPMBindingString(masterTable);
         lblDeptNameC.XDataBind = lblDeptNameC.GetBPMBindingString(masterTable);
         atcCompanyAddressC.XDataBindText = atcCompanyAddressC.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressC");
-        atcCompanyAddressC.XDataBindValue= atcCompanyAddressC.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressC");
+        atcCompanyAddressC.XDataBindValue = atcCompanyAddressC.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressC");
         atcCompanyTelephone.XDataBindText = atcCompanyTelephone.GetBPMBindingString(tableName: masterTable, colName: "CompanyTelephone");
-        atcCompanyTelephone.XDataBindValue= atcCompanyTelephone.GetBPMBindingString(tableName: masterTable, colName: "CompanyTelephone");
+        atcCompanyTelephone.XDataBindValue = atcCompanyTelephone.GetBPMBindingString(tableName: masterTable, colName: "CompanyTelephone");
         txtExtn.XDataBind = txtExtn.GetBPMBindingString(masterTable);
         txtFixTel.XDataBind = txtFixTel.GetBPMBindingString(masterTable);
         atcCompanyFax.XDataBindText = atcCompanyFax.GetBPMBindingString(tableName: masterTable, colName: "CompanyFax");
-        atcCompanyFax.XDataBindValue= atcCompanyFax.GetBPMBindingString(tableName: masterTable, colName: "CompanyFax");
+        atcCompanyFax.XDataBindValue = atcCompanyFax.GetBPMBindingString(tableName: masterTable, colName: "CompanyFax");
         lblEMail.XDataBind = lblEMail.GetBPMBindingString(masterTable);
         txtMobilephone.XDataBind = txtMobilephone.GetBPMBindingString(masterTable);
 
@@ -56,12 +58,18 @@
         lblDutyScriptE.XDataBind = lblDutyScriptE.GetBPMBindingString(masterTable);
         lblDeptNameE.XDataBind = lblDeptNameE.GetBPMBindingString(masterTable);
         atcCompanyAddressE.XDataBindText = atcCompanyAddressE.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressE");
-        atcCompanyAddressE.XDataBindValue= atcCompanyAddressE.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressE");
+        atcCompanyAddressE.XDataBindValue = atcCompanyAddressE.GetBPMBindingString(tableName: masterTable, colName: "CompanyAddressE");
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
 
         txtEmpNameE.HiddenExpress = string.Format("javascript('showEng',{0})", ddlPrintValue.XDataBind);
         hidPrintText.Express = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
         hidPrintText.HiddenExpress = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
+
+        if (formData.APP_EFORM_COMMON.IsBatchHandler == false)
+        {
+            hidIsBatchHandler.Text = "false";
+
+        }
 
         Bind(srv);
     }
@@ -127,6 +135,7 @@
                             </aspxform:XDropDownList>
                             <aspxform:XTextBox ID="hidPrintText" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm011_PrintQty", "印製數量")%>
@@ -287,7 +296,6 @@
                             </p>
                         </div>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
@@ -308,8 +316,9 @@
             return applyDoTransaction(data);
 		}
 		
-		TOPCO.FnsReady.push(function () {
-            TOPCO.lockRejectForm();
+        TOPCO.FnsReady.push(function () {
+            if ($('#hidIsBatchHandler input').val() == 'false')
+                TOPCO.lockRejectForm();
         });
             validateMsg = {
                 atcCompanyAddressCValue: '<%= PageLangs.Get("eform011_validate_atcCompanyAddressC","中文地址為必填！") %>',
