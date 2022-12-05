@@ -168,6 +168,8 @@ public class ProcessService
     /// <returns></returns>
     public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns, bool IsCosignByAdd = false)
     {
+        if (cosigns == null || !cosigns.Any()) return string.Empty;
+
         if (IsCosignByAdd) return string.Join(";", cosigns.Select(x => x.CosignUser));
 
         #region 依照組織階層層級進行人員排序
