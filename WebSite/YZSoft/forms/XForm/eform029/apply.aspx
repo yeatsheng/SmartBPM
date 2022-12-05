@@ -90,8 +90,8 @@
         btnOneYear.Value = PageLangs.Get("EForm175_rblAuditInterval_3", "一年");
 
         //使用人員名單
-        ccEmpList.Columns[0].Title = PageLangs.Get("JobNo", ccEmpList.Columns[0].Title);
-        ccEmpList.Columns[1].Title = PageLangs.Get("ChineseName", ccEmpList.Columns[1].Title);
+        ccEmpList.Columns[0].Title = PageLangs.Get("EmpNo", ccEmpList.Columns[0].Title);
+        ccEmpList.Columns[1].Title = PageLangs.Get("EForm_empname", ccEmpList.Columns[1].Title);
     }
 </script>
 <!DOCTYPE html>
@@ -172,7 +172,7 @@
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <input class="form-control w-50" id="txtUserNo" />
+                            <input class="form-control w-50" id="txtUserNo" maxlength="20" />
                         </div>
                     </div>
 
@@ -289,7 +289,7 @@
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
                                             Title="工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
                                             Title="中文姓名" />
                                     </Columns>
                                 </cc1:AutoComplete>
