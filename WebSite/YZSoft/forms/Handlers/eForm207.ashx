@@ -1,0 +1,106 @@
+﻿<%@ WebHandler Language="C#" Class="eForm207" %>
+
+using System;
+using System.Web;
+using Topco.DAL.Services.DB;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using Topco.DAL.Services.Encrypt;
+using System.Linq;
+using System.Text;
+using Topco.DAL;
+using Topco.Utility.Services;
+
+public class eForm207 : YZServiceHandler
+{
+    private readonly IDbService _dbSrv;
+    private readonly IEncryptService _encryptSrv;
+    private readonly IConfigService _configSrv;
+    private readonly IBPMClientService _bpmClientSrv;
+    private readonly ILogService _logSrv;
+    private readonly FRM207Service _frmSrv;
+
+    public eForm207()
+    {
+        _dbSrv = new DbService();
+        _encryptSrv = new EncryptService();
+        _configSrv = new ConfigService();
+        _bpmClientSrv = new BPMClientService();
+        _logSrv = new LogService();
+        _frmSrv = new FRM207Service(_dbSrv);
+    }
+
+    public void DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form207Data>();
+        var ym = Convert.ToDateTime(formData.FRM207.Year + "/" + formData.FRM207.Month + "/01");
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            ee.BeginTransaction();
+
+            DeleteForecast(ee, formData.FRM207.CoCode, formData.FRM207.DeptNo, new List<string> { ym.ToString("yyyyMM"), ym.AddMonths(1).ToString("yyyyMM"), ym.AddMonths(2).ToString("yyyyMM") });
+            InsertForecast(ee, formData);
+
+            ee.Commit();
+        }
+    }
+    private void DeleteForecast(IExecutionEngine ee, string cocode, string deptno, List<string> ym)
+    {
+        var sql = @"delete from TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 where cocode = @cocode and deptno = @deptno and [year]+[month] in ('" + string.Join("','", ym) + "')";
+        var sqlParams = new
+        {
+            cocode = cocode,
+            deptno = deptno
+        };
+        ee.Execute(sql, sqlParams);
+    }
+    private void InsertForecast(IExecutionEngine ee, Form207Data formData)
+    {
+        var idx = 1;
+        foreach (var detail in formData.FRM207_D1)
+        {
+            var header = formData.FRM207;
+            FCT_ORG fctOrg = GetOrgSetting(header.CoCode, header.DeptNo);
+            var sql = @"insert into TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 values (@CoCode, @CoName, @FormInstID, @DocSeq, @GroupNo, @GroupName, @DivNo, @DivName, @DeptNo, @DeptName, @LeaderNo, @LeaderName, @ProductNo, @ProductName, @Year, @Month, @RevEsti, @GrossEsti, @XUser, @XUserName, GETDATE())";
+            var sqlParams = new
+            {
+                CoCode = header.CoCode,
+                CoName = fctOrg.CoName,
+                FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                DocSeq = idx,
+                GroupNo = fctOrg.GroupNo,
+                GroupName = fctOrg.GroupName,
+                DivNo = fctOrg.DivNo,
+                DivName = fctOrg.DivName,
+                DeptNo = header.DeptNo,
+                DeptName = fctOrg.DeptAbbv,
+                LeaderNo = header.LeaderNo,
+                LeaderName = header.LeaderName,
+                ProductNo = detail.ProductNo,
+                ProductName = detail.ProductName,
+                Year = detail.Year_D,
+                Month = detail.Month_D,
+                RevEsti = detail.RevEsti,
+                GrossEsti = detail.GrossEsti,
+                XUser = header.LeaderNo,
+                XUserName = header.LeaderName
+            };
+            ee.Execute(sql, sqlParams);
+            idx++;
+        }
+    }
+    private FCT_ORG GetOrgSetting(string cocode, string deptno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var sql = @"select * from TOPCO_WARROOM.dbo.FCT_ORG where cocode = @cocode and deptno = @deptno";
+            var sqlParams = new
+            {
+                cocode = cocode,
+                deptno = deptno
+            };
+            return ee.Query<FCT_ORG>(sql, sqlParams).First();
+        }
+    }
+}

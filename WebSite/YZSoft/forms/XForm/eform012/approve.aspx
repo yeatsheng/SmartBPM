@@ -17,9 +17,17 @@
     {
         var masterTable = "FRM012";
         var srv = new FRM012Service(_dbSrv);
+<<<<<<< HEAD
         var formName = PageLangs.Get("eform012_FormName", "值星日誌");
         Title = formName;
         uceFormHeader.FormName = formName;
+=======
+        var formName = PageLangs.Get("EFormName_012", "值星日誌");
+        Title = formName;
+        uceFormHeader.FormName = formName;
+        // 多國語處理
+        //InitializeLang();
+>>>>>>> master
 
         //lblDutyDate.XDataBind = lblDutyDate.GetBPMBindingString(masterTable);
         dtpDutyDate.XDataBind = dtpDutyDate.GetBPMBindingString(masterTable);//值星日期
@@ -40,6 +48,21 @@
 
     }
 
+<<<<<<< HEAD
+=======
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+
+        ////使用人員名單
+        //acEmp.Columns[0].Title = PageLangs.Get("EmpNo", acEmp.Columns[0].Title);
+        //acEmp.Columns[1].Title = PageLangs.Get("ChineseName", acEmp.Columns[1].Title);
+        //acEmp.Columns[2].Title = PageLangs.Get("EForm_CoSign_empnamee", acEmp.Columns[2].Title);
+
+    }
+>>>>>>> master
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">

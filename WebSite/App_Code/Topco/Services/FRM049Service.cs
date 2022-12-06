@@ -341,12 +341,17 @@ public class FRM049Service
     {
         var result = false;
         var chairman = _procSrv.GetBPRoleUser(cocode, "Chairman");
+        var chairmanA = _procSrv.GetBPRoleUser("A", "Chairman");
+        if (dclass >= 6 && !empno.Equals(chairman) && !empno.Equals(chairmanA))
+        {
+            result = true;
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"SELECT * FROM FRM049_R2 WHERE CoCode=@CoCode AND Empno=@Empno AND ( @ApplyDate BETWEEN StartDateTime AND StopDateTime)");
             var sqlParams = new { CoCode = cocode, Empno = empno , ApplyDate=date};
             var dt = ee.ExecuteDataTable(sql, sqlParams);
-            if (dclass >= 6 && empno != (chairman) && dt.Rows.Count > 0)
+            if (dt.Rows.Count > 0)
             {
                 result = true;
             }

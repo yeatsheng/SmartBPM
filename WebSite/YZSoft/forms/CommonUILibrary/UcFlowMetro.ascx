@@ -1,6 +1,7 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UcFlowMetro.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UcFlowMetro" %>
 
-<div class="dottedline">
+<div class="dottedline"></div>
+<%--<div class="dottedline">
     <span>……………………………………………………………………………………………</span>
 </div>
 <h2 id="h2Status" class="CenterTitle " runat="server">
@@ -10,37 +11,45 @@
 <div class="custom-container">
     <ul class="steps-bar" id="ulFlow" runat="server">
     </ul>
-</div>
+</div>--%>
 
 <script>
-    TOPCO.FnsReady.push(function () {
+    function handleBatchHistory() {
         var $firstRow = $('table.SignTraceDefault tr.DataRow').first();
         if ($firstRow.length > 0 && $firstRow.find('td.SignCell').html().indexOf('電子秘書') == 0) {
             //批次發單歷程顯示調整
-            var applyName = $firstRow.find('td.SignCell').html().split(':')[1];
-            applyName = applyName.substr(0, applyName.indexOf(')'));
-            var receiverName = $($('table.SignTraceDefault tr.DataRow')[$('table.SignTraceDefault tr.DataRow').length - 1]).find('.SignCell').html();
+            var sign1st = $firstRow.find('span.Owner').html();
+            var sign2nd = $firstRow.next().find('td.SignCell').html();
+            sign1st = sign1st.substring(sign1st.indexOf(':') + 1).replace(')', '');
 
-            if (applyName == receiverName) $firstRow.remove();
-            else $firstRow.find('td.SignCell').html(applyName);
-           
+            if (sign1st != sign2nd) {
+                $firstRow.find('td.SignCell').html(sign1st);
+                return;
+            }
+
+            $firstRow.remove();
+
             if ($('table.SignTraceDefault tr.DataRow').length <= 1) {
                 $('#divSignHistory').remove();
-                $('#<%= h2Status.ClientID %>').remove();
-                $('#<%= ulFlow.ClientID %>').remove();
+               <%-- $('#<%= h2Status.ClientID %>').remove();
+                $('#<%= ulFlow.ClientID %>').remove();--%>
                 return;
             }
         }
+    }
+    TOPCO.FnsReady.push(function () {
+
+        handleBatchHistory();
 
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
-        var $lblStats = $('#<%= lblStats.ClientID %>');
-        var $ulFlow = $('#<%= ulFlow.ClientID %>');
+       <%-- var $lblStats = $('#<%= lblStats.ClientID %>');
+        var $ulFlow = $('#<%= ulFlow.ClientID %>');--%>
 
-        if ($trHistory.length === 0) {
+        <%--if ($trHistory.length === 0) {
             $lblStats.html('<%=PageLangs.Get("EForm_ApplyStatus", "目前狀態：發起")%>');
-            $('#<%= h2Status.ClientID %>').addClass('font-black');
+          $('#<%= h2Status.ClientID %>').addClass('font-black');
             $ulFlow.remove();
-        }
+        }--%>
 
         if ($trHistory.length > 0) {
 
@@ -50,7 +59,7 @@
             var instSignName = '<%=PageLangs.Get("instSignName", "加簽中")%>';
             var length = $trHistory.length;
 
-            $('#<%= h2Status.ClientID %>').addClass('font-red');
+           <%--$('#<%= h2Status.ClientID %>').addClass('font-red');--%>
 
             for (var i = 0; i < $trHistory.length; i++) {
                 var $signCell = $($trHistory[i]).find('td.SignCell');
@@ -121,14 +130,14 @@
                 var contentHtml = isLast && isRunning ? '<div class="S_here"></div>' : '<div><i class="fa fa-check"></i></div>';
                 var user = appendUsers[i];
                 var agnetHtml = '';
-
+                    
                 if (user.indexOf('(') >= 0) {
                     var splitIndex = user.indexOf('(');
                     agnetHtml = '<div class="proxy">' + user.substring(splitIndex) + '</div>';
                     user = user.substring(0, splitIndex);
                 }
 
-                $ulFlow.append('<li class="' + className + '" step-name="' + user + '">' + contentHtml + agnetHtml + '</li>');
+                /*$ulFlow.append('<li class="' + className + '" step-name="' + user + '">' + contentHtml + agnetHtml + '</li>');*/
             }
 
             if ($trHistory.length > 0 && $($trHistory[$trHistory.length - 1]).hasClass('TaskState_Approved')) {

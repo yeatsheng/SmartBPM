@@ -27,6 +27,7 @@
         {
             HasPermission = false;
             PermissionMsg = PageLangs.Get("eform049_CheckUser", "您沒有權限，經理級以上才可登入！");
+            return;
         }
 
         // 多國語處理
@@ -185,7 +186,7 @@
                                 <div class="col-6 pr-3">
                                     <div class="row ContentB">
                                         <div class="col-4 text-start pl-4">
-                                            <aspxform:XLabel ID="lblChangeEmp" runat="server"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblChangeEmp" runat="server" Width="100px"></aspxform:XLabel>
                                         </div>
                                         <div class="col-8" id="divAtcSelectCocode">
                                             <uc3:UcAtcSelectEmp runat="server" ID="UcAtcSelectEmp" />

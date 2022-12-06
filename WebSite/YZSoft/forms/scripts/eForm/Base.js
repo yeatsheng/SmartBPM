@@ -214,7 +214,7 @@ TOPCO = {
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                returnData = result;
+                returnData = null;
                 return;
             }
         });
@@ -259,8 +259,33 @@ TOPCO = {
         $actionButtons.find('select').removeAttr('disabled');
         $actionButtons.find('button').removeAttr('disabled');
         $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
+        $('div[id*="divRecedeBack"]').find('select').removeAttr('disabled');
+        $('div[id*="divRemind"]').find('input').removeAttr('disabled');
 
     },//鎖住表單上所有控件
+    clearEmptyItem: function (data, tableName, mustHasValColNames) {
+        var items = data.FormData[tableName];
+
+        if (mustHasValColNames === undefined) mustHasValColNames = [];
+
+        for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+            var keys = Object.keys(item);
+            var hasData = true;
+
+            for (var k = 0; k < keys.length; k++) {
+                var key = keys[k];
+
+                if (mustHasValColNames.indexOf(key) < 0) continue;
+
+                if (item[key] != '') continue;
+                hasData = false;
+            }
+
+            if (hasData) continue;
+            items.splice(i, 1);
+        }
+    },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
         TOPCO.initSwal();
         Swal.fire({
@@ -294,7 +319,13 @@ TOPCO = {
             type: 'text/css',
             href: '/BPM/YZSoft/forms/style/eForm/sweetalert2.min.css'
         }).appendTo('head');
-    }
+    },
+    banFormCopy: function () {
+        $('body').addClass('no-select');
+    },//禁止頁面選取功能
+    banFormReadFiles: function () {
+        $('#divFormFileUpload').find('a').removeClass('link');
+    }//禁止附加檔案下載
 };
 
 try {
@@ -335,6 +366,44 @@ agent.on({
         TOPCO.FnsReady.forEach(function (f) {
             f();
         });
+
+        if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
+
+        function handlerPermission() {
+            var postData = {
+                CoCode: YZSoft.LoginUser.CoCode,
+                Formid: YZSoft.TOPCO.FORMID,
+                Empno: YZSoft.LoginUser.Account,
+                Detpno: YZSoft.LoginUser.DeptNo
+            };
+            $.ajax({
+                type: 'Post',
+                url: '../../Handlers/Shared.ashx?method=GetPermission',
+                data: JSON.stringify(postData),
+                success: function (result) {
+                    try {
+                        var data = TOPCO.jsonStringToObj(result);
+                        if (data.success !== undefined && !data.success) {
+                            alert(data.errorMessage);
+                            return;
+                        }
+
+                        YZSoft.TOPCO.AllowCopy = data.AllowCopy;
+                        YZSoft.TOPCO.AllowPrint = data.AllowPrint;
+                        YZSoft.TOPCO.AllowReadFiles = data.AllowReadFiles;
+
+                        if (YZSoft.TOPCO.AllowCopy != 'Y') TOPCO.banFormCopy();
+                        if (YZSoft.TOPCO.AllowReadFiles != 'Y') TOPCO.banFormReadFiles();
+
+                    } catch (e) {
+                        return;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    return;
+                }
+            });
+        }
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
@@ -342,9 +411,14 @@ agent.on({
         TOPCO.showLoading(false);
         return result;
     },
-    SaveDraft: function (event, data) {
+    Save: function (event, data) {
         var result = true;
+
+        if (!(TOPCO.isFromPostSave === true)) return result;
+
+        TOPCO.isFromPostSave = undefined;
         if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+
         TOPCO.showLoading(false);
         return result;
     },

@@ -119,7 +119,7 @@
                     <br />
 
                     <div class="row TBborder justify-content-end reject-control">
-                        <div class="col-6 ContentB">
+                        <div class="col-6 ContentB AlignL">
                             <div class="col"></div>
                             <div class="col">
                                 <div class="form-check form-check-inline">
@@ -128,7 +128,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6 ContentB">
+                        <div class="col-6 ContentB AlignL">
                             <div class="col">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1">
@@ -180,7 +180,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked>
@@ -210,7 +210,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked>
@@ -321,7 +321,7 @@
                     </div>
                     <br />
 
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" HasOption="false" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
