@@ -23,6 +23,7 @@
         var srv = new FRM021Service(_dbSrv);
         var _procSrv = new ProcessService();
         var formData = GetFormData<Form021Data>();
+        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
         lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
         lblLendDateTitle.Text = PageLangs.Get("EForm021_LendDate", "借出日期");
@@ -67,10 +68,12 @@
         lblNeedDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidNeedDate.XDataBind);
         lblReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidReturnDate.XDataBind);
 
+        hidGroupChairman.Value = groupChairman;
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
         if (GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
         {
             uceFormApply.HasReportTo = true;
+            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
         }
 
         hidLendDate.XDataBind = hidLendDate.GetBPMBindingString(d1Table);
@@ -81,6 +84,7 @@
         if (Request["tid"] != null)
         {
             hidBpStation.Value = GetBPstation();
+            hidFormData.Value = formData.FRM021.DestinationUserA;
         }
 
         foreach (ListItem listItem in rblDocClass.Items)
@@ -234,6 +238,9 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidFormData" runat="server">
+                <input type="hidden" id="hidIsReportToChairman" runat="server">
+                <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -243,7 +250,7 @@
             }
 
             TOPCO.FnBeforeSubmit = function (data, action) {
-                return applyDoTransaction(data);
+                return applyDoTransaction(data, action);
             }
 
             TOPCO.FnsReady.push(function () {

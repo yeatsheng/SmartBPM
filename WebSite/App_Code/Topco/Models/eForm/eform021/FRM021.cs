@@ -10,5 +10,6 @@
         public string GroupForm { get; set; }
         public string IsShowDocClass { get; set; }
         public string DocClassOptions { get; set; }
+        public string DestinationUserA { get; set; }
 }
 

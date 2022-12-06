@@ -1,4 +1,4 @@
-﻿function applyDoTransaction(data) {
+﻿function applyDoTransaction(data,action) {
     var frm021 = data['FormData']['FRM021'];
     if (frm021 != null) {
         frm021['ProjNo'] = $('#uctApproveType_ddlProjNo select').val();
@@ -34,6 +34,14 @@
                     TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
                     TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
+                }
+                //action為送件則略過集董簽核
+                if ($('#hidIsReportToChairman').val() == 'NO') {
+                    var groupChairman = $('#hidGroupChairman').val();
+                    var destinationuserA = $("#hidFormData").val();
+                    if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
+                        destinationuserA = destinationuserA.replace(';' + groupChairman, '');
+                    TOPCO.setFormValue('FRM021', 'DestinationUserA', destinationuserA);
                 }
             } catch (e) {
                 return false;
