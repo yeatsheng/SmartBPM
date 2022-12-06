@@ -107,3 +107,23 @@ function PrintValueChange(val, e, target) {
     return true;
 }
 
+function ShowUserData() {
+    $('#txtEmpNameE').parent().parent().parent().removeClass('d-none');
+    $('#ddlPrintValue select').val('1');
+    $('#ddlPrintQty select').val('2');
+    $('#lblEmpNameC span').html(YZSoft.LoginUser.DisplayName);
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm011.ashx?method=GetPrintQty&CoCode=' + YZSoft.LoginUser.CoCode,
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+            $('#lblPrintQtyTip span').html(data.PrintQtyTip);
+            $('#hidPrintQtyTipTitleKey input').val(data.PrintQtyTipTitleKey);
+            $('#hidGroupForm input').val(data.GroupForm);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+        }
+    });
+}
+

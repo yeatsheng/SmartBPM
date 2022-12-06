@@ -24,13 +24,13 @@
         //lblDeptNameC.Text = LoginUser.UserDeptName;
         //lblEMail.Text = LoginUser.Mail;
 
-        var PrintQty = srv.GetPrintQty(LoginUser.CoCode);
-        foreach(var item in PrintQty)
-        {
-            lblPrintQtyTip.Text = item.PrintQtyTip;
-            hidPrintQtyTipTitleKey.Text = item.PrintQtyTipTitleKey;
-            hidGroupForm.Text = item.GroupForm;
-        }
+        //var PrintQty = srv.GetPrintQty(LoginUser.CoCode);
+        //foreach(var item in PrintQty)
+        //{
+        //    lblPrintQtyTip.Text = item.PrintQtyTip;
+        //    hidPrintQtyTipTitleKey.Text = item.PrintQtyTipTitleKey;
+        //    hidGroupForm.Text = item.GroupForm;
+        //}
         // 多國語處理
         InitializeLang();
 
@@ -65,7 +65,7 @@
         hidPrintText.Express = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
         hidPrintText.HiddenExpress = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
 
-        if (formData.APP_EFORM_COMMON.IsBatchHandler == false)
+        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == false)
         {
             hidIsBatchHandler.Text = "false";
             uceFormApply.HasSave = false;
@@ -317,6 +317,7 @@
 		}
 		
         TOPCO.FnsReady.push(function () {
+            ShowUserData();
             if ($('#hidIsBatchHandler input').val() == 'false')
                 TOPCO.lockRejectForm();
         });

@@ -44,5 +44,24 @@ public class eForm011 : YZServiceHandler
         }
 
         return result;
-    }    
+    }
+
+    public object GetPrintQty(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var CoCode = yz.GetString("CoCode");
+        var data = _frmSrv.GetPrintQty(CoCode).FirstOrDefault();
+        return new PrintQtyData
+        {
+            PrintQtyTip = data.PrintQtyTip,
+            PrintQtyTipTitleKey = data.PrintQtyTipTitleKey,
+            GroupForm = data.GroupForm
+        };
+    }
+}
+class PrintQtyData
+{
+    public string PrintQtyTip { get; set; }
+    public string PrintQtyTipTitleKey { get; set; }
+    public string GroupForm { get; set; }
 }
