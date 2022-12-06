@@ -68,7 +68,7 @@
         if (formData.APP_EFORM_COMMON.IsBatchHandler == false)
         {
             hidIsBatchHandler.Text = "false";
-
+            uceFormApply.HasSave = false;
         }
 
         Bind(srv);
