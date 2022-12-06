@@ -168,14 +168,17 @@ public class ProcessService
     /// <returns></returns>
     public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns, bool IsCosignByAdd = false)
     {
+        if (cosigns == null || !cosigns.Any()) return string.Empty;
+
         if (IsCosignByAdd) return string.Join(";", cosigns.Select(x => x.CosignUser));
 
         #region 依照組織階層層級進行人員排序
-        var sql = @"
+        var whereEmpnos = string.Join(",", cosigns.Select(x => string.Format("'{0}'", x.CosignUser)));
+        var sql = string.Format(@"
             with t as (
               select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel
               from dcd003$master
-              where length(empno) > 0 and instr('1,2',estatus) > 0  and instr(:empnos,empno) > 0
+              where length(empno) > 0 and instr('1,2',estatus) > 0 and empno in ({0})
             ),
             a as (
               select empno,empnamec,cocode,xdatetime,adm_rank,dclass,dlevel
@@ -186,16 +189,12 @@ public class ProcessService
             from a
             where rid = 1
             order by adm_rank DESC, dclass ASC, dlevel ASC
-        ";
-        var sqlParams = new
-        {
-            empnos = string.Join(";", cosigns.Select(x => x.CosignUser))
-        };
+        ", whereEmpnos);
         #endregion
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var data = ee.Query<APP_EFORM_COSIGN>(sql, sqlParams);
+            var data = ee.Query<APP_EFORM_COSIGN>(sql);
             return string.Join(";", data.Select(x => x.CosignUser));
         }
     }

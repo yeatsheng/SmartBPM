@@ -25,9 +25,6 @@
         // 讀取BPMException 或頂層Exception(最原始的Exception)
         Exception exp = Server.GetLastError();
 
-        //套用GrayLog
-        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, exp, String.Format("{0} Application_Error", YZAuthHelper.LoginUserAccount));
-
         while (exp != null)
         {
             if (exp is BPMException)
