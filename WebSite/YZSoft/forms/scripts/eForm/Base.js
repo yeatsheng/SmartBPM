@@ -407,7 +407,7 @@ agent.on({
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
-        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data);
+        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
         TOPCO.showLoading(false);
         return result;
     },
