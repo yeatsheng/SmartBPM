@@ -113,7 +113,12 @@ function ShowUserData() {
     $('#txtEmpNameE').parent().parent().parent().removeClass('d-none');
     $('#ddlPrintValue select').val('1');
     $('#ddlPrintQty select').val('2');
-    $('#lblEmpNameC span').html(YZSoft.LoginUser.DisplayName);
+    $('#lblEmpNameC span').text(YZSoft.LoginUser.UserName);
+    $('#lblDutyScriptC span').text(YZSoft.LoginUser.UserDutyScript);
+    $('#lblDeptNameC span').text(YZSoft.LoginUser.UserDeptFullName);
+    $('#lblEMail span').text(YZSoft.LoginUser.Mail);
+    $('#lblDutyScriptE span').text(YZSoft.LoginUser.UserDutyScriptE);
+    $('#lblDeptNameE span').text(YZSoft.LoginUser.UserDeptNameE);
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm011.ashx?method=GetPrintQty&CoCode=' + YZSoft.LoginUser.CoCode,

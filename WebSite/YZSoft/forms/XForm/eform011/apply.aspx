@@ -15,22 +15,10 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        uceFormApply.HasSave = true;
         var formData = GetFormData<Form011Data>();
         var masterTable = "FRM011";
         var srv = new FRM011Service(_dbSrv);
-        //lblEmpNameC.Text = LoginUser.UserName;
-        //lblDutyScriptC.Text = LoginUser.UserDutyScript;
-        //lblDeptNameC.Text = LoginUser.UserDeptName;
-        //lblEMail.Text = LoginUser.Mail;
 
-        //var PrintQty = srv.GetPrintQty(LoginUser.CoCode);
-        //foreach(var item in PrintQty)
-        //{
-        //    lblPrintQtyTip.Text = item.PrintQtyTip;
-        //    hidPrintQtyTipTitleKey.Text = item.PrintQtyTipTitleKey;
-        //    hidGroupForm.Text = item.GroupForm;
-        //}
         // 多國語處理
         InitializeLang();
 
@@ -65,10 +53,10 @@
         hidPrintText.Express = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
         hidPrintText.HiddenExpress = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
 
-        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == false)
+        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
         {
-            hidIsBatchHandler.Text = "false";
-            uceFormApply.HasSave = false;
+            hidIsBatchHandler.Text = "true";
+            uceFormApply.HasSave = true;
         }
 
         Bind(srv);
@@ -318,7 +306,7 @@
 		
         TOPCO.FnsReady.push(function () {
             ShowUserData();
-            if ($('#hidIsBatchHandler input').val() == 'false')
+            if ($('#hidIsBatchHandler input').val() != 'true')
                 TOPCO.lockRejectForm();
         });
             validateMsg = {
