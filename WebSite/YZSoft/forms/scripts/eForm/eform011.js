@@ -5,6 +5,17 @@
     frm011['CompanyFax'] = $('#atcCompanyFax input').val();
     frm011['CompanyAddressE'] = $('#atcCompanyAddressE input').val();
 
+    if ($('#hidBpStation').val() == '') {
+        frm011['PrintText'] = $('#ddlPrintValue select :selected').text();
+        frm011['PrintQtyTip'] = $('#lblPrintQtyTip span').text();
+        frm011['EmpNameC'] = $('#lblEmpNameC span').text();
+        frm011['DutyScriptC'] = $('#lblDutyScriptC span').text();
+        frm011['DeptNameC'] = $('#lblDeptNameC span').text();
+        frm011['EMail'] = $('#lblEMail span').text();
+        frm011['DutyScriptE'] = $('#lblDutyScriptE span').text();
+        frm011['DeptNameE'] = $('#lblDeptNameE span').text();
+    }
+
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -89,11 +100,7 @@ function validation(data) {
 }
 
 function showEng(val, str, el) {
-    if (val == '1') {
-        $(el).parent().parent().parent().removeClass('d-none');
-        return false;
-    }
-    else {
+    if (val == '2') {
         $(el).parent().parent().parent().addClass('d-none');
         //清除英文欄位資料
         $(el).find('input').val('');
@@ -103,6 +110,10 @@ function showEng(val, str, el) {
         $(el).parent().parent().parent().find('#txtRemark textarea').val('');
         return true;
     }
+    else {
+        $(el).parent().parent().parent().removeClass('d-none');
+        return false;
+    }
 }
 function PrintValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
@@ -110,7 +121,6 @@ function PrintValueChange(val, e, target) {
 }
 
 function ShowUserData() {
-    $('#txtEmpNameE').parent().parent().parent().removeClass('d-none');
     $('#ddlPrintValue select').val('1');
     $('#ddlPrintQty select').val('2');
     $('#lblEmpNameC span').text(YZSoft.LoginUser.UserName);
