@@ -29,9 +29,7 @@
         var formData = GetFormData<Form012Data>();
         if (formData != null)
         {
-            //UcAtcSelectEmp.CoCode = formData.FRM049.ChangeEmpCocode;
-            //UcAtcInDeptno.CoCode = formData.FRM049.NewCocode;
-            //UcAtcInLeader.CoCode = formData.FRM049.NewCocode;
+
         }
 
         dtpDutyDate.XDataBind = dtpDutyDate.GetBPMBindingString(masterTable);//值星日期
@@ -57,11 +55,7 @@
         atcOD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
         atcOD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
-        //共用範例
-        //ddlApplyDeptNO.XDataBind = ddlApplyDeptNO.GetBPMBindingString(BindTable);
-
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);//備註
-        //txtDescContent.XDataBind = txtDescContent.GetBPMBindingString(masterTable);
 
         Bind(srv);
     }
@@ -75,7 +69,7 @@
         atcDelegate.DataSource = srv.GetDelegate();//service裡面的sql
         atcDelegate.DataBind();
         //值星主管function
-        atcOD.DataSource = srv.GetOD(LoginUser.UserID);//LoginUser.UserID先抓登入人員工號給FRM012Service
+        atcOD.DataSource = srv.GetOD(LoginUser.UserID);
         atcOD.DataBind();
 
     }
@@ -88,13 +82,6 @@
     /// </summary>
     private void InitializeLang()
     {
-        //系統名稱
-        //ddlSystemId.Items.Remove(string.Empty);
-        //foreach (ListItem listItem in ddlSystemId.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("SN{0}", listItem.Value), listItem.Text);
-        //}
-        //ddlSystemId.Items.Insert(0, new ListItem("", ""));
 
     }
 
@@ -151,7 +138,6 @@
                             <%=PageLangs.Get("EForm012_DutyArea", "值星區域")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-
                             <aspxform:XDropDownList ID="ddlDutyArea" runat="server">
                                 <asp:ListItem Value="0" Text=""></asp:ListItem>
                                 <asp:ListItem Value="01" Text="台北-1F"></asp:ListItem>
@@ -171,7 +157,6 @@
 
                             </aspxform:XDropDownList>
                         </div>
-
                     </div>
 
                     <div class="row TBborder">
@@ -278,22 +263,9 @@
                             <%=PageLangs.Get("EForm012_Delegate", "委託人員")%>                           
                         </div>
                         <div class="col-4 ContentA AlignL">
-                 
-          
-                                   <%-- <aspxform:XLabel ID="lblChangeEmp" runat="server" Width="100px"></aspxform:XLabel>
-                                    <uc3:UcAtcSelectEmp runat="server" ID="UcAtcSelectEmp" />--%>
-
-                                    <cc1:AutoComplete ID="atcDelegate" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee" 
-                                    OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
-                                    <%--<Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
-                                            Title="工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
-                                            Title="中文姓名" />
-                                    </Columns>--%>
-                                </cc1:AutoComplete>
-                            
-             
+                            <cc1:AutoComplete ID="atcDelegate" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee"
+                                OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
+                            </cc1:AutoComplete>
                         </div>
                    
                         <div class="col-2 Title bg-gray">	
@@ -301,34 +273,21 @@
                             <%=PageLangs.Get("EForm012_OD", "值星主管")%>                          
                         </div>
                         <div class="col-4 ContentA AlignL">
-                   
-                                    <%--<aspxform:XLabel ID="lblChangeEmpCocode" runat="server"></aspxform:XLabel>--%>
-                                    <cc1:AutoComplete ID="atcOD" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee" >
-                                    <%--<Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
-                                            Title="工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
-                                            Title="中文姓名" />
-                                    </Columns>--%>
-                                </cc1:AutoComplete>
-                                    <%--<input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />--%>
-
-
+                            <%--<aspxform:XLabel ID="lblChangeEmpCocode" runat="server"></aspxform:XLabel>--%>
+                            <cc1:AutoComplete ID="atcOD" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee">                              
+                            </cc1:AutoComplete>
                         </div>
                     </div>
                     <h2 class="CenterTitle font-red"><%=PageLangs.Get("EForm012_selectOD", "1.請於「送件」點選當周之值星主管")%></h2>
 
                     <br />
 
-   <%--                 <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />--%>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                     <uc3:uceFormComment ID="uceFormComment" runat="server" />
                     <br />
 
-                   <%-- <div id="divApplyTypeRemark" class="is007">
-                    </div>--%>
 
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                     <uc3:uceFormApply ID="uceFormApply" runat="server" />
@@ -346,6 +305,19 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
 
+        <script type="text/javascript">
+		TOPCO.FnBeforeDraft = function (data) {
+			//暫存前事件
+		}
+
+		TOPCO.FnBeforeSubmit = function (data) {
+			//送件前事件
+		}
+		
+		TOPCO.FnsReady.push(function () {
+			//表單載入後事件
+        });
+        </script>
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
@@ -355,11 +327,6 @@
                 dtpDutyDateValue: '<%= PageLangs.Get("eform012_validate_dtpDutyDate","請選擇值星日期") %>',
                 ddlDutyAreaValue: '<%= PageLangs.Get("eform012_validate_ddlDutyArea","請選擇區域") %>',
                 atcODValue: '<%= PageLangs.Get("eform006_validate_OD","請選擇值星主管") %>',
-
-                <%--CosignUserValue: '<%= PageLangs.Get("eform006_validate_CosignUser","請填寫會簽人員") %>',--%>
-                <%--DropDownList(029方法)
-                noSystemName: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_SystemName", "系統名稱"))%>',--%>
-
             };
         });
     </script>
