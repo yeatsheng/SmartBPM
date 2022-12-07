@@ -43,6 +43,8 @@ function validation(data) {
     $("div[id=lblCompanyAddressCTitle]").find('span').removeClass('font-red');
     $("div[id=lblCompanyTelephoneTitle]").find('span').removeClass('font-red');
     $("div[id=lblCompanyFaxTitle]").find('span').removeClass('font-red');
+    $("div[id=lblEmpNameETitle]").find('span').removeClass('font-red');
+    $("div[id=lblCompanyAddressETitle]").find('span').removeClass('font-red');
     if (frm011['CompanyAddressC'] == '') {
         msg += (validateMsg['atcCompanyAddressCValue'] + '\n');
         result = false;

@@ -179,7 +179,7 @@
                         <div class="col-10 ContentB">
                             <cc1:AutoComplete ID="atcCompanyAddressC" runat="server" ValueField="CompanyAddressC" TextField="CompanyAddressC" SearchField="CompanyAddressC">
                                 <Columns>
-                                    <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressC" Title="中文地址" Width="500px" />
+                                    <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressC" Title="中文地址" Width="1000px" />
                                 </Columns>
                             </cc1:AutoComplete>
                         </div>
@@ -268,7 +268,7 @@
                             <div class="col-10 ContentB">
                                 <cc1:AutoComplete ID="atcCompanyAddressE" runat="server" ValueField="CompanyAddressE" TextField="CompanyAddressE" SearchField="CompanyAddressE">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressE" Title="英文地址" Width="500px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressE" Title="英文地址" Width="1000px" />
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
