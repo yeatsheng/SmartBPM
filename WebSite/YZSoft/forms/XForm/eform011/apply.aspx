@@ -91,6 +91,10 @@
         lblCompanyFaxTitle.Text = PageLangs.Get("EForm011_CompanyFax", "傳真");
         lblEmpNameETitle.Text = PageLangs.Get("EForm011_EmpNameE", "英文姓名");
         lblCompanyAddressETitle.Text = PageLangs.Get("EForm011_CompanyAddressE", "英文地址");
+        foreach (ListItem listItem in ddlPrintValue.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform011_PrintValue_{0}", listItem.Value), listItem.Text);
+        }
     }
 </script>
 <!DOCTYPE html>
@@ -150,7 +154,7 @@
                             <aspxform:XLabel ID="lblEmpNameC" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm011_DutyScriptCt", "中文職稱")%>
+                            <%=PageLangs.Get("EForm011_DutyScriptC", "中文職稱")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblDutyScriptC" runat="server"></aspxform:XLabel>
