@@ -25,9 +25,6 @@
         // 讀取BPMException 或頂層Exception(最原始的Exception)
         Exception exp = Server.GetLastError();
 
-        //套用GrayLog
-        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, exp, "Application_Error");
-
         while (exp != null)
         {
             if (exp is BPMException)
@@ -75,7 +72,7 @@
         //Response.StatusCode = 200;
 
         //套用GrayLog         
-        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, new Exception(errmsg), string.Format("WriteJsonException:{0}", stacktrace));
+        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, new Exception(errmsg), string.Format("{0} WriteJsonException:{1}", YZAuthHelper.LoginUserAccount, stacktrace));
 
         JsonItem rv = new JsonItem();
         rv.Attributes.Add("success", false);
@@ -92,7 +89,7 @@
     private void WriteAspxException(string errmsg, string stacktrace)
     {
         //套用GrayLog         
-        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, new Exception(errmsg), string.Format("WriteAspxException:{0}", stacktrace));
+        new Topco.Utility.Services.LogService().Log(Topco.Utility.Services.LogLevel.Warning, new Exception(errmsg), string.Format("{0} WriteAspxException:{1}", YZAuthHelper.LoginUserAccount, stacktrace));
 
         StringBuilder sb = new StringBuilder();
 

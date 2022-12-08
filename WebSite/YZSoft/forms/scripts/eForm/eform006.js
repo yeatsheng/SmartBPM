@@ -48,6 +48,7 @@ function applyDoTransaction(data) {
 function validation(data) {
     var msg = '';
     var frm006 = data['FormData']['FRM006'];
+    var cosign = data['FormData']['APP_EFORM_COSIGN'];
     if (frm006['Topic'] == '') {
         msg += (validateMsg['txtTopicValue'] + '\n');
         result = false;
@@ -56,7 +57,7 @@ function validation(data) {
         msg += (validateMsg['txtDescContentValue'] + '\n');
         result = false;
     }
-    if ($('#divCoSign textarea').val() == '') {
+    if (cosign.length < 1) {
         msg += (validateMsg['CosignUserValue'] + '\n');
         result = false;
     }

@@ -73,6 +73,7 @@
         }
 
         if (btn) {
+            TOPCO.isFromPostSave = true;
             TOPCO.showLoading();
             btn.click();
         }

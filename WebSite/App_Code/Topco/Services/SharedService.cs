@@ -155,7 +155,11 @@ public class SharedService
 
         try
         {
-            return Convert.ToInt16(Convert.ToString(ee.ExecuteScalar(sql, sqlParams))) > 0;
+            var data = Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
+
+            if (string.IsNullOrEmpty(data)) return false;
+
+            return Convert.ToInt16(data) > 0;
         }
         catch (Exception ex)
         {
