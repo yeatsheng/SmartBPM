@@ -21,7 +21,7 @@
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
         lblNeedDateTitle.Text = PageLangs.Get("EForm021_NeedDate", "需用日期");
-        lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");        
+        lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
 
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
@@ -101,6 +101,11 @@
                 lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
                 dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
                 txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
+            }
+
+            if (item.IsMultiSelect.Equals("Y"))
+            {
+                tfootadd.Visible = true;
             }
         }
         foreach (ListItem listItem in rblDocClass.Items)
@@ -233,7 +238,7 @@
                             </tr>                           
                          </tbody>
                          <tfoot>
-                             <tr><td colspan="3"><button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm021_AddApply", "新增申請")%></button></td></tr>
+                             <tr id="tfootadd" runat="server" visible="false"><td colspan="3"><button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm021_AddApply", "新增申請")%></button></td></tr>
                         </tfoot>
                     </table>
                     <div class="mt-4">

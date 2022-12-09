@@ -213,13 +213,15 @@ function delD1Row(obj) {
     grid.deleteBlocks(index - 1, 1);
 }
 
-//預設明細第一筆資料刪除鈕不顯示
+//預設明細第一筆資料刪除欄位不顯示
 function showdelBtn() {
     //無專案簽核時的設定
-    $('#tableD1 tr:eq(1) div button').addClass('d-none'); 
+    $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none'); 
     //有專案簽核時的設定
-    if ($('#hidIsShowApproveType').val() == '')
-        $('#tableD1 tr:eq(2) div button').addClass('d-none'); 
+    if ($('#hidIsShowApproveType').val() == '') {
+        $('#thDelete').addClass('d-none'); 
+        $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none'); 
+    }       
 }
 
 function showReturnDate(val, docno, str, el) {
