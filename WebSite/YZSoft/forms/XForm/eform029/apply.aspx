@@ -90,8 +90,8 @@
         btnOneYear.Value = PageLangs.Get("EForm175_rblAuditInterval_3", "一年");
 
         //使用人員名單
-        ccEmpList.Columns[0].Title = PageLangs.Get("JobNo", ccEmpList.Columns[0].Title);
-        ccEmpList.Columns[1].Title = PageLangs.Get("ChineseName", ccEmpList.Columns[1].Title);
+        ccEmpList.Columns[0].Title = PageLangs.Get("EmpNo", ccEmpList.Columns[0].Title);
+        ccEmpList.Columns[1].Title = PageLangs.Get("EForm_empname", ccEmpList.Columns[1].Title);
     }
 </script>
 <!DOCTYPE html>
@@ -119,7 +119,7 @@
                     <br />
 
                     <div class="row TBborder justify-content-end reject-control">
-                        <div class="col-6 ContentB">
+                        <div class="col-6 ContentB AlignL">
                             <div class="col"></div>
                             <div class="col">
                                 <div class="form-check form-check-inline">
@@ -128,7 +128,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6 ContentB">
+                        <div class="col-6 ContentB AlignL">
                             <div class="col">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="rblUseYN" id="rbCancel" value="1">
@@ -172,7 +172,7 @@
                             <%=PageLangs.Get("EForm029_UserNo", "使用者代號")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <input class="form-control w-50" id="txtUserNo" />
+                            <input class="form-control w-50" id="txtUserNo" maxlength="20" />
                         </div>
                     </div>
 
@@ -180,7 +180,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="instalSoftWareOptions" id="rbNeedless" value="Needless" checked>
@@ -210,7 +210,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm029_InstalSoftWare", "安裝新軟體")%>
                         </div>
-                        <div class="col-10 ContentB BrText">
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked>
@@ -289,7 +289,7 @@
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
                                             Title="工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
                                             Title="中文姓名" />
                                     </Columns>
                                 </cc1:AutoComplete>
@@ -321,7 +321,7 @@
                     </div>
                     <br />
 
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" HasOption="false" />
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />

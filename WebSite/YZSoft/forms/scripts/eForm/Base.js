@@ -1,23 +1,6 @@
 ﻿var confirmButtonText = '確認';
 var cancelButtonText = '取消';
 
-try {
-    $.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert2.min.js');
-
-    $('<link/>', {
-        rel: 'stylesheet',
-        type: 'text/css',
-        href: '/BPM/YZSoft/forms/style/eForm/sweetalert2.min.css'
-    }).appendTo('head');
-
-    alert = function (msg, func, icon) {
-        TOPCO.alert(msg, func, icon);
-    }
-
-} catch (e) {
-    console.log(e);
-}
-
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     FnsReady: [],
@@ -70,9 +53,11 @@ TOPCO = {
         return -1;
     }, //依照BPM工具列按鈕名稱取得索引位置
     handleNoPermisson: function (msg) {
-        alert(msg);
-        $('form').remove();
-        window.parent.history.go(-1);
+        $(document).ready(function () {
+            alert(msg);
+            $('form').remove();
+            window.parent.history.go(-1);
+        });
     },//沒有權限的表單處理
     convertToHTML: function (val) {
         if (val === undefined || val == null) return "";
@@ -229,7 +214,7 @@ TOPCO = {
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                returnData = result;
+                returnData = null;
                 return;
             }
         });
@@ -274,9 +259,11 @@ TOPCO = {
         $actionButtons.find('select').removeAttr('disabled');
         $actionButtons.find('button').removeAttr('disabled');
         $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
-         
+        $('div[id*="divRecedeBack"]').find('select').removeAttr('disabled');
+        $('div[id*="divRemind"]').find('input').removeAttr('disabled');
+
     },//鎖住表單上所有控件
-    clearEmptyItem: function(data, tableName, mustHasValColNames) {
+    clearEmptyItem: function (data, tableName, mustHasValColNames) {
         var items = data.FormData[tableName];
 
         if (mustHasValColNames === undefined) mustHasValColNames = [];
@@ -300,6 +287,7 @@ TOPCO = {
         }
     },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
+        TOPCO.initSwal();
         Swal.fire({
             icon: icon,
             text: msg,
@@ -310,6 +298,7 @@ TOPCO = {
         });
     },//跳出提示訊息
     confirm: function (msg, func, icon) {
+        TOPCO.initSwal();
         Swal.fire({
             icon: icon,
             text: msg,
@@ -319,9 +308,37 @@ TOPCO = {
         }).then((result) => {
             func(result.isConfirmed, result);
         });
-    }
+    },
+    initSwal() {
+        if (typeof (Swal) != 'undefined') return;
+
+        $.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert2.min.js');
+
+        $('<link/>', {
+            rel: 'stylesheet',
+            type: 'text/css',
+            href: '/BPM/YZSoft/forms/style/eForm/sweetalert2.min.css'
+        }).appendTo('head');
+    },
+    banFormCopy: function () {
+        $('body').addClass('no-select');
+    },//禁止頁面選取功能
+    banFormReadFiles: function () {
+        $('#divFormFileUpload').find('a').removeClass('link');
+    }//禁止附加檔案下載
 };
 
+try {
+
+    TOPCO.initSwal();
+
+    alert = function (msg, func, icon) {
+        TOPCO.alert(msg, func, icon);
+    }
+
+} catch (e) {
+    console.log(e);
+}
 
 agent.on({
     ready: function () {
@@ -336,6 +353,10 @@ agent.on({
             })
         }
 
+        if (TOPCO.getUrlParams().did !== undefined) {
+            $('#uceFormApplyInfoHR_lblFormInstID span').html(TOPCO.getUrlParams().did);
+        }
+
         //有EIP外框
         if (window.parent.parent.location.href != window.parent.location.href) {
             var eipPrint = window.parent.parent.document.getElementById('panelicon');
@@ -345,6 +366,44 @@ agent.on({
         TOPCO.FnsReady.forEach(function (f) {
             f();
         });
+
+        if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
+
+        function handlerPermission() {
+            var postData = {
+                CoCode: YZSoft.LoginUser.CoCode,
+                Formid: YZSoft.TOPCO.FORMID,
+                Empno: YZSoft.LoginUser.Account,
+                Detpno: YZSoft.LoginUser.DeptNo
+            };
+            $.ajax({
+                type: 'Post',
+                url: '../../Handlers/Shared.ashx?method=GetPermission',
+                data: JSON.stringify(postData),
+                success: function (result) {
+                    try {
+                        var data = TOPCO.jsonStringToObj(result);
+                        if (data.success !== undefined && !data.success) {
+                            alert(data.errorMessage);
+                            return;
+                        }
+
+                        YZSoft.TOPCO.AllowCopy = data.AllowCopy;
+                        YZSoft.TOPCO.AllowPrint = data.AllowPrint;
+                        YZSoft.TOPCO.AllowReadFiles = data.AllowReadFiles;
+
+                        if (YZSoft.TOPCO.AllowCopy != 'Y') TOPCO.banFormCopy();
+                        if (YZSoft.TOPCO.AllowReadFiles != 'Y') TOPCO.banFormReadFiles();
+
+                    } catch (e) {
+                        return;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    return;
+                }
+            });
+        }
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
@@ -354,12 +413,25 @@ agent.on({
     },
     Save: function (event, data) {
         var result = true;
+
+        if (!(TOPCO.isFromPostSave === true)) return result;
+
+        TOPCO.isFromPostSave = undefined;
         if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+
         TOPCO.showLoading(false);
         return result;
     },
     afterSubmit: function (proc, info) {
         if (info.success != true) TOPCO.showLoading(false);
+
+        var postData = {
+            TaskID: info.TaskID,
+            HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
+        };
+
+        if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
+
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
     }
 });

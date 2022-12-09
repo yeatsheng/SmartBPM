@@ -44,7 +44,7 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="false"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -64,7 +64,7 @@
                         </div>
                     </div>
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false"/>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />

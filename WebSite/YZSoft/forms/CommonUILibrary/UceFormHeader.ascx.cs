@@ -6,6 +6,13 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
 
     public string FormName { get; set; }
     public string CoCode { get; set; }
+    public string CommonAPIURL
+    {
+        get
+        {
+            return _config.GetSetting("CommonAPI");
+        }
+    }
 
     public YZSoft_forms_CommonUILibrary_UceFormHeader()
     {

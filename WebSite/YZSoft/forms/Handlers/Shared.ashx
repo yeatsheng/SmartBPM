@@ -9,6 +9,15 @@ using Newtonsoft.Json.Linq;
 
 public class Shared : YZServiceHandler
 {
+    private readonly SharedService _sharedSrv;
+    private readonly ProcessService _procSrv;
+
+    public Shared()
+    {
+        _sharedSrv = new SharedService();
+        _procSrv = new ProcessService();
+    }
+
     /// <summary>
     /// 取得簽核腳色
     /// </summary>
@@ -65,6 +74,97 @@ public class Shared : YZServiceHandler
         }
         return null;
     }
+    /// <summary>
+    /// 設定關卡補充資訊
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object SetExtraStepInfo(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var data = yzReq.GetFromPostData<ExtraStepDataModel>();
+
+        _sharedSrv.SetExtraStepInfo(data);
+
+        return null;
+    }
+
+    public object OrderEmp(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<OrderEmpModel>();
+            var consignData = data.empnos.Split(';').Select(x => new APP_EFORM_COSIGN
+            {
+                CosignUser = x
+            });
+
+            data.empnos = _procSrv.GetBPCoSignAllUsers(consignData);
+            return data;
+        }
+        catch (Exception ex)
+        {
+            var errMsg = string.Empty;
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex, errMsg);
+            throw ex;
+        }
+    }
+
+
+    public object GetPermission(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var qData = yzReq.GetFromPostData<PermissionQueryModel>();
+
+            qData.Empno = qData.Empno ?? LoginUser.UserID;
+            qData.Detpno = qData.Detpno ?? LoginUser.UserDeptNo;
+
+            using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMDBConnString))
+            {
+                #region 稽核判斷與處理
+                var isAudit = _sharedSrv.IsAudit(qData.Empno);
+
+                if (!isAudit)
+                {
+                    var fakeAuditEmpnos = _sharedSrv.GetCommonSettings(ee, "FormPermission_Ignore").FirstOrDefault().Value1;
+                    isAudit = fakeAuditEmpnos.Contains(qData.Empno);
+                }
+
+                if (isAudit)
+                {
+                    return new PermissionModel
+                    {
+                        AllowCopy = "Y",
+                        AllowPrint = "Y",
+                        AllowReadFiles = "Y"
+                    };
+                }
+                #endregion
+
+                var isCheck = _sharedSrv.HasCheckFormPermission(ee, qData);
+
+                if (!isCheck)
+                {
+                    return new PermissionModel
+                    {
+                        AllowCopy = "Y",
+                        AllowPrint = "Y",
+                        AllowReadFiles = "Y"
+                    };
+                }
+
+                return _sharedSrv.GetFormPermission(ee, qData);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+            throw ex;
+        }
+    }
 }
 
 class CoSignPostModel
@@ -77,4 +177,9 @@ class HandleFormModel
 {
     public int? taskid { get; set; }
     public string dfaftid { get; set; }
+}
+
+class OrderEmpModel
+{
+    public string empnos { get; set; }
 }

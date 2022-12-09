@@ -114,6 +114,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
             }
             catch (Exception exp)
             {
+                _logSrv.Log(LogLevel.Warning, exp.InnerException, string.Format("{0} {1}.{2} 出現例外錯誤", YZAuthHelper.LoginUserAccount, this.GetType().FullName, context.Request.Params["method"]));
                 throw exp.InnerException;
             }
 
@@ -175,7 +176,8 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         YZAuthHelper.AshxAuthCheck();
 
         //非表單相關的handler不用進行後續的程式處理
-        if (!context.Request.Path.StartsWith("/BPM/YZSoft/Forms/Handlers/")) return;
+        if (!context.Request.Path.StartsWith("/BPM/YZSoft/Forms/Handlers/")
+            && (context.Request.UrlReferrer == null || !context.Request.UrlReferrer.AbsolutePath.Contains("TaskTraceInfo.aspx"))) return;
 
         try
         {
@@ -192,13 +194,22 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
                 {
                     LoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
                 }
-
-                PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+                var query = new LangQueryModel
                 {
                     ProjName = "BPM",
                     PageName = PageName,
                     Lang = LoginUser.Language,
-                });
+                };
+
+                var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
+                var cache = HttpRuntime.Cache;
+
+                if (cache.Get(cacheKey) == null)
+                    cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+
+                PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
+
+                if (PageLangs == null) PageLangs = new Dictionary<string, string>();
             }
         }
         catch (Exception)

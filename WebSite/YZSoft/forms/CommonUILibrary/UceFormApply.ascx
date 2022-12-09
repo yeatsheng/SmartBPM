@@ -1,12 +1,14 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UceFormApply.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UceFormApply" ClientIDMode="Static" %>
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
-<div class="row" runat="server" id="dibRemind" visible="false">
+<div class="row pb-3" id="divRemind" runat="server" visible="false">
     <div class="col-12">
-        <asp:CheckBox ID="chkReminds" runat="server" AutoPostBack="false" CssClass="s9lh14ls1" Text="表單歸檔後，請通知我。" />
+        <input type="checkbox" id="chkReminds" onclick="setReminds(this);" />
+        <label for="chkReminds"><%= PageLangs.Get("EForm_FormApply_Msg_1", "表單歸檔後，請通知我。") %></label>
+        <aspxform:XTextBox ID="hidFinishRemiderJson" runat="server" HiddenInput="true" XDataBind="BPMFORMDBConnString:APP_EFORM_COMMON.FinishRemiderJson"></aspxform:XTextBox>
     </div>
 </div>
-<div class="Btns">
+<div class="Btns pb-1">
     <button type="button" id="btnAppendSigns" name="btnAppendSigns" class="btnAll btn d-none" onclick="btnAppendSignsClick(this);"><%= PageLangs.Get("uceformapply_btnAppendSigns", "加簽") %></button>
     <button type="button" id="btnPrint" name="btnPrint" runat="server" class="btnAll d-none" onclick="TOPCO.print();"><%= PageLangs.Get("Print", "列印") %></button>
     <button type="button" id="btnDelete" name="btnDelete" runat="server" class="btnAll d-none" onclick="doDeleteForm();"><%= PageLangs.Get("Delete", "刪除") %></button>
@@ -22,15 +24,30 @@
     <asp:ImageButton ID="Custom_PostSaveDraft_XButton" runat="server" ImageUrl="../images/eform/form_icon_temp.gif" OnClientClick="return PostSave(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="ibtnBack" runat="server" ImageUrl="../images/eform/form_icon_back.gif" OnClientClick="backTo();" />
 </div>
+<div class="w-100 text-center d-none" id="divRecedeBack">
+    <span id="lblDesignatedReturnee"><%= PageLangs.Get("DesignatedReturnee","指定退件人：") %></span>
+    <aspxform:XDropDownList ID="Custom_RecedeBack_XDropDownList" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+</div>
 <script>
     agent.on({
         ready: function () {
             YZSoft.TOPCO.PREFIX = "uceFormApply";
+
+            var $hidFinishRemiderJson = $('div[id*="hidFinishRemiderJson"] input');
+            if ($hidFinishRemiderJson.length > 0 && $hidFinishRemiderJson.val() != '') {
+                try {
+                    var data = data = TOPCO.jsonStringToObj($hidFinishRemiderJson.val());
+                    var matchData = data.filter(function (x) { return agent.StepName == x.stepName && YZSoft.LoginUser.Account == x.userId });
+                    if (matchData.length > 0) $('#chkReminds').attr('checked', true);
+                } catch (e) {
+
+                }
+            }
         },
         afterSave: function (actioName, result) {
 
             if (TOPCO.isSimulationMode() === true) return true;
-           
+
             var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
 
             if (result.success === true) {
@@ -56,6 +73,7 @@
         }
 
         if (btn) {
+            TOPCO.isFromPostSave = true;
             TOPCO.showLoading();
             btn.click();
         }
@@ -65,7 +83,11 @@
 
     RecedeBack = function (btn_ele) {
 
-        if (!confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
+        if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
+
+        var $txtComment = $('#uceFormComment_txtComment');
+        YZSoft.TOPCO.RecedeComment = $txtComment.val();
+        if (YZSoft.TOPCO.RecedeComment == '') YZSoft.TOPCO.RecedeComment = ' ';
 
         if (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled) {
             YZSoft.TOPCO.Custom_RecedeBack_Function(this);
@@ -120,7 +142,7 @@
             var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=DeleteForm', postData);
 
             if (data == null || data.success == false) return;
-            
+
             var inboxType = postData.dfaftid !== undefined ? 'TEMP' : undefined;
             TOPCO.alert('<%= PageLangs.Get("DeleteOK","刪除成功") %>', function () {
                 TOPCO.showLoading();
@@ -145,5 +167,46 @@
 
         var inboxType = matchItems[0].replaceAll('Type=', '');
         TOPCO.gotoInBox(inboxType);
+    }
+
+    function setReminds(obj) {
+        var $chk = $(obj);
+        var isCheck = $chk.is(':checked');
+        var $hidFinishRemiderJson = $('div[id*="hidFinishRemiderJson"] input');
+        var reminderJson = $hidFinishRemiderJson.val();
+        var handlerData = {
+            stepName: agent.StepName,
+            userId: YZSoft.LoginUser.Account,
+            isRemind: false
+        };
+        if (reminderJson === '') {
+
+            if (!isCheck) return;
+
+            var data = [];
+            data.push(handlerData);
+            agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson = JSON.stringify(data);
+            $hidFinishRemiderJson.val(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson);
+            return;
+        }
+
+        try {
+            var data = data = TOPCO.jsonStringToObj(reminderJson);
+            data = data.filter(function (x) { return !(handlerData.stepName == x.stepName && handlerData.userId == x.userId) });
+
+            if (!isCheck) {
+                agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson = data.length != 0 ? JSON.stringify(data) : '';
+                $hidFinishRemiderJson.val(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson);
+                return;
+            }
+
+            data.push(handlerData);
+            agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson = JSON.stringify(data);
+            $hidFinishRemiderJson.val(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FinishRemiderJson);
+            return;
+
+        } catch (e) {
+
+        }
     }
 </script>

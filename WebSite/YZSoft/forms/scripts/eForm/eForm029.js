@@ -1,4 +1,5 @@
 ﻿var formId = "FRM029";
+var amsprocess = [];
 
 TOPCO.FnsReady.push(function () {
     showCoCodeColumns();
@@ -154,8 +155,8 @@ $(document).ready(function () {
                     if (data.BpStation == "") {
                         TOPCO.setFormValue(formId, 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                         TOPCO.setFormValue(formId, 'DestinationUserH', data.DestinationUserH);
-                        TOPCO.setFormValue(formId, 'DestinationUserA', data.DestinationUserA);
-                    }
+                        TOPCO.setFormValue(formId, 'DestinationUserA', data.DestinationUserA);                             
+                    }   
 
                 } catch (e) {
                     doTransactionresult = false;
@@ -252,7 +253,7 @@ $(document).ready(function () {
                                 }
                                 else {
                                     if (this.KeyName == "ScanResult" && hasScanValue == "2") {
-                                        if (TOPCO.getUploadFiles.length == 0) {
+                                        if (TOPCO.getUploadFiles().length == 0) {
                                             msg = validateMsg["virustotalAlert2"];
                                             return false;
                                         }
@@ -338,6 +339,9 @@ $(document).ready(function () {
             //接案人關卡
             if (bpStation == "F") {
                 var msg = "";
+
+                if (reloadAms())
+                    return false;
 
                 if (formData.SetupUsageUsers != '') {
                     var amsIds = formData.SetupUsageUsers.split(";");
@@ -434,75 +438,7 @@ function loadApproveData() {
 
         $("#lblReason").html(data.FRM029.Reason.replaceAll("\n", "<BR />"));
 
-        if (data.FRM029.SetupUsageUsersDetail != "" && data.FRM029.SetupUsageUsersDetail != undefined) {
-            var amsList = data.FRM029.SetupUsageUsersDetail.split(";");
-            $(amsList).each(function () {
-                var deptNo = "";
-                var deptName = "";
-                var amsId = "";
-                var amsName = "";
-                var isReuired = "";
-                var empList = [];
-                var contentHtml = "";
-
-                var amsInfo = this.split(":");
-                if (amsInfo.length == 2) {
-                    var amsData = amsInfo[0].split("-");
-                    if (amsData.length == 2) {
-                        var deptInfo = amsData[0].split("_");
-                        if (deptInfo.length == 2) {
-                            deptNo = deptInfo[0];
-                            deptName = deptInfo[1];
-                        }
-
-                        var ams = amsData[1].split("_");
-                        if (ams.length > 1) {
-                            amsId = ams[0];
-                            amsName = ams[1];
-                            isReuired = ams[2];
-                        }
-                    }
-                    empList= amsInfo[1].split(",");
-                }
-
-                if (bpStation == "F") {
-                    $(empList).each(function () {
-                        var empInfo = this.split("_");
-                        if (empInfo.length == 2) {
-                            appendSetupUsager(deptNo, deptName, amsId + "_" + isReuired, amsName, empInfo[0], empInfo[1])
-                        }
-                    });
-                }
-                else {
-                    $(empList).each(function () {
-                        var empInfo = this.split("_");
-                        if (empInfo.length == 2) {
-                            contentHtml += "<tr><td>" + empInfo[0] + "</td><td>" + empInfo[1] + "</td></tr>";
-                        }
-                    });
-
-                    var usagerHtml = "<div class='row TBborder amsRow'>";
-                    usagerHtml += "<div class='col-3 ContentA LineR'> " + deptName + "</div> ";
-                    usagerHtml += "<div class='col-3 ContentA LineR'>" + amsName + "</div>";
-                    usagerHtml += "<div class='col-6 ContentA'>\
-                            <table class='table table-bordered'>\
-                               <thead class='table-secondary'>\
-                                    <tr>\
-                                        <th class='tg-0pky'>"+ $("#lblEmpNoCol").text() + "</th>\
-                                        <th class='tg-0pky'>"+ $("#lblEmpNameCol").text() +"</th>\
-                                    </tr>\
-                               </thead><tbody>" + contentHtml + "</tbody></table></div>";
-                    usagerHtml += "</div>";
-
-                    if ($(".amsRow:last").length == 0) {
-                        $("#amsViewTitleRow").after(usagerHtml);
-                    }
-                    else {
-                        $(".amsRow:last").after(usagerHtml);
-                    }
-                }
-            });
-        }
+        appendAms(bpStation, data.FRM029.SetupUsageUsersDetail);
 
         if (bpStation == "B" || bpStation == "G") {
             $("#ccReceiver input").focus();
@@ -541,7 +477,7 @@ function loadApproveData() {
 //載入暫存資料
 function loadTempData() {
     var tempData = $("#hfTempData").val();
-        var data;
+    var data;
     if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
         data = JSON.parse(tempData);
     }
@@ -601,7 +537,111 @@ function loadTempData() {
     }
 }
 
+function reloadAms() {
+    var tid = $("#hfDataTid").val();
+    if (tid == "" || tid == undefined) {
+        return false;
+    }
 
+    var tableAmsData = getSetupUsageUsersDetail();
+    var data = $("#hfSetupUsageUsersDetail").val();
+    var bpStation = $("#hfBpStation").val();
+
+    if (tableAmsData === data) return false;
+
+    $(".amsRow").remove();
+    appendAms(bpStation, tableAmsData);
+
+    $(amsprocess).each(function () {
+        if (this.Type == "Add") {
+            appendSetupUsager(this.Data.AmsDeptNo, this.Data.AmsDeptName, this.Data.AmsSystemId, this.Data.AmsSystemName, this.Data.UsagerNo, this.Data.UsagerName)
+        }
+        else if (this.Type == "RemoveUsager") {
+            $("#" + this.Data.Id + " tbody tr td:contains(" + this.Data.EmpNo + ")").closest("tr").remove();
+        }
+        else if (this.Type == "RemoveAms") {
+            $("#" + this.Data.Id).parent().remove();
+        }
+    });
+
+    $("#hfSetupUsageUsersDetail").val(tableAmsData);
+
+    alert(validateMsg["hasAmsUpdate"]);
+
+    return true;
+}
+
+function appendAms(bpStation, setupUsageUsersDetail) {
+    if (setupUsageUsersDetail != "" && setupUsageUsersDetail != undefined) {
+        var amsList = setupUsageUsersDetail.split(";");
+        $(amsList).each(function () {
+            var deptNo = "";
+            var deptName = "";
+            var amsId = "";
+            var amsName = "";
+            var isReuired = "";
+            var empList = [];
+            var contentHtml = "";
+
+            var amsInfo = this.split(":");
+            if (amsInfo.length == 2) {
+                var amsData = amsInfo[0].split("-");
+                if (amsData.length == 2) {
+                    var deptInfo = amsData[0].split("_");
+                    if (deptInfo.length == 2) {
+                        deptNo = deptInfo[0];
+                        deptName = deptInfo[1];
+                    }
+
+                    var ams = amsData[1].split("_");
+                    if (ams.length > 1) {
+                        amsId = ams[0];
+                        amsName = ams[1];
+                        isReuired = ams[2];
+                    }
+                }
+                empList = amsInfo[1].split(",");
+            }
+
+            if (bpStation == "F") {
+                $(empList).each(function () {
+                    var empInfo = this.split("_");
+                    if (empInfo.length == 2) {
+                        appendSetupUsager(deptNo, deptName, amsId + "_" + isReuired, amsName, empInfo[0], empInfo[1])
+                    }
+                });
+            }
+            else {
+                $(empList).each(function () {
+                    var empInfo = this.split("_");
+                    if (empInfo.length == 2) {
+                        contentHtml += "<tr ><td>" + empInfo[0] + "</td><td>" + empInfo[1] + "</td></tr>";
+                    }
+                });
+
+                var usagerHtml = "<div class='row TBborder amsRow'>";
+                usagerHtml += "<div class='col-3 ContentA LineR'> " + deptName + "</div> ";
+                usagerHtml += "<div class='col-3 ContentA LineR'>" + amsName + "</div>";
+                usagerHtml += "<div class='col-6 ContentA'>\
+                            <table class='table table-bordered'>\
+                               <thead class='table-secondary'>\
+                                    <tr>\
+                                        <th class='tg-0pky'>"+ $("#lblEmpNoCol").text() + "</th>\
+                                        <th class='tg-0pky'>"+ $("#lblEmpNameCol").text() + "</th>\
+                                    </tr>\
+                               </thead><tbody>" + contentHtml + "</tbody></table></div>";
+                usagerHtml += "</div>";
+
+                if ($(".amsRow:last").length == 0) {
+                    $("#amsViewTitleRow").after(usagerHtml);
+                }
+                else {
+                    $(".amsRow:last").after(usagerHtml);
+                }
+            }
+        });
+    }
+}
 
 //按下使用人員名單的新增按鈕方法
 function addUsager() {
@@ -650,12 +690,18 @@ function getAppendUsageHtml(usagerNo, usagerName) {
 //按下使用人員名單列表的人員刪除按鈕
 function removeUsager(target)
 {
-    $(target).closest("tr").remove();
+    if (reloadAms() == false) {
+        amsprocess.push({ "Type": "RemoveUsager", "Data": { "Id": $(target).closest("table").attr("id"), "EmpNo": $(target).parent().next().text() } });
+        $(target).closest("tr").remove();
+    }
 }
 
 //按下AMS列的刪除按鈕
 function removeAms(target) {
-    $(target).closest("div").parent().remove();
+    if (reloadAms() == false) {
+        amsprocess.push({ "Type": "RemoveAms", "Data": { "Id": $(target).closest("div").parent().find("div:eq(1)").attr("id") } });
+        $(target).closest("div").parent().remove();
+    }
 }
 
 //按下AMS系統使用人員名單的新增按鈕方法
@@ -667,12 +713,15 @@ function addSetupUsager() {
     var usagerNo = $("#acEmp_txt_Value").val();
     var usagerName = $("#acEmp_txt_Text").val();
 
-    appendSetupUsager(amsDeptNo, amsDeptName, amsSystemId, amsSystemName, usagerNo, usagerName);
+    if (reloadAms() == false) {
+        amsprocess.push({ "Type": "Add", "Data": { "AmsDeptNo": amsDeptNo, "AmsDeptName": amsDeptName, "AmsSystemId": amsSystemId, "AmsSystemName": amsSystemName, "UsagerNo": usagerNo, "UsagerName": usagerName }});
+        appendSetupUsager(amsDeptNo, amsDeptName, amsSystemId, amsSystemName, usagerNo, usagerName);
+    }
 }
 
 //按下AMS系統使用人員名單的新增按鈕方法
 function appendSetupUsager(amsDeptNo, amsDeptName, amsSystemId, amsSystemName, usagerNo, usagerName) {
-    if (amsDeptName != null && amsSystemName != null) {
+    if (amsDeptName && amsSystemName) {
         var amsDeptNameId = "amsDept_" + amsDeptNo;
         var usagerTableId = "amsTable_" + amsDeptNo + "_" + amsSystemId;
         var amsNameId = "amsName_" + amsSystemId.split("_")[0];
@@ -806,6 +855,40 @@ function getApplyTypeValues(coCode, applyType) {
             else {
                 TOPCO.showLoading(false);
                 values = data;
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+
+    return values;
+}
+
+//取得主表的SetupUsageUsersDetail的欄位資料
+function getSetupUsageUsersDetail() {
+    var tid = $("#hfDataTid").val();
+    if (tid != "" && tid != undefined) {
+        var pid = $("#hfDataPid").val();
+        param = "&pid=" + pid + "&tid=" + tid;
+    }
+    var values;
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm029.ashx?method=GetSetupUsageUsersDetailData' + param ,
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+
+            if (data.success != true) {
+                TOPCO.showLoading(false);
+                alert(data.msg);
+                return null;
+            }
+            else {
+                TOPCO.showLoading(false);
+                values = data.SetupUsageUsersDetail;
             }
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -1065,7 +1148,7 @@ function setValue() {
             TOPCO.setFormValue(formId, 'ExpEndDate', $('#cpExpEndDate').val().replaceAll("-", "/"));
         }
 
-        const deptNoT = ["S3000", "S3020"];
+        const deptNoT = ["S3000", "S3020", "S3010"];
         const deptNoOther = ["00180", "00220", "00221", "00222", "Z0001"];
         if ((YZSoft.LoginUser.CoCode.indexOf("T") == 0 && deptNoT.includes(YZSoft.LoginUser.DeptNo) == false)
             || (YZSoft.LoginUser.CoCode.indexOf("T") != 0 && deptNoOther.includes(YZSoft.LoginUser.DeptNo) == false)) {
