@@ -84,9 +84,9 @@
 
             if (item.IsShowDocClass.Equals("Y"))
             {
+                divDocClass.Visible = true;
                 if (!string.IsNullOrEmpty(item.DocClassOptions))
                 {
-                    divDocClass.Visible = true;
                     var docclassoptons = item.DocClassOptions.Split(';');
                     foreach (var text in docclassoptons)
                     {
