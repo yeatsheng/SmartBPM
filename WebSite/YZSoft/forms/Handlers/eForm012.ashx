@@ -40,6 +40,24 @@ public class eForm012 : YZServiceHandler
         _processSrv = new ProcessService();
     }
 
+    public object DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form012Data>(); 
+        var result = new FRM012DestinationUser(); 
+        var bpStation = GetBPstation(); 
+        result.BpStation = bpStation;
+        //result.HasReceiver = formData.FRM012.HasReceiver;
+
+        switch (bpStation)
+        {
+
+        }
+
+        return result;
+    }
+
+    
     class ApplyTypeContentResult : Result
     {
         public string attacklistvisible { get; set; }

@@ -1,6 +1,53 @@
 ﻿var formId = "FRM012";
 
-function validation(data) { 
+$(document).ready(function () {
+
+    TOPCO.FnBeforeDraft = function (data) {
+        return applyDoTransaction(data);
+    }
+
+    TOPCO.FnBeforeSubmit = function (data) {
+        return applyDoTransaction(data);
+    }
+});
+TOPCO.FnsReady.push(function () {
+    TOPCO.lockRejectForm();
+});
+
+function applyDoTransaction(data) {
+
+    TOPCO.tempData = data;
+
+    if (!validation(data)) return false;
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/eForm012.ashx?method=DoTransaction',
+        async: false,
+        data: JSON.stringify(data['FormData']),
+        success: function (result) {
+
+            try {
+                var data = JSON.parse(result);
+                setValue();
+            } catch (e) {
+                return false;
+            }
+
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            return false;
+        }
+    });
+
+    return true;
+}
+
+
+function validation(data) { //必填欄位控卡
     var msg = '';
     var frm012 = data['FormData']['FRM012'];
 
@@ -26,5 +73,6 @@ function validation(data) {
 }
 
 function setValue() {//寫入db
- 
+
+    
 }

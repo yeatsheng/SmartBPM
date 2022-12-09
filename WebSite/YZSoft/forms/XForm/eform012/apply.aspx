@@ -21,10 +21,17 @@
         var formName = PageLangs.Get("eform012_FormName", "值星日誌");
         Title = formName;
         uceFormHeader.FormName = formName;
-        //ccEmpList.DataSource = srv.GetUsagerData();
-        //ccEmpList.DataBind();
         // 多國語處理
         //InitializeLang();
+        chkCheckItem1.Text = PageLangs.Get("EForm012_CheckItem1", "空調開關");
+        chkCheckItem2.Text = PageLangs.Get("EForm012_CheckItem2", "門窗上鎖");
+        chkCheckItem3.Text = PageLangs.Get("EForm012_CheckItem3", "電腦、印表機電源");
+        chkCheckItem4.Text = PageLangs.Get("EForm012_CheckItem4", "其他設備電源開關");
+        chkCheckItem5.Text = PageLangs.Get("EForm012_CheckItem5", "點收公務卡");
+        chkchkReport1.Text = PageLangs.Get("EForm012_ckReport1", "設備損壞");
+        chkchkReport2.Text = PageLangs.Get("EForm012_ckReport2", "耗材補充");
+        chkchkReport3.Text = PageLangs.Get("EForm012_ckReport3", "其他");
+        chkchkReport4.Text = PageLangs.Get("EForm012_ckReport4", "回報資產管理中心主管");
 
         var formData = GetFormData<Form012Data>();
         if (formData != null)
@@ -163,43 +170,17 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm012_CheckItemTitle", "檢查項目")%>
                         </div>
-                         <div class="col-10 ContentB BrText AlignL" >
+                        <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
-                                <div class="form-check form-check-inline">
-                                    <span>
-                                    <aspxform:XCheckBox ID="chkCheckItem1" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />                                
-                                    <%=PageLangs.Get("EForm012_CheckItem1", "空調開關")%>
-                                    <%--<input class="form-check-input" type="checkbox" name="instalSoftWareOptions" id="ckItem1" value="ckItem1" checked OnSelectedIndexChanged="XCheckBoxList1_SelectedIndexChanged">
-                                    <label class="form-check-label" for="rbNeedless"><%=PageLangs.Get("EForm012_CheckItem1", "空調開關")%></label>--%>
-                                        </span>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <span>
-                                    <aspxform:XCheckBox ID="chkCheckItem2" runat="server" type="checkbox" checkedValue="1" class="form-check-input"/>
-                                    <label class="form-check-label" ><%=PageLangs.Get("EForm012_CheckItem2", "門窗上鎖")%></label>
-                                    </span>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <span>
-                                    <aspxform:XCheckBox ID="chkCheckItem3" runat="server" type="checkbox" checkedValue="1" class="form-check-input"/>
-                                    <label class="form-check-label" ><%=PageLangs.Get("EForm012_CheckItem3", "電腦、印表機電源")%></label>
-                              </span>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <span>
-                                    <aspxform:XCheckBox ID="chkCheckItem4" runat="server" type="checkbox" checkedValue="1" class="form-check-input"/>
-                                    <label class="form-check-label" ><%=PageLangs.Get("EForm012_CheckItem4", "其他設備電源開關")%></label>
-                                </span>
-                                        </div>
-                                <div class="form-check form-check-inline">
-                                    <span>
-                                    <aspxform:XCheckBox ID="chkCheckItem5" runat="server" type="checkbox" checkedValue="1" class="form-check-input"/>
-                                    <label class="form-check-label" ><%=PageLangs.Get("EForm012_CheckItem5", "點收公務卡")%></label>
-                                       </span>
-                                </div>
+                                <aspxform:XCheckBox ID="chkCheckItem1" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
+                                <aspxform:XCheckBox ID="chkCheckItem2" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkCheckItem3" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkCheckItem4" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkCheckItem5" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
                             </div>
                         </div>
                     </div>
+           
 
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
@@ -207,25 +188,10 @@
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
-                                <div class="form-check form-check-inline">
-                                    <span>
-                                    <aspxform:XCheckBox ID="chkchkReport1" runat="server" checkedValue="1" class="form-check-input"/>
-                                    <label class="form-check-label" ><%=PageLangs.Get("EForm012_ckReport1", "設備損壞")%></label>
-                                    </span>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <span>
-                                    <aspxform:XCheckBox ID="chkchkReport2" runat="server" checkedValue="1" class="form-check-input"/>
-                                    <label class="form-check-label" ><%=PageLangs.Get("EForm012_ckReport2", "耗材補充")%></label>
-                                    </span>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <span>
-                                    <aspxform:XCheckBox ID="chkchkReport3" runat="server" checkedValue="1" class="form-check-input"/>
-                                    <label class="form-check-label" ><%=PageLangs.Get("EForm012_ckReport3", "其他")%></label>
-                                    <label class="TableText font-red"><%=PageLangs.Get("EForm012_ckReport3Mark", "（回報行政部門主管）")%></label>
-                                    </span>
-                                </div>
+                                <aspxform:XCheckBox ID="chkchkReport1" runat="server" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkchkReport2" runat="server" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkchkReport3" runat="server" checkedValue="1" class="form-check-input" />
+                                <label class="TableText font-red"><%=PageLangs.Get("EForm012_ckReport3Mark", "（回報行政部門主管）")%></label>
                             </div>
                         </div>
                     </div>
@@ -236,16 +202,9 @@
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
-                                <div class="form-check form-check-inline">
-                                    <span>
-                                    <aspxform:XCheckBox ID="chkchkReport4" runat="server" type="checkbox" checkedValue="1" border-style="none" class="form-check-input"/>
-                                    <label class="form-check-label" ><%=PageLangs.Get("EForm012_ckReport4", "回報資產管理中心主管")%></label>
-                                    
-                                    <label class="TableText font-red"><%=PageLangs.Get("EForm012_CheckItemMark", "（問題說明請詳細備註）")%></label>
-                                        </span>
-                                </div>
+                                <aspxform:XCheckBox ID="chkchkReport4" runat="server" type="checkbox" checkedValue="1" border-style="none" class="form-check-input" />
+                                <label class="TableText font-red"><%=PageLangs.Get("EForm012_CheckItemMark", "（問題說明請詳細備註）")%></label>
                             </div>
-                            
                         </div>
                     </div>
                     
@@ -305,25 +264,11 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
 
-        <script type="text/javascript">
-		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
-		}
-
-		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
-		}
-		
-		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
-        });
-        </script>
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-                <%--txtRemarkValue: '<%= PageLangs.Get("eform012_validate_txtRemark","請填寫備註") %>',--%>
                 dtpDutyDateValue: '<%= PageLangs.Get("eform012_validate_dtpDutyDate","請選擇值星日期") %>',
                 ddlDutyAreaValue: '<%= PageLangs.Get("eform012_validate_ddlDutyArea","請選擇區域") %>',
                 atcODValue: '<%= PageLangs.Get("eform006_validate_OD","請選擇值星主管") %>',
