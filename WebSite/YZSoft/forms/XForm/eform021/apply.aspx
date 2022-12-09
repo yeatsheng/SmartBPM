@@ -84,23 +84,26 @@
 
             if (item.IsShowDocClass.Equals("Y"))
             {
-                divDocClass.Visible = true;
-                var docclassoptons = item.DocClassOptions.Split(';');
-                foreach (var text in docclassoptons)
+                if (!string.IsNullOrEmpty(item.DocClassOptions))
                 {
-                    var textitem = text.Split('_');
-                    rblDocClass.Items.Add(new ListItem(textitem[1], textitem[0]));
+                    divDocClass.Visible = true;
+                    var docclassoptons = item.DocClassOptions.Split(';');
+                    foreach (var text in docclassoptons)
+                    {
+                        var textitem = text.Split('_');
+                        rblDocClass.Items.Add(new ListItem(textitem[1], textitem[0]));
+                    }
+                    lblReturnDateStar.Visible = true;
+                    lblReturnDateTitle.Visible = true;
+                    dtpReturnDate.Visible = true;
+                    #region RadioButton切換動態組成下拉選項的作法(先保留)
+                    //ddlDocNo.HiddenExpress = string.Format("javascript('showDoc',{0},'{1}')", rblDocClass.XDataBind,doc);
+                    #endregion
+                    lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
+                    lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
+                    dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
+                    txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
                 }
-                lblReturnDateStar.Visible = true;
-                lblReturnDateTitle.Visible = true;
-                dtpReturnDate.Visible = true;
-                #region RadioButton切換動態組成下拉選項的作法(先保留)
-                //ddlDocNo.HiddenExpress = string.Format("javascript('showDoc',{0},'{1}')", rblDocClass.XDataBind,doc);
-                #endregion
-                lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
-                lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
-                dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
-                txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
             }
 
             if (item.IsMultiSelect.Equals("Y"))
