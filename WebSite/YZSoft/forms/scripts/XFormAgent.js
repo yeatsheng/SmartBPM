@@ -3097,7 +3097,7 @@ YZSoft.TOPCO.Custom_init = function () {
     // 存檔(按鈕)
     YZSoft.TOPCO.Custom_Save_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Save_XButton');
     // 退回某節點(按鈕)
-    YZSoft.TOPCO.Custom_RecedeBack_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_RecedeBack_XButton');
+    YZSoft.TOPCO.Custom_RecedeBack_XButton = YZSoft.TOPCO.getElementById('Custom_RecedeBack_XButton');
     // 退回某節點(選單)
     YZSoft.TOPCO.Custom_RecedeBack_XDropDownList = YZSoft.TOPCO.getElementById(idPrefix + 'Custom_RecedeBack_XDropDownList');
     // 列印(按鈕)
