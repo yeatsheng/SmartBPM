@@ -3083,7 +3083,7 @@ YZSoft.TOPCO.Custom_init = function () {
     //// 刪除(按鈕)
     YZSoft.TOPCO.btnDelete = YZSoft.TOPCO.getElementsByName('btnDelete');
     //// 重送(按鈕)
-    YZSoft.TOPCO.Custom_Resend_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Resend_XButton');
+    YZSoft.TOPCO.Custom_Resend_XButton = YZSoft.TOPCO.getElementById('Custom_Resend_XButton');
     //// 代申請(按鈕)
     YZSoft.TOPCO.Custom_Delegation_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Delegation_XButton');
     // 發起簽核(按鈕)
