@@ -286,7 +286,7 @@
             $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
             $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
             var rows = agent.FormTablesByName['FRM021_D1'].Rows;
-            if (rows.length == 2) {
+            if (rows.length > 1) {
                 $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
                 $('#tableD1 tr:eq(1) div button').addClass('d-none');
                 $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
@@ -297,7 +297,7 @@
                 $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
                 $('#thGno').addClass('d-none');
                 $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
-                if (rows.length == 2) {
+                if (rows.length > 1) {
                     $('#thDelete').removeClass('d-none');
                     $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
                     $('#tableD1 tr:eq(2) div button').addClass('d-none');
