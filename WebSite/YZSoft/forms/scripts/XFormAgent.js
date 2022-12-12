@@ -3093,7 +3093,7 @@ YZSoft.TOPCO.Custom_init = function () {
     // 流程線清單(選單)
     YZSoft.TOPCO.Custom_PostButtonList_XDropDownList = YZSoft.TOPCO.getElementById(idPrefix + 'Custom_PostButtonList_XDropDownList');
     // 開單時儲存草稿(按鈕)
-    YZSoft.TOPCO.Custom_PostSaveDraft_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_PostSaveDraft_XButton');
+    YZSoft.TOPCO.Custom_PostSaveDraft_XButton = YZSoft.TOPCO.getElementById('Custom_PostSaveDraft_XButton');
     // 存檔(按鈕)
     YZSoft.TOPCO.Custom_Save_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Save_XButton');
     // 退回某節點(按鈕)
