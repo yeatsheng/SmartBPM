@@ -3081,7 +3081,7 @@ YZSoft.TOPCO.Custom_init = function () {
     //// 加簽(按鈕)
     YZSoft.TOPCO.btnAppendSigns = YZSoft.TOPCO.getElementById('btnAppendSigns');
     //// 刪除(按鈕)
-    YZSoft.TOPCO.btnDelete = YZSoft.TOPCO.getElementsByName('btnDelete');
+    YZSoft.TOPCO.btnDelete = YZSoft.TOPCO.getElementById('btnDelete');
     //// 重送(按鈕)
     YZSoft.TOPCO.Custom_Resend_XButton = YZSoft.TOPCO.getElementById('Custom_Resend_XButton');
     //// 代申請(按鈕)
