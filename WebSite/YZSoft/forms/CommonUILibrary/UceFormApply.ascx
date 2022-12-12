@@ -9,7 +9,7 @@
     </div>
 </div>
 <div class="row">
-    <div class="col-3">
+    <div class="col-4">
         <div class="Btns">
             <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
             <button runat="server" class="btnicon d-none" type="button" id="Custom_Approve_XButton" onclick="return Approve(this,true);">
@@ -45,7 +45,7 @@
             </button>
         </div>
     </div>
-    <div class="col-6">
+    <div class="col-4">
         <div class="Btns">
             <button runat="server" class="btnicon d-none" type="button" id="Custom_Resend_XButton" onclick="return Approve(this,true);">
                 <%= PageLangs.Get("Resend", "重送") %>
@@ -75,7 +75,7 @@
             </button>
         </div>
     </div>
-    <div class="col-3">
+    <div class="col-4">
         <div class="Btns">
             <button runat="server" class="btnAll" type="button" id="ibtnBack" onclick="backTo(this);">
                 <%= PageLangs.Get("BackToInbox", "回收件匣") %>
@@ -86,7 +86,7 @@
         </div>
     </div>
 </div>
-<div class="w-100 text-center d-none" id="divRecedeBack">
+<div class="w-100 text-center pt-2 d-none" id="divRecedeBack">
     <span id="lblDesignatedReturnee"><%= PageLangs.Get("DesignatedReturnee","指定退件人：") %></span>
     <aspxform:XDropDownList ID="Custom_RecedeBack_XDropDownList" runat="server" CssClass="w-25"></aspxform:XDropDownList>
 </div>
