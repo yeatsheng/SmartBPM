@@ -3107,7 +3107,7 @@ YZSoft.TOPCO.Custom_init = function () {
     // 撤回(按鈕)
     YZSoft.TOPCO.Custom_Pickback_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Pickback_XButton');
     // 瞭解(按鈕)
-    YZSoft.TOPCO.Custom_Understand_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Understand_XButton');
+    YZSoft.TOPCO.Custom_Understand_XButton = YZSoft.TOPCO.getElementById('Custom_Understand_XButton');
     // 上呈(按鈕)
     YZSoft.TOPCO.Custom_ReportTo_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_ReportTo_XButton');
 

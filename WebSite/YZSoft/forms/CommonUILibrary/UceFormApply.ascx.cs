@@ -60,12 +60,11 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
                 break;
         }
 
-        Custom_Understand_XButton.ImageUrl = string.Format("../images/eform/form_icon_agree3{0}.gif", imgSuffix);
         Custom_ReportTo_XButton.ImageUrl = string.Format("../images/eform/form_icon_mboupto{0}.gif", imgSuffix);
         btnPrint.Attributes["title"] = PageLangs.Get("Print", "列印");
 
         if (HasReportTo) Custom_ReportTo_XButton.CssClass = Custom_ReportTo_XButton.CssClass.Replace("d-none", "");
-        if (HasUnderstand) Custom_Understand_XButton.CssClass = Custom_Understand_XButton.CssClass.Replace("d-none", "");
+        if (HasUnderstand) Custom_Understand_XButton.RemoveAttrValue("d-none");
         if (!HasApprove) Custom_Agree_XButton.Style.Add("display", "none");
         if (HasSave) Custom_PostSaveDraft_XButton.RemoveAttrValue("d-none");
 
