@@ -222,20 +222,22 @@
     }
 
     function backTo() {
-        var matchCookies = decodeURIComponent(document.cookie).split(';').filter(function (c) { return c.indexOf('INBOX_QUERY=') >= 0 });
 
+        var matchCookies = decodeURIComponent(document.cookie).split(';').filter(function (c) { return c.indexOf('INBOX_QUERY=') >= 0 });
+        debugger;
         if (matchCookies.length == 0) {
             TOPCO.gotoInBox();
             return;
         }
 
-        var matchItems = matchCookies[0].split('&').filter(function (p) { return p.indexOf('Type=') == 0 });
+        var matchItems = matchCookies[0].trimLeft().replace('INBOX_QUERY=', '').split('&').filter(function (p) { return p.indexOf('Type=') == 0 });
         if (matchItems.length == 0) {
             TOPCO.gotoInBox();
             return;
         }
 
         var inboxType = matchItems[0].replaceAll('Type=', '');
+       
         TOPCO.showLoading(true);
         TOPCO.gotoInBox(inboxType);
     }
