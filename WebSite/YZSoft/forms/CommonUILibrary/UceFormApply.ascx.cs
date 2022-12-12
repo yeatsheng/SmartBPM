@@ -68,6 +68,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         Custom_RecedeBack_XButton.ImageUrl = string.Format("../images/eform/form_icon_reject{0}.gif", imgSuffix);
         Custom_PostSaveDraft_XButton.ImageUrl = string.Format("../images/eform/form_icon_temp{0}.gif", imgSuffix);
         ibtnBack.ImageUrl = string.Format("../images/eform/form_icon_back{0}.gif", imgSuffix);
+        btnPrint.Attributes["title"] = PageLangs.Get("Print", "列印");
 
         if (HasReportTo) Custom_ReportTo_XButton.CssClass = Custom_ReportTo_XButton.CssClass.Replace("d-none", "");
         if (HasUnderstand) Custom_Understand_XButton.CssClass = Custom_Understand_XButton.CssClass.Replace("d-none", "");
