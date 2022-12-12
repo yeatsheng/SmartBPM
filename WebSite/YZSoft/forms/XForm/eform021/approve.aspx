@@ -109,6 +109,11 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/eForm/eform021.js"></script>
+    <style>
+        .RowStyle{
+            margin-top:100px;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
@@ -140,7 +145,7 @@
                         <tbody>
                             <tr>
                                 <td class="TBborder bg-yellow d-none" style="width:100px;">
-                                    <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                    <div class="Title RowStyle"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div></td>
                                 <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
@@ -275,7 +280,7 @@
                 //多筆時顯示編號
                 if (count > 1) {
                     for (var i = 0; i < count; i++) {
-                        $("div[id=gnoD1]").eq(i).parent().removeClass('d-none');
+                        $("div[id=gnoD1]").eq(i).parent().parent().removeClass('d-none');
                     }
                     if ($('#hidApproveType').val() != '') {
                         $('#thGno').removeClass('d-none');
