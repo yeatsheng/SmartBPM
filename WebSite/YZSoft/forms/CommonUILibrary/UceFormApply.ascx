@@ -11,10 +11,10 @@
 <div class="row">
     <div class="col-3">
         <div class="Btns">
-            <button class="btnicon" type="button" id="btnAll" class="btn" onclick="btnAppendSignsClick(this);">
-                退 件
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
-                    <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+            <button runat="server" class="btnicon d-none" type="button" id="Custom_Approve_XButton" onclick="return Approve(this,true);">
+                <%= PageLangs.Get("ApplySend", "送件") %> 
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-send" viewBox="0 0 16 16">
+                    <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z" />
                 </svg>
             </button>
         </div>
@@ -65,7 +65,7 @@
 </div>
 <div class="action-buttons">
     <aspxform:XDropDownList ID="Custom_PostButtonList_XDropDownList" runat="server" CssClass="d-none"></aspxform:XDropDownList>
-    <asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
+    <%--<asp:ImageButton ID="Custom_Approve_XButton" runat="server" ImageUrl="../images/eform/form_icon_send.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />--%>
     <asp:ImageButton ID="Custom_Agree_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree.gif" OnClientClick="return Approve(this,true);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_Understand_XButton" runat="server" ImageUrl="../images/eform/form_icon_agree3.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />
     <asp:ImageButton ID="Custom_ReportTo_XButton" runat="server" ImageUrl="../images/eform/form_icon_mboupto.gif" OnClientClick="return Approve(this);" CssClass="d-none pr-4" />

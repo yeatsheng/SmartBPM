@@ -3087,7 +3087,7 @@ YZSoft.TOPCO.Custom_init = function () {
     //// 代申請(按鈕)
     YZSoft.TOPCO.Custom_Delegation_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Delegation_XButton');
     // 發起簽核(按鈕)
-    YZSoft.TOPCO.Custom_Approve_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Approve_XButton');
+    YZSoft.TOPCO.Custom_Approve_XButton = YZSoft.TOPCO.getElementById('Custom_Approve_XButton');
     // 審核簽核(按鈕)
     YZSoft.TOPCO.Custom_Agree_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Agree_XButton');
     // 流程線清單(選單)
