@@ -20,29 +20,6 @@ function applyDoTransaction(data) {
 
     if (!validation(data)) return false;
 
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Post',
-        url: '../../Handlers/eForm012.ashx?method=DoTransaction',
-        async: false,
-        data: JSON.stringify(data['FormData']),
-        success: function (result) {
-
-            try {
-                var data = JSON.parse(result);
-                setValue();
-            } catch (e) {
-                return false;
-            }
-
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            return false;
-        }
-    });
-
     return true;
 }
 

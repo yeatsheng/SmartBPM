@@ -237,8 +237,6 @@
                             </cc1:AutoComplete>
                         </div>
                     </div>
-                    <h2 class="CenterTitle font-red"><%=PageLangs.Get("EForm012_selectOD", "1.請於「送件」點選當周之值星主管")%></h2>
-
                     <br />
 
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>

@@ -206,8 +206,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <h2 class="CenterTitle font-red"><%=PageLangs.Get("EForm012_selectOD", "1.請於「送件」點選當周之值星主管")%></h2>
                  
                     <div class="mt-4">
                     <!-- 各表單內容 -->
