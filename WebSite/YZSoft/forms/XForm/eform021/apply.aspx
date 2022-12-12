@@ -28,6 +28,7 @@
         uctApproveType.EmpNo = LoginUser.UserID;
         if (!uctApproveType.HasApproveType())
         {
+            thGno.Visible = false;
             thContent.Visible = false;
             thDelete.Visible = false;
             hidIsShowApproveType.Value = "false";
@@ -132,6 +133,11 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/eForm/eform021.js"></script>
+    <style>
+        .RowStyle{
+            margin-top:160px;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
@@ -147,7 +153,9 @@
                      <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
-                                <th class="d-none">#</th>
+                                <th class="TBborder" style="width:100px;" id="thGno" runat="server">
+                                    #
+                                </th>
                                 <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
@@ -165,7 +173,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                <td class="TBborder bg-yellow" style="width:100px;"><div class="Title RowStyle"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div></td>
                                 <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
@@ -234,7 +242,7 @@
                                     </div>                                    
                                 </td>
                                 <td class="TBborder" style="width:100px;">
-                                    <div class="Title" style="margin-top:120px;">
+                                    <div class="Title RowStyle">
                                         <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>
                                     </div>
                                 </td>

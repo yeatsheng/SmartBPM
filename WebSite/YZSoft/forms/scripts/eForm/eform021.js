@@ -205,22 +205,40 @@ function setD1ToValue(data) {
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM021_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加一行明細
+    $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
+    $('#tableD1 tr:eq(1) div button').addClass('d-none');
+    $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+    if ($('#hidIsShowApproveType').val() == '') {
+        $('#thDelete').removeClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
+        $('#tableD1 tr:eq(2) div button').addClass('d-none');
+        $('#thGno').removeClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+    }        
 }
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     var grid = agent.findGridFromTableName('', 'FRM021_D1');
     grid.deleteBlocks(index - 1, 1);
+
+    var rowcount = $('#tableD1 >tbody >tr').length;
+
+    if (rowcount === 3)
+        showdelBtn();
 }
 
 //預設明細第一筆資料刪除欄位不顯示
 function showdelBtn() {
     //無專案簽核時的設定
-    $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none'); 
+    $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
+    $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
     //有專案簽核時的設定
     if ($('#hidIsShowApproveType').val() == '') {
         $('#thDelete').addClass('d-none'); 
         $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none'); 
+        $('#thGno').addClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
     }       
 }
 
