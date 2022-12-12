@@ -3109,7 +3109,7 @@ YZSoft.TOPCO.Custom_init = function () {
     // 瞭解(按鈕)
     YZSoft.TOPCO.Custom_Understand_XButton = YZSoft.TOPCO.getElementById('Custom_Understand_XButton');
     // 上呈(按鈕)
-    YZSoft.TOPCO.Custom_ReportTo_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_ReportTo_XButton');
+    YZSoft.TOPCO.Custom_ReportTo_XButton = YZSoft.TOPCO.getElementById('Custom_ReportTo_XButton');
 
     // 隱藏所有控件
     if (YZSoft.TOPCO.Custom_Delegation_XButton !== undefined) YZSoft.TOPCO.Custom_Delegation_XButton.style.display = 'none';
