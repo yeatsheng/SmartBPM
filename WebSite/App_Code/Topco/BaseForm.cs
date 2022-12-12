@@ -28,7 +28,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly BPMService _bpmSrv;
 
     private const string JS_VERSION = "20221124001";//JS共用函式庫統一版本
-    private const string CSS_VERSION = "20220926001";//css共用函式庫統一版本
+    private const string CSS_VERSION = "20221212001";//css共用函式庫統一版本
 
     private Dictionary<string, string> _pageLangs;
     private Dictionary<string, string> _commonLangs;
