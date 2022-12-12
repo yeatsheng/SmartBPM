@@ -60,7 +60,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
                 break;
         }
 
-        Custom_Agree_XButton.ImageUrl = string.Format("../images/eform/form_icon_agree{0}.gif", imgSuffix);
         Custom_Understand_XButton.ImageUrl = string.Format("../images/eform/form_icon_agree3{0}.gif", imgSuffix);
         Custom_ReportTo_XButton.ImageUrl = string.Format("../images/eform/form_icon_mboupto{0}.gif", imgSuffix);
         btnPrint.Attributes["title"] = PageLangs.Get("Print", "列印");

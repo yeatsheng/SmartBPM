@@ -3089,7 +3089,7 @@ YZSoft.TOPCO.Custom_init = function () {
     // 發起簽核(按鈕)
     YZSoft.TOPCO.Custom_Approve_XButton = YZSoft.TOPCO.getElementById('Custom_Approve_XButton');
     // 審核簽核(按鈕)
-    YZSoft.TOPCO.Custom_Agree_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Agree_XButton');
+    YZSoft.TOPCO.Custom_Agree_XButton = YZSoft.TOPCO.getElementById('Custom_Agree_XButton');
     // 流程線清單(選單)
     YZSoft.TOPCO.Custom_PostButtonList_XDropDownList = YZSoft.TOPCO.getElementById(idPrefix + 'Custom_PostButtonList_XDropDownList');
     // 開單時儲存草稿(按鈕)
