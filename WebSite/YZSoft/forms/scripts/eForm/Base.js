@@ -288,9 +288,10 @@ TOPCO = {
     },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
         TOPCO.initSwal();
+        msg = msg.replaceAll('\n', '<br>');
         Swal.fire({
             icon: icon,
-            text: msg,
+            html: msg,
             confirmButtonText: confirmButtonText
         }).then((result) => {
             if (func === undefined) return;
