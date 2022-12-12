@@ -84,7 +84,8 @@
         if (Request["tid"] != null)
         {
             hidBpStation.Value = GetBPstation();
-            hidFormData.Value = formData.FRM021.DestinationUserA;
+            hidDestinationUserA.Value = formData.FRM021.DestinationUserA;
+            hidApproveType.Value = formData.FRM021.ApproveType;
         }
 
         foreach (ListItem listItem in rblDocClass.Items)
@@ -123,7 +124,7 @@
                     <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
-                                <th class="d-none">#</th>
+                                <th class="TBborder d-none" style="width:100px;" id="thGno" runat="server">#</th>
                                 <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
@@ -138,7 +139,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="d-none">
+                                <td class="TBborder bg-yellow d-none" style="width:100px;">
                                     <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
@@ -238,7 +239,8 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
-                <input type="hidden" id="hidFormData" runat="server">
+                <input type="hidden" id="hidApproveType" runat="server">
+                <input type="hidden" id="hidDestinationUserA" runat="server">
                 <input type="hidden" id="hidIsReportToChairman" runat="server">
                 <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
@@ -268,6 +270,15 @@
                         $("div[id=divBStation]").eq(i).removeClass('d-none');
                         $("div[id=lblLendDate]").eq(i).removeClass('d-none');
                         $("div[id=lblRealReturnDate]").eq(i).removeClass('d-none');
+                    }
+                }
+                //多筆時顯示編號
+                if (count > 1) {
+                    for (var i = 0; i < count; i++) {
+                        $("div[id=gnoD1]").eq(i).parent().removeClass('d-none');
+                    }
+                    if ($('#hidApproveType').val() != '') {
+                        $('#thGno').removeClass('d-none');
                     }
                 }
             });
