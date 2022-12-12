@@ -154,7 +154,6 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="TBborder" style="width:100px;" id="thGno" runat="server">
-                                    #
                                 </th>
                                 <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
                                     <div class="row TBborder">

@@ -129,7 +129,7 @@
                     <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
-                                <th class="TBborder d-none" style="width:100px;" id="thGno" runat="server">#</th>
+                                <th class="TBborder d-none" style="width:100px;" id="thGno" runat="server"></th>
                                 <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
