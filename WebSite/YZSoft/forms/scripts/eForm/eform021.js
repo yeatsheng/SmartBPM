@@ -64,13 +64,20 @@ function validation(data) {
     var frm021 = data['FormData']['FRM021'];
     var frm021_d1 = data['FormData']['FRM021_D1'];
 
-    if ($('#hidIsShowApproveType').val() == '' && frm021['ApproveType'] == '') {
-        msg += (validateMsg['uctApproveTypeValue'] + '\n');
-        result = false;
-    }
-    if ($('#hidIsShowApproveType').val() == '' && frm021['ApproveType'] == 'true' && frm021['ProjNo'] == '') {
-        msg += (validateMsg['uctProjValue'] + '\n');
-        result = false;
+    $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
+    if ($('#hidIsShowApproveType').val() == '') {
+        if (frm021['ApproveType'] == '') {
+            msg += (validateMsg['uctApproveTypeValue'] + '\n');
+            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
+            if (msg != '') alert(msg);
+            result = false;
+        }
+        if (frm021['ApproveType'] == 'true' && frm021['ProjNo'] == '') {
+            msg += (validateMsg['uctProjValue'] + '\n');
+            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
+            if (msg != '') alert(msg);
+            result = false;
+        }
     }
     var index = 1;
     if ($('#hidIsShowApproveType').val() == '')
@@ -78,6 +85,7 @@ function validation(data) {
     for (var i = 0; i < frm021_d1.length; i++) {
         frm021_d1[i]['LendDate'] = $("div[id=dtpLendDate]").eq(i).find('input').val();
         frm021_d1[i]['RealReturnDate'] = $("div[id=dtpRealReturnDate]").eq(i).find('input').val();
+        $('#tableD1 tr:eq(' + index + ') #divDocClass').find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').removeClass('font-red');
         $("div[id=lblNeedDateTitle]").eq(i).find('span').removeClass('font-red');
@@ -85,6 +93,12 @@ function validation(data) {
         $('#tableD1 tr:eq(' + index + ') #txtRemark').parent().parent().find('div:nth-child(1)').removeClass('font-red');
         $("div[id=lblLendDateTitle]").eq(i).find('span').removeClass('font-red');
         $("div[id=lblRealReturnDateTitle]").eq(i).find('span').removeClass('font-red');
+        if ($('#hidIsShowDocClass input').val() == 'Y' && frm021_d1[i]['DocClass'] == '') {
+            msg += (validateMsg['rblDocClassValue'] + '\n');
+            $('#tableD1 tr:eq(' + index + ') #divDocClass').find('div:nth-child(1)').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
         if (frm021_d1[i]['DocNo'] == '') {
             msg += (validateMsg['ddlDocNoValue'] + '\n');
             $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(1)').addClass('font-red');
@@ -97,7 +111,13 @@ function validation(data) {
             $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').addClass('font-red');
             if (msg != '') alert(msg);
             return false;
-        }        
+        }
+        else {
+            if (frm021_d1[i]['Qty'] < 1) {
+                msg += (validateMsg['txtQtyErrorValue'] + '\n');
+                result = false;
+            }
+        }
         if (frm021_d1[i]['NeedDate'] == '') {
             msg += (validateMsg['dtpNeedDateValue'] + '\n');
             result = false;
@@ -125,7 +145,7 @@ function validation(data) {
                     result = false;
                 }
             }
-        }        
+        }
         if (frm021_d1[i]['Remark'] == '') {
             msg += (validateMsg['txtRemarkValue'] + '\n');
             result = false;
@@ -160,7 +180,7 @@ function validation(data) {
                     result = false;
                 }
             }
-        }       
+        }
         var set = new Set();
         var result = frm021_d1.filter(item => !set.has(item.DocNo) ? set.add(item.DocNo) : false);
         if (frm021_d1[i]['DocType'] == 'E' && result.length > 1) {
@@ -172,6 +192,7 @@ function validation(data) {
         else
             index = index + 2;
     }
+    
     if (msg != '') alert(msg);
 
     return msg == '';
@@ -205,9 +226,11 @@ function setD1ToValue(data) {
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM021_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加一行明細
+    //無專案簽核時的設定
     $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
     $('#tableD1 tr:eq(1) div button').addClass('d-none');
     $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+    //有專案簽核時的設定
     if ($('#hidIsShowApproveType').val() == '') {
         $('#thDelete').removeClass('d-none');
         $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');

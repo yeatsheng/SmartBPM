@@ -177,6 +177,7 @@
                                 <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_IsShowDocClass", "文件類型")%>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -280,16 +281,40 @@
             return applyDoTransaction(data);
 		}
 		
-		TOPCO.FnsReady.push(function () {
-            showdelBtn();
+        TOPCO.FnsReady.push(function () {
+            //無專案簽核時的設定
+            $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
+            $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
+            var rows = agent.FormTablesByName['FRM021_D1'].Rows;
+            if (rows.length == 2) {
+                $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
+                $('#tableD1 tr:eq(1) div button').addClass('d-none');
+                $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+            }
+            //有專案簽核時的設定
+            if ($('#hidIsShowApproveType').val() == '') {
+                $('#thDelete').addClass('d-none');
+                $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
+                $('#thGno').addClass('d-none');
+                $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
+                if (rows.length == 2) {
+                    $('#thDelete').removeClass('d-none');
+                    $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
+                    $('#tableD1 tr:eq(2) div button').addClass('d-none');
+                    $('#thGno').removeClass('d-none');
+                    $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+                }
+            }
             TOPCO.lockRejectForm();
         });
 
             validateMsg = {
                 uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別！") %>',
                 uctProjValue: '<%= PageLangs.Get("eform021_validate_uctProj","請選擇專案案號！") %>',
+                rblDocClassValue: '<%= PageLangs.Get("eform021_validate_rblDocClass","文件類型為必填！") %>',
                 ddlDocNoValue: '<%= PageLangs.Get("eform021_validate_ddlDocNo","申請種類為必填！") %>',
                 txtQtyValue: '<%= PageLangs.Get("eform021_validate_txtQty","份數為必填！") %>',
+                txtQtyErrorValue: '<%= PageLangs.Get("eform021_validate_txtQtyError0","請輸入大於0的數字！") %>',
                 txtQtyIsNaNValue: '<%= PageLangs.Get("eform021_validate_txtQtyError","份數需為數字！") %>',
                 dtpNeedDateValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDate","需用日期為必填！") %>',
                 dtpNeedDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDateError","需用日期需大於等於系統日！") %>',
