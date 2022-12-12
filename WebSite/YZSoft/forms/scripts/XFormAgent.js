@@ -3079,7 +3079,7 @@ YZSoft.TOPCO.Custom_init = function () {
     var idPrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "_";
 
     //// 加簽(按鈕)
-    YZSoft.TOPCO.btnAppendSigns = YZSoft.TOPCO.getElementsByName('btnAppendSigns');
+    YZSoft.TOPCO.btnAppendSigns = YZSoft.TOPCO.getElementById('btnAppendSigns');
     //// 刪除(按鈕)
     YZSoft.TOPCO.btnDelete = YZSoft.TOPCO.getElementsByName('btnDelete');
     //// 重送(按鈕)
