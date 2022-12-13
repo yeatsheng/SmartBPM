@@ -69,14 +69,15 @@ function validation(data) {
 
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     $('#ddlDocNo').parent().parent().find('div:nth-child(1)').removeClass('font-red');
+    //有專案簽核時
     if ($('#hidIsShowApproveType').val() == '') {
-        if (frm021['ApproveType'] == '') {
+        if (msg == '' && frm021['ApproveType'] == '') {
             msg += (validateMsg['uctApproveTypeValue'] + '\n');
             $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
             if (msg != '') alert(msg);
             result = false;
         }
-        else if (frm021['ApproveType'] == 'PRJ' && frm021['ProjNo'] == '') {
+        else if (msg == '' && frm021['ApproveType'] == 'PRJ' && frm021['ProjNo'] == '') {
             msg += (validateMsg['uctProjValue'] + '\n');
             $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
             if (msg != '') alert(msg);
@@ -97,45 +98,49 @@ function validation(data) {
                 $('#tableD1 tr:eq(' + index + ') #txtRemark').parent().parent().find('div:nth-child(1)').removeClass('font-red');
                 $("div[id=lblLendDateTitle]").eq(i).find('span').removeClass('font-red');
                 $("div[id=lblRealReturnDateTitle]").eq(i).find('span').removeClass('font-red');
-                if ($('#hidIsShowDocClass input').val() == 'Y' && frm021_d1[i]['DocClass'] == '') {
+                if (msg == '' && $('#hidIsShowDocClass input').val() == 'Y' && frm021_d1[i]['DocClass'] == '') {
                     msg += (validateMsg['rblDocClassValue'] + '\n');
+                    result = false;
                     $('#tableD1 tr:eq(' + index + ') #divDocClass').find('div:nth-child(1)').addClass('font-red');
                     if (msg != '') alert(msg);
                     return false;
                 }
-                if (frm021_d1[i]['DocNo'] == '') {
+                if (msg == '' && frm021_d1[i]['DocNo'] == '') {
                     msg += (validateMsg['ddlDocNoValue'] + '\n');
+                    result = false;
                     $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(1)').addClass('font-red');
                     if (msg != '') alert(msg);
                     return false;
                 }
-                if (frm021_d1[i]['Qty'] == '') {
+                if (msg == '' && frm021_d1[i]['Qty'] == '') {
                     msg += (validateMsg['txtQtyValue'] + '\n');
                     result = false;
                     $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').addClass('font-red');
                     if (msg != '') alert(msg);
                     return false;
                 }
-                else {
-                    if (frm021_d1[i]['Qty'] < 1) {
-                        msg += (validateMsg['txtQtyErrorValue'] + '\n');
-                        result = false;
-                    }
+                if (msg == '' && frm021_d1[i]['Qty'] < 1) {
+                    msg += (validateMsg['txtQtyErrorValue'] + '\n');
+                    result = false;
+                    $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').addClass('font-red');
+                    if (msg != '') alert(msg);
+                    return false;
                 }
-                if (frm021_d1[i]['NeedDate'] == '') {
+                if (msg == '' && frm021_d1[i]['NeedDate'] == '') {
                     msg += (validateMsg['dtpNeedDateValue'] + '\n');
                     result = false;
                     $("div[id=lblNeedDateTitle]").eq(i).find('span').addClass('font-red');
                     if (msg != '') alert(msg);
                     return false;
                 }
-                else {
-                    if ($('#hidBpStation').val() == '' && frm021_d1[i]['NeedDate'] < today) {
-                        msg += (validateMsg['dtpNeedDateErrorValue'] + '\n');
-                        result = false;
-                    }
+                if (msg == '' && msg == '' && $('#hidBpStation').val() == '' && frm021_d1[i]['NeedDate'] < today) {
+                    msg += (validateMsg['dtpNeedDateErrorValue'] + '\n');
+                    result = false;
+                    $("div[id=lblNeedDateTitle]").eq(i).find('span').addClass('font-red');
+                    if (msg != '') alert(msg);
+                    return false;
                 }
-                if ($('#hidBpStation').val() == '' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
+                if (msg == '' && $('#hidBpStation').val() == '' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
                     if (frm021_d1[i]['ReturnDate'] == '') {
                         msg += (validateMsg['dtpReturnDateValue'] + '\n');
                         result = false;
@@ -143,21 +148,22 @@ function validation(data) {
                         if (msg != '') alert(msg);
                         return false;
                     }
-                    else {
-                        if (frm021_d1[i]['ReturnDate'] < today) {
-                            msg += (validateMsg['dtpReturnDateErrorValue'] + '\n');
-                            result = false;
-                        }
+                    if (msg == '' && frm021_d1[i]['ReturnDate'] < today) {
+                        msg += (validateMsg['dtpReturnDateErrorValue'] + '\n');
+                        result = false;
+                        $("div[id=lblReturnDateTitle]").eq(i).find('span').addClass('font-red');
+                        if (msg != '') alert(msg);
+                        return false;
                     }
                 }
-                if (frm021_d1[i]['Remark'] == '') {
+                if (msg == '' && frm021_d1[i]['Remark'] == '') {
                     msg += (validateMsg['txtRemarkValue'] + '\n');
                     result = false;
                     $('#tableD1 tr:eq(' + index + ') #txtRemark').parent().parent().find('div:nth-child(1)').addClass('font-red');
                     if (msg != '') alert(msg);
                     return false;
                 }
-                if ($('#hidBpStation').val() == 'B' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
+                if (msg == '' && $('#hidBpStation').val() == 'B' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
                     if (frm021_d1[i]['LendDate'] == '') {
                         msg += (validateMsg['dtpLendDateValue'] + '\n');
                         result = false;
@@ -165,39 +171,46 @@ function validation(data) {
                         if (msg != '') alert(msg);
                         return false;
                     }
-                    else {
-                        if (frm021_d1[i]['LendDate'] < today) {
-                            msg += (validateMsg['dtpLendDateErrorValue'] + '\n');
-                            result = false;
-                        }
+                    if (msg == '' && frm021_d1[i]['LendDate'] < today) {
+                        msg += (validateMsg['dtpLendDateErrorValue'] + '\n');
+                        result = false;
+                        $("div[id=lblLendDateTitle]").eq(i).find('span').addClass('font-red');
+                        if (msg != '') alert(msg);
+                        return false;
                     }
-                    if (frm021_d1[i]['RealReturnDate'] == '') {
+                    if (msg == '' && frm021_d1[i]['RealReturnDate'] == '') {
                         msg += (validateMsg['dtpRealReturnDateValue'] + '\n');
                         result = false;
                         $("div[id=lblRealReturnDateTitle]").eq(i).find('span').addClass('font-red');
                         if (msg != '') alert(msg);
                         return false;
                     }
-                    else {
-                        if (frm021_d1[i]['RealReturnDate'] < today) {
-                            msg += (validateMsg['dtpRealReturnDateErrorValue'] + '\n');
-                            result = false;
-                        }
+                    if (msg == '' && frm021_d1[i]['RealReturnDate'] < today) {
+                        msg += (validateMsg['dtpRealReturnDateErrorValue'] + '\n');
+                        result = false;
+                        $("div[id=lblRealReturnDateTitle]").eq(i).find('span').addClass('font-red');
+                        if (msg != '') alert(msg);
+                        return false;
                     }
                 }
-                var set = new Set();
-                var result = frm021_d1.filter(item => !set.has(item.DocNo) ? set.add(item.DocNo) : false);
-                if (frm021_d1[i]['DocType'] == 'E' && result.length > 1) {
-                    msg += (validateMsg['DocTypeValue'] + '\n');
-                    result = false;
-                }
+
                 if ($('#hidIsShowApproveType').val() == '' || $('#hidIsShowDocClass input').val() == 'N')
                     index = index + 1;
                 else
                     index = index + 2;
             }
+
+            var set = new Set();
+            var result = frm021_d1.filter(item => !set.has(item.DocNo) ? set.add(item.DocNo) : false);
+            for (var i = 0; i < result.length; i++) {
+                if (msg == '' && result[i]['DocType'] == 'E' && result.length > 1) {
+                    msg += (validateMsg['DocTypeValue'] + '\n');
+                    result = false;
+                }
+            }
         }
     }
+    //無專案簽核時
     else {
         var index = 1;
         if ($('#hidIsShowApproveType').val() == '')
@@ -213,45 +226,49 @@ function validation(data) {
             $('#tableD1 tr:eq(' + index + ') #txtRemark').parent().parent().find('div:nth-child(1)').removeClass('font-red');
             $("div[id=lblLendDateTitle]").eq(i).find('span').removeClass('font-red');
             $("div[id=lblRealReturnDateTitle]").eq(i).find('span').removeClass('font-red');
-            if ($('#hidIsShowDocClass input').val() == 'Y' && frm021_d1[i]['DocClass'] == '') {
+            if (msg == '' && $('#hidIsShowDocClass input').val() == 'Y' && frm021_d1[i]['DocClass'] == '') {
                 msg += (validateMsg['rblDocClassValue'] + '\n');
+                result = false;
                 $('#tableD1 tr:eq(' + index + ') #divDocClass').find('div:nth-child(1)').addClass('font-red');
                 if (msg != '') alert(msg);
                 return false;
             }
-            if (frm021_d1[i]['DocNo'] == '') {
+            if (msg == '' && frm021_d1[i]['DocNo'] == '') {
                 msg += (validateMsg['ddlDocNoValue'] + '\n');
+                result = false;
                 $('#tableD1 tr:eq(' + index + ') #ddlDocNo').parent().parent().find('div:nth-child(1)').addClass('font-red');
                 if (msg != '') alert(msg);
                 return false;
             }
-            if (frm021_d1[i]['Qty'] == '') {
+            if (msg == '' && frm021_d1[i]['Qty'] == '') {
                 msg += (validateMsg['txtQtyValue'] + '\n');
                 result = false;
                 $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').addClass('font-red');
                 if (msg != '') alert(msg);
                 return false;
             }
-            else {
-                if (frm021_d1[i]['Qty'] < 1) {
-                    msg += (validateMsg['txtQtyErrorValue'] + '\n');
-                    result = false;
-                }
+            if (msg == '' && frm021_d1[i]['Qty'] < 1) {
+                msg += (validateMsg['txtQtyErrorValue'] + '\n');
+                result = false;
+                $('#tableD1 tr:eq(' + index + ') #txtQty').parent().parent().find('div:nth-child(3)').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
             }
-            if (frm021_d1[i]['NeedDate'] == '') {
+            if (msg == '' && frm021_d1[i]['NeedDate'] == '') {
                 msg += (validateMsg['dtpNeedDateValue'] + '\n');
                 result = false;
                 $("div[id=lblNeedDateTitle]").eq(i).find('span').addClass('font-red');
                 if (msg != '') alert(msg);
                 return false;
             }
-            else {
-                if ($('#hidBpStation').val() == '' && frm021_d1[i]['NeedDate'] < today) {
-                    msg += (validateMsg['dtpNeedDateErrorValue'] + '\n');
-                    result = false;
-                }
+            if (msg == '' && msg == '' && $('#hidBpStation').val() == '' && frm021_d1[i]['NeedDate'] < today) {
+                msg += (validateMsg['dtpNeedDateErrorValue'] + '\n');
+                result = false;
+                $("div[id=lblNeedDateTitle]").eq(i).find('span').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
             }
-            if ($('#hidBpStation').val() == '' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
+            if (msg == '' && $('#hidBpStation').val() == '' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
                 if (frm021_d1[i]['ReturnDate'] == '') {
                     msg += (validateMsg['dtpReturnDateValue'] + '\n');
                     result = false;
@@ -259,21 +276,22 @@ function validation(data) {
                     if (msg != '') alert(msg);
                     return false;
                 }
-                else {
-                    if (frm021_d1[i]['ReturnDate'] < today) {
-                        msg += (validateMsg['dtpReturnDateErrorValue'] + '\n');
-                        result = false;
-                    }
+                if (msg == '' && frm021_d1[i]['ReturnDate'] < today) {
+                    msg += (validateMsg['dtpReturnDateErrorValue'] + '\n');
+                    result = false;
+                    $("div[id=lblReturnDateTitle]").eq(i).find('span').addClass('font-red');
+                    if (msg != '') alert(msg);
+                    return false;
                 }
             }
-            if (frm021_d1[i]['Remark'] == '') {
+            if (msg == '' && frm021_d1[i]['Remark'] == '') {
                 msg += (validateMsg['txtRemarkValue'] + '\n');
                 result = false;
                 $('#tableD1 tr:eq(' + index + ') #txtRemark').parent().parent().find('div:nth-child(1)').addClass('font-red');
                 if (msg != '') alert(msg);
                 return false;
             }
-            if ($('#hidBpStation').val() == 'B' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
+            if (msg == '' && $('#hidBpStation').val() == 'B' && frm021_d1[i]['DocClass'] == '0' && frm021_d1[i]['DocNo'] != '28') {
                 if (frm021_d1[i]['LendDate'] == '') {
                     msg += (validateMsg['dtpLendDateValue'] + '\n');
                     result = false;
@@ -281,36 +299,42 @@ function validation(data) {
                     if (msg != '') alert(msg);
                     return false;
                 }
-                else {
-                    if (frm021_d1[i]['LendDate'] < today) {
-                        msg += (validateMsg['dtpLendDateErrorValue'] + '\n');
-                        result = false;
-                    }
+                if (msg == '' && frm021_d1[i]['LendDate'] < today) {
+                    msg += (validateMsg['dtpLendDateErrorValue'] + '\n');
+                    result = false;
+                    $("div[id=lblLendDateTitle]").eq(i).find('span').addClass('font-red');
+                    if (msg != '') alert(msg);
+                    return false;
                 }
-                if (frm021_d1[i]['RealReturnDate'] == '') {
+                if (msg == '' && frm021_d1[i]['RealReturnDate'] == '') {
                     msg += (validateMsg['dtpRealReturnDateValue'] + '\n');
                     result = false;
                     $("div[id=lblRealReturnDateTitle]").eq(i).find('span').addClass('font-red');
                     if (msg != '') alert(msg);
                     return false;
                 }
-                else {
-                    if (frm021_d1[i]['RealReturnDate'] < today) {
-                        msg += (validateMsg['dtpRealReturnDateErrorValue'] + '\n');
-                        result = false;
-                    }
+                if (msg == '' && frm021_d1[i]['RealReturnDate'] < today) {
+                    msg += (validateMsg['dtpRealReturnDateErrorValue'] + '\n');
+                    result = false;
+                    $("div[id=lblRealReturnDateTitle]").eq(i).find('span').addClass('font-red');
+                    if (msg != '') alert(msg);
+                    return false;
                 }
             }
-            var set = new Set();
-            var result = frm021_d1.filter(item => !set.has(item.DocNo) ? set.add(item.DocNo) : false);
-            if (frm021_d1[i]['DocType'] == 'E' && result.length > 1) {
-                msg += (validateMsg['DocTypeValue'] + '\n');
-                result = false;
-            }
+           
             if ($('#hidIsShowApproveType').val() == '' || $('#hidIsShowDocClass input').val() == 'N')
                 index = index + 1;
             else
                 index = index + 2;
+        }
+
+        var set = new Set();
+        var result = frm021_d1.filter(item => !set.has(item.DocNo) ? set.add(item.DocNo) : false);
+        for (var i = 0; i < result.length; i++) {
+            if (msg == '' && result[i]['DocType'] == 'E' && result.length > 1) {
+                msg += (validateMsg['DocTypeValue'] + '\n');
+                result = false;
+            }
         }
     }
     
