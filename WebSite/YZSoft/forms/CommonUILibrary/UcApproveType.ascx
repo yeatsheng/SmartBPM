@@ -4,8 +4,8 @@
 <div class="row" id="divApproveType" runat="server">
     <div class="col-3">
         <aspxform:XRadioButtonList ID="rblApproveType" runat="server" RepeatDirection="Horizontal">
-            <asp:ListItem Value="false" Text="非專案"></asp:ListItem>
-            <asp:ListItem Value="true" Text="專案"></asp:ListItem>
+            <asp:ListItem Value="HR" Text="非專案"></asp:ListItem>
+            <asp:ListItem Value="PRJ" Text="專案"></asp:ListItem>
         </aspxform:XRadioButtonList>
     </div>
     <div class="col-9 pl-5">
@@ -21,7 +21,7 @@
         return '';
     }
     function Disableddl(val) {
-        if (val != 'true') {
+        if (val != 'PRJ') {
             return true;
         }
     }

@@ -1,9 +1,12 @@
-﻿function applyDoTransaction(data,action) {
+﻿function applyDoTransaction(data, action) {
+    var approvetype = null;
     var frm021 = data['FormData']['FRM021'];
     if (frm021 != null) {
         frm021['ProjNo'] = $('#uctApproveType_ddlProjNo select').val();
         frm021['ProjName'] = $('#uctApproveType_ddlProjNo select :selected').text();
         frm021['GroupForm'] = $('#hidGroupForm input').val();
+        if (frm021['ApproveType'] == 'PRJ')
+            approvetype = $('#uctApproveType_ddlProjNo select :selected').text();
     }
 
     TOPCO.tempData = data;
@@ -26,7 +29,7 @@
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
                     TOPCO.setFormValue('FRM021', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
-                    TOPCO.setFormValue('FRM021', 'ProjName', $('#uctApproveType_ddlProjNo select :selected').text());
+                    TOPCO.setFormValue('FRM021', 'ProjName', approvetype);
                     TOPCO.setFormValue('FRM021', 'GroupForm', $('#hidGroupForm input').val());
                     TOPCO.setFormValue('FRM021', 'IsShowDocClass', $('#hidIsShowDocClass input').val());
                     TOPCO.setFormValue('FRM021', 'DocClassOptions', $('#hidDocClassOptions input').val());
@@ -73,7 +76,7 @@ function validation(data) {
             if (msg != '') alert(msg);
             result = false;
         }
-        else if (frm021['ApproveType'] == 'true' && frm021['ProjNo'] == '') {
+        else if (frm021['ApproveType'] == 'PRJ' && frm021['ProjNo'] == '') {
             msg += (validateMsg['uctProjValue'] + '\n');
             $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
             if (msg != '') alert(msg);
@@ -339,6 +342,7 @@ function setD1ToValue(data) {
     else {
         TOPCO.setFormValue('FRM021', 'DocType', frm021_d1[0]['DocType']);
         TOPCO.setFormValue('FRM021', 'DocNo', frm021_d1[0]['DocNo']);
+        TOPCO.setFormValue('FRM021', 'IsPersonal', result[0]['IsPersonal']);
     }
 }
 
