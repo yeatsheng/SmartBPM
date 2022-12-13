@@ -10,7 +10,7 @@
     </div>
     <div class="col-9 pl-5">
         <aspxform:XDropDownList ID="ddlProjNo" DataValueField="Value" DataTextField="Text" runat="server" CssClass="d-none"></aspxform:XDropDownList>
-         <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none"></aspxform:XLabel>
+         <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none mt-2"></aspxform:XLabel>
     </div>
     <div class="col-12 TableText font-red">
         <aspxform:XLabel ID="lblExp" runat="server" CssClass="d-none"></aspxform:XLabel>
