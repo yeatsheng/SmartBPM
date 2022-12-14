@@ -419,7 +419,6 @@ body {
     display: flex;
 }
 
-
 .bpm-form .inputflex {
     display: -webkit-box;
     display: -ms-flexbox;
@@ -562,10 +561,11 @@ body {
     align-items: center;
 }
 
+/*
 .bpm-form .btn {
     padding: 0 .75rem;
 }
-
+*/
 .bpm-form button.down, .bpm-form button.addmany, .bpm-form button.add {
     border: 1px solid #ccc;
     border-radius: 4px;
@@ -999,40 +999,44 @@ body {
 .yz-xform-field-repeater-item-wrap > input:checked[type=radio] {
     background-image: url(../../images/eForm/radio_img.svg);
 }
-        .yz-xform-field-repeater-item-wrap > input:checked {
-            background-color: #0D6EFD;
-            border-color: #0D6EFD;
-        }
-        .yz-xform-field-repeater-item-wrap > input[type=radio] {
-            border-radius: 50%;
-        }
+
+.yz-xform-field-repeater-item-wrap > input:checked {
+    background-color: #0D6EFD;
+    border-color: #0D6EFD;
+}
+
+.yz-xform-field-repeater-item-wrap > input[type=radio] {
+    border-radius: 50%;
+}
+
 .yz-xform-field-repeater-item-wrap > input:checked[type=checkbox] {
     background-image: url(../../images/eForm/check_img.svg);
     border-radius: 0.25em;
 }
-        .yz-xform-field-repeater-item-wrap > input:checked {
-            background-color: #0D6EFD;
-            border-color: #0D6EFD;
-        }
-        .yz-xform-field-repeater-item-wrap > input
-        {
-        width: 1em;
-        height: 1em;
-        margin-top: 0.25em;
-        vertical-align: top;
-        background-color: #fff;
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
-        border: 1px solid rgba(0, 0, 0, 0.25);
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
-        -webkit-print-color-adjust: exact;
-        color-adjust: exact;
-        border-radius: 0.25em;
-        }
-    
+
+.yz-xform-field-repeater-item-wrap > input:checked {
+    background-color: #0D6EFD;
+    border-color: #0D6EFD;
+}
+
+.yz-xform-field-repeater-item-wrap > input {
+    width: 1em;
+    height: 1em;
+    margin-top: 0.25em;
+    vertical-align: top;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    -webkit-print-color-adjust: exact;
+    color-adjust: exact;
+    border-radius: 0.25em;
+}
+
 input#ext-28 {
     border-radius: 6px;
     -webkit-box-shadow: none;
@@ -1277,7 +1281,6 @@ div#XDateTimePicker1, div#XTextBox1 {
     }
     .bpm-form {
         max-width: 95%;
-        overflow-x: scroll;
     }
     .bpm-form .BrText{
         display: -webkit-box;
@@ -1313,12 +1316,10 @@ div#XDateTimePicker1, div#XTextBox1 {
 
 @media (max-width: 425px) {
     .bpm-form {
-        max-width: 768px;
         margin: 3% 1%;
         display: -webkit-inline-box;
         display: -ms-inline-flexbox;
         display: inline-flex;
-        overflow-x: scroll;
     }
 
         .bpm-form .time .time-box {
@@ -1378,6 +1379,8 @@ div#XDateTimePicker1, div#XTextBox1 {
 .Border-top{border-top:1px solid #b6b6b6;}
 .Border-bottom{border-bottom:1px solid #b6b6b6;}
 .Border-all{border:1px solid #b6b6b6;}
+.TF{text-align: left;}
+.TR{text-align: right;}
 
 .AlignC{
     text-align: center;vertical-align: middle;
@@ -1517,15 +1520,15 @@ textarea {
     display: inline-block;
     position: relative;
   }
-.datepicker-toggle-button {
+ .datepicker-toggle-button {
     position: absolute;
     left: 117px;
     top: 8px;
     width: 24px;
     height: 24px;
-    background-image: url('icon/calendar_icon_24.png');
+    background-image: url('./icon/calendar_icon_24.png');
     z-index: 0;
-}
+  }
   .datepicker-input::-webkit-calendar-picker-indicator {
     width: 18px;
     height: 18px;
@@ -1609,10 +1612,10 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
     background: -webkit-linear-gradient(top, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* Chrome10-25,Safari5.1-6 */
     background: linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#bfbfbf',GradientType=0 ); /* IE6-9 */
-    padding: 5px 33px!important;
+    padding: 5px 15px!important;
     border-radius: 6px!important;
     margin: 0!important;
-    font-size: 20px;
+    font-size: 18px;
     color: #666;
     font-style:oblique;
     box-shadow: 2px 2px 3px 1px rgb(0 0 0 / 15%);
@@ -1620,6 +1623,33 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
     margin-right: 15px!important;
 }
 .Btns .btnAll:hover{
+    background: rgb(238,238,238); /* Old browsers */
+    background: -moz-linear-gradient(top, rgba(238,238,238,1) 0%, rgba(204,204,204,1) 100%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top, rgba(238,238,238,1) 0%,rgba(204,204,204,1) 100%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom, rgba(238,238,238,1) 0%,rgba(204,204,204,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#eeeeee', endColorstr='#cccccc',GradientType=0 ); /* IE6-9 */
+    color: #333;
+}
+
+.Btns .btnicon
+{
+    border: 1px solid #bbb;
+    background: rgb(255,255,255); /* Old browsers */
+    background: -moz-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(244,244,244,1) 38%, rgba(237,237,237,1) 66%, rgba(219,219,219,1) 90%, rgba(191,191,191,1) 100%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(244,244,244,1) 38%,rgba(237,237,237,1) 66%,rgba(219,219,219,1) 90%,rgba(191,191,191,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#bfbfbf',GradientType=0 ); /* IE6-9 */
+    padding: 5px 15px 5px 20px!important;
+    border-radius: 6px!important;
+    margin: 0 0 5px!important;
+    font-size: 18px;
+    color: #666;
+    font-style:oblique;
+    box-shadow: 2px 2px 3px 1px rgb(0 0 0 / 15%);
+    font-weight: bold;
+    margin-right: 15px!important;
+}
+.Btns .btnicon:hover{
     background: rgb(238,238,238); /* Old browsers */
     background: -moz-linear-gradient(top, rgba(238,238,238,1) 0%, rgba(204,204,204,1) 100%); /* FF3.6-15 */
     background: -webkit-linear-gradient(top, rgba(238,238,238,1) 0%,rgba(204,204,204,1) 100%); /* Chrome10-25,Safari5.1-6 */
@@ -1669,6 +1699,33 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
     height: 36px!important;
     padding: 0.3rem 0.2rem 0.375rem 0.75rem!important;
 }
+
+.FBtn{position: fixed; top:1%; right: 1%;}
+.FBtn .btnPrint
+{
+    border: 1px solid #b3c300;;
+    background: rgb(255,255,255); /* Old browsers */
+    background: -moz-linear-gradient(top, rgb(250, 255, 225) 0%, rgb(247, 255, 220) 38%, rgb(251, 255, 228) 66%, rgb(251, 255, 233) 90%, rgb(253, 255, 237) 100%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top,   rgb(250, 255, 225) 0%, rgb(247, 255, 220) 38%, rgb(251, 255, 228) 66%, rgb(251, 255, 233) 90%, rgb(253, 255, 237) 100%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom,  rgb(250, 255, 225) 0%, rgb(247, 255, 220) 38%, rgb(251, 255, 228) 66%, rgb(251, 255, 233) 90%, rgb(253, 255, 237) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#bfbfbf',GradientType=0 ); /* IE6-9 */
+    padding: 10px 12px!important;
+    border-radius: 20px!important;
+    margin: 0!important;
+    font-size: 10px;
+    color: #c4d700;
+    font-style:oblique;
+    box-shadow: 2px 2px 3px 1px rgba(171, 251, 10, 0.15);
+    font-weight: bold;
+    margin-right: 15px!important;
+}
+.FBtn .btnPrint:hover{
+    background: #c4d700; /* Old browsers */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#9dd53a', endColorstr='#7cbc0a',GradientType=0 ); /* IE6-9 */
+    color: #FFF;
+}
+
+
 /*BPM*/
 .yz-xform-read input:disabled, .yz-xform-read textarea:disabled {
     margin-top: 2px;
@@ -1679,8 +1736,30 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
 .Tb-middle{vertical-align: middle;}
 .yz-xform-field-repeater-cnt td, .yz-xform-field-radiobuttonlist-cnt td{border:0 !important;}
 
-.Tb-middle {
-    vertical-align: middle;
+
+@media print{
+    body { 
+		-webkit-print-color-adjust: exact; 
+	} 
+    @page {
+		size: A4 portrait;
+	}
+}
+
+@media (max-width: 768px){
+    .Btns .btnicon , .Btns .btnAll
+{
+    padding: 5px 10px 5px 10px!important;
+    font-size: 17px;
+    margin-right: 5px!important;
+}
+}
+@media (max-width: 425px){
+    .Btns .btnicon , .Btns .btnAll
+{
+    padding: 5px 7px 5px 7px!important;
+    font-size: 14px;
+}
 }
 
 .no-select {
@@ -1689,3 +1768,4 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', end
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
+}
