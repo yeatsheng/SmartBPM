@@ -72,4 +72,18 @@ public static class ControlExt
         return new SharedService().GetBindString(connName, tableName, colName);
     }
     #endregion
+    /// <summary>
+    /// 移除屬性指定的資料
+    /// </summary>
+    /// <param name="ctl"></param>
+    /// <param name="removeValue"></param>
+    /// <param name="attrName"></param>
+    public static void RemoveAttrValue(this HtmlControl ctl,string removeValue,string attrName = "class")
+    {        
+        var classAttr = ctl.Attributes[attrName];
+        if (string.IsNullOrEmpty(classAttr)) return;
+
+        classAttr = classAttr.Replace(removeValue, "");
+        ctl.Attributes[attrName] = classAttr;
+    }
 }
