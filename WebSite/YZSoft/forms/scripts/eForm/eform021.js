@@ -62,6 +62,7 @@
 }
 function validation(data) {
     var msg = '';
+    var result = true;
     var frm021 = data['FormData']['FRM021'];
 
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
@@ -71,34 +72,44 @@ function validation(data) {
         //沒選擇簽核類別
         if (frm021['ApproveType'] == '') {
             msg += (validateMsg['uctApproveTypeValue'] + '\n');
-            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
-            result = false;
-            if (msg != '') alert(msg);
-            return false;
+            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');         
+            if (msg != '') {
+                result = false;
+                alert(msg);
+            } 
+            return result;
         }
         //選擇專案但沒選專案編號
         else if (frm021['ApproveType'] == 'PRJ' && frm021['ProjNo'] == '') {
             msg += (validateMsg['uctProjValue'] + '\n');
-            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
-            result = false;
-            if (msg != '') alert(msg);
-            return false;
+            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');            
+            if (msg != '') {
+                result = false;
+                alert(msg);
+            } 
+            return result;
         }
         //簽核類別後欄位依序檢核
         else {
-            if (validationD1(data) != '') alert(validationD1(data));
-            return false;
+            if (validationD1(data) != '') {
+                result = false;
+                alert(validationD1(data));
+            } 
+            return result;
         }
     }
     //無專案簽核時依序檢核各欄位
     else {
-        if (validationD1(data) != '') alert(validationD1(data));
-        return false;
+        if (validationD1(data) != '') {
+            result = false;
+            alert(validationD1(data));
+        } 
+        return result;
     }
         
     if (msg != '') alert(msg);
 
-    return msg == '';
+    return result;
 }
 function validationD1(data) {
     var now = new Date(); //當前日期
