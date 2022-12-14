@@ -243,7 +243,7 @@ TOPCO = {
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
-
+         
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
@@ -261,6 +261,8 @@ TOPCO = {
         $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
         $('div[id*="divRecedeBack"]').find('select').removeAttr('disabled');
         $('div[id*="divRemind"]').find('input').removeAttr('disabled');
+
+        $('div.FBtn button').removeAttr('disabled');
 
     },//鎖住表單上所有控件
     clearEmptyItem: function (data, tableName, mustHasValColNames) {
