@@ -273,13 +273,13 @@ function addD1Row() {
     grid.appendBlock(0);//增加一行明細
     //無專案簽核時的設定
     $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
-    $('#tableD1 tr:eq(1) div button').addClass('d-none');
+    /*$('#tableD1 tr:eq(1) div button').addClass('d-none');*/
     $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
     //有專案簽核時的設定
     if ($('#hidIsShowApproveType').val() == '') {
         $('#thDelete').removeClass('d-none');
         $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
-        $('#tableD1 tr:eq(2) div button').addClass('d-none');
+        /*$('#tableD1 tr:eq(2) div button').addClass('d-none');*/
         $('#thGno').removeClass('d-none');
         $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
     }        
