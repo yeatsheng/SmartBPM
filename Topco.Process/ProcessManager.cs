@@ -12,8 +12,7 @@ namespace Topco.Process
 {
     public class ProcessManager
     {
-        private static readonly IDbService _dbSrv = new DbAPService();
-        private static readonly ILogService _logSrv;
+        private static readonly IDbService _dbSrv = new DbAPService();        
 
         #region 腳色相關
         /// <summary>
@@ -102,7 +101,7 @@ namespace Topco.Process
             }
             catch (Exception ex)
             {
-                _logSrv.Log(LogLevel.Information, string.Format("ProcessManager.GetBPRoleUser：cocode={0},deptno={1},roleId={2}", _cocode, _deptno, roleId));
+                new APLogService().Log(LogLevel.Information, string.Format("ProcessManager.GetBPRoleUser：cocode={0},deptno={1},roleId={2}", _cocode, _deptno, roleId));
                 throw ex;
             }
         }
@@ -125,7 +124,7 @@ namespace Topco.Process
             }
             catch (Exception ex)
             {
-                _logSrv.Log(LogLevel.Information, ex, string.Format("ProcessManager.HasNextUserId:TaskID={0},users={1},currentUserId={2}", context.EnterStep.TaskID, users, currentUserId));
+                new APLogService().Log(LogLevel.Information, ex, string.Format("ProcessManager.HasNextUserId:TaskID={0},users={1},currentUserId={2}", context.EnterStep.TaskID, users, currentUserId));
                 throw ex;
             }
         }
@@ -147,7 +146,7 @@ namespace Topco.Process
 
                 if (string.IsNullOrEmpty(nextUser))
                 {
-                    _logSrv.Log(LogLevel.Information, string.Format("查無下一位簽核人員:users={0},currentUserId={1}",
+                    new APLogService().Log(LogLevel.Information, string.Format("查無下一位簽核人員:users={0},currentUserId={1}",
                         Convert.ToString(users), Convert.ToString(currentUserId)));
                     return mc;
                 }
@@ -156,7 +155,7 @@ namespace Topco.Process
             }
             catch (Exception ex)
             {
-                _logSrv.Log(LogLevel.Information, ex, string.Format("ProcessManager.GetNextUserId:TaskID={0},users={1},currentUserId={2}", context.EnterStep.TaskID, users, currentUserId));
+                new APLogService().Log(LogLevel.Information, ex, string.Format("ProcessManager.GetNextUserId:TaskID={0},users={1},currentUserId={2}", context.EnterStep.TaskID, users, currentUserId));
                 throw ex;
             }
 
@@ -176,7 +175,7 @@ namespace Topco.Process
             }
             catch (Exception ex)
             {
-                _logSrv.Log(LogLevel.Information, ex, string.Format("ProcessManager.GetMember:cocode={0},empno={1}", cocode, empno));
+                new APLogService().Log(LogLevel.Information, ex, string.Format("ProcessManager.GetMember:cocode={0},empno={1}", cocode, empno));
                 throw ex;
             }
         }
@@ -223,7 +222,7 @@ namespace Topco.Process
             }
             catch (Exception ex)
             {
-                _logSrv.Log(LogLevel.Information, ex, string.Format("cocode:{0},users:{1}", cocode, userEmpnos));
+                new APLogService().Log(LogLevel.Information, ex, string.Format("cocode:{0},users:{1}", cocode, userEmpnos));
             }
 
             return result;
