@@ -94,6 +94,7 @@
     <Compile Include="Model\EFormCosign.cs" />
     <Compile Include="Model\BPChain.cs" />
     <Compile Include="Model\BPFoodChain.cs" />
+    <Compile Include="NotifyManager.cs" />
     <Compile Include="ProcessManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\APLogService.cs" />
