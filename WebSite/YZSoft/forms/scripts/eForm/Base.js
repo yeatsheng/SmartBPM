@@ -262,6 +262,8 @@ TOPCO = {
         $('div[id*="divRecedeBack"]').find('select').removeAttr('disabled');
         $('div[id*="divRemind"]').find('input').removeAttr('disabled');
 
+        $('div.FBtn button').removeAttr('disabled');
+
     },//鎖住表單上所有控件
     clearEmptyItem: function (data, tableName, mustHasValColNames) {
         var items = data.FormData[tableName];
