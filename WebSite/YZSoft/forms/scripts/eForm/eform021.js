@@ -144,10 +144,8 @@ function validationD1(data) {
             if (msg != '')
                 return msg;
         }
-        var set = new Set();
-        var result = frm021_d1.filter(item => !set.has(item.DocNo) ? set.add(item.DocNo) : false);
-        if (result.length > 1) {
-            if (result[i]['DocType'] == 'E') {
+        if (frm021_d1.length > 1) {
+            if (frm021_d1[i]['DocType'] == 'E') {
                 msg += (validateMsg['DocTypeValue'] + '\n');
                 result = false;
                 if (msg != '')
