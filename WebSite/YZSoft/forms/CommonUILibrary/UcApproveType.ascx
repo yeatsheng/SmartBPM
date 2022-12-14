@@ -2,13 +2,13 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 <div class="row" id="divApproveType" runat="server">
-    <div class="col-2">
+    <div class="col-lg-3">
         <aspxform:XRadioButtonList ID="rblApproveType" runat="server" RepeatDirection="Horizontal">
             <asp:ListItem Value="HR" Text="非專案"></asp:ListItem>
             <asp:ListItem Value="PRJ" Text="專案"></asp:ListItem>
         </aspxform:XRadioButtonList>
     </div>
-    <div class="col-10 pl-5">
+    <div class="col-lg-9">
         <aspxform:XDropDownList ID="ddlProjNo" DataValueField="Value" DataTextField="Text" runat="server" CssClass="d-none mt-2"></aspxform:XDropDownList>
          <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none mt-2"></aspxform:XLabel>
     </div>
