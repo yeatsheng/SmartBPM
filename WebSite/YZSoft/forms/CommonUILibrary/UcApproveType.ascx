@@ -1,7 +1,7 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UcApproveType.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UcApproveType" %>
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
-<div class="row gy-2 gx-3 align-items-center" id="divApproveType" runat="server">
+<div class="row align-items-center" id="divApproveType" runat="server">
     <div class="col-auto">
         <aspxform:XRadioButtonList ID="rblApproveType" runat="server" RepeatDirection="Horizontal">
             <asp:ListItem Value="HR" Text="非專案"></asp:ListItem>
