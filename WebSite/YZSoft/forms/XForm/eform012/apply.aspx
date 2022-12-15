@@ -222,7 +222,7 @@
                             <%=PageLangs.Get("EForm012_Delegate", "委託人員")%>                           
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <cc1:AutoComplete ID="atcDelegate" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee"
+                            <cc1:AutoComplete ID="atcDelegate" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec"
                                 OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
                             </cc1:AutoComplete>
                         </div>
@@ -233,7 +233,7 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <%--<aspxform:XLabel ID="lblChangeEmpCocode" runat="server"></aspxform:XLabel>--%>
-                            <cc1:AutoComplete ID="atcOD" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee">                              
+                            <cc1:AutoComplete ID="atcOD" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">                              
                             </cc1:AutoComplete>
                         </div>
                     </div>
