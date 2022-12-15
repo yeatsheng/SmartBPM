@@ -142,7 +142,7 @@
                                 <asp:ListItem Value="2" Text="2"></asp:ListItem>
                                 <asp:ListItem Value="5" Text="5"></asp:ListItem>
                             </aspxform:XDropDownList>
-                            <aspxform:XLabel ID="lblPrintQtyTip" runat="server" CssClass="font-red pl-3"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblPrintQtyTip" runat="server" CssClass="font-red w-100"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidPrintQtyTipTitleKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
@@ -176,7 +176,7 @@
                         <div class="col-10 ContentB">
                             <cc1:AutoComplete ID="atcCompanyAddressC" runat="server" ValueField="CompanyAddressC" TextField="CompanyAddressC" SearchField="CompanyAddressC">
                                 <Columns>
-                                    <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressC" Title="中文地址" Width="1000px" />
+                                    <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressC" Title="中文地址" Width="700px" />
                                 </Columns>
                             </cc1:AutoComplete>
                         </div>
@@ -265,7 +265,7 @@
                             <div class="col-10 ContentB">
                                 <cc1:AutoComplete ID="atcCompanyAddressE" runat="server" ValueField="CompanyAddressE" TextField="CompanyAddressE" SearchField="CompanyAddressE">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressE" Title="英文地址" Width="1000px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressE" Title="英文地址" Width="700px" />
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
@@ -282,6 +282,7 @@
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <div class="col-12">
                             <h2 class="SubTitle"><%=PageLangs.Get("eform011_Desc", "注意事項")%>：
                             </h2>
@@ -292,7 +293,6 @@
                                 <%=PageLangs.Get("eform011_Exp2", "2.交貨天數：一般3～5天，緊急1～3天(排版確認回覆後之工作天)。")%>
                             </p>
                         </div>
-                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>

@@ -199,6 +199,8 @@
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <div class="col-12">
                             <h2 class="SubTitle"><%=PageLangs.Get("eform011_Desc", "注意事項")%>：
                             </h2>
@@ -209,8 +211,6 @@
                                 <%=PageLangs.Get("eform011_Exp2", "2.交貨天數：一般3～5天，緊急1～3天(排版確認回覆後之工作天)。")%>
                             </p>
                         </div>
-                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
