@@ -140,7 +140,7 @@
                             <%=PageLangs.Get("EForm011_PrintQty", "印製數量")%>
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XDropDownList ID="ddlPrintQty" runat="server" CssClass="w-15">
+                            <aspxform:XDropDownList ID="ddlPrintQty" runat="server" CssClass="w-25">
                                 <asp:ListItem Value="2" Text="2"></asp:ListItem>
                                 <asp:ListItem Value="5" Text="5"></asp:ListItem>
                             </aspxform:XDropDownList>
