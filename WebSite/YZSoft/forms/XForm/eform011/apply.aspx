@@ -64,6 +64,8 @@
             hidBpStation.Value = GetBPstation();
         }
 
+        hidTempData.Value = formData != null ? formData.FRM011.PrintText : "";
+
         Bind(srv);
     }
     /// <summary>
@@ -302,6 +304,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidTempData" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -315,7 +318,8 @@
 		}
 		
         TOPCO.FnsReady.push(function () {
-            ShowUserData();
+            if ($('#hidTempData').val() == '' || $('#hidTempData').val() == undefined)
+                    ShowUserData();
             if ($('#hidIsBatchHandler input').val() != 'true')
                 TOPCO.lockRejectForm();
         });
