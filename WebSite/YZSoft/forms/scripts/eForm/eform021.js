@@ -4,7 +4,6 @@
     if (frm021 != null) {
         frm021['ProjNo'] = $('#uctApproveType_ddlProjNo select').val();
         frm021['ProjName'] = $('#uctApproveType_ddlProjNo select :selected').text();
-        frm021['GroupForm'] = $('#hidGroupForm input').val();
         if (frm021['ApproveType'] == 'PRJ')
             approvetype = $('#uctApproveType_ddlProjNo select :selected').text();
     }
@@ -30,9 +29,6 @@
                 if (data.BpStation == "") {
                     TOPCO.setFormValue('FRM021', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
                     TOPCO.setFormValue('FRM021', 'ProjName', approvetype);
-                    TOPCO.setFormValue('FRM021', 'GroupForm', $('#hidGroupForm input').val());
-                    TOPCO.setFormValue('FRM021', 'IsShowDocClass', $('#hidIsShowDocClass input').val());
-                    TOPCO.setFormValue('FRM021', 'DocClassOptions', $('#hidDocClassOptions input').val());
                     TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
                     TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);

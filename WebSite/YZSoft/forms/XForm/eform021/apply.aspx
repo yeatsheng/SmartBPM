@@ -116,6 +116,9 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
         }
+        hidGroupForm.XDataBind = hidGroupForm.GetBPMBindingString(masterTable);
+        hidIsShowDocClass.XDataBind = hidIsShowDocClass.GetBPMBindingString(masterTable);
+        hidDocClassOptions.XDataBind = hidDocClassOptions.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -149,6 +152,9 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
+                        <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidIsShowDocClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidDocClassOptions" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
                      <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
@@ -194,9 +200,6 @@
                                             <aspxform:XTextBox ID="hidDocName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             <aspxform:XTextBox ID="hidDocType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             <aspxform:XTextBox ID="hidIsPersonal" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            <aspxform:XTextBox ID="hidIsShowDocClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            <aspxform:XTextBox ID="hidDocClassOptions" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
