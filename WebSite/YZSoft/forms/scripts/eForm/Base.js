@@ -243,7 +243,7 @@ TOPCO = {
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
-         
+
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
@@ -428,11 +428,13 @@ agent.on({
     afterSubmit: function (proc, info) {
         if (info.success != true) TOPCO.showLoading(false);
 
+        var urlParams = TOPCO.getUrlParams();
         var postData = {
             TaskID: info.TaskID,
+            StepID: parseInt(urlParams.pid),
             HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
         };
-
+        
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
