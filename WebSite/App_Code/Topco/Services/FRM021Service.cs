@@ -74,7 +74,7 @@ public class FRM021Service
             if (!string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
                 appendUserId = chairman;
         }
-        if(GetIsSbu(formData) && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
+        else if(GetIsSbu(formData) && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
         {
             bpChainId = "supers-3";
         }
