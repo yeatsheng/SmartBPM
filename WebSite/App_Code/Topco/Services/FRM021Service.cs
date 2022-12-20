@@ -68,16 +68,24 @@ public class FRM021Service
         var bpChainId = "supers-6";
         var appendUserId = "";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-        if (!string.IsNullOrEmpty(formData.FRM021.DocType) && formData.FRM021.DocType.Equals("E"))
-        {
-            bpChainId = "supers-1";
-            if (!string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
-                appendUserId = chairman;
-        }
-        else if(GetIsSbu(formData) && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
+        if(!string.IsNullOrEmpty(formData.FRM021.ProjNo))
         {
             bpChainId = "supers-3";
         }
+        else
+        {
+            if (!string.IsNullOrEmpty(formData.FRM021.DocType) && formData.FRM021.DocType.Equals("E"))
+            {
+                bpChainId = "supers-1";
+                if (!string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
+                    appendUserId = chairman;
+            }
+            else if (GetIsSbu(formData) && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
+            {
+                bpChainId = "supers-3";
+            }
+        }
+
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
