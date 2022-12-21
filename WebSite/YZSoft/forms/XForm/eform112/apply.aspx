@@ -209,7 +209,7 @@
                         <div class="col-4 ContentA AlignL">
                             <div class="col-9">
                                 <div class="DownText">
-                                    <cc1:AutoComplete ID="atcFrom" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee" 
+                                    <cc1:AutoComplete ID="atcFrom" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" 
                                     OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
                                     <%--<Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px"
@@ -240,7 +240,7 @@
                         <div class="col-4 ContentA AlignL">
                             <div class="col-9">
                                 <div class="DownText">
-                                    <cc1:AutoComplete ID="atcTo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,empnamee" >
+                                    <cc1:AutoComplete ID="atcTo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" >
                                     <%--<Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px"
                                             Title="部門簡稱" />
