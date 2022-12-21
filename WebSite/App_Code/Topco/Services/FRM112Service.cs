@@ -119,15 +119,25 @@ and A.cocode in ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19'
     //綁定寄信人所在地、收信人所在地(sql相同)
     public DataTable GetLocation() //由選取的寄信人撈取所在地?
     {
-        var sql = string.Format(@"
-                        select DISTINCT LOC_DESC,LOCATION from dhr008$master
+        //        var sql = string.Format(@"
+        //                        select DISTINCT LOC_DESC,LOCATION from dhr008$master
+        //");
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select LOC_DESC, LOCATION from FRM112_R1 where enable = 'Y' order by sort
 ");
 
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
             return ee.ExecuteDataTable(sql);
+
         }
+
+        
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        //{
+        //    return ee.ExecuteDataTable(sql);
+        //}
     }
 
     /// <summary>
