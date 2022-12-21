@@ -918,6 +918,21 @@ public class ProcessService
             return level;
         }
     }
+    public string GetLeader(string cocode, string deptno)
+    {
+        var sql = "select leader from DCD002$Master where cocode= :cocode and deptno= :deptno";
+        var sqlParams = new
+        {
+            cocode = cocode,
+            deptno = deptno,
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
     /// <summary>
     /// 20210304 by barbara:  舊FoodChain包含集董,並且另有appendUserId,所以組成新FoodChain,把集董放在最後簽核
     /// </summary>

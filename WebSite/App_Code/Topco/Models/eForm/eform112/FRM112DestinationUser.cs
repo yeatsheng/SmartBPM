@@ -8,9 +8,17 @@ public class FRM112DestinationUser
     /// </summary>
     public string BpStation { get; set; }
     /// <summary>
-    /// 是否有選擇接案人，Y – 是；N – 否
+    ///簽收人no
     /// </summary>
-    public string HasReceiver { get; set; }
+    public string SignerID { get; set; }
+    /// <summary>
+    ///簽收人name
+    /// </summary>
+    public string SignerName { get; set; }
+    /// <summary>
+    ///簽收日
+    /// </summary>
+    public string SignDate { get; set; }
     /// <summary>
     /// MIS主管的簽核角色
     /// </summary>

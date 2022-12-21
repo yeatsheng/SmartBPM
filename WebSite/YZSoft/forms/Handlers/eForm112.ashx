@@ -31,13 +31,28 @@ public class eForm112 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form112Data>();
         var result = new FRM112DestinationUser();
+        var bpStation = GetBPstation();
+        result.BpStation = bpStation;
+        result.SignerID = formData.FRM112.SignerID;
+        result.SignerName = formData.FRM112.SignerName;
+            //result.SignDate = formData.FRM112.SignDate;
+
+
         //var StationD = !string.IsNullOrEmpty( _frmSrv.GetAllUsersInStationD(formData, LoginUser)) ?  _frmSrv.GetAllUsersInStationD(formData, LoginUser) : ""; //階層主管關卡簽核人
         //var UserD = StationD.Split(';').ToList();
         //var LastUserD = _frmSrv.GetIsReportTo(formData, LoginUser) == "1" ? UserD[UserD.Count - 1] : null; //取得階層主管關卡最後一位簽核人
 
-        switch (GetBPstation())
+        switch (bpStation)
         {
-
+            case "A":
+            case "B":
+            case "Finish":
+                break;
+            default:
+                //result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
+                //result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                break;
         }
 
         return result;
