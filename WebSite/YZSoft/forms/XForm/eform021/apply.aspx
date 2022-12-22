@@ -123,7 +123,8 @@
         }
         foreach (ListItem listItem in ddlDocNo.Items)
         {
-            listItem.Text = PageLangs.Get(listItem.Attributes["titlekey"], listItem.Text);
+            if (!string.IsNullOrEmpty(listItem.Attributes["titlekey"]))
+                listItem.Text = PageLangs.Get(listItem.Attributes["titlekey"], listItem.Text);
         }
         hidGroupForm.XDataBind = hidGroupForm.GetBPMBindingString(masterTable);
         hidIsShowDocClass.XDataBind = hidIsShowDocClass.GetBPMBindingString(masterTable);
