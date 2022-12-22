@@ -4,8 +4,8 @@
 <div class="row align-items-center" id="divApproveType" runat="server">
     <div class="col-auto">
         <aspxform:XRadioButtonList ID="rblApproveType" runat="server" RepeatDirection="Horizontal">
-            <asp:ListItem Value="HR" Text="非專案"></asp:ListItem>
-            <asp:ListItem Value="PRJ" Text="專案"></asp:ListItem>
+            <asp:ListItem Value="HR"></asp:ListItem>
+            <asp:ListItem Value="PRJ"></asp:ListItem>
         </aspxform:XRadioButtonList>
     </div>
     <div class="col-auto">
