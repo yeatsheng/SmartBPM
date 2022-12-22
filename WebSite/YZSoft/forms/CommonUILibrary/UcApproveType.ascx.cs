@@ -52,11 +52,6 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
             }
         }
 
-        foreach (ListItem listItem in rblApproveType.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("EForm_ApproveType_{0}", listItem.Value), listItem.Text);
-        }
-
         rblApproveType.XDataBind = rblApproveType.GetBPMBindingString(BindTable);
         ddlProjNo.PromptText = PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…");
         ddlProjNo.XDataBind = ddlProjNo.GetBPMBindingString(BindTable);
@@ -71,10 +66,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         lblProjName.XDataBind = lblProjName.GetBPMBindingString(BindTable);
         lblProjName.HiddenExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
 
-        foreach (ListItem listItem in ddlProjNo.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("EForm_Projects_{0}", listItem.Value), listItem.Text);
-        }
+        rblApproveType.Items[0].Text = PageLangs.Get(string.Format("EForm_ApproveType_{0}", rblApproveType.Items[0].Value), rblApproveType.Items[0].Text);
+        rblApproveType.Items[1].Text = PageLangs.Get(string.Format("EForm_ApproveType_{0}", rblApproveType.Items[1].Value), rblApproveType.Items[1].Text);
     }
     /// <summary>
     /// 是否顯示簽核類別
