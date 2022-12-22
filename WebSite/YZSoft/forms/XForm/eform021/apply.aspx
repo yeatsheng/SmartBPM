@@ -116,6 +116,14 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
         }
+        foreach (ListItem listItem in ddlFormatType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform021_FormatType_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlDocNo.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform021_DocNo_{0}", listItem.Value), listItem.Text);
+        }
         hidGroupForm.XDataBind = hidGroupForm.GetBPMBindingString(masterTable);
         hidIsShowDocClass.XDataBind = hidIsShowDocClass.GetBPMBindingString(masterTable);
         hidDocClassOptions.XDataBind = hidDocClassOptions.GetBPMBindingString(masterTable);

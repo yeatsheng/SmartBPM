@@ -65,6 +65,10 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         lblExp.Text = PageLangs.Get("EForm_SelectApproveType", "(請務必選取簽核流程路徑)");
         lblProjName.XDataBind = lblProjName.GetBPMBindingString(BindTable);
         lblProjName.HiddenExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
+        foreach (ListItem listItem in rblApproveType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm_ApproveType_{0}", listItem.Value), listItem.Text);
+        }
         foreach (ListItem listItem in ddlProjNo.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm_Projects_{0}", listItem.Value), listItem.Text);
