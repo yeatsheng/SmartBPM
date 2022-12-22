@@ -188,7 +188,7 @@ public class FRM021Service
         var sqlParams = new { cocode = cocode };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            sql = string.Format(@"SELECT FRM021_R1.DocNo, FRM021_R1.DocName, FRM021_R1.DocType, FRM021_R1.IsPersonal,FRM021_R1.GroupDoc
+            sql = string.Format(@"SELECT FRM021_R1.DocNo, FRM021_R1.DocName, FRM021_R1.DocType, FRM021_R1.IsPersonal,FRM021_R1.TitleKey
                                   FROM FRM021_R3
                                   INNER JOIN FRM021_R1 ON FRM021_R3.GroupDoc = FRM021_R1.GroupDoc 
 	                              AND ((FRM021_R1.StartDate IS NULL AND FRM021_R1.EndDate IS NULL)
@@ -206,7 +206,7 @@ public class FRM021Service
                                   ORDER BY FRM021_R1.OrderNo");
             if (ee.Query<FRM021_R1>(sql, sqlParams).Count().Equals(0))
             {
-                sql = string.Format(@"SELECT FRM021_R1.DocNo, FRM021_R1.DocName, FRM021_R1.DocType, FRM021_R1.IsPersonal,FRM021_R1.GroupDoc
+                sql = string.Format(@"SELECT FRM021_R1.DocNo, FRM021_R1.DocName, FRM021_R1.DocType, FRM021_R1.IsPersonal,FRM021_R1.TitleKey
                                       FROM FRM021_R3
                                       INNER JOIN FRM021_R1 ON FRM021_R3.GroupDoc = FRM021_R1.GroupDoc 
 	                                  AND ((FRM021_R1.StartDate IS NULL AND FRM021_R1.EndDate IS NULL)
