@@ -66,8 +66,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         lblProjName.XDataBind = lblProjName.GetBPMBindingString(BindTable);
         lblProjName.HiddenExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
 
-        rblApproveType.Items[0].Text = PageLangs.Get("EForm_ApproveType_HR", "非專案");
-        rblApproveType.Items[1].Text = PageLangs.Get("EForm_ApproveType_PRJ", "專案");
+        rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_ApproveType_HR", "非專案"), "HR"));
+        rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_ApproveType_PRJ", "專案"), "PRJ"));
     }
     /// <summary>
     /// 是否顯示簽核類別
