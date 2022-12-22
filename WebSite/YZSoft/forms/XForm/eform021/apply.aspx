@@ -66,6 +66,7 @@
             ListItem listitem = new ListItem(item.DocName, item.DocNo);
             listitem.Attributes.Add("doctype", item.DocType);
             listitem.Attributes.Add("ispersonal", item.IsPersonal);
+            listitem.Attributes.Add("groupdoc", item.GroupDoc);
             ddlDocNo.Items.Add(listitem);
         }
         var docclass = srv.GetDocClass(LoginUser.CoCode);
@@ -122,7 +123,7 @@
         }
         foreach (ListItem listItem in ddlDocNo.Items)
         {
-            listItem.Text = PageLangs.Get(string.Format("eform021_DocNo_{0}", listItem.Value), listItem.Text);
+            listItem.Text = PageLangs.Get(string.Format("eform021_DocNo_{0}_{1}", listItem.Value, listItem.Attributes["groupdoc"]), listItem.Text);
         }
         hidGroupForm.XDataBind = hidGroupForm.GetBPMBindingString(masterTable);
         hidIsShowDocClass.XDataBind = hidIsShowDocClass.GetBPMBindingString(masterTable);
