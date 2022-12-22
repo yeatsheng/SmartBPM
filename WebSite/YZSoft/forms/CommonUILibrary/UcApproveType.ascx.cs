@@ -22,6 +22,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
     public string EmpNo { get; set; }
     public string DeptNo { get; set; }
     public string BindTable { get; set; }
+    public string HRName { get; set; }
+    public string PRJName { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         var result = string.Empty;
@@ -66,8 +68,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         lblProjName.XDataBind = lblProjName.GetBPMBindingString(BindTable);
         lblProjName.HiddenExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
 
-        rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_ApproveType_HR", "非專案"), "HR"));
-        rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_ApproveType_PRJ", "專案"), "PRJ"));
+        rblApproveType.Items.Add(new ListItem(HRName, "HR"));
+        rblApproveType.Items.Add(new ListItem(PRJName, "PRJ"));
     }
     /// <summary>
     /// 是否顯示簽核類別
