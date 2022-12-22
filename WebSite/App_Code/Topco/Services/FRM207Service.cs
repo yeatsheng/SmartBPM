@@ -191,20 +191,26 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
         dt.Columns.Add("RightGrossRate");
         foreach (DataRow dr in dt.Rows)
         {
-            if (dr["LeftRevLastesti"].ToString() != "-")
+            if (dr["LeftRevLastesti"].ToString() != "-" && dr["LeftGrossLastesti"].ToString() != "-")
             {
                 dr["LeftRevThisEsti"] = dr["LeftRevLastesti"];
                 dr["LeftGrossThisEsti"] = dr["LeftGrossLastesti"];
+                dr["LeftRevRate"] = Convert.ToDouble(dr["LeftRevBG"]) > 0 && Convert.ToDouble(dr["LeftRevLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
+                dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && Convert.ToDouble(dr["LeftGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftGrossLastesti"]) / Convert.ToDouble(dr["LeftGrossBG"]) * 100).ToString("F0") + "%" : "-";
+            }
+            if (dr["MiddleRevLastesti"].ToString() != "-" && dr["MiddleGrossLastesti"].ToString() != "-")
+            {
                 dr["MiddleRevThisEsti"] = dr["MiddleRevLastesti"];
                 dr["MiddleGrossThisEsti"] = dr["MiddleGrossLastesti"];
+                dr["MiddleRevRate"] = Convert.ToDouble(dr["MiddleRevBG"]) > 0 && Convert.ToDouble(dr["MiddleRevLastesti"]) > 0 ? (Convert.ToDouble(dr["MiddleRevLastesti"]) / Convert.ToDouble(dr["MiddleRevBG"]) * 100).ToString("F0") + "%" : "-";
+                dr["MiddleGrossRate"] = Convert.ToDouble(dr["MiddleGrossBG"]) > 0 && Convert.ToDouble(dr["MiddleGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["MiddleGrossLastesti"]) / Convert.ToDouble(dr["MiddleGrossBG"]) * 100).ToString("F0") + "%" : "-";
+            }
+            if (dr["RightRevLastesti"].ToString() != "-" && dr["RightGrossLastesti"].ToString() != "-")
+            {
                 dr["RightRevThisEsti"] = dr["RightRevLastesti"];
                 dr["RightGrossThisEsti"] = dr["RightGrossLastesti"];
-                dr["LeftRevRate"] = Convert.ToDouble(dr["LeftRevBG"]) > 0 && Convert.ToDouble(dr["LeftRevLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && Convert.ToDouble(dr["LeftGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftGrossLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["MiddleRevRate"] = Convert.ToDouble(dr["MiddleRevBG"]) > 0 && Convert.ToDouble(dr["MiddleRevLastesti"]) > 0 ? (Convert.ToDouble(dr["MiddleRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["MiddleGrossRate"] = Convert.ToDouble(dr["MiddleGrossBG"]) > 0 && Convert.ToDouble(dr["MiddleGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["MiddleGrossLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["RightRevRate"] = Convert.ToDouble(dr["RightRevBG"]) > 0 && Convert.ToDouble(dr["RightRevLastesti"]) > 0 ? (Convert.ToDouble(dr["RightRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["RightGrossRate"] = Convert.ToDouble(dr["RightGrossBG"]) > 0 && Convert.ToDouble(dr["RightGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["RightGrossLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
+                dr["RightRevRate"] = Convert.ToDouble(dr["RightRevBG"]) > 0 && Convert.ToDouble(dr["RightRevLastesti"]) > 0 ? (Convert.ToDouble(dr["RightRevLastesti"]) / Convert.ToDouble(dr["RightRevBG"]) * 100).ToString("F0") + "%" : "-";
+                dr["RightGrossRate"] = Convert.ToDouble(dr["RightGrossBG"]) > 0 && Convert.ToDouble(dr["RightGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["RightGrossLastesti"]) / Convert.ToDouble(dr["RightGrossBG"]) * 100).ToString("F0") + "%" : "-";
             }
 
             idx = 0;
