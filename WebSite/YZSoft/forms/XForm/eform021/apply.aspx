@@ -22,8 +22,6 @@
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
         lblNeedDateTitle.Text = PageLangs.Get("EForm021_NeedDate", "需用日期");
         lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
-        uctApproveType.HRName = PageLangs.Get("EForm_ApproveType_HR", "非專案");
-        uctApproveType.PRJName = PageLangs.Get("EForm_ApproveType_PRJ", "專案");
 
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
