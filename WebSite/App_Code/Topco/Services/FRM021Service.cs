@@ -1,10 +1,12 @@
-﻿using iTextSharp.text;
+﻿using BPM.Client.ESB;
+using iTextSharp.text;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Linq;
+using System.ServiceModel.Channels;
 using System.Web;
 using Topco.DAL;
 using Topco.DAL.Services.DB;
@@ -18,11 +20,13 @@ public class FRM021Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
     private const string FORM_ID = "021";
     public FRM021Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
+        _logSrv = new LogService();
     }
     /// <summary>
     /// 取得專案簽核的簽核資訊
@@ -33,8 +37,21 @@ public class FRM021Service
     {
         var nextUser = "";
         List<string> applylist = new List<string>();
+        List<string> projempnolist = new List<string>();
         applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
-        List<string> projempnolist = GetProjectData(formData,loginUser).Split(';').ToList(); //專案簽核人員資料
+        if(GetProjectData(formData, loginUser).Contains("_"))
+        {
+            if (!string.IsNullOrEmpty(GetProjectData(formData, loginUser).Split('_')[1]))
+            {
+                return "API_" + GetProjectData(formData, loginUser).Split('_')[1];
+            }
+            else
+            {
+                projempnolist = GetProjectData(formData, loginUser).Split('_')[0].Split(';').ToList(); //專案簽核人員資料
+            }
+        }
+        projempnolist = GetProjectData(formData, loginUser).Split(';').ToList(); //專案簽核人員資料
+
         List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
         var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
         projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
@@ -107,32 +124,54 @@ public class FRM021Service
     private string GetProjectData(Form021Data formData, UserInfoModel loginUser)
     {
         var empnos = "";
+        var msg = "";
+        var msgresult = "";
         List<string> list = new List<string>();
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjEmpNo");
-        object postdata = new { ProjNo = formData.FRM021.ProjNo };
-        if (_commonSrv.PostAPI(formData.APP_EFORM_COMMON.ApplyEmpNo, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
+        object postdata = new { ProjNo = formData.FRM021.ProjNo };        
+        try
         {
-            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-            jsonTextReader.SupportMultipleContent = true;
-            if (jsonTextReader.Read())
+            var postapi = _commonSrv.PostAPI(formData.APP_EFORM_COMMON.ApplyEmpNo, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
             {
-                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                if (data["ResponseData"] != null)
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
                 {
-                    var responsedata = data["ResponseData"].ToString();
-                    var ProjEmpNoData = JsonConvert.DeserializeObject<ProjEmpNoObj[]>(responsedata);
-                    foreach (var item in ProjEmpNoData)
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseData"] != null)
                     {
-                        list.Add(item.EmpNo);
+                        var responsedata = data["ResponseData"].ToString();
+                        var ProjEmpNoData = JsonConvert.DeserializeObject<ProjEmpNoObj[]>(responsedata);
+                        foreach (var item in ProjEmpNoData)
+                        {
+                            list.Add(item.EmpNo);
+                        }
+                        empnos = string.Join(";", list);
                     }
-                    empnos = string.Join(";", list);
                 }
             }
+            else
+            {
+                msg = result;
+                _logSrv.Log(LogLevel.Information, result);
+            }
         }
-        return empnos;
+        catch (Exception ex)
+        {
+            msg = ex.Message;
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+        if (!string.IsNullOrEmpty(msg))
+            msgresult = empnos + "_" + msg;
+        else
+            msgresult = empnos;
+
+        return msgresult;
     }
     /// <summary>
     /// 取得是否為幕僚單位SQL語法
