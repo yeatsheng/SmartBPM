@@ -15,14 +15,66 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        //var masterTable = "FRM194";
-        //var srv = new FRM194Service(_dbSrv);
+        var masterTable = "FRM194";
+        var d1Table = "FRM194_D1";
+        var srv = new FRM194Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_194", "郵務登記表(郵局寄信用)");
         Title = formName;
         uceFormHeader.FormName = formName;
+        // 多國語處理
+        InitializeLang();
+
+        #region BPM綁定主表資料欄位
+        //ddlMailTypeID.XDataBind = ddlMailTypeID.GetBPMBindingString(masterTable);
+        dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
+        //atcFromName.XDataBind = atcFromName.GetBPMBindingString(masterTable);
+        atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
+        atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文")});
+        #endregion
+
+        #region BPM綁定明細表資料欄位
+        tableD1.SetGridAttr(d1Table);
+
+        txtToName.XDataBind = txtToName.GetBPMBindingString(d1Table);
+        txtToAddress.XDataBind = txtToAddress.GetBPMBindingString(d1Table);
+        txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
+
+        #endregion
+
+        Bind(srv);
+    }
+    /// <summary>
+    /// 資料繫結
+    /// </summary>
+    private void Bind(FRM194Service srv)
+    {
+        LoginUser.CoCode = "";
+
+        //取得系統種類
+        ddlMailTypeID.DataSource = srv.GetMailTypeID();
+        ddlMailTypeID.DataBind();
+        ddlMailTypeID.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
+        //取得費用分攤部門
+        //atcFromName.DataSource = srv.GetFromName(LoginUser.UserID);//service裡面的sql
+        //atcFromName.DataBind();
 
     }
-
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+        ////郵件來源
+        //foreach (ListItem listItem in rblMailSource.Items)
+        //{
+        //    listItem.Text = PageLangs.Get(string.Format("EForm112_MailSource_{0}", listItem.Value), listItem.Text);
+        //}
+        ////郵件類別
+        //foreach (ListItem listItem in rblMailType.Items)
+        //{
+        //    listItem.Text = PageLangs.Get(string.Format("EForm112_MailType_{0}", listItem.Value), listItem.Text);
+        //}
+    }
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -37,6 +89,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform194.js?20221221001"></script>
 </head>
 <body>
     <form runat="server">
@@ -56,14 +109,14 @@
                                 <%=PageLangs.Get("EForm112_FromLocation", "系統種類")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
-                                <aspxform:XDropDownList ID="XDropDownList2" runat="server" DataTextField="LOC_DESC" DataValueField="LOC_DESC"></aspxform:XDropDownList>
+                                <aspxform:XDropDownList ID="ddlMailTypeID" runat="server" DataTextField="TYPETEXT" DataValueField="TYPEID"></aspxform:XDropDownList>
                             </div>
 
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm112_AcceptDate", "登錄日期")%>：
                             </div>
                             <div class="col-4 ContentA AlignL">
-                                <aspxform:XDateTimePicker ID="XDateTimePicker2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XDateTimePicker ID="dtpAcceptDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
                     </div>
@@ -73,21 +126,18 @@
                         </div>
                         <div class="col-4 ContentB">
                             <div class="col-12 tr-box">
-                                <cc1:AutoComplete ID="atcDelegate" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec"
+                                <cc1:AutoComplete ID="atcFromName" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec"
                                 OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
                             </cc1:AutoComplete>
                             </div>
                         </div>
                     </div>
                     
-                    <div class="row" id ="divAddedRevisions" style="text-align:center">
-                        <div class="">
-                        </div>
-                    </div>
+                    
 
                     <div class="row TBborder">
                         <div class="col-10 ContentB">
-                            <div class="col-2 tr-box">
+                            <div class="col-2 tr-box" id ="divAddedRevisions">
                                 <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%= PageLangs.Get("eform013_AddedRevisions","新增收件人") %></button>
                             </div>
                             <div class="col-2 tr-box">
@@ -113,30 +163,30 @@
                         <thead class="table-secondary" >
                             <tr>
                                 <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform013_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform013_ModifyContent","修正條文") %><br /><span class="font-red"><%= PageLangs.Get("eform013_AfterRevision","(修訂後)") %></span></th>
-                                <th class="tg-0pky table-secondary"><span style="color:blue"><%= PageLangs.Get("eform013_BeforeModifyContent","現行條文") %></span><br /><span class="font-red"><%= PageLangs.Get("eform013_AfterRevision","(修訂後)") %></span></th>
-                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform013_ModifyDescription","說明") %></th>
-                                <th class="tg-0pky table-secondary"><span style="color:blue"><%= PageLangs.Get("eform013_TotalPages","總頁數") %>  
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform013_ModifyContent","收件人") %></th>
+                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform013_BeforeModifyContent","收件地址") %></th>
+                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform013_ModifyDescription","備註") %></th>
+                                <%--<th class="tg-0pky table-secondary"><span style="color:blue"><%= PageLangs.Get("eform013_TotalPages","總頁數") %>  
                            <aspxform:XTextBox ID="txtTotalPageNumber" style="height:30px" runat="server" CssClass="w-30" TextMode="SingleLine" BorderColor="#DCDCDC" BackColor="White" BorderWidth="1"></aspxform:XTextBox> <br /><%= PageLangs.Get("eform013_ModifyPage","修訂頁次") %></span><br />(ex.13,17-19) <br /></th>
-                             
+                             --%>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                <td>
-                                    <aspxform:XTextBox ID="txtModifyContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" Height="150px" TextMode="MultiLine"></aspxform:XTextBox>
+                                <td class="tg-0pky table-light">
+                                    <aspxform:XTextBox ID="txtToName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
-                                 <td>
-                                    <aspxform:XTextBox ID="txtBeforeModifyContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" Height="150px" TextMode="MultiLine"></aspxform:XTextBox>
+                                 <td class="tg-0pky table-light">
+                                    <aspxform:XTextBox ID="txtToAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
-                                 <td>
-                                    <aspxform:XTextBox ID="txtModifyDescriptionD" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" Height="150px" TextMode="MultiLine"></aspxform:XTextBox>
+                                 <td class="tg-0pky table-light">
+                                    <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
-                                <td>
+                                <%--<td>
                                     <aspxform:XTextBox ID="txtModifyPage" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" Height="150px" TextMode="MultiLine"></aspxform:XTextBox>
-                                </td>
+                                </td>--%>
                                 <td class="text-start">
                                     <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" >刪除</button>
                                 </td>
@@ -169,7 +219,12 @@
                             <%=PageLangs.Get("EForm112_caption_4", "4、財務用(大宗掛號)至少需20筆以上的收件資料。")%>
                         </p>
                         
-                    </div>
+                            </div>
+                    <div class="not007">
+                        <p style="text-align:left">
+                        <button type="button" class="btn btn-link" style="text-align:left">郵政表收件範例下載</button>
+                    </p>
+                            </div>
 
                     <div class="mt-4">
                         <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
