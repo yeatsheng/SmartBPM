@@ -36,7 +36,25 @@ ORDER BY SORTNO
 
         }
     }
+    //檢查申請人員是否有檢查申請人員是否有使用下載和匯入功能權限
+    public DataTable GetCreatEmp()
+    {
+        //        var sql = string.Format(@"
+        //                        select DISTINCT LOC_DESC,LOCATION from dhr008$master
+        //");
 
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                           SELECT XStatus FROM FRM194_R3 
+                       WHERE (COCODE = @COCODE AND EMPNO = @EMPNO) OR (COCODE = @COCODE AND DEPTNO = @DEPTNO AND NULLIF(EMPNO, '') IS NULL)
+
+");
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+    }
     /// <summary>
     /// 匯入檔案
     /// </summary>

@@ -21,11 +21,14 @@
         var formName = PageLangs.Get("EFormName_194", "郵務登記表(郵局寄信用)");
         Title = formName;
         uceFormHeader.FormName = formName;
+        var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
+        var url = preSiteURL + "/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls";
         // 多國語處理
         InitializeLang();
 
         #region BPM綁定主表資料欄位
-        //ddlMailTypeID.XDataBind = ddlMailTypeID.GetBPMBindingString(masterTable);
+        ddlMailTypeID.XDataBind = ddlMailTypeID.GetBPMBindingString(masterTable);
+        hidMailTypeText.XDataBind = hidMailTypeText.GetBPMBindingString(masterTable);
         dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
         //atcFromName.XDataBind = atcFromName.GetBPMBindingString(masterTable);
         atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
@@ -109,7 +112,9 @@
                                 <%=PageLangs.Get("EForm112_FromLocation", "系統種類")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
-                                <aspxform:XDropDownList ID="ddlMailTypeID" runat="server" DataTextField="TYPETEXT" DataValueField="TYPEID"></aspxform:XDropDownList>
+                                <%--<aspxform:XDropDownList ID="ddlMailTypeID" runat="server" DataTextField="TYPETEXT" DataValueField="TYPEID"></aspxform:XDropDownList>--%>
+                                <aspxform:XDropDownList ID="ddlMailTypeID" runat="server" DataTextField="TYPETEXT" DataValueField="TypeID"></aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="hidMailTypeText" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
 
                             <div class="col-2 Title bg-gray">
@@ -149,7 +154,11 @@
                                 </div>
                             <div class="col-2 tr-box">
                                 <td class="text-start">
-                                    <button class="btn btn-secondary" type="button" onclick="importbtn(this);" >匯入</button>
+<%--                                    <button class="btn btn-secondary" type="button" onclick="importbtn(this);" >匯入</button>--%>
+          <aspxform:XExcelDataImportButton id="XExcelDataImportButton2" runat="server" text="匯入" Width="78px" ColumnCount="2" XClass="YZSoft.Forms.Field.ExcelDataImportButton" PopupWndWidth="-1" PopupWndHeight="-1" UseSubmitBehavior="False" Height="45px" DataMap="A->BPMFORMDBConnString:FRM194_D1.ToName;B->BPMFORMDBConnString:FRM194_D1.ToAddress">
+          </aspxform:XExcelDataImportButton>
+     
+
                                 </td>
                                 </div>
                             <!---->
@@ -223,6 +232,9 @@
                     <div class="not007">
                         <p style="text-align:left">
                         <button type="button" class="btn btn-link" style="text-align:left">郵政表收件範例下載</button>
+                            <aspxform:XHyperLink ID="XHyperLink1" runat="server" NavigateUrl="url" Target="_blank" >HyperLink</aspxform:XHyperLink>
+           
+
                     </p>
                             </div>
 
