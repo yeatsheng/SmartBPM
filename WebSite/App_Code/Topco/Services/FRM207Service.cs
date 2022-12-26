@@ -141,12 +141,12 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
 
         foreach (DataRow dr in dt.Rows)
         {
-            dr["LeftRevLastesti"] = "-";
-            dr["LeftGrossLastesti"] = "-";
-            dr["MiddleRevLastesti"] = "-";
-            dr["MiddleGrossLastesti"] = "-";
-            dr["RightRevLastesti"] = "-";
-            dr["RightGrossLastesti"] = "-";
+            dr["LeftRevLastesti"] = "0";
+            dr["LeftGrossLastesti"] = "0";
+            dr["MiddleRevLastesti"] = "0";
+            dr["MiddleGrossLastesti"] = "0";
+            dr["RightRevLastesti"] = "0";
+            dr["RightGrossLastesti"] = "0";
 
             idx = 0;
             foreach (var item in lastEstimates.Where(w => w.ProductNo == dr["ProdGroup"].ToString()).OrderBy(o => o.Year).ThenBy(o => o.Month))
