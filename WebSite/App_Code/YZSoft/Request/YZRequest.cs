@@ -481,6 +481,17 @@ public class YZRequest
         }
     }
 
+    /// <summary>
+    /// TOPCO擴充處理，直接將POST的JSON轉換成指定強型別
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public T GetFromPostData<T>()
+    {
+        var jsonStr = GetPostData();
+        return JsonConvert.DeserializeObject<T>(jsonStr);
+    }
+
     public string GetPostData()
     {
         using (StreamReader reader = new StreamReader(this.Context.Request.InputStream)) 

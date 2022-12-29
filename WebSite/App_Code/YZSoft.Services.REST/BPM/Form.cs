@@ -235,7 +235,8 @@ namespace YZSoft.Services.REST.BPM
                     if (String.IsNullOrEmpty(selectPosition) && positions.Count != 0)
                     {
                         var tamSrv = new TAMService(context);//預設抓EIP的公司別為預設職位
-                        var position = positions.FirstOrDefault(x => x.FullName.Contains(string.Format("({0})", tamSrv.LoginUser.CoCode))) ?? positions[0];
+                        var cocode = request.GetString("cocode", tamSrv.LoginUser.CoCode);
+                        var position = positions.FirstOrDefault(x => x.FullName.Contains(string.Format("({0})", cocode))) ?? positions[0];
                         selectPosition = position.FullName;
                     }
                 }

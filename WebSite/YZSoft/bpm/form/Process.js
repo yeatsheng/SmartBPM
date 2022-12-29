@@ -178,9 +178,17 @@ Ext.define('YZSoft.bpm.form.Process', {
 
         me.toolbar = Ext.create('Ext.toolbar.Toolbar', {
             cls: ['yz-tbar-module', 'yz-tbar-bpmform', 'yz-tbar-bpmform-loading'],
-            hidden: true, //隱藏上排工具列
+            //hidden: true, //隱藏上排工具列
             items: []
         });
+
+        //  流程模擬不隱藏工具列
+        if (config.mode && config.mode == 'simulate') {
+            me.toolbar.hidden = false;
+        }
+        else {
+            me.toolbar.hidden = true;
+        }
 
         me.formPanel = Ext.create('YZSoft.src.panel.IFramePanel', {
             region: 'center',
@@ -707,19 +715,28 @@ Ext.define('YZSoft.bpm.form.Process', {
                             params: rv,
                             success: function () {
                                 var msg = me.getPostResultMessage(rv);
-                                Ext.Msg.show({
-                                    title: RS.$('Form_PostSuccess_Title'),
-                                    msg: RS.$1(msg),
-                                    buttons: Ext.Msg.OK,
-                                    icon: Ext.Msg.INFO,
-                                    fn: function () {
-                                        me.fireEventExt('afterProcess', rv);
-                                        me.fireEventExt('afterSubmit', 'Process', rv);
-                                        me.fireEventExt('modified', 'Process', rv);
-                                        me.fireEventExt('submit', 'Process', rv);
-                                        me.close();
-                                    }
-                                });
+
+                                if (me.items.items[0].items.items[1].contentWindow.YZSoft.TOPCO.HiddenPostResultMessage) {
+                                    me.fireEventExt('afterProcess', rv);
+                                    me.fireEventExt('afterSubmit', 'Process', rv);
+                                    me.fireEventExt('modified', 'Process', rv);
+                                    me.fireEventExt('submit', 'Process', rv);
+                                    me.close();
+                                } else {
+                                    Ext.Msg.show({
+                                        title: RS.$('Form_PostSuccess_Title'),
+                                        msg: RS.$1(msg),
+                                        buttons: Ext.Msg.OK,
+                                        icon: Ext.Msg.INFO,
+                                        fn: function () {
+                                            me.fireEventExt('afterProcess', rv);
+                                            me.fireEventExt('afterSubmit', 'Process', rv);
+                                            me.fireEventExt('modified', 'Process', rv);
+                                            me.fireEventExt('submit', 'Process', rv);
+                                            me.close();
+                                        }
+                                    });
+                                }
                             }
                         });
                     }

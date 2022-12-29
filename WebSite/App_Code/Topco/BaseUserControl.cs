@@ -1,9 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Web;
+using System.Linq;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
+using Org.BouncyCastle.Asn1.Ocsp;
 
 /// <summary>
 /// BaseUserControl 的摘要描述
@@ -13,8 +16,13 @@ public class BaseUserControl : System.Web.UI.UserControl
     public readonly ITAMService _tamSrv;
     public readonly ICommonService _commSrv;
     public readonly IDbService _dbSrv;
+    public readonly IConfigService _config;
+    public readonly ILogService _logSrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
+
+    public int tid { get; set; }
+    public string CoCode { get; set; }
 
     public string ControlName
     {
@@ -22,6 +30,8 @@ public class BaseUserControl : System.Web.UI.UserControl
         {
             var fullName = this.GetType().Name;
             var splitNames = fullName.Split('_');
+
+            if (splitNames.Any(x => x.StartsWith("eform"))) return splitNames.FirstOrDefault(x => x.StartsWith("eform"));
 
             return splitNames[splitNames.Length - 2];
         }
@@ -53,26 +63,48 @@ public class BaseUserControl : System.Web.UI.UserControl
         _tamSrv = new TAMService(context ?? Context);
         _dbSrv = new DbService();
         _commSrv = new CommonService();
+        _config = new ConfigService();
+        _logSrv = new LogService();
+
+        var request = new YZRequest(Context);
+        tid = request.GetInt32("tid", -1);
+        CoCode = request.GetString("cocode", string.Empty);
     }
 
     private void SetLoginUser()
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            _tamSrv.IsAuthenticated(ee);
+            if (!_tamSrv.IsAuthenticated(ee)) return;
 
-            _loginUserVM = _tamSrv.LoginUser;
+            if (string.IsNullOrEmpty(CoCode) || CoCode == _tamSrv.LoginUser.CoCode)
+            {
+                _loginUserVM = _tamSrv.LoginUser;
+                return;
+            }
+
+            _loginUserVM = _tamSrv.GetUserProfile(ee, CoCode, _tamSrv.LoginUser.UserID);
+            return;
         }
     }
 
     private void SetPageLangs()
     {
-        var uid = LoginUser.UserID;
-        _pageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
+        if (LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
+
+        var cache = HttpRuntime.Cache;
+        var query = new LangQueryModel
         {
             ProjName = "BPM",
             PageName = ControlName,
             Lang = LoginUser.Language,
-        });
+        };
+        var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
+
+        if (cache.Get(cacheKey) == null)
+            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+        PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
+
+        if (PageLangs == null) PageLangs = new Dictionary<string, string>();
     }
 }
