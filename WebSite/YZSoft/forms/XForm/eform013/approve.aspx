@@ -53,8 +53,8 @@
         dtpBeforeModifyDate.XDataBind = dtpBeforeModifyDate.GetBPMBindingString(masterTable);
         rdoApplyItem.XDataBind = rdoApplyItem.GetBPMBindingString(masterTable);
         rdoDirectors.XDataBind = rdoDirectors.GetBPMBindingString(masterTable);
-        lblApplyReason.XDataBind = lblApplyReason.GetBPMBindingString(masterTable);
-        lblModifyDescription.XDataBind = lblModifyDescription.GetBPMBindingString(masterTable);
+        uctApplyReason.XDataBind = uctApplyReason.GetBPMBindingString(masterTable);
+        uctModifyDescription.XDataBind = uctModifyDescription.GetBPMBindingString(masterTable);
         lblTotalPageNumber.XDataBind = lblTotalPageNumber.GetBPMBindingString(masterTable);
 
 
@@ -64,10 +64,10 @@
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
 
-        lblModifyContent.XDataBind = lblModifyContent.GetBPMBindingString(d1Table);
-        lblBeforeModifyContent.XDataBind = lblBeforeModifyContent.GetBPMBindingString(d1Table);
-        lblModifyDescriptionD.XDataBind = lblModifyDescriptionD.GetBPMBindingString(d1Table);
-        lblModifyPage.XDataBind = lblModifyPage.GetBPMBindingString(d1Table);
+        uctModifyContent.XDataBind = uctModifyContent.GetBPMBindingString(d1Table);
+        uctBeforeModifyContent.XDataBind = uctBeforeModifyContent.GetBPMBindingString(d1Table);
+        uctModifyDescriptionD.XDataBind = uctModifyDescriptionD.GetBPMBindingString(d1Table);
+        uctModifyPage.XDataBind = uctModifyPage.GetBPMBindingString(d1Table);
 
 
         #endregion
@@ -218,7 +218,7 @@
                         </div>
                         <div class="col-10 ContentB">
                            
-                            <aspxform:XLabel ID="lblApplyReason" runat="server"></aspxform:XLabel>
+                             <uc3:ucHtmlText ID="uctApplyReason" runat="server" />
                             </div>
                          </div>
                      <div class="row TBborder">
@@ -234,7 +234,7 @@
                     <div class="row TBborder">
                         <div class="col-12 ContentB">
                             
-                            <aspxform:XLabel ID="lblModifyDescription" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctModifyDescription" runat="server" />
                             </div>
                         </div>
                    
@@ -266,11 +266,11 @@
                                 
                             </tr>
                             <tr class="bg-white">                                
-                               <td class="tg-0pky align-middle"><aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                <td class="tg-0pky"><aspxform:XLabel ID="lblModifyContent" runat="server"></aspxform:XLabel></td>
-                                <td class="tg-0pky"> <aspxform:XLabel ID="lblBeforeModifyContent" runat="server"></aspxform:XLabel></td>
-                                <td class="tg-0pky"> <aspxform:XLabel ID="lblModifyDescriptionD" runat="server"></aspxform:XLabel></td>
-                                <td class="tg-0pky"> <aspxform:XLabel ID="lblModifyPage" runat="server"></aspxform:XLabel></td>    
+                               <td class="tg-0pky align-middle"><uc3:ucHtmlText ID="uctxgdDocSeq" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="uctModifyContent" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="uctBeforeModifyContent" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="uctModifyDescriptionD" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="uctModifyPage" runat="server" /></td>    
                             </tr>
                            
                             </tbody>
