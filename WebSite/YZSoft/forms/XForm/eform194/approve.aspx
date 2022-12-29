@@ -22,18 +22,12 @@
         Title = formName;
         uceFormHeader.FormName = formName;
 
-        // 多國語處理
-        InitializeLang();
 
         #region BPM綁定主表資料欄位
         lblMailTypeText.XDataBind = lblMailTypeText.GetBPMBindingString(masterTable);
         dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
         lblFromName.XDataBind = lblFromName.GetBPMBindingString(masterTable);
-
-        //atcFromName.XDataBindText = atcFromName.GetBPMBindingString(tableName: masterTable, colName: "FromName");
-        //atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
-        //atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文")});
-        #endregion
+       #endregion
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
@@ -51,38 +45,9 @@
         #endregion
 
 
-        Bind(srv);
-    }
-    /// <summary>
-    /// 資料繫結
-    /// </summary>
-    private void Bind(FRM194Service srv)
-    {
-        //取得系統種類
-        //ddlMailTypeID.DataSource = srv.GetMailType();
-        //ddlMailTypeID.DataBind();
-        //ddlMailTypeID.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
-        //取得費用分攤部門
-        //atcFromName.DataSource = srv.GetFromName();//service裡面的sql
-        //atcFromName.DataBind();
 
     }
-    /// <summary>
-    /// 初始化多語系
-    /// </summary>
-    private void InitializeLang()
-    {
-        ////郵件來源
-        //foreach (ListItem listItem in rblMailSource.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("EForm112_MailSource_{0}", listItem.Value), listItem.Text);
-        //}
-        ////郵件類別
-        //foreach (ListItem listItem in rblMailType.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("EForm112_MailType_{0}", listItem.Value), listItem.Text);
-        //}
-    }
+
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">

@@ -36,12 +36,8 @@
             downloadXLS.Visible = false;
         }
 
-
-
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = preSiteURL + "/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls";
-        // 多國語處理
-        InitializeLang();
 
         #region BPM綁定主表資料欄位
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
@@ -54,23 +50,14 @@
 
             //hidMailTypeText.Express = string.Format("javascript('MailTypeValueChange',{0})", ddlMailTypeID.XDataBind);
             hidMailTypeText.HiddenExpress = string.Format("javascript('MailTypeValueChange',{0})", ddlMailTypeID.XDataBind);
-            
-            //hidAnnounceRange.Express = string.Format("javascript('rangeValueChange',{0})", ddlAnnounceRangeValue.XDataBind);
-            //hidAnnounceRange.HiddenExpress = string.Format("javascript('rangeValueChange',{0})", ddlAnnounceRangeValue.XDataBind);
 
 
-            //ddlEIPAnnounceClassValue.XDataBind = ddlEIPAnnounceClassValue.GetBPMBindingString(masterTable);
-            //hidEIPAnnounceClass.XDataBind = hidEIPAnnounceClass.GetBPMBindingString(masterTable);
-            //ddlEIPAnnounceClassValue.DataSource = srv.GetEIPAnnounceClass(ee, LoginUser.CoCode);
-            //ddlEIPAnnounceClassValue.DataBind();
 
         }
 
 
         dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
-        //atcFromName.XDataBind = atcFromName.GetBPMBindingString(masterTable);
         atcFromName.XDataBindText = atcFromName.GetBPMBindingString(tableName: masterTable, colName: "FromName");
-        //atcFromName.XDataBindValue = atcFromName.GetBPMBindingString(tableName: masterTable, colName: "DelegateEmpNo");
         atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
         atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文")});
         #endregion
@@ -101,22 +88,7 @@
         atcFromName.DataBind();
 
     }
-    /// <summary>
-    /// 初始化多語系
-    /// </summary>
-    private void InitializeLang()
-    {
-        ////郵件來源
-        //foreach (ListItem listItem in rblMailSource.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("EForm112_MailSource_{0}", listItem.Value), listItem.Text);
-        //}
-        ////郵件類別
-        //foreach (ListItem listItem in rblMailType.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("EForm112_MailType_{0}", listItem.Value), listItem.Text);
-        //}
-    }
+
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -180,7 +152,7 @@
                     <div class="row TBborder" >
                         <div class="col-10 ContentB">
                             <div class="col-2 tr-box" id ="divAddedRevisions" >
-                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform013_AddedRevisions","新增收件人") %></button>
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增收件人") %></button>
                             </div>
                                 </div>
                      <div class="col-2 tr-box">
@@ -228,7 +200,7 @@
                                     <aspxform:XTextBox ID="txtModifyPage" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" Height="150px" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>--%>
                                 <td class="text-start">
-                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" >刪除</button>
+                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
                                 </td>
                             </tr>
                         </tbody>
@@ -256,7 +228,7 @@
                             <%=PageLangs.Get("EForm194_caption_3", "3、同仁可於歸檔夾查詢寄件相關資訊。")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_4", "4、財務用(大宗掛號)至少需20筆以上的收件資料。")%>
+                            <%=PageLangs.Get("EForm194_caption_4", "4、財務用(大宗掛號)至少需20筆以上的收件資料。")%>
                         </p>
                         
                             </div>
