@@ -10,6 +10,7 @@
         try {
             text = agent.FormTablesByName[tableName].Rows[0][colName];
             text = text.replaceAll('\r\n', '<br/>');
+            text = text.replaceAll('\n', '<br/>');
         } catch (e) {
 
         }
