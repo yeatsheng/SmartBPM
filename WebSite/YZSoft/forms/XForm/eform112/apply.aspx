@@ -205,9 +205,23 @@
                         </div>
                        
                         <div class="col-4 ContentA AlignL">
-                            <cc1:AutoComplete ID="atcFrom" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec"
-                                OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
-                            </cc1:AutoComplete>
+                            <div class="col-9">
+                                <div class="DownText">
+                                    <cc1:AutoComplete ID="atcFrom" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" 
+                                    OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
+                                    <%--<Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px"
+                                            Title="部門簡稱" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="100px"
+                                            Title="部門中文" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                            Title="工號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
+                                            Title="中文姓名" />
+                                    </Columns>--%>
+                                </cc1:AutoComplete>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <%=PageLangs.Get("EForm112_FromLocation", "寄信人所在地")%>                          
@@ -222,8 +236,22 @@
                             <%=PageLangs.Get("EForm112_receive", "收信人")%>：                           
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <cc1:AutoComplete ID="atcTo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
-                            </cc1:AutoComplete>
+                            <div class="col-9">
+                                <div class="DownText">
+                                    <cc1:AutoComplete ID="atcTo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" >
+                                    <%--<Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px"
+                                            Title="部門簡稱" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="100px"
+                                            Title="部門中文" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                            Title="工號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
+                                            Title="中文姓名" />
+                                    </Columns>--%>
+                                </cc1:AutoComplete>
+                                </div>
+                            </div>
                         </div>
                    
                         <div class="col-2 Title bg-gray">	
