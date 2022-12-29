@@ -66,8 +66,6 @@
         //hidMailSource.HiddenExpress = string.Format("javascript('MailTypeOpen',{0})", rblMailSource.XDataBind);
         disMailType.DisableExpress = string.Format("javascript('MailTypeOpen',{0})", rblMailSource.XDataBind);
 
-        //hidMailSource.Express = string.Format("javascript('MailTypeClose',{0})", rblMailSource.XDataBind);
-        //hidMailSource.HiddenExpress = string.Format("javascript('MailTypeClose',{0})", rblMailSource.XDataBind);
         Bind(srv);
     }
     /// <summary>
@@ -209,16 +207,6 @@
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcFrom" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec"
                                 OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
-                                <%--<Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px"
-                                            Title="部門簡稱" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="100px"
-                                            Title="部門中文" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
-                                            Title="工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
-                                            Title="中文姓名" />
-                                    </Columns>--%>
                             </cc1:AutoComplete>
                         </div>
                         <div class="col-2 Title bg-gray">	
@@ -235,16 +223,6 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcTo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
-                                <%--<Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px"
-                                            Title="部門簡稱" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="100px"
-                                            Title="部門中文" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
-                                            Title="工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
-                                            Title="中文姓名" />
-                                    </Columns>--%>
                             </cc1:AutoComplete>
                         </div>
                    
