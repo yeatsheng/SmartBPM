@@ -9,9 +9,10 @@
 		public string FromCoCode { get; set; }
 		public string FromName { get; set; }
 		public string FromAddress { get; set; }
-		
-	    //public string XUserD { get; set; }
-	    //public string XUserB { get; set; }
-	
+
+
+	//public string XUserD { get; set; }
+	//public string XUserB { get; set; }
+
 }
 

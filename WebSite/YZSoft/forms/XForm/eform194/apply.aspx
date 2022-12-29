@@ -21,16 +21,56 @@
         var formName = PageLangs.Get("EFormName_194", "郵務登記表(郵局寄信用)");
         Title = formName;
         uceFormHeader.FormName = formName;
+
+        //if (DateTime.Now.Hour >= 15)
+        //{
+        //    Response.Write("登入日期時間已超過下午3點!");
+        //    divAll.Visible = false;
+
+        //}
+        //登入人員
+        if (!srv.GetCreatEmp(LoginUser.CoCode, LoginUser.UserID, LoginUser.UserDeptNo))
+        {
+            // btnAdd.Visible = false;
+            XExcelDataImportButton2.Visible = false;
+            downloadXLS.Visible = false;
+        }
+
+
+
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = preSiteURL + "/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls";
         // 多國語處理
         InitializeLang();
 
         #region BPM綁定主表資料欄位
-        ddlMailTypeID.XDataBind = ddlMailTypeID.GetBPMBindingString(masterTable);
-        hidMailTypeText.XDataBind = hidMailTypeText.GetBPMBindingString(masterTable);
+        using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
+        {
+            ddlMailTypeID.XDataBind = ddlMailTypeID.GetBPMBindingString(masterTable);
+            hidMailTypeText.XDataBind = hidMailTypeText.GetBPMBindingString(masterTable);
+
+            ddlMailTypeID.DataSource = srv.GetMailType(ee);
+            ddlMailTypeID.DataBind();
+
+            //hidMailTypeText.Express = string.Format("javascript('MailTypeValueChange',{0})", ddlMailTypeID.XDataBind);
+            hidMailTypeText.HiddenExpress = string.Format("javascript('MailTypeValueChange',{0})", ddlMailTypeID.XDataBind);
+            
+            //hidAnnounceRange.Express = string.Format("javascript('rangeValueChange',{0})", ddlAnnounceRangeValue.XDataBind);
+            //hidAnnounceRange.HiddenExpress = string.Format("javascript('rangeValueChange',{0})", ddlAnnounceRangeValue.XDataBind);
+
+
+            //ddlEIPAnnounceClassValue.XDataBind = ddlEIPAnnounceClassValue.GetBPMBindingString(masterTable);
+            //hidEIPAnnounceClass.XDataBind = hidEIPAnnounceClass.GetBPMBindingString(masterTable);
+            //ddlEIPAnnounceClassValue.DataSource = srv.GetEIPAnnounceClass(ee, LoginUser.CoCode);
+            //ddlEIPAnnounceClassValue.DataBind();
+
+        }
+
+
         dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
         //atcFromName.XDataBind = atcFromName.GetBPMBindingString(masterTable);
+        atcFromName.XDataBindText = atcFromName.GetBPMBindingString(tableName: masterTable, colName: "FromName");
+        //atcFromName.XDataBindValue = atcFromName.GetBPMBindingString(tableName: masterTable, colName: "DelegateEmpNo");
         atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
         atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文")});
         #endregion
@@ -45,21 +85,20 @@
         #endregion
 
         Bind(srv);
+
     }
     /// <summary>
     /// 資料繫結
     /// </summary>
     private void Bind(FRM194Service srv)
     {
-        LoginUser.CoCode = "";
-
         //取得系統種類
-        ddlMailTypeID.DataSource = srv.GetMailTypeID();
-        ddlMailTypeID.DataBind();
+        //ddlMailTypeID.DataSource = srv.GetMailType();
+        //ddlMailTypeID.DataBind();
         ddlMailTypeID.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         //取得費用分攤部門
-        //atcFromName.DataSource = srv.GetFromName(LoginUser.UserID);//service裡面的sql
-        //atcFromName.DataBind();
+        atcFromName.DataSource = srv.GetDeptData(LoginUser.CoCode);//service裡面的sql
+        atcFromName.DataBind();
 
     }
     /// <summary>
@@ -92,11 +131,11 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform194.js?20221221001"></script>
+    <script src="../../scripts/eForm/eform194.js?20221221003"></script>
 </head>
 <body>
     <form runat="server">
-        <div class="bpm-form" runat="server">
+        <div class="bpm-form" runat="server" id="divAll">
             <HEADER class="header">
                 <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </HEADER>
@@ -104,21 +143,21 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     
-                    
-                    
                     <div class="row TBborder mt-4">
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm112_FromLocation", "系統種類")%>
+                                <%=PageLangs.Get("EForm194_MailTypeID", "系統種類")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
                                 <%--<aspxform:XDropDownList ID="ddlMailTypeID" runat="server" DataTextField="TYPETEXT" DataValueField="TYPEID"></aspxform:XDropDownList>--%>
                                 <aspxform:XDropDownList ID="ddlMailTypeID" runat="server" DataTextField="TYPETEXT" DataValueField="TypeID"></aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidMailTypeText" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <div style="display:none">
+                                <aspxform:XTextBox ID="hidMailTypeText" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
                             </div>
+                                </div>
 
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm112_AcceptDate", "登錄日期")%>：
+                                <%=PageLangs.Get("EForm194_AcceptDate", "登錄日期")%>：
                             </div>
                             <div class="col-4 ContentA AlignL">
                                 <aspxform:XDateTimePicker ID="dtpAcceptDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -127,57 +166,49 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm112_MailType", "費用分攤部門")%>：
+                            <%=PageLangs.Get("EForm194_FromName", "費用分攤部門")%>：
                         </div>
                         <div class="col-4 ContentB">
                             <div class="col-12 tr-box">
-                                <cc1:AutoComplete ID="atcFromName" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec"
+                                <cc1:AutoComplete ID="atcFromName" TextField="deptabbv" ValueField="deptno" runat="server" SearchField="deptno,deptabbv"
                                 OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
                             </cc1:AutoComplete>
                             </div>
                         </div>
                     </div>
                     
-                    
-
-                    <div class="row TBborder">
+                    <div class="row TBborder" >
                         <div class="col-10 ContentB">
-                            <div class="col-2 tr-box" id ="divAddedRevisions">
-                                <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%= PageLangs.Get("eform013_AddedRevisions","新增收件人") %></button>
+                            <div class="col-2 tr-box" id ="divAddedRevisions" >
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform013_AddedRevisions","新增收件人") %></button>
+                            </div>
+                                </div>
+                     <div class="col-2 tr-box">
+                            <div class="col-2 tr-box">
+                               <%-- <input class="form-control BPMelementA" type="file" id="formFile">--%>
                             </div>
                             <div class="col-2 tr-box">
                                 </div>
-                            <div class="col-4 tr-box">
-                                <input class="form-control BPMelementA" type="file" id="formFile">
-                            </div>
-                            <div class="col-2 tr-box">
-                                </div>
-                            <div class="col-2 tr-box">
+                            <div class="col-4 tr-box" id ="divimportdRevisions" >
                                 <td class="text-start">
-<%--                                    <button class="btn btn-secondary" type="button" onclick="importbtn(this);" >匯入</button>--%>
-          <aspxform:XExcelDataImportButton id="XExcelDataImportButton2" runat="server" text="匯入" Width="78px" ColumnCount="2" XClass="YZSoft.Forms.Field.ExcelDataImportButton" PopupWndWidth="-1" PopupWndHeight="-1" UseSubmitBehavior="False" Height="45px" DataMap="A->BPMFORMDBConnString:FRM194_D1.ToName;B->BPMFORMDBConnString:FRM194_D1.ToAddress">
+          <aspxform:XExcelDataImportButton id="XExcelDataImportButton2" runat="server" text="匯入"  Width="78px" ColumnCount="2" XClass="YZSoft.Forms.Field.ExcelDataImportButton" PopupWndWidth="-1" PopupWndHeight="-1" UseSubmitBehavior="False" Height="45px" DataMap="A->BPMFORMDBConnString:FRM194_D1.ToName;B->BPMFORMDBConnString:FRM194_D1.ToAddress">
           </aspxform:XExcelDataImportButton>
      
 
                                 </td>
                                 </div>
-                            <!---->
-                            <!--控件對應
-                            <aspxform:XAttachments id="XAttachments1" runat="server" FileTypes="*.doc;*.docx;*.xls;*.xlsx;*.pdf;*.png;*.jpg;*.jpeg;*.gif" FileTypesDescription="Word,Excel,Pdf" width="100%"></aspxform:XAttachments>
-                            -->
+                          
                         </div>
                     </div>
 
                     <table class="table table-bordered" id="tableD1"  runat="server">
                         <thead class="table-secondary" >
                             <tr>
-                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform013_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform013_ModifyContent","收件人") %></th>
-                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform013_BeforeModifyContent","收件地址") %></th>
-                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform013_ModifyDescription","備註") %></th>
-                                <%--<th class="tg-0pky table-secondary"><span style="color:blue"><%= PageLangs.Get("eform013_TotalPages","總頁數") %>  
-                           <aspxform:XTextBox ID="txtTotalPageNumber" style="height:30px" runat="server" CssClass="w-30" TextMode="SingleLine" BorderColor="#DCDCDC" BackColor="White" BorderWidth="1"></aspxform:XTextBox> <br /><%= PageLangs.Get("eform013_ModifyPage","修訂頁次") %></span><br />(ex.13,17-19) <br /></th>
-                             --%>
+                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_ToName","收件人") %></th>
+                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform194_ToAddress","收件地址") %></th>
+                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform194_Remark","備註") %></th>
+                                
                             </tr>
                         </thead>
                         <tbody>
@@ -215,14 +246,14 @@
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm112_caption", "說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
-                            <span style="color:#831E16"><%=PageLangs.Get("EForm112_caption_31", "1、收信截止時間為每日")%></span>
-                            <span style="color:red"><%=PageLangs.Get("EForm112_caption_32", "下午三點。")%></span>
+                            <span style="color:#831E16"><%=PageLangs.Get("EForm194_caption_1", "1、收信截止時間為每日")%></span>
+                            <span style="color:red"><%=PageLangs.Get("EForm194_caption_11", "下午三點。")%></span>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_2", "2、包裹與快捷郵件，請至一樓櫃台填寫郵局三聯與五聯單。")%>
+                            <%=PageLangs.Get("EForm194_caption_2", "2、包裹與快捷郵件，請至一樓櫃台填寫郵局三聯與五聯單。")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_3", "3、同仁可於歸檔夾查詢寄件相關資訊。")%>
+                            <%=PageLangs.Get("EForm194_caption_3", "3、同仁可於歸檔夾查詢寄件相關資訊。")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm112_caption_4", "4、財務用(大宗掛號)至少需20筆以上的收件資料。")%>
@@ -231,10 +262,7 @@
                             </div>
                     <div class="not007">
                         <p style="text-align:left">
-                        <button type="button" class="btn btn-link" style="text-align:left">郵政表收件範例下載</button>
-                            <aspxform:XHyperLink ID="XHyperLink1" runat="server" NavigateUrl="url" Target="_blank" >HyperLink</aspxform:XHyperLink>
-           
-
+                           <a href="https://eipdev.topco-global.com/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls" runat="server" id="downloadXLS" download="郵政表收件範例下載.xls">郵政表收件範例下載 </a>
                     </p>
                             </div>
 
@@ -255,16 +283,19 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            TOPCO.lockRejectForm();
         });
-    </script>
+        </script>
     </form>
 
 
@@ -272,16 +303,18 @@
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-<%--                rblMailTypeValue: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm112_MailType", "郵件類別"))%>',
-                txtMailNumberValue: '<%= PageLangs.Get("eform112_validate_txtMailNumberValue","請填寫郵件號碼") %>',
-                atcFromValue: '<%= PageLangs.Get("eform112_validate_atcFrom","請選擇寄信人") %>',--%>
-
-
+                rblMailTypeValue: '<%=string.Format(PageLangs.Get("EForm_Msg_MailTypeValue", "請選擇{0}!"), PageLangs.Get("EForm112_MailType", "郵件類別"))%>',
+                txtToNameValue: '<%= PageLangs.Get("eform194_validate_txtMailNumberValue","請填寫收件人") %>',
+                txtToAddressValue: '<%= PageLangs.Get("eform194_validate_txtToAddressValue","請填寫地址") %>',
+                ddlMailTypeIDValue: '<%= PageLangs.Get("eform194_validate_ddlMailTypeIDValue","請選擇系統種類") %>',
+                dtpAcceptDateValue: '<%= PageLangs.Get("eform194_validate_dtpAcceptDateValue","請選擇登錄日期") %>',
+                atcFromNameValue: '<%= PageLangs.Get("eform194_validate_atcFromNameValue","請選擇費用分攤部門") %>',
+                overTimeMsg: '<%= PageLangs.Get("eform194_validate_overTimeValue","登入日期時間已超過下午3點!") %>',
             };
         });
     </script>
-</body>
 
+</body>
 
 
 </html>
