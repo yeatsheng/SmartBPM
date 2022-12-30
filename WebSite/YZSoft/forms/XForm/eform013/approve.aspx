@@ -64,6 +64,7 @@
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
 
+        xgdSN.XDataBind = xgdSN.GetBPMBindingString(d1Table);
         uctModifyContent.XDataBind = uctModifyContent.GetBPMBindingString(d1Table);
         uctBeforeModifyContent.XDataBind = uctBeforeModifyContent.GetBPMBindingString(d1Table);
         uctModifyDescriptionD.XDataBind = uctModifyDescriptionD.GetBPMBindingString(d1Table);
@@ -266,7 +267,7 @@
                                 
                             </tr>
                             <tr class="bg-white">                                
-                               <td class="tg-0pky align-middle"><uc3:ucHtmlText ID="uctxgdDocSeq" runat="server" /></td>
+                               <td class="tg-0pky align-middle"><aspxform:XGridLineNo ID="xgdSN" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="uctModifyContent" runat="server" /></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="uctBeforeModifyContent" runat="server" /></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="uctModifyDescriptionD" runat="server" /></td>
@@ -279,7 +280,7 @@
                     </div>
 
                   
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>

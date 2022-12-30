@@ -42,6 +42,7 @@
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
 
+        xgdSN.XDataBind = xgdSN.GetBPMBindingString(d1Table);
         txtModifyContent.XDataBind = txtModifyContent.GetBPMBindingString(d1Table);
         txtBeforeModifyContent.XDataBind = txtBeforeModifyContent.GetBPMBindingString(d1Table);
         txtModifyDescriptionD.XDataBind = txtModifyDescriptionD.GetBPMBindingString(d1Table);
@@ -233,7 +234,9 @@
                             </tr>
                             <tr class="bg-white">                                
                               <td class="align-middle">
-                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                
+                                    <aspxform:XGridLineNo ID="xgdSN" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                              </td>
                                 <td>
                                     <aspxform:XTextBox ID="txtModifyContent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" Height="150px" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
@@ -316,7 +319,6 @@
             TOPCO.FnsReady.push(function () {
 
                 
-                  TOPCO.lockRejectForm();
             });
 
 		
