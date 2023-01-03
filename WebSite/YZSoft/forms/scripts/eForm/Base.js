@@ -254,7 +254,7 @@ TOPCO = {
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
-
+         
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
