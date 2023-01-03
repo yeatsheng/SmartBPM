@@ -271,14 +271,14 @@
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
+                        </div>                        
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_Remark", "其他說明")%>
                         </div>
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm011_Remark", "其他說明")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtRemark" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtRemark" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="mt-4">

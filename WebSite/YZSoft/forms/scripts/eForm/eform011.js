@@ -78,7 +78,7 @@ function validation(data) {
         return false;
     }
     if (frm011['PrintValue'] == '1') {
-        if (frm011['EmpNameE'] == '') {
+        if (frm011['EmpNameE'] == '' || frm011['EmpNameE'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += (validateMsg['txtEmpNameEValue'] + '\n');
             result = false;
             $("div[id=lblEmpNameETitle]").find('span').addClass('font-red');
