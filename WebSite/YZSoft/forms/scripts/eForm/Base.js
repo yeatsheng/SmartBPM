@@ -28,8 +28,19 @@ TOPCO = {
         return false;
     },//觸發BPM工具列按鈕
     gotoInBox: function (type) {
+
+        if (window.parent.location.href === window.parent.parent.location.href) {
+            window.parent.location.href = '/BPM/yzsoft/forms/CloseWindow.html';
+            return;
+        }
         type = type === undefined ? 'INBOX' : type;
         var extentParams = '?Type=' + type;
+
+        if (decodeURIComponent(document.cookie).indexOf(('&Type=' + type + '&')) > 0 && localStorage.getItem('CLEAR_INBOX_RECORD') == null) {
+            extentParams = '';
+        }
+
+        localStorage.removeItem('CLEAR_INBOX_RECORD');
         window.parent.location.href = TOPCO.INBOX_URL + extentParams;
     },//回到收件匣
     showLoading: function (isShow) {
@@ -262,6 +273,8 @@ TOPCO = {
         $('div[id*="divRecedeBack"]').find('select').removeAttr('disabled');
         $('div[id*="divRemind"]').find('input').removeAttr('disabled');
 
+        $('div.FBtn button').removeAttr('disabled');
+
     },//鎖住表單上所有控件
     clearEmptyItem: function (data, tableName, mustHasValColNames) {
         var items = data.FormData[tableName];
@@ -370,6 +383,26 @@ agent.on({
 
         if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
 
+        if (/(iPhone|iPad)/i.test(navigator.userAgent)) {
+            console.log('is iphone');
+        }
+
+        intervalId = window.setInterval(function () {
+            var parentBody = window.parent.document.getElementsByTagName('body')[0];
+            if (parentBody.className === '') {
+                window.clearInterval(intervalId);
+                return;
+            }
+
+            console.log('remove all class');
+
+            var targetDiv = window.parent.document.getElementsByClassName('yz-border-t')[0];
+            var body = document.getElementsByTagName('body')[0];
+            parentBody.className = '';
+            body.className = '';
+            targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
+        }, 10);
+
         function handlerPermission() {
             var postData = {
                 CoCode: YZSoft.LoginUser.CoCode,
@@ -447,12 +480,3 @@ $(document).keydown(function (e) {
     if (key === 13) return false;
 
 });
-
-$(window).resize(function () {
-    var win = $(this).width();
-    if (win < 768) { //宽度小于1493时，按1493和窗口实际宽度计算等比
-        $("body").css("zoom", win / 768);
-    } else {
-        $("body").css("zoom", "normal");
-    }
-}).trigger('resize');
