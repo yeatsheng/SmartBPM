@@ -186,14 +186,14 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblCompanyAddressE" runat="server"></aspxform:XLabel>
                             </div>
+                        </div>                        
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm011_Remark", "其他說明")%>
                         </div>
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm011_Remark", "其他說明")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <uc3:ucHtmlText ID="uctRemark" runat="server" />
-                            </div>
+                        <div class="col-10 ContentB">
+                            <uc3:ucHtmlText ID="uctRemark" runat="server" />
                         </div>
                     </div>
                     <div class="mt-4">
