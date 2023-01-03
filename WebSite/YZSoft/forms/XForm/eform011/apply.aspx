@@ -57,6 +57,7 @@
         {
             hidIsBatchHandler.Text = "true";
             uceFormApply.HasSave = true;
+            uceFormApply.HasApprove = false;
         }
 
         if (Request["tid"] != null)
@@ -322,6 +323,9 @@
                     ShowUserData();
             if ($('#hidIsBatchHandler input').val() != 'true')
                 TOPCO.lockRejectForm();
+            else if ($('#hidIsBatchHandler input').val() == 'true') {
+                $('#Custom_Approve_XButton').removeClass('d-none');
+            }
         });
             validateMsg = {
                 atcCompanyAddressCValue: '<%= PageLangs.Get("eform011_validate_atcCompanyAddressC","中文地址為必填！") %>',
