@@ -27,7 +27,7 @@
             try {
                 var data = JSON.parse(result);
 
-                if (data.DestinationUserP.indexOf('API') != -1) {
+                if (data.DestinationUserP != null && data.DestinationUserP.indexOf('API') != -1) {
                     alert(data.DestinationUserP);
                     doTransactionresult = false;
                     return;
@@ -203,7 +203,7 @@ function validationD1(data) {
                     return msg;
             }
         }
-        if (frm021_d1[i]['Remark'] == '' || frm021_d1[i]['Remark'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+        if ($('#hidBpStation').val() == '' && (frm021_d1[i]['Remark'] == '' || frm021_d1[i]['Remark'].replace(/(^\s*)|(\s*$)/g, "").length == 0)) {
             msg += (validateMsg['txtRemarkValue'] + '\n');
             result = false;
             $('#tableD1 tr:eq(' + index + ') #txtRemark').parent().parent().find('div:nth-child(1)').addClass('font-red');
