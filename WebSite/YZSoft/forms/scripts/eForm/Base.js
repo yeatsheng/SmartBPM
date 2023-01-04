@@ -441,7 +441,7 @@ agent.on({
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
-        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data);
+        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
         TOPCO.showLoading(false);
         return result;
     },
@@ -459,11 +459,13 @@ agent.on({
     afterSubmit: function (proc, info) {
         if (info.success != true) TOPCO.showLoading(false);
 
+        var urlParams = TOPCO.getUrlParams();
         var postData = {
             TaskID: info.TaskID,
+            StepID: parseInt(urlParams.pid),
             HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
         };
-
+        
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
