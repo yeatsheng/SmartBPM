@@ -56,43 +56,45 @@ function validation(data) {
     $("div[id=lblCompanyFaxTitle]").find('span').removeClass('font-red');
     $("div[id=lblEmpNameETitle]").find('span').removeClass('font-red');
     $("div[id=lblCompanyAddressETitle]").find('span').removeClass('font-red');
-    if (frm011['CompanyAddressC'] == '' || frm011['CompanyAddressC'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        msg += (validateMsg['atcCompanyAddressCValue'] + '\n');
-        result = false;
-        $("div[id=lblCompanyAddressCTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm011['CompanyTelephone'] == '' || frm011['CompanyTelephone'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        msg += (validateMsg['atcCompanyTelephoneValue'] + '\n');
-        result = false;
-        $("div[id=lblCompanyTelephoneTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm011['CompanyFax'] == '' || frm011['CompanyFax'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        msg += (validateMsg['atcCompanyFaxValue'] + '\n');
-        result = false;
-        $("div[id=lblCompanyFaxTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm011['PrintValue'] == '1') {
-        if (frm011['EmpNameE'] == '' || frm011['EmpNameE'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += (validateMsg['txtEmpNameEValue'] + '\n');
+    if ($('#hidBpStation').val() == '') {
+        if (frm011['CompanyAddressC'] == '' || frm011['CompanyAddressC'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['atcCompanyAddressCValue'] + '\n');
             result = false;
-            $("div[id=lblEmpNameETitle]").find('span').addClass('font-red');
+            $("div[id=lblCompanyAddressCTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }
-        if (frm011['CompanyAddressE'] == '' || frm011['CompanyAddressE'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += (validateMsg['atcCompanyAddressEValue'] + '\n');
+        if (frm011['CompanyTelephone'] == '' || frm011['CompanyTelephone'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['atcCompanyTelephoneValue'] + '\n');
             result = false;
-            $("div[id=lblCompanyAddressETitle]").find('span').addClass('font-red');
+            $("div[id=lblCompanyTelephoneTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }
-    }
+        if (frm011['CompanyFax'] == '' || frm011['CompanyFax'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['atcCompanyFaxValue'] + '\n');
+            result = false;
+            $("div[id=lblCompanyFaxTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm011['PrintValue'] == '1') {
+            if (frm011['EmpNameE'] == '' || frm011['EmpNameE'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+                msg += (validateMsg['txtEmpNameEValue'] + '\n');
+                result = false;
+                $("div[id=lblEmpNameETitle]").find('span').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
+            }
+            if (frm011['CompanyAddressE'] == '' || frm011['CompanyAddressE'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+                msg += (validateMsg['atcCompanyAddressEValue'] + '\n');
+                result = false;
+                $("div[id=lblCompanyAddressETitle]").find('span').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
+            }
+        }
+    }    
 
     if (msg != '') alert(msg);
 

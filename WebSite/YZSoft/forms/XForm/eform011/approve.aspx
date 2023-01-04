@@ -47,6 +47,11 @@
         {
             uceFormComment.Visible = false;
         }
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
     }
 
 </script>
@@ -225,6 +230,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
