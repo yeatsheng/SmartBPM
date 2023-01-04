@@ -53,7 +53,7 @@ public class eForm011 : YZServiceHandler
         var data = _frmSrv.GetPrintQty(CoCode).FirstOrDefault();
         return new PrintQtyData
         {
-            PrintQtyTip = data.PrintQtyTip,
+            PrintQtyTip = PageLangs.Get(data.PrintQtyTipTitleKey, data.PrintQtyTip),
             PrintQtyTipTitleKey = data.PrintQtyTipTitleKey,
             GroupForm = data.GroupForm
         };
