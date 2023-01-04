@@ -103,7 +103,7 @@
                             <aspxform:XLabel ID="lblEmpNameC" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm011_DutyScriptCt", "中文職稱")%>
+                            <%=PageLangs.Get("EForm011_DutyScriptC", "中文職稱")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblDutyScriptC" runat="server"></aspxform:XLabel>
