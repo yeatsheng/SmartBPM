@@ -37,9 +37,14 @@
 function validation(data) {
     var msg = '';
     var frm031 = data['FormData']['FRM031'];
+
+    $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
     if (frm031['SystemId'] == '') {
         msg += (validateMsg['ddlSystemValue'] + '\n');
         result = false;
+        $("div[id=lblSystemTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
     }
     if (frm031['FrequencyType'] == '') {
         msg += (validateMsg['ddlFrequencyValue'] + '\n');

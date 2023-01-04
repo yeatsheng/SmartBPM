@@ -63,6 +63,12 @@
         }
 
         txtFrequency.HiddenExpress = string.Format("javascript('isHidetxtFrequency',{0})", ddlFrequencyType.XDataBind);
+
+        lblSystemTitle.Text = PageLangs.Get("EForm031_System", "系統類別");
+        lblFrequencyTitle.Text = PageLangs.Get("EForm031_Frequency", "使用頻率");
+        lblGistTitle.Text = PageLangs.Get("EForm031_Gist", "主旨");
+        lblRequireListTitle.Text = PageLangs.Get("EForm031_RequireList", "需求說明");
+        lblBenefitTitle.Text = PageLangs.Get("EForm031_Benefit", "效益說明");
     }
 
 </script>
@@ -93,7 +99,7 @@
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm031_System", "系統類別")%>
+                            <aspxform:XLabel ID="lblSystemTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                              <aspxform:XDropDownList ID="ddlSystemId" DataValueField="SystemId" DataTextField="SystemName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
@@ -115,7 +121,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm031_Frequency", "使用頻率")%>
+                            <aspxform:XLabel ID="lblFrequencyTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDropDownList ID="ddlFrequencyType" DataValueField="TypeId" DataTextField="TypeText" runat="server" CssClass="w-25"></aspxform:XDropDownList>
@@ -134,7 +140,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm031_Gist", "主旨")%>
+                            <aspxform:XLabel ID="lblGistTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -143,7 +149,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm031_RequireList", "需求說明")%>
+                            <aspxform:XLabel ID="lblRequireListTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtRequireList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -152,7 +158,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm031_Benefit", "效益說明")%>
+                            <aspxform:XLabel ID="lblBenefitTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10">
                             <div class="row pt-2">
@@ -206,7 +212,7 @@
                 TOPCO.lockRejectForm();
             });
             validateMsg = {
-                ddlSystemNameValue: '<%= PageLangs.Get("eform031_validate_ddlSystem","請選擇系統類別") %>',
+                ddlSystemValue: '<%= PageLangs.Get("eform031_validate_ddlSystem","請選擇系統類別") %>',
                 ddlFrequencyValue: '<%= PageLangs.Get("eform031_validate_ddlFrequency","請選擇使用頻率") %>',
                 txtGistValue: '<%= PageLangs.Get("eform031_validate_txtGist","請填寫主旨") %>',
                 txtRequireListValue: '<%= PageLangs.Get("eform031_validate_txtRequireList","請填寫需求說明") %>',
