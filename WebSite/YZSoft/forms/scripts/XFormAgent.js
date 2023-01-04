@@ -3079,25 +3079,27 @@ YZSoft.TOPCO.Custom_init = function () {
     var idPrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "_";
 
     //// 加簽(按鈕)
-    YZSoft.TOPCO.btnAppendSigns = YZSoft.TOPCO.getElementsByName('btnAppendSigns');
+    YZSoft.TOPCO.btnAppendSigns = YZSoft.TOPCO.getElementById('btnAppendSigns');
     //// 刪除(按鈕)
-    YZSoft.TOPCO.btnDelete = YZSoft.TOPCO.getElementsByName('btnDelete');
+    YZSoft.TOPCO.btnDelete = YZSoft.TOPCO.getElementById('btnDelete');
     //// 重送(按鈕)
-    YZSoft.TOPCO.Custom_Resend_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Resend_XButton');
+    YZSoft.TOPCO.Custom_Resend_XButton = YZSoft.TOPCO.getElementById('Custom_Resend_XButton');
     //// 代申請(按鈕)
     YZSoft.TOPCO.Custom_Delegation_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Delegation_XButton');
     // 發起簽核(按鈕)
-    YZSoft.TOPCO.Custom_Approve_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Approve_XButton');
+    YZSoft.TOPCO.Custom_Approve_XButton = YZSoft.TOPCO.getElementById('Custom_Approve_XButton');
     // 審核簽核(按鈕)
-    YZSoft.TOPCO.Custom_Agree_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Agree_XButton');
+    YZSoft.TOPCO.Custom_Agree_XButton = YZSoft.TOPCO.getElementById('Custom_Agree_XButton');
     // 流程線清單(選單)
     YZSoft.TOPCO.Custom_PostButtonList_XDropDownList = YZSoft.TOPCO.getElementById(idPrefix + 'Custom_PostButtonList_XDropDownList');
     // 開單時儲存草稿(按鈕)
-    YZSoft.TOPCO.Custom_PostSaveDraft_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_PostSaveDraft_XButton');
+    YZSoft.TOPCO.Custom_PostSaveDraft_XButton = YZSoft.TOPCO.getElementById('Custom_PostSaveDraft_XButton');
     // 存檔(按鈕)
     YZSoft.TOPCO.Custom_Save_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Save_XButton');
     // 退回某節點(按鈕)
-    YZSoft.TOPCO.Custom_RecedeBack_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_RecedeBack_XButton');
+    YZSoft.TOPCO.Custom_RecedeBack_XButton = YZSoft.TOPCO.getElementById('Custom_RecedeBack_XButton');
+    // 退回某節點(選單)
+    YZSoft.TOPCO.Custom_RecedeBack_XDropDownList = YZSoft.TOPCO.getElementById(idPrefix + 'Custom_RecedeBack_XDropDownList');
     // 列印(按鈕)
     YZSoft.TOPCO.Custom_Print_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Print_XButton');
     // 意見欄(按鈕)
@@ -3105,9 +3107,9 @@ YZSoft.TOPCO.Custom_init = function () {
     // 撤回(按鈕)
     YZSoft.TOPCO.Custom_Pickback_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Pickback_XButton');
     // 瞭解(按鈕)
-    YZSoft.TOPCO.Custom_Understand_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_Understand_XButton');
+    YZSoft.TOPCO.Custom_Understand_XButton = YZSoft.TOPCO.getElementById('Custom_Understand_XButton');
     // 上呈(按鈕)
-    YZSoft.TOPCO.Custom_ReportTo_XButton = YZSoft.TOPCO.getElementsByName(namePrefix + 'Custom_ReportTo_XButton');
+    YZSoft.TOPCO.Custom_ReportTo_XButton = YZSoft.TOPCO.getElementById('Custom_ReportTo_XButton');
 
     // 隱藏所有控件
     if (YZSoft.TOPCO.Custom_Delegation_XButton !== undefined) YZSoft.TOPCO.Custom_Delegation_XButton.style.display = 'none';
@@ -3118,6 +3120,7 @@ YZSoft.TOPCO.Custom_init = function () {
     if (YZSoft.TOPCO.Custom_Comments_XButton !== undefined) YZSoft.TOPCO.Custom_Comments_XButton.style.display = 'none';
     if (YZSoft.TOPCO.Custom_Save_XButton !== undefined) YZSoft.TOPCO.Custom_Save_XButton.style.display = 'none';
     //if (YZSoft.TOPCO.Custom_RecedeBack_XButton !== undefined) YZSoft.TOPCO.Custom_RecedeBack_XButton.style.display = 'none';
+    //if (YZSoft.TOPCO.Custom_RecedeBack_XDropDownLis !== undefined) YZSoft.TOPCO.Custom_RecedeBack_XDropDownLis.style.display = 'none';
     if (YZSoft.TOPCO.Custom_Pickback_XButton !== undefined) YZSoft.TOPCO.Custom_Pickback_XButton.style.display = 'none';
 
     // 表單參數    
@@ -3140,7 +3143,7 @@ YZSoft.TOPCO.Custom_init = function () {
         if (commentsPanel !== undefined && $(commentsPanel.btnConsign.ariaEl).attr('aria-disabled') === 'false') {
             if (YZSoft.TOPCO.btnAppendSigns !== undefined) YZSoft.TOPCO.btnAppendSigns.classList.remove('d-none');
         }
-            
+
         if (isReject) {
             if (YZSoft.TOPCO.Custom_Resend_XButton !== undefined) YZSoft.TOPCO.Custom_Resend_XButton.classList.remove('d-none');
             if (YZSoft.TOPCO.btnDelete !== undefined) YZSoft.TOPCO.btnDelete.classList.remove('d-none');
@@ -3156,6 +3159,15 @@ YZSoft.TOPCO.Custom_init = function () {
         if (YZSoft.TOPCO.Custom_RecedeRestart_XButton !== undefined) YZSoft.TOPCO.Custom_RecedeRestart_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_RecedeBack_XButton !== undefined
             && (!window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.disabled || !window.frameElement.containerPanel.ownerCt.ownerCt.btnRecedeRestart.disabled)) YZSoft.TOPCO.Custom_RecedeBack_XButton.classList.remove('d-none');
+
+        // 退回某節點選單
+        if (this.HiddenReBackRestartUI && YZSoft.TOPCO.Custom_RecedeBack_XDropDownList !== undefined) {
+            YZSoft.TOPCO.RecedeBackButtonList_init(YZSoft.TOPCO.Custom_RecedeBack_XDropDownList);
+            
+            if ($(YZSoft.TOPCO.Custom_RecedeBack_XDropDownList).find('select option').length > 0)
+                $('#divRecedeBack').removeClass('d-none');
+        }
+
     }
     else if (YZSoft.TOPCO.params.tid) {
         // 閱讀模式
@@ -3173,7 +3185,7 @@ YZSoft.TOPCO.Custom_init = function () {
         if (isTemp) {
             if (YZSoft.TOPCO.btnDelete !== undefined) YZSoft.TOPCO.btnDelete.classList.remove('d-none');
         }
-        
+
         if (YZSoft.TOPCO.Custom_Delegation_XButton !== undefined) YZSoft.TOPCO.Custom_Delegation_XButton.style.display = '';
         if (YZSoft.TOPCO.Custom_PostSaveDraft_XButton !== undefined) YZSoft.TOPCO.Custom_PostSaveDraft_XButton.classList.remove('d-none');
         if (YZSoft.TOPCO.Custom_Approve_XButton !== undefined) YZSoft.TOPCO.Custom_Approve_XButton.classList.remove('d-none');
@@ -3258,10 +3270,61 @@ YZSoft.TOPCO.PostButtonList_init = function (Custom_PostButtonList_XDropDownList
     if (count == 1) YZSoft.TOPCO.Custom_Agree_XButton.alt = tempIndex;
 }
 
+// 退回某節點清單初始值設定
+YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownList) {
+
+    if (Custom_RecedeBack_XDropDownList == undefined)
+        return;
+
+    // 清除退回某節點按鈕清單
+    agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).clearOptions();
+    YZSoft.Ajax.request({
+        url: YZSoft.$url('YZSoft.Services.REST/BPM/Task.ashx'),
+        async: false,
+        params: {
+            stepid: YZSoft.TOPCO.params.pid,
+            method: 'GetRecedeBackSteps'
+        },
+        success: function (action) {
+
+            var langData = undefined;
+            if (YZSoft.LoginUser.Lang !== 'zh_TW') {
+                var apiUrl = TOPCO.API_URL + '/Lang?ProjName=BPM&PageName=ProcNodeName&Lang=' + YZSoft.LoginUser.Lang + '&OutType=keyByCht';
+                langData = TOPCO.ajax(apiUrl);
+            }
+
+            Ext.each(action.result.children, function (data, index, countriesItSelf) {
+                if (data) {
+
+                    //批次發單申請人同收件人，不顯示第一關選項
+                    if (index === 0 && data.AgentAccount == 'sa' && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
+
+                    //進行關卡選項內容多語化置換
+                    if (langData !== undefined && langData[data.NodeName] !== undefined) {
+                        data.NodeName = langData[data.NodeName];
+                    }                    
+                    var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(data.NodeName + ' - ' + data.OwnerDisplayName, data.StepID);
+                    agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).addOption(newOp);
+                }
+            });
+        },
+        failure: function (action) {
+            YZSoft.alert(action.result.errorMessage);
+        }
+    });
+
+}
+
 // 選擇代申請人員
 YZSoft.TOPCO.Custom_Delegation_dlg;
 // 初始申請人
 YZSoft.TOPCO.InitiatorPosition;
+// 是否顯示退通知視窗
+YZSoft.TOPCO.HiddenPostResultMessage = false;
+// 是否顯示退回申請人、退回某節點介面
+YZSoft.TOPCO.HiddenReBackRestartUI = true;
+// 退回簽核意見
+YZSoft.TOPCO.RecedeComment = '';
 // 代申請按鈕
 YZSoft.TOPCO.Custom_Delegation_Function = function (btn_ele) {
 
@@ -3347,7 +3410,67 @@ YZSoft.TOPCO.Custom_Save_Function = function (btn_ele) {
 YZSoft.TOPCO.Custom_RecedeRestart_Function = function (btn_ele) {
 
     if (!YZSoft.TOPCO.Custom_initComplete) return;
-    window.frameElement.containerPanel.ownerCt.ownerCt.btnRecedeRestart.click();
+
+    if (!YZSoft.TOPCO.HiddenReBackRestartUI)
+        window.frameElement.containerPanel.ownerCt.ownerCt.btnRecedeRestart.click();
+    else {
+        var me = window.frameElement.containerPanel.ownerCt.ownerCt;
+
+        if (YZSoft.TOPCO.RecedeComment == '') {
+            YZSoft.alert(Ext.String.format(RS.$('TaskOpt_ReturnToInitiator_Fail'), me.sn, RS.$('Trace_Timeline_Empty_Comments')));
+            return;
+        }
+
+        me.getSaveData({
+            success: function (formdata) {
+                var params = me.onBeforeRequest({
+                    Method: 'ReturnToInitiator',
+                    uid: me.uid,
+                    TaskID: me.params.tid,
+                    StepID: me.params.pid
+                });
+
+                YZSoft.Ajax.request({
+                    method: 'POST',
+                    url: YZSoft.$url('YZSoft.Services.REST/BPM/TaskOpt.ashx'),
+                    params: params,
+                    jsonData: {
+                        comments: YZSoft.TOPCO.RecedeComment,
+                        formdata: YZSoft.util.xml.encode('XForm', formdata)
+                    },
+                    waitMsg: {
+                        msg: RS.$('TaskOpt_ReturnToInitiator_LoadMask'),
+                        target: me,
+                        start: 0
+                    },
+                    success: function (action) {
+
+                        if (YZSoft.TOPCO.HiddenPostResultMessage) {
+                            me.fireEventExt('modified', 'RecedeRestart');
+                            me.fireEventExt('afterRecedeRestart');
+                            me.close('ok');
+                        } else {
+                            YZSoft.alert(Ext.String.format(RS.$('TaskOpt_ReturnToInitiator_Success'), me.sn, action.result.UserFriendlyName), function () {
+                                me.fireEventExt('modified', 'RecedeRestart');
+                                me.fireEventExt('afterRecedeRestart');
+                                me.close('ok');
+                            });
+                        }
+
+
+                    },
+                    failure: function (action) {
+                        YZSoft.alert(Ext.String.format(RS.$('TaskOpt_ReturnToInitiator_Fail'), me.sn, action.result.errorMessage), function () {
+
+                        });
+                    },
+                    exception: function () {
+
+                    }
+                });
+            }
+        });
+    }
 
 }
 
@@ -3355,7 +3478,77 @@ YZSoft.TOPCO.Custom_RecedeRestart_Function = function (btn_ele) {
 YZSoft.TOPCO.Custom_RecedeBack_Function = function (btn_ele) {
 
     if (!YZSoft.TOPCO.Custom_initComplete) return;
-    window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.handler();
+
+    if (!YZSoft.TOPCO.HiddenReBackRestartUI)
+        window.frameElement.containerPanel.ownerCt.ownerCt.menuRecedeBack.handler();
+    else {
+        var me = window.frameElement.containerPanel.ownerCt.ownerCt,
+            RecedeBackIndex = agent.tryGetChechedEle(YZSoft.TOPCO.Custom_RecedeBack_XDropDownList).getValue(),
+            toStepIDs = [];
+
+        if (RecedeBackIndex == '') {
+            YZSoft.alert(Ext.String.format(RS.$('TaskOpt_RecedeBack_Fail'), me.sn, RS.$('All_SelectRecedebackSrcStepFirst')));
+            return;
+        }
+
+        if (YZSoft.TOPCO.RecedeComment == '') {
+            YZSoft.alert(Ext.String.format(RS.$('TaskOpt_RecedeBack_Fail'), me.sn, RS.$('Trace_Timeline_Empty_Comments')));
+            return;
+        }
+
+        toStepIDs = [RecedeBackIndex];
+
+        me.getSaveData({
+            success: function (formdata) {
+                var params = me.onBeforeRequest({
+                    Method: 'RecedeBack',
+                    uid: me.uid,
+                    StepID: me.params.pid
+                });
+
+                YZSoft.Ajax.request({
+                    method: 'POST',
+                    url: YZSoft.$url('YZSoft.Services.REST/BPM/TaskOpt.ashx'),
+                    params: params,
+                    jsonData: {
+                        comments: YZSoft.TOPCO.RecedeComment,
+                        formdata: YZSoft.util.xml.encode('XForm', formdata),
+                        toStepIDs: toStepIDs
+                    },
+                    waitMsg: {
+                        msg: RS.$('TaskOpt_RecedeBack_LoadMask'),
+                        target: me,
+                        start: 0
+                    },
+                    success: function (action) {
+
+                        if (YZSoft.TOPCO.HiddenPostResultMessage) {
+                            me.fireEventExt('modified', 'RecedeBack');
+                            me.fireEventExt('afterRecedeBack');
+                            me.close('ok');
+                        } else {
+                            YZSoft.alert(Ext.String.format(RS.$('TaskOpt_RecedeBack_Success'), me.sn, action.result.tosteps, RS.$('All_WindowWillBeClose')), function () {
+                                me.fireEventExt('modified', 'RecedeBack');
+                                me.fireEventExt('afterRecedeBack');
+                                me.close('ok');
+                            });
+                        }
+
+
+                    },
+                    failure: function (action) {
+                        YZSoft.alert(Ext.String.format(RS.$('TaskOpt_RecedeBack_Fail'), me.sn, action.result.errorMessage), function () {
+
+                        });
+                    },
+                    exception: function () {
+
+                    }
+                });
+            }
+        });
+
+    }
 
 }
 

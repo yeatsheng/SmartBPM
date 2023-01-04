@@ -6,6 +6,7 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
+using Org.BouncyCastle.Asn1.Ocsp;
 
 /// <summary>
 /// BaseUserControl 的摘要描述
@@ -19,6 +20,9 @@ public class BaseUserControl : System.Web.UI.UserControl
     public readonly ILogService _logSrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
+
+    public int tid { get; set; }
+    public string CoCode { get; set; }
 
     public string ControlName
     {
@@ -61,6 +65,10 @@ public class BaseUserControl : System.Web.UI.UserControl
         _commSrv = new CommonService();
         _config = new ConfigService();
         _logSrv = new LogService();
+
+        var request = new YZRequest(Context);
+        tid = request.GetInt32("tid", -1);
+        CoCode = request.GetString("cocode", string.Empty);
     }
 
     private void SetLoginUser()
@@ -69,22 +77,21 @@ public class BaseUserControl : System.Web.UI.UserControl
         {
             if (!_tamSrv.IsAuthenticated(ee)) return;
 
-            var request = new YZRequest(Context);
-            var reqCoCode = request.GetString("cocode", string.Empty);
-
-            if (string.IsNullOrEmpty(reqCoCode) || reqCoCode == _tamSrv.LoginUser.CoCode)
+            if (string.IsNullOrEmpty(CoCode) || CoCode == _tamSrv.LoginUser.CoCode)
             {
                 _loginUserVM = _tamSrv.LoginUser;
                 return;
             }
 
-            _loginUserVM = _tamSrv.GetUserProfile(ee, reqCoCode, _tamSrv.LoginUser.UserID);
+            _loginUserVM = _tamSrv.GetUserProfile(ee, CoCode, _tamSrv.LoginUser.UserID);
             return;
         }
     }
 
     private void SetPageLangs()
     {
+        if (LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
+
         var cache = HttpRuntime.Cache;
         var query = new LangQueryModel
         {

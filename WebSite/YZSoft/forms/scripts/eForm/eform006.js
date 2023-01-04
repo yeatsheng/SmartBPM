@@ -31,7 +31,6 @@ function applyDoTransaction(data) {
                 //將要寫入的資料補充進去
                 TOPCO.setFormValue('FRM006', 'DestinationUserA', data.DestinationUserA);
                 TOPCO.setFormValue('FRM006', 'DestinationUserB', data.DestinationUserB);
-                setValue();
             } catch (e) {
                 return false;
             }
@@ -49,6 +48,7 @@ function applyDoTransaction(data) {
 function validation(data) {
     var msg = '';
     var frm006 = data['FormData']['FRM006'];
+    var cosign = data['FormData']['APP_EFORM_COSIGN'];
     if (frm006['Topic'] == '') {
         msg += (validateMsg['txtTopicValue'] + '\n');
         result = false;
@@ -57,7 +57,7 @@ function validation(data) {
         msg += (validateMsg['txtDescContentValue'] + '\n');
         result = false;
     }
-    if ($('#divCoSign textarea').val() == '') {
+    if (cosign.length < 1) {
         msg += (validateMsg['CosignUserValue'] + '\n');
         result = false;
     }
@@ -66,9 +66,3 @@ function validation(data) {
 
     return msg == '';
 }
-function setValue() {
-    TOPCO.setFormValue('FRM006', 'Topic', $('#txtTopic input').val());
-    TOPCO.setFormValue('FRM006', 'DescContent', $('#txtDescContent textarea').val());
-}
-
-

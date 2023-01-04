@@ -25,5 +25,7 @@
 
         YZSoft.LoginUser.CoCode = cocode;
         YZSoft.LoginUser.DeptNo = '<%= LoginUser.UserDeptNo %>';
+        YZSoft.LoginUser.Lang = '<%= LoginUser.Language %>';
+        TOPCO.API_URL = '<%= CommonAPIURL %>';
     });
 </script>

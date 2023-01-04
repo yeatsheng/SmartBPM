@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BPM.Client;
+using System;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
@@ -163,10 +164,43 @@ public class ProcessService
     /// 取得所有會簽人員
     /// </summary>
     /// <param name="cosigns"></param>
+    /// <param name="IsCosignByAdd">是否依照當前順序簽核</param>
     /// <returns></returns>
-    public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns)
+    public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns, bool IsCosignByAdd = false)
     {
-        return string.Join(";", cosigns.Select(x => x.CosignUser));
+        if (cosigns == null || !cosigns.Any()) return string.Empty;
+
+        if (IsCosignByAdd) return string.Join(";", cosigns.Select(x => x.CosignUser));
+
+        #region 依照組織階層層級進行人員排序
+        var whereEmpnos = string.Join(",", cosigns.Select(x => string.Format("'{0}'", x.CosignUser)));
+        var sql = string.Format(@"
+            with t as (
+              select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel
+              from dcd003$master
+              where length(empno) > 0 and instr('1,2',estatus) > 0 and empno in ({0})
+            ),
+            a as (
+              select empno,empnamec,cocode,xdatetime,adm_rank,dclass,dlevel
+              ,ROW_NUMBER() OVER (PARTITION BY empno ORDER BY empno,xdatetime,adm_rank DESC, dclass ASC, dlevel ASC) as rid
+              from t
+            )
+            select empno as CosignUser,empnamec as CosignUserName,cocode as CoCode
+            from a
+            where rid = 1
+            order by adm_rank DESC, dclass ASC, dlevel ASC
+        ", whereEmpnos);
+        #endregion
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var data = ee.Query<APP_EFORM_COSIGN>(sql);
+            return string.Join(";", data.Select(x => x.CosignUser));
+        }
+    }
+    public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns, bool? IsCosignByAdd)
+    {
+        return GetBPCoSignAllUsers(cosigns, IsCosignByAdd.HasValue ? IsCosignByAdd.Value : false);
     }
     #endregion
 
@@ -213,47 +247,47 @@ public class ProcessService
             appendUserId: appendUserId
         );
         var result = users.Select(x => x).ToList();
+        var custApproval = GetBPCustomizedApproval(cocode, initialUserId, formid);
 
-        foreach (var user in users)
+        if (custApproval != null)
         {
-            var custApproval = GetBPCustomizedApproval(cocode, user, formid);
-            if (custApproval == null) continue;
-
-            #region 插入人員處理
-            // >> 插入人員之簽核完畢後要走正常流程
-            var insetAfterUser = Convert.ToString(custApproval.InsetAfterUser ?? "").Trim();
-            var insetUsers = Convert.ToString(custApproval.InsetUsers ?? "").Trim();
-            if (!string.IsNullOrEmpty(insetAfterUser) && !string.IsNullOrEmpty(insetUsers))
+            foreach (var user in users)
             {
-                var insertIndex = result.IndexOf(insetAfterUser) + 1;
-                result.InsertRange(insertIndex, insetUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
-            }
-            #endregion
-
-            #region 附加人員處理
-            // >> 附加人員之簽核完畢後要走正常流程, 有問題!
-            // AppendUsers可能不在原本簽核路徑當中.
-            var appendPreUser = Convert.ToString(custApproval.AppendPreUser ?? "").Trim();
-            var appendUsers = Convert.ToString(custApproval.AppendUsers ?? "").Trim();
-            if (!string.IsNullOrEmpty(appendPreUser) && !string.IsNullOrEmpty(appendUsers))
-            {
-                var appendIndex = result.IndexOf(appendPreUser);
-                result.InsertRange(appendIndex, appendUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
-            }
-            #endregion
-
-            #region 排除人員處理
-            var excludeUsers = Convert.ToString(custApproval.ExcludeUsers ?? "").Trim();
-            if (!string.IsNullOrEmpty(excludeUsers))
-            {
-                var exUsers = excludeUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
-                foreach (var exUser in exUsers)
+                #region 插入人員處理
+                // >> 插入人員之簽核完畢後要走正常流程
+                var insetAfterUser = Convert.ToString(custApproval.AppendPreUser ?? "").Trim();
+                var insetUsers = Convert.ToString(custApproval.AppendUsers ?? "").Trim();
+                if (!string.IsNullOrEmpty(insetAfterUser) && !string.IsNullOrEmpty(insetUsers))
                 {
-                    result.Remove(exUser);
+                    var insertIndex = result.IndexOf(insetAfterUser) + 1;
+                    if (insertIndex >= 0) result.InsertRange(insertIndex, insetUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
                 }
-            }
-            #endregion
+                #endregion
 
+                #region 附加人員處理
+                // >> 附加人員之簽核完畢後要走正常流程, 有問題!
+                // AppendUsers可能不在原本簽核路徑當中.
+                var appendPreUser = Convert.ToString(custApproval.InsetAfterUser ?? "").Trim();
+                var appendUsers = Convert.ToString(custApproval.InsetUsers ?? "").Trim();
+                if (!string.IsNullOrEmpty(appendPreUser) && !string.IsNullOrEmpty(appendUsers))
+                {
+                    var appendIndex = result.IndexOf(appendPreUser);
+                    if (appendIndex >= 0) result.InsertRange(appendIndex, appendUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+                }
+                #endregion
+
+                #region 排除人員處理
+                var excludeUsers = Convert.ToString(custApproval.ExcludeUsers ?? "").Trim();
+                if (!string.IsNullOrEmpty(excludeUsers))
+                {
+                    var exUsers = excludeUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
+                    foreach (var exUser in exUsers)
+                    {
+                        result.Remove(exUser);
+                    }
+                }
+                #endregion
+            }
         }
 
         if (result.FirstOrDefault() == initialUserId) result.RemoveAt(0);
@@ -657,19 +691,21 @@ public class ProcessService
     public BPCustomizedApproval GetBPCustomizedApproval(string cocode, string userId, string formId)
     {
         var sql = @"
-                with t as (
-	                select * 
-	                from APP_BPAPPROVAL_CUSTOMIZED
-	                where CoCode = @CoCode and eFormID = @eFormID
-                )
-                select top(1)* 
-                from t
-                where UserID = @UserID
-                union
-                select top(1)*
-                from t
-                where Deptno = @Deptno
-            ";
+            with a as (
+                select c.*,1 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and UserID=@UserID and eFormID=@eFormID
+                union  
+                select c.*,2 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and Deptno=@Deptno and eFormID=@eFormID
+                union  
+                select c.*,3 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and eFormID=@eFormID and ISNULL(UserID,'') = '' and ISNULL(Deptno,'') = ''
+                union  
+                select c.*,4 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and Deptno=@Deptno and UserID=@UserID and ISNULL(eFormID,'') = ''
+                union  
+                select c.*,5 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and Deptno=@Deptno and ISNULL(eFormID,'') = '' and ISNULL(UserID,'') = ''
+                union  
+                select c.*,6 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and ISNULL(eFormID,'') = '' and ISNULL(UserID,'') = '' and ISNULL(Deptno,'') = ''
+            )
+            select top(1)* from a order by lv
+        ";
         var sqlParams = new
         {
             CoCode = cocode,
