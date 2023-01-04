@@ -98,6 +98,22 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform011_PrintValue_{0}", listItem.Value), listItem.Text);
         }
+        foreach (AutoCompleteColumn column in atcCompanyAddressC.Columns)
+        {
+            column.Title = PageLangs.Get("EForm011_CompanyAddressC", column.Title);
+        }
+        foreach (AutoCompleteColumn column in atcCompanyTelephone.Columns)
+        {
+            column.Title = PageLangs.Get("EForm011_CompanyTelephone", column.Title);
+        }
+        foreach (AutoCompleteColumn column in atcCompanyFax.Columns)
+        {
+            column.Title = PageLangs.Get("EForm011_CompanyFax", column.Title);
+        }
+        foreach (AutoCompleteColumn column in atcCompanyAddressE.Columns)
+        {
+            column.Title = PageLangs.Get("EForm011_CompanyAddressE", column.Title);
+        }
     }
 </script>
 <!DOCTYPE html>
