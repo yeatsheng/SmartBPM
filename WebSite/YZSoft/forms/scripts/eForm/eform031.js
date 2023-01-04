@@ -1,18 +1,4 @@
-﻿$(document).ready(function () {
-
-
-});
-function isHidetxtFrequency(val) {
-    var $div = $('div.txtFrequency');//抓取需要顯示或隱藏的物件
-    if (val == '5') {
-        $div.removeClass('d-none');//移除隱藏樣式
-        return false;
-    }
-    $div.addClass('d-none');//設定隱藏樣式
-    $('#txtFrequency input').val('');//清空原先輸入資料
-    return true;
-}
-function applyDoTransaction(data) {
+﻿function applyDoTransaction(data) {
 
     TOPCO.tempData = data;
 
@@ -34,7 +20,6 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
                 TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
                 TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
-                setValue();
             } catch (e) {
                 return false;
             }
@@ -77,22 +62,28 @@ function validation(data) {
 
     return msg == '';
 }
-function setValue() {
-    TOPCO.setFormValue('FRM031', 'SystemId', $('#ddlSystemId select').val().trim());
-    TOPCO.setFormValue('FRM031', 'SystemName', $('#ddlSystemId select :selected').text());
-    TOPCO.setFormValue('FRM031', 'RequireClass', $("input:radio[name='rblRequireClass']:checked").val());
-    TOPCO.setFormValue('FRM031', 'RequireClassName', $("input:radio[name='rblRequireClass']:checked").next('label:first').html());
-    TOPCO.setFormValue('FRM031', 'FrequencyType', $('#ddlFrequencyType select').val().trim());
-    if ($('#ddlFrequencyType select').val().trim() == "5") {
-        TOPCO.setFormValue('FRM031', 'Frequency', $('#txtFrequency input').val());
+
+function isHidetxtFrequency(val) {
+    var $div = $('div.txtFrequency');//抓取需要顯示或隱藏的物件
+    if (val == '5') {
+        $div.removeClass('d-none');//移除隱藏樣式
+        return false;
     }
-    else {
-        TOPCO.setFormValue('FRM031', 'Frequency', $('#ddlFrequencyType select :selected').text());
-    }
-    TOPCO.setFormValue('FRM031', 'FinishDate', $('#dtpFinishDate input').val());
-    TOPCO.setFormValue('FRM031', 'Gist', $('#txtGist input').val());
-    TOPCO.setFormValue('FRM031', 'RequireList', $('#txtRequireList textarea').val());
-    TOPCO.setFormValue('FRM031', 'Benefit', $('#txtBenefit textarea').val());
+    $div.addClass('d-none');//設定隱藏樣式
+    $('#txtFrequency input').val('');//清空原先輸入資料
+    return true;
 }
 
+function SystemValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function RequireClassValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+function FrequencyTypeValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
 

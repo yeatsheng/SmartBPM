@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -24,8 +25,8 @@
         lblFrequency.XDataBind = lblFrequency.GetBPMBindingString(masterTable);
         lblFinishDate.XDataBind = lblFinishDate.GetBPMBindingString(masterTable);
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
-        lblRequireList.XDataBind = lblRequireList.GetBPMBindingString(masterTable);
-        lblBenefit.XDataBind = lblBenefit.GetBPMBindingString(masterTable);
+        uctRequireList.XDataBind = uctRequireList.GetBPMBindingString(masterTable);
+        uctBenefit.XDataBind = uctBenefit.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -102,7 +103,7 @@
                             <%=PageLangs.Get("EForm031_RequireList", "需求說明")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblRequireList" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctRequireList" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -111,7 +112,7 @@
                             <%=PageLangs.Get("EForm031_Benefit", "效益說明")%>
                         </div>
                         <div class="col-10">
-                            <aspxform:XLabel ID="lblBenefit" runat="server"></aspxform:XLabel>                                                       
+                            <uc3:ucHtmlText ID="uctBenefit" runat="server" />                                                
                         </div>
                     </div>
                     <div class="mt-4">
@@ -141,6 +142,19 @@
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <script type="text/javascript">
+            TOPCO.FnBeforeDraft = function (data) {
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnBeforeSubmit = function (data, action) {
+                return applyDoTransaction(data, action);
+            }
+
+            TOPCO.FnsReady.push(function () {
+               
+            });
+        </script>
     </form>
 </body>
 </html>

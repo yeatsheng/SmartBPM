@@ -28,8 +28,11 @@
         ddlFrequencyType.Items.Insert(0, "");
 
         ddlSystemId.XDataBind = ddlSystemId.GetBPMBindingString(masterTable);
+        hidSystemName.XDataBind = hidSystemName.GetBPMBindingString(masterTable);
         rblRequireClass.XDataBind = rblRequireClass.GetBPMBindingString(masterTable);
+        hidRequireClassName.XDataBind = hidRequireClassName.GetBPMBindingString(masterTable);
         ddlFrequencyType.XDataBind = ddlFrequencyType.GetBPMBindingString(masterTable);
+        hidFrequency.XDataBind = hidFrequency.GetBPMBindingString(masterTable);
         dtpFinishDate.XDataBind = dtpFinishDate.GetBPMBindingString(masterTable);
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtRequireList.XDataBind = txtRequireList.GetBPMBindingString(masterTable);
@@ -38,6 +41,13 @@
         {
             txtFrequency.XDataBind = txtFrequency.GetBPMBindingString(masterTable);
         }
+
+        hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
+        hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
+        hidRequireClassName.Express = string.Format("javascript('RequireClassValueChange',{0})", rblRequireClass.XDataBind);
+        hidRequireClassName.HiddenExpress = string.Format("javascript('RequireClassValueChange',{0})", rblRequireClass.XDataBind);
+        hidFrequency.Express = string.Format("javascript('FrequencyTypeValueChange',{0})", ddlFrequencyType.XDataBind);
+        hidFrequency.HiddenExpress = string.Format("javascript('FrequencyTypeValueChange',{0})", ddlFrequencyType.XDataBind);
 
         foreach (ListItem listItem in ddlSystemId.Items)
         {
@@ -87,6 +97,7 @@
                         </div>
                         <div class="col-10 ContentB">
                              <aspxform:XDropDownList ID="ddlSystemId" DataValueField="SystemId" DataTextField="SystemName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidSystemName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -98,6 +109,7 @@
                                 <asp:ListItem Value="0" Text="新增程式"></asp:ListItem>
                                 <asp:ListItem Value="1" Text="修改程式"></asp:ListItem>
                             </aspxform:XRadioButtonList>
+                            <aspxform:XTextBox ID="hidRequireClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -107,6 +119,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDropDownList ID="ddlFrequencyType" DataValueField="TypeId" DataTextField="TypeText" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidFrequency" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtFrequency" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50 pl-2"></aspxform:XTextBox>
                         </div>
                     </div>
