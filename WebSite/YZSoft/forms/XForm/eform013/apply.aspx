@@ -318,7 +318,7 @@
             });
             TOPCO.FnsReady.push(function () {
 
-                
+                TOPCO.lockRejectForm();
             });
 
 		
