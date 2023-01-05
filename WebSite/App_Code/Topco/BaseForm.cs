@@ -1,7 +1,6 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -27,7 +26,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
 
-    private const string JS_VERSION = "20221214002";//JS共用函式庫統一版本
+    private const string JS_VERSION = "20221220001";//JS共用函式庫統一版本
     private const string CSS_VERSION = "20221214002";//css共用函式庫統一版本
 
     private Dictionary<string, string> _pageLangs;
@@ -96,6 +95,7 @@ public class BaseForm : System.Web.UI.Page
                 var request = new YZRequest(Context);
                 _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：reqCoCode={0},empno={1}", request.GetString("cocode", string.Empty), _tamSrv.LoginUser.UserID));
                 _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：CoCode={0},empno={1}", _tamSrv.LoginUser.CoCode, _tamSrv.LoginUser.UserID));
+                throw new Exception(string.Format("查無您({0})在該公司({1})的人事資料", _tamSrv.LoginUser.UserID, request.GetString("cocode", _tamSrv.LoginUser.CoCode)));
             }
 
             return _loginUserVM;
@@ -155,19 +155,7 @@ public class BaseForm : System.Web.UI.Page
         _bpmSrv = new BPMService(_dbSrv);
         _commonLangs = new Dictionary<string, string>();
 
-
         SetPageLangs();
-
-        //繁體語系吃預設文字
-        if (LoginUser == null && LoginUser.Language != "zh_TW")
-        {
-            _commonLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
-            {
-                ProjName = "BPM",
-                PageName = "*",
-                Lang = LoginUser.Language,
-            });
-        }
 
         PermissionMsg = _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限");
 

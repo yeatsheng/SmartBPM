@@ -6,7 +6,7 @@
     <div class="col-2 Title bg-gray">
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
     </div>
-    <div class="col-10 ContentB BrText">
+    <div class="col-10 ContentB BrText TBContent">
         <aspxform:XSignTrace ID="XSignTrace1" runat="server" BorderColor="#dcdcdc" BorderWidth="1" Width="650px" />
     </div>
 </div>
@@ -17,7 +17,7 @@
         $tableSign.find('td.StepNameCell').hide();
         $tableSign.find('td.NoColumn').hide();
         $tableSign.find('td.StepNameColumn').hide();
-        $tableSign.addClass('w-100');
+        /*$tableSign.addClass('w-100');*/
 
         if ($tableSign.find('.DataRow').length === 0) {
             $('#divSignHistory').hide();
