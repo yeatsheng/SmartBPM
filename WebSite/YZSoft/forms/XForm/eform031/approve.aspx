@@ -56,7 +56,6 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm031_System", "系統類別")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -73,7 +72,6 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm031_Frequency", "使用頻率")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -90,7 +88,6 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm031_Gist", "主旨")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -99,7 +96,6 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm031_RequireList", "需求說明")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -108,11 +104,18 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm031_Benefit", "效益說明")%>
                         </div>
                         <div class="col-10">
                             <uc3:ucHtmlText ID="uctBenefit" runat="server" />                                                
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XDropDownList ID="ddlForward" DataValueField="" DataTextField="" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                         </div>
                     </div>
                     <div class="mt-4">
