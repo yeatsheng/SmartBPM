@@ -31,8 +31,9 @@ public class eForm031 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form031Data>();
         var result = new FRM031DestinationUser();
-
-        switch (GetBPstation())
+        var bpStation = GetBPstation();
+        result.BpStation = bpStation;
+        switch (bpStation)
         {
             case "H":
             case "B":

@@ -27,6 +27,17 @@
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         uctRequireList.XDataBind = uctRequireList.GetBPMBindingString(masterTable);
         uctBenefit.XDataBind = uctBenefit.GetBPMBindingString(masterTable);
+
+        if (Request["tid"] != null)
+        {
+            var bpStation = GetBPstation();
+            hidBpStation.Value = bpStation;
+
+            if (bpStation.Equals("C"))
+            {
+                divCStation.Visible = true;
+            }
+        }
     }
 
 </script>
@@ -110,14 +121,53 @@
                             <uc3:ucHtmlText ID="uctBenefit" runat="server" />                                                
                         </div>
                     </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
+                    <div id="divCStation" class="d-none" runat="server">
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDropDownList ID="ddlForward" DataValueField="" DataTextField="" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            </div>
                         </div>
-                        <div class="col-10">
-                            <aspxform:XDropDownList ID="ddlForward" DataValueField="" DataTextField="" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm031_ReceiveEmp", "接案人")%>
+                            </div>
+                            <div class="col-10 ContentB BrText AlignL">
+                                <div class="" id="divEditReceiver" runat="server">
+                                    <div class="w100-btn" style="margin: 0 0 0 0;">
+                                        <cc1:AutoComplete ID="ccReceiver" TextField="empnamec" ValueField="empno"
+                                            runat="server" SearchField="empno,empnamec" class="yz-xform-field-wrap">
+                                            <Columns>
+                                                <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                                    Title="工號" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
+                                                    Title="員工姓名" />
+                                            </Columns>
+                                        </cc1:AutoComplete>
+                                        <button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addReceiver();"><%= PageLangs.Get("Add1", "新增") %></button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <table class="table table-bordered" id="receiverTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>&nbsp;</th>
+                                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EmpNo", "員工編號")%></th>
+                                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EForm_empname", "員工姓名")%></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                    
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
@@ -142,6 +192,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
