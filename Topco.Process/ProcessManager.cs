@@ -227,5 +227,23 @@ namespace Topco.Process
 
             return result;
         }
+        /// <summary>
+        /// 比對兩個MemberCollection內是否有重複的Account
+        /// </summary>
+        /// <param name="mc1"></param>
+        /// <param name="mc2"></param>
+        /// <returns></returns>
+        public static bool IsAccountRepeat(MemberCollection mc1, MemberCollection mc2)
+        {
+            if(mc1 == null || mc2 == null) return false;
+            if(!mc1.Any() || !mc2.Any()) return false;
+
+            var totalCount = mc1.Count + mc2.Count;
+            var items = mc1.Select(x => x.UserAccount);
+            items.Concat(mc2.Select(x => x.UserAccount));
+            items = items.Distinct().ToList();
+
+            return totalCount != items.Count();
+        }
     }
 }
