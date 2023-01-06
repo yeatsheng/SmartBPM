@@ -69,6 +69,11 @@
         lblGistTitle.Text = PageLangs.Get("EForm031_Gist", "主旨");
         lblRequireListTitle.Text = PageLangs.Get("EForm031_RequireList", "需求說明");
         lblBenefitTitle.Text = PageLangs.Get("EForm031_Benefit", "效益說明");
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
     }
 
 </script>
@@ -197,6 +202,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>

@@ -7,7 +7,7 @@
     TOPCO.showLoading();
     $.ajax({
         type: 'Post',
-        url: '../../Handlers/eForm031.ashx?method=DoTransaction',
+        url: '../../Handlers/eForm031.ashx' + window.location.search + '&method=DoTransaction',
         async: false,
         data: JSON.stringify(data['FormData']),
         success: function (result) {
@@ -16,10 +16,12 @@
                 var data = JSON.parse(result);
 
                 //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
-                TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
-                TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
-                TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
+                if (data.BpStation == "") {
+                    TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
+                    TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
+                    TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
+                    TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
+                }
             } catch (e) {
                 return false;
             }
@@ -39,29 +41,47 @@ function validation(data) {
     var frm031 = data['FormData']['FRM031'];
 
     $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
-    if (frm031['SystemId'] == '') {
-        msg += (validateMsg['ddlSystemValue'] + '\n');
-        result = false;
-        $("div[id=lblSystemTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm031['FrequencyType'] == '') {
-        msg += (validateMsg['ddlFrequencyValue'] + '\n');
-        result = false;
-    }
-    if (frm031['Gist'] == '') {
-        msg += (validateMsg['txtGistValue'] + '\n');
-        result = false;
-    }
-    if (frm031['RequireList'] == '') {
-        msg += (validateMsg['txtRequireListValue'] + '\n');
-        result = false;
-    }
-    if (frm031['Benefit'] == '') {
-        msg += (validateMsg['txtBenefitValue'] + '\n');
-        result = false;
-    }
+    $("div[id=lblFrequencyTitle]").find('span').removeClass('font-red');
+    $("div[id=lblGistTitle]").find('span').removeClass('font-red');
+    $("div[id=lblRequireListTitle]").find('span').removeClass('font-red');
+    $("div[id=lblBenefitTitle]").find('span').removeClass('font-red');
+    if ($('#hidBpStation').val() == '') {
+        if (frm031['SystemId'] == '') {
+            msg += (validateMsg['ddlSystemValue'] + '\n');
+            result = false;
+            $("div[id=lblSystemTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm031['FrequencyType'] == '') {
+            msg += (validateMsg['ddlFrequencyValue'] + '\n');
+            result = false;
+            $("div[id=lblFrequencyTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm031['Gist'] == '' || frm031['Gist'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['txtGistValue'] + '\n');
+            result = false;
+            $("div[id=lblGistTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm031['RequireList'] == '' || frm031['RequireList'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['txtRequireListValue'] + '\n');
+            result = false;
+            $("div[id=lblRequireListTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm031['Benefit'] == '' || frm031['Benefit'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['txtBenefitValue'] + '\n');
+            result = false;
+            $("div[id=lblBenefitTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }   
 
     if (msg != '') alert(msg);
 
