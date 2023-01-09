@@ -29,10 +29,11 @@
         YZSoft.LoginUser.DeptNo = '<%= LoginUser.UserDeptNo %>';
         YZSoft.LoginUser.Lang = '<%= LoginUser.Language %>';
         TOPCO.API_URL = '<%= CommonAPIURL %>';
-        
-        if (TOPCO.getUrlParams().tid != undefined) {
-            var $hidFolio = $('#<%= hidFolio.ClientID %> input');
-            if ($hidFolio.val() != pureFormName) $hidFolio.val(pureFormName);
+
+        if (TOPCO.getUrlParams().tid != undefined
+            && location.href.indexOf('/apply.aspx') >= 0
+            && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Folio != pureFormName) {
+            $('#<%= hidFolio.ClientID %> input').val(pureFormName);
         }
 
     });
