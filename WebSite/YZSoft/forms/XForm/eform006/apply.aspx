@@ -18,6 +18,8 @@
         var masterTable = "FRM006";
         var srv = new FRM006Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform006_FormName", "內部通知單");
+        lblTopicTitle.Text= PageLangs.Get("EForm006_Topic", "主旨");
+        lblDescContentTitle.Text= PageLangs.Get("EForm006_DescContent", "意見");
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtDescContent.XDataBind = txtDescContent.GetBPMBindingString(masterTable);
     }
@@ -48,7 +50,7 @@
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm006_Topic", "主旨")%>
+                            <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtTopic" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -57,7 +59,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm006_DescContent", "意見")%>
+                            <aspxform:XLabel ID="lblDescContentTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtDescContent" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -82,6 +84,17 @@
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
+        TOPCO.FnBeforeDraft = function (data) {
+            return applyDoTransaction(data);
+        }
+
+        TOPCO.FnBeforeSubmit = function (data) {
+            return applyDoTransaction(data);
+        }
+
+        TOPCO.FnsReady.push(function () {
+            TOPCO.lockRejectForm();
+        });
         validateMsg = {
             txtTopicValue: '<%= PageLangs.Get("eform006_validate_txtTopic","請填寫主旨") %>',
             txtDescContentValue: '<%= PageLangs.Get("eform006_validate_txtDescContent","請填寫意見") %>',

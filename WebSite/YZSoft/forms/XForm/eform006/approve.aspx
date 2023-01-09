@@ -23,6 +23,12 @@
         {
             uceFormApply.HasUnderstand = true;
         }
+
+         //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 </script>
 <!DOCTYPE html>
@@ -50,7 +56,6 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm006_Topic", "主旨")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -59,7 +64,6 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm006_DescContent", "意見")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -83,6 +87,19 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
+        <script type="text/javascript">
+            TOPCO.FnBeforeDraft = function (data) {
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnBeforeSubmit = function (data) {
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnsReady.push(function () {
+               
+            });
+        </script>
     </form>
 </body>
 </html>
