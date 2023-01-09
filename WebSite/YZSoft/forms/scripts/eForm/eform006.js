@@ -39,24 +39,26 @@ function validation(data) {
 
     $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
     $("div[id=lblDescContentTitle]").find('span').removeClass('font-red');
-    if (frm006['Topic'] == '' || frm006['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        msg += (validateMsg['txtTopicValue'] + '\n');
-        result = false;
-        $("div[id=lblTopicTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm006['DescContent'] == '' || frm006['DescContent'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        msg += (validateMsg['txtDescContentValue'] + '\n');
-        result = false;
-        $("div[id=lblDescContentTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (cosign.length < 1) {
-        msg += (validateMsg['CosignUserValue'] + '\n');
-        result = false;
-    }
+    if ($('#hidBpStation').val() == '') {
+        if (frm006['Topic'] == '' || frm006['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['txtTopicValue'] + '\n');
+            result = false;
+            $("div[id=lblTopicTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm006['DescContent'] == '' || frm006['DescContent'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['txtDescContentValue'] + '\n');
+            result = false;
+            $("div[id=lblDescContentTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (cosign.length < 1) {
+            msg += (validateMsg['CosignUserValue'] + '\n');
+            result = false;
+        }
+    }   
 
     if (msg != '') alert(msg);
 

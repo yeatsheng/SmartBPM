@@ -10,6 +10,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -18,7 +19,7 @@
         var srv = new FRM006Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform006_FormName", "內部通知單");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
-        lblDescContent.XDataBind = lblDescContent.GetBPMBindingString(masterTable);
+        uctDescContent.XDataBind = uctDescContent.GetBPMBindingString(masterTable);
         if (GetBPstation() == "B")
         {
             uceFormApply.HasUnderstand = true;
@@ -28,6 +29,10 @@
         if (Request["pid"] == null)
         {
             uceFormComment.Visible = false;
+        }
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
         }
     }
 </script>
@@ -67,7 +72,7 @@
                             <%=PageLangs.Get("EForm006_DescContent", "意見")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblDescContent" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctDescContent" runat="server" />
                         </div>
                     </div>
                     <div class="mt-4">
@@ -84,6 +89,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
