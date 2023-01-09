@@ -93,6 +93,12 @@
         //共有欄位
         lblReviewJob.XDataBind = lblReviewJob.GetBPMBindingString(masterTable);
         lblNextWeekJob.XDataBind = lblNextWeekJob.GetBPMBindingString(masterTable);
+
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 </script>
 <!DOCTYPE html>

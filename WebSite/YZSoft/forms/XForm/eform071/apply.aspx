@@ -13,8 +13,13 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        uceFormApply.HasSave = true;
         var formData = GetFormData<Form071Data>();
+        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
+        {
+            hidIsBatchHandler.Text = "true";
+            uceFormApply.HasSave = true;
+            uceFormApply.HasApprove = false;
+        }
         hidIsSbu.Value = formData.FRM071.IsSbu.ToString();
         hidTitle.Value = formData.APP_EFORM_COMMON.Title;
         if(formData.FRM071.IsSbu)
@@ -112,6 +117,7 @@
         <div class="bpm-form">
             <header class="header">
                 <uc3:uceFormHeader ID="uceFormHeader" runat="server" ReadOnly="false"></uc3:uceFormHeader>
+                <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
@@ -386,6 +392,9 @@
         TOPCO.FnsReady.push(function () {
             if ($('#hidIsTemp').val() === 'N') {
                 GetPlan();
+            }
+            if ($('#hidIsBatchHandler input').val() == 'true') {
+                $('#Custom_Approve_XButton').removeClass('d-none');
             }
         });
         validateMsg = {
