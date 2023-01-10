@@ -112,3 +112,49 @@ function FrequencyTypeValueChange(val, e, target) {
     return true;
 }
 
+//新增接案人
+function addReceiver() {
+    var receiver = $("#atcReceiver_txt_Value").val();
+    var receiverName = $("#atcReceiver_txt_Text").val();
+
+    if (receiver != null && receiver != "") {
+        if ($("#receiverTable td:contains('" + receiverName + "')").length > 0) {
+            alert(validateMsg["hasReceiver"]);
+            $("#atcReceiver_txt_Text").val("");
+            setTimeout(function () { $("#atcReceiver input").focus(); }, 3000);
+            return;
+        }
+
+        appendUsage($("#receiverTable > tbody:last-child"), receiver, receiverName);
+
+        $("#atcReceiver_txt_Value").val("");
+        $("#atcReceiver_txt_Text").val("");
+        $("#atcReceiver input").focus();
+
+        return;
+    }
+}
+//附加新增人員至使用人員名單列表
+function appendUsage(selectedTable, usagerNo, usagerName) {
+
+    selectedTable.append(getAppendUsageHtml(usagerNo, usagerName));
+}
+//取得附加新增人員至使用人員名單列表的HTML
+function getAppendUsageHtml(usagerNo, usagerName) {
+    var usagerHtml = "<tr>";
+    if ($("#hfIsReject").val() != "Y") {
+        usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span>" + $("#lblDeleteButton").text() + "</span></a></td>";
+    }
+    else {
+        usagerHtml += "<td></td>";
+    }
+    usagerHtml += "<td>" + usagerNo + "</td>";
+    usagerHtml += "<td>" + usagerName + "</td>";
+    usagerHtml += "</tr>";
+
+    return usagerHtml;
+}
+//按下使用人員名單列表的人員刪除按鈕
+function removeUsager(target) {
+    $(target).closest("tr").remove();
+}

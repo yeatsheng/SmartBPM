@@ -18,6 +18,7 @@
     {
         var masterTable = "FRM031";
         var srv = new FRM031Service(_dbSrv);
+        var formData = GetFormData<Form031Data>();
         uceFormHeader.FormName = PageLangs.Get("eform031_FormName", "電腦程式需求單");
 
         lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
@@ -38,6 +39,8 @@
                 divCStation.Visible = true;
             }
         }
+        atcReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
+        atcReceiver.DataBind();
     }
 
 </script>
@@ -128,7 +131,14 @@
                                 <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlForward" DataValueField="" DataTextField="" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                <div class="row">
+                                    <div class="col-10">
+                                        <aspxform:XDropDownList ID="ddlForward" DataValueField="" DataTextField="" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                    </div>
+                                    <div class="col-10 mt-2">
+                                        <span class="font-red"><%=PageLangs.Get("eform031_ForwardExp", "如果需要轉單，請選擇轉單的部門！")%></span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -136,35 +146,119 @@
                                 <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm031_ReceiveEmp", "接案人")%>
                             </div>
-                            <div class="col-10 ContentB BrText AlignL">
-                                <div class="" id="divEditReceiver" runat="server">
-                                    <div class="w100-btn" style="margin: 0 0 0 0;">
-                                        <cc1:AutoComplete ID="ccReceiver" TextField="empnamec" ValueField="empno"
-                                            runat="server" SearchField="empno,empnamec" class="yz-xform-field-wrap">
-                                            <Columns>
-                                                <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
-                                                    Title="工號" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
-                                                    Title="員工姓名" />
-                                            </Columns>
-                                        </cc1:AutoComplete>
-                                        <button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addReceiver();"><%= PageLangs.Get("Add1", "新增") %></button>
+                            <div class="col-10 ContentB">
+                                <div class="row">
+                                    <div class="col-8">
+                                        <div class="row">
+                                            <div class="col-4">
+                                                <cc1:AutoComplete ID="atcReceiver" TextField="empnamec" ValueField="empno"
+                                                    runat="server" SearchField="empno,empnamec">
+                                                    <Columns>
+                                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                                            Title="工號" />
+                                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
+                                                            Title="員工姓名" />
+                                                    </Columns>
+                                                </cc1:AutoComplete>
+                                            </div>
+                                            <div class="col-2">
+                                                <button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addReceiver();"><%= PageLangs.Get("Add1", "新增") %></button>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="mt-2">
-                                        <table class="table table-bordered" id="receiverTable">
-                                            <thead>
-                                                <tr>
-                                                    <th>&nbsp;</th>
-                                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EmpNo", "員工編號")%></th>
-                                                    <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EForm_empname", "員工姓名")%></th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                            </tbody>
-                                        </table>
+                                    <div class="col-8 mt-2">
+                                        <div class="row">
+                                            <div class="col-6"><span class="font-red"><%=PageLangs.Get("eform031_ReceiveEmpExp", "請負責的MIS主管，選擇接案人！")%></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-8 mt-2">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <table class="table table-bordered" id="receiverTable">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>&nbsp;</th>
+                                                            <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EmpNo", "員工編號")%></th>
+                                                            <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EForm_empname", "員工姓名")%></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>                                        
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblForward" runat="server"></aspxform:XLabel>                                            
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <%=PageLangs.Get("EForm031_ReceiveEmp", "接案人")%>
+                        </div>
+                        <div class="col-10">
+                            <aspxform:XLabel ID="lblReceiveEmp" runat="server"></aspxform:XLabel>                                            
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm031_DisposeList", "處理與影響說明")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtDisposeList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="col-2 mt-2"><span><%=PageLangs.Get("EForm031_DisposeList", "■專案進度與更新歷程")%></span></div>
+                    <div class="row TBborder mt-2">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_AcceptDate", "接單日期")%>
+                        </div>
+                        <div class="col-2 ContentB">
+                             <aspxform:XLabel ID="lblAcceptDate" runat="server"></aspxform:XLabel>          
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
+                        </div>
+                        <div class="col-2 ContentB">
+                            <aspxform:XDateTimePicker ID="dtpExpfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
+                        </div>
+                        <div class="col-2 ContentB">
+                            <aspxform:XTextBox ID="txtExpfinishHour" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox><%=PageLangs.Get("EForm031_Hour", "小時")%>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
+                        </div>
+                        <div class="col-2 ContentB">
+                            <aspxform:XDateTimePicker ID="dtpActfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />         
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
+                        </div>
+                        <div class="col-6 ContentB">
+                            <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtUpdateList" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     
@@ -201,8 +295,8 @@
                 return applyDoTransaction(data);
             }
 
-            TOPCO.FnBeforeSubmit = function (data, action) {
-                return applyDoTransaction(data, action);
+            TOPCO.FnBeforeSubmit = function (data) {
+                return applyDoTransaction(data);
             }
 
             TOPCO.FnsReady.push(function () {
