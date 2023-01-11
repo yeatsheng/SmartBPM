@@ -158,3 +158,12 @@ function getAppendUsageHtml(usagerNo, usagerName) {
 function removeUsager(target) {
     $(target).closest("tr").remove();
 }
+var i = -1;
+function addD1Row() {
+    var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
+    grid.appendBlock(0);//增加一行明細
+    i = i + 1;
+    $("div[id=lblExpfinishDate]").eq(i).find('span').text($('#dtpExpfinishDate input').val());
+    $('#dtpExpfinishDate input').val('');
+    console.log(i);
+}
