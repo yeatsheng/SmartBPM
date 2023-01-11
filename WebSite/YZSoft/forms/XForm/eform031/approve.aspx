@@ -269,13 +269,13 @@
                             <aspxform:XTextBox ID="txtUpdateList" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row TBborder"><div class="col-2 ContentB"><button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_SaveFile", "存檔")%></button></div></div>
+                    <div class="row TBborder"><div class="col-12 mt-2 mb-2"><button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_SaveFile", "存檔")%></button></div></div>
                     <table class="table table-bordered" id="tableD1" runat="server"  DynamicArea="2,0">
                         <thead class="table-secondary">
                             <tr>
                                 <th class="d-none" style="width:100px;" id="thGno" runat="server">
                                 </th>
-                                <th class="Title bg-gray">
+                                <th class="Title bg-gray TBborder">
                                     <%=PageLangs.Get("EForm031_UpdateHistory", "更新歷程")%>
                                 </th>
                             </tr>
@@ -283,7 +283,7 @@
                         <tbody>
                             <tr>
                                 <td class="d-none" style="width:100px;"><div class="Title RowStyle"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div></td>
-                                <td>
+                                <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
@@ -316,10 +316,17 @@
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
                                         </div>
-                                        <div class="col-10 ContentB">
-                                            <aspxform:XLabel ID="lblUpdateList" runat="server"></aspxform:XLabel> 
-                                        </div>                                       
-                                    </div>                                 
+                                        <div class="col-9 ContentB">
+                                            <aspxform:XLabel ID="lblUpdateList" runat="server"></aspxform:XLabel>
+                                        </div>    
+                                        <div class="col-1 mt-5">
+                                            <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
+                                        </div>
+                                    </div>
+                                    <div class="row TBborder">
+                                        <div class="col-12 Title bg-gray">
+                                        </div>                                     
+                                    </div>       
                                 </td>
                             </tr>                           
                          </tbody>
@@ -380,7 +387,7 @@
             }
 
             TOPCO.FnsReady.push(function () {
-               
+                agent.findGridFromTableName('', 'FRM031_D1').clearBlocks();
             });
         </script>
     </form>

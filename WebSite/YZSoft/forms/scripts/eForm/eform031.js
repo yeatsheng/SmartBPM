@@ -158,12 +158,27 @@ function getAppendUsageHtml(usagerNo, usagerName) {
 function removeUsager(target) {
     $(target).closest("tr").remove();
 }
-var i = -1;
+
 function addD1Row() {
+    var now = new Date(); //當前日期
+    var today = formatInputDate(now);
     var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
-    grid.appendBlock(0);//增加一行明細
-    i = i + 1;
-    $("div[id=lblExpfinishDate]").eq(i).find('span').text($('#dtpExpfinishDate input').val());
+    grid.insertBlockAbove(0, 1);//在第一行前面添加一行
+    $("div[id=lblExpfinishDate]").eq(0).find('span').text($('#dtpExpfinishDate input').val());
+    $("div[id=lblXDateTime]").eq(0).find('span').text(today);
+    $("div[id=lblExpfinishDate]").eq(0).find('span').addClass('text-primary');
+    for (var i = 1; i < grid.Blocks.length; i++) {
+        $("div[id=lblExpfinishDate]").eq(i).find('span').removeClass('text-primary');
+    }
     $('#dtpExpfinishDate input').val('');
-    console.log(i);
+
+}
+
+//格式化日期字串為yyyy-MM-dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
 }
