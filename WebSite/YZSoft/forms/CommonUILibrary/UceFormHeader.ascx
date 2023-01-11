@@ -2,12 +2,7 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 <hgroup>
-    <h1 class="p1-text">
-        <h1 class="p1-text">
-            <asp:Label ID="lblFolio" runat="server"></asp:Label>
-        </h1>
-
-    </h1>
+   <h1 class="MainTitle font-light-blue"><asp:Label ID="lblFolio" runat="server"></asp:Label></h1>
 </hgroup>
 <div class="logo-box">
     <img id="imgLogo" src="~/YZSoft/forms/images/eForm/form_logo_a.GIF" runat="server" />
@@ -19,7 +14,7 @@
     TOPCO.FnsReady.push(function () {
         var $hidCoCode = $('#<%= hidCoCode.ClientID %> input');
         var cocode = $hidCoCode.val();
-       
+
         if (cocode == '') {
             cocode = '<%= LoginUser.CoCode %>';
             $hidCoCode.val(cocode);
@@ -28,7 +23,17 @@
         var $imgLogo = $('#<%= imgLogo.ClientID %>');
         $imgLogo.attr('src', '../../images/eform/form_logo_' + cocode + '.gif');
 
-        YZSoft.LoginUser.CoCode = cocode;
         YZSoft.LoginUser.DeptNo = '<%= LoginUser.UserDeptNo %>';
+        YZSoft.LoginUser.Lang = '<%= LoginUser.Language %>';
+        TOPCO.API_URL = '<%= CommonAPIURL %>';
+        YZSoft.LoginUser.CoCode = cocode;
+
+        YZSoft.LoginUser.UserName = '<%= LoginUser.UserName %>';        
+        YZSoft.LoginUser.UserEName = '<%= LoginUser.UserEName %>';        
+        YZSoft.LoginUser.UserDeptNameE = '<%= LoginUser.UserDeptNameE %>';        
+        YZSoft.LoginUser.UserDeptFullName = '<%= LoginUser.UserDeptFullName %>';
+        YZSoft.LoginUser.UserDutyScript = '<%= LoginUser.UserDutyScript %>';
+        YZSoft.LoginUser.UserDutyScriptE = '<%= LoginUser.UserDutyScriptE %>';
+        YZSoft.LoginUser.Mail = '<%= LoginUser.Mail %>';
     });
 </script>

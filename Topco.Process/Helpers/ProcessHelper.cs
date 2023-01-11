@@ -746,6 +746,69 @@ namespace Topco.Process
             return result.ToList();
         }
         /// <summary>
+        /// 依照人員資料順序取得下一位簽核人員
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="users">人員資料(分號隔開)</param>
+        /// <param name="currentUserId">當前簽核人員</param>
+        /// <returns></returns>
+        public static string GetNextUserId(Context context, string users, string currentUserId)
+        {
+            if (string.IsNullOrEmpty(users)) return string.Empty;
+            var userList = users.Split(';');
+            var isGetFirst = false;
+
+            _logSrv.Log(LogLevel.Information, string.Format("{0} EnterStep:NodeName={1},OwnerAccount={2},TaskID={3},AutoProcess={4},currentUserId={5},Memo={6}",
+                  DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fffffff"),
+                  context.EnterStep.NodeName,
+                  context.EnterStep.OwnerAccount,
+                  context.EnterStep.TaskID,
+                  context.EnterStep.AutoProcess,
+                  currentUserId,
+                  context.EnterStep.Memo
+              ));
+
+            _logSrv.Log(LogLevel.Information, string.Format("{0} Step:NodeName={1},OwnerAccount={2},TaskID={3},AutoProcess={4},currentUserId={5},Memo={6}",
+                DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fffffff"),
+                context.Step.NodeName,
+                context.Step.OwnerAccount,
+                context.Step.TaskID,
+                context.Step.AutoProcess,
+                currentUserId,
+                context.Step.Memo
+            ));
+
+            var enterStepBPStation = context.EnterStep.NodeName[0];
+            var stepBPStation = context.Step.NodeName[0];
+            char recordBPStation = string.IsNullOrEmpty(context.EnterStep.Memo) ? ' ' : context.EnterStep.Memo[0];
+
+            if (enterStepBPStation != stepBPStation && recordBPStation != stepBPStation)
+            {
+                isGetFirst = true;
+                //避免BPM跳關時，前一關節點名稱辨識問題，所以在各個流程紀錄前一關的節點名稱紀錄，以便判斷該關是否執行過
+                if (context.Step.NodeName.Contains("-")) context.EnterStep.Memo = Convert.ToString(stepBPStation);
+            }
+
+            if (isGetFirst) return userList[0];
+
+            var isNext = false;
+            foreach (var user in userList)
+            {
+                if (user == currentUserId)
+                {
+                    isNext = true;
+                    continue;
+                }
+
+                if (isNext)
+                {
+                    return user;
+                }
+            }
+
+            return string.Empty;
+        }
+        /// <summary>
         /// 若下一位簽核人是母公司董事長，依照以下條件轉給集董
         /// 符合下列任一條件時：電子表單簽核流程，直接由集董審查，不經崇越董事長
         /// (1) 表單發起人部門符合（策略長室轄下）部門

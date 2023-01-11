@@ -2,11 +2,17 @@
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserControl
 {
-    private const string BindDB = "BPMFORMDBConnString";
     private const string BindTable = "APP_EFORM_COMMON";
 
     public string FormName { get; set; }
     public string CoCode { get; set; }
+    public string CommonAPIURL
+    {
+        get
+        {
+            return _config.GetSetting("CommonAPI");
+        }
+    }
 
     public YZSoft_forms_CommonUILibrary_UceFormHeader()
     {
@@ -20,7 +26,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
         lblFolio.Text = FormName;
         hidFolio.Text = FormName;
 
-        hidFolio.XDataBind = hidFolio.GetBPMBindingString(BindDB, BindTable);
-        hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindDB, BindTable);
+        hidFolio.XDataBind = hidFolio.GetBPMBindingString(BindTable);
+        hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindTable);
     }
 }

@@ -1,0 +1,344 @@
+﻿using BPM.Client;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Xml;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
+
+/// <summary>
+/// BPMService 的摘要描述
+/// </summary>
+public class BPMService
+{
+    private readonly IBPMClientService _bpmClientSrv;
+    private readonly IDbService _dbSrv;
+    private readonly ILogService _logSrv;
+
+    public BPMService()
+    {
+        _bpmClientSrv = new BPMClientService();
+        _dbSrv = new DbService();
+        _logSrv = new LogService();
+    }
+
+    public BPMService(IDbService dbSrv)
+    {
+        _bpmClientSrv = new BPMClientService();
+        _dbSrv = dbSrv;
+        _logSrv = new LogService();
+    }
+
+    /// <summary>
+    /// 是否在同一間公司有身處不同部門
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <param name="options">不同公司別資料</param>
+    /// <returns></returns>
+    public bool HasMultipleDept(string cocode, string empno, out Dictionary<string, string> options)
+    {
+        var dic = new Dictionary<string, string>();
+        try
+        {
+            using (var conn = _bpmClientSrv.GetConnection())
+            {
+                var members = OrgSvr.SearchMember(conn, empno);
+                foreach (Member member in members)
+                {
+                    var ou = member.GetParentOU(conn);
+                    if (Convert.ToString(ou.ExtAttributes["cocode"]) != cocode) continue;
+
+                    var name = ou.Name.Substring(0, ou.Name.IndexOf('('));
+                    var deptno = Convert.ToString(ou.ExtAttributes["deptno"]);
+
+                    if (dic.ContainsKey(deptno)) continue;
+
+                    dic.Add(deptno, name);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("HasMultipleDept: cocode={0},empno={1} ", cocode, empno));
+        }
+
+        options = dic;
+        return dic.Count > 1;
+    }
+
+    /// <summary>
+    /// 取得BPM部門資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public OU GetOU(string cocode, string empno)
+    {
+        using (var conn = _bpmClientSrv.GetConnection())
+        {
+            return GetOU(conn, cocode, empno);
+        }
+    }
+    /// <summary>
+    /// 取得BPM部門資訊
+    /// </summary>
+    /// <param name="conn"></param>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public OU GetOU(BPMConnection conn, string cocode, string empno)
+    {
+        try
+        {
+            var member = GetMember(conn, cocode, empno);
+            if (member == null) return new OU();
+
+            return member.GetParentOU(conn);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+        return new OU();
+    }
+    /// <summary>
+    /// 取得BPM人員資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public Member GetMember(string cocode, string empno)
+    {
+        using (var conn = _bpmClientSrv.GetConnection())
+        {
+            return GetMember(conn, cocode, empno);
+        }
+    }
+    /// <summary>
+    /// 取得BPM人員資訊
+    /// </summary>
+    /// <param name="conn"></param>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public Member GetMember(BPMConnection conn, string cocode, string empno)
+    {
+        try
+        {
+            var members = OrgSvr.SearchMember(conn, empno);
+            foreach (Member member in members)
+            {
+                var ou = member.GetParentOU(conn);
+
+                if (ou == null) continue;
+
+                if (ou.Code.StartsWith(cocode)) return member;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+        return new Member();
+    }
+    /// <summary>
+    /// 取得BPM部門代號
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public string GetDeptno(string cocode, string empno)
+    {
+        var ou = GetOU(cocode, empno);
+
+        if (ou == null) return string.Empty;
+
+        return ou.Code.Split('-').LastOrDefault();
+    }
+    /// <summary>
+    /// 取得BPM腳色人員資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="roleId"></param>
+    /// <returns></returns>
+    public MemberCollection GetBPRoleUser(string cocode, string roleId)
+    {
+        using (var conn = _bpmClientSrv.GetConnection())
+        {
+            return GetBPRoleUser(conn, cocode, roleId);
+        }
+    }
+    /// <summary>
+    /// 取得BPM腳色人員資料
+    /// </summary>
+    /// <param name="conn"></param>
+    /// <param name="cocode"></param>
+    /// <param name="roleId"></param>
+    /// <returns></returns>
+    public MemberCollection GetBPRoleUser(BPMConnection conn, string cocode, string roleId)
+    {
+        var result = new MemberCollection();
+        try
+        {
+            var code = string.Format("{0}-00000", cocode);
+            var company = OU.TryGetOUFromCode(conn, code);
+            var roleFullName = string.Format("{0}/{1}", company.FullName, roleId);
+            var members = Role.GetMembers(conn, roleFullName);
+
+            foreach (Member member in members)
+            {
+                if (member.FullName.Contains(company.FullName)) result.Add(member);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+        return result;
+    }
+    /// <summary>
+    /// 取得BPM暫存XML資料格式
+    /// </summary>
+    /// <param name="did"></param>
+    /// <returns></returns>
+    public string GetXMLDraftFormData(string did)
+    {
+        if (string.IsNullOrEmpty(did)) return string.Empty;
+
+        var xmlDraftFormData = string.Empty;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var sql = "select FormData from BPMInstDrafts where DraftID = @did";
+            var sqlParams = new { did = did };
+
+            xmlDraftFormData = ee.ExecuteScalar<string>(sql, sqlParams);
+        }
+
+        if (string.IsNullOrEmpty(xmlDraftFormData)) return string.Empty;
+
+        return xmlDraftFormData;
+    }
+    /// <summary>
+    /// BPM XML字串轉換成JSON格式
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="xml"></param>
+    /// <returns></returns>
+    public string ConvertXmlToJson<T>(string xml)
+    {
+        if (string.IsNullOrEmpty(xml)) return string.Empty;
+
+        var doc = new XmlDocument();
+        doc.LoadXml(xml);
+
+        var pops = typeof(T).GetProperties();
+        for (int i = 0; i < pops.Length; i++)
+        {
+            if (!pops[i].PropertyType.Name.Contains("List")) continue;
+
+            var popName = pops[i].Name;
+            var listTag = doc.GetElementsByTagName(popName);
+
+            //當XML格式資料為List格式且只有一筆資料時，則強制將其JSON格式轉換成Array格式
+            if (listTag.Count == 1)
+            {
+                var attribute = doc.CreateAttribute("json", "Array", "http://james.newtonking.com/projects/json");
+                attribute.InnerText = "true";
+                var node = listTag.Item(0) as XmlElement;
+                node.Attributes.Append(attribute);
+            }
+        }
+
+        var json = JsonConvert.SerializeXmlNode(doc);
+        if (json.Contains("FormData"))
+        {
+            //去掉最外層節點
+            json = json.Replace("{\"FormData\":", "");
+            json = json.Substring(0, json.Length - 1);
+        }
+
+        return json;
+    }
+    /// <summary>
+    /// 取得表單Json格式資料
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="ee"></param>
+    /// <param name="tid"></param>
+    /// <returns></returns>
+    public string GetJsonFormData<T>(string tid)
+    {
+        if (string.IsNullOrEmpty(tid)) return string.Empty;
+
+        var json = string.Empty;
+        var props = typeof(T).GetProperties();
+        var sql = "select * from {0} where TaskID = @TaskID";
+        var sqlParams = new { TaskID = tid };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            for (int i = 0; i < props.Length; i++)
+            {
+                var prop = props[i];
+                var propName = prop.Name;
+                var propTypeName = prop.PropertyType.Name;
+                var qSql = string.Format(sql, propName);
+                var data = ee.Query<dynamic>(qSql, sqlParams);
+                var singleJson = JsonConvert.SerializeObject(data.FirstOrDefault());
+
+                if (propTypeName.Contains("List")) singleJson = JsonConvert.SerializeObject(data);
+
+                json += propName + ":" + singleJson + ",";
+            }
+        }
+
+        json = "{" + json + "}";
+
+        return json;
+    }
+    /// <summary>
+    /// 取得表單節點名稱
+    /// </summary>
+    /// <param name="tid"></param>
+    /// <param name="pid"></param>
+    /// <returns></returns>
+    public string GetNodeName(string tid, string pid)
+    {
+        var taskId = -1;
+        var stepId = -1;
+
+        if (!int.TryParse(tid, out taskId) || !int.TryParse(pid, out stepId)) return string.Empty;
+
+        using (var conn = _bpmClientSrv.GetConnection())
+        {
+            var step = BPMTask.GetAllSteps(conn, taskId).FirstOrDefault(x => x.StepID == stepId);
+            if (step == null) return string.Empty;
+
+            return step.NodeName;
+        }
+    }
+    /// <summary>
+    /// 設定BPM語系
+    /// </summary>
+    /// <param name="lang"></param>
+    public void SetLangPersistent(string lang)
+    {
+        var lcid = 1028;
+        switch (lang)
+        {
+            case "zh_CN":
+                lcid = 2052;
+                break;
+            case "en_US":
+                lcid = 1033;
+                break;
+        }
+        YZAuthHelper.SetLangPersistent(lcid);
+    }
+}

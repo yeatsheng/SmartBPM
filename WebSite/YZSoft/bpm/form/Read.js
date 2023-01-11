@@ -165,7 +165,7 @@ Ext.define('YZSoft.bpm.form.Read', {
             me.toolbar.hidden = false;
         }
         else {
-            //me.toolbar.hidden = true;
+            me.toolbar.hidden = true;
         }
 
         me.formPanel = Ext.create('YZSoft.src.panel.IFramePanel', {

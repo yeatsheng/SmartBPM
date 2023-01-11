@@ -5,12 +5,12 @@ namespace Topco.Process
 {
     public class DbAPService : IDbService
     {
-        private readonly Utility.Services.IBPMClientService _bpmClient;
+        private readonly BatchClientService _bpmClient;
         private readonly IDbService _dbSrv;
 
         public DbAPService()
         {
-            _bpmClient = new BPMClientService();
+            _bpmClient = new BatchClientService();
             _dbSrv = new DbService();
         }
 

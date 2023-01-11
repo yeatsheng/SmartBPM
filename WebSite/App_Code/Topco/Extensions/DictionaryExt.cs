@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
 
-/// <summary>
-/// DictionaryExt 的摘要描述
-/// </summary>
+//TODO:邏輯處理改成呼叫Topco.Utility.Extends裡的函式
 public static class DictionaryExt
 {
     /// <summary>

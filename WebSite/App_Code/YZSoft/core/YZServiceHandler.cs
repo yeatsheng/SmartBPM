@@ -16,6 +16,8 @@ using Topco.Utility.Services;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using System.Web.SessionState;
+using Topco.DAL.Services.Encrypt;
+using Topco.DAL;
 
 /// <summary>
 ///YZServiceHandler 的摘要說明
@@ -24,6 +26,11 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 {
     public readonly ICommonService _commSrv;
     public readonly IDbService _dbSrv;
+    public readonly ILogService _logSrv;
+    public readonly IEncryptService _encryptSrv;
+    public readonly IConfigService _configSrv;
+    public readonly IBPMClientService _bpmClientSrv;
+    public readonly BPMService _bpmSrv;
 
     public bool Simulate { get; set; }
     public string SimulateAccount { get; set; }
@@ -37,11 +44,29 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
             return this.GetType().Name;
         }
     }
+    /// <summary>
+    /// 表單暫存編號
+    /// </summary>
+    public string did { get; set; }
+    /// <summary>
+    /// 表單節點編號
+    /// </summary>
+    public string pid { get; set; }
+    /// <summary>
+    /// 表單流程編號
+    /// </summary>
+    public string tid { get; set; }
 
     public YZServiceHandler()
     {
         _commSrv = new CommonService();
         _dbSrv = new DbService();
+        _logSrv = new LogService();
+        _encryptSrv = new EncryptService();
+        _configSrv = new ConfigService();
+        _bpmClientSrv = new BPMClientService();
+        _bpmSrv = new BPMService();
+
         PageLangs = new Dictionary<string, string>();
     }
 
@@ -51,6 +76,9 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         this.AuthCheck(context);
 
         YZRequest request = new YZRequest(context);
+        did = request.GetString("did", string.Empty);
+        pid = request.GetString("pid", string.Empty);
+        tid = request.GetString("tid", string.Empty);
 
         //模擬仿真訊息
         string simulateAuthcookie = request.GetString("stk", null);
@@ -86,6 +114,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
             }
             catch (Exception exp)
             {
+                _logSrv.Log(LogLevel.Warning, exp.InnerException, string.Format("{0} {1}.{2} 出現例外錯誤", YZAuthHelper.LoginUserAccount, this.GetType().FullName, context.Request.Params["method"]));
                 throw exp.InnerException;
             }
 
@@ -146,26 +175,46 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
     {
         YZAuthHelper.AshxAuthCheck();
 
-        //BPM認證後進行自訂處理
-        var tamSrv = new TAMService(context);
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        //非表單相關的handler不用進行後續的程式處理
+        if (!context.Request.Path.StartsWith("/BPM/YZSoft/Forms/Handlers/")
+            && (context.Request.UrlReferrer == null || !context.Request.UrlReferrer.AbsolutePath.Contains("TaskTraceInfo.aspx"))) return;
+
+        try
         {
-            tamSrv.IsAuthenticated(ee);
-            LoginUser = tamSrv.LoginUser;
-
-            var request = new YZRequest(context);
-            var reqCoCode = request.GetString("cocode", string.Empty);
-            if (!string.IsNullOrEmpty(reqCoCode) && reqCoCode != tamSrv.LoginUser.CoCode)
+            //BPM認證後進行自訂處理
+            var tamSrv = new TAMService(context);
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                LoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
+                tamSrv.IsAuthenticated(ee);
+                LoginUser = tamSrv.LoginUser;
+
+                var request = new YZRequest(context);
+                var reqCoCode = request.GetString("cocode", string.Empty);
+                if (!string.IsNullOrEmpty(reqCoCode) && reqCoCode != tamSrv.LoginUser.CoCode)
+                {
+                    LoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
+                }
+                var query = new LangQueryModel
+                {
+                    ProjName = "BPM",
+                    PageName = PageName,
+                    Lang = LoginUser.Language,
+                };
+
+                var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
+                var cache = HttpRuntime.Cache;
+
+                if (cache.Get(cacheKey) == null)
+                    cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+
+                PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
+
+                if (PageLangs == null) PageLangs = new Dictionary<string, string>();
             }
+        }
+        catch (Exception)
+        {
 
-            PageLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
-            {
-                ProjName = "BPM",
-                PageName = PageName,
-                Lang = LoginUser.Language,
-            });
         }
     }
 
@@ -210,6 +259,43 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
             if (!String.IsNullOrEmpty(openuid) && !NameCompare.EquName(openuid, YZAuthHelper.LoginUserAccount))
                 throw new Exception(Resources.YZStrings.Aspx_LoginUser_Changed);
         }
+    }
+    /// <summary>
+    /// 取得表單相關資料(Json)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public string GetJsonFormData<T>()
+    {
+        if (!string.IsNullOrEmpty(did))
+        {
+            var xml = _bpmSrv.GetXMLDraftFormData(did);
+            return _bpmSrv.ConvertXmlToJson<T>(xml);
+        }
+
+        return _bpmSrv.GetJsonFormData<T>(tid);
+    }
+    /// <summary>
+    /// 取得表單相關資料(強型別)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public T GetFormData<T>()
+    {
+        var json = GetJsonFormData<T>();
+        return JsonConvert.DeserializeObject<T>(json);
+    }
+    /// <summary>
+    /// 取得BPstation
+    /// </summary>
+    /// <returns></returns>
+    public string GetBPstation()
+    {
+        var result = _bpmSrv.GetNodeName(tid, pid);
+
+        if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
+
+        return result.Split('-').FirstOrDefault();
     }
 }
 

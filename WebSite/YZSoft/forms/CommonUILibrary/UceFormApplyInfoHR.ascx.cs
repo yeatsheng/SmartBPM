@@ -9,8 +9,10 @@ using Topco.Utility.Service.Authentication;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserControl
 {
-    private const string BindDB = "BPMFORMDBConnString";
     private const string BindTable = "APP_EFORM_COMMON";
+    private readonly BPMService _bpmSrv;
+
+    public string MultipleDeptInfos { get; set; }
 
     public bool ReadOnly { get; set; }
     public string Width { get; set; }
@@ -26,8 +28,13 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
     public YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR()
     {
-       
+        _bpmSrv = new BPMService();
     }
+
+    /// <summary>
+    /// 部門切換的JS事件
+    /// </summary>
+    public string OnClientDeptChange { get; set; }
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -37,39 +44,98 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
     private void BindingControl()
     {
-        lblApplyEmpName.XDataBind = lblApplyEmpName.GetBPMBindingString(BindDB, BindTable);
-        lblApplyEmpNo.XDataBind = lblApplyEmpNo.GetBPMBindingString(BindDB, BindTable);
-        lblFormInstID.XDataBind = lblFormInstID.GetBPMBindingString(BindDB, BindTable);
-        hidApplyDeptNO.XDataBind = hidApplyDeptNO.GetBPMBindingString(BindDB, BindTable);
-        lblApplyDeptName.XDataBind = lblApplyDeptName.GetBPMBindingString(BindDB, BindTable);
-        hidApplyDate.XDataBind = hidApplyDate.GetBPMBindingString(BindDB, BindTable);
-        hidHireDate.XDataBind = hidHireDate.GetBPMBindingString(BindDB, BindTable);
-        lblTitle.XDataBind = lblTitle.GetBPMBindingString(BindDB, BindTable);
-        hidDclass.XDataBind = hidDclass.GetBPMBindingString(BindDB, BindTable);
-        hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindDB, BindTable);
-        ddlPriority.XDataBind = ddlPriority.GetBPMBindingString(BindDB, BindTable);
-        hidTaskID.XDataBind = hidTaskID.GetBPMBindingString(BindDB, BindTable);
+        lblApplyEmpName.XDataBind = lblApplyEmpName.GetBPMBindingString(BindTable);
+        hidApplyEmpNo.XDataBind = hidApplyEmpNo.GetBPMBindingString(BindTable);
+        lblApplyEmpNo.XDataBind = lblApplyEmpNo.GetBPMBindingString(BindTable);
+        lblFormInstID.XDataBind = lblFormInstID.GetBPMBindingString(BindTable);
+        hidApplyDeptNO.XDataBind = hidApplyDeptNO.GetBPMBindingString(BindTable);
+        ddlApplyDeptNO.XDataBind = ddlApplyDeptNO.GetBPMBindingString(BindTable);
+        lblApplyDeptName.XDataBind = lblApplyDeptName.GetBPMBindingString(BindTable);
+        hidApplyDeptName.XDataBind = hidApplyDeptName.GetBPMBindingString(BindTable);
+        hidApplyDate.XDataBind = hidApplyDate.GetBPMBindingString(BindTable);
+        hidHireDate.XDataBind = hidHireDate.GetBPMBindingString(BindTable);
+        lblTitle.XDataBind = lblTitle.GetBPMBindingString(BindTable);
+        hidDclass.XDataBind = hidDclass.GetBPMBindingString(BindTable);
+        hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(BindTable);
+        ddlPriority.XDataBind = ddlPriority.GetBPMBindingString(BindTable);
+        hidTaskID.XDataBind = hidTaskID.GetBPMBindingString(BindTable);
+        lblWorkYears.XDataBind = lblWorkYears.GetBPMBindingString(BindTable);
+        hidGHireDate.XDataBind = hidGHireDate.GetBPMBindingString(BindTable);
+
+        hidSUser.XDataBind = hidSUser.GetBPMBindingString(BindTable);
+        hidSUserName.XDataBind = hidSUserName.GetBPMBindingString(BindTable);
+        hidXUser.XDataBind = hidXUser.GetBPMBindingString(BindTable);
+        hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(BindTable);
+
+        lblEStatusName.XDataBind = lblEStatusName.GetBPMBindingString(BindTable);
+        hidEStatus.XDataBind = hidEStatus.GetBPMBindingString(BindTable);
+
+        hidHireDate.HiddenExpress = string.Format("javascript('setHireDate',{0})", hidHireDate.XDataBind);
+        hidApplyDate.HiddenExpress = string.Format("javascript('setApplyDate',{0})", hidApplyDate.XDataBind);
+        hidDclass.HiddenExpress = string.Format("javascript('setDclass',{0})", hidDclass.XDataBind);
+        hidGHireDate.HiddenExpress = string.Format("javascript('setGHireDate',{0})", hidGHireDate.XDataBind);
+
+        ddlPriority.Items.Add(new ListItem(PageLangs.Get("EForm_Priority_0", "一般"), "0"));
+        ddlPriority.Items.Add(new ListItem(PageLangs.Get("EForm_Priority_1", "緊急"), "1"));
     }
 
     private void InitControlData()
     {
         var userInfo = LoginUser;
         var applyDate = DateTime.Now;
-        lblApplyEmpNo.Text = userInfo.UserID;
-        lblApplyEmpName.Text = userInfo.UserName;
-        lblApplyDate.Text = applyDate.FormatString();
-        hidApplyDate.Text = applyDate.ToString();
-        hidApplyDeptNO.Text = userInfo.UserDeptNo;
-        lblApplyDeptName.Text = userInfo.UserDeptName;
-        lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
-        lblTitle.Text = userInfo.UserDutyScript;
-        lblEStatus.Text = userInfo.EstatusName;
-        lblDclass.Text = userInfo.DclassName;
-        hidDclass.Text = userInfo.Dclass;
-        lblGrpHireDate.Text = userInfo.GHireDate;
-        lblGrpWorkYears.Text = userInfo.WorkYears;
-        hidCoCode.Text = userInfo.CoCode;
-        
+
+        if (!ReadOnly)
+        {
+            lblApplyEmpNo.Text = userInfo.UserID;
+            lblApplyEmpName.Text = userInfo.UserName;
+            lblApplyDate.Text = applyDate.FormatString();
+            hidApplyEmpNo.Text = userInfo.UserID;
+            hidApplyDate.Text = applyDate.ToString();
+            hidApplyDeptNO.Text = userInfo.UserDeptNo;
+            lblApplyDeptName.Text = hidApplyDeptName.Text = userInfo.UserDeptName;
+            lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
+            hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
+            lblTitle.Text = userInfo.UserDutyScript;
+            lblEStatusName.Text = userInfo.EstatusName;
+            hidEStatus.Text = userInfo.Estatus;
+            lblDclass.Text = userInfo.DclassName;
+            hidDclass.Text = userInfo.Dclass;
+            lblGHireDate.Text = userInfo.GHireDate;
+            hidGHireDate.Text = userInfo.GHireDate.ToDatetime().ToString();
+            lblWorkYears.Text = userInfo.WorkYears;
+            hidCoCode.Text = userInfo.CoCode;
+
+            hidSUser.Text = userInfo.UserID;
+            hidSUserName.Text = userInfo.UserName;
+            hidXUser.Text = userInfo.UserID;
+            hidXUserName.Text = userInfo.UserName;
+
+            lbPriority.Visible = false;
+
+            var deptDic = new Dictionary<string, string>();
+            if (_bpmSrv.HasMultipleDept(userInfo.CoCode, userInfo.UserID, out deptDic))
+            {
+                divSignleDept.Visible = false;
+                divMutipleDept.Visible = true;
+                foreach (var item in deptDic)
+                {
+                    ddlApplyDeptNO.Items.Add(new ListItem
+                    {
+                        Text = item.Value,
+                        Value = item.Key,
+                        Selected = item.Key == userInfo.UserDeptNo
+                    });
+                }
+                hidApplyDeptName.HiddenExpress = string.Format("javascript('setApplyDeptNO',{0})", ddlApplyDeptNO.XDataBind);
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+                {
+                    var deptnos = deptDic.Select(x => x.Key).ToList();
+                    var userInfos = _tamSrv.GetUserProfiles(ee, userInfo.CoCode, userInfo.UserID).Where(x => deptnos.Contains(x.UserDeptNo));
+                    MultipleDeptInfos = YZJsonHelper.JsonSerializer(userInfos);
+                }
+            }
+        }
+
         switch (DisplayStyle)
         {
             case "A":
@@ -90,17 +156,23 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
                 trEmpInfo2.Visible = false;
                 break;
             case "F":
-                lblGrpWorkYears_Title.Visible = lblGrpWorkYears.Visible = lblGrpWorkYearsRemark.Visible = false;
+                lblGrpWorkYears_Title.Visible = lblWorkYears.Visible = lblGrpWorkYearsRemark.Visible = lblYears.Visible = false;
                 lblDclass.Visible = lblDclass_Title.Visible = false;
                 trEmpInfo2.Visible = false;
                 break;
             default:
                 lblApplyEmpNo.Visible = lblApplyEmpNo_Left.Visible = lblApplyEmpNo_Right.Visible = false;
+                hidApplyEmpNo.Visible = true;
                 trEmpInfo1.Visible = trEmpInfo2.Visible = trEmpInfo4.Visible = false;
                 break;
         }
 
         ddlPriority.Enabled = !ReadOnly;
+
+        if (ReadOnly)
+        {
+            hidSUser.Visible = hidSUserName.Visible = false;
+        }
 
     }
 }

@@ -2,11 +2,11 @@
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
 
-<div class="row">
-    <div class="col-2 ">
+<div class="row TBborder" id="divSignHistory">
+    <div class="col-2 Title bg-gray">
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
     </div>
-    <div class="col-10">
+    <div class="col-10 ContentB BrText TBContent">
         <aspxform:XSignTrace ID="XSignTrace1" runat="server" BorderColor="#dcdcdc" BorderWidth="1" Width="650px" />
     </div>
 </div>
@@ -17,6 +17,37 @@
         $tableSign.find('td.StepNameCell').hide();
         $tableSign.find('td.NoColumn').hide();
         $tableSign.find('td.StepNameColumn').hide();
-        $tableSign.addClass('w-100');
+        /*$tableSign.addClass('w-100');*/
+
+        if ($tableSign.find('.DataRow').length === 0) {
+            $('#divSignHistory').hide();
+            return;
+        }
+
+        var $trHistory = $('table.SignTraceDefault tr.DataRow');
+         
+        $trHistory.remove();
+
+        ignoreSysAction = ['作廢申請', '復原', '修復'];
+        $trHistory.sort(function (a, b) {
+
+            var x = $(a).find('td.DateCell').html();
+            var y = $(b).find('td.DateCell').html();
+
+            if ($(a).find('td.DateCell').html() == '&nbsp;') return 1;
+
+            if ($(b).find('td.DateCell').html() == '&nbsp;') return -1;
+
+            if ($(a).find('td.DateCell').html() == $(b).find('td.DateCell').html()) return 0;
+
+            return $(a).find('td.DateCell').html() > $(b).find('td.DateCell').html() ? 1 : -1;
+        }).each(function (index, dom) {
+            $('table.SignTraceDefault tbody').append(dom);
+
+            var $dom = $(dom)
+            if ($dom.hasClass('Running') === true) $dom.addClass('table-warning');
+
+            if (ignoreSysAction.indexOf($dom.find('.ActionCell').text()) >= 0) $dom.hide();      
+        })
     });
 </script>
