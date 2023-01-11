@@ -3,7 +3,9 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
+using System.Web.Security;
 using System.Xml;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
@@ -340,5 +342,16 @@ public class BPMService
                 break;
         }
         YZAuthHelper.SetLangPersistent(lcid);
+    }
+    /// <summary>
+    /// 公開指定表單給特定對象
+    /// </summary>
+    /// <param name="conn"></param>
+    /// <param name="taskId"></param>
+    /// <param name="account"></param>
+    /// <returns></returns>
+    public User TaskPublic(BPMConnection conn, int taskId, string account)
+    {
+        return BPMTask.Public(conn, taskId, account);
     }
 }
