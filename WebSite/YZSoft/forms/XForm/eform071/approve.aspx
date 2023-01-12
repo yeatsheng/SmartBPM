@@ -55,8 +55,8 @@
         lblSbuDate7.XDataBind = lblDate7.GetBPMBindingString(masterTable);
 
         //一般人內容欄位
-        lblJobTopic.XDataBind = lblJobTopic.GetBPMBindingString(d1Table);
-        lblJobScript.XDataBind = lblJobScript.GetBPMBindingString(d1Table);
+        uctJobTopic.XDataBind = uctJobTopic.GetBPMBindingString(d1Table);
+        uctJobScript.XDataBind = uctJobScript.GetBPMBindingString(d1Table);
         lblSun.XDataBind = lblSun.GetBPMBindingString(d1Table);
         lblMon.XDataBind = lblMon.GetBPMBindingString(d1Table);
         lblTues.XDataBind = lblTues.GetBPMBindingString(d1Table);
@@ -165,10 +165,10 @@
                                         <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
                                     </td>
                                     <td class="align-middle">
-                                        <aspxform:XLabel ID="lblJobTopic" runat="server"></aspxform:XLabel>                                       
+                                         <uc3:ucHtmlText ID="uctJobTopic" runat="server" />
                                     </td>
                                     <td class="align-middle">
-                                        <aspxform:XLabel ID="lblJobScript" runat="server"></aspxform:XLabel>    
+                                         <uc3:ucHtmlText ID="uctJobScript" runat="server" />
                                     </td>
                                     <td class="align-middle">
                                         <aspxform:XLabel ID="lblSun" runat="server"></aspxform:XLabel>                                           
