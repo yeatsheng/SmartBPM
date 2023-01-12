@@ -254,7 +254,7 @@ TOPCO = {
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
-         
+
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
@@ -403,6 +403,21 @@ agent.on({
             targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
         }, 10);
 
+        //將附加表單開放給簽核人員檢視
+        if (TOPCO.getUrlParams().pid != undefined
+            && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
+            && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
+            var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
+            var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
+            if (!isNaN(taskId)) {
+                var postData = {
+                    TaskIDs: []
+                };
+                postData.TaskIDs.push(taskId);
+                TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
+            }
+        }
+
         function handlerPermission() {
             var postData = {
                 CoCode: YZSoft.LoginUser.CoCode,
@@ -465,7 +480,7 @@ agent.on({
             StepID: parseInt(urlParams.pid),
             HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
         };
-        
+
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
