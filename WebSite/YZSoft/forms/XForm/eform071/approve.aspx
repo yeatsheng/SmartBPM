@@ -132,7 +132,7 @@
                         <table class="table" id="tableD1" runat="server" xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM071_D1" dynamicarea="2,1">
                             <thead>
                                 <tr class="bg-gray">
-                                    <th scope="col" colspan="12">
+                                    <th scope="col" colspan="11">
                                         <aspxform:XLabel ID="lblYear" runat="server"></aspxform:XLabel>
                                         <%=PageLangs.Get("eform071_Year", "年")%> <%=PageLangs.Get("eform071_The", "第")%>
                                 <aspxform:XLabel ID="lblWeekNumber" runat="server"></aspxform:XLabel>
@@ -195,7 +195,7 @@
                             </tbody>
                             <tfoot>
                                 <tr class="table-warning">
-                                    <td colspan="4"><%=PageLangs.Get("eform071_TotalHours", "合計時數")%></td>
+                                    <td colspan="3"><%=PageLangs.Get("eform071_TotalHours", "合計時數")%></td>
                                     <td>
                                         <aspxform:XLabel ID="lblSumSun" runat="server"></aspxform:XLabel>
                                     </td>
@@ -369,7 +369,7 @@
         <uc3:loading ID="ucLoading" runat="server" />
         <script type="text/javascript">
             TOPCO.FnsReady.push(function () {
-
+                $('#tableD1 span').removeClass('ml-1');
             });
         </script>
     </form>
