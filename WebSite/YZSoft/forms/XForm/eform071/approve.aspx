@@ -143,10 +143,9 @@
                                         )</th>                                   
                                 </tr>
                                 <tr class="bg-gray">
-                                    <th scope="col" style="width:3%;"></th>
-                                    <th scope="col"><%=PageLangs.Get("eform071_GridLineNo", "項次")%></th>
-                                    <th scope="col"><%=PageLangs.Get("eform071_Topic", "主題")%></th>
-                                    <th scope="col"><%=PageLangs.Get("eform071_Script", "內容說明")%></th>
+                                    <th class="text-start" scope="col" style="width:5%;"><%=PageLangs.Get("eform071_GridLineNo", "項次")%></th>
+                                    <th class="text-start" scope="col" style="width:20%;"><%=PageLangs.Get("eform071_Topic", "主題")%></th>
+                                    <th class="text-start" scope="col" style="width:30%;"><%=PageLangs.Get("eform071_Script", "內容說明")%></th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate1" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sun", "日")%>)</th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate2" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Mon", "一")%>)</th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate3" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Tues", "二")%>)</th>
@@ -159,15 +158,13 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="text-start align-middle">
-                                    </td>
-                                    <td class="align-middle">
+                                    <td class="align-middle text-start">
                                         <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
                                     </td>
-                                    <td class="align-middle">
+                                    <td class="align-middle text-start">
                                          <uc3:ucHtmlText ID="uctJobTopic" runat="server" />
                                     </td>
-                                    <td class="align-middle">
+                                    <td class="align-middle text-start">
                                          <uc3:ucHtmlText ID="uctJobScript" runat="server" />
                                     </td>
                                     <td class="align-middle">
@@ -334,7 +331,7 @@
                             </div>
                         </div>
                         <div class="row TBborder">
-                            <div class="col-12 Title">
+                            <div class="col-12 ContentB">
                                 <uc3:ucHtmlText ID="uctImportant" runat="server" />
                             </div>
                         </div>
@@ -348,10 +345,10 @@
                         </div>
                     </div>
                     <div class="row TBborder">
-                        <div class="col-6 Title Border-right">
+                        <div class="col-6 ContentB Border-right">
                             <uc3:ucHtmlText ID="uctReviewJob" runat="server" />
                         </div>
-                        <div class="col-6 Title">
+                        <div class="col-6 ContentB">
                             <uc3:ucHtmlText ID="uctNextWeekJob" runat="server" />
                         </div>
                     </div>
@@ -370,6 +367,11 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
+        <script type="text/javascript">
+            TOPCO.FnsReady.push(function () {
+
+            });
+        </script>
     </form>
 </body>
 </html>
