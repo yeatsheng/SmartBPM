@@ -255,10 +255,10 @@
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate1" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sun", "日")%>)
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate1_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate1_A_Desc" runat="server" />
                             </div>
                         </div>
@@ -266,10 +266,10 @@
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate2" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Mon", "一")%>)
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate2_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate2_A_Desc" runat="server" />
                             </div>
                         </div>
@@ -277,10 +277,10 @@
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate3" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Tues", "二")%>)
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate3_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate3_A_Desc" runat="server" />
                             </div>
                         </div>
@@ -288,10 +288,10 @@
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate4" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Wed", "三")%>)
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate4_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate4_A_Desc" runat="server" />
                             </div>
                         </div>
@@ -299,10 +299,10 @@
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate5" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Thur", "四")%>)
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate5_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate5_A_Desc" runat="server" />
                             </div>
                         </div>
@@ -310,10 +310,10 @@
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate6" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Fri", "五")%>)
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate6_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate6_A_Desc" runat="server" />
                             </div>
                         </div>
@@ -321,10 +321,10 @@
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate7" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sat", "六")%>)
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate7_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
+                            <div class="col-5 ContentB">
                                 <uc3:ucHtmlText ID="uctDate7_A_Desc" runat="server" />
                             </div>
                         </div>
