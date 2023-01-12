@@ -10,6 +10,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -18,10 +19,20 @@
         var srv = new FRM006Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform006_FormName", "內部通知單");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
-        lblDescContent.XDataBind = lblDescContent.GetBPMBindingString(masterTable);
+        uctDescContent.XDataBind = uctDescContent.GetBPMBindingString(masterTable);
         if (GetBPstation() == "B")
         {
             uceFormApply.HasUnderstand = true;
+        }
+
+         //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
         }
     }
 </script>
@@ -50,7 +61,6 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm006_Topic", "主旨")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -59,11 +69,10 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm006_DescContent", "意見")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblDescContent" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctDescContent" runat="server" />
                         </div>
                     </div>
                     <div class="mt-4">
@@ -80,9 +89,23 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
+        <script type="text/javascript">
+            TOPCO.FnBeforeDraft = function (data) {
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnBeforeSubmit = function (data) {
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnsReady.push(function () {
+               
+            });
+        </script>
     </form>
 </body>
 </html>
