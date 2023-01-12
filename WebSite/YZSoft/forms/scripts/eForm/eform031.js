@@ -165,13 +165,28 @@ function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
     grid.insertBlockAbove(0, 1);//在第一行前面添加一行
     $("div[id=lblExpfinishDate]").eq(0).find('span').text($('#dtpExpfinishDate input').val());
-    $("div[id=lblXDateTime]").eq(0).find('span').text(today);
+    $("div[id=lblExpfinishHour]").eq(0).find('span').text($('#txtExpfinishHour input').val());
+    $("div[id=lblActfinishDate]").eq(0).find('span').text($('#dtpActfinishDate input').val());
+    $("div[id=lblDeliveryDate]").eq(0).find('span').text($('#dtpDeliveryDate input').val());
+    $("div[id=lblUpdateList]").eq(0).find('span').text($('#txtUpdateList textarea').val());
     $("div[id=lblExpfinishDate]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblExpfinishHour]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblActfinishDate]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblDeliveryDate]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblXDateTime]").eq(0).find('span').text(today);
     for (var i = 1; i < grid.Blocks.length; i++) {
         $("div[id=lblExpfinishDate]").eq(i).find('span').removeClass('text-primary');
+        $("div[id=lblExpfinishHour]").eq(i).find('span').removeClass('text-primary');
+        $("div[id=lblActfinishDate]").eq(i).find('span').removeClass('text-primary');
+        $("div[id=lblDeliveryDate]").eq(i).find('span').removeClass('text-primary');
+        $("div[id=lblUpdateList]").eq(i).find('span').removeClass('text-primary');
     }
     $('#dtpExpfinishDate input').val('');
-
+    $('#txtExpfinishHour input').val('');
+    $('#dtpActfinishDate input').val('');
+    $('#dtpDeliveryDate input').val('');
+    $('#txtUpdateList textarea').val('');
 }
 
 //格式化日期字串為yyyy-MM-dd
