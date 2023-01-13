@@ -246,6 +246,7 @@ function DelRow(obj) {
 }
 
 function sum(type) {
+    if (isNaN(type)) return;
     var sum = numeral(parseFloat(type));
     for (var i = 1; i < type.length; i++) {
         sum = sum.add(type[i]);
