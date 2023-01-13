@@ -390,7 +390,7 @@
     </form>
     <script type="text/javascript">
         TOPCO.FnsReady.push(function () {
-            if ($('#hidIsTemp').val() === 'N' && $('#hidIsSbu').val() === '0') {
+            if ($('#hidIsTemp').val() === 'N' && $('#hidIsSbu').val() === 'False') {
                 GetPlan();
             }
             if ($('#hidIsBatchHandler input').val() == 'true') {
