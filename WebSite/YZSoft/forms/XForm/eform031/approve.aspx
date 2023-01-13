@@ -364,7 +364,26 @@
                             </div>
                         </div>
                     </div>
-
+                    <div id="divEStationAfter" class="d-none" runat="server">
+                        <div class="col-2 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_AcceptanceContent", "■  驗收內容")%></span></div>
+                        <div class="row TBborder mt-4">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm031_CheckList", "驗收意見")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblCheckList" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm031_CheckDate", "驗收日期")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblCheckDate" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                    </div>
 
 
 
