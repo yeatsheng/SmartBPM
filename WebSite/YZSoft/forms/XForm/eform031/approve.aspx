@@ -200,140 +200,170 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                             <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
+                    <div id="divCStationAfter" class="d-none" runat="server">
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
+                            </div>
+                            <div class="col-10">
+                                <aspxform:XLabel ID="lblForward" runat="server"></aspxform:XLabel>
+                            </div>
                         </div>
-                        <div class="col-10">
-                            <aspxform:XLabel ID="lblForward" runat="server"></aspxform:XLabel>                                            
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm031_ReceiveEmp", "接案人")%>
+                            </div>
+                            <div class="col-10">
+                                <aspxform:XLabel ID="lblReceiveEmp" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                    </div>                    
+                    <div id="divDStation" class="d-none" runat="server">
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm031_DisposeList", "處理與影響說明")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtDisposeList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="col-2 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_ProjectUpdate", "■  專案進度與更新歷程")%></span></div>
+                        <div class="row TBborder mt-4">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm031_AcceptDate", "接單日期")%>
+                            </div>
+                            <div class="col-2 ContentB">
+                                <aspxform:XLabel ID="lblAcceptDate" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
+                            </div>
+                            <div class="col-2 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpExpfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            </div>
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
+                            </div>
+                            <div class="col-2 ContentB">
+                                <aspxform:XTextBox ID="txtExpfinishHour" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox><%=PageLangs.Get("EForm031_Hour", "小時")%>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
+                            </div>
+                            <div class="col-2 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpActfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            </div>
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
+                            </div>
+                            <div class="col-6 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtUpdateList" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-12 mt-2 mb-2">
+                                <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_SaveFile", "存檔")%></button></div>
+                        </div>
+                        <table class="table table-bordered" id="tableD1" runat="server" dynamicarea="2,0">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th class="d-none" style="width: 100px;" id="thGno" runat="server"></th>
+                                    <th class="Title bg-gray TBborder">
+                                        <%=PageLangs.Get("EForm031_UpdateHistory", "更新歷程")%>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="d-none" style="width: 100px;">
+                                        <div class="Title RowStyle">
+                                            <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div>
+                                    </td>
+                                    <td class="pt-0 pl-0 pb-0 pr-0">
+                                        <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                                <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblExpfinishDate" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-2 Title bg-gray">
+                                                <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblExpfinishHour" runat="server"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                        <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                                <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblActfinishDate" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-2 Title bg-gray">
+                                                <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblDeliveryDate" runat="server"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                        <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                                <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
+                                            </div>
+                                            <div class="col-9 ContentB">
+                                                <aspxform:XLabel ID="lblUpdateList" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-1 mt-5">
+                                                <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                        <div class="row TBborder">
+                                            <div class="col-12 Title bg-gray">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div id="divDStationAfter" class="d-none" runat="server">
+                    </div>
+                    <div id="divEStation" class="d-none" runat="server">
+                        <div class="col-2 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_AcceptanceContent", "■  驗收內容")%></span></div>
+                        <div class="row TBborder mt-4">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm031_CheckList", "驗收意見")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtCheckList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm031_CheckDate", "驗收日期")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpCheckDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            </div>
                         </div>
                     </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                             <%=PageLangs.Get("EForm031_ReceiveEmp", "接案人")%>
-                        </div>
-                        <div class="col-10">
-                            <aspxform:XLabel ID="lblReceiveEmp" runat="server"></aspxform:XLabel>                                            
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm031_DisposeList", "處理與影響說明")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtDisposeList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="col-2 mt-2"><span><%=PageLangs.Get("EForm031_DisposeList", "■專案進度與更新歷程")%></span></div>
-                    <div class="row TBborder mt-2">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_AcceptDate", "接單日期")%>
-                        </div>
-                        <div class="col-2 ContentB">
-                             <aspxform:XLabel ID="lblAcceptDate" runat="server"></aspxform:XLabel>          
-                        </div>
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
-                        </div>
-                        <div class="col-2 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpExpfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                        </div>
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
-                        </div>
-                        <div class="col-2 ContentB">
-                            <aspxform:XTextBox ID="txtExpfinishHour" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox><%=PageLangs.Get("EForm031_Hour", "小時")%>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
-                        </div>
-                        <div class="col-2 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpActfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />         
-                        </div>
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
-                        </div>
-                        <div class="col-6 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtUpdateList" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder"><div class="col-12 mt-2 mb-2"><button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_SaveFile", "存檔")%></button></div></div>
-                    <table class="table table-bordered" id="tableD1" runat="server"  DynamicArea="2,0">
-                        <thead class="table-secondary">
-                            <tr>
-                                <th class="d-none" style="width:100px;" id="thGno" runat="server">
-                                </th>
-                                <th class="Title bg-gray TBborder">
-                                    <%=PageLangs.Get("EForm031_UpdateHistory", "更新歷程")%>
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="d-none" style="width:100px;"><div class="Title RowStyle"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div></td>
-                                <td class="pt-0 pl-0 pb-0 pr-0">
-                                    <div class="row TBborder">
-                                        <div class="col-2 Title bg-gray">
-                                            <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
-                                        </div>
-                                        <div class="col-4 ContentB">
-                                            <aspxform:XLabel ID="lblExpfinishDate" runat="server"></aspxform:XLabel>       
-                                        </div>
-                                        <div class="col-2 Title bg-gray">
-                                            <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
-                                        </div>
-                                        <div class="col-4 ContentB">
-                                            <aspxform:XLabel ID="lblExpfinishHour" runat="server"></aspxform:XLabel>       
-                                        </div>
-                                    </div>
-                                    <div class="row TBborder">
-                                        <div class="col-2 Title bg-gray">
-                                            <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
-                                        </div>
-                                        <div class="col-4 ContentB">
-                                            <aspxform:XLabel ID="lblActfinishDate" runat="server"></aspxform:XLabel> 
-                                        </div>
-                                        <div class="col-2 Title bg-gray">
-                                            <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
-                                        </div>
-                                        <div class="col-4 ContentB">
-                                           <aspxform:XLabel ID="lblDeliveryDate" runat="server"></aspxform:XLabel> 
-                                        </div>
-                                    </div>
-                                    <div class="row TBborder">
-                                        <div class="col-2 Title bg-gray">
-                                            <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
-                                        </div>
-                                        <div class="col-9 ContentB">
-                                            <aspxform:XLabel ID="lblUpdateList" runat="server"></aspxform:XLabel>
-                                        </div>    
-                                        <div class="col-1 mt-5">
-                                            <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
-                                        </div>
-                                    </div>
-                                    <div class="row TBborder">
-                                        <div class="col-12 Title bg-gray">
-                                        </div>                                     
-                                    </div>       
-                                </td>
-                            </tr>                           
-                         </tbody>
-                         <tfoot>
-                        </tfoot>
-                    </table>
-
 
 
 
