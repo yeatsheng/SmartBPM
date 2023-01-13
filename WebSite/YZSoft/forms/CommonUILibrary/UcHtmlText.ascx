@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UcHtmlText.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UcHtmlText" %>
-<span id="<%= TargetId %>" class="text-start ml-1 mt-1"></span>
+<span id="<%= TargetId %>" class="text-start ml-1 mt-1 text-break"></span>
 <script type="text/javascript">
     TOPCO.FnsReady.push(function () {
         var tableName = '<%= TableName %>';

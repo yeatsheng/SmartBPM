@@ -26,9 +26,14 @@
         var $a = $(dom).find('a');
 
         if (val.indexOf('/EFNET/') === 0) val = '<%= EasyFlowURL  %>' + val + '&UserId=<%= LoginUser.UserID %>&Key=<%= EasyFlowId %>';
-       
+
+        var text = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormName'];
+        if (text.indexOf(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm']) < 0) {
+            text += ('(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm'] + ')');
+        }
+
         $a.attr('href', val);
-        $a.html(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormName']);
+        $a.html(text);
         return false;
     }
 </script>
