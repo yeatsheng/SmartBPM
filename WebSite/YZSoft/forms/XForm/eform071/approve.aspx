@@ -143,9 +143,9 @@
                                         )</th>                                   
                                 </tr>
                                 <tr class="bg-gray">
-                                    <th class="text-start" scope="col" style="width:5%;"><%=PageLangs.Get("eform071_GridLineNo", "項次")%></th>
-                                    <th class="text-start" scope="col" style="width:20%;"><%=PageLangs.Get("eform071_Topic", "主題")%></th>
-                                    <th class="text-start" scope="col" style="width:30%;"><%=PageLangs.Get("eform071_Script", "內容說明")%></th>
+                                    <th scope="col" style="width:5%;"><%=PageLangs.Get("eform071_GridLineNo", "項次")%></th>
+                                    <th class="text-start" scope="col" style="width:22%;"><%=PageLangs.Get("eform071_Topic", "主題")%></th>
+                                    <th class="text-start" scope="col" style="width:32%;"><%=PageLangs.Get("eform071_Script", "內容說明")%></th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate1" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sun", "日")%>)</th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate2" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Mon", "一")%>)</th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate3" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Tues", "二")%>)</th>
@@ -195,7 +195,7 @@
                             </tbody>
                             <tfoot>
                                 <tr class="table-warning">
-                                    <td colspan="3"><%=PageLangs.Get("eform071_TotalHours", "合計時數")%></td>
+                                    <td colspan="3" class="align-middle"><%=PageLangs.Get("eform071_TotalHours", "合計時數")%></td>
                                     <td>
                                         <aspxform:XLabel ID="lblSumSun" runat="server"></aspxform:XLabel>
                                     </td>
