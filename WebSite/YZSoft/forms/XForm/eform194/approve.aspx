@@ -37,13 +37,13 @@
         lblToAddress.XDataBind = lblToAddress.GetBPMBindingString(d1Table);
         lblRemark.XDataBind = lblRemark.GetBPMBindingString(d1Table);
         lblMailNumber.XDataBind = lblMailNumber.GetBPMBindingString(d1Table);
-        dtpSendDate.XDataBind = dtpSendDate.GetBPMBindingString(d1Table);
+        //dtpSendDate.XDataBind = dtpSendDate.GetBPMBindingString(d1Table);
+        hidSendDate.XDataBind = hidSendDate.GetBPMBindingString(d1Table);
+        //lblSendDate.XDataBind = lblSendDate.GetBPMBindingString(d1Table);
         lblMailMoney.XDataBind = lblMailMoney.GetBPMBindingString(d1Table);
 
-        
-
         #endregion
-
+        lblSendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidSendDate.XDataBind);
 
 
     }
@@ -62,7 +62,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform194.js?20221221002"></script>
+    <script src="../../scripts/eForm/eform194.js?20221221003"></script>
 </head>
 <body>
     <form runat="server">
@@ -108,8 +108,8 @@
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_ToName","收件人") %></th>
                                 <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform194_ToAddress","收件地址") %></th>
                                 <th class="tg-0pky table-danger"><%= PageLangs.Get("eform194_Remark","備註") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_MailNumber","郵件號碼") %></th>
-                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform194_SendDate","寄件日期") %></th>
+                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform194_MailNumber","郵件號碼") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_SendDate","寄件日期") %></th>
                                 <th class="tg-0pky table-danger"><%= PageLangs.Get("eform194_MailMoney","金額") %></th>
                             </tr>
 
@@ -118,25 +118,27 @@
                             <tr>
                                 <td>
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                <td class="tg-0pky table-light">
+                                <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XLabel ID="lblToName" runat="server" Text="Label"></aspxform:XLabel>
                                 </td>
-                                <td class="tg-0pky table-light">
-                                    <aspxform:XLabel ID="lblToAddress" runat="server" Text="Label"></aspxform:XLabel>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XLabel ID="lblToAddress" runat="server" Text="Label" ></aspxform:XLabel>
                                 </td>
-                                <td class="tg-0pky table-light">
-                                    <aspxform:XLabel ID="lblRemark" runat="server" Text="Label"></aspxform:XLabel>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XLabel ID="lblRemark" runat="server" Text="Label" ></aspxform:XLabel>
                                 </td>
-                                <td class="tg-0pky table-light">
-                                    <aspxform:XLabel ID="lblMailNumber" runat="server" Text="Label"></aspxform:XLabel>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XLabel ID="lblMailNumber" runat="server" Text="Label" ></aspxform:XLabel>
                                 </td>
-                                <td class="tg-0pky table-light">
-                                    <aspxform:XDateTimePicker ID="dtpSendDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  Enabled="false"/>                                    
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <%--<aspxform:XDateTimePicker ID="dtpSendDate" runat="server" Enabled="false"/>--%>   
+                                    <%--<aspxform:XLabel ID="lblSendDate" runat="server" Text="Label"></aspxform:XLabel>--%>
+                                    <aspxform:XLabel ID="lblSendDate" runat="server"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="hidSendDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
-                                <td class="tg-0pky table-light">
+                                <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XLabel ID="lblMailMoney" runat="server" Text="Label"></aspxform:XLabel>
                                 </td>
-
                             </tr>
 
                         </tbody>

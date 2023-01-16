@@ -135,7 +135,7 @@
                                 <aspxform:XDateTimePicker ID="dtpAcceptDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
-                    </div>
+                    
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm194_FromName", "費用分攤部門")%>：
@@ -172,7 +172,7 @@
                           
                         </div>
                     </div>
-
+</div>
                     <table class="table table-bordered" id="tableD1"  runat="server">
                         <thead class="table-secondary" >
                             <tr>

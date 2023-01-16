@@ -111,6 +111,18 @@ function MailTypeValueChange(val, e, target) {
     $(target).find('input').val($('#ddlMailTypeID select option:selected').text());
 
 }
+//格式化日期字串為yyyy-MM-dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
 
+    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+}
+
+function GetFormatDate(val, stre, el) {
+    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+    return false;
+}
 
 
