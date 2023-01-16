@@ -307,7 +307,7 @@ function GetPlan() {
 
 //判斷是否為數字
 function IsNaN(val, str, el) {
-    if (isNaN(val) == true) {
+    if (isNaN($(el).find('input').val())) {
         alert(validateMsg['IsNaNValue'] + '\n');
         $(el).find('input').val('');
     }
