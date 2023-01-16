@@ -96,6 +96,14 @@
         //共有欄位
         txtReviewJob.XDataBind = txtReviewJob.GetBPMBindingString(masterTable);
         txtNextWeekJob.XDataBind = txtNextWeekJob.GetBPMBindingString(masterTable);
+
+        txtSun.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtSun.XDataBind);
+        txtMon.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtMon.XDataBind);
+        txtTues.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtTues.XDataBind);
+        txtWed.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtWed.XDataBind);
+        txtThur.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtThur.XDataBind);
+        txtFri.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtFri.XDataBind);
+        txtSat.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtSat.XDataBind);
     }
 </script>
 <!DOCTYPE html>
@@ -405,6 +413,7 @@
             txtSumThurValue: '<%= PageLangs.Get("eform071_validate_txtSumThurValue","週四合計時數超過24小時") %>',
             txtSumFriValue: '<%= PageLangs.Get("eform071_validate_txtSumFriValue","週五合計時數超過24小時") %>',
             txtSumSatValue: '<%= PageLangs.Get("eform071_validate_txtSumSatValue","週六合計時數超過24小時") %>',
+            IsNaNValue: '<%= PageLangs.Get("eform071_validate_IsNaNError","時數需為數字！") %>',
         };      
     </script>
 </body>
