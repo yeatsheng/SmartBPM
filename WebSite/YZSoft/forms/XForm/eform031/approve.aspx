@@ -43,6 +43,8 @@
         atcReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
         atcReceiver.DataBind();
 
+        lblAcceptDate.Text = DateTime.Now.ToString("yyyy/MM/dd");
+
         tableD1.SetGridAttr(d1Table);
         lblExpfinishDate.XDataBind = lblExpfinishDate.GetBPMBindingString(d1Table);
         lblExpfinishHour.XDataBind = lblExpfinishHour.GetBPMBindingString(d1Table);
@@ -139,6 +141,7 @@
                                 <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
                             </div>
                             <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblForward" runat="server"></aspxform:XLabel>
                                 <div class="row">
                                     <div class="col-10">
                                         <aspxform:XDropDownList ID="ddlForward" DataValueField="" DataTextField="" runat="server" CssClass="w-100"></aspxform:XDropDownList>
@@ -155,6 +158,7 @@
                                 <%=PageLangs.Get("EForm031_ReceiveEmp", "接案人")%>
                             </div>
                             <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblReceiveEmp" runat="server"></aspxform:XLabel>
                                 <div class="row">
                                     <div class="col-8">
                                         <div class="row">
@@ -194,30 +198,12 @@
                                                     </tbody>
                                                 </table>
                                             </div>
-                                        </div>                                        
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div id="divCStationAfter" class="d-none" runat="server">
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
-                            </div>
-                            <div class="col-10">
-                                <aspxform:XLabel ID="lblForward" runat="server"></aspxform:XLabel>
-                            </div>
-                        </div>
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm031_ReceiveEmp", "接案人")%>
-                            </div>
-                            <div class="col-10">
-                                <aspxform:XLabel ID="lblReceiveEmp" runat="server"></aspxform:XLabel>
-                            </div>
-                        </div>
-                    </div>                    
+                    </div>                  
                     <div id="divDStation" class="d-none" runat="server">
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
@@ -342,8 +328,6 @@
                             </tfoot>
                         </table>
                     </div>
-                    <div id="divDStationAfter" class="d-none" runat="server">
-                    </div>
                     <div id="divEStation" class="d-none" runat="server">
                         <div class="col-2 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_AcceptanceContent", "■  驗收內容")%></span></div>
                         <div class="row TBborder mt-4">
@@ -353,25 +337,6 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtCheckList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                        </div>
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm031_CheckDate", "驗收日期")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpCheckDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            </div>
-                        </div>
-                    </div>
-                    <div id="divEStationAfter" class="d-none" runat="server">
-                        <div class="col-2 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_AcceptanceContent", "■  驗收內容")%></span></div>
-                        <div class="row TBborder mt-4">
-                            <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm031_CheckList", "驗收意見")%>
-                            </div>
-                            <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblCheckList" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
@@ -380,10 +345,12 @@
                                 <%=PageLangs.Get("EForm031_CheckDate", "驗收日期")%>
                             </div>
                             <div class="col-10 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpCheckDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <aspxform:XLabel ID="lblCheckDate" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
                     </div>
+                   
 
 
 
