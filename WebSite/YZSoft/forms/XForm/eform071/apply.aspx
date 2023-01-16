@@ -201,7 +201,7 @@
                                     </td>
                                     <td class="table-danger align-middle">
                                         <aspxform:XTextBox ID="txtTotal" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Total" 
-                                            Express="javascript('everysum',BPMFORMDBConnString:FRM071_D1.Sun,BPMFORMDBConnString:FRM071_D1.Mon,BPMFORMDBConnString:FRM071_D1.Tues,BPMFORMDBConnString:FRM071_D1.Wed,BPMFORMDBConnString:FRM071_D1.Thur,BPMFORMDBConnString:FRM071_D1.Fri,BPMFORMDBConnString:FRM071_D1.Sat)"></aspxform:XTextBox>
+                                            Express="javascript('everysum',BPMFORMDBConnString:FRM071_D1.Sun,BPMFORMDBConnString:FRM071_D1.Mon,BPMFORMDBConnString:FRM071_D1.Tues,BPMFORMDBConnString:FRM071_D1.Wed,BPMFORMDBConnString:FRM071_D1.Thur,BPMFORMDBConnString:FRM071_D1.Fri,BPMFORMDBConnString:FRM071_D1.Sat)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                 </tr>
                             </tbody>
@@ -212,28 +212,28 @@
                                 <tr class="table-warning">
                                     <td colspan="4"><%=PageLangs.Get("eform071_TotalHours", "合計時數")%></td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumSun" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sun)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumSun" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sun)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumMon" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Mon)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumMon" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Mon)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumTues" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Tues)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumTues" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Tues)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumWed" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Wed)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumWed" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Wed)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumThur" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Thur)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumThur" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Thur)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumFri" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Fri)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumFri" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Fri)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumSat" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sat)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumSat" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sat)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumTotal" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Total)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumTotal" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Total)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                 </tr>
                             </tfoot>
