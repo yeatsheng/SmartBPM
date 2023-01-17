@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -25,7 +26,8 @@
 
         #region BPM綁定主表資料欄位
         lblMailTypeText.XDataBind = lblMailTypeText.GetBPMBindingString(masterTable);
-        dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
+        //dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
+        hidAcceptDate.XDataBind = hidAcceptDate.GetBPMBindingString(masterTable);
         lblFromName.XDataBind = lblFromName.GetBPMBindingString(masterTable);
        #endregion
 
@@ -43,6 +45,7 @@
         lblMailMoney.XDataBind = lblMailMoney.GetBPMBindingString(d1Table);
 
         #endregion
+        lblAcceptDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAcceptDate.XDataBind);
         lblSendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidSendDate.XDataBind);
 
 
@@ -80,27 +83,27 @@
                                 <%=PageLangs.Get("EForm194_MailTypeID", "系統種類")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
-                                <%--<aspxform:XDropDownList ID="ddlMailTypeID" runat="server" DataTextField="TYPETEXT" DataValueField="TypeID" Enabled="false"></aspxform:XDropDownList>--%>
-                                 <aspxform:XLabel ID="lblMailTypeText" runat="server" HiddenInput="true"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblMailTypeText" runat="server" HiddenInput="true"></aspxform:XLabel>
                             </div>
 
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm194_AcceptDate", "登錄日期")%>：
                             </div>
                             <div class="col-4 ContentA AlignL">
-                                <aspxform:XDateTimePicker ID="dtpAcceptDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
+                                <aspxform:XLabel ID="lblAcceptDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidAcceptDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                        </div>
+
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm194_FromName", "費用分攤部門")%>：
+                            </div>
+                            <div class="col-4 ContentB">
+                                <aspxform:XLabel ID="lblFromName" runat="server" HiddenInput="true"></aspxform:XLabel>
                             </div>
                         </div>
                     </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm194_FromName", "費用分攤部門")%>：
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="lblFromName" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-                    </div>
-
                     <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
@@ -118,21 +121,14 @@
                             <tr>
                                 <td>
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                              
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblToName" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblToAddress" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRemark" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblMailNumber" runat="server" /></td>
+                                
+                                
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XLabel ID="lblToName" runat="server" Text="Label"></aspxform:XLabel>
-                                </td>
-                                <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XLabel ID="lblToAddress" runat="server" Text="Label" ></aspxform:XLabel>
-                                </td>
-                                <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XLabel ID="lblRemark" runat="server" Text="Label" ></aspxform:XLabel>
-                                </td>
-                                <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XLabel ID="lblMailNumber" runat="server" Text="Label" ></aspxform:XLabel>
-                                </td>
-                                <td class="tg-0pky table-light" style="background-color:white">
-                                    <%--<aspxform:XDateTimePicker ID="dtpSendDate" runat="server" Enabled="false"/>--%>   
-                                    <%--<aspxform:XLabel ID="lblSendDate" runat="server" Text="Label"></aspxform:XLabel>--%>
                                     <aspxform:XLabel ID="lblSendDate" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="hidSendDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
