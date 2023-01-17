@@ -20,12 +20,15 @@
         var d1Table = "FRM021_D1";
         var srv = new FRM021Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
+        lblNeedDateTitle.Text = PageLangs.Get("EForm021_NeedDate", "需用日期");
+        lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
 
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
         uctApproveType.EmpNo = LoginUser.UserID;
         if (!uctApproveType.HasApproveType())
         {
+            thGno.Visible = false;
             thContent.Visible = false;
             thDelete.Visible = false;
             hidIsShowApproveType.Value = "false";
@@ -45,6 +48,8 @@
         dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(d1Table);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
 
+        txtQty.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtQty.XDataBind);
+
         hidDocName.Express = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
         hidDocName.HiddenExpress = string.Format("javascript('DocNoValueChange',{0})", ddlDocNo.XDataBind);
         hidDocType.Express = string.Format("javascript('DocTypeValueChange',{0})", ddlDocNo.XDataBind);
@@ -54,16 +59,17 @@
         hidFormatName.Express = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
         hidFormatName.HiddenExpress = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
 
-        var doc = srv.GetDoc("Z");
+        var doc = srv.GetDoc(LoginUser.CoCode);
         ddlDocNo.Items.Add(new ListItem("",""));
         foreach(var item in doc)
         {
             ListItem listitem = new ListItem(item.DocName, item.DocNo);
             listitem.Attributes.Add("doctype", item.DocType);
             listitem.Attributes.Add("ispersonal", item.IsPersonal);
+            listitem.Attributes.Add("titlekey", item.TitleKey);
             ddlDocNo.Items.Add(listitem);
         }
-        var docclass = srv.GetDocClass("Z");
+        var docclass = srv.GetDocClass(LoginUser.CoCode);
         foreach (var item in docclass)
         {
             hidGroupForm.Text = item.GroupForm;
@@ -81,24 +87,48 @@
             if (item.IsShowDocClass.Equals("Y"))
             {
                 divDocClass.Visible = true;
-                var docclassoptons = item.DocClassOptions.Split(';');
-                foreach (var text in docclassoptons)
+                if (!string.IsNullOrEmpty(item.DocClassOptions))
                 {
-                    var textitem = text.Split('_');
-                    rblDocClass.Items.Add(new ListItem(textitem[1], textitem[0]));
+                    var docclassoptons = item.DocClassOptions.Split(';');
+                    foreach (var text in docclassoptons)
+                    {
+                        var textitem = text.Split('_');
+                        rblDocClass.Items.Add(new ListItem(textitem[1], textitem[0]));
+                    }
+                    lblReturnDateStar.Visible = true;
+                    lblReturnDateTitle.Visible = true;
+                    dtpReturnDate.Visible = true;
+                    #region RadioButton切換動態組成下拉選項的作法(先保留)
+                    //ddlDocNo.HiddenExpress = string.Format("javascript('showDoc',{0},'{1}')", rblDocClass.XDataBind,doc);
+                    #endregion
+                    lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
+                    lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
+                    dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
+                    txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
                 }
-                lblReturnDateStar.Visible = true;
-                lblReturnDateTitle.Visible = true;
-                dtpReturnDate.Visible = true;
-                #region RadioButton切換動態組成下拉選項的作法(先保留)
-                //ddlDocNo.HiddenExpress = string.Format("javascript('showDoc',{0},'{1}')", rblDocClass.XDataBind,doc);
-                #endregion
-                lblReturnDateStar.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
-                lblReturnDateTitle.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
-                dtpReturnDate.HiddenExpress = string.Format("javascript('showReturnDate',{0},{1})", rblDocClass.XDataBind, ddlDocNo.XDataBind);
-                txtQty.DisableExpress = string.Format("javascript('showQty',{0})", rblDocClass.XDataBind);
+            }
+
+            if (item.IsMultiSelect.Equals("Y"))
+            {
+                tfootadd.Visible = true;
             }
         }
+        foreach (ListItem listItem in rblDocClass.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlFormatType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform021_FormatType_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlDocNo.Items)
+        {
+            if (!string.IsNullOrEmpty(listItem.Attributes["titlekey"]))
+                listItem.Text = PageLangs.Get(listItem.Attributes["titlekey"], listItem.Text);
+        }
+        hidGroupForm.XDataBind = hidGroupForm.GetBPMBindingString(masterTable);
+        hidIsShowDocClass.XDataBind = hidIsShowDocClass.GetBPMBindingString(masterTable);
+        hidDocClassOptions.XDataBind = hidDocClassOptions.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -116,6 +146,11 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/eForm/eform021.js"></script>
+    <style>
+        .RowStyle{
+            margin-top:160px;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
@@ -127,11 +162,15 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
+                        <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidIsShowDocClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidDocClassOptions" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
                      <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
-                                <th class="d-none">#</th>
+                                <th class="TBborder" style="width:100px;" id="thGno" runat="server">
+                                </th>
                                 <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
@@ -149,18 +188,16 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                <td class="TBborder bg-yellow" style="width:100px;"><div class="Title RowStyle"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div></td>
                                 <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
+                                            <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_IsShowDocClass", "文件類型")%>
                                         </div>
                                         <div class="col-10 ContentB">
                                             <aspxform:XRadioButtonList ID="rblDocClass" runat="server" RepeatDirection="Horizontal">
                                             </aspxform:XRadioButtonList>
-                                            <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            <aspxform:XTextBox ID="hidIsShowDocClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            <aspxform:XTextBox ID="hidDocClassOptions" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -194,14 +231,14 @@
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
                                             <span class="font-red">*</span>
-                                            <%=PageLangs.Get("EForm021_NeedDate", "需用日期")%>
+                                            <aspxform:XLabel ID="lblNeedDateTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpNeedDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                         </div>
                                         <div class="col-2 Title">
                                             <aspxform:XLabel ID="lblReturnDateStar" CssClass="font-red" runat="server" Text="*" Visible="false"></aspxform:XLabel>
-                                            <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Text="預計歸還日期" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XDateTimePicker ID="dtpReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
@@ -218,18 +255,18 @@
                                     </div>                                    
                                 </td>
                                 <td class="TBborder" style="width:100px;">
-                                    <div class="Title" style="margin-top:120px;">
+                                    <div class="Title RowStyle">
                                         <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm021_DelApply", "刪除")%></button>
                                     </div>
                                 </td>
                             </tr>                           
                          </tbody>
                          <tfoot>
-                             <tr><td colspan="3"><button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm021_AddApply", "新增申請")%></button></td></tr>
+                             <tr id="tfootadd" runat="server" visible="false"><td colspan="3"><button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm021_AddApply", "新增申請")%></button></td></tr>
                         </tfoot>
                     </table>
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
@@ -243,6 +280,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -255,18 +293,45 @@
             return applyDoTransaction(data);
 		}
 		
-		TOPCO.FnsReady.push(function () {
-            showdelBtn();
+        TOPCO.FnsReady.push(function () {
+            //無專案簽核時的設定
+            $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
+            $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
+            var rows = agent.FormTablesByName['FRM021_D1'].Rows;
+            if (rows.length > 1) {
+                $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
+                /*$('#tableD1 tr:eq(1) div button').addClass('d-none');*/
+                $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+            }
+            //有專案簽核時的設定
+            if ($('#hidIsShowApproveType').val() == '') {
+                $('#thDelete').addClass('d-none');
+                $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
+                $('#thGno').addClass('d-none');
+                $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
+                if (rows.length > 1) {
+                    $('#thDelete').removeClass('d-none');
+                    $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
+                    /*$('#tableD1 tr:eq(2) div button').addClass('d-none');*/
+                    $('#thGno').removeClass('d-none');
+                    $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+                }
+            }
             TOPCO.lockRejectForm();
         });
 
             validateMsg = {
                 uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別！") %>',
                 uctProjValue: '<%= PageLangs.Get("eform021_validate_uctProj","請選擇專案案號！") %>',
+                rblDocClassValue: '<%= PageLangs.Get("eform021_validate_rblDocClass","文件類型為必填！") %>',
                 ddlDocNoValue: '<%= PageLangs.Get("eform021_validate_ddlDocNo","申請種類為必填！") %>',
                 txtQtyValue: '<%= PageLangs.Get("eform021_validate_txtQty","份數為必填！") %>',
-                txtQtyIsNaNValue: '<%= PageLangs.Get("eform021_validate_txtQty","份數需為數字！") %>',
-                dtpNeedDateValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDate","需用日期需大於等於系統日！") %>',
+                txtQtyErrorValue: '<%= PageLangs.Get("eform021_validate_txtQtyError0","請輸入大於0的數字！") %>',
+                txtQtyIsNaNValue: '<%= PageLangs.Get("eform021_validate_txtQtyError","份數需為數字！") %>',
+                dtpNeedDateValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDate","需用日期為必填！") %>',
+                dtpNeedDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpNeedDateError","需用日期需大於等於系統日！") %>',
+                dtpReturnDateValue: '<%= PageLangs.Get("eform021_validate_dtpReturnDate","預計歸還日期為必填！") %>',
+                dtpReturnDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpReturnDateError","預計歸還日期需大於等於系統日！") %>',
                 txtRemarkValue: '<%= PageLangs.Get("eform021_validate_txtRemark","用途說明為必填！") %>',
                 DocTypeValue: '<%= PageLangs.Get("eform021_validate_DocType","因為核准主管層級有所不同，申請類型選擇「法人身份」時，請勿再選擇其他種類的申請類型！") %>',
             };

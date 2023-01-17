@@ -28,8 +28,19 @@ TOPCO = {
         return false;
     },//觸發BPM工具列按鈕
     gotoInBox: function (type) {
+
+        if (window.parent.location.href === window.parent.parent.location.href) {
+            window.parent.location.href = '/BPM/yzsoft/forms/CloseWindow.html';
+            return;
+        }
         type = type === undefined ? 'INBOX' : type;
         var extentParams = '?Type=' + type;
+
+        if (decodeURIComponent(document.cookie).indexOf(('&Type=' + type + '&')) > 0 && localStorage.getItem('CLEAR_INBOX_RECORD') == null) {
+            extentParams = '';
+        }
+
+        localStorage.removeItem('CLEAR_INBOX_RECORD');
         window.parent.location.href = TOPCO.INBOX_URL + extentParams;
     },//回到收件匣
     showLoading: function (isShow) {
@@ -243,7 +254,7 @@ TOPCO = {
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
-         
+
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
@@ -372,6 +383,41 @@ agent.on({
 
         if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
 
+        if (/(iPhone|iPad)/i.test(navigator.userAgent)) {
+            console.log('is iphone');
+        }
+
+        intervalId = window.setInterval(function () {
+            var parentBody = window.parent.document.getElementsByTagName('body')[0];
+            if (parentBody.className === '') {
+                window.clearInterval(intervalId);
+                return;
+            }
+
+            console.log('remove all class');
+
+            var targetDiv = window.parent.document.getElementsByClassName('yz-border-t')[0];
+            var body = document.getElementsByTagName('body')[0];
+            parentBody.className = '';
+            body.className = '';
+            targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
+        }, 10);
+
+        //將附加表單開放給簽核人員檢視
+        if (TOPCO.getUrlParams().pid != undefined
+            && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
+            && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
+            var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
+            var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
+            if (!isNaN(taskId)) {
+                var postData = {
+                    TaskIDs: []
+                };
+                postData.TaskIDs.push(taskId);
+                TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
+            }
+        }
+
         function handlerPermission() {
             var postData = {
                 CoCode: YZSoft.LoginUser.CoCode,
@@ -410,7 +456,7 @@ agent.on({
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
-        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data);
+        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
         TOPCO.showLoading(false);
         return result;
     },
@@ -428,8 +474,10 @@ agent.on({
     afterSubmit: function (proc, info) {
         if (info.success != true) TOPCO.showLoading(false);
 
+        var urlParams = TOPCO.getUrlParams();
         var postData = {
             TaskID: info.TaskID,
+            StepID: parseInt(urlParams.pid),
             HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
         };
 
@@ -449,12 +497,3 @@ $(document).keydown(function (e) {
     if (key === 13) return false;
 
 });
-
-$(window).resize(function () {
-    var win = $(this).width();
-    if (win < 768) { //宽度小于1493时，按1493和窗口实际宽度计算等比
-        $("body").css("zoom", win / 768);
-    } else {
-        $("body").css("zoom", "normal");
-    }
-}).trigger('resize');

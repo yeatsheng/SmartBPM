@@ -7,5 +7,6 @@
     </div>
     <div class="col-10 ContentB BrText">
         <aspxform:XAttachments ID="attAttachFiles" runat="server" Width="100%"></aspxform:XAttachments>
+        <p class="TableText font-red"><%= UnderHint %></p>
     </div>
 </div>

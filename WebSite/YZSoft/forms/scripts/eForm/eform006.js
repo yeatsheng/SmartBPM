@@ -1,17 +1,4 @@
-﻿$(document).ready(function () {
-
-    TOPCO.FnBeforeDraft = function (data) {
-        return applyDoTransaction(data);
-    }
-
-    TOPCO.FnBeforeSubmit = function (data) {
-        return applyDoTransaction(data);
-    }
-});
-TOPCO.FnsReady.push(function () {
-    TOPCO.lockRejectForm();
-});
-function applyDoTransaction(data) {
+﻿function applyDoTransaction(data) {
 
     TOPCO.tempData = data;
 
@@ -49,18 +36,29 @@ function validation(data) {
     var msg = '';
     var frm006 = data['FormData']['FRM006'];
     var cosign = data['FormData']['APP_EFORM_COSIGN'];
-    if (frm006['Topic'] == '') {
-        msg += (validateMsg['txtTopicValue'] + '\n');
-        result = false;
-    }
-    if (frm006['DescContent'] == '') {
-        msg += (validateMsg['txtDescContentValue'] + '\n');
-        result = false;
-    }
-    if (cosign.length < 1) {
-        msg += (validateMsg['CosignUserValue'] + '\n');
-        result = false;
-    }
+
+    $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
+    $("div[id=lblDescContentTitle]").find('span').removeClass('font-red');
+    if ($('#hidBpStation').val() == '') {
+        if (frm006['Topic'] == '' || frm006['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['txtTopicValue'] + '\n');
+            result = false;
+            $("div[id=lblTopicTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm006['DescContent'] == '' || frm006['DescContent'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['txtDescContentValue'] + '\n');
+            result = false;
+            $("div[id=lblDescContentTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (cosign.length < 1) {
+            msg += (validateMsg['CosignUserValue'] + '\n');
+            result = false;
+        }
+    }   
 
     if (msg != '') alert(msg);
 

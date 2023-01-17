@@ -11,7 +11,6 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UCApproveType.ascx" TagName="ucApproveType" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -19,11 +18,10 @@
         var masterTable = "FRM006";
         var srv = new FRM006Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform006_FormName", "內部通知單");
-        //txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
+        lblTopicTitle.Text= PageLangs.Get("EForm006_Topic", "主旨");
+        lblDescContentTitle.Text= PageLangs.Get("EForm006_DescContent", "意見");
+        txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtDescContent.XDataBind = txtDescContent.GetBPMBindingString(masterTable);
-
-        ucApproveType1.CoCode = LoginUser.CoCode;
-        ucApproveType1.EmpNo = LoginUser.UserID;
     }
 </script>
 <!DOCTYPE html>
@@ -52,17 +50,16 @@
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm006_Topic", "主旨")%>
+                            <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
-                            <uc3:ucApproveType ID="ucApproveType1" runat="server" ReadOnly="false" />
-                            <%--<aspxform:XTextBox ID="txtTopic" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>--%>
+                            <aspxform:XTextBox ID="txtTopic" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm006_DescContent", "意見")%>
+                            <aspxform:XLabel ID="lblDescContentTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtDescContent" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -82,11 +79,23 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
+        TOPCO.FnBeforeDraft = function (data) {
+            return applyDoTransaction(data);
+        }
+
+        TOPCO.FnBeforeSubmit = function (data) {
+            return applyDoTransaction(data);
+        }
+
+        TOPCO.FnsReady.push(function () {
+            TOPCO.lockRejectForm();
+        });
         validateMsg = {
             txtTopicValue: '<%= PageLangs.Get("eform006_validate_txtTopic","請填寫主旨") %>',
             txtDescContentValue: '<%= PageLangs.Get("eform006_validate_txtDescContent","請填寫意見") %>',

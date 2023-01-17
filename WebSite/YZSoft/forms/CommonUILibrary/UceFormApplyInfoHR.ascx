@@ -87,8 +87,7 @@
         <span ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></span>
     </div>
     <div class="col-4 ContentA AlignC">
-        <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>
-        <aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+        <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>       
     </div>
 </div>
 <div class="row TBborder">
@@ -109,6 +108,7 @@
 
 <aspxform:XTextBox ID="hidTaskID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+ <aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
 <script>
     TOPCO.FnsReady.push(function () {

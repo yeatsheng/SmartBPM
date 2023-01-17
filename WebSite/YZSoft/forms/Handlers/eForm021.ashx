@@ -31,22 +31,17 @@ public class eForm021 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form021Data>();
         var result = new FRM021DestinationUser();
-
-        switch (GetBPstation())
+        var bpStation = GetBPstation();
+        result.BpStation = bpStation;
+        switch (bpStation)
         {
             case "P":
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData);
-                break;
             case "H":
-                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                break;
             case "A":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                break;
             case "Finish":
                 break;
             default:
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData);
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.AccountingLeader = _frmSrv.GetAccountingLeader();

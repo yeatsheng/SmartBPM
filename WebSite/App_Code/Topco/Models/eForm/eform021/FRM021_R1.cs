@@ -5,5 +5,6 @@
         public string DocType { get; set; }
         public string DocClass { get; set; }
         public string IsPersonal { get; set; }
+        public string TitleKey { get; set; }
 }
 
