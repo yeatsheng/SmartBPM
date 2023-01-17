@@ -22,12 +22,12 @@
         Title = formName;
         uceFormHeader.FormName = formName;
 
-        //if (DateTime.Now.Hour >= 15)
-        //{
-        //    Response.Write("登入日期時間已超過下午3點!");
-        //    divAll.Visible = false;
+        if (DateTime.Now.Hour >= 15)
+        {
+            Response.Write("登入日期時間已超過下午3點!");
+            divAll.Visible = false;
 
-        //}
+        }
         //登入人員
         if (!srv.GetCreatEmp(LoginUser.CoCode, LoginUser.UserID, LoginUser.UserDeptNo))
         {
