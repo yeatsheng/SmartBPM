@@ -121,8 +121,8 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
 
         foreach (DataRow dr in dt.Rows)
         {
-            dr["LeftRevLastesti"] = "-";
-            dr["LeftGrossLastesti"] = "-";
+            dr["LeftRevLastesti"] = "0";
+            dr["LeftGrossLastesti"] = "0";
 
             idx = 0;
             foreach (var item in lastEstimates.Where(w => w.ProductNo == dr["ProdGroup"].ToString()).OrderBy(o => o.Year).ThenBy(o => o.Month))
@@ -155,7 +155,7 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
         dt.Columns.Add("LeftGrossRate");
         foreach (DataRow dr in dt.Rows)
         {
-            if (dr["LeftRevLastesti"].ToString() != "-")
+            if (dr["LeftRevLastesti"].ToString() != "-" && dr["LeftGrossThisEsti"].ToString() != "-")
             {
                 dr["LeftRevThisEsti"] = dr["LeftRevLastesti"];
                 dr["LeftGrossThisEsti"] = dr["LeftGrossLastesti"];

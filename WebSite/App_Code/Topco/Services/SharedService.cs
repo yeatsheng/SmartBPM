@@ -107,11 +107,12 @@ public class SharedService
         {
             var sql = @"
                 INSERT INTO TOPCO_BPM.dbo.App_BPM_ExtraInstProcSteps([StepID],[TaskID],[HasReportTo])
-                select (select max(StepID) from BPMDB.dbo.BPMInstProcSteps where TaskID = @TaskID) as 'StepID',@TaskID as 'TaskID', @HasReportTo as 'HasReportTo'
+                select @StepID as 'StepID',@TaskID as 'TaskID', @HasReportTo as 'HasReportTo'
             ";
             var sqlParams = new
             {
                 TaskID = data.TaskID,
+                StepID = data.StepID,
                 HasReportTo = data.HasReportTo.Value
             };
 
