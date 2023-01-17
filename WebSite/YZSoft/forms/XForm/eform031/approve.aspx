@@ -40,22 +40,99 @@
             if (bpStation.Equals("C"))
             {
                 divCStation.Visible = true;
+                spanForward.Visible = true;
+                spanReceiver.Visible = true;
+                divCForward.Visible = true;
+                divCReceiver.Visible = true;
+            }
+            if (bpStation.Equals("D"))
+            {
+                divCStation.Visible = true;
+                lblForward.Visible = true;
+                lblReceiveEmpDetail.Visible = true;
+                divDStation.Visible = true;
+                spanDisposeList.Visible = true;
+                txtDisposeList.Visible = true;
+                dtpExpfinishDate.Visible = true;
+                txtExpfinishHour.Visible = true;
+                dtpActfinishDate.Visible = true;
+                dtpDeliveryDate.Visible = true;
+                divUpdateList.Visible = true;
+                divAddD1Row.Visible = true;
+            }
+            if (bpStation.Equals("E"))
+            {
+                divCStation.Visible = true;
+                lblForward.Visible = true;
+                lblReceiveEmpDetail.Visible = true;
+                divDStation.Visible = true;
+                lblExpfinishDate.Visible = true;
+                lblExpfinishHour.Visible = true;
+                lblActfinishDate.Visible = true;
+                lblDeliveryDate.Visible = true;
+                divEStation.Visible = true;
+                spanCheckList.Visible = true;
+                spanCheckDate.Visible = true;
+                txtCheckList.Visible = true;
+                dtpCheckDate.Visible = true;
+            }
+            if (bpStation.Equals("F") || bpStation.Equals("G") || bpStation.Equals("FINISH"))
+            {
+                divCStation.Visible = true;
+                lblForward.Visible = true;
+                lblReceiveEmpDetail.Visible = true;
+                divDStation.Visible = true;
+                lblExpfinishDate.Visible = true;
+                lblExpfinishHour.Visible = true;
+                lblActfinishDate.Visible = true;
+                lblDeliveryDate.Visible = true;
+                divEStation.Visible = true;
+                lblCheckList.Visible = true;
+                lblCheckDate.Visible = true;
+                if (bpStation.Equals("G"))
+                {
+                    divGStation.Visible = true;
+                    spanProgramManager.Visible = true;
+                    divProgramManager.Visible = true;
+                }
+                if (bpStation.Equals("FINISH"))
+                {
+                    divGStation.Visible = true;
+                    divProgramManager.Visible = true;
+                    divProgramManagerExp.Visible = true;
+                }
             }
         }
         atcReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
         atcReceiver.DataBind();
+        atcProgramManager.DataSource = srv.GetProgramManager(formData.APP_EFORM_COMMON.Cocode);
+        atcProgramManager.DataBind();
 
-        lblAcceptDate.Text = DateTime.Now.ToString("yyyy/MM/dd");
+
+        txtDisposeList.XDataBind = txtDisposeList.GetBPMBindingString(masterTable);
+        lblDisposeList.XDataBind = lblDisposeList.GetBPMBindingString(masterTable);
+        lblAcceptDate.XDataBind = lblAcceptDate.GetBPMBindingString(masterTable);
+        dtpExpfinishDate.XDataBind = dtpExpfinishDate.GetBPMBindingString(masterTable);
+        lblExpfinishDate.XDataBind = lblExpfinishDate.GetBPMBindingString(masterTable);
+        dtpActfinishDate.XDataBind = dtpActfinishDate.GetBPMBindingString(masterTable);
+        lblActfinishDate.XDataBind = lblActfinishDate.GetBPMBindingString(masterTable);
+        dtpDeliveryDate.XDataBind = dtpDeliveryDate.GetBPMBindingString(masterTable);
+        lblDeliveryDate.XDataBind = lblDeliveryDate.GetBPMBindingString(masterTable);
+        lblCheckList.XDataBind = lblCheckList.GetBPMBindingString(masterTable);
+        lblCheckDate.XDataBind = lblCheckDate.GetBPMBindingString(masterTable);
+
 
         tableD1.SetGridAttr(d1Table);
         lblExpfinishDateD.XDataBind = lblExpfinishDateD.GetBPMBindingString(d1Table);
         lblExpfinishHourD.XDataBind = lblExpfinishHourD.GetBPMBindingString(d1Table);
         lblActfinishDateD.XDataBind = lblActfinishDateD.GetBPMBindingString(d1Table);
-        lblDeliveryDate.XDataBind = lblDeliveryDate.GetBPMBindingString(d1Table);
+        lblDeliveryDateD.XDataBind = lblDeliveryDateD.GetBPMBindingString(d1Table);
         lblUpdateList.XDataBind = lblUpdateList.GetBPMBindingString(d1Table);
+        hidXUser.XDataBind = hidXUser.GetBPMBindingString(d1Table);
+        hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(d1Table);
+        lblXDateTime.XDataBind = lblXDateTime.GetBPMBindingString(d1Table);
 
-        hidXUser.Text = LoginUser.UserID;
-        hidXUserName.Text = LoginUser.UserName;
+
 
     }
 
@@ -141,15 +218,15 @@
                             <uc3:ucHtmlText ID="uctBenefit" runat="server" />                                                
                         </div>
                     </div>
-                    <div id="divCStation" class="d-none" runat="server">
+                    <div id="divCStation" runat="server" visible="false">
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
+                                <span id="spanForward" class="font-red" runat="server" visible="false">*</span>
                                 <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblForward" runat="server"></aspxform:XLabel>
-                                <div class="row">
+                                <aspxform:XLabel ID="lblForward" runat="server" Visible="false"></aspxform:XLabel>
+                                <div id="divCForward" class="row" runat="server" visible="false">
                                     <div class="col-10">
                                         <aspxform:XDropDownList ID="ddlForward" DataValueField="" DataTextField="" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                     </div>
@@ -161,12 +238,12 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
+                                <span id="spanReceiver" class="font-red" runat="server" visible="false">*</span>
                                 <%=PageLangs.Get("EForm031_ReceiveEmp", "接案人")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblReceiveEmp" runat="server"></aspxform:XLabel>
-                                <div class="row">
+                                <aspxform:XLabel ID="lblReceiveEmpDetail" runat="server" Visible="false"></aspxform:XLabel>
+                                <div id="divCReceiver" class="row" runat="server" visible="false">
                                     <div class="col-8">
                                         <div class="row">
                                             <div class="col-4">
@@ -211,14 +288,40 @@
                             </div>
                         </div>
                     </div>                  
-                    <div id="divDStation" class="d-none" runat="server">
+                    <div id="divDStation" runat="server" visible="false">
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
+                                <span id="spanDisposeList" class="font-red" runat="server" visible="false">*</span>
                                 <%=PageLangs.Get("EForm031_DisposeList", "處理與影響說明")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtDisposeList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtDisposeList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblDisposeList" runat="server" Visible="false"></aspxform:XLabel>
+                            </div>
+                        </div>
+                        <div id="divGStation" class="row TBborder" runat="server" visible="false">
+                            <div class="col-2 Title bg-gray">
+                                <span id="spanProgramManager" class="font-red" runat="server" visible="false">*</span>
+                                <%=PageLangs.Get("EForm031_ProgramManager", "程式管理人")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblProgramManagerDetail" runat="server" Visible="false"></aspxform:XLabel>
+                                <div id="divProgramManager" class="row" runat="server" visible="false">
+                                    <div class="col-10">
+                                        <cc1:AutoComplete ID="atcProgramManager" TextField="empnamec" ValueField="empno"
+                                            runat="server" SearchField="empno,empnamec">
+                                            <Columns>
+                                                <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                                    Title="工號" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
+                                                    Title="員工姓名" />
+                                            </Columns>
+                                        </cc1:AutoComplete>
+                                    </div>
+                                    <div id="divProgramManagerExp" class="col-10 text-start" runat="server" visible="false">
+                                        <span class="font-red"><%=PageLangs.Get("eform031_ProgramManagerExp", "如果需要轉單，請選擇轉單的對象！")%></span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-2 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_ProjectUpdate", "■  專案進度與更新歷程")%></span></div>
@@ -233,15 +336,15 @@
                                 <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
                             </div>
                             <div class="col-2 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpExpfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XLabel ID="lblExpfinishDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XDateTimePicker ID="dtpExpfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                                <aspxform:XLabel ID="lblExpfinishDate" runat="server" Visible="false"></aspxform:XLabel>
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
                             </div>
                             <div class="col-2 ContentB">
-                                <aspxform:XTextBox ID="txtExpfinishHour" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblExpfinishHour" runat="server"></aspxform:XLabel><%=PageLangs.Get("EForm031_Hour", "小時")%>
+                                <aspxform:XTextBox ID="txtExpfinishHour" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblExpfinishHour" runat="server" Visible="false"></aspxform:XLabel><%=PageLangs.Get("EForm031_Hour", "小時")%>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -249,29 +352,29 @@
                                 <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
                             </div>
                             <div class="col-2 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpActfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XLabel ID="lblActfinishDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XDateTimePicker ID="dtpActfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                                <aspxform:XLabel ID="lblActfinishDate" runat="server" Visible="false"></aspxform:XLabel>
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
                             </div>
                             <div class="col-6 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XLabel ID="lblDeliveryDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                                <aspxform:XLabel ID="lblDeliveryDate" runat="server" Visible="false"></aspxform:XLabel>
                             </div>
                         </div>
-                        <div class="row TBborder">
+                        <div id="divUpdateList" class="row TBborder" runat="server" visible="false">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtUpdateList" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
-                        <div class="row TBborder">
+                        <div id="divAddD1Row" class="row TBborder" runat="server" visible="false">
                             <div class="col-12 mt-2 mb-2">
-                                <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_SaveFile", "存檔")%></button></div>
+                                <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_SaveFile", "存檔")%></button>
+                            </div>
                         </div>
                         <table class="table table-bordered" id="tableD1" runat="server" dynamicarea="2,0">
                             <thead class="table-secondary">
@@ -341,25 +444,26 @@
                             </tfoot>
                         </table>
                     </div>
-                    <div id="divEStation" class="d-none" runat="server">
+                    <div id="divEStation" runat="server" visible="false">
                         <div class="col-2 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_AcceptanceContent", "■  驗收內容")%></span></div>
                         <div class="row TBborder mt-4">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
+                                <span id="spanCheckList" class="font-red" runat="server" visible="false">*</span>
                                 <%=PageLangs.Get("EForm031_CheckList", "驗收意見")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtCheckList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblCheckList" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="txtCheckList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblCheckList" runat="server" Visible="false"></aspxform:XLabel>
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
+                                <span id="spanCheckDate" class="font-red" runat="server" visible="false">*</span>
                                 <%=PageLangs.Get("EForm031_CheckDate", "驗收日期")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpCheckDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XLabel ID="lblCheckDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XDateTimePicker ID="dtpCheckDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                                <aspxform:XLabel ID="lblCheckDate" runat="server" Visible="false"></aspxform:XLabel>
                             </div>
                         </div>
                     </div>
@@ -416,7 +520,14 @@
             }
 
             TOPCO.FnsReady.push(function () {
-                agent.findGridFromTableName('', 'FRM031_D1').clearBlocks();
+                var now = new Date(); //當前日期
+                var today = formatInputDate(now);
+                if ($("#hidBpStation").val() == "D") {
+                    $('#lblAcceptDate span').text(today);
+                    $('#hidXUser input').val(YZSoft.LoginUser.UserID);
+                    $('#hidXUserName input').val(YZSoft.LoginUser.UserName);
+                    agent.findGridFromTableName('', 'FRM031_D1').clearBlocks();
+                }
             });
         </script>
     </form>

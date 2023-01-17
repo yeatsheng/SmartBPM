@@ -202,8 +202,7 @@ public class FRM031Service
     public DataTable GetReceivers(string CoCode)
     {
         var dataTable = new DataTable();
-        var sql = string.Format(@"
-                     SELECT ReceivedDeptno, ReceivedEmpno FROM FRM031_R4 
+        var sql = string.Format(@"SELECT ReceivedDeptno, ReceivedEmpno FROM FRM031_R4 
                      WHERE ((StartDate IS NULL AND EndDate IS NULL)
 		             OR (StartDate IS NULL AND GETDATE() < EndDate)
 		             OR (EndDate IS NULL AND GETDATE() > StartDate)
@@ -217,13 +216,70 @@ public class FRM031Service
 
             if (dataTable == null || dataTable.Rows.Count == 0)//特殊公司別找不到資料時，使用一般公司別的系統類別
             {
-                sql = string.Format(@"
-                    SELECT ReceivedDeptno, ReceivedEmpno FROM FRM031_R4 
+                sql = string.Format(@"SELECT ReceivedDeptno, ReceivedEmpno FROM FRM031_R4 
                     WHERE ((StartDate IS NULL AND EndDate IS NULL)
 		            OR (StartDate IS NULL AND GETDATE() < EndDate)
 		            OR (EndDate IS NULL AND GETDATE() > StartDate)
 		            OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
 	                AND Status = 'Y' AND CoCode = '*'");
+                dataTable = ee.ExecuteDataTable(sql);
+            }
+
+            var deptNos = new List<string>();
+            var empNos = new List<string>();
+
+            foreach (DataRow dataRow in dataTable.Rows)
+            {
+                var deptNo = dataRow["ReceivedDeptno"].ToString();
+                var empNo = dataRow["ReceivedEmpno"].ToString();
+
+                if (!string.IsNullOrEmpty(deptNo))
+                {
+                    deptNos.Add(deptNo);
+                }
+
+                if (!string.IsNullOrEmpty(empNo))
+                {
+                    empNos.Add(empNo);
+                }
+            }
+
+            sql = string.Format(@"select empno,empnamec,deptno 
+                    from dcd003$master 
+                    where cocode='A' AND quitdate IS NULL 
+                        AND ((deptno IN ('{0}') AND estatus IN ('1', '2')) 
+                            OR (empno IN ('{1}')))  
+                    order by deptno,empno ", string.Join("','", deptNos.ToArray()), string.Join("','", empNos.ToArray()));
+
+            dataTable = jps.ExecuteDataTable(sql);
+        }
+
+        return dataTable;
+    }
+
+    public DataTable GetProgramManager(string CoCode)
+    {
+        var dataTable = new DataTable();
+        var sql = string.Format(@"SELECT ReceivedDeptno, ReceivedEmpno FROM FRM031_R2 
+                                  WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                          OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                          OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                          OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                              AND Status = 'Y' AND CoCode = @CoCode");
+        var sqlParams = new { CoCode = CoCode };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        using (var jps = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            dataTable = ee.ExecuteDataTable(sql, sqlParams);
+
+            if (dataTable == null || dataTable.Rows.Count == 0)//特殊公司別找不到資料時，使用一般公司別的系統類別
+            {
+                sql = string.Format(@"SELECT ReceivedDeptno, ReceivedEmpno FROM FRM031_R2 
+                                      WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                              OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                              OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                              OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                                  AND Status = 'Y' AND CoCode = '*'");
                 dataTable = ee.ExecuteDataTable(sql);
             }
 

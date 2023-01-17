@@ -1,6 +1,11 @@
 ﻿function applyDoTransaction(data) {
-
+    var bpStation = $("#hidBpStation").val();
     TOPCO.tempData = data;
+
+    if (bpStation == "C") {
+        setCValue();
+    }
+    
 
     if (!validation(data)) return false;
 
@@ -200,4 +205,23 @@ function formatInputDate(date) {
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
+}
+
+function setCValue() {
+    var receivers = [];
+    var receiversDetail = [];
+
+    $("#receiverTable tbody tr").each(function () {
+        var empNo = $(this).find("td:nth-child(2)").text();
+        var empName = $(this).find("td:nth-child(3)").text();
+
+
+        if (receivers.indexOf(empNo) < 0) {
+            receivers.push(empNo);
+            receiversDetail.push(empNo + "_" + empName);
+        }
+    });
+
+    TOPCO.setFormValue('FRM031', 'ReceiveEmpNo', receivers.join(";"));
+    TOPCO.setFormValue('FRM031', 'ReceiveEmpDetail', receiversDetail.join(";"));
 }
