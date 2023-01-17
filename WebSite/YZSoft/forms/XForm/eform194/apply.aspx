@@ -187,19 +187,19 @@
                             <tr>
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                <td class="tg-0pky table-light">
+                                <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XTextBox ID="txtToName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
-                                 <td class="tg-0pky table-light">
+                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XTextBox ID="txtToAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
-                                 <td class="tg-0pky table-light">
+                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
                                 <%--<td>
                                     <aspxform:XTextBox ID="txtModifyPage" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" Height="150px" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>--%>
-                                <td class="text-start">
+                                <td class="text-start" style="background-color:white">
                                     <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
                                 </td>
                             </tr>
