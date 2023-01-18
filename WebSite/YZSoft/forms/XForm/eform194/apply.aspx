@@ -22,12 +22,12 @@
         Title = formName;
         uceFormHeader.FormName = formName;
 
-        if (DateTime.Now.Hour >= 15)
-        {
-            Response.Write("登入日期時間已超過下午3點!");
-            divAll.Visible = false;
+        //if (DateTime.Now.Hour >= 15)
+        //{
+        //    Response.Write("登入日期時間已超過下午3點!");
+        //    divAll.Visible = false;
 
-        }
+        //}
         //登入人員
         if (!srv.GetCreatEmp(LoginUser.CoCode, LoginUser.UserID, LoginUser.UserDeptNo))
         {
@@ -35,7 +35,7 @@
             XExcelDataImportButton2.Visible = false;
             downloadXLS.Visible = false;
         }
-
+        //var preSiteURL = "https://portaldev.topco-global.com";
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = preSiteURL + "/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls";
 
@@ -233,10 +233,10 @@
                         
                             </div>
                     <div class="not007">
-                        <p style="text-align:left">
-                           <a href="https://eipdev.topco-global.com/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls" runat="server" id="downloadXLS" download="郵政表收件範例下載.xls">郵政表收件範例下載 </a>
-                    </p>
-                            </div>
+                        <p style="text-align: left">
+                            <a href="https://portaldev.topco-global.com/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls" runat="server" id="downloadXLS" Target="_blank" download="郵政表收件範例下載.xls">郵政表收件範例下載 </a>
+                        </p>
+                    </div>
 
                     <div class="mt-4">
                         <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
