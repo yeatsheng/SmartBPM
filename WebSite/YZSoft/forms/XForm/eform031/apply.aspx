@@ -33,14 +33,12 @@
         hidRequireClassName.XDataBind = hidRequireClassName.GetBPMBindingString(masterTable);
         ddlFrequencyType.XDataBind = ddlFrequencyType.GetBPMBindingString(masterTable);
         hidFrequency.XDataBind = hidFrequency.GetBPMBindingString(masterTable);
+        txtFrequency.XDataBind = txtFrequency.GetBPMBindingString(masterTable);
         dtpFinishDate.XDataBind = dtpFinishDate.GetBPMBindingString(masterTable);
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtRequireList.XDataBind = txtRequireList.GetBPMBindingString(masterTable);
         txtBenefit.XDataBind = txtBenefit.GetBPMBindingString(masterTable);
-        if (formData != null && formData.FRM031.FrequencyType.Equals("5"))
-        {
-            txtFrequency.XDataBind = txtFrequency.GetBPMBindingString(masterTable);
-        }
+        
 
         hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
@@ -161,16 +159,14 @@
                             <aspxform:XLabel ID="lblBenefitTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10">
-                            <div class="row pt-2">
-                                <div class="col-12">
+                            <div class="row ContentB">
+                                <div class="col-12 TableText">
                                     <span class="font-red"><%=PageLangs.Get("EForm031_BenefitText", "請說明此需求預定達成的效益")%></span>
                                 </div>
-                            </div>
-                            <div class="row pt-2 pl-2 pr-2 pb-2">
                                 <div class="col-12">
                                     <aspxform:XTextBox ID="txtBenefit" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 </div>
-                            </div>                                                        
+                            </div>
                         </div>
                     </div>
                     <div class="mt-4">
@@ -215,6 +211,7 @@
             validateMsg = {
                 ddlSystemValue: '<%= PageLangs.Get("eform031_validate_ddlSystem","請選擇系統類別") %>',
                 ddlFrequencyValue: '<%= PageLangs.Get("eform031_validate_ddlFrequency","請選擇使用頻率") %>',
+                txtFrequencyValue: '<%= PageLangs.Get("eform031_validate_txtFrequency","請填入選項【其他】的說明") %>',
                 txtGistValue: '<%= PageLangs.Get("eform031_validate_txtGist","請填寫主旨") %>',
                 txtRequireListValue: '<%= PageLangs.Get("eform031_validate_txtRequireList","請填寫需求說明") %>',
                 txtBenefitValue: '<%= PageLangs.Get("eform031_validate_txtBenefit","請填寫效益說明") %>',

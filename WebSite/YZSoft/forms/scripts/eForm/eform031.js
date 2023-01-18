@@ -65,6 +65,15 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
+        else {
+            if (frm031['FrequencyType'] == '5' && (frm031['Frequency'] == '' || frm031['Frequency'].replace(/(^\s*)|(\s*$)/g, "").length == 0)) {
+                msg += (validateMsg['txtFrequencyValue'] + '\n');
+                result = false;
+                $("div[id=lblFrequencyTitle]").find('span').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
+            }
+        }
         if (frm031['Gist'] == '' || frm031['Gist'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += (validateMsg['txtGistValue'] + '\n');
             result = false;

@@ -22,6 +22,15 @@
         var formData = GetFormData<Form031Data>();
         uceFormHeader.FormName = PageLangs.Get("eform031_FormName", "電腦程式需求單");
 
+        var forward = srv.GetBpRole();
+        ddlForward.Items.Add(new ListItem("",""));
+        foreach(var item in forward)
+        {
+            ListItem listitem = new ListItem(item.BPRoleName, item.BPRoleID);
+            listitem.Attributes.Add("memberempno", item.MemberEmpNo);
+            ddlForward.Items.Add(listitem);
+        }
+
         lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
         lblRequireClassName.XDataBind = lblRequireClassName.GetBPMBindingString(masterTable);
         lblFrequency.XDataBind = lblFrequency.GetBPMBindingString(masterTable);
@@ -228,9 +237,9 @@
                                 <aspxform:XLabel ID="lblForward" runat="server" Visible="false"></aspxform:XLabel>
                                 <div id="divCForward" class="row" runat="server" visible="false">
                                     <div class="col-10">
-                                        <aspxform:XDropDownList ID="ddlForward" DataValueField="" DataTextField="" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                        <aspxform:XDropDownList ID="ddlForward" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                     </div>
-                                    <div class="col-10 mt-2">
+                                    <div class="col-10 mt-2 text-start">
                                         <span class="font-red"><%=PageLangs.Get("eform031_ForwardExp", "如果需要轉單，請選擇轉單的部門！")%></span>
                                     </div>
                                 </div>

@@ -164,6 +164,20 @@ public class FRM031Service
         }
     }
     /// <summary>
+    /// 取得轉單部門資料
+    /// </summary>
+    /// <returns></returns>
+    public IEnumerable<APP_BPROLE> GetBpRole()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var sql = string.Format(@"select BPRoleName,MemberEmpNo, BPRoleID from dbo.APP_BPROLE　where cocode='A' and bproleid in ('ERP_MIS','PRJ_MIS')");
+            var result = new List<APP_BPROLE>().AsEnumerable();
+            result = ee.Query<APP_BPROLE>(sql);
+            return result;
+        }
+    }
+    /// <summary>
     /// 判斷是否為MIS人員
     /// </summary>
     /// <param name="empno"></param>
