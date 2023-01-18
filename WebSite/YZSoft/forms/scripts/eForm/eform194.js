@@ -28,7 +28,6 @@ function delD1Row(obj) {
 }
 
 
-
 function validation(data) {
 
     var bpStation = $("#hfBpStation").val();

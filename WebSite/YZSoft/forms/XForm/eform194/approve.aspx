@@ -108,8 +108,8 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="tg-0pky table-warning" style="padding: 10px"><%= PageLangs.Get("eform194_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_ToName","收件人") %></th>
-                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform194_ToAddress","收件地址") %></th>
+                                <th class="tg-0pky table-warning align-middle"><%= PageLangs.Get("eform194_ToName","收件人") %></th>
+                                <th class="tg-0pky table-secondary align-middle"><%= PageLangs.Get("eform194_ToAddress","收件地址") %></th>
                                 <th class="tg-0pky table-danger"><%= PageLangs.Get("eform194_Remark","備註") %></th>
                                 <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform194_MailNumber","郵件號碼") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_SendDate","寄件日期") %></th>
@@ -120,8 +120,7 @@
                         <tbody>
                             <tr>
                                 <td>
-                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                              
+                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>                         
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblToName" runat="server" /></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblToAddress" runat="server" /></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblRemark" runat="server" /></td>
