@@ -538,6 +538,10 @@
                     agent.findGridFromTableName('', 'FRM031_D1').clearBlocks();
                 }
             });
+
+            validateMsg = {
+                hasReceiver: '<%= PageLangs.Get("EForm029_Msg_HasReceiver","已選取此接案人！") %>',
+            };
         </script>
     </form>
 </body>

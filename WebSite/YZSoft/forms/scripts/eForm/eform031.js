@@ -2,12 +2,21 @@
     var bpStation = $("#hidBpStation").val();
     TOPCO.tempData = data;
 
+    var cosignusers = TOPCO.getCosignUsers().map(function (cos) {
+        return cos.CosignUser;
+    })
+
     if (bpStation == "C") {
         setCValue();
+    }
+    if (bpStation == "G" || bpStation == "FINISH") {
+        setGValue();
     }
     
 
     if (!validation(data)) return false;
+
+    doTransactionresult = false;
 
     TOPCO.showLoading();
     $.ajax({
@@ -20,6 +29,15 @@
             try {
                 var data = JSON.parse(result);
 
+                //會簽人員包含階層主管
+                if (data.DestinationUserB != null && cosignusers.indexOf(data.DestinationUserB) != -1) {
+                    TOPCO.confirm(validateMsg['CosignUserIndexOfValue'], function aa(is) {
+                        //
+                    });
+                    doTransactionresult = false;
+                    return;
+                }
+
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
                     TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
@@ -28,18 +46,21 @@
                     TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
             } catch (e) {
-                return false;
+                doTransactionresult = false;
+                return;
             }
 
             TOPCO.showLoading(false);
+            doTransactionresult = true;
         },
         error: function (jqXHR, textStatus, errorThrown) {
             TOPCO.showLoading(false);
-            return false;
+            doTransactionresult = false;
+            return;
         }
     });
 
-    return true;
+    return doTransactionresult;
 }
 function validation(data) {
     var msg = '';
@@ -233,4 +254,23 @@ function setCValue() {
 
     TOPCO.setFormValue('FRM031', 'ReceiveEmpNo', receivers.join(";"));
     TOPCO.setFormValue('FRM031', 'ReceiveEmpDetail', receiversDetail.join(";"));
+}
+
+function setGValue() {
+    var programanagers = [];
+    var programanagersDetail = [];
+
+    var empNo = $("#atcProgramManager_txt_Value").val("");
+    var empName = $("#atcProgramManager_txt_Text").val("");
+    if (programanagers.indexOf(empNo) < 0) {
+        programanagers.push(empNo);
+        programanagersDetail.push(empNo + "_" + empName);
+    }
+
+    TOPCO.setFormValue('FRM031', 'ProgramManager', programanagers.join(";"));
+    TOPCO.setFormValue('FRM031', 'ProgramManagerDetail', programanagersDetail.join(";"));
+}
+
+function aa(is) {
+
 }

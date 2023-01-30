@@ -215,6 +215,7 @@
                 txtGistValue: '<%= PageLangs.Get("eform031_validate_txtGist","請填寫主旨") %>',
                 txtRequireListValue: '<%= PageLangs.Get("eform031_validate_txtRequireList","請填寫需求說明") %>',
                 txtBenefitValue: '<%= PageLangs.Get("eform031_validate_txtBenefit","請填寫效益說明") %>',
+                CosignUserIndexOfValue: '<%= PageLangs.Get("eform031_validate_CosignUserIndexOf","提醒，您選擇的會簽人員包含階層主管，請確認是否仍要會簽？") %>',
             };
         </script>
     </form>
