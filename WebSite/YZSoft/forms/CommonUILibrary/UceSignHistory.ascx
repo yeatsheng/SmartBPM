@@ -25,10 +25,10 @@
         }
 
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
-         
+
         $trHistory.remove();
 
-        ignoreSysAction = ['作廢申請', '復原', '修復'];
+        matchHumanAction = ['送件', '瞭解', '上呈', '退回', 'Return','撤回'];
         $trHistory.sort(function (a, b) {
 
             var x = $(a).find('td.DateCell').html();
@@ -47,7 +47,9 @@
             var $dom = $(dom)
             if ($dom.hasClass('Running') === true) $dom.addClass('table-warning');
 
-            if (ignoreSysAction.indexOf($dom.find('.ActionCell').text()) >= 0) $dom.hide();      
+            if ($dom.find('td.SignCell').html().indexOf('Owner') >= 0 && matchHumanAction.filter(function (m) { return $dom.find('td.ActionCell').html().indexOf(m) >= 0 }).length == 0) {
+                $dom.hide()
+            }
         })
     });
 </script>
