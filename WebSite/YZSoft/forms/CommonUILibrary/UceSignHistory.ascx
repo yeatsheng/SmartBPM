@@ -47,7 +47,7 @@
             var $dom = $(dom)
             if ($dom.hasClass('Running') === true) $dom.addClass('table-warning');
 
-            if ($dom.find('td.SignCell').html().indexOf('Owner') >= 0 && matchHumanAction.filter(function (m) { return $dom.find('td.ActionCell').html().indexOf(m) >= 0 }).length == 0) {
+            if (matchHumanAction.filter(function (m) { return $dom.find('td.ActionCell').html().indexOf(m) >= 0 }).length == 0) {
                 $dom.hide()
             }
         })
