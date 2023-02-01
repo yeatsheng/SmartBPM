@@ -28,7 +28,7 @@
 
         $trHistory.remove();
 
-        matchHumanAction = ['送件', '瞭解', '上呈', '退回', 'Return','撤回'];
+        matchHumanAction = ['送件', '瞭解', '上呈', '退回', 'Return', '撤回'];
         $trHistory.sort(function (a, b) {
 
             var x = $(a).find('td.DateCell').html();
@@ -45,8 +45,11 @@
             $('table.SignTraceDefault tbody').append(dom);
 
             var $dom = $(dom)
-            if ($dom.hasClass('Running') === true) $dom.addClass('table-warning');
-
+            if ($dom.hasClass('Running') === true) {
+                $dom.addClass('table-warning');
+                return;
+            }
+          
             if (matchHumanAction.filter(function (m) { return $dom.find('td.ActionCell').html().indexOf(m) >= 0 }).length == 0) {
                 $dom.hide()
             }
