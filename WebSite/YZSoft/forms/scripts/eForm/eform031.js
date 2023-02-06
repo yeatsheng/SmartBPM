@@ -32,12 +32,11 @@
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
                     //會簽人員包含階層主管
+                    //TOPCO.confirm在這邊第一次applyDoTransaction判斷後還要再次進applyDoTransaction，較麻煩
+                    //直接使用一般的confirm
                     if (data.DestinationUserB != null && cosignusers.indexOf(data.DestinationUserB) != -1) {
-                        TOPCO.confirm(validateMsg['CosignUserIndexOfValue'], function (isConfirm) {
-                            if (!isConfirm) return;
-                        });
-                        doTransactionresult = false;
-                        return;
+                        var isConfirm = confirm(validateMsg['CosignUserIndexOfValue']);
+                        if (!isConfirm) return;
                     }
                     TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
@@ -268,4 +267,19 @@ function setGValue() {
 
     TOPCO.setFormValue('FRM031', 'ProgramManager', programanagers.join(";"));
     TOPCO.setFormValue('FRM031', 'ProgramManagerDetail', programanagersDetail.join(";"));
+}
+
+function ForwardValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').attr('memberempno'));
+    return true;
+}
+function EnabledatcReceiver(val, e, target) {
+    if (val === '' || val === YZSoft.LoginUser.Account) {
+        $('#atcReceiver_txt_Text').attr('disabled', false);
+    }
+    else {
+        $('#atcReceiver_txt_Text').val('');
+        $("#atcReceiver_txt_Value").val('');
+        $('#atcReceiver_txt_Text').attr('disabled', true);
+    }
 }

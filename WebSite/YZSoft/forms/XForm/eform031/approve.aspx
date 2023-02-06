@@ -23,12 +23,12 @@
         uceFormHeader.FormName = PageLangs.Get("eform031_FormName", "電腦程式需求單");
 
         var forward = srv.GetBpRole();
-        ddlForward.Items.Add(new ListItem("",""));
+        ddlForwardBpRoleName.Items.Add(new ListItem("",""));
         foreach(var item in forward)
         {
             ListItem listitem = new ListItem(item.BPRoleName, item.BPRoleID);
             listitem.Attributes.Add("memberempno", item.MemberEmpNo);
-            ddlForward.Items.Add(listitem);
+            ddlForwardBpRoleName.Items.Add(listitem);
         }
 
         lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
@@ -129,6 +129,8 @@
         lblDeliveryDate.XDataBind = lblDeliveryDate.GetBPMBindingString(masterTable);
         lblCheckList.XDataBind = lblCheckList.GetBPMBindingString(masterTable);
         lblCheckDate.XDataBind = lblCheckDate.GetBPMBindingString(masterTable);
+        ddlForwardBpRoleName.XDataBind = ddlForwardBpRoleName.GetBPMBindingString(masterTable);
+        hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
 
 
         tableD1.SetGridAttr(d1Table);
@@ -142,6 +144,10 @@
         lblXDateTime.XDataBind = lblXDateTime.GetBPMBindingString(d1Table);
 
 
+
+        hidForwardEmpNo.Express = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
+        hidForwardEmpNo.HiddenExpress = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
+        ddlForwardBpRoleName.HiddenExpress = string.Format("javascript('EnabledatcReceiver',{0})", hidForwardEmpNo.XDataBind);
 
     }
 
@@ -237,7 +243,8 @@
                                 <aspxform:XLabel ID="lblForward" runat="server" Visible="false"></aspxform:XLabel>
                                 <div id="divCForward" class="row" runat="server" visible="false">
                                     <div class="col-10">
-                                        <aspxform:XDropDownList ID="ddlForward" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                        <aspxform:XDropDownList ID="ddlForwardBpRoleName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                        <aspxform:XTextBox ID="hidForwardEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                     <div class="col-10 mt-2 text-start">
                                         <span class="font-red"><%=PageLangs.Get("eform031_ForwardExp", "如果需要轉單，請選擇轉單的部門！")%></span>
