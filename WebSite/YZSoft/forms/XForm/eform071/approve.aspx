@@ -15,6 +15,7 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var formData = GetFormData<Form071Data>();
+        hidTitle.Value = formData.APP_EFORM_COMMON.Title;
         if(formData.FRM071.IsSbu)
         {
             divNormal.Visible = false;
@@ -364,6 +365,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidTitle" runat="server" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
