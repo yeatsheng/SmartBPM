@@ -131,6 +131,7 @@
         lblCheckDate.XDataBind = lblCheckDate.GetBPMBindingString(masterTable);
         ddlForwardBpRoleName.XDataBind = ddlForwardBpRoleName.GetBPMBindingString(masterTable);
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
+        hidMisAdminBpRoleId.XDataBind = hidMisAdminBpRoleId.GetBPMBindingString(masterTable);
 
 
         tableD1.SetGridAttr(d1Table);
@@ -245,6 +246,7 @@
                                     <div class="col-10">
                                         <aspxform:XDropDownList ID="ddlForwardBpRoleName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidForwardEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="hidMisAdminBpRoleId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                     <div class="col-10 mt-2 text-start">
                                         <span class="font-red"><%=PageLangs.Get("eform031_ForwardExp", "如果需要轉單，請選擇轉單的部門！")%></span>

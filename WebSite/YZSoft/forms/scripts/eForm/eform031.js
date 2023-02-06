@@ -7,7 +7,7 @@
     })
 
     if (bpStation == "C") {
-        setCValue();
+        setCValue(data);
     }
     if (bpStation == "G" || bpStation == "FINISH") {
         setGValue();
@@ -235,7 +235,7 @@ function GetFormatDate(val, stre, el) {
     return false;
 }
 
-function setCValue() {
+function setCValue(data) {
     var receivers = [];
     var receiversDetail = [];
 
@@ -249,6 +249,24 @@ function setCValue() {
             receiversDetail.push(empNo + "_" + empName);
         }
     });
+
+    var frm031 = data['FormData']['FRM031'];
+    if (frm031["ForwardBpRoleName"] != '') {
+        if (frm031["ForwardEmpNo"] != YZSoft.LoginUser.Account) {
+            TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', $('#ddlForwardBpRoleName select').val());
+            TOPCO.setFormValue('FRM031', 'HasForward ', "Y");
+        }
+    }
+    else {
+        if (receivers.length != 0) {
+            var bprolename = $('#hidMisAdminBpRoleId input').val() == "ERP_MIS" ? "MIS2主管＿應用系統部" : "MIS3主管＿專案系統部";
+            TOPCO.setFormValue('FRM031', 'ForwardEmpNo', YZSoft.LoginUser.Account);
+            TOPCO.setFormValue('FRM031', 'ForwardBpRoleName', bprolename);
+        }
+    }
+
+
+
 
     TOPCO.setFormValue('FRM031', 'ReceiveEmpNo', receivers.join(";"));
     TOPCO.setFormValue('FRM031', 'ReceiveEmpDetail', receiversDetail.join(";"));
