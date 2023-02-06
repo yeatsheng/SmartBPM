@@ -13,8 +13,13 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        uceFormApply.HasSave = true;
         var formData = GetFormData<Form071Data>();
+        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
+        {
+            hidIsBatchHandler.Text = "true";
+            uceFormApply.HasSave = true;
+            uceFormApply.HasApprove = false;
+        }
         hidIsSbu.Value = formData.FRM071.IsSbu.ToString();
         hidTitle.Value = formData.APP_EFORM_COMMON.Title;
         if(formData.FRM071.IsSbu)
@@ -91,6 +96,14 @@
         //共有欄位
         txtReviewJob.XDataBind = txtReviewJob.GetBPMBindingString(masterTable);
         txtNextWeekJob.XDataBind = txtNextWeekJob.GetBPMBindingString(masterTable);
+
+        txtSun.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtSun.XDataBind);
+        txtMon.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtMon.XDataBind);
+        txtTues.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtTues.XDataBind);
+        txtWed.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtWed.XDataBind);
+        txtThur.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtThur.XDataBind);
+        txtFri.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtFri.XDataBind);
+        txtSat.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtSat.XDataBind);
     }
 </script>
 <!DOCTYPE html>
@@ -105,6 +118,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/Numeral.js"></script>
     <script src="../../scripts/eForm/eform071.js"></script>
 </head>
 <body>
@@ -112,10 +126,11 @@
         <div class="bpm-form">
             <header class="header">
                 <uc3:uceFormHeader ID="uceFormHeader" runat="server" ReadOnly="false"></uc3:uceFormHeader>
+                <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="false"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <div id="divNormal" runat="server">
                         <div class="row mt-4">
                         </div>
@@ -186,7 +201,7 @@
                                     </td>
                                     <td class="table-danger align-middle">
                                         <aspxform:XTextBox ID="txtTotal" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" XDataBind="BPMFORMDBConnString:FRM071_D1.Total" 
-                                            Express="javascript('everysum',BPMFORMDBConnString:FRM071_D1.Sun,BPMFORMDBConnString:FRM071_D1.Mon,BPMFORMDBConnString:FRM071_D1.Tues,BPMFORMDBConnString:FRM071_D1.Wed,BPMFORMDBConnString:FRM071_D1.Thur,BPMFORMDBConnString:FRM071_D1.Fri,BPMFORMDBConnString:FRM071_D1.Sat)"></aspxform:XTextBox>
+                                            Express="javascript('everysum',BPMFORMDBConnString:FRM071_D1.Sun,BPMFORMDBConnString:FRM071_D1.Mon,BPMFORMDBConnString:FRM071_D1.Tues,BPMFORMDBConnString:FRM071_D1.Wed,BPMFORMDBConnString:FRM071_D1.Thur,BPMFORMDBConnString:FRM071_D1.Fri,BPMFORMDBConnString:FRM071_D1.Sat)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                 </tr>
                             </tbody>
@@ -197,28 +212,28 @@
                                 <tr class="table-warning">
                                     <td colspan="4"><%=PageLangs.Get("eform071_TotalHours", "合計時數")%></td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumSun" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sun)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumSun" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sun)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumMon" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Mon)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumMon" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Mon)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumTues" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Tues)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumTues" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Tues)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumWed" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Wed)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumWed" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Wed)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumThur" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Thur)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumThur" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Thur)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumFri" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Fri)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumFri" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Fri)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumSat" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sat)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumSat" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Sat)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtSumTotal" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Total)"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSumTotal" runat="server" CssClass="w-100 bg-white d-grid" BorderColor="#DCDCDC" BorderWidth="1" Express="javascript('sum',BPMFORMDBConnString:FRM071_D1.Total)" Enabled="false"></aspxform:XTextBox>
                                     </td>
                                 </tr>
                             </tfoot>
@@ -355,7 +370,6 @@
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
-                        <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                         <uc3:uceFormApply ID="uceFormApply" runat="server" />
                     </div>
@@ -384,8 +398,11 @@
     </form>
     <script type="text/javascript">
         TOPCO.FnsReady.push(function () {
-            if ($('#hidIsTemp').val() === 'N') {
+            if ($('#hidIsTemp').val() === 'N' && $('#hidIsSbu').val() === 'False') {
                 GetPlan();
+            }
+            if ($('#hidIsBatchHandler input').val() == 'true') {
+                $('#Custom_Approve_XButton').removeClass('d-none');
             }
         });
         validateMsg = {
@@ -396,6 +413,7 @@
             txtSumThurValue: '<%= PageLangs.Get("eform071_validate_txtSumThurValue","週四合計時數超過24小時") %>',
             txtSumFriValue: '<%= PageLangs.Get("eform071_validate_txtSumFriValue","週五合計時數超過24小時") %>',
             txtSumSatValue: '<%= PageLangs.Get("eform071_validate_txtSumSatValue","週六合計時數超過24小時") %>',
+            IsNaNValue: '<%= PageLangs.Get("eform071_validate_IsNaNError","時數需為數字！") %>',
         };      
     </script>
 </body>

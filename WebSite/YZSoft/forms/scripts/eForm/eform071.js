@@ -246,10 +246,18 @@ function DelRow(obj) {
 }
 
 function sum(type) {
-    var sum = numeral(parseFloat(type));
-    for (var i = 1; i < type.length; i++) {
-        sum = sum.add(type[i]);
+    var sum = numeral(0); //預設要宣告這樣，才不會因為切換注音而跳錯誤訊息
+    var length = type.length;
+    var start = numeral(parseFloat(type));
+
+    if (length === undefined) {
+        sum = start; //頁面載入預設的值
     }
+
+    for (var i = 0; i < type.length; i++) {
+        sum = sum.add(type[i]); //加總每一個row的時數
+    }
+
     return format(sum.value());
 }
 
@@ -295,4 +303,13 @@ function GetPlan() {
             alert(queryFormError);
         }
     });
+}
+
+//判斷是否為數字
+function IsNaN(val, str, el) {
+    if (isNaN($(el).find('input').val())) {
+        alert(validateMsg['IsNaNValue'] + '\n');
+        $(el).find('input').val('');
+    }
+    return false;
 }
