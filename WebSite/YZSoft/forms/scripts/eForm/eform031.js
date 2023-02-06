@@ -29,17 +29,16 @@
             try {
                 var data = JSON.parse(result);
 
-                //會簽人員包含階層主管
-                if (data.DestinationUserB != null && cosignusers.indexOf(data.DestinationUserB) != -1) {
-                    TOPCO.confirm(validateMsg['CosignUserIndexOfValue'], function aa(is) {
-                        //
-                    });
-                    doTransactionresult = false;
-                    return;
-                }
-
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
+                    //會簽人員包含階層主管
+                    if (data.DestinationUserB != null && cosignusers.indexOf(data.DestinationUserB) != -1) {
+                        TOPCO.confirm(validateMsg['CosignUserIndexOfValue'], function (isConfirm) {
+                            if (!isConfirm) return;
+                        });
+                        doTransactionresult = false;
+                        return;
+                    }
                     TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
                     TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
@@ -269,8 +268,4 @@ function setGValue() {
 
     TOPCO.setFormValue('FRM031', 'ProgramManager', programanagers.join(";"));
     TOPCO.setFormValue('FRM031', 'ProgramManagerDetail', programanagersDetail.join(";"));
-}
-
-function aa(is) {
-
 }
