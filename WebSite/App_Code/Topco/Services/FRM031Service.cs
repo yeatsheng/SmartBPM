@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using YZSoft.ESB;
 
 /// <summary>
 /// FRM031Service 的摘要描述
@@ -329,5 +331,148 @@ public class FRM031Service
 
         return dataTable;
     }
+
+    public string GetPlanNo()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            var sql = string.Format(@"select seq_tjp_master.nextval as next from dual");
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+    public IEnumerable<EmpnoData> GetReceiveEmpNoData(string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            var sql = string.Format(@"select cocode,deptno,empno,empnamec from dcd003$master where empno= :empno and cocode= 'A' 
+		              and quitdate is null and estatus<> '3'");
+            var sqlParams = new { empno = empno };
+            var result = ee.Query<EmpnoData>(sql,sqlParams);
+            return result;
+        }
+    }
+    public string GetXMLPlan()
+    {
+        var result = "<xml version=\"1.0\" encoding=\"BIG5\">+EOL\r\n<sopc name=\"Chinese SOP\" pubdate= \"" + DateTime.Now.ToString() + "\" ><stage name=\"需求分析\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"需求規格訂定\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"程式編修興測試\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"整合測試\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"教育訓練\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"資料處理\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"上線\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"結案\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n</sopc>+EOL\r\n<sope title=\"English SOP\" pubdate= \" " + DateTime.Now.ToString() + "\" >+EOL \r\n</sope>+EOL\r\n</xml>+EOL\r\n";
+
+        return result;
+    }
+
+    public bool InsertPlan(Form031Data formData)
+    {
+        var receiveempno = formData.FRM031.ReceiveEmpNo;
+        var receiveempnodata = GetReceiveEmpNoData(receiveempno).FirstOrDefault();
+        var cocode = receiveempnodata.cocode;
+        var deptno = receiveempnodata.deptno;
+        var empno = receiveempnodata.empno;
+        var empnamec = receiveempnodata.empnamec;
+        var plan_date2 = Convert.ToDateTime(formData.FRM031.FinishDate) < DateTime.Now.AddDays(30) ? DateTime.Now.AddDays(30).ToString("yyyyMMdd") : formData.FRM031.FinishDate;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            ee.BeginTransaction();
+            var sql = string.Format(@"insert into tjp_master 
+                      (planno, cocode, deptno, empno, plan_desc_c, plan_date1, plan_date2, sopno, plan_sub, xuser, xdate, xtime, plan_subj_c, pps_cocode, pps_empno, pps_deptno, pps_date, pps_time, serino, pps_empnamec, plan_sub_1, plan_sub_2, NO, PLAN_HR,WORK_SDATE, WORK_EDATE,WORK_ID, PROGRESS, REAL_EDATE, PM_COCODE, pm_empno, PM_DEPTNO, PM_EMPNAMEC) 
+                      values (:planno,:cocode,:deptno:empno, :plan_desc_c, :plan_date1, :plan_date2, :sopno, :plan_sub, :xuser, :xdate, :xtime, :plan_subj_c, :pps_cocode, :pps_empno, :pps_deptno, :pps_date, :pps_time, :serino, :pps_empnamec, :plan_sub_1, :plan_sub_2, :NO, :PLAN_HR,:WORK_SDATE, :WORK_EDATE,:WORK_ID, :PROGRESS, :REAL_EDATE, :PM_COCODE, :pm_empno, :PM_DEPTNO, :PM_EMPNAMEC)");
+            var sqlParams = new
+            {
+                planno = GetPlanNo(),
+                cocode = cocode,
+                deptno = deptno,
+                empno = empno,
+                plan_desc_c = formData.FRM031.RequireList,
+                plan_date1 = DateTime.Now.ToString("yyyyMMdd"),
+                plan_date2 = plan_date2,
+                sopno = "50",
+                plan_sub = GetXMLPlan(),
+                xuser = "SYSTEM",
+                xdate = DateTime.Now.ToString("yyyyMMdd"),
+                xtime = DateTime.Now.ToString("HH:mm:ss"),
+                plan_subj_c = formData.FRM031.Gist,
+                pps_cocode = formData.FRM031.CoCode,
+                pps_empno = formData.APP_EFORM_COMMON.ApplyEmpNo,
+                pps_deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                pps_date = "",
+                pps_time = "",
+                serino = formData.FRM031.FormInstID,
+                pps_empnamec = formData.APP_EFORM_COMMON.ApplyEmpName,
+                plan_sub_1 = "",
+                plan_sub_2 = "",
+                NO = "1",
+                PLAN_HR = "0",
+                WORK_SDATE = "",
+                WORK_EDATE = "",
+                WORK_ID = BizTjp.getSeq_WorkID(),
+                PROGRESS = "0",
+                REAL_EDATE = "",
+                PM_COCODE = "A",
+                pm_empno = empno,
+                PM_DEPTNO = deptno,
+                PM_EMPNAMEC = empnamec
+            };
+            ee.Execute(sql, sqlParams);
+            ee.Commit();
+        }
+        return true;
+    }   
+    public bool InsertPlanParter(Form031Data formData, UserInfoModel loginUser)
+    {
+        var receiveempno = formData.FRM031.ReceiveEmpNo;
+        var receiveempnodata = GetReceiveEmpNoData(receiveempno).FirstOrDefault();
+        var cocode = receiveempnodata.cocode;
+        var empno = receiveempnodata.empno;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            ee.BeginTransaction();
+            var sql = string.Format(@"insert into tjp_PARTNER (COCODE_G,PLANNO,PART_COCODE,PART_EMPNO,EMPNO,XUSER,XDATE,XTIME,WORK_ID,PROGRESS,REAL_EDATE) 
+                      values (:COCODE_G,:PLANNO,:PART_COCODE,:PART_EMPNO,:EMPNO,:XUSER,:XDATE,:XTIME,:WORK_ID,:PROGRESS,:REAL_EDATE) ");
+            var sqlParams = new { COCODE_G = cocode, PLANNO = GetPlanNo(), PART_COCODE = "A", PART_EMPNO = empno, EMPNO = loginUser.UserID, XUSER = loginUser.UserName, XDATE = DateTime.Now.ToString("yyyyMMdd"), XTIME = DateTime.Now.ToString("HH:mm:ss"), WORK_ID = BizTjp.getSeq_WorkID(), PROGRESS = "0", REAL_EDATE = "" };
+            ee.Execute(sql, sqlParams);
+            ee.Commit();
+        }
+        return true;
+    }
+    public IEnumerable<SopName> GetSopName()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            var sql = string.Format(@"select NAME from tpm_sop_detail where sopno = 50");
+            var result = ee.Query<SopName>(sql);
+            return result;
+        }
+    }
+    public bool InsertPlanDetail()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            ee.BeginTransaction();
+            var sql = string.Format(@"insert into tjp_master_detail (PLANNO,SOPNO,SOP_CODE,WORK_ID) 
+                      values");
+            foreach (var d1 in GetSopName())
+            {
+                ee.Execute(sql, new
+                {
+                    PLANNO = GetPlanNo(),
+                    SOPNO = "50",
+                    SOP_CODE = d1.NAME,
+                    WORK_ID= BizTjp.getSeq_WorkID()
+                });
+            }
+            ee.Commit();
+        }
+        return true;
+    }
     #endregion
+}
+
+public class EmpnoData
+{
+    public string cocode { get; set; }
+    public string deptno { get; set; }
+    public string empno { get; set; }
+    public string empnamec { get; set; }
+}
+public class SopName
+{
+    public string NAME { get; set; }
 }
