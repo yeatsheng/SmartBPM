@@ -221,10 +221,15 @@ public class BaseForm : System.Web.UI.Page
 
         var waData = new WAModel
         {
-            Action = Request.AppRelativeCurrentExecutionFilePath.Replace("~/YZSoft/Forms/XForm/", ""),
-            App = "BPM",
+            Action = PageName,
             ReqUrl = _tamSrv.GetReqURL(),
-            Timeout = string.Format("{0:0.00}", (DateTime.Now.Ticks - BeginTime.Ticks) / 10000000.0)
+            Timeout = string.Format("{0:0.00}", (DateTime.Now.Ticks - BeginTime.Ticks) / 10000000.0),
+            JsonAPPSource = new WAAPPModel
+            {
+                PageName = PageName,
+                ProjName = "BPM",
+                Category = "BPM",
+            }
         };
 
         _wamSrv.SaveWA(waData);
