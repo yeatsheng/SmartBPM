@@ -43,8 +43,14 @@
 
         if (Request["tid"] != null)
         {
+            hidDataTid.Value = Request["tid"].ToString();
             var bpStation = GetBPstation();
             hidBpStation.Value = bpStation;
+
+            if (Request["pid"] != null)
+            {
+                hidDataPid.Value = Request["pid"].ToString();
+            }
 
             if (bpStation.Equals("C"))
             {
@@ -362,7 +368,7 @@
                             </div>
                             <div class="col-2 ContentB">
                                 <aspxform:XTextBox ID="txtExpfinishHour" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblExpfinishHour" runat="server" Visible="false"></aspxform:XLabel><%=PageLangs.Get("EForm031_Hour", "小時")%>
+                                <aspxform:XLabel ID="lblExpfinishHour" runat="server" Visible="false"></aspxform:XLabel><span class="Title"><%=PageLangs.Get("EForm031_Hour", "小時")%></span>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -421,7 +427,7 @@
                                                 <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <aspxform:XLabel ID="lblExpfinishHourD" runat="server"></aspxform:XLabel><%=PageLangs.Get("EForm031_Hour", "小時")%>
+                                                <aspxform:XLabel ID="lblExpfinishHourD" runat="server"></aspxform:XLabel><span class="Title"><%=PageLangs.Get("EForm031_Hour", "小時")%></span>
                                             </div>
                                         </div>
                                         <div class="row TBborder">
@@ -525,6 +531,8 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidDataTid" runat="server" />
+                <input type="hidden" id="hidDataPid" runat="server" />
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -538,15 +546,22 @@
             }
 
             TOPCO.FnsReady.push(function () {
-                var now = new Date(); //當前日期
-                var today = formatInputDate(now);
                 if ($("#hidBpStation").val() == "D") {
-                    $('#lblAcceptDate span').text(today);
                     $('#hidXUser input').val(YZSoft.LoginUser.UserID);
                     $('#hidXUserName input').val(YZSoft.LoginUser.UserName);
                     agent.findGridFromTableName('', 'FRM031_D1').clearBlocks();
                 }
             });
+
+            TOPCO.FnAfterPost = function (info) {
+                if (info.success == true) {
+                    var bpStation = $("#hidBpStation").val();
+
+                    if (bpStation === "D") {
+                        sendHR();
+                    }
+                }
+            }
 
             validateMsg = {
                 hasReceiver: '<%= PageLangs.Get("EForm029_Msg_HasReceiver","已選取此接案人！") %>',

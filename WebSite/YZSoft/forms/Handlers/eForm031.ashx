@@ -48,6 +48,69 @@ public class eForm031 : YZServiceHandler
                 break;
         }
 
+        if (bpStation == "C")
+        {
+            _frmSrv.InsertPlan(formData);
+            _frmSrv.InsertPlanParter(formData, LoginUser);
+            _frmSrv.InsertPlanDetail();
+        }
+
         return result;
+    }
+
+    private object SendRemindEmail(HttpContext context)
+    {
+        var formData = GetFormData<Form031Data>();
+        var mailContent = GetEmailContent(formData);
+        try
+        {
+            return new Result
+            {
+                success = _msgSrv.Send(new MessageModel
+                {
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ExtKey = formData.APP_EFORM_COMMON.FormInstID,
+                    Category = "eForm031Reminder",
+                    Subject = string.Format("【通知】電腦程式需求單({0})", formData.APP_EFORM_COMMON.FormInstID),
+                    Body = mailContent.ToString(),
+                    Receiver = formData.APP_EFORM_COMMON.ApplyEmpNo,
+                    CcReceiver = formData.FRM031.ReceiveEmpNo,
+                    SUser = LoginUser.UserID,
+                    XUser = LoginUser.UserID
+                })
+            };
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("發起電腦程式需求單通知失敗：{0} {1}",
+               formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+
+            return new Result { success = false };
+        }
+    }
+    private StringBuilder GetEmailContent(Form031Data formData)
+    {
+        StringBuilder _sb = new StringBuilder();
+        _sb.Append("本郵件為電子表單系統自動通知，請勿回覆，謝謝!<br>");
+        _sb.Append("<br>");
+        _sb.Append("長官您好! 通知您以下訊息：<br>");
+        _sb.Append("<br>");
+        _sb.Append("電腦程式需求單進度更新訊息如下：<br>");
+        _sb.AppendFormat("系統類別：{0}<br>", formData.FRM031.SystemName);
+        _sb.AppendFormat("接案人：{0}<br>", formData.FRM031.ReceiveEmpDetail);
+        _sb.AppendFormat("主旨：{0}<br>", formData.FRM031.Gist);
+        _sb.AppendFormat("接單日期：{0}<br>", formData.FRM031.AcceptDate);
+        _sb.AppendFormat("預計完成日：{0}<br>", formData.FRM031.ExpfinishDate);
+        _sb.AppendFormat("工時估算：{0}<br>", "");
+        _sb.AppendFormat("實際完成日：{0}<br>", formData.FRM031.ActfinishDate);
+        _sb.AppendFormat("交付驗收日：{0}<br>", formData.FRM031.DeliveryDate);
+        _sb.AppendFormat("更新說明：<br>{0}<br>", "");
+        _sb.AppendFormat("表單連結：{0}<br>", "");
+        _sb.Append("<br>");
+        _sb.Append("<br>");
+        _sb.Append("Best Regards<br>");
+        _sb.Append("Information Management Div<br>");
+        _sb.Append("TOPCO SCIENTIFIC Co., LTD<br>");
+        return _sb;
     }
 }

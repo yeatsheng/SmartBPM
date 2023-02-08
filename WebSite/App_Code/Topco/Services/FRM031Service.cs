@@ -272,7 +272,11 @@ public class FRM031Service
 
         return dataTable;
     }
-
+    /// <summary>
+    /// 取得程式管理人資料
+    /// </summary>
+    /// <param name="CoCode">公司別</param>
+    /// <returns>程式管理人資料</returns>
     public DataTable GetProgramManager(string CoCode)
     {
         var dataTable = new DataTable();
@@ -331,7 +335,10 @@ public class FRM031Service
 
         return dataTable;
     }
-
+    /// <summary>
+    /// 取得新的日報工作計畫序號
+    /// </summary>
+    /// <returns>工作計畫序號資料</returns>
     public string GetPlanNo()
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
@@ -341,6 +348,11 @@ public class FRM031Service
             return result != null ? result.ToString() : string.Empty;
         }
     }
+    /// <summary>
+    /// 取得接案人資訊
+    /// </summary>
+    /// <param name="empno">接案人工號</param>
+    /// <returns>接案人資訊</returns>
     public IEnumerable<EmpnoData> GetReceiveEmpNoData(string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
@@ -352,13 +364,21 @@ public class FRM031Service
             return result;
         }
     }
+    /// <summary>
+    /// 組成工作計畫XML
+    /// </summary>
+    /// <returns>工作計畫XML</returns>
     public string GetXMLPlan()
     {
         var result = "<xml version=\"1.0\" encoding=\"BIG5\">+EOL\r\n<sopc name=\"Chinese SOP\" pubdate= \"" + DateTime.Now.ToString() + "\" ><stage name=\"需求分析\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"需求規格訂定\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"程式編修興測試\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"整合測試\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"教育訓練\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"資料處理\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"上線\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"結案\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n</sopc>+EOL\r\n<sope title=\"English SOP\" pubdate= \" " + DateTime.Now.ToString() + "\" >+EOL \r\n</sope>+EOL\r\n</xml>+EOL\r\n";
 
         return result;
     }
-
+    /// <summary>
+    /// 插入工作計畫主資料表
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
     public bool InsertPlan(Form031Data formData)
     {
         var receiveempno = formData.FRM031.ReceiveEmpNo;
@@ -414,7 +434,13 @@ public class FRM031Service
             ee.Commit();
         }
         return true;
-    }   
+    }
+    /// <summary>
+    /// 插入工作夥伴資料表
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
     public bool InsertPlanParter(Form031Data formData, UserInfoModel loginUser)
     {
         var receiveempno = formData.FRM031.ReceiveEmpNo;
@@ -432,6 +458,10 @@ public class FRM031Service
         }
         return true;
     }
+    /// <summary>
+    /// 取得工作項目資料
+    /// </summary>
+    /// <returns>工作項目資料</returns> 
     public IEnumerable<SopName> GetSopName()
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
@@ -441,13 +471,17 @@ public class FRM031Service
             return result;
         }
     }
+    /// <summary>
+    /// 插入工作計畫明細資料表
+    /// </summary>
+    /// <returns></returns> 
     public bool InsertPlanDetail()
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
             ee.BeginTransaction();
             var sql = string.Format(@"insert into tjp_master_detail (PLANNO,SOPNO,SOP_CODE,WORK_ID) 
-                      values");
+                      values (:PLANNO,:SOPNO,:SOP_CODE,:WORK_ID)");
             foreach (var d1 in GetSopName())
             {
                 ee.Execute(sql, new

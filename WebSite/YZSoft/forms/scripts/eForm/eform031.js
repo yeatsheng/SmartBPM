@@ -196,23 +196,27 @@ function addD1Row() {
     var now = new Date(); //當前日期
     var today = formatInputDate(now);
     var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
+    if ($('#dtpExpfinishDate input').val() == '' || $('#txtExpfinishHour input').val() == '' || $('#txtUpdateList textarea').val() == '') {
+        alert('預計完成日、工時估算及更新說明為必填！');
+        return;
+    }
     grid.insertBlockAbove(0, 1);//在第一行前面添加一行
-    $("div[id=lblExpfinishDate]").eq(0).find('span').text($('#dtpExpfinishDate input').val());
-    $("div[id=lblExpfinishHour]").eq(0).find('span').text($('#txtExpfinishHour input').val());
-    $("div[id=lblActfinishDate]").eq(0).find('span').text($('#dtpActfinishDate input').val());
-    $("div[id=lblDeliveryDate]").eq(0).find('span').text($('#dtpDeliveryDate input').val());
+    $("div[id=lblExpfinishDateD]").eq(0).find('span').text($('#dtpExpfinishDate input').val());
+    $("div[id=lblExpfinishHourD]").eq(0).find('span').text($('#txtExpfinishHour input').val());
+    $("div[id=lblActfinishDateD]").eq(0).find('span').text($('#dtpActfinishDate input').val());
+    $("div[id=lblDeliveryDateD]").eq(0).find('span').text($('#dtpDeliveryDate input').val());
     $("div[id=lblUpdateList]").eq(0).find('span').text($('#txtUpdateList textarea').val());
-    $("div[id=lblExpfinishDate]").eq(0).find('span').addClass('text-primary');
-    $("div[id=lblExpfinishHour]").eq(0).find('span').addClass('text-primary');
-    $("div[id=lblActfinishDate]").eq(0).find('span').addClass('text-primary');
-    $("div[id=lblDeliveryDate]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblXDateTime]").eq(0).find('span').text(today);
     for (var i = 1; i < grid.Blocks.length; i++) {
-        $("div[id=lblExpfinishDate]").eq(i).find('span').removeClass('text-primary');
-        $("div[id=lblExpfinishHour]").eq(i).find('span').removeClass('text-primary');
-        $("div[id=lblActfinishDate]").eq(i).find('span').removeClass('text-primary');
-        $("div[id=lblDeliveryDate]").eq(i).find('span').removeClass('text-primary');
+        $("div[id=lblExpfinishDateD]").eq(i).find('span').removeClass('text-primary');
+        $("div[id=lblExpfinishHourD]").eq(i).find('span').removeClass('text-primary');
+        $("div[id=lblActfinishDateD]").eq(i).find('span').removeClass('text-primary');
+        $("div[id=lblDeliveryDateD]").eq(i).find('span').removeClass('text-primary');
         $("div[id=lblUpdateList]").eq(i).find('span').removeClass('text-primary');
     }
     $('#dtpExpfinishDate input').val('');
@@ -299,5 +303,27 @@ function EnabledatcReceiver(val, e, target) {
         $('#atcReceiver_txt_Text').val('');
         $("#atcReceiver_txt_Value").val('');
         $('#atcReceiver_txt_Text').attr('disabled', true);
+    }
+}
+
+function SendMail() {
+    var tid = $("#hidDataTid").val();
+
+    if (tid != "" && tid != undefined) {
+        var pid = $("#hidDataPid").val();
+        param = "&pid=" + pid + "&tid=" + tid;
+
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm031.ashx?method=SendRemindEmail' + param,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
     }
 }
