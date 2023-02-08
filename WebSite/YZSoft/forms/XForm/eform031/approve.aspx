@@ -558,13 +558,18 @@
                     var bpStation = $("#hidBpStation").val();
 
                     if (bpStation === "D") {
-                        sendHR();
+                        SendMail();
                     }
                 }
             }
 
             validateMsg = {
-                hasReceiver: '<%= PageLangs.Get("EForm029_Msg_HasReceiver","已選取此接案人！") %>',
+                hasReceiver: '<%= PageLangs.Get("EForm031_Msg_HasReceiver","已選取此接案人！") %>',
+                d1Value: '<%= PageLangs.Get("eform031_validate_d1","預計完成日、工時估算及更新說明為必填！") %>',
+                dtpExpfinishDateValue: '<%= PageLangs.Get("eform031_validate_dtpExpfinishDate","【預計完成日】不可早於【接單日期】") %>',
+                dtpActfinishDateValue: '<%= PageLangs.Get("eform031_validate_dtpActfinishDate","【實際完成日】不可早於【接單日期】") %>',
+                dtpDeliveryDateValue: '<%= PageLangs.Get("eform031_validate_dtpDeliveryDate","【交付驗收日】不可早於【接單日期】") %>',
+                d1SameValue: '<%= PageLangs.Get("eform031_validate_d1Same","未有日期變更或更新說明") %>',
             };
         </script>
     </form>

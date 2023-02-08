@@ -196,8 +196,30 @@ function addD1Row() {
     var now = new Date(); //當前日期
     var today = formatInputDate(now);
     var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
+    var length = agent.findGridFromTableName('', 'FRM031_D1').getBlockCountDom();//獲取當前明細表總行數
+    //檢核必填欄位：若預計完成日、工時估算及更新說明欄位未填寫
     if ($('#dtpExpfinishDate input').val() == '' || $('#txtExpfinishHour input').val() == '' || $('#txtUpdateList textarea').val() == '') {
-        alert('預計完成日、工時估算及更新說明為必填！');
+        alert(validateMsg['d1Value']);
+        return;
+    }
+    //若預計完成日小於接單日期
+    if (formatInputDate(new Date($('#dtpExpfinishDate input').val())) < formatInputDate(new Date($('#lblAcceptDate span').text()))) {
+        alert(validateMsg['dtpExpfinishDateValue']);
+        return;
+    }
+    //若實際完成日不為空 且 實際完成日小於接單日期
+    if ($('#dtpActfinishDate input').val() != '' && formatInputDate(new Date($('#dtpActfinishDate input').val())) < formatInputDate(new Date($('#lblAcceptDate span').text()))) {
+        alert(validateMsg['dtpActfinishDateValue']);
+        return;
+    }
+    //若交付驗收日不為空 且 交付驗收日小於接單日期
+    if ($('#dtpDeliveryDate input').val() != '' && formatInputDate(new Date($('#dtpDeliveryDate input').val())) < formatInputDate(new Date($('#lblAcceptDate span').text()))) {
+        alert(validateMsg['dtpDeliveryDateValue']);
+        return;
+    }
+    //檢核輸入資料與前一筆資料是否相同。若更新歷程的明細有資料，最後一筆欄位有值的資料與目前輸入欄位的值相同時
+    if (length > 0 && formatInputDate(new Date($('#dtpExpfinishDate input').val())) == formatInputDate(new Date($("div[id=lblExpfinishDateD]").eq(0).find('span').text()))) {
+        alert(validateMsg['d1SameValue']);
         return;
     }
     grid.insertBlockAbove(0, 1);//在第一行前面添加一行
