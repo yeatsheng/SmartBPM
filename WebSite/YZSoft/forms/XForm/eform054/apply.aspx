@@ -191,7 +191,7 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm112_MailNumber", "需求日期")%>
                             </div>
-                            <div class="col-2 ContentA AlignL">
+                            <div class="col-3 ContentA AlignL">
                                 <aspxform:XDateTimePicker ID="dptUseTimeS" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <aspxform:XLabel ID="XLabel1" runat="server" Text="自"><%=PageLangs.Get("EForm012_CheckItemMark", "自")%></aspxform:XLabel>
 
