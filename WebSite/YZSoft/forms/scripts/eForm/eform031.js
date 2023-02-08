@@ -115,6 +115,34 @@ function validation(data) {
             return false;
         }
     }   
+    if ($('#hidBpStation').val() == 'D') {
+        var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
+        var length = agent.findGridFromTableName('', 'FRM031_D1').getBlockCountDom();//獲取當前明細表總行數
+        if (length < 1) {
+            msg += (validateMsg['d1NoDataValue'] + '\n');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        else {
+            for (var i = 1; i < grid.Blocks.length; i++) {
+                if ($("div[id=lblActfinishDateD]").eq(i).find('span').text() == '') {
+                    msg += (validateMsg['lblActfinishDateDValue'] + '\n');
+                    if (msg != '') alert(msg);
+                    return false;
+                }
+                if ($("div[id=lblDeliveryDateD]").eq(i).find('span').text() == '') {
+                    msg += (validateMsg['lblDeliveryDateDValue'] + '\n');
+                    if (msg != '') alert(msg);
+                    return false;
+                }
+            }
+        }
+        if (frm031["DisposeList"] == '') {
+            msg += (validateMsg['txtDisposeListValue'] + '\n');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
 
     if (msg != '') alert(msg);
 
@@ -225,8 +253,10 @@ function addD1Row() {
     grid.insertBlockAbove(0, 1);//在第一行前面添加一行
     $("div[id=lblExpfinishDateD]").eq(0).find('span').text($('#dtpExpfinishDate input').val());
     $("div[id=lblExpfinishHourD]").eq(0).find('span').text($('#txtExpfinishHour input').val());
-    $("div[id=lblActfinishDateD]").eq(0).find('span').text($('#dtpActfinishDate input').val());
-    $("div[id=lblDeliveryDateD]").eq(0).find('span').text($('#dtpDeliveryDate input').val());
+    if ($('#dtpActfinishDate input').val() != '' && $('#dtpDeliveryDate input').val() != '') {
+        $("div[id=lblActfinishDateD]").eq(0).find('span').text($('#dtpActfinishDate input').val());
+        $("div[id=lblDeliveryDateD]").eq(0).find('span').text($('#dtpDeliveryDate input').val());
+    }
     $("div[id=lblUpdateList]").eq(0).find('span').text($('#txtUpdateList textarea').val());
     $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');

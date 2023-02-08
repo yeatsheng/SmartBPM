@@ -111,7 +111,7 @@
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblRequireClass" runat="server" RepeatDirection="Horizontal">
                                 <asp:ListItem Value="0" Text="新增程式"></asp:ListItem>
-                                <asp:ListItem Value="1" Text="修改程式"></asp:ListItem>
+                                <asp:ListItem Value="1" Text="修改程式" Selected="True"></asp:ListItem>
                             </aspxform:XRadioButtonList>
                             <aspxform:XTextBox ID="hidRequireClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>

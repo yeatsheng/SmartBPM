@@ -117,6 +117,12 @@
                     divProgramManagerExp.Visible = true;
                 }
             }
+
+            //顯示瞭解按鈕
+            if (bpStation.Equals("H") || bpStation.Equals("I") || bpStation.Equals("J") || bpStation.Equals("D") || bpStation.Equals("G"))
+            {
+                uceFormApply.HasUnderstand = true;
+            }
         }
         atcReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
         atcReceiver.DataBind();
@@ -570,6 +576,10 @@
                 dtpActfinishDateValue: '<%= PageLangs.Get("eform031_validate_dtpActfinishDate","【實際完成日】不可早於【接單日期】") %>',
                 dtpDeliveryDateValue: '<%= PageLangs.Get("eform031_validate_dtpDeliveryDate","【交付驗收日】不可早於【接單日期】") %>',
                 d1SameValue: '<%= PageLangs.Get("eform031_validate_d1Same","未有日期變更或更新說明") %>',
+                d1NoDataValue: '<%= PageLangs.Get("eform031_validate_d1NoData","您尚未將專案進度存檔") %>',
+                lblActfinishDateDValue: '<%= PageLangs.Get("eform031_validate_lblActfinishDateD","您尚未存檔【實際完成日】") %>',
+                lblDeliveryDateDValue: '<%= PageLangs.Get("eform031_validate_lblDeliveryDateD","您尚未存檔【交付驗收日】") %>',
+                txtDisposeListValue: '<%= PageLangs.Get("eform031_validate_txtDisposeList","處理與影響說明為必填！") %>',
             };
         </script>
     </form>
