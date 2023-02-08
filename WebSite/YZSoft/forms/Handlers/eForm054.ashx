@@ -1,4 +1,4 @@
-﻿<%@ WebHandler Language="C#" Class="eForm0054" %>
+﻿<%@ WebHandler Language="C#" Class="eForm054" %>
 
 using System;
 using System.Web;
@@ -11,13 +11,13 @@ using System.Text;
 using Topco.DAL;
 using Topco.Utility.Services;
 
-public class eForm0054 : YZServiceHandler
+public class eForm054 : YZServiceHandler
 {
     private readonly IMsgService _msgSrv;
     private readonly FRM054Service _frmSrv;
     private readonly ProcessService _processSrv;
 
-    public eForm0054()
+    public eForm054()
     {    
         _msgSrv = new MsgService();
         _frmSrv = new FRM054Service(_dbSrv);
