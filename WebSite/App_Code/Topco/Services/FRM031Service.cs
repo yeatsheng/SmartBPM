@@ -1,4 +1,5 @@
-﻿using System;
+﻿using iTextSharp.text;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
@@ -354,7 +355,7 @@ public class FRM031Service
     /// <param name="empno">接案人工號</param>
     /// <returns>接案人資訊</returns>
     public IEnumerable<EmpnoData> GetReceiveEmpNoData(string empno)
-    {
+    {        
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
             var sql = string.Format(@"select cocode,deptno,empno,empnamec from dcd003$master where empno= :empno and cocode= 'A' 
@@ -382,6 +383,11 @@ public class FRM031Service
     public bool InsertPlan(Form031Data formData)
     {
         var receiveempno = formData.FRM031.ReceiveEmpNo;
+        if (receiveempno.Contains(";"))
+        {
+            string[] sArray = receiveempno.Split(';');
+            receiveempno = sArray[0];
+        }
         var receiveempnodata = GetReceiveEmpNoData(receiveempno).FirstOrDefault();
         var cocode = receiveempnodata.cocode;
         var deptno = receiveempnodata.deptno;
@@ -444,16 +450,29 @@ public class FRM031Service
     public bool InsertPlanParter(Form031Data formData, UserInfoModel loginUser)
     {
         var receiveempno = formData.FRM031.ReceiveEmpNo;
-        var receiveempnodata = GetReceiveEmpNoData(receiveempno).FirstOrDefault();
-        var cocode = receiveempnodata.cocode;
-        var empno = receiveempnodata.empno;
+        string[] sArray = receiveempno.Split(';');
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
             ee.BeginTransaction();
             var sql = string.Format(@"insert into tjp_PARTNER (COCODE_G,PLANNO,PART_COCODE,PART_EMPNO,EMPNO,XUSER,XDATE,XTIME,WORK_ID,PROGRESS,REAL_EDATE) 
                       values (:COCODE_G,:PLANNO,:PART_COCODE,:PART_EMPNO,:EMPNO,:XUSER,:XDATE,:XTIME,:WORK_ID,:PROGRESS,:REAL_EDATE) ");
-            var sqlParams = new { COCODE_G = cocode, PLANNO = GetPlanNo(), PART_COCODE = "A", PART_EMPNO = empno, EMPNO = loginUser.UserID, XUSER = loginUser.UserName, XDATE = DateTime.Now.ToString("yyyyMMdd"), XTIME = DateTime.Now.ToString("HH:mm:ss"), WORK_ID = BizTjp.getSeq_WorkID(), PROGRESS = "0", REAL_EDATE = "" };
-            ee.Execute(sql, sqlParams);
+            foreach (var item in sArray)
+            {
+                ee.Execute(sql, new
+                {
+                    COCODE_G = GetReceiveEmpNoData(item).FirstOrDefault().cocode,
+                    PLANNO = GetPlanNo(),
+                    PART_COCODE = "A",
+                    PART_EMPNO = GetReceiveEmpNoData(item).FirstOrDefault().empno,
+                    EMPNO = loginUser.UserID,
+                    XUSER = loginUser.UserName,
+                    XDATE = DateTime.Now.ToString("yyyyMMdd"),
+                    XTIME = DateTime.Now.ToString("HH:mm:ss"),
+                    WORK_ID = BizTjp.getSeq_WorkID(),
+                    PROGRESS = "0",
+                    REAL_EDATE = ""
+                });
+            }
             ee.Commit();
         }
         return true;

@@ -48,7 +48,7 @@ public class eForm031 : YZServiceHandler
                 break;
         }
 
-        if (bpStation == "C")
+        if (bpStation == "C" && !string.IsNullOrEmpty(formData.FRM031.ReceiveEmpNo))
         {
             _frmSrv.InsertPlan(formData);
             _frmSrv.InsertPlanParter(formData, LoginUser);
@@ -60,7 +60,9 @@ public class eForm031 : YZServiceHandler
 
     private object SendRemindEmail(HttpContext context)
     {
-        var formData = GetFormData<Form031Data>();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form031Data>();
+        var tid = yzReq.GetString("tid");
         var mailContent = GetEmailContent(formData);
         try
         {
