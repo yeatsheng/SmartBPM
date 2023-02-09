@@ -25,21 +25,26 @@
         uceFormHeader.FormName = formName;
         // 多國語處理
         //InitializeLang();
+        var bpStation = GetBPstation();
+        hfBpStation.Value = bpStation;
 
         #region BPM綁定主表資料欄位
         ddlApplicationType.XDataBind = ddlApplicationType.GetBPMBindingString(masterTable);
         rblCarClass.XDataBind = rblCarClass.GetBPMBindingString(masterTable);
-        txtCarNO.XDataBind = txtCarNO.GetBPMBindingString(masterTable);//車輛牌照號碼
-        txtCarType.XDataBind = txtCarType.GetBPMBindingString(masterTable);
-        txtCarColor.XDataBind = txtCarColor.GetBPMBindingString(masterTable);
-        txtCarCC.XDataBind = txtCarCC.GetBPMBindingString(masterTable);
-        dptUseDate.XDataBind = dptUseDate.GetBPMBindingString(masterTable);
+        lblCarNO.XDataBind = lblCarNO.GetBPMBindingString(masterTable);//車輛牌照號碼
+        lblCarType.XDataBind = lblCarType.GetBPMBindingString(masterTable);
+        ddlCarType.XDataBind = ddlCarType.GetBPMBindingString(masterTable);
+        lblCarColor.XDataBind = lblCarColor.GetBPMBindingString(masterTable);
+        lblCarCC.XDataBind = lblCarCC.GetBPMBindingString(masterTable);
+        //dptUseDate.XDataBind = dptUseDate.GetBPMBindingString(masterTable);
+        hidUseDate.XDataBind = hidUseDate.GetBPMBindingString(masterTable);
         rblCarportType.XDataBind = rblCarportType.GetBPMBindingString(masterTable);
-        txtVisitor.XDataBind = txtVisitor.GetBPMBindingString(masterTable);
+        lblVisitor.XDataBind = lblVisitor.GetBPMBindingString(masterTable);
         ddlUseTimeS.XDataBind = ddlUseTimeS.GetBPMBindingString(masterTable);
         ddlUseTimeE.XDataBind = ddlUseTimeE.GetBPMBindingString(masterTable);
         #endregion
         ddlApplicationType.HiddenExpress = string.Format("javascript('ddlAppTypechangeapply',{0})", ddlApplicationType.XDataBind);
+        lblUseDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidUseDate.XDataBind);
 
         if (Request["did"] != null)
         {
@@ -96,7 +101,7 @@
                         
                     </div>
                     <div class="row TBborder" id="div_parking">
-
+                        <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm112_MailSource", "車輛類別")%>
                         </div>
@@ -105,23 +110,23 @@
                                 <aspxform:XRadioButtonList ID="rblCarClass" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                     <asp:ListItem Value="1" id="rblCarClass_1" type="radio" name="CarClassOptions" Text="機車" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblCarClass_2" type="radio" name="CarClassOptions" Text="轎車"></asp:ListItem>
-                                    <asp:ListItem Value="2" id="rblCarClass_3" type="radio" name="CarClassOptions" Text="休旅車"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblCarClass_3" type="radio" name="CarClassOptions" Text="休旅車"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                         </div>
       
+                        </div>
                         <div class="row TBborder" >
                         <div class="col-2 Title bg-gray" id="ParkingCarNo">
                             <%=PageLangs.Get("EForm112_MailNumber", "車輛牌照號碼")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtCarNO" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblCarNO" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray" >	
                             <%=PageLangs.Get("EForm112_ExpressCompany", "車輛型式")%>
                         </div>
                         <div class="col-4 ContentA AlignL" >
-                            <aspxform:XTextBox ID="txtCarType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
-                        
+                        <aspxform:XLabel ID="lblCarType" runat="server"></aspxform:XLabel>
                             <aspxform:XDropDownList ID="ddlCarType" runat="server" Enabled="false"> 
                                     <asp:ListItem Value="00" >轎車</asp:ListItem>
                                     <asp:ListItem Value="01">休旅車</asp:ListItem>
@@ -137,49 +142,45 @@
                                 <%=PageLangs.Get("EForm112_MailNumber", "顏色")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
-                                <aspxform:XTextBox ID="txtCarColor" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblCarColor" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-2 Title bg-gray" id="ParkingCarCCTit">
                                 <%=PageLangs.Get("EForm112_ExpressCompany", "排氣量")%>
                             </div>
                             <div class="col-4 ContentA AlignL" id="ParkingCarCC">
-                                <aspxform:XTextBox ID="txtCarCC" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblCarCC" runat="server"></aspxform:XLabel>
                             </div>
 
                             <div class="col-2 Title bg-gray" id="TempVisitorTit">
                                 <%=PageLangs.Get("EForm112_ExpressCompany", "來賓姓名或單位")%>
                             </div>
                             <div class="col-4 ContentA AlignL" id="TempVisitor">
-                                <aspxform:XTextBox ID="txtVisitor" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblVisitor" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
                         <div class="row TBborder" id="ParkingDate">
+
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm112_MailNumber", "需求日期")%>
                             </div>
                             <div class="col-4 ContentA AlignL" id="changedate1">
-                                <aspxform:XDateTimePicker ID="dptUseDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2 Title bg-gray" id="changedate2">
                                 <%=PageLangs.Get("EForm112_ExpressCompany", "車位種類")%>
                             </div>
                             <div class="col-4 tr-box" id="changedate3">
-                                <aspxform:XTextBox ID="disCarportType" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XRadioButtonList ID="rblCarportType" runat="server" RepeatDirection="Horizontal">
+                                <aspxform:XTextBox ID="disCarportType" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblCarportType" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                     <asp:ListItem Value="1" id="rblCarportType_1" name="MailTypeOptions" Text="免費停車位" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblCarportType_2" name="MailTypeOptions" Text="收費停車位" ></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                             </div>
                     
-
-
-                            <%--<div class="col-3 ContentA AlignL" id="date1">
-
-                            </div>--%>
-
                             <div class="col-2 ContentB" id="date2">
                                <aspxform:XLabel ID="XLabel1" runat="server" Text="自"><%=PageLangs.Get("EForm012_CheckItemMark", "自")%></aspxform:XLabel>
-                                <aspxform:XDropDownList ID="ddlUseTimeS" runat="server">
+                                <aspxform:XDropDownList ID="ddlUseTimeS" runat="server" Enabled="false">
                                     <asp:ListItem Value="08:00" >08:00</asp:ListItem>
                                     <asp:ListItem Value="08:30">08:30</asp:ListItem>
                                     <asp:ListItem Value="09:00" >09:00</asp:ListItem>
@@ -213,7 +214,7 @@
                         
                             <div class="col-2 ContentB" id="date3">
                             <aspxform:XLabel ID="XLabel2" runat="server" Text="到"><%=PageLangs.Get("EForm012_CheckItemMark", "到")%></aspxform:XLabel>
-                                <aspxform:XDropDownList ID="ddlUseTimeE" runat="server">
+                                <aspxform:XDropDownList ID="ddlUseTimeE" runat="server" Enabled="false">
                                     <asp:ListItem Value="08:00" >08:00</asp:ListItem>
                                     <asp:ListItem Value="08:30">08:30</asp:ListItem>
                                     <asp:ListItem Value="09:00" >09:00</asp:ListItem>
@@ -307,9 +308,7 @@
                     </div>
                     <div class="mt-4">
                     <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -349,19 +348,10 @@
                 atcODValue: '<%= PageLangs.Get("eform006_validate_OD","請選擇值星主管") %>',--%>
             };
 
-            TOPCO.FnBeforeDraft = function (data) {
-                return doTransaction(data);
-            }
-
-            TOPCO.FnBeforeSubmit = function (data) {
-                return doTransaction(data);
-            }
+            
         });
-        TOPCO.FnsReady.push(function () {
-
-            TOPCO.lockRejectForm();
-        });
+        
     </script>
-    <script src="../../scripts/eForm/eform054.js?20230207001"></script>
+    <script src="../../scripts/eForm/eform054.js?20230207003"></script>
 </body>
 </html>

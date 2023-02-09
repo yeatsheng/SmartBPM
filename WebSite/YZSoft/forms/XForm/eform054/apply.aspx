@@ -25,6 +25,14 @@
         uceFormHeader.FormName = formName;
         // 多國語處理
         //InitializeLang();
+        //string date = DateTime.Now.ToString("MMdd");
+        //if (!((date.CompareTo("1201") >= 0 && date.CompareTo("1220") <= 0) || (date.CompareTo("0601") >= 0 && date.CompareTo("0620") <= 0)))
+        //{
+
+
+        //    //MessageBox.Alert(Response, this.GetLocalResourceObject("msg_validate_01").ToString());
+        //    //return false;
+        //}
 
         #region BPM綁定主表資料欄位
         ddlApplicationType.XDataBind = ddlApplicationType.GetBPMBindingString(masterTable);
@@ -40,6 +48,7 @@
         ddlUseTimeE.XDataBind = ddlUseTimeE.GetBPMBindingString(masterTable);
         #endregion
         ddlApplicationType.HiddenExpress = string.Format("javascript('ddlAppTypechangeapply',{0})", ddlApplicationType.XDataBind);
+        rblCarportType.HiddenExpress = string.Format("javascript('rblCarportTypeapply' ,{0})", rblCarportType.XDataBind);
 
         //if (Request["did"] != null)
         //{
@@ -56,7 +65,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title></title>
+    <title><%=PageLangs.Get("form054_FormName", "停車位(台北汽車臨停)申請單")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
@@ -96,19 +105,19 @@
                         
                     </div>
                     <div class="row TBborder" id="div_parking">
-
+                        <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm112_MailSource", "車輛類別")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="disMailSource" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="disCarClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblCarClass" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="1" id="rblCarClass_1" type="radio" name="CarClassOptions" Text="機車" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblCarClass_2" type="radio" name="CarClassOptions" Text="轎車"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblCarClass_3" type="radio" name="CarClassOptions" Text="休旅車"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                         </div>
-      
+      </div>
                         <div class="row TBborder" >
                         <div class="col-2 Title bg-gray" id="ParkingCarNo">
                             <%=PageLangs.Get("EForm112_MailNumber", "車輛牌照號碼")%>
@@ -221,7 +230,7 @@
                             <div class="col-2 ContentB" id="date3">
                             <aspxform:XLabel ID="XLabel2" runat="server" Text="到"><%=PageLangs.Get("EForm012_CheckItemMark", "到")%></aspxform:XLabel>
                                 <aspxform:XDropDownList ID="ddlUseTimeE" runat="server">
-                                    <asp:ListItem Value="08:00" >08:00</asp:ListItem>
+                                    <%--<asp:ListItem Value="08:00" >08:00</asp:ListItem>--%>
                                     <asp:ListItem Value="08:30">08:30</asp:ListItem>
                                     <asp:ListItem Value="09:00" >09:00</asp:ListItem>
                                     <asp:ListItem Value="09:30" >09:30</asp:ListItem>
@@ -257,86 +266,6 @@
                         </div>
                     </div>
 
-                    <%--<div class="row TBborder" id="div_Tempparking">
-     
-                        <div class="row TBborder" id="divTempDate">
-                            <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm112_MailNumber", "需求日期")%>
-                            </div>
-                            <div class="col-3 ContentA AlignL" id="date1">
-                                <aspxform:XDateTimePicker ID="dptUseTimeS" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XLabel ID="XLabel1" runat="server" Text="自"><%=PageLangs.Get("EForm012_CheckItemMark", "自")%></aspxform:XLabel>
-
-                            </div>
-
-                            <div class="col-2 ContentB" id="date2">
-                                <aspxform:XDropDownList ID="ddlUseTimeS" runat="server">
-                                    <asp:ListItem Value="08:00" >08:00</asp:ListItem>
-                                    <asp:ListItem Value="08:30">08:30</asp:ListItem>
-                                    <asp:ListItem Value="09:00" >09:00</asp:ListItem>
-                                    <asp:ListItem Value="09:30" >09:30</asp:ListItem>
-                                    <asp:ListItem Value="10:00" >10:00</asp:ListItem>
-                                    <asp:ListItem Value="10:30" >10:30</asp:ListItem>
-                                    <asp:ListItem Value="11:00" >11:00</asp:ListItem>
-                                    <asp:ListItem Value="11:30" >11:30</asp:ListItem>
-                                    <asp:ListItem Value="12:00" >12:00</asp:ListItem>
-                                    <asp:ListItem Value="12:30" >12:30</asp:ListItem>
-                                    <asp:ListItem Value="13:00" >13:00</asp:ListItem>
-                                    <asp:ListItem Value="13:30" >13:30</asp:ListItem>
-                                    <asp:ListItem Value="14:00" >14:00</asp:ListItem>
-                                    <asp:ListItem Value="14:30" >14:30</asp:ListItem>
-                                    <asp:ListItem Value="15:00" >15:00</asp:ListItem>
-                                    <asp:ListItem Value="15:30" >15:30</asp:ListItem>
-                                    <asp:ListItem Value="16:00" >16:00</asp:ListItem>
-                                    <asp:ListItem Value="16:30" >16:30</asp:ListItem>
-                                    <asp:ListItem Value="17:00" >17:00</asp:ListItem>
-                                    <asp:ListItem Value="17:30" >17:30</asp:ListItem>
-                                    <asp:ListItem Value="18:00" >18:00</asp:ListItem>
-                                    <asp:ListItem Value="18:30" >18:30</asp:ListItem>
-                                    <asp:ListItem Value="19:00" >19:00</asp:ListItem>
-                                    <asp:ListItem Value="19:30" >19:30</asp:ListItem>
-                                    <asp:ListItem Value="20:00" >20:00</asp:ListItem>
-                                    <asp:ListItem Value="20:30" >20:30</asp:ListItem>
-                                    <asp:ListItem Value="21:00" >21:00</asp:ListItem>
-                                    <asp:ListItem Value="21:30" >21:30</asp:ListItem>
-                                </aspxform:XDropDownList>
-                                <aspxform:XLabel ID="XLabel2" runat="server" Text="到"><%=PageLangs.Get("EForm012_CheckItemMark", "到")%></aspxform:XLabel>
-                                </div>
-                        
-                            <div class="col-2 ContentB" id="date3">
-                                <aspxform:XDropDownList ID="ddlUseTimeE" runat="server">
-                                    <asp:ListItem Value="08:00" >08:00</asp:ListItem>
-                                    <asp:ListItem Value="08:30">08:30</asp:ListItem>
-                                    <asp:ListItem Value="09:00" >09:00</asp:ListItem>
-                                    <asp:ListItem Value="09:30" >09:30</asp:ListItem>
-                                    <asp:ListItem Value="10:00" >10:00</asp:ListItem>
-                                    <asp:ListItem Value="10:30" >10:30</asp:ListItem>
-                                    <asp:ListItem Value="11:00" >11:00</asp:ListItem>
-                                    <asp:ListItem Value="11:30" >11:30</asp:ListItem>
-                                    <asp:ListItem Value="12:00" >12:00</asp:ListItem>
-                                    <asp:ListItem Value="12:30" >12:30</asp:ListItem>
-                                    <asp:ListItem Value="13:00" >13:00</asp:ListItem>
-                                    <asp:ListItem Value="13:30" >13:30</asp:ListItem>
-                                    <asp:ListItem Value="14:00" >14:00</asp:ListItem>
-                                    <asp:ListItem Value="14:30" >14:30</asp:ListItem>
-                                    <asp:ListItem Value="15:00" >15:00</asp:ListItem>
-                                    <asp:ListItem Value="15:30" >15:30</asp:ListItem>
-                                    <asp:ListItem Value="16:00" >16:00</asp:ListItem>
-                                    <asp:ListItem Value="16:30" >16:30</asp:ListItem>
-                                    <asp:ListItem Value="17:00" >17:00</asp:ListItem>
-                                    <asp:ListItem Value="17:30" >17:30</asp:ListItem>
-                                    <asp:ListItem Value="18:00" >18:00</asp:ListItem>
-                                    <asp:ListItem Value="18:30" >18:30</asp:ListItem>
-                                    <asp:ListItem Value="19:00" >19:00</asp:ListItem>
-                                    <asp:ListItem Value="19:30" >19:30</asp:ListItem>
-                                    <asp:ListItem Value="20:00" >20:00</asp:ListItem>
-                                    <asp:ListItem Value="20:30" >20:30</asp:ListItem>
-                                    <asp:ListItem Value="21:00" >21:00</asp:ListItem>
-                                    <asp:ListItem Value="21:30" >21:30</asp:ListItem>
-                                </aspxform:XDropDownList>
-                                </div>
-                        </div>
-                    </div>--%>
 
                     <div class="not007" id="ParkingRemark">
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm112_caption", "說明：")%>
@@ -410,13 +339,14 @@
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="Hidden1" runat="server">
             </div>
-            <div>
+
+            <%--<div>
                 <input type="hidden" id="hfTempDataDid" runat="server">
                 <input type="hidden" id="hfTempData" runat="server">
                 <input type="hidden" id="hfDataPid" runat="server">
                 <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfIsReject" runat="server">
-            </div>
+            </div>--%>
             <div>
             </div>
         </div>
@@ -433,8 +363,8 @@
                 ddlAnnounceRangeValue: '<%= PageLangs.Get("eform054_validate_FormNam2","請選擇申請種類") %>',
                 rblCarClassValue: '<%= PageLangs.Get("eform054_validate_FormNam2","請選擇車輛類別") %>',
                 txtCarTypeValue: '<%= PageLangs.Get("eform054_validate_FormNam2","請填寫車輛型式") %>',
-                
-
+                errCarportType: '<%= PageLangs.Get("eform054_validate_FormNam2","收費停車位，申請時間為每年12月1日~20日或6月1日~20日。") %>',
+                errCarportTypeTEST: '<%= PageLangs.Get("eform054_validate_FormNam2","測試收費停車日期限制") %>',
                 <%--dtpDutyDateValue: '<%= PageLangs.Get("eform012_validate_dtpDutyDate","請選擇值星日期") %>',
                 ddlDutyAreaValue: '<%= PageLangs.Get("eform012_validate_ddlDutyArea","請選擇區域") %>',
                 atcODValue: '<%= PageLangs.Get("eform006_validate_OD","請選擇值星主管") %>',--%>
@@ -444,6 +374,6 @@
         });
 
     </script>
-    <script src="../../scripts/eForm/eform054.js?20230207001"></script>
+    <script src="../../scripts/eForm/eform054.js?20230207003"></script>
 </body>
 </html>

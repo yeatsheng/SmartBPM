@@ -24,27 +24,17 @@ function doTransaction(data) {
     TOPCO.showLoading();
     //$.ajax({
     //    type: 'Post',
-    //    url: '../../Handlers/eForm054.ashx?DateFormat=text&method=DoTransaction',
+    //    url: '../../Handlers/eForm054.ashx?method=DoTransaction',
     //    async: false,
     //    data: JSON.stringify(data['FormData']),
     //    success: function (result) {
 
     //        try {
-
     //            var data = JSON.parse(result);
 
-    //            if (data.success !== undefined && !data.success) {
-    //                alert(data.errorMessage);
-    //                doTransactionresult = false;
-    //                return;
-    //            }
-    //            if (data.BpStation == "") {
-    //                TOPCO.setFormValue('FRM054', 'DestinationUserD', data.DestinationUserD);
-    //                TOPCO.setFormValue('FRM054', 'DestinationUserB', data.DestinationUserB);
-
-    //            }
-
-
+    //            //將要寫入的資料補充進去
+    //            //TOPCO.setFormValue('FRM054', 'DestinationUserA', data.DestinationUserA);
+    //            TOPCO.setFormValue('FRM054', 'DestinationUserB', data.DestinationUserB);
     //        } catch (e) {
     //            return false;
     //        }
@@ -56,6 +46,41 @@ function doTransaction(data) {
     //        return false;
     //    }
     //});
+
+
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/eForm054.ashx?DateFormat=text&method=DoTransaction',
+        async: false,
+        data: JSON.stringify(data['FormData']),
+        success: function (result) {
+
+            try {
+
+                var data = JSON.parse(result);
+
+                if (data.success !== undefined && !data.success) {
+                    alert(data.errorMessage);
+                    doTransactionresult = false;
+                    return;
+                }
+                if (data.BpStation == "") {
+                    //TOPCO.setFormValue('FRM054', 'DestinationUserD', data.DestinationUserD);
+                    TOPCO.setFormValue('FRM054', 'DestinationUserB', data.DestinationUserB);
+                }
+
+
+            } catch (e) {
+                return false;
+            }
+
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            return false;
+        }
+    });
     return true;
 }
 
@@ -79,9 +104,8 @@ function validation(data) {
     //    msg += (validateMsg['txtCarTypeValue'] + '\n');
     //    result = false;
     //}
- 
-
-
+    debugger;
+    //rblCarportTypeapply();
     if (msg != '') alert(msg);
 
     return msg == '';
@@ -92,9 +116,9 @@ function ddlAppTypechangeapply(val, e, target) {
     debugger;
     var bpStation = $("#hfBpStation").val();
 
-    //if (bpStation == "" || bpStation == undefined) {
-    //    bpStation = "Apply";
-    //}
+    if (bpStation == "" || bpStation == undefined) {
+        bpStation = "Apply";
+    }
 
     if (val == '0') {
         
@@ -110,23 +134,19 @@ function ddlAppTypechangeapply(val, e, target) {
         $('#txtCarType').show();
         $('#ddlCarType').hide();
         $('#ParkingCarType').hide();
+        $('#ParkingDate').hide();
         $('#ParkingRemark').hide();
         $('#TempRemark').hide();
         //$('#date1').hide();
         $('#date2').hide();
         $('#date3').hide();
+        
         $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormNameValue'])
         $('#uceFormHeader_lblFolio').text(validateMsg['txtFormNameValue'])
 
     }
 
     if (val == '1') {
-        debugger;
-        //if (bpStation == "Apply" && $("#hfIsReject").val() != "Y") {
-
-        //    $('#ddlSexHH select').val('01');
-        //    $('#ddlEexHH select').val('01');
-        //}
         $('#TempVisitorTit').hide();
         $('#TempVisitor').hide();
         $('#ParkingCarCCTit').show();
@@ -135,7 +155,7 @@ function ddlAppTypechangeapply(val, e, target) {
         $('#ddlCarType').hide();
         $('#divTempDate').hide();
         $('#TempCarType').hide();
-
+        $('#ParkingDate').show();
         
         //$('#ParkingDate').show();
 
@@ -152,16 +172,11 @@ function ddlAppTypechangeapply(val, e, target) {
         $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormName1Value']);
         $('#uceFormHeader_lblFolio').text(validateMsg['txtFormName1Value']);
 
+        
+
     }
 
     if (val == '2') {
-        debugger;
-        //if (bpStation == "Apply" && $("#hfIsReject").val() != "Y") {
-
-        //    $('#ddlSexHH select').val('08');
-        //    $('#ddlEexHH select').val('18');
-        //}
-
         $('#ParkingCarCCTit').hide();
         $('#ParkingCarCC').hide();
         $('#TempVisitorTit').show();
@@ -171,7 +186,7 @@ function ddlAppTypechangeapply(val, e, target) {
         //$('#ParkingDate').hide();
         $('#divTempDate').show();
         $('#TempCarType').show();
-
+        $('#ParkingDate').show();
         $('#ParkingRemark').hide();
         $('#TempRemark').show();
 
@@ -182,34 +197,115 @@ function ddlAppTypechangeapply(val, e, target) {
         //$('#date1').show();
         $('#date2').show();
         $('#date3').show();
+
+        $('#lblCarType').hide();//種類為臨時停車隱藏label
         $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormName2Value']);
         $('#uceFormHeader_lblFolio').text(validateMsg['txtFormName2Value']);
     }
 
 }
 
+function rblCarportTypeapply(val, e, target) {
+    debugger;
+    
+    var msg1 = '';
+    var fullDate = new Date();
+    var yyyy = fullDate.getFullYear();
+    var MM = (fullDate.getMonth() + 1) >= 10 ? (fullDate.getMonth() + 1) : ("0" + (fullDate.getMonth() + 1));
+    var dd = fullDate.getDate() < 10 ? ("0" + fullDate.getDate()) : fullDate.getDate();
+    var today =  MM + dd;
+    //return today;
+    //document.write(today);
+
+    //車位種類(rblCarportType)=收費停車位(value=2)開放時間
+    if (val == '2') {
+        if (!(today >= "1201" && today <= "1220" || today >= "0601" && today <= "0620")) {
+            //document.write("收費停車位，申請時間為每年12月1日~20日或6月1日~20日。");
+            msg1 += (validateMsg['errCarportType'] + '\n');
+
+            if (msg1 != '') alert(msg1);
+            return msg1 == '';
+        }
+        
+    }
+    
+    
+}
+
+//格式化日期字串為yyyy-MM-dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+}
+function GetFormatDate(val, stre, el) {
+    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+    return false;
+}
 //function ddlAppTypechangeapprove(val, e, target) {
 
-//    if (val == '0') {
-
-//        $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormNameValue']);
-//        $('#uceFormHeader_lblFolio').text(validateMsg['txtFormNameValue']);
-
-//    }
-
+    
 //    if (val == '1') {
+//        $('#TempVisitorTit').hide();
+//        $('#TempVisitor').hide();
+//        $('#ParkingCarCCTit').show();
+//        $('#ParkingCarCC').show();
+//        $('#txtCarType').show();
+//        $('#ddlCarType').hide();
+//        $('#divTempDate').hide();
+//        $('#TempCarType').hide();
+//        $('#ParkingDate').show();
 
-//        $('#divFloorOption').hide();
-//        $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormName1Value'])
+//        //$('#ParkingDate').show();
+
+//        $('#ParkingRemark').show();
+//        $('#TempRemark').hide();
+
+
+//        //$('#date1').hide();
+//        $('#date2').hide();
+//        $('#date3').hide();
+//        //$('#changedate1').show();
+//        $('#changedate2').show();
+//        $('#changedate3').show();
+//        $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormName1Value']);
 //        $('#uceFormHeader_lblFolio').text(validateMsg['txtFormName1Value']);
+
+
 
 //    }
 
 //    if (val == '2') {
 
-//        $('#divFloorOption').show();
-//        $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormName2Value'])
-//        $('#uceFormHeader_lblFolio').text(validateMsg['txtFormName2Value'])
+        
+
+//        $('#ParkingCarCCTit').hide();
+//        $('#ParkingCarCC').hide();
+//        $('#TempVisitorTit').show();
+//        $('#TempVisitor').show();
+//        $('#txtCarType').hide();
+//        $('#ddlCarType').show();
+//        //$('#ParkingDate').hide();
+//        $('#divTempDate').show();
+//        $('#TempCarType').show();
+//        $('#ParkingDate').show();
+//        $('#ParkingRemark').hide();
+//        $('#TempRemark').show();
+
+
+//        //$('#changedate1').hide();
+//        $('#changedate2').hide();
+//        $('#changedate3').hide();
+//        //$('#date1').show();
+//        $('#date2').show();
+//        $('#date3').show();
+
+//        $('#lblCarType').hide();//種類為臨時停車隱藏label
+//        $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormName2Value']);
+//        $('#uceFormHeader_lblFolio').text(validateMsg['txtFormName2Value']);
+
 //    }
 //}
 

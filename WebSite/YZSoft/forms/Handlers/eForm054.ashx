@@ -18,13 +18,13 @@ public class eForm054 : YZServiceHandler
     private readonly ProcessService _processSrv;
 
     public eForm054()
-    {    
+    {
         _msgSrv = new MsgService();
         _frmSrv = new FRM054Service(_dbSrv);
         _processSrv = new ProcessService();
     }
 
-    public object DoTransaction(HttpContext context)//控制流程，另一檔案FRM0054DestinationUser裡控制
+    public object DoTransaction(HttpContext context)//控制流程，另一檔案FRM054DestinationUser裡控制
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form054Data>(); //Form0054Data強行別的class去接，formData可以接到全部的資料，表、名稱、欄位
@@ -33,19 +33,20 @@ public class eForm054 : YZServiceHandler
         result.BpStation = bpStation;
         switch (bpStation)
         {
-            case "D":
-                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+             case "A":
+                //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
-            case "A":                             
-            case "E":
-            case "C":
+            case "B":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
-            case "B":             
+            case "H":                             
+            case "G":
             case "Finish":
                 break;
-            default:             
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);             
+            default:
+               //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
         }
 
