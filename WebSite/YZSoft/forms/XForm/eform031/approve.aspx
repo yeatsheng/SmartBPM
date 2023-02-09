@@ -119,7 +119,7 @@
             }
 
             //顯示瞭解按鈕
-            if (bpStation.Equals("H") || bpStation.Equals("I") || bpStation.Equals("J") || bpStation.Equals("D") || bpStation.Equals("G"))
+            if (bpStation.Equals("I") || bpStation.Equals("J") || bpStation.Equals("C") || bpStation.Equals("H") || bpStation.Equals("D") || bpStation.Equals("G"))
             {
                 uceFormApply.HasUnderstand = true;
             }
@@ -145,7 +145,6 @@
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
         hidMisAdminBpRoleId.XDataBind = hidMisAdminBpRoleId.GetBPMBindingString(masterTable);
 
-
         tableD1.SetGridAttr(d1Table);
         lblExpfinishDateD.XDataBind = lblExpfinishDateD.GetBPMBindingString(d1Table);
         lblExpfinishHourD.XDataBind = lblExpfinishHourD.GetBPMBindingString(d1Table);
@@ -156,11 +155,15 @@
         hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(d1Table);
         lblXDateTime.XDataBind = lblXDateTime.GetBPMBindingString(d1Table);
 
-
-
         hidForwardEmpNo.Express = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         hidForwardEmpNo.HiddenExpress = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         ddlForwardBpRoleName.HiddenExpress = string.Format("javascript('EnabledatcReceiver',{0})", hidForwardEmpNo.XDataBind);
+
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
 
     }
 
@@ -242,7 +245,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm031_Benefit", "效益說明")%>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 ContentB">
                             <uc3:ucHtmlText ID="uctBenefit" runat="server" />                                                
                         </div>
                     </div>
@@ -496,22 +499,7 @@
                                 <aspxform:XLabel ID="lblCheckDate" runat="server" Visible="false"></aspxform:XLabel>
                             </div>
                         </div>
-                    </div>
-                   
-
-
-
-
-
-
-
-
-
-
-
-
-
-                    
+                    </div>                    
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
@@ -552,6 +540,9 @@
             }
 
             TOPCO.FnsReady.push(function () {
+                var now = new Date(); //當前日期
+                var today = formatInputDate(now);
+                $('#dtpCheckDate input').val(today);
                 if ($("#hidBpStation").val() == "D") {
                     $('#hidXUser input').val(YZSoft.LoginUser.UserID);
                     $('#hidXUserName input').val(YZSoft.LoginUser.UserName);

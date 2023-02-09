@@ -48,6 +48,7 @@ public class eForm031 : YZServiceHandler
                 break;
         }
 
+        //新增工作計畫、工作夥伴資料
         if (bpStation == "C" && !string.IsNullOrEmpty(formData.FRM031.ReceiveEmpNo))
         {
             _frmSrv.InsertPlan(formData);

@@ -2,6 +2,7 @@
     var bpStation = $("#hidBpStation").val();
     TOPCO.tempData = data;
 
+    //取得會簽人員
     var cosignusers = TOPCO.getCosignUsers().map(function (cos) {
         return cos.CosignUser;
     })
@@ -31,6 +32,7 @@
 
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
+                    setValue();
                     //會簽人員包含階層主管
                     //TOPCO.confirm在這邊第一次applyDoTransaction判斷後還要再次進applyDoTransaction，較麻煩
                     //直接使用一般的confirm
@@ -151,12 +153,12 @@ function validation(data) {
 
 function isHidetxtFrequency(val) {
     var $div = $('div.txtFrequency');//抓取需要顯示或隱藏的物件
+    $('#txtFrequency input').val('');//清空原先輸入資料
     if (val == '5') {
         $div.removeClass('d-none');//移除隱藏樣式
         return false;
     }
     $div.addClass('d-none');//設定隱藏樣式
-    $('#txtFrequency input').val('');//清空原先輸入資料
     return true;
 }
 
@@ -290,7 +292,14 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
-
+function setValue() {
+    if ($('#ddlFrequencyType select').val() == '5') {
+        TOPCO.setFormValue('FRM031', 'Frequency', $('#txtFrequency input').val());
+    }
+    else {
+        TOPCO.setFormValue('FRM031', 'Frequency', $('#hidFrequency input').val());
+    }
+}
 function setCValue(data) {
     var receivers = [];
     var receiversDetail = [];
