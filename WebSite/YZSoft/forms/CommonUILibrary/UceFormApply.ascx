@@ -113,6 +113,9 @@
 
                 }
             }
+
+            validateInputSizeText = '<%= PageLangs.Get("validateInputSizeText", "以下資料長度超出限制，請調整輸入內容") %>';
+            hintInputSizeText = '<%= PageLangs.Get("hintInputSizeText", "上限字數") %>';
         },
         afterSave: function (actioName, result) {
 

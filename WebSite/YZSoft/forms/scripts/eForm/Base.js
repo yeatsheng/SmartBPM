@@ -344,7 +344,7 @@ TOPCO = {
     },//禁止附加檔案下載
     validateInputSize(data) {
         var invalidated = [];
-        debugger;
+
         for (var t = 0; t < agent.FormTables.length; t++) {
             var table = agent.FormTables[t];
             var tableName = table['TableName'];
@@ -357,9 +357,9 @@ TOPCO = {
 
                 var cValue = data.FormData[tableName][cName];
 
-                if (cValue === undefined || cValue.length <= cLength) continue;
+                if (cValue === undefined || cValue === null || cValue.length <= cLength) continue;
 
-                invalidated.push({ value: cValue, size: cLength });
+                invalidated.push({ value: cValue, size: cLength, colName: cName });
             }
         }
 
@@ -367,7 +367,7 @@ TOPCO = {
 
         var text = `${validateInputSizeText}\r\n\r\n`;
         for (var i = 0; i < invalidated.length; i++) {
-            text += `${hintInputSizeText}(${invalidated[i].size})：${invalidated[i].value}\r\n\r\n`;
+            text += `${invalidated[i].colName}${hintInputSizeText}(${invalidated[i].size})：${invalidated[i].value}\r\n\r\n`;
         }
         TOPCO.alert(text);
         return false;
@@ -489,7 +489,7 @@ agent.on({
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
         if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
-       
+
         if (result === true) result = TOPCO.validateInputSize(data);
 
         TOPCO.showLoading(false);
@@ -502,7 +502,7 @@ agent.on({
 
         TOPCO.isFromPostSave = undefined;
         if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
-        
+
         if (result === true) result = TOPCO.validateInputSize(data);
 
         TOPCO.showLoading(false);
