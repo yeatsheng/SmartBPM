@@ -174,7 +174,6 @@
             //申請發單回收件匣不用暫存紀錄
             localStorage.setItem('CLEAR_INBOX_RECORD', 'Y');
             localStorage.removeItem('INBOX_SCROLL_Y');
-            debugger;
         }
 
         if (!YZSoft.TOPCO.Custom_initComplete) return false;
