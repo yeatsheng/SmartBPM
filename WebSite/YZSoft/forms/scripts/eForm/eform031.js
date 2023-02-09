@@ -32,7 +32,6 @@
 
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
-                    setValue();
                     //會簽人員包含階層主管
                     //TOPCO.confirm在這邊第一次applyDoTransaction判斷後還要再次進applyDoTransaction，較麻煩
                     //直接使用一般的confirm
@@ -40,6 +39,7 @@
                         var isConfirm = confirm(validateMsg['CosignUserIndexOfValue']);
                         if (!isConfirm) return;
                     }
+                    setValue();
                     TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
                     TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
