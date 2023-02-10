@@ -12,6 +12,15 @@
     }
     if (bpStation == "G" || bpStation == "FINISH") {
         setGValue();
+        if (bpStation == "FINISH") {
+            var hasPM = "N";
+            var empNo = $("#atcProgramManager_txt_Value").val();
+            var empName = $("#atcProgramManager_txt_Text").val();
+            if (empNo != '' && empName != '') {
+                hasPM = "Y";
+            }
+            TOPCO.setFormValue('FRM031', 'HasProgramManager', hasPM);
+        }
     }
     
 
@@ -141,6 +150,18 @@ function validation(data) {
         }
         if (frm031["DisposeList"] == '') {
             msg += (validateMsg['txtDisposeListValue'] + '\n');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
+    if ($('#hidBpStation').val() == 'E') {
+        if (frm031["CheckList"] == '') {
+            msg += (validateMsg['txtCheckListValue'] + '\n');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm031["CheckDate"] == '') {
+            msg += (validateMsg['dtpCheckDateValue'] + '\n');
             if (msg != '') alert(msg);
             return false;
         }

@@ -167,6 +167,8 @@
         hidMisAdminBpRoleId.XDataBind = hidMisAdminBpRoleId.GetBPMBindingString(masterTable);
         hidReceiveEmpDetail.XDataBind = hidReceiveEmpDetail.GetBPMBindingString(masterTable);
         hidProgramManagerDetail.XDataBind = hidProgramManagerDetail.GetBPMBindingString(masterTable);
+        txtCheckList.XDataBind = txtCheckList.GetBPMBindingString(masterTable);
+        dtpCheckDate.XDataBind = dtpCheckDate.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblExpfinishDateD.XDataBind = lblExpfinishDateD.GetBPMBindingString(d1Table);
@@ -570,13 +572,15 @@
             }
 
             TOPCO.FnsReady.push(function () {
-                var now = new Date(); //當前日期
-                var today = formatInputDate(now);
-                $('#dtpCheckDate input').val(today);
                 if ($("#hidBpStation").val() == "D") {
                     $('#hidXUser input').val(YZSoft.LoginUser.UserID);
                     $('#hidXUserName input').val(YZSoft.LoginUser.UserName);
                     agent.findGridFromTableName('', 'FRM031_D1').clearBlocks();
+                }
+                if ($("#hidBpStation").val() == "E") {
+                    var now = new Date(); //當前日期
+                    var today = formatInputDate(now);
+                    $('#dtpCheckDate input').val(today);
                 }
             });
 
@@ -601,6 +605,8 @@
                 lblActfinishDateDValue: '<%= PageLangs.Get("eform031_validate_lblActfinishDateD","您尚未存檔【實際完成日】") %>',
                 lblDeliveryDateDValue: '<%= PageLangs.Get("eform031_validate_lblDeliveryDateD","您尚未存檔【交付驗收日】") %>',
                 txtDisposeListValue: '<%= PageLangs.Get("eform031_validate_txtDisposeList","處理與影響說明為必填！") %>',
+                txtCheckListValue: '<%= PageLangs.Get("eform031_validate_txtCheckList","驗收意見為必填！") %>',
+                dtpCheckDateValue: '<%= PageLangs.Get("eform031_validate_dtpCheckDate","驗收日期為必填！") %>',
             };
         </script>
     </form>
