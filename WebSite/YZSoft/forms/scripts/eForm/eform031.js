@@ -366,6 +366,23 @@ function EnabledatcReceiver(val, e, target) {
         $('#atcReceiver_txt_Text').attr('disabled', true);
     }
 }
+function GetReceiveEmp(val, e, target) {
+    if (val.indexOf(";") != -1) {
+        var strAry = val.split(';');
+        var str = [];
+        for (var i = 0; i < strAry.length; i++) {
+            var name = strAry[i].split('_');
+            str.push(name[1]);
+        }
+        str = str.join(";");
+        $(target).find('span').append(str);
+    }
+    else {
+        var name = val.split('_');
+        $(target).find('span').append(name[1]);
+    }
+    return false;
+}
 
 function SendMail() {
     var tid = $("#hidDataTid").val();

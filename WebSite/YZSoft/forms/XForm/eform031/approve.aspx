@@ -55,7 +55,6 @@
             if (bpStation.Equals("C"))
             {
                 divCStation.Visible = true;
-                spanForward.Visible = true;
                 spanReceiver.Visible = true;
                 divCForward.Visible = true;
                 divCReceiver.Visible = true;
@@ -144,6 +143,7 @@
         ddlForwardBpRoleName.XDataBind = ddlForwardBpRoleName.GetBPMBindingString(masterTable);
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
         hidMisAdminBpRoleId.XDataBind = hidMisAdminBpRoleId.GetBPMBindingString(masterTable);
+        hidReceiveEmpDetail.XDataBind = hidReceiveEmpDetail.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblExpfinishDateD.XDataBind = lblExpfinishDateD.GetBPMBindingString(d1Table);
@@ -158,6 +158,7 @@
         hidForwardEmpNo.Express = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         hidForwardEmpNo.HiddenExpress = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         ddlForwardBpRoleName.HiddenExpress = string.Format("javascript('EnabledatcReceiver',{0})", hidForwardEmpNo.XDataBind);
+        lblReceiveEmpDetail.HiddenExpress= string.Format("javascript('GetReceiveEmp',{0})", hidReceiveEmpDetail.XDataBind);
 
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
@@ -252,7 +253,6 @@
                     <div id="divCStation" runat="server" visible="false">
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <span id="spanForward" class="font-red" runat="server" visible="false">*</span>
                                 <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
                             </div>
                             <div class="col-10 ContentB">
@@ -276,6 +276,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblReceiveEmpDetail" runat="server" Visible="false"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidReceiveEmpDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <div id="divCReceiver" class="row" runat="server" visible="false">
                                     <div class="col-8">
                                         <div class="row">
