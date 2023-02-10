@@ -80,6 +80,7 @@
                 lblForward.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
                 divDStation.Visible = true;
+                uctDisposeList.Visible = true;
                 lblExpfinishDate.Visible = true;
                 lblExpfinishHour.Visible = true;
                 lblActfinishDate.Visible = true;
@@ -96,12 +97,13 @@
                 lblForward.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
                 divDStation.Visible = true;
+                uctDisposeList.Visible = true;
                 lblExpfinishDate.Visible = true;
                 lblExpfinishHour.Visible = true;
                 lblActfinishDate.Visible = true;
                 lblDeliveryDate.Visible = true;
                 divEStation.Visible = true;
-                lblCheckList.Visible = true;
+                uctCheckList.Visible = true;
                 lblCheckDate.Visible = true;
                 if (bpStation.Equals("G"))
                 {
@@ -125,12 +127,13 @@
                 lblForward.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
                 divDStation.Visible = true;
+                uctDisposeList.Visible = true;
                 lblExpfinishDate.Visible = true;
                 lblExpfinishHour.Visible = true;
                 lblActfinishDate.Visible = true;
                 lblDeliveryDate.Visible = true;
                 divEStation.Visible = true;
-                lblCheckList.Visible = true;
+                uctCheckList.Visible = true;
                 lblCheckDate.Visible = true;
                 divGStation.Visible = true;
                 spanProgramManager.Visible = true;
@@ -152,7 +155,7 @@
 
 
         txtDisposeList.XDataBind = txtDisposeList.GetBPMBindingString(masterTable);
-        lblDisposeList.XDataBind = lblDisposeList.GetBPMBindingString(masterTable);
+        uctDisposeList.XDataBind = uctDisposeList.GetBPMBindingString(masterTable);
         hidAcceptDate.XDataBind = hidAcceptDate.GetBPMBindingString(masterTable);
         dtpExpfinishDate.XDataBind = dtpExpfinishDate.GetBPMBindingString(masterTable);
         hidExpfinishDate.XDataBind = hidExpfinishDate.GetBPMBindingString(masterTable);
@@ -160,7 +163,7 @@
         hidActfinishDate.XDataBind = hidActfinishDate.GetBPMBindingString(masterTable);
         dtpDeliveryDate.XDataBind = dtpDeliveryDate.GetBPMBindingString(masterTable);
         hidDeliveryDate.XDataBind = hidDeliveryDate.GetBPMBindingString(masterTable);
-        lblCheckList.XDataBind = lblCheckList.GetBPMBindingString(masterTable);
+        uctCheckList.XDataBind = uctCheckList.GetBPMBindingString(masterTable);
         hidCheckDate.XDataBind = hidCheckDate.GetBPMBindingString(masterTable);
         ddlForwardBpRoleName.XDataBind = ddlForwardBpRoleName.GetBPMBindingString(masterTable);
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
@@ -169,9 +172,12 @@
         hidProgramManagerDetail.XDataBind = hidProgramManagerDetail.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
+        lblExpfinishDateD.XDataBind = lblExpfinishDateD.GetBPMBindingString(d1Table);
         hidExpfinishDateD.XDataBind = hidExpfinishDateD.GetBPMBindingString(d1Table);
         lblExpfinishHourD.XDataBind = lblExpfinishHourD.GetBPMBindingString(d1Table);
+        lblActfinishDateD.XDataBind = lblActfinishDateD.GetBPMBindingString(d1Table);
         hidActfinishDateD.XDataBind = hidActfinishDateD.GetBPMBindingString(d1Table);
+        lblDeliveryDateD.XDataBind = lblDeliveryDateD.GetBPMBindingString(d1Table);
         hidDeliveryDateD.XDataBind = hidDeliveryDateD.GetBPMBindingString(d1Table);
         lblUpdateList.XDataBind = lblUpdateList.GetBPMBindingString(d1Table);
         hidXUser.XDataBind = hidXUser.GetBPMBindingString(d1Table);
@@ -363,7 +369,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtDisposeList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblDisposeList" runat="server" Visible="false"></aspxform:XLabel>
+                                <uc3:ucHtmlText ID="uctDisposeList" runat="server" Visible="false" /> 
                             </div>
                         </div>
                         <div id="divGStation" class="row TBborder" runat="server" visible="false">
@@ -531,7 +537,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtCheckList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblCheckList" runat="server" Visible="false"></aspxform:XLabel>
+                                <uc3:ucHtmlText ID="uctCheckList" runat="server" Visible="false" />
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -600,7 +606,7 @@
                         $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
                     }
                 }
-                if ($("#hidBpStation").val() == "E") {
+                if ($("#hidBpStation").val() == "E" || $("#hidBpStation").val() == "F" || $("#hidBpStation").val() == "G" || $("#hidBpStation").val() == "FINISH") {
                     $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
