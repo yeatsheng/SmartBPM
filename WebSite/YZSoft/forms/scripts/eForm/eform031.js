@@ -7,21 +7,6 @@
         return cos.CosignUser;
     })
 
-    if (bpStation == "C") {
-        setCValue(data);
-    }
-    if (bpStation == "G" || bpStation == "FINISH") {
-        setGValue();
-        if (bpStation == "FINISH") {
-            var empNo = $("#atcProgramManager_txt_Value").val();
-            var empName = $("#atcProgramManager_txt_Text").val();
-            if (empNo != '' && empName != '') {
-                TOPCO.setFormValue('FRM031', 'HasProgramManager', 'Y');
-            }
-        }
-    }
-    
-
     if (!validation(data)) return false;
 
     doTransactionresult = false;
@@ -51,6 +36,22 @@
                     TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
                     TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
                     TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
+                }
+                if (bpStation == "C") {
+                    setCValue(data);
+                }
+                if (bpStation == "D") {
+                    SendMail();
+                }
+                if (bpStation == "G" || bpStation == "FINISH") {
+                    setGValue();
+                    if (bpStation == "FINISH") {
+                        var empNo = $("#atcProgramManager_txt_Value").val();
+                        var empName = $("#atcProgramManager_txt_Text").val();
+                        if (empNo != '' && empName != '') {
+                            TOPCO.setFormValue('FRM031', 'HasProgramManager', 'Y');
+                        }
+                    }
                 }
             } catch (e) {
                 doTransactionresult = false;
