@@ -114,6 +114,7 @@
                     divGStation.Visible = true;
                     divProgramManager.Visible = true;
                     divProgramManagerExp.Visible = true;
+                    lblProgramManagerDetail.Visible = true;
                 }
             }
 
@@ -144,6 +145,7 @@
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
         hidMisAdminBpRoleId.XDataBind = hidMisAdminBpRoleId.GetBPMBindingString(masterTable);
         hidReceiveEmpDetail.XDataBind = hidReceiveEmpDetail.GetBPMBindingString(masterTable);
+        hidProgramManagerDetail.XDataBind = hidProgramManagerDetail.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblExpfinishDateD.XDataBind = lblExpfinishDateD.GetBPMBindingString(d1Table);
@@ -158,7 +160,8 @@
         hidForwardEmpNo.Express = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         hidForwardEmpNo.HiddenExpress = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         ddlForwardBpRoleName.HiddenExpress = string.Format("javascript('EnabledatcReceiver',{0})", hidForwardEmpNo.XDataBind);
-        lblReceiveEmpDetail.HiddenExpress= string.Format("javascript('GetReceiveEmp',{0})", hidReceiveEmpDetail.XDataBind);
+        lblReceiveEmpDetail.HiddenExpress = string.Format("javascript('GetEmpName',{0})", hidReceiveEmpDetail.XDataBind);
+        lblProgramManagerDetail.HiddenExpress = string.Format("javascript('GetEmpName',{0})", hidProgramManagerDetail.XDataBind);
 
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
@@ -340,6 +343,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblProgramManagerDetail" runat="server" Visible="false"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidProgramManagerDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <div id="divProgramManager" class="row" runat="server" visible="false">
                                     <div class="col-10">
                                         <cc1:AutoComplete ID="atcProgramManager" TextField="empnamec" ValueField="empno"

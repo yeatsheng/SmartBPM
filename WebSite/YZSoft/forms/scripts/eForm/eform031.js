@@ -366,7 +366,7 @@ function EnabledatcReceiver(val, e, target) {
         $('#atcReceiver_txt_Text').attr('disabled', true);
     }
 }
-function GetReceiveEmp(val, e, target) {
+function GetEmpName(val, e, target) {
     if (val.indexOf(";") != -1) {
         var strAry = val.split(';');
         var str = [];
