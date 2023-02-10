@@ -340,9 +340,11 @@ function setCValue(data) {
 function setGValue() {
     var programanagers = [];
     var programanagersDetail = [];
-
-    var empNo = $("#atcProgramManager_txt_Value").val("");
-    var empName = $("#atcProgramManager_txt_Text").val("");
+    if ($('#hidProgramManagerDetail input').val() != '') {
+        programanagersDetail.push($('#hidProgramManagerDetail input').val());
+    }
+    var empNo = $("#atcProgramManager_txt_Value").val();
+    var empName = $("#atcProgramManager_txt_Text").val();
     if (programanagers.indexOf(empNo) < 0) {
         programanagers.push(empNo);
         programanagersDetail.push(empNo + "_" + empName);

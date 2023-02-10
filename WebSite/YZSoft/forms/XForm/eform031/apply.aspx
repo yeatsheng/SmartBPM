@@ -19,6 +19,7 @@
         var srv = new FRM031Service(_dbSrv);
         var formData = GetFormData<Form031Data>();
         uceFormHeader.FormName = PageLangs.Get("eform031_FormName", "電腦程式需求單");
+        hidAcceptDate.Text = DateTime.Now.ToString("yyyy/MM/dd");
 
         ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
         ddlSystemId.DataBind();
@@ -38,7 +39,8 @@
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtRequireList.XDataBind = txtRequireList.GetBPMBindingString(masterTable);
         txtBenefit.XDataBind = txtBenefit.GetBPMBindingString(masterTable);
-        
+        hidAcceptDate.XDataBind = hidAcceptDate.GetBPMBindingString(masterTable);
+
 
         hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
@@ -133,6 +135,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dtpFinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XTextBox ID="hidAcceptDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">

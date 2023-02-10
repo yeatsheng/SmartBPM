@@ -108,14 +108,35 @@
                     divGStation.Visible = true;
                     spanProgramManager.Visible = true;
                     divProgramManager.Visible = true;
+                    divProgramManageratc.Visible = true;
                 }
                 if (bpStation.Equals("FINISH"))
                 {
                     divGStation.Visible = true;
                     divProgramManager.Visible = true;
+                    divProgramManageratc.Visible = true;
                     divProgramManagerExp.Visible = true;
                     lblProgramManagerDetail.Visible = true;
                 }
+            }
+            if (bpStation.Equals(""))
+            {
+                divCStation.Visible = true;
+                lblForward.Visible = true;
+                lblReceiveEmpDetail.Visible = true;
+                divDStation.Visible = true;
+                lblExpfinishDate.Visible = true;
+                lblExpfinishHour.Visible = true;
+                lblActfinishDate.Visible = true;
+                lblDeliveryDate.Visible = true;
+                divEStation.Visible = true;
+                lblCheckList.Visible = true;
+                lblCheckDate.Visible = true;
+                divGStation.Visible = true;
+                spanProgramManager.Visible = true;
+                divProgramManager.Visible = true;
+                divGStation.Visible = true;
+                lblProgramManagerDetail.Visible = true;
             }
 
             //顯示瞭解按鈕
@@ -132,7 +153,7 @@
 
         txtDisposeList.XDataBind = txtDisposeList.GetBPMBindingString(masterTable);
         lblDisposeList.XDataBind = lblDisposeList.GetBPMBindingString(masterTable);
-        lblAcceptDate.XDataBind = lblAcceptDate.GetBPMBindingString(masterTable);
+        hidAcceptDate.XDataBind = hidAcceptDate.GetBPMBindingString(masterTable);
         dtpExpfinishDate.XDataBind = dtpExpfinishDate.GetBPMBindingString(masterTable);
         lblExpfinishDate.XDataBind = lblExpfinishDate.GetBPMBindingString(masterTable);
         dtpActfinishDate.XDataBind = dtpActfinishDate.GetBPMBindingString(masterTable);
@@ -157,6 +178,7 @@
         hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(d1Table);
         lblXDateTime.XDataBind = lblXDateTime.GetBPMBindingString(d1Table);
 
+        lblAcceptDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAcceptDate.XDataBind);
         hidForwardEmpNo.Express = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         hidForwardEmpNo.HiddenExpress = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         ddlForwardBpRoleName.HiddenExpress = string.Format("javascript('EnabledatcReceiver',{0})", hidForwardEmpNo.XDataBind);
@@ -342,10 +364,12 @@
                                 <%=PageLangs.Get("EForm031_ProgramManager", "程式管理人")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblProgramManagerDetail" runat="server" Visible="false"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="hidProgramManagerDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <div id="divProgramManager" class="row" runat="server" visible="false">
-                                    <div class="col-10">
+                                    <div class="col-12 text-start">
+                                        <aspxform:XLabel ID="lblProgramManagerDetail" runat="server" Visible="false"></aspxform:XLabel>
+                                        <aspxform:XTextBox ID="hidProgramManagerDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    </div>
+                                    <div id="divProgramManageratc" class="col-10" runat="server" visible="false">
                                         <cc1:AutoComplete ID="atcProgramManager" TextField="empnamec" ValueField="empno"
                                             runat="server" SearchField="empno,empnamec">
                                             <Columns>
@@ -369,6 +393,7 @@
                             </div>
                             <div class="col-2 ContentB">
                                 <aspxform:XLabel ID="lblAcceptDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidAcceptDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
