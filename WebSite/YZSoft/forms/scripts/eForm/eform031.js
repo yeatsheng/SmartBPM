@@ -286,7 +286,7 @@ function addD1Row() {
     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
-    $("div[id=lblXDateTime]").eq(0).find('span').text(today);
+    $("div[id=hidXDateTime]").eq(0).find('input').val(today);
     for (var i = 1; i < grid.Blocks.length; i++) {
         $("div[id=lblExpfinishDateD]").eq(i).find('span').removeClass('text-primary');
         $("div[id=lblExpfinishHourD]").eq(i).find('span').removeClass('text-primary');

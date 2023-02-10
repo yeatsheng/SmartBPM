@@ -155,32 +155,38 @@
         lblDisposeList.XDataBind = lblDisposeList.GetBPMBindingString(masterTable);
         hidAcceptDate.XDataBind = hidAcceptDate.GetBPMBindingString(masterTable);
         dtpExpfinishDate.XDataBind = dtpExpfinishDate.GetBPMBindingString(masterTable);
-        lblExpfinishDate.XDataBind = lblExpfinishDate.GetBPMBindingString(masterTable);
+        hidExpfinishDate.XDataBind = hidExpfinishDate.GetBPMBindingString(masterTable);
         dtpActfinishDate.XDataBind = dtpActfinishDate.GetBPMBindingString(masterTable);
-        lblActfinishDate.XDataBind = lblActfinishDate.GetBPMBindingString(masterTable);
+        hidActfinishDate.XDataBind = hidActfinishDate.GetBPMBindingString(masterTable);
         dtpDeliveryDate.XDataBind = dtpDeliveryDate.GetBPMBindingString(masterTable);
-        lblDeliveryDate.XDataBind = lblDeliveryDate.GetBPMBindingString(masterTable);
+        hidDeliveryDate.XDataBind = hidDeliveryDate.GetBPMBindingString(masterTable);
         lblCheckList.XDataBind = lblCheckList.GetBPMBindingString(masterTable);
-        lblCheckDate.XDataBind = lblCheckDate.GetBPMBindingString(masterTable);
+        hidCheckDate.XDataBind = hidCheckDate.GetBPMBindingString(masterTable);
         ddlForwardBpRoleName.XDataBind = ddlForwardBpRoleName.GetBPMBindingString(masterTable);
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
         hidMisAdminBpRoleId.XDataBind = hidMisAdminBpRoleId.GetBPMBindingString(masterTable);
         hidReceiveEmpDetail.XDataBind = hidReceiveEmpDetail.GetBPMBindingString(masterTable);
         hidProgramManagerDetail.XDataBind = hidProgramManagerDetail.GetBPMBindingString(masterTable);
-        txtCheckList.XDataBind = txtCheckList.GetBPMBindingString(masterTable);
-        dtpCheckDate.XDataBind = dtpCheckDate.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
-        lblExpfinishDateD.XDataBind = lblExpfinishDateD.GetBPMBindingString(d1Table);
+        hidExpfinishDateD.XDataBind = hidExpfinishDateD.GetBPMBindingString(d1Table);
         lblExpfinishHourD.XDataBind = lblExpfinishHourD.GetBPMBindingString(d1Table);
-        lblActfinishDateD.XDataBind = lblActfinishDateD.GetBPMBindingString(d1Table);
-        lblDeliveryDateD.XDataBind = lblDeliveryDateD.GetBPMBindingString(d1Table);
+        hidActfinishDateD.XDataBind = hidActfinishDateD.GetBPMBindingString(d1Table);
+        hidDeliveryDateD.XDataBind = hidDeliveryDateD.GetBPMBindingString(d1Table);
         lblUpdateList.XDataBind = lblUpdateList.GetBPMBindingString(d1Table);
         hidXUser.XDataBind = hidXUser.GetBPMBindingString(d1Table);
         hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(d1Table);
-        lblXDateTime.XDataBind = lblXDateTime.GetBPMBindingString(d1Table);
+        hidXDateTime.XDataBind = hidXDateTime.GetBPMBindingString(d1Table);
 
+        lblExpfinishDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidExpfinishDate.XDataBind);
+        lblActfinishDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidActfinishDate.XDataBind);
+        lblDeliveryDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidDeliveryDate.XDataBind);
         lblAcceptDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAcceptDate.XDataBind);
+        lblExpfinishDateD.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidExpfinishDateD.XDataBind);
+        lblActfinishDateD.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidActfinishDateD.XDataBind);
+        lblDeliveryDateD.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidDeliveryDateD.XDataBind);
+        lblXDateTime.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidXDateTime.XDataBind);
+        lblCheckDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidCheckDate.XDataBind);
         hidForwardEmpNo.Express = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         hidForwardEmpNo.HiddenExpress = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
         ddlForwardBpRoleName.HiddenExpress = string.Format("javascript('EnabledatcReceiver',{0})", hidForwardEmpNo.XDataBind);
@@ -403,6 +409,7 @@
                             <div class="col-2 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpExpfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                 <aspxform:XLabel ID="lblExpfinishDate" runat="server" Visible="false"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidExpfinishDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
@@ -419,6 +426,7 @@
                             <div class="col-2 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpActfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                 <aspxform:XLabel ID="lblActfinishDate" runat="server" Visible="false"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidActfinishDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
@@ -426,6 +434,7 @@
                             <div class="col-6 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                 <aspxform:XLabel ID="lblDeliveryDate" runat="server" Visible="false"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidDeliveryDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div id="divUpdateList" class="row TBborder" runat="server" visible="false">
@@ -463,6 +472,7 @@
                                             </div>
                                             <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblExpfinishDateD" runat="server"></aspxform:XLabel>
+                                                <aspxform:XTextBox ID="hidExpfinishDateD" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                             <div class="col-2 Title bg-gray">
                                                 <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
@@ -477,12 +487,14 @@
                                             </div>
                                             <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblActfinishDateD" runat="server"></aspxform:XLabel>
+                                                <aspxform:XTextBox ID="hidActfinishDateD" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                             <div class="col-2 Title bg-gray">
                                                 <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
                                             </div>
                                             <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblDeliveryDateD" runat="server"></aspxform:XLabel>
+                                                <aspxform:XTextBox ID="hidDeliveryDateD" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <div class="row TBborder">
@@ -496,6 +508,7 @@
                                                 <aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
+                                                <aspxform:XTextBox ID="hidXDateTime" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <div class="row TBborder">
@@ -529,6 +542,7 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpCheckDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                 <aspxform:XLabel ID="lblCheckDate" runat="server" Visible="false"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidCheckDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>                    
@@ -573,11 +587,25 @@
 
             TOPCO.FnsReady.push(function () {
                 if ($("#hidBpStation").val() == "D") {
+                    var rows = agent.FormTablesByName['FRM031_D1'].Rows;
                     $('#hidXUser input').val(YZSoft.LoginUser.UserID);
                     $('#hidXUserName input').val(YZSoft.LoginUser.UserName);
-                    agent.findGridFromTableName('', 'FRM031_D1').clearBlocks();
+                    if (rows.length === 0)
+                        agent.findGridFromTableName('', 'FRM031_D1').clearBlocks();
+                    else {
+                        $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
+                        $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
+                        $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
+                        $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
+                        $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
+                    }
                 }
                 if ($("#hidBpStation").val() == "E") {
+                    $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
+                    $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
+                    $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
+                    $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
+                    $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
                     var now = new Date(); //當前日期
                     var today = formatInputDate(now);
                     $('#dtpCheckDate input').val(today);
