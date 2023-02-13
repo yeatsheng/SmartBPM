@@ -163,21 +163,20 @@
         hidActfinishDate.XDataBind = hidActfinishDate.GetBPMBindingString(masterTable);
         dtpDeliveryDate.XDataBind = dtpDeliveryDate.GetBPMBindingString(masterTable);
         hidDeliveryDate.XDataBind = hidDeliveryDate.GetBPMBindingString(masterTable);
+        txtCheckList.XDataBind = txtCheckList.GetBPMBindingString(masterTable);
         uctCheckList.XDataBind = uctCheckList.GetBPMBindingString(masterTable);
         hidCheckDate.XDataBind = hidCheckDate.GetBPMBindingString(masterTable);
         ddlForwardBpRoleName.XDataBind = ddlForwardBpRoleName.GetBPMBindingString(masterTable);
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
         hidMisAdminBpRoleId.XDataBind = hidMisAdminBpRoleId.GetBPMBindingString(masterTable);
         hidReceiveEmpDetail.XDataBind = hidReceiveEmpDetail.GetBPMBindingString(masterTable);
+        hidProgramManager.XDataBind = hidProgramManager.GetBPMBindingString(masterTable);
         hidProgramManagerDetail.XDataBind = hidProgramManagerDetail.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
-        lblExpfinishDateD.XDataBind = lblExpfinishDateD.GetBPMBindingString(d1Table);
         hidExpfinishDateD.XDataBind = hidExpfinishDateD.GetBPMBindingString(d1Table);
         lblExpfinishHourD.XDataBind = lblExpfinishHourD.GetBPMBindingString(d1Table);
-        lblActfinishDateD.XDataBind = lblActfinishDateD.GetBPMBindingString(d1Table);
         hidActfinishDateD.XDataBind = hidActfinishDateD.GetBPMBindingString(d1Table);
-        lblDeliveryDateD.XDataBind = lblDeliveryDateD.GetBPMBindingString(d1Table);
         hidDeliveryDateD.XDataBind = hidDeliveryDateD.GetBPMBindingString(d1Table);
         lblUpdateList.XDataBind = lblUpdateList.GetBPMBindingString(d1Table);
         hidXUser.XDataBind = hidXUser.GetBPMBindingString(d1Table);
@@ -381,6 +380,7 @@
                                 <div id="divProgramManager" class="row" runat="server" visible="false">
                                     <div class="col-12 text-start">
                                         <aspxform:XLabel ID="lblProgramManagerDetail" runat="server" Visible="false"></aspxform:XLabel>
+                                        <aspxform:XTextBox ID="hidProgramManager" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XTextBox ID="hidProgramManagerDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                     <div id="divProgramManageratc" class="col-10" runat="server" visible="false">

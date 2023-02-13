@@ -9,6 +9,10 @@
 
     if (!validation(data)) return false;
 
+    if (bpStation == "C") {
+        setCValue(data);
+    }
+
     doTransactionresult = false;
 
     TOPCO.showLoading();
@@ -37,9 +41,6 @@
                     TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
                     TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
-                if (bpStation == "C") {
-                    setCValue(data);
-                }
                 if (bpStation == "D") {
                     SendMail();
                 }
@@ -50,6 +51,9 @@
                         var empName = $("#atcProgramManager_txt_Text").val();
                         if (empNo != '' && empName != '') {
                             TOPCO.setFormValue('FRM031', 'HasProgramManager', 'Y');
+                        }
+                        else {
+                            TOPCO.setFormValue('FRM031', 'HasProgramManager', 'N');
                         }
                     }
                 }
@@ -276,10 +280,13 @@ function addD1Row() {
     }
     grid.insertBlockAbove(0, 1);//在第一行前面添加一行
     $("div[id=lblExpfinishDateD]").eq(0).find('span').text($('#dtpExpfinishDate input').val());
+    $("div[id=hidExpfinishDateD]").eq(0).find('input').val($('#dtpExpfinishDate input').val());
     $("div[id=lblExpfinishHourD]").eq(0).find('span').text($('#txtExpfinishHour input').val());
     if ($('#dtpActfinishDate input').val() != '' && $('#dtpDeliveryDate input').val() != '') {
         $("div[id=lblActfinishDateD]").eq(0).find('span').text($('#dtpActfinishDate input').val());
+        $("div[id=hidActfinishDateD]").eq(0).find('input').val($('#dtpActfinishDate input').val());
         $("div[id=lblDeliveryDateD]").eq(0).find('span').text($('#dtpDeliveryDate input').val());
+        $("div[id=hidDeliveryDateD]").eq(0).find('input').val($('#dtpDeliveryDate input').val());
     }
     $("div[id=lblUpdateList]").eq(0).find('span').text($('#txtUpdateList textarea').val());
     $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
@@ -352,9 +359,6 @@ function setCValue(data) {
         }
     }
 
-
-
-
     TOPCO.setFormValue('FRM031', 'ReceiveEmpNo', receivers.join(";"));
     TOPCO.setFormValue('FRM031', 'ReceiveEmpDetail', receiversDetail.join(";"));
 }
@@ -362,6 +366,9 @@ function setCValue(data) {
 function setGValue() {
     var programanagers = [];
     var programanagersDetail = [];
+    if ($('#hidProgramManager input').val() != '') {
+        programanagers.push($('#hidProgramManager input').val());
+    }
     if ($('#hidProgramManagerDetail input').val() != '') {
         programanagersDetail.push($('#hidProgramManagerDetail input').val());
     }
