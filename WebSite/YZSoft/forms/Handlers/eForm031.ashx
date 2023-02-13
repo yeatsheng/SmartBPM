@@ -61,7 +61,7 @@ public class eForm031 : YZServiceHandler
     private object SendRemindEmail(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form031Data>();
+        var formData = GetFormData<Form031Data>();
         var tid = yzReq.GetString("tid");
         var mailContent = GetEmailContent(formData);
         try
@@ -72,13 +72,18 @@ public class eForm031 : YZServiceHandler
                 {
                     CoCode = formData.APP_EFORM_COMMON.Cocode,
                     ExtKey = formData.APP_EFORM_COMMON.FormInstID,
+                    MsgFormat = BodyFormat.Html,
+                    XUser = YZAuthHelper.LoginUserAccount,
+                    XDateTime = DateTime.Now,
+                    SUser = LoginUser.UserID,
+                    MsgStatus = RemindMessageStatus.Active,
+                    MsgType = RemindType.EMail,
                     Category = "eForm031Reminder",
-                    Subject = string.Format("【通知】電腦程式需求單({0})", formData.APP_EFORM_COMMON.FormInstID),
-                    Body = mailContent.ToString(),
+                    ExecDate = DateTime.Now,
                     Receiver = formData.APP_EFORM_COMMON.ApplyEmpNo,
                     CcReceiver = formData.FRM031.ReceiveEmpNo,
-                    SUser = LoginUser.UserID,
-                    XUser = LoginUser.UserID
+                    Subject = string.Format("【通知】電腦程式需求單({0})", formData.APP_EFORM_COMMON.FormInstID),
+                    Body = mailContent.ToString()
                 })
             };
         }

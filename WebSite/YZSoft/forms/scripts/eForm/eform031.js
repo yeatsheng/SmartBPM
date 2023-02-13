@@ -41,10 +41,10 @@
                     TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
                     TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
-                if (bpStation == "D") {
+                else if (bpStation == "D") {
                     SendMail();
                 }
-                if (bpStation == "G" || bpStation == "FINISH") {
+                else if (bpStation == "G" || bpStation == "FINISH") {
                     setGValue();
                     if (bpStation == "FINISH") {
                         var empNo = $("#atcProgramManager_txt_Value").val();
