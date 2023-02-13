@@ -165,6 +165,7 @@
         hidDeliveryDate.XDataBind = hidDeliveryDate.GetBPMBindingString(masterTable);
         txtCheckList.XDataBind = txtCheckList.GetBPMBindingString(masterTable);
         uctCheckList.XDataBind = uctCheckList.GetBPMBindingString(masterTable);
+        dtpCheckDate.XDataBind = dtpCheckDate.GetBPMBindingString(masterTable);
         hidCheckDate.XDataBind = hidCheckDate.GetBPMBindingString(masterTable);
         ddlForwardBpRoleName.XDataBind = ddlForwardBpRoleName.GetBPMBindingString(masterTable);
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
@@ -612,9 +613,11 @@
                     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
-                    var now = new Date(); //當前日期
-                    var today = formatInputDate(now);
-                    $('#dtpCheckDate input').val(today);
+                    if ($("#hidBpStation").val() == "E") {
+                        var now = new Date(); //當前日期
+                        var today = formatInputDate(now);
+                        $('#dtpCheckDate input').val(today);
+                    }
                 }
             });
 

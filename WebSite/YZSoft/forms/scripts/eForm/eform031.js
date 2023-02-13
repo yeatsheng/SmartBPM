@@ -41,10 +41,7 @@
                     TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
                     TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
-                else if (bpStation == "D") {
-                    SendMail();
-                }
-                else if (bpStation == "G" || bpStation == "FINISH") {
+                if (bpStation == "G" || bpStation == "FINISH") {
                     setGValue();
                     if (bpStation == "FINISH") {
                         var empNo = $("#atcProgramManager_txt_Value").val();
@@ -158,8 +155,7 @@ function validation(data) {
         }
     }
     if ($('#hidBpStation').val() == 'E') {
-        frm031['CheckList'] = $('#txtCheckList input').val();
-        frm031['CheckDate'] = $('#dtpCheckDate input').val();
+        frm031["CheckDate"] = $('#dtpCheckDate input').val();
         if (frm031["CheckList"] == '') {
             msg += (validateMsg['txtCheckListValue'] + '\n');
             if (msg != '') alert(msg);
