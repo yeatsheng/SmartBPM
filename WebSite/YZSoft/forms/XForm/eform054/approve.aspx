@@ -17,10 +17,10 @@
     {
         //uceFormHeader.FormName = PageLangs.Get("eform054_FormName", "停車位(台北汽車臨停)申請單");
 
-
+        hfJsonFormData.Value = GetJsonFormData<Form054Data>();
         var masterTable = "FRM054";
         var srv = new FRM054Service(_dbSrv);
-        var formName = PageLangs.Get("eform054_FormName", "停車位(台北汽車臨停)申請單");
+        var formName = PageLangs.Get("eform054_FormName", "停車位申請單/台北汽車臨停申請單");
         Title = formName;
         uceFormHeader.FormName = formName;
         // 多國語處理
@@ -46,22 +46,32 @@
         ddlApplicationType.HiddenExpress = string.Format("javascript('ddlAppTypechangeapply',{0})", ddlApplicationType.XDataBind);
         lblUseDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidUseDate.XDataBind);
 
-        if (Request["did"] != null)
+        //if (Request["did"] != null)
+        //{
+        //    hfIsReject.Value = "N";
+        //}
+        //else if (Request["tid"] != null)
+        //{
+        //    hfIsReject.Value = "Y";
+        //}
+        //hfJsonFormData.Value = GetJsonFormData<Form054Data>();
+
+        if (Request["tid"] != null)
         {
-            hfIsReject.Value = "N";
+            hfDataTid.Value = Request["tid"].ToString();
+            if (Request["pid"] != null)
+            {
+                hfDataPid.Value = Request["pid"].ToString();
+            }
+            hfBpStation.Value = GetBPstation();
         }
-        else if (Request["tid"] != null)
-        {
-            hfIsReject.Value = "Y";
-        }
-        hfJsonFormData.Value = GetJsonFormData<Form054Data>();
     }
 
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title></title>
+    <title><%=PageLangs.Get("form054_FormName", "停車位申請單/台北汽車臨停申請單")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
@@ -340,7 +350,7 @@
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-                txtFormNameValue: '<%= PageLangs.Get("eform054_validate_FormName","停車位(台北汽車臨停)申請單") %>',
+                txtFormNameValue: '<%= PageLangs.Get("eform054_validate_FormName","停車位申請單/台北汽車臨停申請單") %>',
                 txtFormName1Value: '<%= PageLangs.Get("eform054_validate_FormNam1","停車位申請單") %>',
                 txtFormName2Value: '<%= PageLangs.Get("eform054_validate_FormNam2","台北汽車臨停申請單") %>',
                 <%--dtpDutyDateValue: '<%= PageLangs.Get("eform012_validate_dtpDutyDate","請選擇值星日期") %>',

@@ -20,25 +20,18 @@
 
         var masterTable = "FRM054";
         var srv = new FRM054Service(_dbSrv);
-        var formName = PageLangs.Get("eform054_FormName", "停車位(台北汽車臨停)申請單");
+        var formName = PageLangs.Get("eform054_FormName", "停車位申請單/台北汽車臨停申請單");
         Title = formName;
         uceFormHeader.FormName = formName;
         // 多國語處理
         //InitializeLang();
-        //string date = DateTime.Now.ToString("MMdd");
-        //if (!((date.CompareTo("1201") >= 0 && date.CompareTo("1220") <= 0) || (date.CompareTo("0601") >= 0 && date.CompareTo("0620") <= 0)))
-        //{
-
-
-        //    //MessageBox.Alert(Response, this.GetLocalResourceObject("msg_validate_01").ToString());
-        //    //return false;
-        //}
 
         #region BPM綁定主表資料欄位
         ddlApplicationType.XDataBind = ddlApplicationType.GetBPMBindingString(masterTable);
         rblCarClass.XDataBind = rblCarClass.GetBPMBindingString(masterTable);
         txtCarNO.XDataBind = txtCarNO.GetBPMBindingString(masterTable);//車輛牌照號碼
         txtCarType.XDataBind = txtCarType.GetBPMBindingString(masterTable);
+        ddlCarType.XDataBind = ddlCarType.GetBPMBindingString(masterTable);
         txtCarColor.XDataBind = txtCarColor.GetBPMBindingString(masterTable);
         txtCarCC.XDataBind = txtCarCC.GetBPMBindingString(masterTable);
         dptUseDate.XDataBind = dptUseDate.GetBPMBindingString(masterTable);
@@ -65,7 +58,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("form054_FormName", "停車位(台北汽車臨停)申請單")%></title>
+    <title><%=PageLangs.Get("form054_FormName", "停車位申請單/台北汽車臨停申請單")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
@@ -322,7 +315,7 @@
                     </div>
                     <div class="mt-4">
                     <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                    <%--<uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>--%>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
@@ -357,7 +350,7 @@
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-                txtFormNameValue: '<%= PageLangs.Get("eform054_validate_FormName","停車位(台北汽車臨停)申請單") %>',
+                txtFormNameValue: '<%= PageLangs.Get("eform054_validate_FormName","停車位申請單/台北汽車臨停申請單") %>',
                 txtFormName1Value: '<%= PageLangs.Get("eform054_validate_FormNam1","停車位申請單") %>',
                 txtFormName2Value: '<%= PageLangs.Get("eform054_validate_FormNam2","台北汽車臨停申請單") %>',
                 ddlAnnounceRangeValue: '<%= PageLangs.Get("eform054_validate_FormNam2","請選擇申請種類") %>',
@@ -365,6 +358,9 @@
                 txtCarTypeValue: '<%= PageLangs.Get("eform054_validate_FormNam2","請填寫車輛型式") %>',
                 errCarportType: '<%= PageLangs.Get("eform054_validate_FormNam2","收費停車位，申請時間為每年12月1日~20日或6月1日~20日。") %>',
                 errCarportTypeTEST: '<%= PageLangs.Get("eform054_validate_FormNam2","測試收費停車日期限制") %>',
+                txtCarCCValue: '<%= PageLangs.Get("eform054_validate_FormNam2","請填寫車輛型式") %>',
+
+
                 <%--dtpDutyDateValue: '<%= PageLangs.Get("eform012_validate_dtpDutyDate","請選擇值星日期") %>',
                 ddlDutyAreaValue: '<%= PageLangs.Get("eform012_validate_ddlDutyArea","請選擇區域") %>',
                 atcODValue: '<%= PageLangs.Get("eform006_validate_OD","請選擇值星主管") %>',--%>
@@ -374,6 +370,6 @@
         });
 
     </script>
-    <script src="../../scripts/eForm/eform054.js?20230207003"></script>
+    <script src="../../scripts/eForm/eform054.js?20230207006"></script>
 </body>
 </html>

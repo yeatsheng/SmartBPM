@@ -18,8 +18,11 @@ TOPCO.FnsReady.push(function () {
 function doTransaction(data) {
 
     TOPCO.tempData = data;
-
+    
     if (!validation(data)) return false;
+    debugger;
+    //if (!rblCarportTypeapply()) return false;
+    //rblCarportTypeapply();
 
     TOPCO.showLoading();
     //$.ajax({
@@ -59,15 +62,8 @@ function doTransaction(data) {
 
                 var data = JSON.parse(result);
 
-                if (data.success !== undefined && !data.success) {
-                    alert(data.errorMessage);
-                    doTransactionresult = false;
-                    return;
-                }
-                if (data.BpStation == "") {
-                    //TOPCO.setFormValue('FRM054', 'DestinationUserD', data.DestinationUserD);
-                    TOPCO.setFormValue('FRM054', 'DestinationUserB', data.DestinationUserB);
-                }
+                TOPCO.setFormValue('FRM054', 'DestinationUserD', data.DestinationUserD);
+                TOPCO.setFormValue('FRM054', 'DestinationUserB', data.DestinationUserB);
 
 
             } catch (e) {
@@ -87,6 +83,8 @@ function doTransaction(data) {
 function validation(data) {
 
     if (validateMsg === undefined) return true;
+    
+    
 
     var msg = '';
     var frm054 = data['FormData']['FRM054'];
@@ -100,11 +98,18 @@ function validation(data) {
         msg += (validateMsg['rblCarClassValue'] + '\n');
         result = false;
     }
-    //if (frm054['CarType'] == '') {
-    //    msg += (validateMsg['txtCarTypeValue'] + '\n');
+
+    //debugger;
+    //if (frm054['CarportType'] == '2') {
+    //    //if (rblCarportTypeapply === undefined) return true;
+    //    if (rblCarportTypeapply().val != "") {
+    //        msg += (validateMsg['errCarportType'] + '\n');
+    //        result = false;
+    //    }
     //    result = false;
     //}
-    debugger;
+    
+
     //rblCarportTypeapply();
     if (msg != '') alert(msg);
 
@@ -226,9 +231,16 @@ function rblCarportTypeapply(val, e, target) {
             if (msg1 != '') alert(msg1);
             return msg1 == '';
         }
-        
+
     }
     
+    //if (val == '1') {
+    //    if (msg1 != '') alert(msg1);
+    //    return msg1 == '';
+
+    //}
+
+    return false;
     
 }
 
