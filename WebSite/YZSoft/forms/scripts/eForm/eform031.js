@@ -41,6 +41,14 @@
                     TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
                     TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
+                if (bpStation == "D") {
+                    TOPCO.setFormValue('FRM031', 'DisposeList', $('#txtDisposeList input').val() + "<br><br>");
+                    TOPCO.setFormValue('FRM031', 'ExpfinishDate', $("div[id=lblExpfinishDateD]").eq(0).find('span').text());
+                    if ($("div[id=lblActfinishDateD]").eq(0).find('span').text() != '' && $("div[id=lblDeliveryDateD]").eq(0).find('span').text() != '') {
+                        TOPCO.setFormValue('FRM031', 'ActfinishDate', $("div[id=lblActfinishDateD]").eq(0).find('span').text());
+                        TOPCO.setFormValue('FRM031', 'DeliveryDate', $("div[id=lblDeliveryDateD]").eq(0).find('span').text());
+                    }
+                }
                 if (bpStation == "G" || bpStation == "FINISH") {
                     setGValue();
                     if (bpStation == "FINISH") {

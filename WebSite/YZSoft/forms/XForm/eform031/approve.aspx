@@ -154,7 +154,7 @@
         atcProgramManager.DataBind();
 
 
-        txtDisposeList.XDataBind = txtDisposeList.GetBPMBindingString(masterTable);
+        //txtDisposeList.XDataBind = txtDisposeList.GetBPMBindingString(masterTable);
         uctDisposeList.XDataBind = uctDisposeList.GetBPMBindingString(masterTable);
         hidAcceptDate.XDataBind = hidAcceptDate.GetBPMBindingString(masterTable);
         dtpExpfinishDate.XDataBind = dtpExpfinishDate.GetBPMBindingString(masterTable);

@@ -33,6 +33,14 @@ public class eForm031 : YZServiceHandler
         var result = new FRM031DestinationUser();
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
+        //新增工作計畫、工作夥伴資料
+        if (bpStation == "C" && !string.IsNullOrEmpty(formData.FRM031.ReceiveEmpNo))
+        {
+            _frmSrv.InsertPlan(formData,LoginUser);
+            //_frmSrv.InsertPlanParter(formData, LoginUser);
+            //_frmSrv.InsertPlanDetail();
+        }
+
         switch (bpStation)
         {
             case "H":
@@ -47,13 +55,7 @@ public class eForm031 : YZServiceHandler
                 break;
         }
 
-        //新增工作計畫、工作夥伴資料
-        if (bpStation == "C" && !string.IsNullOrEmpty(formData.FRM031.ReceiveEmpNo))
-        {
-            _frmSrv.InsertPlan(formData);
-            _frmSrv.InsertPlanParter(formData, LoginUser);
-            _frmSrv.InsertPlanDetail();
-        }
+
 
         return result;
     }

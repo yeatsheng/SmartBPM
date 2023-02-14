@@ -380,7 +380,7 @@ public class FRM031Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public bool InsertPlan(Form031Data formData)
+    public bool InsertPlan(Form031Data formData, UserInfoModel loginUser)
     {
         var receiveempno = formData.FRM031.ReceiveEmpNo;
         if (receiveempno.Contains(";"))
@@ -388,6 +388,8 @@ public class FRM031Service
             string[] sArray = receiveempno.Split(';');
             receiveempno = sArray[0];
         }
+        var planno = GetPlanNo();
+        var workid = BizTjp.getSeq_WorkID();
         var receiveempnodata = GetReceiveEmpNoData(receiveempno).FirstOrDefault();
         var cocode = receiveempnodata.cocode;
         var deptno = receiveempnodata.deptno;
@@ -399,10 +401,10 @@ public class FRM031Service
             ee.BeginTransaction();
             var sql = string.Format(@"insert into tjp_master 
                       (planno, cocode, deptno, empno, plan_desc_c, plan_date1, plan_date2, sopno, plan_sub, xuser, xdate, xtime, plan_subj_c, pps_cocode, pps_empno, pps_deptno, pps_date, pps_time, serino, pps_empnamec, plan_sub_1, plan_sub_2, NO, PLAN_HR,WORK_SDATE, WORK_EDATE,WORK_ID, PROGRESS, REAL_EDATE, PM_COCODE, pm_empno, PM_DEPTNO, PM_EMPNAMEC) 
-                      values (:planno,:cocode,:deptno:empno, :plan_desc_c, :plan_date1, :plan_date2, :sopno, :plan_sub, :xuser, :xdate, :xtime, :plan_subj_c, :pps_cocode, :pps_empno, :pps_deptno, :pps_date, :pps_time, :serino, :pps_empnamec, :plan_sub_1, :plan_sub_2, :NO, :PLAN_HR,:WORK_SDATE, :WORK_EDATE,:WORK_ID, :PROGRESS, :REAL_EDATE, :PM_COCODE, :pm_empno, :PM_DEPTNO, :PM_EMPNAMEC)");
+                      values (:planno,:cocode,:deptno,:empno, :plan_desc_c, :plan_date1, :plan_date2, :sopno, :plan_sub, :xuser, :xdate, :xtime, :plan_subj_c, :pps_cocode, :pps_empno, :pps_deptno, :pps_date, :pps_time, :serino, :pps_empnamec, :plan_sub_1, :plan_sub_2, :NO, :PLAN_HR,:WORK_SDATE, :WORK_EDATE,:WORK_ID, :PROGRESS, :REAL_EDATE, :PM_COCODE, :pm_empno, :PM_DEPTNO, :PM_EMPNAMEC)");
             var sqlParams = new
             {
-                planno = GetPlanNo(),
+                planno = planno,
                 cocode = cocode,
                 deptno = deptno,
                 empno = empno,
@@ -428,7 +430,7 @@ public class FRM031Service
                 PLAN_HR = "0",
                 WORK_SDATE = "",
                 WORK_EDATE = "",
-                WORK_ID = BizTjp.getSeq_WorkID(),
+                WORK_ID = workid,
                 PROGRESS = "0",
                 REAL_EDATE = "",
                 PM_COCODE = "A",
@@ -439,6 +441,8 @@ public class FRM031Service
             ee.Execute(sql, sqlParams);
             ee.Commit();
         }
+        InsertPlanParter(formData,loginUser,planno,workid);
+        InsertPlanDetail(planno, workid);
         return true;
     }
     /// <summary>
@@ -447,7 +451,7 @@ public class FRM031Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public bool InsertPlanParter(Form031Data formData, UserInfoModel loginUser)
+    public bool InsertPlanParter(Form031Data formData, UserInfoModel loginUser,string planno,decimal workid)
     {
         var receiveempno = formData.FRM031.ReceiveEmpNo;
         string[] sArray = receiveempno.Split(';');
@@ -461,14 +465,14 @@ public class FRM031Service
                 ee.Execute(sql, new
                 {
                     COCODE_G = GetReceiveEmpNoData(item).FirstOrDefault().cocode,
-                    PLANNO = GetPlanNo(),
+                    PLANNO = planno,
                     PART_COCODE = "A",
                     PART_EMPNO = GetReceiveEmpNoData(item).FirstOrDefault().empno,
                     EMPNO = loginUser.UserID,
                     XUSER = loginUser.UserName,
                     XDATE = DateTime.Now.ToString("yyyyMMdd"),
                     XTIME = DateTime.Now.ToString("HH:mm:ss"),
-                    WORK_ID = BizTjp.getSeq_WorkID(),
+                    WORK_ID = workid,
                     PROGRESS = "0",
                     REAL_EDATE = ""
                 });
@@ -494,7 +498,7 @@ public class FRM031Service
     /// 插入工作計畫明細資料表
     /// </summary>
     /// <returns></returns> 
-    public bool InsertPlanDetail()
+    public bool InsertPlanDetail(string planno, decimal workid)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
@@ -505,10 +509,10 @@ public class FRM031Service
             {
                 ee.Execute(sql, new
                 {
-                    PLANNO = GetPlanNo(),
+                    PLANNO = planno,
                     SOPNO = "50",
                     SOP_CODE = d1.NAME,
-                    WORK_ID= BizTjp.getSeq_WorkID()
+                    WORK_ID= workid
                 });
             }
             ee.Commit();
