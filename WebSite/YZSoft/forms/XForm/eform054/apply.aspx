@@ -71,7 +71,7 @@
     
 </head>
 <body>
-    <form runat="server">
+    <form runat="server" id="divAll">
         <div class="bpm-form" runat="server">
             <HEADER class="header">
                 <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
@@ -99,10 +99,10 @@
                     </div>
                     <div class="row TBborder" id="div_parking">
                         <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
+                        <div class="col-2 Title bg-gray" id="divCarClass">
                             <%=PageLangs.Get("EForm112_MailSource", "車輛類別")%>
                         </div>
-                        <div class="col-10 ContentB">
+                        <div class="col-10 ContentB" id="divCarClassRadio">
                             <aspxform:XTextBox ID="disCarClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblCarClass" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="1" id="rblCarClass_1" type="radio" name="CarClassOptions" Text="機車" Selected="True"></asp:ListItem>
@@ -370,6 +370,6 @@
         });
 
     </script>
-    <script src="../../scripts/eForm/eform054.js?20230207006"></script>
+    <script src="../../scripts/eForm/eform054.js?20230208002"></script>
 </body>
 </html>

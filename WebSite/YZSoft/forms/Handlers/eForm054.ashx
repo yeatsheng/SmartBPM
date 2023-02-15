@@ -33,13 +33,13 @@ public class eForm054 : YZServiceHandler
         result.BpStation = bpStation;
         switch (bpStation)
         {
-           case "B":
+           case "A":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                     break;
             case "Finish":
                 break;
             default:             
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                //result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);             
                 break;
             //case "A":
