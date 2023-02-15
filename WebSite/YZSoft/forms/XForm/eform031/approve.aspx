@@ -182,6 +182,7 @@
         hidXUser.XDataBind = hidXUser.GetBPMBindingString(d1Table);
         hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(d1Table);
         hidXDateTime.XDataBind = hidXDateTime.GetBPMBindingString(d1Table);
+        hidDocSeq.XDataBind = hidDocSeq.GetBPMBindingString(d1Table);
 
         lblExpfinishDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidExpfinishDate.XDataBind);
         lblActfinishDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidActfinishDate.XDataBind);
@@ -516,6 +517,7 @@
                                                 <aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
                                                 <aspxform:XTextBox ID="hidXDateTime" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <div class="row TBborder">
