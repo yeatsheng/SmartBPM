@@ -234,7 +234,7 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_System", "系統類別")%>
+                            <%=PageLangs.Get("EForm031_SysClass", "系統類別")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblSystemName" runat="server"></aspxform:XLabel>
@@ -242,7 +242,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_RequireClass", "需求種類")%>
+                            <%=PageLangs.Get("EForm031_Require", "需求種類")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblRequireClassName" runat="server"></aspxform:XLabel>

@@ -64,7 +64,7 @@
 
         txtFrequency.HiddenExpress = string.Format("javascript('isHidetxtFrequency',{0})", ddlFrequencyType.XDataBind);
 
-        lblSystemTitle.Text = PageLangs.Get("EForm031_System", "系統類別");
+        lblSystemTitle.Text = PageLangs.Get("EForm031_SysClass", "系統類別");
         lblFrequencyTitle.Text = PageLangs.Get("EForm031_Frequency", "使用頻率");
         lblGistTitle.Text = PageLangs.Get("EForm031_Gist", "主旨");
         lblRequireListTitle.Text = PageLangs.Get("EForm031_RequireList", "需求說明");
@@ -108,7 +108,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_RequireClass", "需求種類")%>
+                            <%=PageLangs.Get("EForm031_Require", "需求種類")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblRequireClass" runat="server" RepeatDirection="Horizontal">
