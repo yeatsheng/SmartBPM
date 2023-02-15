@@ -73,6 +73,8 @@
                 dtpDeliveryDate.Visible = true;
                 divUpdateList.Visible = true;
                 divAddD1Row.Visible = true;
+                hidXUser.Text = LoginUser.UserID;
+                hidXUserName.Text = LoginUser.UserName;
             }
             if (bpStation.Equals("E"))
             {
@@ -154,14 +156,11 @@
         atcProgramManager.DataBind();
 
 
-        //txtDisposeList.XDataBind = txtDisposeList.GetBPMBindingString(masterTable);
+        hidDisposeList.XDataBind = hidDisposeList.GetBPMBindingString(masterTable);
         uctDisposeList.XDataBind = uctDisposeList.GetBPMBindingString(masterTable);
         hidAcceptDate.XDataBind = hidAcceptDate.GetBPMBindingString(masterTable);
-        dtpExpfinishDate.XDataBind = dtpExpfinishDate.GetBPMBindingString(masterTable);
         hidExpfinishDate.XDataBind = hidExpfinishDate.GetBPMBindingString(masterTable);
-        dtpActfinishDate.XDataBind = dtpActfinishDate.GetBPMBindingString(masterTable);
         hidActfinishDate.XDataBind = hidActfinishDate.GetBPMBindingString(masterTable);
-        dtpDeliveryDate.XDataBind = dtpDeliveryDate.GetBPMBindingString(masterTable);
         hidDeliveryDate.XDataBind = hidDeliveryDate.GetBPMBindingString(masterTable);
         txtCheckList.XDataBind = txtCheckList.GetBPMBindingString(masterTable);
         uctCheckList.XDataBind = uctCheckList.GetBPMBindingString(masterTable);
@@ -369,6 +368,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtDisposeList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidDisposeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <uc3:ucHtmlText ID="uctDisposeList" runat="server" Visible="false" /> 
                             </div>
                         </div>
@@ -595,8 +595,6 @@
             TOPCO.FnsReady.push(function () {
                 if ($("#hidBpStation").val() == "D") {
                     var rows = agent.FormTablesByName['FRM031_D1'].Rows;
-                    $('#hidXUser input').val(YZSoft.LoginUser.UserID);
-                    $('#hidXUserName input').val(YZSoft.LoginUser.UserName);
                     if (rows.length === 0)
                         agent.findGridFromTableName('', 'FRM031_D1').clearBlocks();
                     else {
@@ -617,6 +615,7 @@
                         var now = new Date(); //當前日期
                         var today = formatInputDate(now);
                         $('#dtpCheckDate input').val(today);
+                        $('#lblExpfinishHour span').text($("div[id=lblExpfinishHourD]").eq(0).find('span').text());
                     }
                 }
             });

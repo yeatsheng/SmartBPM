@@ -42,7 +42,15 @@
                     TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
                 if (bpStation == "D") {
-                    TOPCO.setFormValue('FRM031', 'DisposeList', $('#txtDisposeList input').val() + "<br><br>");
+                    var disposelist = [];
+                    if ($('#hidDisposeList input').val() != '') {
+                        disposelist.push($('#hidDisposeList input').val());
+                    }
+                    var newdisposelist = $("#txtDisposeList textarea").val();
+                    if (newdisposelist != '') {
+                        disposelist.push(newdisposelist);
+                    }
+                    TOPCO.setFormValue('FRM031', 'DisposeList', disposelist.join("<br><br>"));
                     TOPCO.setFormValue('FRM031', 'ExpfinishDate', $("div[id=lblExpfinishDateD]").eq(0).find('span').text());
                     if ($("div[id=lblActfinishDateD]").eq(0).find('span').text() != '' && $("div[id=lblDeliveryDateD]").eq(0).find('span').text() != '') {
                         TOPCO.setFormValue('FRM031', 'ActfinishDate', $("div[id=lblActfinishDateD]").eq(0).find('span').text());
@@ -82,6 +90,7 @@
 function validation(data) {
     var msg = '';
     var frm031 = data['FormData']['FRM031'];
+    frm031['DisposeList'] = $("#txtDisposeList textarea").val();
 
     $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
     $("div[id=lblFrequencyTitle]").find('span').removeClass('font-red');
@@ -156,7 +165,7 @@ function validation(data) {
                 }
             }
         }
-        if (frm031["DisposeList"] == '') {
+        if (frm031['DisposeList'] == '') {
             msg += (validateMsg['txtDisposeListValue'] + '\n');
             if (msg != '') alert(msg);
             return false;
