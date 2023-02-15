@@ -20,7 +20,7 @@
         hfJsonFormData.Value = GetJsonFormData<Form054Data>();
         var masterTable = "FRM054";
         var srv = new FRM054Service(_dbSrv);
-        var formName = PageLangs.Get("eform054_FormName", "停車位申請單/台北汽車臨停申請單");
+        var formName = PageLangs.Get("EFormName_054", "停車位申請單/台北汽車臨停申請單");
         Title = formName;
         uceFormHeader.FormName = formName;
         // 多國語處理
@@ -71,7 +71,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("form054_FormName", "停車位申請單/台北汽車臨停申請單")%></title>
+    <title><%=PageLangs.Get("EFormName_054", "停車位申請單/台北汽車臨停申請單")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
@@ -97,7 +97,7 @@
                         
                         <div class="col-2 Title bg-light-gray">
                             <span class="font-red">*</span>
-                            <%= PageLangs.Get("eform094_label_AnnounceRange","申請種類") %>
+                            <%= PageLangs.Get("Eform054_ApplicationType","申請種類") %>
                         </div>
                         <div class="col-md-8 col-sm-9 ContentB">
                             <aspxform:XDropDownList ID="ddlApplicationType" runat="server" Enabled="false">
@@ -112,10 +112,10 @@
                     </div>
                     <div class="row TBborder" id="div_parking">
                         <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm112_MailSource", "車輛類別")%>
+                        <div class="col-2 Title bg-gray" id="divCarClass">
+                            <%=PageLangs.Get("EForm054_CarClass", "車輛類別")%>
                         </div>
-                        <div class="col-10 ContentB">
+                        <div class="col-10 ContentB" id="divCarClassRadio">
                             <aspxform:XTextBox ID="disMailSource" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblCarClass" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                     <asp:ListItem Value="1" id="rblCarClass_1" type="radio" name="CarClassOptions" Text="機車" Selected="True"></asp:ListItem>
@@ -127,13 +127,13 @@
                         </div>
                         <div class="row TBborder" >
                         <div class="col-2 Title bg-gray" id="ParkingCarNo">
-                            <%=PageLangs.Get("EForm112_MailNumber", "車輛牌照號碼")%>
+                            <%=PageLangs.Get("EForm054_CarNO", "車輛牌照號碼")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblCarNO" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray" >	
-                            <%=PageLangs.Get("EForm112_ExpressCompany", "車輛型式")%>
+                            <%=PageLangs.Get("EForm054_CarType", "車輛型式")%>
                         </div>
                         <div class="col-4 ContentA AlignL" >
                         <aspxform:XLabel ID="lblCarType" runat="server"></aspxform:XLabel>
@@ -149,20 +149,20 @@
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm112_MailNumber", "顏色")%>
+                                <%=PageLangs.Get("EForm054_CarColor", "顏色")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
                                 <aspxform:XLabel ID="lblCarColor" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-2 Title bg-gray" id="ParkingCarCCTit">
-                                <%=PageLangs.Get("EForm112_ExpressCompany", "排氣量")%>
+                                <%=PageLangs.Get("EForm054_CarCC", "排氣量")%>
                             </div>
                             <div class="col-4 ContentA AlignL" id="ParkingCarCC">
                                 <aspxform:XLabel ID="lblCarCC" runat="server"></aspxform:XLabel>
                             </div>
 
                             <div class="col-2 Title bg-gray" id="TempVisitorTit">
-                                <%=PageLangs.Get("EForm112_ExpressCompany", "來賓姓名或單位")%>
+                                <%=PageLangs.Get("EForm054_Visitor", "來賓姓名或單位")%>
                             </div>
                             <div class="col-4 ContentA AlignL" id="TempVisitor">
                                 <aspxform:XLabel ID="lblVisitor" runat="server"></aspxform:XLabel>
@@ -171,14 +171,14 @@
                         <div class="row TBborder" id="ParkingDate">
 
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm112_MailNumber", "需求日期")%>
+                                <%=PageLangs.Get("RequiredDate", "需求日期")%>
                             </div>
                             <div class="col-4 ContentA AlignL" id="changedate1">
                                 <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2 Title bg-gray" id="changedate2">
-                                <%=PageLangs.Get("EForm112_ExpressCompany", "車位種類")%>
+                                <%=PageLangs.Get("EForm054_CarportType", "車位種類")%>
                             </div>
                             <div class="col-4 tr-box" id="changedate3">
                                 <aspxform:XTextBox ID="disCarportType" runat="server" HiddenInput="true" ></aspxform:XTextBox>
@@ -189,7 +189,7 @@
                             </div>
                     
                             <div class="col-2 ContentB" id="date2">
-                               <aspxform:XLabel ID="XLabel1" runat="server" Text="自"><%=PageLangs.Get("EForm012_CheckItemMark", "自")%></aspxform:XLabel>
+                               <aspxform:XLabel ID="XLabel1" runat="server" Text="自"><%=PageLangs.Get("EForm054_from", "自")%></aspxform:XLabel>
                                 <aspxform:XDropDownList ID="ddlUseTimeS" runat="server" Enabled="false">
                                     <asp:ListItem Value="08:00" >08:00</asp:ListItem>
                                     <asp:ListItem Value="08:30">08:30</asp:ListItem>
@@ -223,7 +223,7 @@
                                 </div>
                         
                             <div class="col-2 ContentB" id="date3">
-                            <aspxform:XLabel ID="XLabel2" runat="server" Text="到"><%=PageLangs.Get("EForm012_CheckItemMark", "到")%></aspxform:XLabel>
+                            <aspxform:XLabel ID="XLabel2" runat="server" Text="到"><%=PageLangs.Get("EForm054_to", "到")%></aspxform:XLabel>
                                 <aspxform:XDropDownList ID="ddlUseTimeE" runat="server" Enabled="false">
                                     <asp:ListItem Value="08:00" >08:00</asp:ListItem>
                                     <asp:ListItem Value="08:30">08:30</asp:ListItem>
@@ -264,55 +264,55 @@
                    
 
                     <div class="not007" id="ParkingRemark">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm112_caption", "說明：")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm054_caption", "說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_1", "1、免費提供：")%>
+                            <%=PageLangs.Get("EForm054_caption_1", "1、免費提供：")%>
                         </p>
                         <ul class="ListText font-red" style="color:#831E16">
-                         <li><%=PageLangs.Get("EForm112_caption_1", "1.1.汽車停車位：")%></li>
-                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm112_caption", "1.1.1.本公司所屬業務用公務車。")%></li>
-                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm112_caption", "1.1.2.總公司上班之業務及工程同仁（含主管）。")%></li>
-                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm112_caption", "1.1.3.駐外協理級以上之業務主管。")%></li>
-                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm112_caption", "1.1.4.總公司上班之七職等（含）以上幕僚主管。")%></li>
-                         <li><%=PageLangs.Get("EForm112_caption", "1.2.機車停車位：")%></li>
-                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm112_caption", "1.2.1.總公司上班之所有員工均可提出申請。")%></li>
+                         <li><%=PageLangs.Get("EForm054_caption_2", "1.1.汽車停車位：")%></li>
+                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_3", "1.1.1.本公司所屬業務用公務車。")%></li>
+                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_4", "1.1.2.總公司上班之業務及工程同仁（含主管）。")%></li>
+                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_5", "1.1.3.駐外協理級以上之業務主管。")%></li>
+                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_6", "1.1.4.總公司上班之七職等（含）以上幕僚主管。")%></li>
+                         <li><%=PageLangs.Get("EForm054_caption_7", "1.2.機車停車位：")%></li>
+                        <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_8", "1.2.1.總公司上班之所有員工均可提出申請。")%></li>
                         
                         </ul>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_2", "2、收費提供：")%>
+                            <%=PageLangs.Get("EForm054_caption_9", "2、收費提供：")%>
                         </p>
                         <ul class="ListText font-red" style="color:#831E16">
-                         <li><%=PageLangs.Get("EForm112_caption", "2.1.不符上述免費停放之條件但有車位需求者，得依規定提出租用申請，車位不足時採抽籤方式決定，每月酌收NT$1,000元。")%></li>
-                         <li><%=PageLangs.Get("EForm112_caption", "2.2.收費停車位申請時間：")%></li>
-                            <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm112_caption", "上半年: 每年12月1日~20日，使用期間：1月~6月")%></li>
-                            <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm112_caption", "下半年: 每年6月1日~20日，使用期間：7月~12月")%></li>
-                         <li><%=PageLangs.Get("EForm112_caption_2", "2.3.申請人須以申請單上之車牌號碼停入所屬停車位(特殊狀況請先通知行政總務，請警衛放行)")%></li>
+                         <li><%=PageLangs.Get("EForm054_caption_10", "2.1.不符上述免費停放之條件但有車位需求者，得依規定提出租用申請，車位不足時採抽籤方式決定，每月酌收NT$1,000元。")%></li>
+                         <li><%=PageLangs.Get("EForm054_caption_11", "2.2.收費停車位申請時間：")%></li>
+                            <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_12", "上半年: 每年12月1日~20日，使用期間：1月~6月")%></li>
+                            <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_13", "下半年: 每年6月1日~20日，使用期間：7月~12月")%></li>
+                         <li><%=PageLangs.Get("EForm054_caption_14", "2.3.申請人須以申請單上之車牌號碼停入所屬停車位(特殊狀況請先通知行政總務，請警衛放行)")%></li>
                         </ul>
 
                     </div>
 
 
                     <div class="not007" id="TempRemark">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm112_caption", "說明：")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm054_caption", "說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_1", "1、如有車位需求,請同仁提早申請!")%>
+                            <%=PageLangs.Get("EForm054_caption_15", "1、如有車位需求,請同仁提早申請!")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_2", "2、申請時請務必填寫:日期,時間,車號及訪客姓名或公司名。")%>
+                            <%=PageLangs.Get("EForm054_caption_16", "2、申請時請務必填寫:日期,時間,車號及訪客姓名或公司名。")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_2", "3、來賓訪客(含同仁)車輛進入地下室時,請與車道警衛換證。")%>
+                            <%=PageLangs.Get("EForm054_caption_17", "3、來賓訪客(含同仁)車輛進入地下室時,請與車道警衛換證。")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_2", "4、車輛進出停車場時,請減速慢行並開大燈,以利安全!")%>
+                            <%=PageLangs.Get("EForm054_caption_18", "4、車輛進出停車場時,請減速慢行並開大燈,以利安全!")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_2", "5、申請流程:發起人→管理者→管理者主管→發起人歸檔")%>
+                            <%=PageLangs.Get("EForm054_caption_19", "5、申請流程:發起人→管理者→管理者主管→發起人歸檔")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_2", "6、取消流程:發起人→管理者→管理者主管→發起人退件(說明原因)→管理者→發起人歸檔")%>
+                            <%=PageLangs.Get("EForm054_caption_20", "6、取消流程:發起人→管理者→管理者主管→發起人退件(說明原因)→管理者→發起人歸檔")%>
                         </p>
                         
                     </div>
@@ -350,18 +350,21 @@
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-                txtFormNameValue: '<%= PageLangs.Get("eform054_validate_FormName","停車位申請單/台北汽車臨停申請單") %>',
-                txtFormName1Value: '<%= PageLangs.Get("eform054_validate_FormNam1","停車位申請單") %>',
-                txtFormName2Value: '<%= PageLangs.Get("eform054_validate_FormNam2","台北汽車臨停申請單") %>',
-                <%--dtpDutyDateValue: '<%= PageLangs.Get("eform012_validate_dtpDutyDate","請選擇值星日期") %>',
-                ddlDutyAreaValue: '<%= PageLangs.Get("eform012_validate_ddlDutyArea","請選擇區域") %>',
-                atcODValue: '<%= PageLangs.Get("eform006_validate_OD","請選擇值星主管") %>',--%>
+                txtFormNameValue: '<%= PageLangs.Get("EFormName_054","停車位申請單/台北汽車臨停申請單") %>',
+                txtFormName1Value: '<%= PageLangs.Get("EForm054_FormName1Value","停車位申請單") %>',
+                txtFormName2Value: '<%= PageLangs.Get("EForm054_FormName2Value","台北汽車臨停申請單") %>',
+                ddlAnnounceRangeValue: '<%= PageLangs.Get("EForm054_AnnounceRangeValue","請選擇申請種類") %>',
+                rblCarClassValue: '<%= PageLangs.Get("EForm054_CarClassValue","請選擇車輛類別") %>',
+                txtCarTypeValue: '<%= PageLangs.Get("EForm054_CarTypeValue","請填寫車輛型式") %>',
+                errCarportType: '<%= PageLangs.Get("EForm054_CarportType","收費停車位，申請時間為每年12月1日~20日或6月1日~20日。") %>',
+                errCarportTypeTEST: '<%= PageLangs.Get("EForm054_CarportTypeTEST","測試收費停車日期限制") %>',
+                txtCarCCValue: '<%= PageLangs.Get("EForm054_CarCCValue","請填寫車輛型式") %>',
             };
 
-            
+
         });
-        
+
     </script>
-    <script src="../../scripts/eForm/eform054.js?20230207003"></script>
+    <script src="../../scripts/eForm/eform054.js?20230208001"></script>
 </body>
 </html>

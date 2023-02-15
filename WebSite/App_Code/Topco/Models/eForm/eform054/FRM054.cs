@@ -14,8 +14,10 @@
 		public string Visitor { get; set; }
 	    public string UseTimeS { get; set; }
 	    public string UseTimeE { get; set; }
-	    public string DestinationUserB { get; set; }
-	    public string XUserB { get; set; }
+	    public string DestinationUserA { get; set; }
+
+	public string DestinationUserB { get; set; }
+	public string XUserB { get; set; }
 	
 }
 
