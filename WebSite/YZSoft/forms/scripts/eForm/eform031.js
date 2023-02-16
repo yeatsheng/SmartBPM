@@ -347,16 +347,25 @@ function setCValue(data) {
     var receivers = [];
     var receiversDetail = [];
 
-    $("#receiverTable tbody tr").each(function () {
-        var empNo = $(this).find("td:nth-child(2)").text();
-        var empName = $(this).find("td:nth-child(3)").text();
+    //單位接案人狀況
+    var empNo = $("#atcReceiver_txt_Value").val();
+    var empName = $("#atcReceiver_txt_Text").val();
+    if (empNo != '' && empName != '') {
+        receivers.push(empNo);
+        receiversDetail.push(empNo + "_" + empName);
+    }
+
+    //多位接案人狀況
+    //$("#receiverTable tbody tr").each(function () {
+    //    var empNo = $(this).find("td:nth-child(2)").text();
+    //    var empName = $(this).find("td:nth-child(3)").text();
 
 
-        if (receivers.indexOf(empNo) < 0) {
-            receivers.push(empNo);
-            receiversDetail.push(empNo + "_" + empName);
-        }
-    });
+    //    if (receivers.indexOf(empNo) < 0) {
+    //        receivers.push(empNo);
+    //        receiversDetail.push(empNo + "_" + empName);
+    //    }
+    //});
 
     var frm031 = data['FormData']['FRM031'];
     if (frm031["ForwardBpRoleName"] != '') {
