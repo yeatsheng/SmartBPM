@@ -191,7 +191,6 @@ function rblCarportTypeapply(val, e, target) {
     var dd = fullDate.getDate() < 10 ? ("0" + fullDate.getDate()) : fullDate.getDate();
     var today =  MM + dd;
 
-    debugger;
     //車位種類(rblCarportType)=收費停車位(value=2)開放時間
     if (val == '2') {
         if (!(today >= "1201" && today <= "1220" || today >= "0601" && today <= "0620")) {      
@@ -203,24 +202,18 @@ function rblCarportTypeapply(val, e, target) {
             $('#rblCarportType_1 input').prop('checked', true);//選擇收費停車位在不符合日期內，自動選回免費停車位
             return false;
         }
-        //return false;
+
     }
     
-    //if (msg1 != '') alert(msg1);
+    //if (val == '1') {
+    //    if (msg1 != '') alert(msg1);
+    //    return msg1 == '';
 
-    //return msg1 == '';
+    //}
+
+    return false;
+    
 }
-
-function today() {
-    var fullDate = new Date();
-    var yyyy = fullDate.getFullYear();
-    var MM = (fullDate.getMonth() + 1) >= 10 ? (fullDate.getMonth() + 1) : ("0" + (fullDate.getMonth() + 1));
-    var dd = fullDate.getDate() < 10 ? ("0" + fullDate.getDate()) : fullDate.getDate();
-    var today = MM + dd;
-    return today;
-}
-
-
 
 //格式化日期字串為yyyy-MM-dd
 function formatInputDate(date) {
@@ -234,6 +227,70 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
+//function ddlAppTypechangeapprove(val, e, target) {
+
+    
+//    if (val == '1') {
+//        $('#TempVisitorTit').hide();
+//        $('#TempVisitor').hide();
+//        $('#ParkingCarCCTit').show();
+//        $('#ParkingCarCC').show();
+//        $('#txtCarType').show();
+//        $('#ddlCarType').hide();
+//        $('#divTempDate').hide();
+//        $('#TempCarType').hide();
+//        $('#ParkingDate').show();
+
+//        //$('#ParkingDate').show();
+
+//        $('#ParkingRemark').show();
+//        $('#TempRemark').hide();
+
+
+//        //$('#date1').hide();
+//        $('#date2').hide();
+//        $('#date3').hide();
+//        //$('#changedate1').show();
+//        $('#changedate2').show();
+//        $('#changedate3').show();
+//        $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormName1Value']);
+//        $('#uceFormHeader_lblFolio').text(validateMsg['txtFormName1Value']);
+
+
+
+//    }
+
+//    if (val == '2') {
+
+        
+
+//        $('#ParkingCarCCTit').hide();
+//        $('#ParkingCarCC').hide();
+//        $('#TempVisitorTit').show();
+//        $('#TempVisitor').show();
+//        $('#txtCarType').hide();
+//        $('#ddlCarType').show();
+//        //$('#ParkingDate').hide();
+//        $('#divTempDate').show();
+//        $('#TempCarType').show();
+//        $('#ParkingDate').show();
+//        $('#ParkingRemark').hide();
+//        $('#TempRemark').show();
+
+
+//        //$('#changedate1').hide();
+//        $('#changedate2').hide();
+//        $('#changedate3').hide();
+//        //$('#date1').show();
+//        $('#date2').show();
+//        $('#date3').show();
+
+//        $('#lblCarType').hide();//種類為臨時停車隱藏label
+//        $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormName2Value']);
+//        $('#uceFormHeader_lblFolio').text(validateMsg['txtFormName2Value']);
+
+//    }
+//}
 
 
 
