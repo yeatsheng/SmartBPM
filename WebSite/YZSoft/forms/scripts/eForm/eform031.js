@@ -152,17 +152,25 @@ function validation(data) {
             return false;
         }
         else {
-            for (var i = 1; i < grid.Blocks.length; i++) {
-                if ($("div[id=lblActfinishDateD]").eq(i).find('span').text() == '') {
-                    msg += (validateMsg['lblActfinishDateDValue'] + '\n');
-                    if (msg != '') alert(msg);
-                    return false;
+            var actfinishdate = [];
+            var deliverydate = [];
+            for (var i = 0; i < grid.Blocks.length; i++) {
+                if ($("div[id=lblActfinishDateD]").eq(i).find('span').text() != '') {
+                    actfinishdate.push($("div[id=lblActfinishDateD]").eq(i).find('span').text());
                 }
-                if ($("div[id=lblDeliveryDateD]").eq(i).find('span').text() == '') {
-                    msg += (validateMsg['lblDeliveryDateDValue'] + '\n');
-                    if (msg != '') alert(msg);
-                    return false;
+                if ($("div[id=lblDeliveryDateD]").eq(i).find('span').text() != '') {
+                    deliverydate.push($("div[id=lblDeliveryDateD]").eq(i).find('span').text());
                 }
+            }
+            if (actfinishdate.length == 0) {
+                msg += (validateMsg['lblActfinishDateDValue'] + '\n');
+                if (msg != '') alert(msg);
+                return false;
+            }
+            if (deliverydate.length == 0) {
+                msg += (validateMsg['lblDeliveryDateDValue'] + '\n');
+                if (msg != '') alert(msg);
+                return false;
             }
         }
         if (frm031['DisposeList'] == '') {
