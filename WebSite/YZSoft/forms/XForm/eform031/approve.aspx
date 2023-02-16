@@ -380,7 +380,7 @@
                         <div id="divGStation" class="row TBborder" runat="server" visible="false">
                             <div class="col-2 Title bg-gray">
                                 <span id="spanProgramManager" class="font-red" runat="server" visible="false">*</span>
-                                <%=PageLangs.Get("EForm031_ProgramManager", "程式管理人")%>
+                                <%=PageLangs.Get("EForm031_ProManager", "程式管理人")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <div id="divProgramManager" class="row" runat="server" visible="false">
@@ -459,7 +459,7 @@
                         </div>
                         <div id="divAddD1Row" class="row TBborder" runat="server" visible="false">
                             <div class="col-12 mt-2 mb-2">
-                                <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_SaveFile", "存檔")%></button>
+                                <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_Save", "存檔")%></button>
                             </div>
                         </div>
                         <table class="table table-bordered" id="tableD1" runat="server" dynamicarea="2,0">
@@ -467,7 +467,7 @@
                                 <tr>
                                     <th class="d-none" style="width: 100px;" id="thGno" runat="server"></th>
                                     <th class="Title bg-gray TBborder">
-                                        <%=PageLangs.Get("EForm031_UpdateHistory", "更新歷程")%>
+                                        <%=PageLangs.Get("EForm031_Progress", "更新歷程")%>
                                     </th>
                                 </tr>
                             </thead>

@@ -315,6 +315,7 @@ function addD1Row() {
     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblXDateTime]").eq(0).find('span').text(today);
     $("div[id=hidXDateTime]").eq(0).find('input').val(today);
     $("div[id=hidDocSeq]").eq(0).find('input').val($('#hidDataTid').val() + '_' + length);
     for (var i = 1; i < grid.Blocks.length; i++) {
@@ -331,13 +332,13 @@ function addD1Row() {
     $('#txtUpdateList textarea').val('');
 }
 
-//格式化日期字串為yyyy-MM-dd
+//格式化日期字串為yyyy/MM/dd
 function formatInputDate(date) {
     var year = date.getFullYear();
     var mon = date.getMonth() + 1;
     var day = date.getDate();
 
-    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
