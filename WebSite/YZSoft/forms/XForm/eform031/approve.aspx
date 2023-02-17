@@ -620,18 +620,16 @@
                         $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
                     }
                 }
-                if ($("#hidBpStation").val() == "E" || $("#hidBpStation").val() == "F" || $("#hidBpStation").val() == "G" || $("#hidBpStation").val() == "FINISH") {
+                if ($("#hidBpStation").val() == "E" || $("#hidBpStation").val() == "F" || $("#hidBpStation").val() == "G" || $("#hidBpStation").val() == "FINISH" || $("#hidBpStation").val() == "") {
                     $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
-                    if ($("#hidBpStation").val() == "E" || $("#hidBpStation").val() == "F" || $("#hidBpStation").val() == "G" || $("#hidBpStation").val() == "FINISH" || $("#hidBpStation").val() == "") {
-                        var now = new Date(); //當前日期
-                        var today = formatInputDate(now);
-                        $('#dtpCheckDate input').val(today);
-                        $('#lblExpfinishHour span').text($("div[id=lblExpfinishHourD]").eq(0).find('span').text());
-                    }
+                    var now = new Date(); //當前日期
+                    var today = formatInputDate(now);
+                    $('#dtpCheckDate input').val(today);
+                    $('#lblExpfinishHour span').text($("div[id=lblExpfinishHourD]").eq(0).find('span').text());
                 }
             });
 
@@ -658,6 +656,7 @@
                 txtDisposeListValue: '<%= PageLangs.Get("eform031_validate_txtDisposeList","處理與影響說明為必填！") %>',
                 txtCheckListValue: '<%= PageLangs.Get("eform031_validate_txtCheckList","驗收意見為必填！") %>',
                 dtpCheckDateValue: '<%= PageLangs.Get("eform031_validate_dtpCheckDate","驗收日期為必填！") %>',
+                atcProgramManagerValue: '<%= PageLangs.Get("eform031_validate_atcProgramManager","程式管理人為必填！") %>',
             };
         </script>
     </form>

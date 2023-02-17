@@ -91,6 +91,7 @@ function validation(data) {
     var msg = '';
     var frm031 = data['FormData']['FRM031'];
     frm031['DisposeList'] = $("#txtDisposeList textarea").val();
+    frm031["ProgramManager"] = $("#atcProgramManager_txt_Value").val();
 
     $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
     $("div[id=lblFrequencyTitle]").find('span').removeClass('font-red');
@@ -188,6 +189,13 @@ function validation(data) {
         }
         if (frm031["CheckDate"] == '') {
             msg += (validateMsg['dtpCheckDateValue'] + '\n');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
+    if ($('#hidBpStation').val() == 'G') {
+        if (frm031["ProgramManager"] == '') {
+            msg += (validateMsg['atcProgramManagerValue'] + '\n');
             if (msg != '') alert(msg);
             return false;
         }
