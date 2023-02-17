@@ -199,6 +199,11 @@
         lblReceiveEmpDetail.HiddenExpress = string.Format("javascript('GetEmpName',{0})", hidReceiveEmpDetail.XDataBind);
         lblProgramManagerDetail.HiddenExpress = string.Format("javascript('GetEmpName',{0})", hidProgramManagerDetail.XDataBind);
 
+
+        foreach (ListItem listItem in ddlForwardBpRoleName.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm031_Forward_{0}", listItem.Value), listItem.Text);
+        }
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
