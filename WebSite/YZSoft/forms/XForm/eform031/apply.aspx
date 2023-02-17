@@ -55,11 +55,11 @@
         }
         foreach (ListItem listItem in ddlFrequencyType.Items)
         {
-            listItem.Text = PageLangs.Get(string.Format("eform031_Frequency_{0}", listItem.Value), listItem.Text);
+            listItem.Text = PageLangs.Get(string.Format("EForm031_Frequency_{0}", listItem.Value), listItem.Text);
         }
         foreach (ListItem listItem in rblRequireClass.Items)
         {
-            listItem.Text = PageLangs.Get(string.Format("eform031_RequireClass_{0}", listItem.Value), listItem.Text);
+            listItem.Text = PageLangs.Get(string.Format("EForm031_Require_{0}", listItem.Value), listItem.Text);
         }
 
         txtFrequency.HiddenExpress = string.Format("javascript('isHidetxtFrequency',{0})", ddlFrequencyType.XDataBind);
