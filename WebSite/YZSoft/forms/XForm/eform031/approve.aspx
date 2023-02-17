@@ -492,7 +492,7 @@
                                                 <aspxform:XTextBox ID="hidExpfinishDateD" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                             <div class="col-2 Title bg-gray">
-                                                <%=PageLangs.Get("EForm031_ExpfinishHour", "工時估算")%>
+                                                <%=PageLangs.Get("EForm031_ExpFinishHour", "工時估算")%>
                                             </div>
                                             <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblExpfinishHourD" runat="server"></aspxform:XLabel><span class="Title"><%=PageLangs.Get("EForm031_Hour", "小時")%></span>
