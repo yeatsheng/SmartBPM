@@ -377,9 +377,10 @@ function setCValue(data) {
     //});
 
     var frm031 = data['FormData']['FRM031'];
+    TOPCO.setFormValue('FRM031', 'HasForward ', "N");
     if (frm031["ForwardBpRoleName"] != '') {
         if (frm031["ForwardEmpNo"] != YZSoft.LoginUser.Account) {
-            TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', $('#ddlForwardBpRoleName select').val());
+            TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', $('#ddlForwardBpRole select').val());
             TOPCO.setFormValue('FRM031', 'HasForward ', "Y");
         }
     }
@@ -417,6 +418,10 @@ function setGValue() {
 
 function ForwardValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').attr('memberempno'));
+    return true;
+}
+function ForwardBpRoleValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
 function EnabledatcReceiver(val, e, target) {

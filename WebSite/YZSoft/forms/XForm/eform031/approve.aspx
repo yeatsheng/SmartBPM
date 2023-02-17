@@ -23,12 +23,12 @@
         uceFormHeader.FormName = PageLangs.Get("eform031_FormName", "電腦程式需求單");
 
         var forward = srv.GetBpRole();
-        ddlForwardBpRoleName.Items.Add(new ListItem("",""));
+        ddlForwardBpRole.Items.Add(new ListItem("",""));
         foreach(var item in forward)
         {
             ListItem listitem = new ListItem(item.BPRoleName, item.BPRoleID);
             listitem.Attributes.Add("memberempno", item.MemberEmpNo);
-            ddlForwardBpRoleName.Items.Add(listitem);
+            ddlForwardBpRole.Items.Add(listitem);
         }
 
         lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
@@ -138,7 +138,6 @@
                 uctCheckList.Visible = true;
                 lblCheckDate.Visible = true;
                 divGStation.Visible = true;
-                spanProgramManager.Visible = true;
                 divProgramManager.Visible = true;
                 divGStation.Visible = true;
                 lblProgramManagerDetail.Visible = true;
@@ -166,7 +165,8 @@
         uctCheckList.XDataBind = uctCheckList.GetBPMBindingString(masterTable);
         dtpCheckDate.XDataBind = dtpCheckDate.GetBPMBindingString(masterTable);
         hidCheckDate.XDataBind = hidCheckDate.GetBPMBindingString(masterTable);
-        ddlForwardBpRoleName.XDataBind = ddlForwardBpRoleName.GetBPMBindingString(masterTable);
+        ddlForwardBpRole.XDataBind = ddlForwardBpRole.GetBPMBindingString(masterTable);
+        hidForwardBpRoleName.XDataBind = hidForwardBpRoleName.GetBPMBindingString(masterTable);
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
         hidMisAdminBpRoleId.XDataBind = hidMisAdminBpRoleId.GetBPMBindingString(masterTable);
         hidReceiveEmpDetail.XDataBind = hidReceiveEmpDetail.GetBPMBindingString(masterTable);
@@ -193,14 +193,16 @@
         lblDeliveryDateD.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidDeliveryDateD.XDataBind);
         lblXDateTime.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidXDateTime.XDataBind);
         lblCheckDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidCheckDate.XDataBind);
-        hidForwardEmpNo.Express = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
-        hidForwardEmpNo.HiddenExpress = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRoleName.XDataBind);
-        ddlForwardBpRoleName.HiddenExpress = string.Format("javascript('EnabledatcReceiver',{0})", hidForwardEmpNo.XDataBind);
+        hidForwardEmpNo.Express = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRole.XDataBind);
+        hidForwardEmpNo.HiddenExpress = string.Format("javascript('ForwardValueChange',{0})", ddlForwardBpRole.XDataBind);
+        ddlForwardBpRole.HiddenExpress = string.Format("javascript('EnabledatcReceiver',{0})", hidForwardEmpNo.XDataBind);
+        hidForwardBpRoleName.Express = string.Format("javascript('ForwardBpRoleValueChange',{0})", ddlForwardBpRole.XDataBind);
+        hidForwardBpRoleName.HiddenExpress = string.Format("javascript('ForwardBpRoleValueChange',{0})", ddlForwardBpRole.XDataBind);
         lblReceiveEmpDetail.HiddenExpress = string.Format("javascript('GetEmpName',{0})", hidReceiveEmpDetail.XDataBind);
         lblProgramManagerDetail.HiddenExpress = string.Format("javascript('GetEmpName',{0})", hidProgramManagerDetail.XDataBind);
 
 
-        foreach (ListItem listItem in ddlForwardBpRoleName.Items)
+        foreach (ListItem listItem in ddlForwardBpRole.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm031_Forward_{0}", listItem.Value), listItem.Text);
         }
@@ -303,7 +305,8 @@
                                 <aspxform:XLabel ID="lblForward" runat="server" Visible="false"></aspxform:XLabel>
                                 <div id="divCForward" class="row" runat="server" visible="false">
                                     <div class="col-10">
-                                        <aspxform:XDropDownList ID="ddlForwardBpRoleName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                        <aspxform:XDropDownList ID="ddlForwardBpRole" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                        <aspxform:XTextBox ID="hidForwardBpRoleName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XTextBox ID="hidForwardEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XTextBox ID="hidMisAdminBpRoleId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
@@ -394,7 +397,7 @@
                                         <aspxform:XTextBox ID="hidProgramManager" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XTextBox ID="hidProgramManagerDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
-                                    <div id="divProgramManageratc" class="col-10" runat="server" visible="false">
+                                    <div id="divProgramManageratc" class="col-6" runat="server" visible="false">
                                         <cc1:AutoComplete ID="atcProgramManager" TextField="empnamec" ValueField="empno"
                                             runat="server" SearchField="empno,empnamec">
                                             <Columns>
@@ -411,7 +414,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-2 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_ProjectUpdate", "■  專案進度與更新歷程")%></span></div>
+                        <div class="col-3 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_ProjectUpdate", "■  專案進度與更新歷程")%></span></div>
                         <div class="row TBborder mt-4">
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_AcceptDate", "接單日期")%>
@@ -622,7 +625,7 @@
                     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
-                    if ($("#hidBpStation").val() == "E") {
+                    if ($("#hidBpStation").val() == "E" || $("#hidBpStation").val() == "F" || $("#hidBpStation").val() == "G" || $("#hidBpStation").val() == "FINISH" || $("#hidBpStation").val() == "") {
                         var now = new Date(); //當前日期
                         var today = formatInputDate(now);
                         $('#dtpCheckDate input').val(today);

@@ -8,6 +8,7 @@ using System.Web.UI;
 using System.Web.SessionState;
 using System.Collections.Generic;
 using System.Linq;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
@@ -100,6 +101,7 @@ public class eForm031 : YZServiceHandler
     }
     private StringBuilder GetEmailContent(Form031Data formData,string tid,string pid)
     {
+        var _configSrv = new ConfigService();
         var frm031_d1 = formData.FRM031_D1;
         var count = frm031_d1.Count;
         var efdate = "";
@@ -111,7 +113,7 @@ public class eForm031 : YZServiceHandler
         {
             efdate = "<span style=\"text-decoration: line-through;\">" + Convert.ToDateTime(frm031_d1[1].ExpfinishDateD).FormatString() + "</span> -> <span style=\"Color:red;\">" + Convert.ToDateTime(frm031_d1[0].ExpfinishDateD).FormatString() + "</span>";
         }
-        var formurl = "<a href=\"/BPM/yzsoft/forms/process.aspx?pid=" + pid + "&tid=" + tid + "\" style=\"Color:Blue;\" target=\"_blank\">電腦程式需求單</a>";
+        var formurl = "<a href=\"" + _configSrv.GetSetting("PreSiteURL") + "/BPM/yzsoft/forms/process.aspx?pid=" + pid + "&tid=" + tid + "\" style=\"Color:Blue;\" target=\"_blank\">電腦程式需求單</a>";
 
         StringBuilder _sb = new StringBuilder();
         _sb.Append("本郵件為電子表單系統自動通知，請勿回覆，謝謝!<br>");
