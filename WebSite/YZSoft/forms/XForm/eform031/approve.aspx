@@ -62,7 +62,7 @@
             if (bpStation.Equals("D"))
             {
                 divCStation.Visible = true;
-                lblForward.Visible = true;
+                lblForwardBpRoleName.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
                 divDStation.Visible = true;
                 spanDisposeList.Visible = true;
@@ -79,7 +79,7 @@
             if (bpStation.Equals("E"))
             {
                 divCStation.Visible = true;
-                lblForward.Visible = true;
+                lblForwardBpRoleName.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
                 divDStation.Visible = true;
                 uctDisposeList.Visible = true;
@@ -96,7 +96,7 @@
             if (bpStation.Equals("F") || bpStation.Equals("G") || bpStation.Equals("FINISH"))
             {
                 divCStation.Visible = true;
-                lblForward.Visible = true;
+                lblForwardBpRoleName.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
                 divDStation.Visible = true;
                 uctDisposeList.Visible = true;
@@ -126,7 +126,7 @@
             if (bpStation.Equals(""))
             {
                 divCStation.Visible = true;
-                lblForward.Visible = true;
+                lblForwardBpRoleName.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
                 divDStation.Visible = true;
                 uctDisposeList.Visible = true;
@@ -167,6 +167,7 @@
         hidCheckDate.XDataBind = hidCheckDate.GetBPMBindingString(masterTable);
         ddlForwardBpRole.XDataBind = ddlForwardBpRole.GetBPMBindingString(masterTable);
         hidForwardBpRoleName.XDataBind = hidForwardBpRoleName.GetBPMBindingString(masterTable);
+        lblForwardBpRoleName.XDataBind = lblForwardBpRoleName.GetBPMBindingString(masterTable);
         hidForwardEmpNo.XDataBind = hidForwardEmpNo.GetBPMBindingString(masterTable);
         hidMisAdminBpRoleId.XDataBind = hidMisAdminBpRoleId.GetBPMBindingString(masterTable);
         hidReceiveEmpDetail.XDataBind = hidReceiveEmpDetail.GetBPMBindingString(masterTable);
@@ -302,7 +303,7 @@
                                 <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblForward" runat="server" Visible="false"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblForwardBpRoleName" runat="server" Visible="false"></aspxform:XLabel>
                                 <div id="divCForward" class="row" runat="server" visible="false">
                                     <div class="col-10">
                                         <aspxform:XDropDownList ID="ddlForwardBpRole" runat="server" CssClass="w-100"></aspxform:XDropDownList>
