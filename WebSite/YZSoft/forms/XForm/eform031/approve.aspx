@@ -656,6 +656,7 @@
                 txtDisposeListValue: '<%= PageLangs.Get("eform031_validate_txtDisposeList","處理與影響說明為必填！") %>',
                 txtCheckListValue: '<%= PageLangs.Get("eform031_validate_txtCheckList","驗收意見為必填！") %>',
                 dtpCheckDateValue: '<%= PageLangs.Get("eform031_validate_dtpCheckDate","驗收日期為必填！") %>',
+                atcReceiverValue: '<%= PageLangs.Get("eform031_validate_atcReceiver","接案人為必填！") %>',
                 atcProgramManagerValue: '<%= PageLangs.Get("eform031_validate_atcProgramManager","程式管理人為必填！") %>',
             };
         </script>

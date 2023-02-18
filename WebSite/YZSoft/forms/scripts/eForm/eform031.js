@@ -91,6 +91,7 @@ function validation(data) {
     var msg = '';
     var frm031 = data['FormData']['FRM031'];
     frm031['DisposeList'] = $("#txtDisposeList textarea").val();
+    frm031["ReceiveEmpNo"] = $("#atcReceiver_txt_Value").val();
     frm031["ProgramManager"] = $("#atcProgramManager_txt_Value").val();
 
     $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
@@ -144,6 +145,13 @@ function validation(data) {
             return false;
         }
     }   
+    if ($('#hidBpStation').val() == 'C') {
+        if (frm031['ForwardEmpNo'] == '' && frm031["ReceiveEmpNo"] == '') {
+            msg += (validateMsg['atcReceiverValue'] + '\n');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
     if ($('#hidBpStation').val() == 'D') {
         var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
         var length = agent.findGridFromTableName('', 'FRM031_D1').getBlockCountDom();//獲取當前明細表總行數
