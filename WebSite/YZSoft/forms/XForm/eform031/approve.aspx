@@ -420,22 +420,22 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_AcceptDate", "接單日期")%>
                             </div>
-                            <div class="col-2 ContentB">
+                            <div class="col-2 ContentB divD">
                                 <aspxform:XLabel ID="lblAcceptDate" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidAcceptDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
                             </div>
-                            <div class="col-2 ContentB">
+                            <div class="col-2 ContentB divD">
                                 <aspxform:XDateTimePicker ID="dtpExpfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                 <aspxform:XLabel ID="lblExpfinishDate" runat="server" Visible="false"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidExpfinishDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray divDhide">
                                 <%=PageLangs.Get("EForm031_ExpFinishHour", "工時估算")%>
                             </div>
-                            <div class="col-2 ContentB">
+                            <div class="col-2 ContentB divDhide">
                                 <aspxform:XTextBox ID="txtExpfinishHour" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblExpfinishHour" runat="server" Visible="false"></aspxform:XLabel><span class="Title"><%=PageLangs.Get("EForm031_Hour", "小時")%></span>
                             </div>
@@ -444,7 +444,7 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
                             </div>
-                            <div class="col-2 ContentB">
+                            <div class="col-2 ContentB divD">
                                 <aspxform:XDateTimePicker ID="dtpActfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                 <aspxform:XLabel ID="lblActfinishDate" runat="server" Visible="false"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidActfinishDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -452,7 +452,7 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
                             </div>
-                            <div class="col-6 ContentB">
+                            <div class="col-4 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
                                 <aspxform:XLabel ID="lblDeliveryDate" runat="server" Visible="false"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidDeliveryDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -475,7 +475,7 @@
                             <thead class="table-secondary">
                                 <tr>
                                     <th class="d-none" style="width: 100px;" id="thGno" runat="server"></th>
-                                    <th class="Title bg-gray TBborder">
+                                    <th class="Title bg-gray TBborder fw-bolder">
                                         <%=PageLangs.Get("EForm031_Progress", "更新歷程")%>
                                     </th>
                                 </tr>
@@ -629,7 +629,11 @@
                     var now = new Date(); //當前日期
                     var today = formatInputDate(now);
                     $('#dtpCheckDate input').val(today);
-                    $('#lblExpfinishHour span').text($("div[id=lblExpfinishHourD]").eq(0).find('span').text());
+                    //D接案人關卡後的關卡專案進度與更新歷程的呈現
+                    $('.divD').removeClass('col-2');
+                    $('.divD').addClass('col-4');
+                    $('.divDhide').addClass('d-none');
+                    /*$('#lblExpfinishHour span').text($("div[id=lblExpfinishHourD]").eq(0).find('span').text());*/
                 }
             });
 
