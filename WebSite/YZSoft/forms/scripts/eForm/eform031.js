@@ -472,8 +472,7 @@ function SendMail() {
     var tid = $("#hidDataTid").val();
 
     if (tid != "" && tid != undefined) {
-        var pid = $("#hidDataPid").val();
-        param = "&pid=" + pid + "&tid=" + tid;
+        param = "&tid=" + tid;
 
         $.ajax({
             type: 'Get',
