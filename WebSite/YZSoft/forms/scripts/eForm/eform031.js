@@ -182,7 +182,7 @@ function validation(data) {
                 return false;
             }
         }
-        if (frm031['DisposeList'] == '') {
+        if (frm031['DisposeList'] == '' || frm031['DisposeList'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += (validateMsg['txtDisposeListValue'] + '\n');
             if (msg != '') alert(msg);
             return false;
@@ -190,7 +190,7 @@ function validation(data) {
     }
     if ($('#hidBpStation').val() == 'E') {
         frm031["CheckDate"] = $('#dtpCheckDate input').val();
-        if (frm031["CheckList"] == '') {
+        if (frm031["CheckList"] == '' || frm031['CheckList'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += (validateMsg['txtCheckListValue'] + '\n');
             if (msg != '') alert(msg);
             return false;
@@ -292,6 +292,10 @@ function addD1Row() {
     var length = agent.findGridFromTableName('', 'FRM031_D1').getBlockCountDom();//獲取當前明細表總行數
     //檢核必填欄位：若預計完成日、工時估算及更新說明欄位未填寫
     if ($('#dtpExpfinishDate input').val() == '' || $('#txtExpfinishHour input').val() == '' || $('#txtUpdateList textarea').val() == '') {
+        alert(validateMsg['d1Value']);
+        return;
+    }
+    if ($('#txtUpdateList textarea').val().replace(/(^\s*)|(\s*$)/g, "").length == 0) {
         alert(validateMsg['d1Value']);
         return;
     }
