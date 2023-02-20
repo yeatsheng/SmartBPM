@@ -82,7 +82,7 @@ namespace Topco.Process
                         left join BPMDB.dbo.BPMSysUsers o on o.Account = step.OwnerAccount
                         left join BPMDB.dbo.BPMSysUsers a on a.Account = step.AgentAccount
                         left join BPMDB.dbo.BPMSysUsers c on c.Account = step.ConsignOwnerAccount
-                        where step.HumanStep = 1 and step.TaskID = @TaskID
+                        where step.HumanStep = 1 and step.FinishAt is not null and step.FormSaved = 1 and step.TaskID = @TaskID
                         order by step.StepID
                     ";
 
