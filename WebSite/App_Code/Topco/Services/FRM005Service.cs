@@ -189,4 +189,42 @@ public class FRM005Service
 
         return msgresult;
     }
+    #region UI Data
+    /// <summary>
+    /// 取得類別
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public IEnumerable<FRM005_R1> GetApplyType(string cocode)
+    {
+        var sql = "";
+        var result = new List<FRM005_R1>().AsEnumerable();
+        var sqlParams = new { cocode = cocode };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            sql = string.Format(@"SELECT ApplyType, ApplyTypeName, TitleKey, ApplyTypeTip, TipTitleKey
+                  FROM FRM005_R1 
+                  WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		          OR (StartDate IS NULL AND GETDATE() < EndDate)
+		          OR (EndDate IS NULL AND GETDATE() > StartDate)
+		          OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	              AND Status = 'Y' AND CoCode = @cocode 
+                  ORDER BY OrderNo ASC");
+            if (ee.Query<FRM005_R1>(sql, sqlParams).Count().Equals(0))
+            {
+                sql = string.Format(@"SELECT ApplyType, ApplyTypeName, TitleKey, ApplyTypeTip, TipTitleKey
+                      FROM FRM005_R1 
+                      WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		              OR (StartDate IS NULL AND GETDATE() < EndDate)
+		              OR (EndDate IS NULL AND GETDATE() > StartDate)
+		              OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                  AND Status = 'Y' AND CoCode = '*' 
+                      ORDER BY OrderNo ASC");
+            }
+            result = ee.Query<FRM005_R1>(sql, sqlParams);
+        }
+
+        return result;
+    }
+    #endregion
 }

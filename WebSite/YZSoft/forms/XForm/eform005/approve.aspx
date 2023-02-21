@@ -15,7 +15,9 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-    
+        var masterTable = "FRM005";
+        var srv = new FRM005Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform005_FormName", "簽呈");
     }
 
 </script>
@@ -31,15 +33,16 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform005.js"></script>
 </head>
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
-            <HEADER class="header">
+            <header class="header">
                 <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
-            </HEADER>
-            <SECTION class="main-box">
+            </header>
+            <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
@@ -51,9 +54,9 @@
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
-            </SECTION>
-            <FOOTER>
-            </FOOTER>
+            </section>
+            <footer>
+            </footer>
             <div>
             </div>
         </div>
