@@ -38,11 +38,17 @@ public class eForm207 : YZServiceHandler
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
         {
             ee.BeginTransaction();
+            try
+            {
+                //DeleteForecast(ee, formData.FRM207.CoCode, formData.FRM207.DeptNo, new List<string> { ym.ToString("yyyyMM"), ym.AddMonths(1).ToString("yyyyMM"), ym.AddMonths(2).ToString("yyyyMM") });
+                InsertForecast(ee, formData);
 
-            DeleteForecast(ee, formData.FRM207.CoCode, formData.FRM207.DeptNo, new List<string> { ym.ToString("yyyyMM"), ym.AddMonths(1).ToString("yyyyMM"), ym.AddMonths(2).ToString("yyyyMM") });
-            InsertForecast(ee, formData);
-
-            ee.Commit();
+                ee.Commit();
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+            }
         }
     }
     private void DeleteForecast(IExecutionEngine ee, string cocode, string deptno, List<string> ym)
@@ -62,7 +68,12 @@ public class eForm207 : YZServiceHandler
         {
             var header = formData.FRM207;
             FCT_ORG fctOrg = GetOrgSetting(header.CoCode, header.DeptNo);
-            var sql = @"insert into TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 values (@CoCode, @CoName, @FormInstID, @DocSeq, @GroupNo, @GroupName, @DivNo, @DivName, @DeptNo, @DeptName, @LeaderNo, @LeaderName, @ProductNo, @ProductName, @Year, @Month, @RevEsti, @GrossEsti, @XUser, @XUserName, GETDATE())";
+            var sql = @"MERGE INTO TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 t
+USING (select @CoCode as CoCode, @GroupNo as GroupNo, @DivNo as DivNo, @DeptNo = DeptNo, @ProductNo as ProductNo, @Year as Year, @Month as Month) s 
+ON t.CoCode = s.CoCode and t.GroupNo = s.GroupNo and t.DivNo = s.DivNo and t.DeptNo = s.Deptno and t.ProductNo = s.ProductNo and t.Year = s.Year and t.Month = s.Month 
+WHEN MATCHED THEN UPDATE SET t.FormInstID = @FormInstID, t.RevEsti = @RevEsti, t.GrossEsti = @GrossEsti, t.XUser = @XUser, t.XUserName = @XUserName, t.XDatetime = GETDATE() 
+WHEN NOT MATCHED THEN INSERT (CoCode, CoName, FormInstID, DocSeq, GroupNo, GroupName, DivNo, DivName, DeptNo, DeptName, LeaderNo, LeaderName, ProductNo, ProductName, Year, Month, RevEsti, GrossEsti, XUser, XUserName, XDatetime)
+VALUES (@CoCode, @CoName, @FormInstID, @DocSeq, @GroupNo, @GroupName, @DivNo, @DivName, @DeptNo, @DeptName, @LeaderNo, @LeaderName, @ProductNo, @ProductName, @Year, @Month, @RevEsti, @GrossEsti, @XUser, @XUserName, GETDATE())";
             var sqlParams = new
             {
                 CoCode = header.CoCode,
