@@ -99,3 +99,14 @@ function validation(data) {
 
     return result;
 }
+
+function ApplyTpyeValueChange(val, e, target) {
+    if ($(target).parent().parent().find('select option:selected').attr('applytypetip') != '') {
+        $('#divExp').removeClass('d-none');
+    }
+    else {
+        $('#divExp').addClass('d-none');
+    }
+    $(target).find('span').text($(target).parent().parent().find('select option:selected').attr('applytypetip'));
+    return false;
+}

@@ -28,11 +28,27 @@
         foreach(var item in applytype)
         {
             ListItem listitem = new ListItem(item.ApplyTypeName, item.ApplyType);
-            listitem.Attributes.Add("applytypetip", item.ApplyTypeTip);
+            var applytypetip = !string.IsNullOrEmpty(item.ApplyTypeTip) ? item.ApplyTypeTip : "";
+            listitem.Attributes.Add("applytypetip", applytypetip);
             listitem.Attributes.Add("tiptitlekey", item.TipTitleKey);
             listitem.Attributes.Add("titlekey", item.TitleKey);
             ddlApplyTpye.Items.Add(listitem);
         }
+
+        uctApproveType.CoCode = LoginUser.CoCode;
+        uctApproveType.DeptNo = LoginUser.UserDeptNo;
+        uctApproveType.EmpNo = LoginUser.UserID;
+        if (!uctApproveType.HasApproveType())
+        {
+            divApproveType.Visible = false;
+            hidIsShowApproveType.Value = "false";
+        }
+        uctApproveType.BindTable = masterTable;
+        ddlApplyTpye.XDataBind = ddlApplyTpye.GetBPMBindingString(masterTable);
+        txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
+        txtContext.XDataBind = txtContext.GetBPMBindingString(masterTable);
+        rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+        lblApplyTpyeExp.HiddenExpress = string.Format("javascript('ApplyTpyeValueChange',{0})", ddlApplyTpye.XDataBind);
     }
 
 </script>
@@ -61,7 +77,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="mt-4">
-                        <div class="row TBborder">
+                        <div id="divApproveType" class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
@@ -75,7 +91,14 @@
                                 <%=PageLangs.Get("eform005_ApplyTpye", "類別")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlApplyTpye" runat="server"></aspxform:XDropDownList>
+                                <div class="row w-100">
+                                    <div class="col-12">
+                                        <aspxform:XDropDownList ID="ddlApplyTpye" runat="server"></aspxform:XDropDownList>
+                                    </div>
+                                    <div id="divExp" class="col-12 mt-2 text-start d-none">
+                                        <aspxform:XLabel ID="lblApplyTpyeExp" CssClass="font-red" runat="server"></aspxform:XLabel>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -110,10 +133,17 @@
                         </div>
                     </div>                  
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <div class="col-12">
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform005_Desc", "注意事項")%>：
+                            </h2>
+                            <p class="ListText font-red">
+                                <%=PageLangs.Get("eform005_Exp1", "本表單屬機密性文件，表單之申請人及其階層主管方可列印/複製內容/附檔，會簽人員等需列印或複製本表單者，敬請 提報[機密文件複製申請表]申請，感謝配合。")%>
+                            </p>
+                        </div>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
@@ -123,6 +153,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidIsShowApproveType" runat="server" />
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -136,9 +167,13 @@
 		}
 		
 		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
+            $('#divExp').addClass('d-none');
+            TOPCO.lockRejectForm();
+            if (YZSoft.LoginUser.CoCode.startsWith('Z') || YZSoft.LoginUser.CoCode.startsWith('T0')) {
+                $("#rblIsReportToChairman_1").attr("checked", true);
+            }
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>
