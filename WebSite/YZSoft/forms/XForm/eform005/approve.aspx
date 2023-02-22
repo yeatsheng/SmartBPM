@@ -11,13 +11,29 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UCApproveType.ascx" TagName="ucApproveType" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM005";
         var srv = new FRM005Service(_dbSrv);
+        var formData = GetFormData<Form005Data>();
         uceFormHeader.FormName = PageLangs.Get("eform005_FormName", "簽呈");
+
+        uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
+        uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        uctApproveType.EmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        if (!uctApproveType.HasApproveType())
+        {
+            divApproveType.Visible = false;
+        }
+        uctApproveType.BindTable = masterTable;
+        lblApplyTpye.XDataBind = lblApplyTpye.GetBPMBindingString(masterTable);
+        lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
+        uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
+        rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -27,7 +43,7 @@
     <title></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
-    <link rel="stylesheet" href="../../style/eForm/style.css?20220608001">
+    <link rel="stylesheet" href="../../style/eForm/style.css">
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../style/eForm/all.css">
 
@@ -45,14 +61,64 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <div class="mt-4">
+                        <div id="divApproveType" class="row TBborder" runat="server">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="false" />
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("eform005_ApplyTpye", "類別")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblApplyTpye" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <aspxform:XLabel ID="lblContextTitle" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <uc3:ucHtmlText ID="uctContext" runat="server" />
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <aspxform:XLabel ID="lblIsReportToChairmanTitle" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                    <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
+                                    <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
                 </div>
             </section>
             <footer>
@@ -63,17 +129,19 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
+            if ($('#rblIsReportToChairman_0').attr('checked')) {
+                $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red');
+            }
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>
