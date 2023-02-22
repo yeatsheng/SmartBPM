@@ -348,6 +348,9 @@ TOPCO = {
         for (var t = 0; t < agent.FormTables.length; t++) {
             var table = agent.FormTables[t];
             var tableName = table['TableName'];
+            var fValue = data.FormData[tableName];
+
+            if (fValue === undefined) continue;
 
             for (var c = 0; c < table.Columns.length; c++) {
                 var cName = table.Columns[c].ColumnName;
@@ -355,7 +358,9 @@ TOPCO = {
 
                 if (cLength < 0) continue;
 
-                var cValue = data.FormData[tableName][cName];
+                
+
+                var cValue = fValue[cName];
 
                 if (cValue === undefined || cValue === null || cValue.length <= cLength) continue;
 
