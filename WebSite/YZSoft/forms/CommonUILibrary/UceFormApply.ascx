@@ -113,6 +113,9 @@
 
                 }
             }
+
+            validateInputSizeText = '<%= PageLangs.Get("validateInputSizeText", "以下資料長度超出限制，請調整輸入內容") %>';
+            hintInputSizeText = '<%= PageLangs.Get("hintInputSizeText", "上限字數") %>';
         },
         afterSave: function (actioName, result) {
 
@@ -174,7 +177,6 @@
             //申請發單回收件匣不用暫存紀錄
             localStorage.setItem('CLEAR_INBOX_RECORD', 'Y');
             localStorage.removeItem('INBOX_SCROLL_Y');
-            debugger;
         }
 
         if (!YZSoft.TOPCO.Custom_initComplete) return false;
