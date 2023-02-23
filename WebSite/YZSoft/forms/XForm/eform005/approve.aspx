@@ -164,6 +164,7 @@
             if ($('#rblIsReportToChairman_0').is(':checked')) {
                 $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red fw-bolder');
             }
+            $('#rblIsReportToChairman_0').parent().parent().parent().parent().parent().removeClass('yz-xform-field-disabled');
         });
         </script>
     </form>
