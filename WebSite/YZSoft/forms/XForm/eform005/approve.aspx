@@ -19,6 +19,7 @@
     {
         var masterTable = "FRM005";
         var srv = new FRM005Service(_dbSrv);
+        var _procSrv = new ProcessService();
         var formData = GetFormData<Form005Data>();
         uceFormHeader.FormName = PageLangs.Get("eform005_FormName", "簽呈");
 
@@ -34,6 +35,31 @@
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+
+        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var chairman=_procSrv.GetBPRoleUser("A", "Chairman");
+        var authoritydirector=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "AuthorityDirector");
+        var bpStation = GetBPstation();
+        if (LoginUser.UserID.Equals(groupChairman) && (!formData.APP_EFORM_COMMON.Cocode.Equals("A") && (!formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G00") || !formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("000D0") || !formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G50")))
+            && (!formData.APP_EFORM_COMMON.Cocode.Equals("J07") || !formData.APP_EFORM_COMMON.Cocode.Equals("J10") || !formData.APP_EFORM_COMMON.Cocode.Equals("J17") || !formData.APP_EFORM_COMMON.Cocode.Equals("J18")))
+        {
+            uceFormApply.HasUnderstand = true;
+            uceFormApply.HasApprove = false;
+        }
+        if (bpStation.Equals("B") || bpStation.Equals("F"))
+        {
+            uceFormApply.HasUnderstand = true;
+        }
+        if ((formData.APP_EFORM_COMMON.Cocode.Equals("H") || formData.APP_EFORM_COMMON.Cocode.Equals("H01") || formData.APP_EFORM_COMMON.Cocode.Equals("P")) && bpStation.Equals("A") && (LoginUser.UserID.Equals(chairman) || LoginUser.UserID.Equals(authoritydirector)))
+        {
+            uceFormApply.HasUnderstand = true;
+        }
+        //在集團董事長的前一個簽核者關卡顯示上呈按鈕
+        if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData,LoginUser)))
+        {
+            uceFormApply.HasReportTo = true;
+            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+        }
     }
 
 </script>
@@ -65,7 +91,7 @@
                         <div id="divApproveType" class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
+                                <%=PageLangs.Get("EForm005_ApproveType", "簽核類別")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="false" />
@@ -124,6 +150,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidIsReportToChairman" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>

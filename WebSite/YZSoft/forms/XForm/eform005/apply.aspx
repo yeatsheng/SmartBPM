@@ -49,6 +49,15 @@
         txtContext.XDataBind = txtContext.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
         lblApplyTpyeExp.HiddenExpress = string.Format("javascript('ApplyTpyeValueChange',{0})", ddlApplyTpye.XDataBind);
+
+        //類別選單多語化
+        foreach (ListItem listItem in ddlApplyTpye.Items)
+        {
+            if (!string.IsNullOrEmpty(listItem.Attributes["titlekey"]))
+                listItem.Text = PageLangs.Get(listItem.Attributes["titlekey"], listItem.Text);
+            if (!string.IsNullOrEmpty(listItem.Attributes["applytypetip"]) && !string.IsNullOrEmpty(listItem.Attributes["tiptitlekey"]))
+                lblApplyTpyeExp.Text = PageLangs.Get(listItem.Attributes["tiptitlekey"], lblApplyTpyeExp.Text);
+        }
     }
 
 </script>
@@ -173,6 +182,13 @@
                 $("#rblIsReportToChairman_1").attr("checked", true);
             }
         });
+            validateMsg = {
+                uctApproveTypeValue: '<%= PageLangs.Get("eform005_validate_uctApproveType","請選擇簽核類別！") %>',
+                uctProjValue: '<%= PageLangs.Get("eform005_validate_uctProj","請選擇專案案號！") %>',
+                txtTopicValue: '<%= PageLangs.Get("eform005_validate_txtTopic","主旨為必填！") %>',
+                txtContextValue: '<%= PageLangs.Get("eform005_validate_txtContext","說明為必填！") %>',
+                rblIsReportToChairmanValue: '<%= PageLangs.Get("eform005_validate_rblIsReportToChairman","上呈集團董事長為必填！") %>',
+            };
         </script>
     </form>
 </body>

@@ -81,6 +81,7 @@ public class FRM005Service
     {
         var nextUser = "";
         var nextUsers = "";
+        var nextUsersList= new List<string>();
         var bpChainId = "supers-1";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
@@ -126,9 +127,10 @@ public class FRM005Service
             {
                 nextUser = groupChairman;
             }
-            nextUsers = string.Join(";", nextUser);
+            nextUsersList.Add(nextUser);
         }
-    
+        nextUsers = string.Join(";", nextUsersList.ToArray());
+
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -188,6 +190,23 @@ public class FRM005Service
             msgresult = empnos;
 
         return msgresult;
+    }
+    /// <summary>
+    /// 取得集董前一個簽核人
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string ReportToPreSigner(Form005Data formData, UserInfoModel loginUser)
+    {
+        var reporttopresigner = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        List<string> stationASigners = GetAllUsersInStationA(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
+        for (var i = 0; i < stationASigners.Count; i++)
+        {
+            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationASigners[i - 1];
+        }
+        return reporttopresigner;
     }
     #region UI Data
     /// <summary>
