@@ -107,8 +107,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
+                                <%=PageLangs.Get("eform005_Topic", "主旨")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
@@ -116,8 +115,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblContextTitle" runat="server"></aspxform:XLabel>
+                                <%=PageLangs.Get("eform005_Context", "說明")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <uc3:ucHtmlText ID="uctContext" runat="server" />
@@ -125,8 +123,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblIsReportToChairmanTitle" runat="server"></aspxform:XLabel>
+                                <%=PageLangs.Get("eform005_IsReportToChairman", "上呈集團董事長")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
@@ -164,8 +161,8 @@
 		}
 		
 		TOPCO.FnsReady.push(function () {
-            if ($('#rblIsReportToChairman_0').attr('checked')) {
-                $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red');
+            if ($('#rblIsReportToChairman_0').is(':checked')) {
+                $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red fw-bolder');
             }
         });
         </script>
