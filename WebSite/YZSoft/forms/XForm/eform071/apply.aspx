@@ -35,34 +35,34 @@
         var srv = new FRM071Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform071_FormName", "週行程表/週計畫表");
 
+        //一般人標題欄位
+        lblYear.Text = formData.FRM071.Year;
+        lblWeekNumber.Text = formData.FRM071.WeekNumber;
+        lblWeekStartDate.Text = formData.FRM071.WeekStartDate;
+        lblWeekEndDate.Text = formData.FRM071.WeekEndDate;
+        lblDate1.Text = formData.FRM071.Date1;
+        lblDate2.Text = formData.FRM071.Date2;
+        lblDate3.Text = formData.FRM071.Date3;
+        lblDate4.Text = formData.FRM071.Date4;
+        lblDate5.Text = formData.FRM071.Date5;
+        lblDate6.Text = formData.FRM071.Date6;
+        lblDate7.Text = formData.FRM071.Date7;
+        //業務標題欄位   
+        lblYear1.Text = formData.FRM071.Year;
+        lblWeekNumber1.Text = formData.FRM071.WeekNumber;
+        lblWeekStartDate1.Text = formData.FRM071.WeekStartDate;
+        lblWeekEndDate1.Text = formData.FRM071.WeekEndDate;
+        lblSbuDate1.Text = formData.FRM071.Date1;
+        lblSbuDate2.Text = formData.FRM071.Date2;
+        lblSbuDate3.Text = formData.FRM071.Date3;
+        lblSbuDate4.Text = formData.FRM071.Date4;
+        lblSbuDate5.Text = formData.FRM071.Date5;
+        lblSbuDate6.Text = formData.FRM071.Date6;
+        lblSbuDate7.Text = formData.FRM071.Date7;
+
         if (formData.FRM071_D1.Count > 0)
         {
             hidIsTemp.Value = "Y";
-            //一般人標題欄位
-            lblYear.XDataBind = lblYear.GetBPMBindingString(masterTable);
-            lblWeekNumber.XDataBind = lblWeekNumber.GetBPMBindingString(masterTable);
-            lblWeekStartDate.XDataBind = lblWeekStartDate.GetBPMBindingString(masterTable);
-            lblWeekEndDate.XDataBind = lblWeekEndDate.GetBPMBindingString(masterTable);
-            lblDate1.XDataBind = lblDate1.GetBPMBindingString(masterTable);
-            lblDate2.XDataBind = lblDate2.GetBPMBindingString(masterTable);
-            lblDate3.XDataBind = lblDate3.GetBPMBindingString(masterTable);
-            lblDate4.XDataBind = lblDate4.GetBPMBindingString(masterTable);
-            lblDate5.XDataBind = lblDate5.GetBPMBindingString(masterTable);
-            lblDate6.XDataBind = lblDate6.GetBPMBindingString(masterTable);
-            lblDate7.XDataBind = lblDate7.GetBPMBindingString(masterTable);
-
-            //業務標題欄位   
-            lblYear1.XDataBind = lblYear.GetBPMBindingString(masterTable);
-            lblWeekNumber1.XDataBind = lblWeekNumber.GetBPMBindingString(masterTable);
-            lblWeekStartDate1.XDataBind = lblWeekStartDate.GetBPMBindingString(masterTable);
-            lblWeekEndDate1.XDataBind = lblWeekEndDate.GetBPMBindingString(masterTable);
-            lblSbuDate1.XDataBind = lblDate1.GetBPMBindingString(masterTable);
-            lblSbuDate2.XDataBind = lblDate2.GetBPMBindingString(masterTable);
-            lblSbuDate3.XDataBind = lblDate3.GetBPMBindingString(masterTable);
-            lblSbuDate4.XDataBind = lblDate4.GetBPMBindingString(masterTable);
-            lblSbuDate5.XDataBind = lblDate5.GetBPMBindingString(masterTable);
-            lblSbuDate6.XDataBind = lblDate6.GetBPMBindingString(masterTable);
-            lblSbuDate7.XDataBind = lblDate7.GetBPMBindingString(masterTable);
         }
 
         //一般人內容欄位
@@ -381,17 +381,6 @@
                 <input type="hidden" id="hidIsTemp" value="N" runat="server" />
                 <input type="hidden" id="hidIsSbu" runat="server" />
                 <input type="hidden" id="hidTitle" runat="server" />
-                <input type="hidden" id="hidYear" />
-                <input type="hidden" id="hidWeekNumber" />
-                <input type="hidden" id="hidWeekStartDate" />
-                <input type="hidden" id="hidWeekEndDate" />
-                <input type="hidden" id="hidDate1" />
-                <input type="hidden" id="hidDate2" />
-                <input type="hidden" id="hidDate3" />
-                <input type="hidden" id="hidDate4" />
-                <input type="hidden" id="hidDate5" />
-                <input type="hidden" id="hidDate6" />
-                <input type="hidden" id="hidDate7" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />

@@ -88,6 +88,8 @@ namespace YZSoft.Services.REST.BPM
             bool parentOuExpanded = false;
             foreach (OU ou in ous)
             {
+                if (ou.Name.EndsWith("-停用")) continue;
+
                 JObject item = new JObject();
                 item["leaf"] = false;
                 item["glyph"] = ou.IsRootOU ? 0xeb28 : 0xeb26;
