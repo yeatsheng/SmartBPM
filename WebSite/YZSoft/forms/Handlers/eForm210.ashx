@@ -111,7 +111,7 @@ VALUES (@CoCode, @CoName, @FormInstID, @DocSeq, @GroupNo, @GroupName, @DivNo, @D
                 XUser = header.LeaderNo,
                 XUserName = header.LeaderName
             };
-            _logSrv.Log(LogLevel.Information, sql, sqlParams);
+            _logSrv.Log(LogLevel.Information, string.Format("SQL = {0}, Params = {1}", sql, sqlParams));
             ee.Execute(sql, sqlParams);
             idx++;
         }
