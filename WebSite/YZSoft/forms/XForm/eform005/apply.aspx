@@ -23,18 +23,6 @@
         lblContextTitle.Text = PageLangs.Get("eform005_Context", "說明");
         lblIsReportToChairmanTitle.Text = PageLangs.Get("eform005_IsReportToChairman", "上呈集團董事長");
 
-        var applytype = srv.GetApplyType(LoginUser.CoCode);
-        ddlApplyType.Items.Add(new ListItem("",""));
-        foreach(var item in applytype)
-        {
-            ListItem listitem = new ListItem(item.ApplyTypeName, item.ApplyType);
-            var applytypetip = !string.IsNullOrEmpty(item.ApplyTypeTip) ? item.ApplyTypeTip : "";
-            listitem.Attributes.Add("applytypetip", applytypetip);
-            listitem.Attributes.Add("tiptitlekey", item.TipTitleKey);
-            listitem.Attributes.Add("titlekey", item.TitleKey);
-            ddlApplyType.Items.Add(listitem);
-        }
-
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
         uctApproveType.EmpNo = LoginUser.UserID;
@@ -52,6 +40,18 @@
         lblApplyTypeExp.HiddenExpress = string.Format("javascript('ApplyTypeValueChange',{0})", ddlApplyType.XDataBind);
         hidApplyTypeName.Express = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
         hidApplyTypeName.HiddenExpress = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
+
+        var applytype = srv.GetApplyType(LoginUser.CoCode);
+        ddlApplyType.Items.Add(new ListItem("",""));
+        foreach(var item in applytype)
+        {
+            ListItem listitem = new ListItem(item.ApplyTypeName, item.ApplyType);
+            var applytypetip = !string.IsNullOrEmpty(item.ApplyTypeTip) ? item.ApplyTypeTip : "";
+            listitem.Attributes.Add("applytypetip", applytypetip);
+            listitem.Attributes.Add("tiptitlekey", item.TipTitleKey);
+            listitem.Attributes.Add("titlekey", item.TitleKey);
+            ddlApplyType.Items.Add(listitem);
+        }
 
         //類別選單多語化
         foreach (ListItem listItem in ddlApplyType.Items)
@@ -183,19 +183,21 @@
             return applyDoTransaction(data);
 		}
 		
-		TOPCO.FnsReady.push(function () {
-            $('#divExp').addClass('d-none');
+        TOPCO.FnsReady.push(function () {
             TOPCO.lockRejectForm();
             if (YZSoft.LoginUser.CoCode.startsWith('Z') || YZSoft.LoginUser.CoCode.startsWith('T0')) {
                 $("#rblIsReportToChairman_1").attr("checked", true);
             }
-        });
+        });   
             validateMsg = {
                 uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別！") %>',
                 uctProjValue: '<%= PageLangs.Get("eform021_validate_uctProj","請選擇專案案號！") %>',
                 txtTopicValue: '<%= PageLangs.Get("eform005_validate_txtTopic","主旨為必填！") %>',
                 txtContextValue: '<%= PageLangs.Get("eform005_validate_txtContext","說明為必填！") %>',
                 rblIsReportToChairmanValue: '<%= PageLangs.Get("eform005_validate_rblIsReportToChairman","上呈集團董事長為必填！") %>',
+                CosignUserIndexOfValue: '<%= PageLangs.Get("eform005_validate_CosignUserIndexOf","會簽人員請勿填寫階層主管,以免重複簽核!") %>',
+                ApplyType_3: '<%= PageLangs.Get("eform005_validate_applytype_3","類別為\"組織異動\"，請上傳相關附加檔案，謝謝!") %>',
+                ApplyType_4: '<%= PageLangs.Get("eform005_validate_applytype_4","類別為\"職務授權及代理人辦法\"，請上傳相關附加檔案，謝謝!") %>',
             };
         </script>
     </form>
