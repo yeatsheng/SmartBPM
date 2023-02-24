@@ -3,6 +3,7 @@ using BPM.Server;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
 using Topco.DAL;
@@ -144,9 +145,56 @@ namespace Topco.Process
 
             foreach (BPMProcStep step in allSteps)
             {
-                BPM.Server.OAL.User allUser = BPM.Server.OAL.User.FromAccount(step.OwnerAccount);
-                BPM.Server.Notify.NotifyManager.GenerateMessage(Context.Current.Process, msgCat, allUser);
+                if (step.NodeName == "開始") continue;//排除申請人
+
+                SendAllUsers(context, msgCat, step.OwnerAccount);
+            }
+        }
+
+        public static void SendAllUsers(Context context, MessageCat msgCat, params object[] accounts)
+        {
+            if (accounts == null || accounts.Length == 0) return;
+            var appendAccounts = string.Empty;
+
+            foreach (object account in accounts)
+            {
+                if (string.IsNullOrEmpty(Convert.ToString(account))) continue; ;
+
+                if (account.GetType() != typeof(string))
+                {
+                    throw new Exception("SendAllUsers提供的參數accounts必須為字串格式資料!");
+                }
+
+                appendAccounts += string.Format(";{0}", account.ToString());
+            }
+            var taskId = context.Task.TaskID;
+            var firstNode = BPMTask.GetAllHumanSteps(taskId).FirstOrDefault(x=>x.NodeName == "開始");
+            //排除重複工號 & 申請人
+            var empnos = appendAccounts.ToString().Split(';').Where(x => !string.IsNullOrEmpty(x) && firstNode.OwnerAccount != x).Distinct();
+
+            foreach (var emp in empnos)
+            {
+                SendAllUsers(context, msgCat, emp);
+            }
+        }
+
+        /// <summary>
+        /// 寄信給所有簽核過的人員
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="msgCat">所用的寄信範本格式</param>
+        /// <param name="account">寄信對象</param>
+        private static void SendAllUsers(Context context, MessageCat msgCat, string account)
+        {
+            try
+            {
+                BPM.Server.OAL.User allUser = BPM.Server.OAL.User.FromAccount(account);
+                BPM.Server.Notify.NotifyManager.GenerateMessage(context.Process, msgCat, allUser);
                 BPM.Server.Notify.NotifyManager.SendMessages();
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("account:{0},msgCat:{1}", account, msgCat.ToString()));
             }
         }
     }
