@@ -27,14 +27,14 @@
     TOPCO.setFormValue('FRM005', 'DestinationUserP', resultData.DestinationUserP);
     TOPCO.setFormValue('FRM005', 'DestinationUserA', resultData.DestinationUserA);
 
-                    //action為送件則略過集董簽核
-                //if ($('#hidIsReportToChairman').val() == 'NO') {
-                //    var groupChairman = $('#hidGroupChairman').val();
-                //    var destinationuserA = $("#hidDestinationUserA").val();
-                //    if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
-                //        destinationuserA = destinationuserA.replace(';' + groupChairman, '');
-                //    TOPCO.setFormValue('FRM021', 'DestinationUserA', destinationuserA);
-                //}
+    //action為送件則略過集董簽核
+    if ($('#hidIsReportToChairman').val() == 'NO') {
+        var groupChairman = $('#hidGroupChairman').val();
+        var destinationuserA = $("#hidDestinationUserA").val();
+        if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
+            destinationuserA = destinationuserA.replace(';' + groupChairman, '');
+        TOPCO.setFormValue('FRM005', 'DestinationUserA', destinationuserA);
+    }
 
     return true;
 }
@@ -101,7 +101,7 @@ function validation(data) {
     return result;
 }
 
-function ApplyTpyeValueChange(val, e, target) {
+function ApplyTypeValueChange(val, e, target) {
     if ($(target).parent().parent().find('select option:selected').attr('applytypetip') != '') {
         $('#divExp').removeClass('d-none');
     }
@@ -110,4 +110,8 @@ function ApplyTpyeValueChange(val, e, target) {
     }
     $(target).find('span').text($(target).parent().parent().find('select option:selected').attr('applytypetip'));
     return false;
+}
+function ApplyTypeChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
 }

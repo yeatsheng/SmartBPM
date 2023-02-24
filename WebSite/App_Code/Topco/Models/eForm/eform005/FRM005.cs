@@ -5,5 +5,6 @@
 		public string FormInstID { get; set; }
 		public string IsReportToChairman { get; set; }
         public string ProjNo { get; set; }
+        public string DestinationUserA { get; set; }
 }
 

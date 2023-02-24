@@ -31,11 +31,12 @@
             divApproveType.Visible = false;
         }
         uctApproveType.BindTable = masterTable;
-        lblApplyTpye.XDataBind = lblApplyTpye.GetBPMBindingString(masterTable);
+        lblApplyTypeName.XDataBind = lblApplyTypeName.GetBPMBindingString(masterTable);
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
 
+        //各關卡是否開放同意及瞭解鈕
         var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var chairman=_procSrv.GetBPRoleUser("A", "Chairman");
         var authoritydirector=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "AuthorityDirector");
@@ -54,11 +55,27 @@
         {
             uceFormApply.HasUnderstand = true;
         }
+
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
         if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData,LoginUser)))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+        }
+
+        if (Request["tid"] != null)
+        {
+            hidDestinationUserA.Value = formData.FRM005.DestinationUserA;
+        }
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
+        hidGroupChairman.Value = groupChairman;
+        foreach (ListItem listItem in rblIsReportToChairman.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform005_ReportToChairman_{0}", listItem.Value), listItem.Text);
         }
     }
 
@@ -91,7 +108,7 @@
                         <div id="divApproveType" class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm005_ApproveType", "簽核類別")%>
+                                <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="false" />
@@ -99,10 +116,10 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("eform005_ApplyTpye", "類別")%>
+                                <%=PageLangs.Get("eform005_ApplyType", "類別")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblApplyTpye" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblApplyTypeName" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -147,7 +164,9 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidDestinationUserA" runat="server">
                 <input type="hidden" id="hidIsReportToChairman" runat="server">
+                <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -156,9 +175,9 @@
             return applyDoTransaction(data);
 		}
 
-		TOPCO.FnBeforeSubmit = function (data) {
-            return applyDoTransaction(data);
-		}
+        TOPCO.FnBeforeSubmit = function (data, action) {
+            return applyDoTransaction(data, action);
+        }
 		
 		TOPCO.FnsReady.push(function () {
             if ($('#rblIsReportToChairman_0').is(':checked')) {

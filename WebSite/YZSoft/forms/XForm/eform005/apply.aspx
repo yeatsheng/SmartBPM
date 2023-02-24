@@ -24,7 +24,7 @@
         lblIsReportToChairmanTitle.Text = PageLangs.Get("eform005_IsReportToChairman", "上呈集團董事長");
 
         var applytype = srv.GetApplyType(LoginUser.CoCode);
-        ddlApplyTpye.Items.Add(new ListItem("",""));
+        ddlApplyType.Items.Add(new ListItem("",""));
         foreach(var item in applytype)
         {
             ListItem listitem = new ListItem(item.ApplyTypeName, item.ApplyType);
@@ -32,7 +32,7 @@
             listitem.Attributes.Add("applytypetip", applytypetip);
             listitem.Attributes.Add("tiptitlekey", item.TipTitleKey);
             listitem.Attributes.Add("titlekey", item.TitleKey);
-            ddlApplyTpye.Items.Add(listitem);
+            ddlApplyType.Items.Add(listitem);
         }
 
         uctApproveType.CoCode = LoginUser.CoCode;
@@ -44,19 +44,26 @@
             hidIsShowApproveType.Value = "false";
         }
         uctApproveType.BindTable = masterTable;
-        ddlApplyTpye.XDataBind = ddlApplyTpye.GetBPMBindingString(masterTable);
+        ddlApplyType.XDataBind = ddlApplyType.GetBPMBindingString(masterTable);
+        hidApplyTypeName.XDataBind = hidApplyTypeName.GetBPMBindingString(masterTable);
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtContext.XDataBind = txtContext.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
-        lblApplyTpyeExp.HiddenExpress = string.Format("javascript('ApplyTpyeValueChange',{0})", ddlApplyTpye.XDataBind);
+        lblApplyTypeExp.HiddenExpress = string.Format("javascript('ApplyTypeValueChange',{0})", ddlApplyType.XDataBind);
+        hidApplyTypeName.Express = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
+        hidApplyTypeName.HiddenExpress = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
 
         //類別選單多語化
-        foreach (ListItem listItem in ddlApplyTpye.Items)
+        foreach (ListItem listItem in ddlApplyType.Items)
         {
             if (!string.IsNullOrEmpty(listItem.Attributes["titlekey"]))
                 listItem.Text = PageLangs.Get(listItem.Attributes["titlekey"], listItem.Text);
             if (!string.IsNullOrEmpty(listItem.Attributes["applytypetip"]) && !string.IsNullOrEmpty(listItem.Attributes["tiptitlekey"]))
-                lblApplyTpyeExp.Text = PageLangs.Get(listItem.Attributes["tiptitlekey"], lblApplyTpyeExp.Text);
+                lblApplyTypeExp.Text = PageLangs.Get(listItem.Attributes["tiptitlekey"], lblApplyTypeExp.Text);
+        }
+        foreach (ListItem listItem in rblIsReportToChairman.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform005_ReportToChairman_{0}", listItem.Value), listItem.Text);
         }
     }
 
@@ -97,15 +104,16 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("eform005_ApplyTpye", "類別")%>
+                                <%=PageLangs.Get("eform005_ApplyType", "類別")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <div class="row w-100">
                                     <div class="col-12">
-                                        <aspxform:XDropDownList ID="ddlApplyTpye" runat="server"></aspxform:XDropDownList>
+                                        <aspxform:XDropDownList ID="ddlApplyType" runat="server"></aspxform:XDropDownList>
+                                        <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                     <div id="divExp" class="col-12 mt-2 text-start d-none">
-                                        <aspxform:XLabel ID="lblApplyTpyeExp" CssClass="font-red" runat="server"></aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblApplyTypeExp" CssClass="font-red" runat="server"></aspxform:XLabel>
                                     </div>
                                 </div>
                             </div>
@@ -147,7 +155,7 @@
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <div class="col-12">
-                            <h2 class="SubTitle"><%=PageLangs.Get("eform005_Desc", "注意事項")%>：
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform005_Desc", "注意事項：")%>：
                             </h2>
                             <p class="ListText font-red">
                                 <%=PageLangs.Get("eform005_Exp1", "本表單屬機密性文件，表單之申請人及其階層主管方可列印/複製內容/附檔，會簽人員等需列印或複製本表單者，敬請 提報[機密文件複製申請表]申請，感謝配合。")%>
@@ -183,8 +191,8 @@
             }
         });
             validateMsg = {
-                uctApproveTypeValue: '<%= PageLangs.Get("eform005_validate_uctApproveType","請選擇簽核類別！") %>',
-                uctProjValue: '<%= PageLangs.Get("eform005_validate_uctProj","請選擇專案案號！") %>',
+                uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別！") %>',
+                uctProjValue: '<%= PageLangs.Get("eform021_validate_uctProj","請選擇專案案號！") %>',
                 txtTopicValue: '<%= PageLangs.Get("eform005_validate_txtTopic","主旨為必填！") %>',
                 txtContextValue: '<%= PageLangs.Get("eform005_validate_txtContext","說明為必填！") %>',
                 rblIsReportToChairmanValue: '<%= PageLangs.Get("eform005_validate_rblIsReportToChairman","上呈集團董事長為必填！") %>',
