@@ -31,7 +31,9 @@
                     //會簽人員包含階層主管
                     //TOPCO.confirm在這邊第一次applyDoTransaction判斷後還要再次進applyDoTransaction，較麻煩
                     //直接使用一般的confirm
-                    if (data.DestinationUserB != null && cosignusers.indexOf(data.DestinationUserB) != -1) {
+                    var arrB = data.DestinationUserB.split(';'); //取階層主管轉陣列
+                    var intersection = $(cosignusers).filter(arrB).toArray() //取會簽人員和階層主管的交集，有交集就是重複
+                    if (cosignusers.length > 0 && data.DestinationUserB != null && intersection.length > 0) {
                         var isConfirm = confirm(validateMsg['CosignUserIndexOfValue']);
                         if (!isConfirm) return;
                     }
