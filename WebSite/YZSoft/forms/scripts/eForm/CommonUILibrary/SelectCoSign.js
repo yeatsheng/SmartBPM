@@ -202,6 +202,12 @@ TOPCO.FnsReady.push(function () {
 $(document).ready(function () {
 
     $('#ucSelectCoSign_macCoSign').keyup(function (event) {
+       
+        if (typeof (IsCoSignTextSelectAll) !== 'undefined' && IsCoSignTextSelectAll === true) {
+            IsCoSignTextSelectAll = false;
+            TOPCO.clearCosignUsers();
+            return true;
+        }
 
         if (event.keyCode != 8) return true;
 
@@ -242,4 +248,10 @@ $(document).ready(function () {
 
         return true;
     });
+
+    $('#ucSelectCoSign_macCoSign').attr('onselect', 'onCoSignTextSelect(this);');
 });
+
+function onCoSignTextSelect(obj) {
+    IsCoSignTextSelectAll = ($(event.target).val().length == (event.target.selectionEnd - event.target.selectionStart));
+}
