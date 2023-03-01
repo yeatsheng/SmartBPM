@@ -28,10 +28,28 @@ function delD1Row(obj) {
 }
 
 
+
+
 function validation(data) {
 
     var bpStation = $("#hfBpStation").val();
-   
+
+    //先創建一個Date實體
+    var time = new Date();
+
+    //獲取當前時間(取得的值為一個毫秒数值)
+    var theTime = time.getTime(); //1558492972644
+
+    var timeDetails = {
+        year: time.getFullYear(),
+        month: time.getMonth() + 1,
+        date: time.getDate(),
+        hour: time.getHours(),
+        minute: time.getMinutes(),
+        second: time.getSeconds(),
+    };
+
+
     if (validateMsg === undefined) return true;
 
     var msg = '';
@@ -51,6 +69,24 @@ function validation(data) {
         msg += (validateMsg['atcFromNameValue'] + '\n');
         result = false;
     }
+
+    if (time.getHours() >= 15)
+    {
+        msg += (validateMsg['overTimeMsg'] + '\n');
+        result = false;
+    }
+
+
+    //if (frm194['FromName'] == '') {//時間超過3點
+
+    //    if (DateTime.Now.Hour >= 15)
+    //    {
+    //        msg += (validateMsg['overTimeMsg'] + '\n');
+
+    //    }
+        
+    //    result = false;
+    //}
 
 
     var frm194d1row = '';

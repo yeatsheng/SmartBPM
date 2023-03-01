@@ -76,8 +76,8 @@
             <SECTION class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="true"></uc3:uceFormApplyInfoHR>
-                    
-                    <div class="row TBborder mt-4">
+                    <br />           
+       
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm194_MailTypeID", "系統種類")%>
@@ -103,7 +103,7 @@
                                 <aspxform:XLabel ID="lblFromName" runat="server" HiddenInput="true"></aspxform:XLabel>
                             </div>
                         </div>
-                    </div>
+              
                     <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
