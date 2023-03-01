@@ -31,8 +31,32 @@ ORDER BY SORTNO
 ");
 
         return ee.ExecuteDataTable(sql);
+
+        //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        //        {
+        //            var sql = string.Format(@"
+        //                        SELECT TYPEID, TYPETEXT FROM FRM194_R1
+        //WHERE (GETDATE() BETWEEN STARTDATE AND ENDDATE) OR (ENDDATE IS NULL AND GETDATE() > STARTDATE)
+        //ORDER BY SORTNO
+        //");
+
+        //            return ee.ExecuteDataTable(sql);
+
+        //        }
     }
 
+
+    /// <summary>
+    /// 取得EIP公告部門選項資料
+    /// </summary>
+    /// <param name="ee"></param>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    //public DataTable GetEIPAnnounceDept(IExecutionEngine ee, string cocode)
+    //{
+    //    var sql = "SELECT CateId, NoticeDept FROM Frm094_R1 WHERE Cocode=@Cocode ORDER BY SortNo";
+    //    return GetFinalData(ee, sql, cocode);
+    //}
 
     //檢查申請人員是否有使用下載和匯入功能權限
     public bool GetCreatEmp(string cocode, string empno, string DEPTNO)
