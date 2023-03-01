@@ -232,7 +232,7 @@ public class BaseForm : System.Web.UI.Page
             }
         };
 
-        //_wamSrv.SaveWA(waData);
+        _wamSrv.SaveWA(waData);
         _wamSrv.SaveWALog(waData);
     }
 
