@@ -86,9 +86,6 @@
         //取得費用分攤部門
         atcFromName.DataSource = srv.GetDeptData(LoginUser.CoCode);//service裡面的sql
         atcFromName.DataBind();
-
-        //atcFromName.DataSource = srv.GetDeptDataTest2(LoginUser.CoCode);//service裡面的sql
-        //atcFromName.DataBind();
     }
 
 </script>

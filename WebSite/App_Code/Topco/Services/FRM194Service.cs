@@ -114,11 +114,14 @@ ORDER BY SORTNO
     public DataTable GetDeptData(string coCode)
     {
         bool hasSetting = HasEXP099_ALLO_DEPTNO_Data(coCode);
+        //string sql = string.Format(@"select cocode,deptno,deptabbv
+        //                             from dcd002$master
+        //                             where cocode='{0}' and status='1' and deptno = c_deptno {1}
+        //                             order by g_deptno ", coCode, hasSetting ? string.Empty : " and c_deptno<>'00000' ");
         string sql = string.Format(@"select cocode,deptno,deptabbv
                                      from dcd002$master
-                                     where cocode='{0}' and status='1' and deptno = c_deptno {1}
-                                     order by g_deptno ", coCode, hasSetting ? string.Empty : " and c_deptno<>'00000' ");
-
+                                     where cocode='{0}' and status='1' 
+                                     order by g_deptno ", coCode);
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
 
@@ -153,10 +156,5 @@ ORDER BY SORTNO
 
         return result;
     }
-
-
-
-
-
 
 }
