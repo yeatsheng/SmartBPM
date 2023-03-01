@@ -65,6 +65,11 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform005_ReportToChairman_{0}", listItem.Value), listItem.Text);
         }
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
     }
 
 </script>
@@ -170,6 +175,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
             </div>
         </div>
