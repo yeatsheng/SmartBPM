@@ -495,8 +495,6 @@ agent.on({
         var result = true;
         if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
 
-        if (result === true) result = TOPCO.validateInputSize(data);
-
         TOPCO.showLoading(false);
         return result;
     },
@@ -507,8 +505,6 @@ agent.on({
 
         TOPCO.isFromPostSave = undefined;
         if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
-
-        if (result === true) result = TOPCO.validateInputSize(data);
 
         TOPCO.showLoading(false);
         return result;
