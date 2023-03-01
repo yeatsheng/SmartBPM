@@ -9,6 +9,15 @@
     }
     TOPCO.tempData = data;
 
+    //取得會簽人員
+    var cosignusers = TOPCO.getCosignUsers().map(function (cos) {
+        return cos.CosignUser;
+    })
+    //取的附加檔案
+    var files = TOPCO.getUploadFiles().map(function (file) {
+        return file.fileid;
+    })
+
     if (!validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm005.ashx?method=DoTransaction', data['FormData']);
@@ -16,6 +25,20 @@
     if (resultData == null) {
         return false;
     }
+
+    var arrA = resultData.DestinationUserA.split(';'); //取階層主管轉陣列
+    var result = $(cosignusers).filter(arrA).toArray() //取會簽人員和階層主管的交集，有交集就是重複
+    //會簽人員為階層主管
+    if (cosignusers.length > 0 && resultData.DestinationUserA != null && result.length > 0) {
+        alert(validateMsg['CosignUserIndexOfValue']);
+        return false;
+    }
+    //若類別選擇"組織異動(3)"或"職務授權及代理人辦法(4)"時，無上傳附加檔案
+    if ((frm005['ApplyType'] == '3' || frm005['ApplyType'] == '4') && files.length == 0) {
+        alert(validateMsg['ApplyType_' + frm005['ApplyType'] + '']);
+        return false;
+    }
+    //專案簽核API出錯訊息
     if (resultData.DestinationUserP != null && resultData.DestinationUserP.indexOf('API') != -1) {
         alert(resultData.DestinationUserP);
         return false;
@@ -102,7 +125,7 @@ function validation(data) {
 }
 
 function ApplyTypeValueChange(val, e, target) {
-    if ($(target).parent().parent().find('select option:selected').attr('applytypetip') != '') {
+    if (val != '' && $(target).parent().parent().find('select option:selected').attr('applytypetip') != '') {
         $('#divExp').removeClass('d-none');
     }
     else {
