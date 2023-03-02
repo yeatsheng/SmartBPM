@@ -801,7 +801,7 @@ public class ProcessService
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             dynamic sqlParams = new ExpandoObject();
-            var sql = "select * from GROUPFOODCHN where cocode = :cocode";
+            var sql = "select * from GROUPFOODCHN where quitdate is null and cocode = :cocode";
             sqlParams.cocode = cocode;
 
             if (!string.IsNullOrEmpty(userId))
