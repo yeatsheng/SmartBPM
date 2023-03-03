@@ -117,12 +117,12 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     
                     <div class="row TBborder mt-4">
-                        
-                        <div class="col-2 Title bg-light-gray">
-                            <span class="font-red">*</span>
+                        <div class="row TBborder" >
+                        <div class="col-2 Title bg-gray">
+                            
                             <%= PageLangs.Get("Eform054_ApplicationType","申請種類") %>
                         </div>
-                        <div class="col-md-8 col-sm-9 ContentB">
+                        <div class="col-4 ContentB">
                             <aspxform:XDropDownList ID="ddlApplicationType" runat="server" Enabled="false">
                                 <asp:ListItem Value="0" Text="請選擇"></asp:ListItem>
                                 <asp:ListItem Value="1" Text="停車位申請單"></asp:ListItem>
@@ -131,8 +131,9 @@
                             </aspxform:XDropDownList>
 
                         </div>
-                        
+                        </div>
                     </div>
+
                     <div class="row TBborder" id="div_parking">
                         <div class="row TBborder" >
                         <div class="col-2 Title bg-gray" id="divCarClass">

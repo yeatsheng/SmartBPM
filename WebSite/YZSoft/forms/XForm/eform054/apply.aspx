@@ -42,6 +42,8 @@
         #endregion
         ddlApplicationType.HiddenExpress = string.Format("javascript('ddlAppTypechangeapply',{0})", ddlApplicationType.XDataBind);
         rblCarportType.HiddenExpress = string.Format("javascript('rblCarportTypeapply' ,{0})", rblCarportType.XDataBind);
+
+        //dptUseDate.HiddenExpress = string.Format("javascript('checkDate' ,{0})", dptUseDate.XDataBind);
         //rblCarportType.HiddenExpress = string.Format("javascript('squared' ,{0})", rblCarportType.XDataBind);
 
 
@@ -61,7 +63,7 @@
     /// 初始化多語系
     /// </summary>
     private void InitializeLang()
-    { 
+    {
         foreach (ListItem listItem in ddlApplicationType.Items)//dropdownlist申請種類
         {
             listItem.Text = PageLangs.Get(string.Format("eform054_ApplicationType_{0}", listItem.Value), listItem.Text);
@@ -70,7 +72,7 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform054_CarClass_{0}", listItem.Value), listItem.Text);
         }
-        
+
         foreach (ListItem listItem in rblCarportType.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform054_CarportType_{0}", listItem.Value), listItem.Text);
@@ -79,7 +81,7 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform054_CarType_{0}", listItem.Value), listItem.Text);
         }
-        
+
     }
 
 
@@ -110,13 +112,13 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     
                     <div class="row TBborder mt-4">
-                        
-                        <div class="col-2 Title bg-light-gray">
-                            <span class="font-red">*</span>
+                        <div class="row TBborder" >
+                        <div class="col-2 Title bg-gray">
+                            
                             <%= PageLangs.Get("Eform054_ApplicationType","申請種類") %>
                         </div>
-                        <div class="col-md-8 col-sm-9 ContentB">
-                            <aspxform:XDropDownList ID="ddlApplicationType" runat="server">
+                        <div class="col-4 ContentB">
+                            <aspxform:XDropDownList ID="ddlApplicationType" runat="server" >
                                 <asp:ListItem Value="0" Text="請選擇"></asp:ListItem>
                                 <asp:ListItem Value="1" Text="停車位申請單"></asp:ListItem>
                                 <asp:ListItem Value="2" Text="台北汽車臨停申請單"></asp:ListItem>
@@ -124,8 +126,9 @@
                             </aspxform:XDropDownList>
 
                         </div>
-                        
+                        </div>
                     </div>
+
                     <div class="row TBborder" id="div_parking">
                         <div class="row TBborder" >
                         <div class="col-2 Title bg-gray" id="divCarClass">
@@ -387,7 +390,11 @@
                 txtCarTypeValue: '<%= PageLangs.Get("EForm054_CarTypeValue","請填寫車輛型式") %>',
                 errCarportType: '<%= PageLangs.Get("EForm054_CarportType","收費停車位，申請時間為每年12月1日~20日或6月1日~20日。") %>',
                 errCarportTypeTEST: '<%= PageLangs.Get("EForm054_CarportTypeTEST","測試收費停車日期限制") %>',
-                txtCarCCValue: '<%= PageLangs.Get("EForm054_CarCCValue","請填寫車輛型式") %>',
+                ddlCarTypeValue: '<%= PageLangs.Get("EForm054_CarTypeValue","請選擇車輛型式") %>',
+                txtCarCCValue: '<%= PageLangs.Get("EForm054_CarCCValue","請填寫排氣量") %>',
+                txtCarNOValue: '<%= PageLangs.Get("EForm054_CarNOValue","請填車輛牌照號碼") %>',
+                txtCarColorValue: '<%= PageLangs.Get("EForm054_CarColorValue","請填寫顏色") %>',
+
             };
 
 
