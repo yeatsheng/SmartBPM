@@ -255,5 +255,15 @@ public class FRM005Service
 
         return result;
     }
+    public IEnumerable<CoSignDialogSelectModel> GetCoSign(string cocode)
+    {
+        var sql = "";
+        var sqlParams = new { cocode = cocode };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            sql = string.Format(@"select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec empdata, A.empno from dcd003$master A,dcd002$master B where B.cocode='A' and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and B.deptno in ('00230','00210','00192','00220','00180')");
+            return ee.Query<CoSignDialogSelectModel>(sql, sqlParams);
+        }
+    }
     #endregion
 }

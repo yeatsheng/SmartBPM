@@ -10,3 +10,9 @@ public class CoSignEmpModel
     public string empnamec { get; set; }
     public string empnamee { get; set; }
 }
+
+public class CoSignDialogSelectModel
+{
+    public string empno { get; set; }
+    public string empdata { get; set; }
+}

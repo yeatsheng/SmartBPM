@@ -72,8 +72,3 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
     }
 }
 
-public class CoSignDialogSelectModel
-{
-    public string empno { get; set; }
-    public string empdata { get; set; }
-}
