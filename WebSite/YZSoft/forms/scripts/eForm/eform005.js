@@ -51,7 +51,9 @@
     TOPCO.setFormValue('FRM005', 'ProjName', approvetype);
     TOPCO.setFormValue('FRM005', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM005', 'DestinationUserP', resultData.DestinationUserP);
-    TOPCO.setFormValue('FRM005', 'DestinationUserA', resultData.DestinationUserA);
+    //為了不要上呈後，將階層主管簽核資料蓋掉，需要加上判斷
+    if ($('#hidBpStation').val() == '' || ($('#hidBpStation').val() == 'A' && YZSoft.LoginUser.Account != $('#hidGroupChairman').val()))
+        TOPCO.setFormValue('FRM005', 'DestinationUserA', resultData.DestinationUserA);
 
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
