@@ -56,10 +56,11 @@
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
         var groupChairman = $('#hidGroupChairman').val();
-        var destinationuserA = $("#hidDestinationUserA").val();
-        if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
+        var destinationuserA = resultData.DestinationUserA;
+        if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0) {
             destinationuserA = destinationuserA.replace(';' + groupChairman, '');
-        TOPCO.setFormValue('FRM005', 'DestinationUserA', destinationuserA);
+            TOPCO.setFormValue('FRM005', 'DestinationUserA', destinationuserA);
+        }
     }
 
     return true;

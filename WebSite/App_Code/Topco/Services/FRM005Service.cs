@@ -88,6 +88,7 @@ public class FRM005Service
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var appendUserId = "";
         var currentUser = loginUser.UserID;
+        var bpchainnextuser = "";
 
         if (formData.FRM005.IsReportToChairman.Equals("Y"))
         {
@@ -102,33 +103,42 @@ public class FRM005Service
         }
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
-        foreach (var item in foodchainuserlist)
+
+        if (!foodchainuserlist[foodchainuserlist.Count() - 1].Equals(loginUser.UserID))
         {
-            nextUser = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, item, masterChairman, groupChairman);
-            if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J17")) && nextUser.Equals(chairman))
+            bpchainnextuser = foodchainuser;
+        }
+        else
+        {
+            nextUsersList.Add(foodchainuser);
+        }
+
+        nextUser = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, bpchainnextuser, masterChairman, groupChairman);
+        if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J17")) && nextUser.Equals(chairman))
+        {
+            if (formData.FRM005.IsReportToChairman.Equals("Y"))
             {
-                if (formData.FRM005.IsReportToChairman.Equals("Y"))
-                {
-                    nextUser = groupChairman;
-                }
+                nextUser = groupChairman;
             }
-            if (string.IsNullOrEmpty(nextUser) && formData.FRM005.IsReportToChairman.Equals("Y"))
+        }
+        if (string.IsNullOrEmpty(nextUser) && formData.FRM005.IsReportToChairman.Equals("Y"))
+        {
+            if (currentUser.Equals(chairman) && !chairman.Equals(masterChairman) && !chairman.Equals(groupChairman) && (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("L") || formData.APP_EFORM_COMMON.Cocode.Equals("J16") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("J19") || formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18") || formData.APP_EFORM_COMMON.Cocode.Equals("M") || formData.APP_EFORM_COMMON.Cocode.Equals("P")))
             {
-                if (currentUser.Equals(chairman) && !chairman.Equals(masterChairman) && !chairman.Equals(groupChairman) && (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("L") || formData.APP_EFORM_COMMON.Cocode.Equals("J16") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("J19") || formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18") || formData.APP_EFORM_COMMON.Cocode.Equals("M") || formData.APP_EFORM_COMMON.Cocode.Equals("P")))
-                {
-                    nextUser = groupChairman;
-                }
-                else
-                {
-                    nextUser = masterChairman;
-                }
+                nextUser = groupChairman;
+            }
+            else
+            {
+                nextUser = masterChairman;
             }
             if (currentUser.Equals(masterChairman) && !masterChairman.Equals(groupChairman))
             {
                 nextUser = groupChairman;
             }
-            nextUsersList.Add(nextUser);
         }
+
+        nextUsersList.Add(nextUser);
+
         nextUsers = string.Join(";", nextUsersList.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
