@@ -24,7 +24,7 @@
         Title = formName;
         uceFormHeader.FormName = formName;
         // 多國語處理
-        //InitializeLang();
+        InitializeLang();
 
         #region BPM綁定主表資料欄位
         ddlApplicationType.XDataBind = ddlApplicationType.GetBPMBindingString(masterTable);
@@ -44,6 +44,8 @@
         rblCarportType.HiddenExpress = string.Format("javascript('rblCarportTypeapply' ,{0})", rblCarportType.XDataBind);
         //rblCarportType.HiddenExpress = string.Format("javascript('squared' ,{0})", rblCarportType.XDataBind);
 
+
+
         //if (Request["did"] != null)
         //{
         //    hfIsReject.Value = "N";
@@ -54,6 +56,32 @@
         //}
         //hfJsonFormData.Value = GetJsonFormData<Form054Data>();
     }
+
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    { 
+        foreach (ListItem listItem in ddlApplicationType.Items)//dropdownlist申請種類
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform054_ApplicationType_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblCarClass.Items)//radio車輛類別
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform054_CarClass_{0}", listItem.Value), listItem.Text);
+        }
+        
+        foreach (ListItem listItem in rblCarportType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform054_CarportType_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlCarType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform054_CarType_{0}", listItem.Value), listItem.Text);
+        }
+        
+    }
+
 
 </script>
 <!DOCTYPE html>

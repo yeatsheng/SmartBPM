@@ -24,7 +24,7 @@
         Title = formName;
         uceFormHeader.FormName = formName;
         // 多國語處理
-        //InitializeLang();
+        InitializeLang();
         var bpStation = GetBPstation();
         hfBpStation.Value = bpStation;
 
@@ -64,6 +64,29 @@
                 hfDataPid.Value = Request["pid"].ToString();
             }
             hfBpStation.Value = GetBPstation();
+        }
+    }
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    { 
+        foreach (ListItem listItem in ddlApplicationType.Items)//dropdownlist申請種類
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform054_ApplicationType_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblCarClass.Items)//radio車輛類別
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform054_CarClass_{0}", listItem.Value), listItem.Text);
+        }
+        
+        foreach (ListItem listItem in rblCarportType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform054_CarportType_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlCarType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform054_CarType_{0}", listItem.Value), listItem.Text);
         }
     }
 
