@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using iTextSharp.text;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -257,12 +258,17 @@ public class FRM005Service
     }
     public IEnumerable<CoSignDialogSelectModel> GetCoSign(string cocode)
     {
+        var Account_Admin = _procSrv.GetBPRoleUser(cocode, "Account_Admin"); //財會部主管
+        var Financial_admin = _procSrv.GetBPRoleUser(cocode, "Financial_admin"); //財務處主管
         var sql = "";
         var sqlParams = new { cocode = cocode };
+        List<string> empno = new List<string>();
+        empno.Add("'" + Account_Admin + "'");
+        empno.Add("'" + Financial_admin + "'");
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            sql = string.Format(@"select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec empdata, A.empno from dcd003$master A,dcd002$master B where B.cocode='A' and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and B.deptno in ('00230','00210','00192','00220','00180')");
-            return ee.Query<CoSignDialogSelectModel>(sql, sqlParams);
+            sql = string.Format(@"select B.deptabbv||' '||A.empnamec empdata, A.empno from dcd003$master A,dcd002$master B where B.cocode=:cocode and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and A.empno in (" + string.Join(",", empno) + ")");
+            return ee.Query<CoSignDialogSelectModel>(sql,sqlParams);
         }
     }
     #endregion

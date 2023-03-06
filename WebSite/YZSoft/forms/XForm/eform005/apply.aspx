@@ -71,7 +71,7 @@
             hidBpStation.Value = GetBPstation();
         }
 
-        ucSelectCoSign.DialogBtnText = PageLangs.Get("eform005_CoSignDialog", "會簽幕僚單位");
+        ucSelectCoSign.DialogBtnText = PageLangs.Get("EForm005_staff unit", "會簽幕僚單位");
         ucSelectCoSign.DialogSource = srv.GetCoSign(LoginUser.CoCode);
     }
 
