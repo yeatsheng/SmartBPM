@@ -71,13 +71,7 @@ function validation(data) {
     var msg = '';
     var result = true;
     var frm005 = data['FormData']['FRM005'];
-
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
-    $("div[id=lblApplyTypeTitle]").find('span').removeClass('font-red');
-    $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
-    $("div[id=lblContextTitle]").find('span').removeClass('font-red');
-    $("div[id=lblIsReportToChairmanTitle]").find('span').removeClass('font-red');
-    $('#ddlDocNo').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     //有專案簽核時先檢核簽核類別再依序檢核各欄位
     if ($('#hidIsShowApproveType').val() == '') {
         //沒選擇簽核類別
@@ -100,44 +94,65 @@ function validation(data) {
             }
             return result;
         }
-
+        //簽核類別後欄位依序檢核
+        else {
+            if (validationD1(data) != '') {
+                result = false;
+                alert(validationD1(data));
+            }
+            return result;
+        }
     }
+    //無專案簽核時依序檢核各欄位
     else {
-        if (frm005['ApplyType'] == '') {
-            msg += (validateMsg['ddlApplyTypeValue'] + '\n');
+        if (validationD1(data) != '') {
             result = false;
-            $("div[id=lblApplyTypeTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
+            alert(validationD1(data));
         }
-        if (frm005['Topic'] == '') {
-            msg += (validateMsg['txtTopicValue'] + '\n');
-            result = false;
-            $("div[id=lblTopicTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        if (frm005['Context'] == '') {
-            msg += (validateMsg['txtContextValue'] + '\n');
-            result = false;
-            $("div[id=lblContextTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        if (frm005['IsReportToChairman'] == '') {
-            msg += (validateMsg['rblIsReportToChairmanValue'] + '\n');
-            result = false;
-            $("div[id=lblIsReportToChairmanTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
+        return result;
     }
        
     if (msg != '') alert(msg);
 
     return result;
 }
-
+function validationD1(data) {
+    var msg = '';
+    $("div[id=lblApplyTypeTitle]").find('span').removeClass('font-red');
+    $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
+    $("div[id=lblContextTitle]").find('span').removeClass('font-red');
+    $("div[id=lblIsReportToChairmanTitle]").find('span').removeClass('font-red');
+    var frm005 = data['FormData']['FRM005'];
+    if (frm005['ApplyType'] == '') {
+        msg += (validateMsg['ddlApplyTypeValue'] + '\n');
+        result = false;
+        $("div[id=lblApplyTypeTitle]").find('span').addClass('font-red');
+        if (msg != '')
+            return msg;
+    }
+    if (frm005['Topic'] == '') {
+        msg += (validateMsg['txtTopicValue'] + '\n');
+        result = false;
+        $("div[id=lblTopicTitle]").find('span').addClass('font-red');
+        if (msg != '')
+            return msg;
+    }
+    if (frm005['Context'] == '') {
+        msg += (validateMsg['txtContextValue'] + '\n');
+        result = false;
+        $("div[id=lblContextTitle]").find('span').addClass('font-red');
+        if (msg != '')
+            return msg;
+    }
+    if (frm005['IsReportToChairman'] == '') {
+        msg += (validateMsg['rblIsReportToChairmanValue'] + '\n');
+        result = false;
+        $("div[id=lblIsReportToChairmanTitle]").find('span').addClass('font-red');
+        if (msg != '')
+            return msg;
+    }
+    return msg;
+}
 function ApplyTypeValueChange(val, e, target) {
     if (val != '' && $(target).parent().parent().find('select option:selected').attr('applytypetip') != '') {
         $('#divExp').removeClass('d-none');
