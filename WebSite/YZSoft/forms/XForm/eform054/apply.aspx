@@ -128,8 +128,8 @@
                         </div>
                         </div>
                      
-                        <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray" id="divCarClass">
+                        <div class="row TBborder" id="divCarClass">
+                        <div class="col-2 Title bg-gray" >
                             <%=PageLangs.Get("EForm054_CarClass", "車輛類別")%>
                         </div>
                         <div class="col-10 ContentB" id="divCarClassRadio">
