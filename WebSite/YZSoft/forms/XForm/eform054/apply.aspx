@@ -110,8 +110,8 @@
             <SECTION class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    
-                    <div class="row TBborder mt-4">
+                    <br/>
+           
                         <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                             
@@ -127,9 +127,7 @@
 
                         </div>
                         </div>
-                    </div>
-
-                    <div class="row TBborder" id="div_parking">
+                     
                         <div class="row TBborder" >
                         <div class="col-2 Title bg-gray" id="divCarClass">
                             <%=PageLangs.Get("EForm054_CarClass", "車輛類別")%>
@@ -289,7 +287,7 @@
 
 
                         </div>
-                    </div>
+                
 
 
                     <div class="not007" id="ParkingRemark">
