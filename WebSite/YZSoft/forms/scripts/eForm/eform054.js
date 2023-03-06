@@ -17,7 +17,8 @@ TOPCO.FnsReady.push(function () {
 });
 
 function doTransaction(data) {
-
+    //var frm054 = data['FormData']['FRM054'];
+    //frm054['ApplicationType'] = $('#ddlApplicationType input').val();
     TOPCO.tempData = data;
     
     if (!validation(data)) return false;
@@ -38,10 +39,7 @@ function doTransaction(data) {
                 //將要寫入的資料補充進去
                 TOPCO.setFormValue('FRM054', 'DestinationUserD', data.DestinationUserD);
                 TOPCO.setFormValue('FRM054', 'DestinationUserB', data.DestinationUserB);
-                //if (frm054['ApplicationType'] == '2') {
-                //    TOPCO.setFormValue('FRM054', 'CarType', $('#ddlCarType select').val());
-                //}
-                //setValue();
+
             } catch (e) {
                 return false;
             }
@@ -59,8 +57,8 @@ function doTransaction(data) {
 function validation(data) {
 
     if (validateMsg === undefined) return true;
-    
-    
+
+    debugger;
     var msg = '';
     var frm054 = data['FormData']['FRM054'];
 
@@ -158,7 +156,8 @@ function validation(data) {
     debugger;
     //下拉預設轎車
     if (frm054['ApplicationType'] == '2') { //車位種類選擇"停車位申請單"
-        //setValue();
+        TOPCO.setFormValue('FRM054', 'CarType', $('#ddlCarType select').val());
+
         //if (frm054['CarType'] == '') {//選擇車輛型式
         //    msg += (validateMsg['ddlCarTypeValue'] + '\n');
         //    result = false;
@@ -315,22 +314,4 @@ function formatInputDate(date) {
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
-}
-
-function setValue() {
-    //var ddlCarType = $('#divAtcSelectCocode div[id *= "atcChangeEmpno_xtxt_Value"] input').val();
-    //var changeempname = $('#divAtcSelectCocode .ac_input').val();
-    //var newdeptno = $('#divAtcInCocode div[id *= "atcNewDeptno_xtxt_Value"] input').val();
-    //var newdeptname = $('#divAtcInCocode .ac_input').val();
-    //var newleaderempno = $('#divAtcInCocode1 div[id *= "atcNewLeaderEmpno_xtxt_Value"] input').val();
-    //var newleaderempname = $('#divAtcInCocode1 .ac_input').val();
-
-    var frm054 = data['FormData']['FRM054'];
-    if (frm054['ApplicationType'] == '2') {
-        TOPCO.setFormValue('FRM054', 'CarType', $('#ddlCarType select').val());
-    }
-    //TOPCO.setFormValue('FRM054', 'CarType', $('#ddlCarType select').val());
-    //TOPCO.setFormValue('FRM054', 'CarType', $('#txtCarType input').val());
-
-   
 }
