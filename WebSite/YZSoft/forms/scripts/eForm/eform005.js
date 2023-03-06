@@ -73,6 +73,7 @@ function validation(data) {
     var frm005 = data['FormData']['FRM005'];
 
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
+    $("div[id=lblApplyTypeTitle]").find('span').removeClass('font-red');
     $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
     $("div[id=lblContextTitle]").find('span').removeClass('font-red');
     $("div[id=lblIsReportToChairmanTitle]").find('span').removeClass('font-red');
@@ -102,6 +103,13 @@ function validation(data) {
 
     }
     else {
+        if (frm005['ApplyType'] == '') {
+            msg += (validateMsg['ddlApplyTypeValue'] + '\n');
+            result = false;
+            $("div[id=lblApplyTypeTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
         if (frm005['Topic'] == '') {
             msg += (validateMsg['txtTopicValue'] + '\n');
             result = false;

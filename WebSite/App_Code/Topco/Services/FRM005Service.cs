@@ -258,16 +258,15 @@ public class FRM005Service
     }
     public IEnumerable<CoSignDialogSelectModel> GetCoSign(string cocode)
     {
-        var Account_Admin = _procSrv.GetBPRoleUser(cocode, "Account_Admin"); //財會部主管
-        var Financial_admin = _procSrv.GetBPRoleUser(cocode, "Financial_admin"); //財務處主管
+        var Account_Admin = _procSrv.GetBPRoleUser(cocode, "Account_Admin"); //會計
+        var Financial_admin = _procSrv.GetBPRoleUser(cocode, "Financial_admin"); //財務
         var sql = "";
         var sqlParams = new { cocode = cocode };
-        List<string> empno = new List<string>();
-        empno.Add("'" + Account_Admin + "'");
-        empno.Add("'" + Financial_admin + "'");
+        List<string> empno = new List<string>() { "'" + Account_Admin + "'", "'" + Financial_admin + "'" };
+        var empnos = string.Join(",", empno.ToArray());
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            sql = string.Format(@"select B.deptabbv||' '||A.empnamec empdata, A.empno from dcd003$master A,dcd002$master B where B.cocode=:cocode and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and A.empno in (" + string.Join(",", empno) + ")");
+            sql = string.Format(@"select B.deptabbv||' '||A.empnamec empdata, A.empno from dcd003$master A,dcd002$master B where B.cocode=:cocode and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and A.empno in (" + empnos + ")");
             return ee.Query<CoSignDialogSelectModel>(sql,sqlParams);
         }
     }

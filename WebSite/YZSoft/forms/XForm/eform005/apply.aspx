@@ -19,6 +19,7 @@
         var masterTable = "FRM005";
         var srv = new FRM005Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform005_FormName", "簽呈");
+        lblApplyTypeTitle.Text = PageLangs.Get("eform005_ApplyType", "類別");
         lblTopicTitle.Text = PageLangs.Get("eform005_Topic", "主旨");
         lblContextTitle.Text = PageLangs.Get("eform005_Context", "說明");
         lblIsReportToChairmanTitle.Text = PageLangs.Get("eform005_IsReportToChairman", "上呈集團董事長");
@@ -112,7 +113,8 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("eform005_ApplyType", "類別")%>
+                                <span class="font-red">*</span>
+                                <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <div class="row w-100">
@@ -201,6 +203,7 @@
             validateMsg = {
                 uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別！") %>',
                 uctProjValue: '<%= PageLangs.Get("eform021_validate_uctProj","請選擇專案案號！") %>',
+                ddlApplyTypeValue: '<%= PageLangs.Get("eform005_validate_ddlApplyType","類別為必填！") %>',
                 txtTopicValue: '<%= PageLangs.Get("eform005_validate_txtTopic","主旨為必填！") %>',
                 txtContextValue: '<%= PageLangs.Get("eform005_validate_txtContext","說明為必填！") %>',
                 rblIsReportToChairmanValue: '<%= PageLangs.Get("eform005_validate_rblIsReportToChairman","上呈集團董事長為必填！") %>',
