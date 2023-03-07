@@ -48,6 +48,8 @@ $(document).ready(function () {
         else {
             var tempData = $("#hfJsonFormData").val();
             var loadedData = Ext.decode(tempData);
+            loadedData.FRM029.HasReceiver = "N";
+            loadedData.FRM029.AssignReceivers = "";
 
             if (bpStation == "B" || bpStation == "G") {
                 var assignReceivers = [];
@@ -77,9 +79,6 @@ $(document).ready(function () {
 
                 if (assignReceivers.length > 0) {
                     loadedData.FRM029.HasReceiver = "Y";
-                }
-                else {
-                    loadedData.FRM029.HasReceiver = "N";
                 }
             }
 
@@ -363,8 +362,7 @@ $(document).ready(function () {
                 }
 
                 if (confirm(validateMsg["amsConfirm"])) {
-                    if (formData.HasReceiver === "N")
-                        return confirm(validateMsg["receiverConfirm"]);
+                    return true;
                 }
                 else
                     return false;
