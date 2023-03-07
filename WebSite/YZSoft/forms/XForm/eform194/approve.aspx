@@ -26,7 +26,6 @@
 
         #region BPM綁定主表資料欄位
         lblMailTypeText.XDataBind = lblMailTypeText.GetBPMBindingString(masterTable);
-        //dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
         hidAcceptDate.XDataBind = hidAcceptDate.GetBPMBindingString(masterTable);
         lblFromName.XDataBind = lblFromName.GetBPMBindingString(masterTable);
        #endregion
@@ -34,14 +33,11 @@
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
 
-        //txtToName.XDataBind = txtToName.GetBPMBindingString(d1Table);  
         lblToName.XDataBind = lblToName.GetBPMBindingString(d1Table);
         lblToAddress.XDataBind = lblToAddress.GetBPMBindingString(d1Table);
         lblRemark.XDataBind = lblRemark.GetBPMBindingString(d1Table);
         lblMailNumber.XDataBind = lblMailNumber.GetBPMBindingString(d1Table);
-        //dtpSendDate.XDataBind = dtpSendDate.GetBPMBindingString(d1Table);
         hidSendDate.XDataBind = hidSendDate.GetBPMBindingString(d1Table);
-        //lblSendDate.XDataBind = lblSendDate.GetBPMBindingString(d1Table);
         lblMailMoney.XDataBind = lblMailMoney.GetBPMBindingString(d1Table);
 
         #endregion
@@ -164,7 +160,6 @@
 
 
                     <div class="mt-4">
-                        <%--<uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>--%>
                         <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                          <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>                    
                         <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>

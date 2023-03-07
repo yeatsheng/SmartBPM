@@ -22,12 +22,6 @@
         Title = formName;
         uceFormHeader.FormName = formName;
 
-        //if (DateTime.Now.Hour >= 15)
-        //{
-        //    Response.Write("登入日期時間已超過下午3點!");
-        //    divAll.Visible = false;
-
-        //}
         //登入人員
         if (!srv.GetCreatEmp(LoginUser.CoCode, LoginUser.UserID, LoginUser.UserDeptNo))
         {
@@ -79,9 +73,6 @@
     /// </summary>
     private void Bind(FRM194Service srv)
     {
-        //取得系統種類
-        //ddlMailTypeID.DataSource = srv.GetMailType();
-        //ddlMailTypeID.DataBind();
         ddlMailTypeID.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         //取得費用分攤部門
         atcFromName.DataSource = srv.GetDeptData(LoginUser.CoCode);//service裡面的sql
@@ -156,7 +147,6 @@
                                 </div>
                      <div class="col-2 tr-box">
                             <div class="col-2 tr-box">
-                               <%-- <input class="form-control BPMelementA" type="file" id="formFile">--%>
                             </div>
                             <div class="col-2 tr-box">
                                 </div>
@@ -195,9 +185,7 @@
                                  <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
-                                <%--<td>
-                                    <aspxform:XTextBox ID="txtModifyPage" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" Height="150px" TextMode="MultiLine"></aspxform:XTextBox>
-                                </td>--%>
+
                                 <td class="text-start" style="background-color:white">
                                     <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
                                 </td>

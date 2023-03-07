@@ -77,18 +77,6 @@ function validation(data) {
     }
 
 
-    //if (frm194['FromName'] == '') {//時間超過3點
-
-    //    if (DateTime.Now.Hour >= 15)
-    //    {
-    //        msg += (validateMsg['overTimeMsg'] + '\n');
-
-    //    }
-        
-    //    result = false;
-    //}
-
-
     var frm194d1row = '';
     for (var i = 0; i < 1000; i++) {
 
