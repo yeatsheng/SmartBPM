@@ -266,7 +266,7 @@ public class FRM005Service
         var empnos = string.Join(",", empno.ToArray());
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            sql = string.Format(@"select B.deptabbv||' '||A.empnamec empdata, A.empno from dcd003$master A,dcd002$master B where B.cocode=:cocode and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and A.empno in (" + empnos + ")");
+            sql = string.Format(@"select B.deptabbv||' '||A.empnamec DisplayText, A.empno, A.empnamec as EmpName from dcd003$master A,dcd002$master B where B.cocode=:cocode and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and A.empno in (" + empnos + ")");
             return ee.Query<CoSignDialogSelectModel>(sql,sqlParams);
         }
     }

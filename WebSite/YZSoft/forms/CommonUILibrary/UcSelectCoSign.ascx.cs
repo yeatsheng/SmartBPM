@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
@@ -35,7 +36,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
     {
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "SelectCoSign")) // 嵌入js
         {
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../../scripts/eForm/CommonUILibrary/SelectCoSign.min.js?20230301");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "SelectCoSign", "../../scripts/eForm/CommonUILibrary/SelectCoSign.min.js?20230307");
         }
 
         TitleName = TitleName ?? PageLangs.Get("EForm_CoSign", "會簽人員");
@@ -68,6 +69,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
         {
             lbSource.DataSource = DialogSource;
             lbSource.DataBind();
+            
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(),"coSignDialogJson",string.Format("<script type=\"text/javascript\">var coSignDialogData=JSON.parse('{0}');</script>", JsonConvert.SerializeObject(DialogSource)));
         }
     }
 }

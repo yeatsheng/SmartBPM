@@ -93,6 +93,7 @@ function chooseCosign() {
 
     for (var i = 0; i < matchOptions.length; i++) {
         $lbSelected.append(new Option(matchOptions[i].text, matchOptions[i].value));
+        $(matchOptions[i]).hide();
     }
 }
 
@@ -105,7 +106,7 @@ function filter(obj) {
         $lbSource.find('option').show();
         return;
     }
-    var matchOptions = $lbSource.find('option').filter(function (index, option) { return option.text.indexOf($target.val()) >= 0 });
+    var matchOptions = $lbSource.find('option').filter(function (index, option) { return option.text.indexOf($target.val()) >= 0 || option.value.indexOf($target.val()) >= 0 });
 
     $(matchOptions).show();
 }
@@ -115,18 +116,25 @@ function addCoSign(obj) {
     var $lbSelected = $('#ucSelectCoSign_lbSelected');
     var selectedOptions = $lbSource.find('option:selected');
     for (var i = 0; i < selectedOptions.length; i++) {
-        var val = selectedOptions[i].value;
-        var text = selectedOptions[i].text;
+        var $option = $(selectedOptions[i]);
+        var val = $option.val();
+        var text = $option.text();
 
         if ($lbSelected.find('option[value="' + val + '"]').length > 0) continue;
 
         $lbSelected.append(new Option(text, val));
+        $option.hide();
     }
 }
 
 function removeCoSign(obj) {
     var $lbSelected = $('#ucSelectCoSign_lbSelected');
-    $lbSelected.find('option:selected').remove();
+    var options = $lbSelected.find('option:selected');
+    for (var i = 0; i < options.length; i++) {
+        var $option = $(options[i]);
+        $option.remove();
+        $('#ucSelectCoSign_lbSource option[value="' + $option.val() +'"]').show();
+    }
 }
 
 function chkSelect() {
@@ -143,16 +151,17 @@ function chkSelect() {
     $macCoSign.val(macCosignValue);
 
     for (var i = 0; i < selectedOptions.length; i++) {
-        var option = selectedOptions[i];
-        var data = option.text.split(' ');
-        var empno = data[2];
-        var empname = data[3];
+        var $option = $(selectedOptions[i]);
+        var empno = $option.val();
+        var matchData = coSignDialogData.filter(function (f) { return f.EmpNo == empno; });
+        var empname = '';
+
+        if (matchData.length > 0) empname = matchData[0].EmpName;
 
         grid.appendBlock(0);
         grid.Blocks[i].Eles[0].setValue(i + 1);
         grid.Blocks[i].Eles[1].setValue(empno);
         grid.Blocks[i].Eles[2].setValue(empname);
-
 
         macCosignValue += '"' + empname + '"(' + empno + ');';
     }

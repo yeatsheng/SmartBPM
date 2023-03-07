@@ -73,16 +73,16 @@
                         <td rowspan="2" style="vertical-align: middle; width: 100%; text-align: center" align="center"
                             valign="middle" class="tdBorder">
                             <input type="text" id="txtFilter" runat="server" onkeyup="filter(this);" style="width: 250px" placeholder="請輸入查詢的員工資料" />
-                            <asp:ListBox ID="lbSource" runat="server" Height="285px" Width="250px" DataTextField="empdata"
-                                DataValueField="empno" SelectionMode="Multiple" ondblclick="addCoSign(this)"></asp:ListBox>
+                            <asp:ListBox ID="lbSource" runat="server" Height="285px" Width="250px" DataTextField="DisplayText"
+                                DataValueField="EmpNo" SelectionMode="Multiple" ondblclick="addCoSign(this)"></asp:ListBox>
                         </td>
                         <td style="vertical-align: middle; width: 100%; height: 130px; text-align: center">
                             <button type="button" class="btn btn-primary" onclick="addCoSign();">加入-></button>
                         </td>
                         <td style="vertical-align: middle; width: 100%; text-align: center" rowspan="2" align="center"
                             valign="middle" class="tdBorder">
-                            <asp:ListBox ID="lbSelected" runat="server" Height="307px" Width="250px" DataTextField="empdata"
-                                DataValueField="empno" SelectionMode="Multiple" ondblclick="removeCoSign(this)"></asp:ListBox>
+                            <asp:ListBox ID="lbSelected" runat="server" Height="307px" Width="250px" DataTextField="DisplayText"
+                                DataValueField="EmpNo" SelectionMode="Multiple" ondblclick="removeCoSign(this)"></asp:ListBox>
                         </td>
                     </tr>
                     <tr>
