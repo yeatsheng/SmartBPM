@@ -48,7 +48,7 @@
     </tbody>
 </table>
 <!-- Modal -->
-<div tabindex="-1" class="modal fade" id="coSignModal" aria-hidden="true" aria-labelledby="coSignModalLabel">
+<div tabindex="-1" class="modal fade" id="coSignModal" aria-hidden="true" aria-labelledby="coSignModalLabel" data-bs-backdrop="static">
     <div class="modal-dialog modal-dialog-centered" style="min-width: 670px;">
         <div class="modal-content">
             <div class="modal-header">
