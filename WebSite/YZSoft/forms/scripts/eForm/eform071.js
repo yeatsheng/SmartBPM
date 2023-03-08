@@ -42,8 +42,10 @@ function applyDoTransaction(data) {
             } catch (e) {
                 return false;
             }
-
-            TOPCO.showLoading(false);
+            finally {
+                TOPCO.showLoading(false);
+            }
+            
         },
         error: function (jqXHR, textStatus, errorThrown) {
             TOPCO.showLoading(false);
