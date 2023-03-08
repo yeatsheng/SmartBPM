@@ -15,9 +15,6 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        //uceFormHeader.FormName = PageLangs.Get("eform054_FormName", "停車位(台北汽車臨停)申請單");
-
-        hfJsonFormData.Value = GetJsonFormData<Form054Data>();
         var masterTable = "FRM054";
         var srv = new FRM054Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_054", "停車位申請單/台北汽車臨停申請單");
@@ -46,15 +43,6 @@
         ddlApplicationType.HiddenExpress = string.Format("javascript('ddlAppTypechangeapply',{0})", ddlApplicationType.XDataBind);
         lblUseDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidUseDate.XDataBind);
 
-        //if (Request["did"] != null)
-        //{
-        //    hfIsReject.Value = "N";
-        //}
-        //else if (Request["tid"] != null)
-        //{
-        //    hfIsReject.Value = "Y";
-        //}
-        //hfJsonFormData.Value = GetJsonFormData<Form054Data>();
 
         if (Request["tid"] != null)
         {
