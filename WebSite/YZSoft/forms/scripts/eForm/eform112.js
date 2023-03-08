@@ -11,13 +11,16 @@ $(document).ready(function () {//006
     }
 });
 TOPCO.FnsReady.push(function () {//006
+    //表單載入後事件
     TOPCO.lockRejectForm();
 });
 
-function applyDoTransaction(data) {//006
+function applyDoTransaction(data) {//049
+    var frm112 = data['FormData']['FRM112'];
+    //frm049['NewLeaderEmpno'] = $('#divAtcInCocode1 div[id *= "atcNewLeaderEmpno_xtxt_Value"] input').val();
 
     TOPCO.tempData = data;
-    setValue();
+
     if (!validation(data)) return false;
 
     TOPCO.showLoading();
@@ -32,8 +35,14 @@ function applyDoTransaction(data) {//006
                 var data = JSON.parse(result);
 
                 //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM006', 'DestinationUserA', data.DestinationUserA);
-                TOPCO.setFormValue('FRM006', 'DestinationUserB', data.DestinationUserB);
+                TOPCO.setFormValue('FRM112', 'DestinationUserA', data.DestinationUserA);
+                TOPCO.setFormValue('FRM112', 'DestinationUserB', data.DestinationUserB);
+                TOPCO.setFormValue('FRM112', 'DestinationUserC', data.DestinationUserC);
+                TOPCO.setFormValue('FRM112', 'DestinationUserD', data.DestinationUserD);
+                TOPCO.setFormValue('FRM112', 'DestinationUserE', data.DestinationUserE);
+                TOPCO.setFormValue('FRM112', 'IsGoToGPChairman', data.IsGoToGPChairman);
+                TOPCO.setFormValue('FRM112', 'ReportToPreSigner', data.ReportToPreSigner);
+                TOPCO.setFormValue('FRM112', 'HasReportToBtn', data.HasReportToBtn);
                 setValue();
             } catch (e) {
                 return false;
@@ -55,11 +64,18 @@ function validation(data) { //必填欄位控卡
     var msg = '';
     var frm112 = data['FormData']['FRM112'];
 
-//049範例
-    frm112['FromLocation'] = $('#divAtcSelectCocode div[id *= "ddlFromLocation_xtxt_Value"] input').val();
-    if (frm112['FromLocation'] == '') {
-        msg += (validateMsg['NOFromLocationValue'] + '\n');
+
+    //郵件類別rblMailType(MailType)
+    if (frm112['MailType'] == '') {
+        msg += (validateMsg['rblMailTypeValue'] + '\n');
         result = false;
+    }
+
+    if (frm112['MailType'] == '2') {
+        if (frm112['MailNumber'] == '') { //掛號請填郵件號碼
+            msg += (validateMsg['txtMailNumberValue'] + '\n');
+            result = false;
+        }
     }
 
 
@@ -71,6 +87,7 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['atcToIDValue'] + '\n');
         result = false;
     }
+    
     if (frm112['FromLocation'] == '') { //寄信人所在地
         msg += (validateMsg['ddlFromLocationValue'] + '\n');
         result = false;
@@ -79,33 +96,26 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['ddlToLocationValue'] + '\n');
         result = false;
     }
-    
-    if (frm112['Pieces'] == '') { //件數
-        msg += (validateMsg['txtPiecesValue'] + '\n');
-        result = false;
-    }
-    //if (FromLocation != "" && showFromLocation != "0") {//寄信人所在地
-    //    alert(validateMsg["noFromLocation"]);
-    //    return false;
-    //}
-    //if (ToLocation != "" && showToLocation != "0") {//收信人所在地
-    //    alert(validateMsg["noToLocation"]);
-    //    return false;
-    //}
 
-
-
-    //if ($('#divCoSign textarea').val() == '') {
-    //    msg += (validateMsg['CosignUserValue'] + '\n');
+    //if (frm112['Pieces'] == '') { //件數
+    //    msg += (validateMsg['txtPiecesValue'] + '\n');
     //    result = false;
     //}
 
-
-    ////029寫法 提示訊息寫道到spx
-    ////if (systemId == "") {
-    ////    alert(validateMsg["noSystemName"]);
-    ////    return false;
+    //$('#txtPieces input')
+    if (frm112['Pieces'] != '') { //件數
+        if (!isNaN($('#txtPieces input'))) {
+            msg += (validateMsg['checkrblMailSource2'] + '\n');
+            result = false;
+        }
+    }
+  
+    
+    //if (frm112['Pieces'] == '') { //件數
+    //    msg += (validateMsg['txtPiecesValue'] + '\n');
+    //    result = false;
     //}
+
 
     if (msg != '') alert(msg);
 
@@ -120,11 +130,19 @@ function loadApproveData() {
     var data = Ext.decode(tempData);
     var bpStation = $("#hfBpStation").val();
 
+    $("input[name = rblMailType][value=" + data.FRM112.MailType + "]").prop('checked', true);//郵件類別
+
     if (data.FRM112 == null)
         return;
 
     changeFromLocation();
     $("input[name = rblMailSource][value=" + data.FRM112.MailSource + "]").prop('checked', true);
+
+
+    //var MailSourceVal = $("#MailSource").val();
+    //if (MailSourceVal === "1") {
+    //    rblMailType.Enabled = false;
+    //}
 
 }
 
@@ -142,6 +160,8 @@ function loadTempData() {
     if (data.FRM112 == null)
         return;
 
+    $("input[name = rblMailType][value=" + data.FRM112.MailType + "]").prop('checked', true);//郵件類別
+
     changeFromLocation();
     $("input[name = rblMailSource][value=" + data.FRM112.MailSource + "]").prop('checked', true);
 
@@ -149,58 +169,21 @@ function loadTempData() {
 }
 
 
-//選擇寄信人所在地
-function changeFromLocation() {
-
-    //var FromLocation = $("#ddlFromLocation").val();//寄信人所在地DropDownList
-    //var ToLocation = $("#ddlToLocation").val();//收信人所在地DropDownList
-    //TOPCO.setFormValue(formId, "FromLocation", FromLocation);//SetValue(屬性欄位名稱,塞入值)：設定控件屬性
-    //TOPCO.setFormValue(formId, "ToLocation", ToLocation);//SetValue(屬性欄位名稱,塞入值)：設定控件屬性
-
-}
 
 //透過HANDLER去呼叫那個mathod，mathod把資料傳回去給JS，JS把他設定給setformValue把他存到資料表裡面
 function setValue() {//寫入db
-    TOPCO.setFormValue(formId, 'MailSource', $("[name = 'rblMailSource']:checked").val());//radio
-    TOPCO.setFormValue(formId, 'MailType', $("[name = 'rblMailType']:checked").val());//radio 郵件類別
-
-    //029範例
-    //var systemId = $("#ddlSystemId").val();
-    //var showExpDateType = $("#ddlSystemId option:selected").attr("showexpdatetype");//用來判斷下面要顯示什麼欄位
-    //TOPCO.setFormValue(formId, "SystemId", systemId);//SetValue(屬性欄位名稱,塞入值)：設定控件屬性
-
-    var FromLocation = $("#ddlFromLocation").val();//寄信人所在地DropDownList
-    var ToLocation = $("#ddlToLocation").val();//收信人所在地DropDownList
-    var showFromLocation = $("#ddlFromLocation option:selected").attr("showFromLocation");
-    var showToLocation = $("#ddlToLocation option:selected").attr("showToLocation");
-    TOPCO.setFormValue('FRM112', "FromLocation", FromLocation);//SetValue(屬性欄位名稱,塞入值)：設定控件屬性
-    TOPCO.setFormValue('FRM112', "ToLocation", ToLocation);//SetValue(屬性欄位名稱,塞入值)：設定控件屬性
-
-
-
-    TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation select').val().trim());
-
+    TOPCO.setFormValue('FRM112', 'MailSource', $("input:radio[name='rblMailSource']:checked").val());
+    TOPCO.setFormValue('FRM112', 'MailType', $("input:radio[name='rblMailType']:checked").val());
+    TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation select').val().trim());//寄信人所在地
+    TOPCO.setFormValue('FRM112', 'ToLocation', $('#ddlToLocation select').val().trim());//收信人所在地
     TOPCO.setFormValue('FRM112', 'AcceptDate', $('#dtpAcceptDate input').val());
     TOPCO.setFormValue('FRM112', 'MailNumber', $('#txtMailNumber input').val());
     TOPCO.setFormValue('FRM112', 'ExpressCompany', $('#txtExpressCompany input').val());
     TOPCO.setFormValue('FRM112', 'Pieces', $('#txtPieces input').val());
-
-    //TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation input').val()); //錯誤 未寫入
-    //TOPCO.setFormValue('FRM112', 'FromDescription', $('#txtFromDescription input').val());//錯誤 未寫入
-
-
-    //TOPCO.setFormValue('FRM049', 'OutDeptno', $('#atcOutDeptno_xtxt_Value input').val());
-    //TOPCO.setFormValue('FRM049', 'OutDeptName', $('#atcOutDeptno_txt_Text').val());
-
     TOPCO.setFormValue('FRM112', 'FromID', $('#atcFromID_txt_Text').val());
     TOPCO.setFormValue('FRM112', 'FromName', $('#hidFromName input').val());
     TOPCO.setFormValue('FRM112', 'ToID', $('#atcToID_txt_Text').val());
     TOPCO.setFormValue('FRM112', 'ToName', $('#hidToName input').val());
-
-
-
-
-
 
     var changeempno = $('#divAtcSelectCocode div[id *= "atcChangeEmpno_xtxt_Value"] input').val();
     var changeempname = $('#divAtcSelectCocode .ac_input').val();
@@ -226,7 +209,7 @@ function atcSelectCocodeOnChange(e, row, text) {
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm012.ashx?DateFormat=text&method=GetAcEmp&CoCode=' + cocode,
+        url: '../../Handlers/eForm112.ashx?DateFormat=text&method=GetAcEmp&CoCode=' + cocode,
         success: function (result) {
             try {
 
@@ -269,12 +252,64 @@ function applyDoTransaction(data) {
     if (resultData == null) {
         return false;
     }
-    //resultData接回的資料使用下列方法把資料補進去
-    //將要寫入的資料補充進去
-    //TOPCO.setFormValue('FRM094', 'DestinationUserA', resultData.DestinationUserA);
-    //TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
-    //TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
-    //TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
+    return true;
+}
+
+
+function genDateLabel(val, stre, el) {//094
+    if (val == '') return false;
+
+    var $sDate = $('#hidSignDate input').val().substring(0, 10).replace(/-/g, '/');
+    $(el).parent().append($sDate);
 
     return true;
+}
+function genAcceptDate(val, stre, el) {//094
+    if (val == '') return false;
+    var $sDate = $('#hidAcceptDate input').val().substring(0, 10).replace(/-/g, '/');
+
+    $(el).parent().append($sDate);
+
+    return true;
+}
+function isNumeric(val) {//數值
+    return /^-?\d+$/.test(val);
+}
+
+
+function MailsourceSelectChange123(val) {
+
+    //alert("123");
+    var data;
+    if (val === 1) {
+        //$("#rblMailType_1").show()
+        //$("#rblMailType_2").hide()
+        //$("#rblMailType_3").hide()
+        //$("#rblMailType_4").hide()
+    }
+    if (val === 2) { 
+        //$("#rblMailType_1").hide()
+        //$("#rblMailType_2").show()
+        //$("#rblMailType_3").show()
+        //$("#rblMailType_4").show()
+    }
+
+    return true;
+}
+
+
+function MailTypeOpen(val) {
+    if (val == "1") {
+        $('#rblMailType_1 input').prop('checked', true);
+        $('#rblMailType_2 input').attr('disabled', true);
+        $('#rblMailType_3 input').attr('disabled', true);
+        $('#rblMailType_4 input').attr('disabled', true);
+    }
+    if (val == "2") {
+        $('#rblMailType_1 input').attr('disabled', true);
+        $('#rblMailType_1 input').prop('checked', false);
+        $('#rblMailType_2 input').attr('disabled', false);
+        $('#rblMailType_3 input').attr('disabled', false);
+        $('#rblMailType_4 input').attr('disabled', false);       
+    }
 }

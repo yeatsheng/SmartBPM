@@ -253,6 +253,11 @@ public class BaseForm : System.Web.UI.Page
         {
             if (!_tamSrv.IsAuthenticated(ee)) return;
 
+            if (_tamSrv.LoginUser == null)
+            {
+                throw new Exception("查無人事資料");
+            }
+
             var request = new YZRequest(Context);
             var reqCoCode = request.GetString("cocode", string.Empty);
 
