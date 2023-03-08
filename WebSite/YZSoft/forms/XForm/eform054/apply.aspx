@@ -15,9 +15,6 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        //uceFormHeader.FormName = PageLangs.Get("eform054_FormName", "停車位(台北汽車臨停)申請單");
-
-
         var masterTable = "FRM054";
         var srv = new FRM054Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_054", "停車位申請單/台北汽車臨停申請單");
@@ -43,20 +40,6 @@
         ddlApplicationType.HiddenExpress = string.Format("javascript('ddlAppTypechangeapply',{0})", ddlApplicationType.XDataBind);
         rblCarportType.HiddenExpress = string.Format("javascript('rblCarportTypeapply' ,{0})", rblCarportType.XDataBind);
 
-        //dptUseDate.HiddenExpress = string.Format("javascript('checkDate' ,{0})", dptUseDate.XDataBind);
-        //rblCarportType.HiddenExpress = string.Format("javascript('squared' ,{0})", rblCarportType.XDataBind);
-
-
-
-        //if (Request["did"] != null)
-        //{
-        //    hfIsReject.Value = "N";
-        //}
-        //else if (Request["tid"] != null)
-        //{
-        //    hfIsReject.Value = "Y";
-        //}
-        //hfJsonFormData.Value = GetJsonFormData<Form054Data>();
     }
 
     /// <summary>
@@ -161,13 +144,6 @@
                                 </aspxform:XDropDownList>
                         </div>
 
-                            <%--<div class="col-4 ContentA AlignL" id="TempCarType">
-                                <aspxform:XDropDownList ID="ddlCarType" runat="server">
-                                    <asp:ListItem Value="00" >轎車</asp:ListItem>
-                                    <asp:ListItem Value="01">休旅車</asp:ListItem>
-
-                                </aspxform:XDropDownList>
-                            </div>--%>
                     </div>
 
 
