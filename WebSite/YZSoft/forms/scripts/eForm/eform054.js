@@ -17,13 +17,10 @@ TOPCO.FnsReady.push(function () {
 });
 
 function doTransaction(data) {
-    //var frm054 = data['FormData']['FRM054'];
-    //frm054['ApplicationType'] = $('#ddlApplicationType input').val();
     TOPCO.tempData = data;
     
     if (!validation(data)) return false;
     
-
     TOPCO.showLoading();
 
     
@@ -81,33 +78,18 @@ function validation(data) {
         result = false;
     }
 
-    //var today = new Date();
-    //if (frm054['UseDate'] < today) {
-    //    msg += (validateMsg['dptUseDateValue'] + '\n');
-    //    result = false;
-    //    //alert("您必須選擇今天或以後的日期");
-    //    //return false;
-    //}
 
-    
-    debugger;
-    //先創建一個Date實體
     var time = new Date();
     var today = new Date();
-    //獲取當前時間(取得的值為一個毫秒数值)
-    var theTime = time.getTime(); //1558492972644
+    var theTime = time.getTime();
     
     var timeDetails = {
         year: time.getFullYear(),
         month: time.getMonth() + 1,
         date: time.getDate(),
     };
-    //var date2 = new Date(time.getFullYear() - time.getMonth() + 1 - time.getDate());
-    //var date3 = new Date(year - month - date);
 
-
-    var date1 = new Date(frm054['UseDate']); // 假設所選日期為 2023 年 3 月 10 日
-    //var date1 = frm054['UseDate'];
+    var date1 = new Date(frm054['UseDate']);
 
     var date1Details = {
         year: date1.getFullYear(),
@@ -115,32 +97,21 @@ function validation(data) {
         date: date1.getDate(),
     };
 
-   //// 轉換格式比大小
-   // if (frm054['UseDate'] > timeDetails) {
-   //     msg += (validateMsg['dptUseDateValue'] + '\n');
-   //     result = false;
-   // }
 
     if (date1.getFullYear() < today.getFullYear()) {
-        //alert('請確認需求日期');
         alert("您必須選擇今天或以後的日期");
         return false;
     }
     if (date1.getMonth() < today.getMonth()) {
-        //alert('請確認需求日期');
         alert("您必須選擇今天或以後的日期");
         return false;
     }
     else {
         if (date1.getDate() < today.getDate()) {
-            //alert('請確認需求日期');
             alert("您必須選擇今天或以後的日期");
             return false;
         }
     }
-
-
-
 
     if (frm054['ApplicationType'] == '1') { //車位種類選擇"停車位申請單"
         if (frm054['CarType'] == '') {//填寫車輛型式
@@ -153,15 +124,9 @@ function validation(data) {
         }
 
     }
-    debugger;
-    //下拉預設轎車
+
     if (frm054['ApplicationType'] == '2') { //車位種類選擇"停車位申請單"
         TOPCO.setFormValue('FRM054', 'CarType', $('#ddlCarType select').val());
-
-        //if (frm054['CarType'] == '') {//選擇車輛型式
-        //    msg += (validateMsg['ddlCarTypeValue'] + '\n');
-        //    result = false;
-        //}
     }
     
     
@@ -183,14 +148,7 @@ function ddlAppTypechangeapply(val, e, target) {
     }
 
     if (val == '0') {
-        
-        //if (bpStation == "Apply" && $("#hfIsReject").val() != "Y") {
 
-        //    $('#ext-element-14')[0].selectedIndex = 0;
-        //    $('#ext-element-16')[0].selectedIndex = 0;
-        //}
-
-        
         $('#TempVisitorTit').hide();
         $('#TempVisitor').hide();
         $('#txtCarType').show();
@@ -199,13 +157,8 @@ function ddlAppTypechangeapply(val, e, target) {
         $('#ParkingDate').hide();
         $('#ParkingRemark').hide();
         $('#TempRemark').hide();
-        //$('#date1').hide();
         $('#date2').hide();
         $('#date3').hide();
-
-
-        
-
         $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormNameValue'])
         $('#uceFormHeader_lblFolio').text(validateMsg['txtFormNameValue'])
 
@@ -224,16 +177,11 @@ function ddlAppTypechangeapply(val, e, target) {
 
         $('#divCarClass').show();//車輛類別
         $('#divCarClassRadio').show();
-        //$('#ParkingDate').show();
 
         $('#ParkingRemark').show();
         $('#TempRemark').hide();
-
-        
-        //$('#date1').hide();
         $('#date2').hide();
         $('#date3').hide();
-        //$('#changedate1').show();
         $('#changedate2').show();
         $('#changedate3').show();
         $('#uceFormHeader_hidFolio input').val(validateMsg['txtFormName1Value']);
@@ -247,7 +195,6 @@ function ddlAppTypechangeapply(val, e, target) {
         $('#TempVisitor').show();
         $('#txtCarType').hide();
         $('#ddlCarType').show();
-        //$('#ParkingDate').hide();
         $('#divTempDate').show();
         $('#TempCarType').show();
         $('#ParkingDate').show();
@@ -255,11 +202,8 @@ function ddlAppTypechangeapply(val, e, target) {
         $('#TempRemark').show();
         $('#divCarClass').hide();//車輛類別  
         $('#divCarClassRadio').hide();
-
-        //$('#changedate1').hide();
         $('#changedate2').hide();//車位種類
         $('#changedate3').hide();
-        //$('#date1').show();
         $('#date2').show();
         $('#date3').show();
 
@@ -282,7 +226,6 @@ function rblCarportTypeapply(val, e, target) {
     //車位種類(rblCarportType)=收費停車位(value=2)開放時間
     if (val == '2') {
         if (!(today >= "1201" && today <= "1220" || today >= "0601" && today <= "0620")) {      
-            //document.write("收費停車位，申請時間為每年12月1日~20日或6月1日~20日。");
             msg1 += (validateMsg['errCarportType'] + '\n');
 
             if (msg1 != '') alert(msg1);
@@ -293,12 +236,6 @@ function rblCarportTypeapply(val, e, target) {
 
     }
     
-    //if (val == '1') {
-    //    if (msg1 != '') alert(msg1);
-    //    return msg1 == '';
-
-    //}
-
     return false;
     
 }
