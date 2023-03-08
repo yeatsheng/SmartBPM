@@ -102,12 +102,16 @@ function filter(obj) {
     var $target = $(obj);
     $lbSource.find('option').hide();
 
-    if ($target.val() == "") {
-        $lbSource.find('option').show();
-        return;
+    var matchOptions = $lbSource.find('option');
+    if ($target.val().trim() != "") {
+         matchOptions = $lbSource.find('option').filter(function (index, option) { return option.text.indexOf($target.val()) >= 0 || option.value.indexOf($target.val()) >= 0 });
     }
-    var matchOptions = $lbSource.find('option').filter(function (index, option) { return option.text.indexOf($target.val()) >= 0 || option.value.indexOf($target.val()) >= 0 });
-
+    var selectOptions = $('#ucSelectCoSign_lbSelected option');
+    for (var i = 0; i < selectOptions.length; i++) {
+        var $selectOptions = $(selectOptions[i]);
+        matchOptions = matchOptions.filter(function (index, option) { return option.value != $selectOptions.val() });
+    }
+    
     $(matchOptions).show();
 }
 

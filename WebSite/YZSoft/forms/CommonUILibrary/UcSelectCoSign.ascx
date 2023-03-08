@@ -52,9 +52,8 @@
     <div class="modal-dialog modal-dialog-centered" style="min-width: 670px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="coSignModalLabel">
-                    <%=PageLangs.Get("EForm_CoSignList_StaffSelection","員工選擇") %> 
-                        </h5>
+                <h5 class="modal-title" id="coSignModalLabel"><%=PageLangs.Get("EForm_CoSignList_StaffSelection","員工選擇") %> </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <table style="width: 300px; height: 385px;">
@@ -92,7 +91,6 @@
                 </table>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" type="button" data-bs-dismiss="modal"><%=PageLangs.Get("	Close","關閉") %></button>
                 <button class="btn btn-primary" type="button" onclick="chkSelect();"><%=PageLangs.Get("EForm_CoSignList_Confirm","確定") %></button>
             </div>
         </div>
