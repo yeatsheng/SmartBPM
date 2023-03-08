@@ -26,6 +26,19 @@ public class FRM112
     /// </summary>
     public string ToLocation { get; set; }
 
+    /// <summary>
+    /// 簽收人no
+    /// </summary>
+    public string SignerID { get; set; }
+    /// <summary>
+    /// 簽收人name
+    /// </summary>
+    public string SignerName { get; set; }
+    /// <summary>
+    /// 簽收日
+    /// </summary>
+    public System.DateTime? SignDate { get; set; }
+
     public string FromID { get; set; }
     public string FromName { get; set; }
     public string ChangeEmpCocode { get; set; }
