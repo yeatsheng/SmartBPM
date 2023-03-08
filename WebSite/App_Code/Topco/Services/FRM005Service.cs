@@ -146,6 +146,28 @@ public class FRM005Service
         return nextUsers;
     }
     /// <summary>
+    /// 取得人事主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationF(Form005Data formData)
+    {
+        var hradmin1 = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin1"); //人事部主管
+        var hradmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin"); //人事處主管
+        var nextUsersList = new List<string>();
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G") || formData.APP_EFORM_COMMON.Cocode.Equals("P") || formData.APP_EFORM_COMMON.Cocode.Equals("H"))
+        {
+            nextUsersList.Add(hradmin);
+        }
+        else
+        {
+            nextUsersList = new List<string>() { hradmin1, hradmin };
+        }
+        var nextUsers = string.Join(";", nextUsersList.ToArray());
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+    /// <summary>
     /// 取得專案簽核人員資料
     /// </summary>
     /// <param name="formData"></param>
