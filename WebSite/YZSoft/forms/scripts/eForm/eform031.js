@@ -97,6 +97,7 @@ function validation(data) {
     frm031["ProgramManager"] = $("#atcProgramManager_txt_Value").val();
 
     $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
+    $("div[id=lblrblRequireClassTitle]").find('span').removeClass('font-red');
     $("div[id=lblFrequencyTitle]").find('span').removeClass('font-red');
     $("div[id=lblGistTitle]").find('span').removeClass('font-red');
     $("div[id=lblRequireListTitle]").find('span').removeClass('font-red');
@@ -106,6 +107,13 @@ function validation(data) {
             msg += (validateMsg['ddlSystemValue'] + '\n');
             result = false;
             $("div[id=lblSystemTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm031['RequireClass'] == '') {
+            msg += (validateMsg['rblRequireClassValue'] + '\n');
+            result = false;
+            $("div[id=lblrblRequireClassTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }

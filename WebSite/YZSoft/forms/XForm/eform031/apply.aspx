@@ -65,6 +65,7 @@
         txtFrequency.HiddenExpress = string.Format("javascript('isHidetxtFrequency',{0})", ddlFrequencyType.XDataBind);
 
         lblSystemTitle.Text = PageLangs.Get("EForm031_SysClass", "系統類別");
+        lblrblRequireClassTitle.Text = PageLangs.Get("EForm031_Require", "需求種類");
         lblFrequencyTitle.Text = PageLangs.Get("EForm031_Frequency", "使用頻率");
         lblGistTitle.Text = PageLangs.Get("EForm031_Gist", "主旨");
         lblRequireListTitle.Text = PageLangs.Get("EForm031_RequireList", "需求說明");
@@ -108,7 +109,8 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_Require", "需求種類")%>
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblrblRequireClassTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblRequireClass" runat="server" RepeatDirection="Horizontal">
@@ -213,6 +215,7 @@
             });
             validateMsg = {
                 ddlSystemValue: '<%= PageLangs.Get("eform031_validate_ddlSystem","請選擇系統類別") %>',
+                rblRequireClassValue: '<%= PageLangs.Get("eform031_validate_rblRequireClass","請選擇需求種類") %>',
                 ddlFrequencyValue: '<%= PageLangs.Get("eform031_validate_ddlFrequency","請選擇使用頻率") %>',
                 txtFrequencyValue: '<%= PageLangs.Get("eform031_validate_txtFrequency","請填入選項【其他】的說明") %>',
                 txtGistValue: '<%= PageLangs.Get("eform031_validate_txtGist","請填寫主旨") %>',
