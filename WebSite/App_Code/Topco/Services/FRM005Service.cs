@@ -138,7 +138,8 @@ public class FRM005Service
             }
         }
 
-        nextUsersList.Add(nextUser);
+        if (!string.IsNullOrEmpty(nextUser))
+            nextUsersList.Add(nextUser);
 
         nextUsers = string.Join(";", nextUsersList.ToArray());
 
