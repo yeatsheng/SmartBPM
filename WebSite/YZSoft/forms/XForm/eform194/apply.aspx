@@ -32,6 +32,7 @@
         //var preSiteURL = "https://portaldev.topco-global.com";
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = preSiteURL + "/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls";
+        downloadXLS.HRef = url;
 
         #region BPM綁定主表資料欄位
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
@@ -221,7 +222,9 @@
                             </div>
                     <div class="not007">
                         <p style="text-align: left">
-                            <a href="https://portaldev.topco-global.com/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls" runat="server" id="downloadXLS" Target="_blank" download="郵政表收件範例下載.xls">郵政表收件範例下載 </a>
+<%--<a href="https://portaldev.topco-global.com/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls" runat="server" id="downloadXLS" Target="_blank" download="郵政表收件範例下載.xls">郵政表收件範例下載 </a>--%>
+                            
+                            <a href="url2" runat="server" id="downloadXLS">郵政表收件範例下載</a>
                         </p>
                     </div>
 
