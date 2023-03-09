@@ -1,5 +1,7 @@
 ﻿var confirmButtonText = '確認';
 var cancelButtonText = '取消';
+var validateInputSizeText = '以下資料長度超出限制，請調整輸入內容';
+var hintInputSizeText = '上限字數';
 
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
@@ -339,7 +341,42 @@ TOPCO = {
     },//禁止頁面選取功能
     banFormReadFiles: function () {
         $('#divFormFileUpload').find('a').removeClass('link');
-    }//禁止附加檔案下載
+    },//禁止附加檔案下載
+    validateInputSize(data) {
+        var invalidated = [];
+
+        for (var t = 0; t < agent.FormTables.length; t++) {
+            var table = agent.FormTables[t];
+            var tableName = table['TableName'];
+            var fValue = data.FormData[tableName];
+
+            if (fValue === undefined) continue;
+
+            for (var c = 0; c < table.Columns.length; c++) {
+                var cName = table.Columns[c].ColumnName;
+                var cLength = table.Columns[c].Length;
+
+                if (cLength < 0) continue;
+
+                
+
+                var cValue = fValue[cName];
+
+                if (cValue === undefined || cValue === null || cValue.length <= cLength) continue;
+
+                invalidated.push({ value: cValue, size: cLength, colName: cName });
+            }
+        }
+
+        if (invalidated.length === 0) return true;
+
+        var text = `${validateInputSizeText}\r\n\r\n`;
+        for (var i = 0; i < invalidated.length; i++) {
+            text += `${invalidated[i].colName}${hintInputSizeText}(${invalidated[i].size})：${invalidated[i].value}\r\n\r\n`;
+        }
+        TOPCO.alert(text);
+        return false;
+    }//驗證送出的資料是否符合資料庫欄位長度
 };
 
 try {
@@ -457,6 +494,7 @@ agent.on({
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
         if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
         TOPCO.showLoading(false);
         return result;
     },

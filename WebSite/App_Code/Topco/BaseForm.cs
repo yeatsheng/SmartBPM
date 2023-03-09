@@ -26,7 +26,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
 
-    private const string JS_VERSION = "20230111001";//JS共用函式庫統一版本
+    private const string JS_VERSION = "20230301001";//JS共用函式庫統一版本
     private const string CSS_VERSION = "20230111001";//css共用函式庫統一版本
 
     private Dictionary<string, string> _pageLangs;
@@ -252,6 +252,11 @@ public class BaseForm : System.Web.UI.Page
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             if (!_tamSrv.IsAuthenticated(ee)) return;
+
+            if (_tamSrv.LoginUser == null)
+            {
+                throw new Exception("查無人事資料");
+            }
 
             var request = new YZRequest(Context);
             var reqCoCode = request.GetString("cocode", string.Empty);
