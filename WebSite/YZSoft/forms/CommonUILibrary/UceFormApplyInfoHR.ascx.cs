@@ -69,6 +69,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
         lblEStatusName.XDataBind = lblEStatusName.GetBPMBindingString(BindTable);
         hidEStatus.XDataBind = hidEStatus.GetBPMBindingString(BindTable);
+        hidCoAbbv.XDataBind = hidCoAbbv.GetBPMBindingString(BindTable);
 
         hidHireDate.HiddenExpress = string.Format("javascript('setHireDate',{0})", hidHireDate.XDataBind);
         hidApplyDate.HiddenExpress = string.Format("javascript('setApplyDate',{0})", hidApplyDate.XDataBind);
@@ -109,6 +110,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             hidSUserName.Text = userInfo.UserName;
             hidXUser.Text = userInfo.UserID;
             hidXUserName.Text = userInfo.UserName;
+            hidCoAbbv.Text = userInfo.CoAbbv;
 
             lbPriority.Visible = false;
 

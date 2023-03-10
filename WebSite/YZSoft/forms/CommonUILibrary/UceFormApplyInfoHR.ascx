@@ -108,6 +108,7 @@
 
 <aspxform:XTextBox ID="hidTaskID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+ <aspxform:XTextBox ID="hidCoAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
  <aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
 <script>
