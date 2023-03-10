@@ -209,6 +209,10 @@
             border-right: 1px solid #b6b6b6 !important;
             background: #DDDDDD;
         }
+
+        .nowrapTitle{
+            white-space: nowrap !important;
+        }
     </style>
 </head>
 <body>
@@ -251,8 +255,8 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder">分配人數</div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col-1 Title bg-light-blue TBborder">考核評等</div>
-                                                <div class="col-1 Title bg-light-blue TBborder">單位人數</div>
+                                                <div class="col-1 Title bg-light-blue TBborder nowrapTitle">考核評等</div>
+                                                <div class="col-1 Title bg-light-blue TBborder nowrapTitle">單位人數</div>
                                                 <div class="col-2 Title bg-light-blue TBborder">優等</div>
                                                 <div class="col-2 Title bg-light-blue TBborder">甲等</div>
                                                 <div class="col-2 Title bg-light-blue TBborder">乙等</div>
@@ -265,7 +269,7 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder"><%#Eval("groupname") %></div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col-1 ContentA AlignC TBborder">分配比例</div>
+                                                <div class="col-1 ContentA AlignC TBborder nowrapTitle">分配比例</div>
                                                 <div class="col-1 ContentA AlignC TBborder">100%</div>
                                                 <div class="col-2 ContentA AlignC TBborder" id="distri_ratio_s_<%#Eval("groupid") %>"><%#Eval("ratio_s") %>%</div>
                                                 <div class="col-2 ContentA AlignC TBborder" id="distri_ratio_a_<%#Eval("groupid") %>"><%#Eval("ratio_a") %>%</div>
@@ -274,7 +278,7 @@
                                                 <div class="col-2 ContentA AlignC TBborder" id="distri_ratio_d_<%#Eval("groupid") %>"><%#Eval("ratio_d") %>%</div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-1 ContentA AlignC bg-light-gray TBborder">分配人數</div>
+                                                <div class="col-1 ContentA AlignC bg-light-gray TBborder nowrapTitle">分配人數</div>
                                                 <div class="col-1 ContentA AlignC bg-light-gray TBborder" id="distri_count_total_<%#Eval("groupid") %>"><%#Eval("count_total") %></div>
                                                 <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="distri_count_s_<%#Eval("groupid") %>"><%#Eval("count_s") %></div>
                                                 <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="distri_count_a_<%#Eval("groupid") %>"><%#Eval("count_a") %></div>
@@ -457,7 +461,7 @@
                                 </div>
                             </ItemTemplate>
                         </asp:Repeater>
-                        <div>
+                        <div style="display: none;">
                             <input id="listCount" runat="server" />
                             <aspxform:XTextBox ID="txtYear" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtHelf" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
