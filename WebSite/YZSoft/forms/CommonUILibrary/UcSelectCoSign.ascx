@@ -76,7 +76,7 @@
                                 DataValueField="EmpNo" SelectionMode="Multiple" ondblclick="addCoSign(this)"></asp:ListBox>
                         </td>
                         <td style="vertical-align: middle; width: 100%; height: 130px; text-align: center">
-                            <button type="button" class="btn btn-primary" onclick="addCoSign();">加入-></button>
+                            <button type="button" class="btn btn-primary" onclick="addCoSign();"><%=PageLangs.Get("EForm_CoSignList_Add", "加入->")%></button>
                         </td>
                         <td style="vertical-align: middle; width: 100%; text-align: center" rowspan="2" align="center"
                             valign="middle" class="tdBorder">
@@ -86,7 +86,7 @@
                     </tr>
                     <tr>
                         <td style="height: 127px; vertical-align: middle; width: 100%; text-align: center;">
-                            <button type="button" class="btn btn-danger" onclick="removeCoSign();"><-刪除</button>
+                            <button type="button" class="btn btn-danger" onclick="removeCoSign();"><%=PageLangs.Get("EForm_CoSignList_Del", "<-刪除")%></button>
                     </tr>
                 </table>
             </div>
