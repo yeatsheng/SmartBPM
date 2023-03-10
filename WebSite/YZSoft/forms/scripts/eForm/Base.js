@@ -358,7 +358,7 @@ TOPCO = {
 
                 if (cLength < 0) continue;
 
-                
+
 
                 var cValue = fValue[cName];
 
@@ -376,7 +376,20 @@ TOPCO = {
         }
         TOPCO.alert(text);
         return false;
-    }//驗證送出的資料是否符合資料庫欄位長度
+    },//驗證送出的資料是否符合資料庫欄位長度
+    IsAgent() {
+        var result = false;
+        var $runningSigns = $('#divSignHistory table.SignTraceDefault tr.Running td.SignCell');
+        for (var i = 0; i < $runningSigns.length; i++) {
+            var $runningSign = $($runningSigns[i]);
+
+            if ($runningSign.find('.Owner').length < 0) continue;
+
+            result = $runningSign.html().indexOf(YZSoft.LoginUser.DisplayName) == 0;
+            break;
+        }
+        return result;
+    }
 };
 
 try {
