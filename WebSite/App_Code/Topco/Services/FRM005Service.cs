@@ -88,59 +88,82 @@ public class FRM005Service
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var appendUserId = "";
-        var currentUser = loginUser.UserID;
+        var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
 
+        //上呈集團董事長勾選需要(Y)：加簽該公司董事長
         if (formData.FRM005.IsReportToChairman.Equals("Y"))
         {
             appendUserId = chairman;
         }
         else
         {
-            if(formData.APP_EFORM_COMMON.Cocode.Equals("A"))
+            //勾選不需要(N)：表單公司別 = A，加簽崇越董事長，其餘公司別無須加簽
+            if (formData.APP_EFORM_COMMON.Cocode.Equals("A"))
             {
                 appendUserId = masterChairman;
             }
         }
+        //撈取原本要簽核的人
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
-
-        if (!foodchainuserlist[foodchainuserlist.Count() - 1].Equals(loginUser.UserID))
+        //將撈取的人重新排序，這作法為了確保集董在最後一個簽核
+        if (foodchainuserlist.Contains(groupChairman))
         {
-            bpchainnextuser = foodchainuser;
+            foodchainuserlist.RemoveAll(x => x == groupChairman);
+            foodchainuserlist.Add(groupChairman);
         }
-        else
-        {
-            nextUsersList.Add(foodchainuser);
-        }
-
+        //策略長室流程，先帶入申請人和階層主管原本簽核人的第一位
+        bpchainnextuser = foodchainuserlist[0];
         nextUser = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, bpchainnextuser, masterChairman, groupChairman);
-        if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J17")) && nextUser.Equals(chairman))
+        nextUsersList.Add(nextUser);
+        for (var i = 0; i < foodchainuserlist.Count(); i++)
+        {           
+            //接著將原本簽核人都丟到策略長室跑一次，假設有ABC三個簽核人，就是要跑AB、再跑BC，一個是現在簽核人currentuser，另一個是下一位簽核人bpchainnextuser，C免跑，跑了也是空值(因為沒bpchainnextuser)
+            if(!i.Equals(foodchainuserlist.Count()-1))
+            {
+                currentUser = foodchainuserlist[i];
+                bpchainnextuser = foodchainuserlist[i + 1];
+                nextUser = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, bpchainnextuser, masterChairman, groupChairman);
+                nextUsersList.Add(nextUser);
+            }
+        }
+        //上面已跑完原本簽核流程和策略長室流程，準備下面的條件判斷
+        //若表單公司 = J10 or J17 且 下一位簽核人為董事長(就是簽核人有包含董事長的意思)
+        if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J17")) && nextUsersList.Contains(chairman))
         {
+            //上呈集團董事長勾選需要(Y)，下一位簽核人改為集團董事長(就是將董事長改成集董的意思)
+            //勾選不需要(N)：下一位簽核人改為空
+            //不管(Y)和(N)都要把董事長移掉，(Y)加入集董
+            nextUsersList.RemoveAll(x => x == chairman);
             if (formData.FRM005.IsReportToChairman.Equals("Y"))
             {
-                nextUser = groupChairman;
+                nextUsersList.Add(groupChairman);
             }
         }
-        if (string.IsNullOrEmpty(nextUser) && formData.FRM005.IsReportToChairman.Equals("Y"))
+        //上述流程若無下一位簽核人，表示list為空(count=0)，上呈集團董事長勾選需要(Y)
+        if (nextUsersList.Count() == 0 && formData.FRM005.IsReportToChairman.Equals("Y"))
         {
-            if (currentUser.Equals(chairman) && !chairman.Equals(masterChairman) && !chairman.Equals(groupChairman) && (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("L") || formData.APP_EFORM_COMMON.Cocode.Equals("J16") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("J19") || formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18") || formData.APP_EFORM_COMMON.Cocode.Equals("M") || formData.APP_EFORM_COMMON.Cocode.Equals("P")))
+            //若目前簽核人為董事長(表示簽核人list有包含董事長) 且 董事長 <> 崇越董事長 且 董事長 <> 集團董事長 且 表單公司別 = J07 or J10 or L or J16 or J17 or J19 or A01 or J18 or M or P
+            //加簽集團董事長
+            if (nextUsersList.Contains(chairman) && !chairman.Equals(masterChairman) && !chairman.Equals(groupChairman) && (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("L") || formData.APP_EFORM_COMMON.Cocode.Equals("J16") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("J19") || formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18") || formData.APP_EFORM_COMMON.Cocode.Equals("M") || formData.APP_EFORM_COMMON.Cocode.Equals("P")))
             {
-                nextUser = groupChairman;
+                nextUsersList.Add(groupChairman);
             }
+            //否則加簽崇越董事長
             else
             {
-                nextUser = masterChairman;
+                nextUsersList.Add(masterChairman); 
             }
-            if (currentUser.Equals(masterChairman) && !masterChairman.Equals(groupChairman))
+            //若目前簽核人為崇越董事長(表示簽核人list有包含崇越董事長) 且 崇越董事長 <> 集團董事長，則加簽集團董事長
+            if (nextUsersList.Contains(masterChairman) && !masterChairman.Equals(groupChairman))
             {
-                nextUser = groupChairman;
+                nextUsersList.Add(groupChairman);
             }
         }
-
-        if (!string.IsNullOrEmpty(nextUser))
-            nextUsersList.Add(nextUser);
-
+        //然後將簽核人list做重複過濾
+        nextUsersList = nextUsersList.Distinct().ToList();
+        //再將過濾完的簽核人list加上分號並組成字串，就是階層主管簽核人的資料
         nextUsers = string.Join(";", nextUsersList.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
