@@ -41,19 +41,22 @@
         var chairman=_procSrv.GetBPRoleUser("A", "Chairman");
         var authoritydirector=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "AuthorityDirector");
         var bpStation = GetBPstation();
-        if (LoginUser.UserID.Equals(groupChairman) && (!formData.APP_EFORM_COMMON.Cocode.Equals("A") && (!formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G00") || !formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("000D0") || !formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G50")))
+        if (Request["pid"] != null)
+        {
+            if (LoginUser.UserID.Equals(groupChairman) && (!formData.APP_EFORM_COMMON.Cocode.Equals("A") && (!formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G00") || !formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("000D0") || !formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G50")))
             && (!formData.APP_EFORM_COMMON.Cocode.Equals("J07") || !formData.APP_EFORM_COMMON.Cocode.Equals("J10") || !formData.APP_EFORM_COMMON.Cocode.Equals("J17") || !formData.APP_EFORM_COMMON.Cocode.Equals("J18")))
-        {
-            uceFormApply.HasUnderstand = true;
-            uceFormApply.HasApprove = false;
-        }
-        if (bpStation.Equals("B") || bpStation.Equals("F"))
-        {
-            uceFormApply.HasUnderstand = true;
-        }
-        if ((formData.APP_EFORM_COMMON.Cocode.Equals("H") || formData.APP_EFORM_COMMON.Cocode.Equals("H01") || formData.APP_EFORM_COMMON.Cocode.Equals("P")) && bpStation.Equals("A") && (LoginUser.UserID.Equals(chairman) || LoginUser.UserID.Equals(authoritydirector)))
-        {
-            uceFormApply.HasUnderstand = true;
+            {
+                uceFormApply.HasUnderstand = true;
+                uceFormApply.HasApprove = false;
+            }
+            if (bpStation.Equals("B") || bpStation.Equals("F"))
+            {
+                uceFormApply.HasUnderstand = true;
+            }
+            if ((formData.APP_EFORM_COMMON.Cocode.Equals("H") || formData.APP_EFORM_COMMON.Cocode.Equals("H01") || formData.APP_EFORM_COMMON.Cocode.Equals("P")) && bpStation.Equals("A") && (LoginUser.UserID.Equals(chairman) || LoginUser.UserID.Equals(authoritydirector)))
+            {
+                uceFormApply.HasUnderstand = true;
+            }
         }
 
         //在集團董事長的前一個簽核者關卡，上呈集團董事長勾選不需要時，顯示上呈按鈕
