@@ -292,7 +292,7 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder"><%#Eval("empname") %> <%#Eval("jobtitle") %></div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col-1 ContentA AlignC TBborder">實際人數</div>
+                                                <div class="col-1 ContentA AlignC TBborder nowrapTitle">實際人數</div>
                                                 <div class="col-1 ContentA AlignC TBborder" id="marked_count_total_<%#Eval("groupid") %>">0</div>
                                                 <div class="col-2 ContentA AlignC TBborder" id="marked_count_s_<%#Eval("groupid") %>">0</div>
                                                 <div class="col-2 ContentA AlignC TBborder" id="marked_count_a_<%#Eval("groupid") %>">0</div>
@@ -301,7 +301,7 @@
                                                 <div class="col-2 ContentA AlignC TBborder" id="marked_count_d_<%#Eval("groupid") %>">0</div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-1 ContentA AlignC bg-light-gray TBborder">差異人數</div>
+                                                <div class="col-1 ContentA AlignC bg-light-gray TBborder nowrapTitle">差異人數</div>
                                                 <div class="col-1 ContentA AlignC bg-light-gray TBborder" id="diff_count_total_<%#Eval("groupid") %>">0</div>
                                                 <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="diff_count_s_<%#Eval("groupid") %>">0</div>
                                                 <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="diff_count_a_<%#Eval("groupid") %>">0</div>
@@ -516,6 +516,10 @@
                             </table>
                         </div>
                     </div>
+                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                    <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
             </section>
             <footer>
