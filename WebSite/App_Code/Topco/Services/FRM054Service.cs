@@ -45,15 +45,19 @@ public class FRM054Service
     public string GetAllUsersInStationB(Form054Data formData)
     {
         var bpChainId = "";
-    
-        if(formData.FRM054.ApplicationType =="1")
+
+        if (formData.FRM054.ApplicationType == "1")
         {
             bpChainId = "supers-6";//(部門主管)
-        }
 
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
+            var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+            return nextUsers;
+        }
+        else
+        {
+            return "";
+        }
     }
 
 }
