@@ -165,26 +165,33 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
             #region 套用公司語化設定
             var bpmException = e as BPMException;
-            if (bpmException != null)
+            try
             {
-                var loginUser = new TAMService(context).LoginUser;
-                var query = new LangQueryModel
+                if (bpmException != null)
                 {
-                    ProjName = "BPM",
-                    PageName = "BPMException",
-                    Lang = loginUser.Language,
-                };
+                    var loginUser = new TAMService(context).LoginUser;
+                    var query = new LangQueryModel
+                    {
+                        ProjName = "BPM",
+                        PageName = "BPMException",
+                        Lang = loginUser.Language,
+                    };
 
-                var cache = HttpRuntime.Cache;
-                var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
-                if (cache.Get(cacheKey) == null)
-                    cache.Insert(cacheKey, _commSrv.GetLangText(loginUser.UserID, loginUser.UserPwd, query), null, DateTime.Now.AddMinutes(10), Cache.NoSlidingExpiration);
+                    var cache = HttpRuntime.Cache;
+                    var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
+                    if (cache.Get(cacheKey) == null)
+                        cache.Insert(cacheKey, _commSrv.GetLangText(loginUser.UserID, loginUser.UserPwd, query), null, DateTime.Now.AddMinutes(10), Cache.NoSlidingExpiration);
 
-                var expDic = cache.Get(cacheKey) as Dictionary<string, string>;
-                var expType = bpmException.ExceptionType.ToString();
+                    var expDic = cache.Get(cacheKey) as Dictionary<string, string>;
+                    var expType = bpmException.ExceptionType.ToString();
 
-                if (expDic != null && expDic.ContainsKey(expType)) errorMessage = expDic[expType];
-            } 
+                    if (expDic != null && expDic.ContainsKey(expType)) errorMessage = expDic[expType];
+                }
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, string.Format("抓取BPMException對應訊息出錯"));
+            }
             #endregion
 
             rv["success"] = false;
