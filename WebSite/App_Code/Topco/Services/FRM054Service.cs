@@ -45,7 +45,6 @@ public class FRM054Service
     public string GetAllUsersInStationB(Form054Data formData)
     {
         if (formData.FRM054.ApplicationType != "1") return string.Empty;
-
         var bpChainId = "supers-6";//(部門主管)
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         
