@@ -179,6 +179,12 @@ public class FRM005Service
         
         //然後將簽核人list做重複過濾
         nextUsersList = nextUsersList.Distinct().ToList();
+        //再將列表做重新排序，集董一定要在最後一個
+        if (nextUsersList.Contains(groupChairman))
+        {
+            nextUsersList.RemoveAll(x => x == groupChairman);
+            nextUsersList.Add(groupChairman);
+        }
         //再將過濾完的簽核人list加上分號並組成字串，就是階層主管簽核人的資料
         nextUsers = string.Join(";", nextUsersList.ToArray());
 
