@@ -527,7 +527,7 @@
                                             <div class="col-9 ContentB">
                                                 <aspxform:XLabel ID="lblUpdateList" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-1 mt-5">
+                                            <div class="col mt-5">
                                                 <aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
