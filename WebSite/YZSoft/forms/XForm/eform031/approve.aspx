@@ -299,7 +299,7 @@
                     </div>
                     <div id="divCStation" runat="server" visible="false">
                         <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
+                            <div id="divForward" class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_Forward", "轉單部門")%>
                             </div>
                             <div class="col-10 ContentB">
@@ -608,6 +608,9 @@
             }
 
             TOPCO.FnsReady.push(function () {
+                if ($("#hidBpStation").val() == "C") {
+                    $('#divForward').addClass('font-red');
+                }
                 if ($("#hidBpStation").val() == "D") {
                     var rows = agent.FormTablesByName['FRM031_D1'].Rows;
                     if (rows.length === 0)

@@ -161,6 +161,11 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
+        if (frm031['ForwardEmpNo'] != '' && frm031['ForwardEmpNo'] == YZSoft.LoginUser.Account && frm031["ReceiveEmpNo"] == '') {
+            msg += (validateMsg['atcReceiverValue'] + '\n');
+            if (msg != '') alert(msg);
+            return false;
+        }
     }
     if ($('#hidBpStation').val() == 'D') {
         var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
