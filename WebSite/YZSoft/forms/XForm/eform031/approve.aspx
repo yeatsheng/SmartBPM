@@ -452,7 +452,7 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
                             </div>
-                            <div class="col-4 ContentB">
+                            <div class="col-2 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="40px" Visible="false" />
                                 <aspxform:XLabel ID="lblDeliveryDate" runat="server" Visible="false"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidDeliveryDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
