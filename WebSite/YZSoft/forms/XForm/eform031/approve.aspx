@@ -415,7 +415,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-3 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_ProjectUpdate", "■  專案進度與更新歷程")%></span></div>
+                        <div class="col-12 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_ProjectUpdate", "■  專案進度與更新歷程")%></span></div>
                         <div class="row TBborder mt-4">
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_AcceptDate", "接單日期")%>
@@ -428,7 +428,7 @@
                                 <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
                             </div>
                             <div class="col-2 ContentB divD">
-                                <aspxform:XDateTimePicker ID="dtpExpfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                                <aspxform:XDateTimePicker ID="dtpExpfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="40px" Visible="false" />
                                 <aspxform:XLabel ID="lblExpfinishDate" runat="server" Visible="false"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidExpfinishDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -436,7 +436,7 @@
                                 <%=PageLangs.Get("EForm031_ExpFinishHour", "工時估算")%>
                             </div>
                             <div class="col-2 ContentB divDhide">
-                                <aspxform:XTextBox ID="txtExpfinishHour" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtExpfinishHour" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblExpfinishHour" runat="server" Visible="false"></aspxform:XLabel><span class="Title"><%=PageLangs.Get("EForm031_Hour", "小時")%></span>
                             </div>
                         </div>
@@ -445,7 +445,7 @@
                                 <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
                             </div>
                             <div class="col-2 ContentB divD">
-                                <aspxform:XDateTimePicker ID="dtpActfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                                <aspxform:XDateTimePicker ID="dtpActfinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="40px" Visible="false" />
                                 <aspxform:XLabel ID="lblActfinishDate" runat="server" Visible="false"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidActfinishDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -453,7 +453,7 @@
                                 <%=PageLangs.Get("EForm031_DeliveryDate", "交付驗收日")%>
                             </div>
                             <div class="col-4 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                                <aspxform:XDateTimePicker ID="dtpDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="40px" Visible="false" />
                                 <aspxform:XLabel ID="lblDeliveryDate" runat="server" Visible="false"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidDeliveryDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
