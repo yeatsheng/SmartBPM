@@ -90,6 +90,18 @@ function diffDistribu(group) {
     $('diff_count_c_' + group).val(diff_count_c);
     $('diff_count_d_' + group).val(diff_count_d);
 }
+function countingRemarkedInDeptInfo(deptno) {
+    let count_s = 0;
+    let count_a = 0;
+    let count_b = 0;
+    let count_c = 0;
+    let count_d = 0;
+    var deptinfos = $('div[name="deptinfo"][title="' + deptno + '"]');
+    for (let i = 0; i < deptinfos.length; i++) {
+        let deptinfo = deptinfos[i];
+        //抓該主管代表的分數 & 格子 計算grade
+    }
+}
 function GetGradeByScore(score) {
     let score_value = numeral(score).value();
     let grade = '';

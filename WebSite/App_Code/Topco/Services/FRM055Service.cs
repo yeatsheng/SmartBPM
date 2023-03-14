@@ -1,6 +1,7 @@
 ﻿using BPM.Client;
 using Newtonsoft.Json;
 using NPOI.SS.Formula.Atp;
+using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -36,7 +37,7 @@ public class FRM055Service
             var sql = "select * from frm055_r1 where empno = @empno and year = @year and helf = @helf order by groupid";
             var sqlParas = new
             {
-                year = year, 
+                year = year,
                 helf = helf,
                 empno = supervisor
             };
@@ -53,10 +54,10 @@ public class FRM055Service
             {
                 sql += "and group_id = :group_id ";
             }
-            sql += "group by cocode, deptno, deptabbv order by cocode, deptno";            
+            sql += "group by cocode, deptno, deptabbv order by cocode, deptno";
             var sqlParas = new
             {
-                year = year, 
+                year = year,
                 helf = helf,
                 suvisor = supervisor,
                 group_id = group
@@ -99,11 +100,15 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             return ee.ExecuteDataTable(sql, sqlParas);
         }
     }
-    public string GetEmployeesCountUnderSupervisor(string year, string helf, string supervisor)
+    public string GetEmployeesCountUnderSupervisor(string year, string helf, string supervisor, List<string> groups)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
-            var sql = @"select count(*) from frm055_employees where suvisor = :suvisor and year = :year and helf = :helf";
+            var sql = @"select count(*) from frm055_employees where suvisor = :suvisor and year = :year and helf = :helf ";
+            if (groups.Count > 0)
+            {
+                sql += "and group_id in ('" + string.Join("','", groups) + "') ";
+            }
             var sqlParas = new
             {
                 year = year,
