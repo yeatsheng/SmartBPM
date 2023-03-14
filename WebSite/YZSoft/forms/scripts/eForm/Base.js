@@ -9,6 +9,7 @@ TOPCO = {
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
+    FnAfterSave: undefined,//暫存後事件
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () {
@@ -522,6 +523,8 @@ agent.on({
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
+    }, afterSave: function (actioName, result) {
+        if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
     }
 });
 
