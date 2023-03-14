@@ -173,6 +173,7 @@
         hidReceiveEmpDetail.XDataBind = hidReceiveEmpDetail.GetBPMBindingString(masterTable);
         hidProgramManager.XDataBind = hidProgramManager.GetBPMBindingString(masterTable);
         hidProgramManagerDetail.XDataBind = hidProgramManagerDetail.GetBPMBindingString(masterTable);
+        txtExpfinishHour.XDataBind = txtExpfinishHour.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         hidExpfinishDateD.XDataBind = hidExpfinishDateD.GetBPMBindingString(d1Table);
@@ -201,6 +202,7 @@
         hidForwardBpRoleName.HiddenExpress = string.Format("javascript('ForwardBpRoleValueChange',{0})", ddlForwardBpRole.XDataBind);
         lblReceiveEmpDetail.HiddenExpress = string.Format("javascript('GetEmpName',{0})", hidReceiveEmpDetail.XDataBind);
         lblProgramManagerDetail.HiddenExpress = string.Format("javascript('GetEmpName',{0})", hidProgramManagerDetail.XDataBind);
+        txtExpfinishHour.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtExpfinishHour.XDataBind);
 
 
         foreach (ListItem listItem in ddlForwardBpRole.Items)
@@ -665,6 +667,7 @@
                 dtpCheckDateValue: '<%= PageLangs.Get("eform031_validate_dtpCheckDate","驗收日期為必填！") %>',
                 atcReceiverValue: '<%= PageLangs.Get("eform031_validate_atcReceiver","接案人為必填！") %>',
                 atcProgramManagerValue: '<%= PageLangs.Get("eform031_validate_atcProgramManager","程式管理人為必填！") %>',
+                IsNaNValue: '<%= PageLangs.Get("eform031_validate_IsNaNError","工時需為數字！") %>',
             };
         </script>
     </form>
