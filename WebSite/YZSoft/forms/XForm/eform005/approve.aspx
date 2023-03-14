@@ -111,11 +111,10 @@
                     <div class="mt-4">
                         <div id="divApproveType" class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="false" />
+                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true" />
                             </div>
                         </div>
                         <div class="row TBborder">
