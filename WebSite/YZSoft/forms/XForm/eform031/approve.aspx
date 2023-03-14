@@ -436,7 +436,7 @@
                                 <%=PageLangs.Get("EForm031_ExpFinishHour", "工時估算")%>
                             </div>
                             <div class="col-2 ContentB divDhide">
-                                <aspxform:XTextBox ID="txtExpfinishHour" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtExpfinishHour" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblExpfinishHour" runat="server" Visible="false"></aspxform:XLabel><span class="Title"><%=PageLangs.Get("EForm031_Hour", "小時")%></span>
                             </div>
                         </div>
