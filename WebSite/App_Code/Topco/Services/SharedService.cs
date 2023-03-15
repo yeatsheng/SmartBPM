@@ -291,9 +291,9 @@ public class SharedService
     {
         var sql = @"
             with t as (
-	            select s.StepID,s.ExtRecipient,s.NodeName,s.RisedConsignID,s.BelongConsignID,u.DisplayName,s.FinishAt
+	            select s.StepID,s.NodeName,s.RisedConsignID,s.BelongConsignID,u.DisplayName,s.FinishAt
 	            from BPMDB.dbo.BPMInstProcSteps s
-	            inner join BPMDB.dbo.BPMSysUsers u on u.Account = s.ExtRecipient
+	            inner join BPMDB.dbo.BPMSysUsers u on u.Account = ISNULL(s.HandlerAccount,s.ExtRecipient)
 	            where s.taskid = @taskid and HumanStep = 1
             )
             select t.NodeName,t.DisplayName,t1.DisplayName as 'ConSignBy',CONVERT(varchar(16),t.FinishAt,120) as 'FinishAt',case when t.RisedConsignID is null then 0 else 1 end as 'IsRisedConsign'

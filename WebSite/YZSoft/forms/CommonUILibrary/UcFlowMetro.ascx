@@ -150,7 +150,7 @@
                             $runnginTR.find('td.SignCell').append('<div>' + extraDesc + ' By ' + matchData.ConSignBy + '</div>');
                         }
 
-                        if (matchData.IsRisedConsign === true) {
+                        if (matchData.IsRisedConsign === true && matchData.FinishAt !== null) {
                             var $actionCell = $runnginTR.find('td.ActionCell');
                             $actionCell.append('<div>(' + extraDesc + ')</div>');
                         }
