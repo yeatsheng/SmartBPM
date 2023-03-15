@@ -471,6 +471,7 @@
                         <div id="divAddD1Row" class="row TBborder" runat="server" visible="false">
                             <div class="col-12 mt-2 mb-2">
                                 <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_Save", "存檔")%></button>
+                                <button type="button" onclick="PostSave(this,false)">點我會儲存</button>
                             </div>
                         </div>
                         <table class="table table-bordered" id="tableD1" runat="server" dynamicarea="2,0">
@@ -659,6 +660,10 @@
                     }
                 }
             }
+
+            TOPCO.FnAfterSave.push(function (actioName, result) {
+                //TODO 寄信這邊處理
+            });
 
             validateMsg = {
                 hasReceiver: '<%= PageLangs.Get("EForm031_Msg_HasReceiver","已選取此接案人！") %>',
