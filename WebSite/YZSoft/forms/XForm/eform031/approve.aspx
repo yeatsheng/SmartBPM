@@ -631,11 +631,13 @@
                         $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
                         $("span[id=spanFRM031_D1_UpdateList]").eq(0).addClass('text-primary');
                     }
+
+                    var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
+                    for (var i = 0; i < grid.Blocks.length; i++) {
+                        $("div[id=lblUpdateList]").eq(i).find('span').addClass('d-none');
+                    }
                 }
-                var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
-                for (var i = 0; i < grid.Blocks.length; i++) {
-                    $("div[id=lblUpdateList]").eq(i).find('span').addClass('d-none');
-                }
+                
                 if ($("#hidBpStation").val() == "E" || $("#hidBpStation").val() == "F" || $("#hidBpStation").val() == "G" || $("#hidBpStation").val() == "FINISH" || $("#hidBpStation").val() == "") {
                     $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
@@ -650,6 +652,11 @@
                     $('.divD').addClass('col-4');
                     $('.divDhide').addClass('d-none');
                     /*$('#lblExpfinishHour span').text($("div[id=lblExpfinishHourD]").eq(0).find('span').text());*/
+
+                    var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
+                    for (var i = 0; i < grid.Blocks.length; i++) {
+                        $("div[id=lblUpdateList]").eq(i).find('span').addClass('d-none');
+                    }
                 }
             });
 
