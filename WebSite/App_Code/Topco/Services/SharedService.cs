@@ -290,11 +290,15 @@ public class SharedService
     public IEnumerable<SignHistoryModel> GetSignHistory(int taskid)
     {
         var sql = @"
-            with t as (
+            with a as (
 	            select s.StepID,s.NodeName,s.RisedConsignID,s.BelongConsignID,u.DisplayName,s.FinishAt
+	            ,ROW_NUMBER() OVER(PARTITION BY u.DisplayName,s.RisedConsignID,s.NodeName ORDER BY s.StepID) AS RowNumber
 	            from BPMDB.dbo.BPMInstProcSteps s
 	            inner join BPMDB.dbo.BPMSysUsers u on u.Account = ISNULL(s.HandlerAccount,s.ExtRecipient)
 	            where s.taskid = @taskid and HumanStep = 1
+            ), t as (
+	            select a.StepID,a.NodeName,a.DisplayName,a.FinishAt,case when RowNumber = 1 then a.RisedConsignID else null end as 'RisedConsignID',a.BelongConsignID
+	            from a
             )
             select t.NodeName,t.DisplayName,t1.DisplayName as 'ConSignBy',CONVERT(varchar(16),t.FinishAt,120) as 'FinishAt',case when t.RisedConsignID is null then 0 else 1 end as 'IsRisedConsign'
             from t
