@@ -180,7 +180,7 @@
         lblExpfinishHourD.XDataBind = lblExpfinishHourD.GetBPMBindingString(d1Table);
         hidActfinishDateD.XDataBind = hidActfinishDateD.GetBPMBindingString(d1Table);
         hidDeliveryDateD.XDataBind = hidDeliveryDateD.GetBPMBindingString(d1Table);
-        lblUpdateList.XDataBind = lblUpdateList.GetBPMBindingString(d1Table);
+        uctUpdateList.XDataBind = uctUpdateList.GetBPMBindingString(d1Table);
         hidXUser.XDataBind = hidXUser.GetBPMBindingString(d1Table);
         hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(d1Table);
         hidXDateTime.XDataBind = hidXDateTime.GetBPMBindingString(d1Table);
@@ -520,19 +520,27 @@
                                                 <aspxform:XTextBox ID="hidDeliveryDateD" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
-                                        <div class="row TBborder">
+                                        <div class="row TBborder" style="border-bottom:0px;">
                                             <div class="col-2 Title bg-gray">
                                                 <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
                                             </div>
-                                            <div class="col-9 ContentB">
-                                                <aspxform:XLabel ID="lblUpdateList" runat="server"></aspxform:XLabel>
+                                            <div class="col-10 ContentB">
+                                               <uc3:ucHtmlText ID="uctUpdateList" runat="server" />
+                                            </div>                                           
+                                        </div>
+                                        <div class="row TBborder" style="border-top:0px;">
+                                            <div class="col-2 Title bg-gray">
                                             </div>
-                                            <div class="col mt-5">
-                                                <aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
-                                                <aspxform:XTextBox ID="hidXDateTime" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <aspxform:XTextBox ID="hidDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <div class="col-10">
+                                                <div class="row justify-content-end">
+                                                    <div class="col-4">
+                                                        <aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
+                                                        <aspxform:XTextBox ID="hidXDateTime" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="row TBborder">
@@ -622,7 +630,7 @@
                         $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
                         $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
                         $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
-                        $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
+                        $("span[id=spanFRM031_D1_UpdateList]").eq(0).addClass('text-primary');
                     }
                 }
                 if ($("#hidBpStation").val() == "E" || $("#hidBpStation").val() == "F" || $("#hidBpStation").val() == "G" || $("#hidBpStation").val() == "FINISH" || $("#hidBpStation").val() == "") {
@@ -630,7 +638,7 @@
                     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
-                    $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
+                    $("span[id=spanFRM031_D1_UpdateList]").eq(0).addClass('text-primary');
                     var now = new Date(); //當前日期
                     var today = formatInputDate(now);
                     $('#dtpCheckDate input').val(today);
