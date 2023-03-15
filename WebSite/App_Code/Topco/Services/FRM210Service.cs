@@ -160,7 +160,7 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
                 dr["LeftRevThisEsti"] = dr["LeftRevLastesti"];
                 dr["LeftGrossThisEsti"] = dr["LeftGrossLastesti"];
                 dr["LeftRevRate"] = Convert.ToDouble(dr["LeftRevBG"]) > 0 && Convert.ToDouble(dr["LeftRevLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && Convert.ToDouble(dr["LeftGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftGrossLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
+                dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && Convert.ToDouble(dr["LeftGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftGrossLastesti"]) / Convert.ToDouble(dr["LeftGrossBG"]) * 100).ToString("F0") + "%" : "-";
             }
 
             idx = 0;
