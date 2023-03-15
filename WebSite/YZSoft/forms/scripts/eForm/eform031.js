@@ -1,4 +1,4 @@
-﻿function applyDoTransaction(data) {
+﻿function applyDoTransaction(data, action) {
     var bpStation = $("#hidBpStation").val();
     TOPCO.tempData = data;
 
@@ -7,7 +7,7 @@
         return cos.CosignUser;
     })
 
-    if (!validation(data)) return false;
+    if (!validation(data, action)) return false;
 
     if (bpStation == "C") {
         setCValue(data);
@@ -89,7 +89,7 @@
 
     return doTransactionresult;
 }
-function validation(data) {
+function validation(data,action) {
     var msg = '';
     var frm031 = data['FormData']['FRM031'];
     frm031['DisposeList'] = $("#txtDisposeList textarea").val();
@@ -167,7 +167,7 @@ function validation(data) {
             return false;
         }
     }
-    if ($('#hidBpStation').val() == 'D') {
+    if ($('#hidBpStation').val() == 'D' && action != '存檔') {
         var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
         var length = agent.findGridFromTableName('', 'FRM031_D1').getBlockCountDom();//獲取當前明細表總行數
         if (length < 1) {
@@ -344,11 +344,12 @@ function addD1Row() {
         $("div[id=lblDeliveryDateD]").eq(0).find('span').text($('#dtpDeliveryDate input').val());
         $("div[id=hidDeliveryDateD]").eq(0).find('input').val($('#dtpDeliveryDate input').val());
     }
-    $("span[id=spanFRM031_D1_UpdateList]").eq(0).text($('#txtUpdateList textarea').val());
+    $("div[id=lblUpdateList]").eq(0).find('span').text($('#txtUpdateList textarea').val());
     $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
+    $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
     $("span[id=spanFRM031_D1_UpdateList]").eq(0).addClass('text-primary');
     $("div[id=lblXDateTime]").eq(0).find('span').text(today);
     $("div[id=hidXDateTime]").eq(0).find('input').val(today);
@@ -358,6 +359,7 @@ function addD1Row() {
         $("div[id=lblExpfinishHourD]").eq(i).find('span').removeClass('text-primary');
         $("div[id=lblActfinishDateD]").eq(i).find('span').removeClass('text-primary');
         $("div[id=lblDeliveryDateD]").eq(i).find('span').removeClass('text-primary');
+        $("div[id=lblUpdateList]").eq(i).find('span').removeClass('text-primary');
         $("span[id=spanFRM031_D1_UpdateList]").eq(i).removeClass('text-primary');
     }
     $('#dtpExpfinishDate input').val('');
@@ -365,6 +367,8 @@ function addD1Row() {
     $('#dtpActfinishDate input').val('');
     $('#dtpDeliveryDate input').val('');
     $('#txtUpdateList textarea').val('');
+
+    PostSave(this, false);
 }
 
 //格式化日期字串為yyyy/MM/dd

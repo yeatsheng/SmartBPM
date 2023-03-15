@@ -181,6 +181,7 @@
         hidActfinishDateD.XDataBind = hidActfinishDateD.GetBPMBindingString(d1Table);
         hidDeliveryDateD.XDataBind = hidDeliveryDateD.GetBPMBindingString(d1Table);
         uctUpdateList.XDataBind = uctUpdateList.GetBPMBindingString(d1Table);
+        lblUpdateList.XDataBind = lblUpdateList.GetBPMBindingString(d1Table);
         hidXUser.XDataBind = hidXUser.GetBPMBindingString(d1Table);
         hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(d1Table);
         hidXDateTime.XDataBind = hidXDateTime.GetBPMBindingString(d1Table);
@@ -471,7 +472,7 @@
                         <div id="divAddD1Row" class="row TBborder" runat="server" visible="false">
                             <div class="col-12 mt-2 mb-2">
                                 <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_Save", "存檔")%></button>
-                                <button type="button" onclick="PostSave(this,false)">點我會儲存</button>
+                                <%--<button type="button" onclick="PostSave(this,false)">點我會儲存</button>--%>
                             </div>
                         </div>
                         <table class="table table-bordered" id="tableD1" runat="server" dynamicarea="2,0">
@@ -526,22 +527,19 @@
                                                 <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
                                             </div>
                                             <div class="col-10 ContentB">
-                                               <uc3:ucHtmlText ID="uctUpdateList" runat="server" />
-                                            </div>                                           
+                                                <uc3:ucHtmlText ID="uctUpdateList" runat="server" />
+                                                <aspxform:XLabel ID="lblUpdateList" runat="server"></aspxform:XLabel>
+                                            </div>
                                         </div>
                                         <div class="row TBborder" style="border-top:0px;">
                                             <div class="col-2 Title bg-gray">
                                             </div>
-                                            <div class="col-10">
-                                                <div class="row justify-content-end">
-                                                    <div class="col-4">
-                                                        <aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
-                                                        <aspxform:XTextBox ID="hidXDateTime" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <aspxform:XTextBox ID="hidDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                    </div>
-                                                </div>
+                                            <div class="col-10" style="text-align-last:right;">
+                                                <aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
+                                                <aspxform:XTextBox ID="hidXDateTime" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <div class="row TBborder">
@@ -611,7 +609,7 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
-                return applyDoTransaction(data);
+                return applyDoTransaction(data,'存檔');
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
@@ -634,6 +632,10 @@
                         $("span[id=spanFRM031_D1_UpdateList]").eq(0).addClass('text-primary');
                     }
                 }
+                var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
+                for (var i = 0; i < grid.Blocks.length; i++) {
+                    $("div[id=lblUpdateList]").eq(i).find('span').addClass('d-none');
+                }
                 if ($("#hidBpStation").val() == "E" || $("#hidBpStation").val() == "F" || $("#hidBpStation").val() == "G" || $("#hidBpStation").val() == "FINISH" || $("#hidBpStation").val() == "") {
                     $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
@@ -651,19 +653,25 @@
                 }
             });
 
-            TOPCO.FnAfterPost = function (info) {
-                if (info.success == true) {
-                    var bpStation = $("#hidBpStation").val();
+            //TOPCO.FnAfterPost = function (info) {
+            //    if (info.success == true) {
+            //        var bpStation = $("#hidBpStation").val();
 
+            //        if (bpStation === "D") {
+            //            SendMail();
+            //        }
+            //    }
+            //}
+
+            TOPCO.FnAfterSave = function (actioName, result) {
+                //TODO 寄信這邊處理
+                if (result.success == true) {
+                    var bpStation = $("#hidBpStation").val();
                     if (bpStation === "D") {
                         SendMail();
                     }
                 }
-            }
-
-            TOPCO.FnAfterSave.push(function (actioName, result) {
-                //TODO 寄信這邊處理
-            });
+            };
 
             validateMsg = {
                 hasReceiver: '<%= PageLangs.Get("EForm031_Msg_HasReceiver","已選取此接案人！") %>',
