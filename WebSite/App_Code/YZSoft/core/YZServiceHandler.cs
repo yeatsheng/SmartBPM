@@ -18,6 +18,7 @@ using Topco.Utility.Service.Authentication;
 using System.Web.SessionState;
 using Topco.DAL.Services.Encrypt;
 using Topco.DAL;
+using System.Web.Caching;
 
 /// <summary>
 ///YZServiceHandler 的摘要說明
@@ -160,8 +161,41 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         catch (Exception e)
         {
             JObject rv = new JObject();
+            var errorMessage = YZSetting.Debug ? String.Format("{0}.{1}\n{2}", this.GetType().FullName, context.Request.Params["method"], e.Message) : e.Message;
+
+            #region 套用公司語化設定
+            var bpmException = e as BPMException;
+            try
+            {
+                if (bpmException != null)
+                {
+                    var loginUser = new TAMService(context).LoginUser;
+                    var query = new LangQueryModel
+                    {
+                        ProjName = "BPM",
+                        PageName = "BPMException",
+                        Lang = loginUser.Language,
+                    };
+
+                    var cache = HttpRuntime.Cache;
+                    var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
+                    if (cache.Get(cacheKey) == null)
+                        cache.Insert(cacheKey, _commSrv.GetLangText(loginUser.UserID, loginUser.UserPwd, query), null, DateTime.Now.AddMinutes(10), Cache.NoSlidingExpiration);
+
+                    var expDic = cache.Get(cacheKey) as Dictionary<string, string>;
+                    var expType = bpmException.ExceptionType.ToString();
+
+                    if (expDic != null && expDic.ContainsKey(expType)) errorMessage = expDic[expType];
+                }
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, string.Format("抓取BPMException對應訊息出錯"));
+            }
+            #endregion
+
             rv["success"] = false;
-            rv["errorMessage"] = HttpUtility.HtmlEncode(YZSetting.Debug ? String.Format("{0}.{1}\n{2}", this.GetType().FullName, context.Request.Params["method"], e.Message) : e.Message);
+            rv["errorMessage"] = HttpUtility.HtmlEncode(errorMessage);
             context.Response.Write(rv.ToString(Formatting.Indented, request.Converters));
         }
     }

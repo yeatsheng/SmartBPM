@@ -96,8 +96,8 @@ function validation(data) {
         month: date1.getMonth() + 1,
         date: date1.getDate(),
     };
-
-
+    
+ 
     if (date1.getFullYear() < today.getFullYear()) {
         alert("您必須選擇今天或以後的日期");
         return false;
