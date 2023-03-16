@@ -148,7 +148,7 @@ public class FRM005Service
                     //加簽集團董事長
                     if (nextUsersList.Contains(chairman) && !chairman.Equals(masterChairman) && !chairman.Equals(groupChairman))
                     {
-                        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("L") || formData.APP_EFORM_COMMON.Cocode.Equals("J16") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("J19") || formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18") || formData.APP_EFORM_COMMON.Cocode.Equals("M") || formData.APP_EFORM_COMMON.Cocode.Equals("P"))
+                        if(new List<string> { "J07", "J10","L","J16", "J17","J19","A01","J18","M","P" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))                        
                             nextUsersList.Add(groupChairman);
                         //否則加簽崇越董事長
                         else
