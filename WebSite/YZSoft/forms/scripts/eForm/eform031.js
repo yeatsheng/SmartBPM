@@ -344,7 +344,11 @@ function addD1Row() {
         $("div[id=lblDeliveryDateD]").eq(0).find('span').text($('#dtpDeliveryDate input').val());
         $("div[id=hidDeliveryDateD]").eq(0).find('input').val($('#dtpDeliveryDate input').val());
     }
-    $("div[id=lblUpdateList]").eq(0).find('span').text($('#txtUpdateList textarea').val());
+    
+    var $uctUpdateList_hidData = $("div[id=uctUpdateList_hidData]").eq(0).find('textarea');
+    $uctUpdateList_hidData.val($('#txtUpdateList textarea').val());
+    XFormOnChange(document.getElementById('uctUpdateList_hidData'));
+
     $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');

@@ -377,7 +377,18 @@ TOPCO = {
         }
         TOPCO.alert(text);
         return false;
-    }//驗證送出的資料是否符合資料庫欄位長度
+    },//驗證送出的資料是否符合資料庫欄位長度
+    toHtmlText(text) {
+
+        if (text === null || text === undefined) return '';
+
+        text = text.replaceAll(' ', '&nbsp;');
+        text = text.replaceAll('\r\n', '<br/>');
+        text = text.replaceAll('\n', '<br/>');
+        text = text.replaceAll('\n\r', '<br/>');
+        text = text.replaceAll('\r', '<br/>');
+        return text;
+    }//轉換字串格式為html
 };
 
 try {
