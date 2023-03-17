@@ -181,7 +181,6 @@
         hidActfinishDateD.XDataBind = hidActfinishDateD.GetBPMBindingString(d1Table);
         hidDeliveryDateD.XDataBind = hidDeliveryDateD.GetBPMBindingString(d1Table);
         uctUpdateList.XDataBind = uctUpdateList.GetBPMBindingString(d1Table);
-        lblUpdateList.XDataBind = lblUpdateList.GetBPMBindingString(d1Table);
         hidXUser.XDataBind = hidXUser.GetBPMBindingString(d1Table);
         hidXUserName.XDataBind = hidXUserName.GetBPMBindingString(d1Table);
         hidXDateTime.XDataBind = hidXDateTime.GetBPMBindingString(d1Table);
@@ -528,7 +527,6 @@
                                             </div>
                                             <div class="col-10 ContentB">
                                                 <uc3:ucHtmlText ID="uctUpdateList" runat="server" />
-                                                <aspxform:XLabel ID="lblUpdateList" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <div class="row TBborder" style="border-top:0px;">
@@ -629,12 +627,7 @@
                         $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
                         $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
                         $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
-                        $("span[id=spanFRM031_D1_UpdateList]").eq(0).addClass('text-primary');
-                    }
-
-                    var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
-                    for (var i = 0; i < grid.Blocks.length; i++) {
-                        $("div[id=lblUpdateList]").eq(i).find('span').addClass('d-none');
+                        $("div[id=uctUpdateList_lblData]").eq(0).addClass('text-primary');
                     }
                 }
                 
@@ -643,7 +636,7 @@
                     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
-                    $("span[id=spanFRM031_D1_UpdateList]").eq(0).addClass('text-primary');
+                    $("div[id=uctUpdateList_lblData]").eq(0).addClass('text-primary');
                     var now = new Date(); //當前日期
                     var today = formatInputDate(now);
                     $('#dtpCheckDate input').val(today);
@@ -652,11 +645,6 @@
                     $('.divD').addClass('col-4');
                     $('.divDhide').addClass('d-none');
                     /*$('#lblExpfinishHour span').text($("div[id=lblExpfinishHourD]").eq(0).find('span').text());*/
-
-                    var grid = agent.findGridFromTableName('', 'FRM031_D1');//取得BPM明細物件
-                    for (var i = 0; i < grid.Blocks.length; i++) {
-                        $("div[id=lblUpdateList]").eq(i).find('span').addClass('d-none');
-                    }
                 }
             });
 

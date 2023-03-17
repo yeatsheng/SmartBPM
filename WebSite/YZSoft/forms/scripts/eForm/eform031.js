@@ -354,7 +354,7 @@ function addD1Row() {
     $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
     $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
-    $("span[id=spanFRM031_D1_UpdateList]").eq(0).addClass('text-primary');
+    $("div[id=uctUpdateList_lblData]").eq(0).addClass('text-primary');
     $("div[id=lblXDateTime]").eq(0).find('span').text(today);
     $("div[id=hidXDateTime]").eq(0).find('input').val(today);
     $("div[id=hidDocSeq]").eq(0).find('input').val($('#hidDataTid').val() + '_' + length);
@@ -364,7 +364,7 @@ function addD1Row() {
         $("div[id=lblActfinishDateD]").eq(i).find('span').removeClass('text-primary');
         $("div[id=lblDeliveryDateD]").eq(i).find('span').removeClass('text-primary');
         $("div[id=lblUpdateList]").eq(i).find('span').removeClass('text-primary');
-        $("span[id=spanFRM031_D1_UpdateList]").eq(i).removeClass('text-primary');
+        $("div[id=uctUpdateList_lblData]").eq(i).removeClass('text-primary');
     }
     $('#dtpExpfinishDate input').val('');
     $('#txtExpfinishHour input').val('');
