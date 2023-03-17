@@ -32,6 +32,20 @@ function switchTab(group_id) {
 $(document).on('click', 'img[name="remarkIcon"]', function () {
     $('#leader_remark_' + this.id.replace('icon_', '')).toggleClass('hidden');
 });
+$(document).on('change', 'input[title="inputScore"]', function () {
+    fillD1Table();
+    //計算部門評等人數
+    var depts = $('div[name="emplist"]');
+    for (var i = 0; i < depts.length; i++) {
+        countingRemarkedInDeptInfo(depts[i].id.replace('emplist_', ''));
+    }
+    //計算分配表上差異人數
+    var groups = $('div[name="deptlist"]');
+    for (var i = 0; i < groups.length; i++) {
+        diffDistribu(groups[i].id.replace('deptlist_', ''));
+    }
+});
+
 function fillD1Table() {
     let employees = document.getElementsByName("empscore");
     for (let i = 0; i < employees.length; i++) {
@@ -39,16 +53,20 @@ function fillD1Table() {
         let deptname = employees[i].querySelectorAll('div[name="deptinfo"]')[0].innerHTML;
         let empno = employees[i].querySelectorAll('div[name="empinfo"]')[0].title;
         let empname = employees[i].querySelectorAll('div[name="empinfo"]')[0].innerHTML;
+        let score = employees[i].querySelectorAll('input[title="inputScore"]')[0].value;
+        let remark = employees[i].querySelectorAll('input[title="inputRemark"]')[0].value;
 
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[1].setValue(deptno);
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[2].setValue(deptname);
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[3].setValue(empno);
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[4].setValue(empname);
 
-        agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[5].setValue('');//評分
-        agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[6].setValue('');//評等
-        agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[7].setValue('');//調整說明
+        agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[5].setValue(score);//評分
+        agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[6].setValue(GetGradeByScore(score));//評等
+        agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[7].setValue(remark);//調整說明
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[8].setValue('');//主管層級
+
+        countingRemarkedInDeptInfo(deptno);
     }
 }
 function diffDistribu(group) {
@@ -61,34 +79,45 @@ function diffDistribu(group) {
     let count_d = numeral($('#distri_count_d_' + group).html());
 
     //計算網頁上受評員工的評等人數(實際人數)
-    let marked_count_total = numeral(0);
-    let marked_count_s = numeral(0);
-    let marked_count_a = numeral(0);
-    let marked_count_b = numeral(0);
-    let marked_count_c = numeral(0);
-    let marked_count_d = numeral(0);
+    let marked_count_total = 0;
+    let marked_count_s = 0;
+    let marked_count_a = 0;
+    let marked_count_b = 0;
+    let marked_count_c = 0;
+    let marked_count_d = 0;
+    let depts = $('#deptlist_' + group + ' div[name="emplist"]');
+    for (var i = 0; i < depts.length; i++) {
+        let deptno = depts[i].id.replace('emplist_', '');
+        marked_count_s += numeral($('#deptcount_s_' + deptno).html())._value;
+        marked_count_a += numeral($('#deptcount_a_' + deptno).html())._value;
+        marked_count_b += numeral($('#deptcount_b_' + deptno).html())._value;
+        marked_count_c += numeral($('#deptcount_c_' + deptno).html())._value;
+        marked_count_d += numeral($('#deptcount_d_' + deptno).html())._value;
+        marked_count_total += numeral($('#deptcount_total_' + deptno).html())._value;
+    }
+
     //計算完後寫入表格
-    $('marked_count_total_' + group).val(marked_count_total);
-    $('marked_count_s_' + group).val(marked_count_s);
-    $('marked_count_a_' + group).val(marked_count_a);
-    $('marked_count_b_' + group).val(marked_count_b);
-    $('marked_count_c_' + group).val(marked_count_c);
-    $('marked_count_d_' + group).val(marked_count_d);
+    $('#marked_count_total_' + group).html(marked_count_total);
+    $('#marked_count_s_' + group).html(marked_count_s);
+    $('#marked_count_a_' + group).html(marked_count_a);
+    $('#marked_count_b_' + group).html(marked_count_b);
+    $('#marked_count_c_' + group).html(marked_count_c);
+    $('#marked_count_d_' + group).html(marked_count_d);
 
     //計算分配人數與實際人數差值
-    let diff_count_total = count_total.difference(marked_count_total);
-    let diff_count_s = count_s.difference(marked_count_s);
-    let diff_count_a = count_a.difference(marked_count_a);
-    let diff_count_b = count_b.difference(marked_count_b);
-    let diff_count_c = count_c.difference(marked_count_c);
-    let diff_count_d = count_d.difference(marked_count_d);
+    let diff_count_total = count_total._value - marked_count_total;
+    let diff_count_s = count_s._value - marked_count_s;
+    let diff_count_a = count_a._value - marked_count_a;
+    let diff_count_b = count_b._value - marked_count_b;
+    let diff_count_c = count_c._value - marked_count_c;
+    let diff_count_d = count_d._value - marked_count_d;
     //計算完後寫入表格
-    $('diff_count_total_' + group).val(diff_count_s);
-    $('diff_count_s_' + group).val(diff_count_s);
-    $('diff_count_a_' + group).val(diff_count_a);
-    $('diff_count_b_' + group).val(diff_count_b);
-    $('diff_count_c_' + group).val(diff_count_c);
-    $('diff_count_d_' + group).val(diff_count_d);
+    $('#diff_count_total_' + group).html(diff_count_total);
+    $('#diff_count_s_' + group).html(diff_count_s);
+    $('#diff_count_a_' + group).html(diff_count_a);
+    $('#diff_count_b_' + group).html(diff_count_b);
+    $('#diff_count_c_' + group).html(diff_count_c);
+    $('#diff_count_d_' + group).html(diff_count_d);
 }
 function countingRemarkedInDeptInfo(deptno) {
     let count_s = 0;
@@ -96,13 +125,46 @@ function countingRemarkedInDeptInfo(deptno) {
     let count_b = 0;
     let count_c = 0;
     let count_d = 0;
-    var deptinfos = $('div[name="deptinfo"][title="' + deptno + '"]');
-    for (let i = 0; i < deptinfos.length; i++) {
-        let deptinfo = deptinfos[i];
-        //抓該主管代表的分數 & 格子 計算grade
+    let count_total = 0;
+    let empscores = $('#emplist_' + deptno + ' div[name="empscore"]');
+    for (var i = 0; i < empscores.length; i++) {
+        let empno = empscores[i].id.replace('score_', '');
+        let score = empscores[i].querySelectorAll("input")[0].value;
+        let grade = GetGradeByScore(score);
+        if (grade == '優') {
+            count_s++;
+            count_total++;
+        }
+        else if (grade.indexOf('甲') > -1) {
+            count_a++;
+            count_total++
+        }
+        else if (grade.indexOf('乙') > -1) {
+            count_b++;
+            count_total++
+        }
+        else if (grade.indexOf('丙') > -1) {
+            count_c++;
+            count_total++;
+        }
+        else if (grade.indexOf('丁') > -1) {
+            count_d++;
+            count_total++;
+        }
+        $('#grade_' + empno).html(grade);
     }
+    $('#deptcount_s_' + deptno).html(count_s);
+    $('#deptcount_a_' + deptno).html(count_a);
+    $('#deptcount_b_' + deptno).html(count_b);
+    $('#deptcount_c_' + deptno).html(count_c);
+    $('#deptcount_d_' + deptno).html(count_d);
+    $('#deptcount_total_' + deptno).html(count_total);
+
+    //抓該主管代表的分數 & 格子 計算grade
+
 }
 function GetGradeByScore(score) {
+    if (score == '' || score == undefined) return '';
     let score_value = numeral(score).value();
     let grade = '';
     if (score_value >= 95) {

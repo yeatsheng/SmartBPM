@@ -70,7 +70,7 @@ public class FRM055Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
-            var sql = @"select a.cocode, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo2 as v_memo from frm055_employees a inner join dmb005 b on a.cocode = b.cocode and a.empno = b.empno and a.year = b.year and a.helf = b.helf 
+            var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo2 as v_memo from frm055_employees a inner join dmb005 b on a.cocode = b.cocode and a.empno = b.empno and a.year = b.year and a.helf = b.helf 
 where a.year = :year and a.helf = :helf and a.deptno = :deptno and a.suvisor = :suvisor order by a.empno";
             var sqlParas = new
             {
@@ -114,6 +114,59 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
                 year = year,
                 helf = helf,
                 suvisor = supervisor
+            };
+
+            return Convert.ToString(ee.ExecuteScalar(sql, sqlParas));
+        }
+    }
+    public DataTable GetApproveSettingByEmpNo(string year, string helf, string supervisor, string group)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = @"select * from frm055_r2 where year = @year and helf = @helf and empno = @empno and groupid = @groupid order by rank ";
+            var sqlParas = new
+            {
+                year = year,
+                helf = helf,
+                empno = supervisor,
+                groupid = group
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParas);
+        }
+    }
+    public DataTable GetScoredByEmpNo(string year, string helf, string empno, string target)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sqls = new List<string>();
+            var target_value = Convert.ToInt16(target);
+            for (int i = 1; i <= target_value; i++)
+            {
+                sqls.Add(@"select " + i + " as rank, 'jobtitle' as jobtitle, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+            }
+            var sql = string.Join("union all ", sqls);
+            var sqlParas = new
+            {
+                year = year,
+                helf = helf,
+                empno = empno
+            };
+
+
+            return ee.ExecuteDataTable(sql, sqlParas);
+        }
+    }
+    public string GetSupervisorRank(string year, string helf, string supervisor)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sql = @"select user_role from frm055_supervisors where year = :year and helf = :helf and supervisor = :supervisor";
+            var sqlParas = new
+            {
+                year = year,
+                helf = helf,
+                supervisor = supervisor
             };
 
             return Convert.ToString(ee.ExecuteScalar(sql, sqlParas));

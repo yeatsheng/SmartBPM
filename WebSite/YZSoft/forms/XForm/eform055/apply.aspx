@@ -16,6 +16,7 @@
 <script runat="server">
     private string year = "2022";
     private string helf = "B";
+    private string supervisorRank = "1";
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM055";
@@ -48,6 +49,8 @@
     protected void PageInit(FRM055Service srv)
     {
         var formData = GetFormData<Form055Data>();
+
+        supervisorRank = srv.GetSupervisorRank(year, helf, formData.FRM055.LeaderNo);
 
         System.Data.DataTable dt = srv.GetGroupUnderSupervisor(year, helf, formData.FRM055.LeaderNo);
         var groups = new List<string>();
@@ -89,6 +92,14 @@
                 rptDept.DataSource = dt;
                 rptDept.DataBind();
             }
+
+            Repeater rptLeaderJobTitle = e.Item.FindControl("rptLeaderJobTitle") as Repeater;
+            dt = srv.GetApproveSettingByEmpNo(year, helf, formData.FRM055.LeaderNo, group.ToString());
+            if (dt.Rows.Count > 0)
+            {
+                rptLeaderJobTitle.DataSource = dt;
+                rptLeaderJobTitle.DataBind();
+            }
         }
     }
     /// <summary>
@@ -115,22 +126,24 @@
     }
     protected void rptEmp_ItemDataBound(object sender, RepeaterItemEventArgs e)
     {
-        //var srv = new FRM055Service(_dbSrv);
-        //if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
-        //{
-        //    Repeater rptLeaderScore = e.Item.FindControl("rptLeaderScore") as Repeater;
-        //    Repeater rptLeaderRemark = e.Item.FindControl("rptLeaderRemark") as Repeater;
-        //    System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
-        //    var empno = rowv["empno"];
-        //    System.Data.DataTable dt = srv.GetLeaderScoreByEmpno(year, helf, empno.ToString());
-        //    if (dt.Rows.Count > 0)
-        //    {
-        //        rptLeaderScore.DataSource = dt;
-        //        rptLeaderScore.DataBind();
-        //        rptLeaderRemark.DataSource = dt;
-        //        rptLeaderRemark.DataBind();
-        //    }
-        //}
+        var i = e.Item.ItemIndex + 1;
+        var formData = GetFormData<Form055Data>();
+        var srv = new FRM055Service(_dbSrv);
+        if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
+        {
+            Repeater rptLeaderScore = e.Item.FindControl("rptLeaderScore") as Repeater;
+            Repeater rptLeaderRemark = e.Item.FindControl("rptLeaderRemark") as Repeater;
+            System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
+            var empno = rowv["empno"];
+            System.Data.DataTable dt = srv.GetScoredByEmpNo(year, helf, empno.ToString(), "5");
+            if (dt.Rows.Count > 0)
+            {
+                rptLeaderScore.DataSource = dt;
+                rptLeaderScore.DataBind();
+                rptLeaderRemark.DataSource = dt;
+                rptLeaderRemark.DataBind();
+            }
+        }
     }
     public string GetGradeByScore(string score)
     {
@@ -174,6 +187,76 @@
         }
         return grade;
     }
+
+    protected void rptLeaderScore_ItemDataBound(object sender, RepeaterItemEventArgs e)
+    {
+        var formData = GetFormData<Form055Data>();
+        var srv = new FRM055Service(_dbSrv);
+        if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
+        {
+            HtmlGenericControl showScore = e.Item.FindControl("showScore") as HtmlGenericControl;
+            HtmlInputControl inputScore = e.Item.FindControl("inputScore") as HtmlInputControl;
+            System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
+            var rank = rowv["rank"].ToString();
+            var score = rowv["score"].ToString().Contains("-") ? rowv["score"].ToString().Split('-')[1] : rowv["score"].ToString();
+            var last_high = rowv["last_high"].ToString().Contains("-") ? rowv["last_high"].ToString().Split('-')[1] : rowv["last_high"].ToString();
+            if (rank == supervisorRank)
+            {
+                showScore.Visible = false;
+                inputScore.Visible = true;
+                inputScore.Attributes["title"] = "inputScore";
+                if (score.Length > 0)
+                {
+                    inputScore.Attributes["value"] = score;
+                }
+                else
+                {
+                    inputScore.Attributes["value"] = last_high;
+                }
+            }
+            else
+            {
+                showScore.Visible = true;
+                inputScore.Visible = false;
+                if (score.Length > 0)
+                {
+                    showScore.InnerHtml = score;
+                }
+            }
+        }
+    }
+
+    protected void rptLeaderRemark_ItemDataBound(object sender, RepeaterItemEventArgs e)
+    {
+        if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
+        {
+            HtmlGenericControl divRemark = e.Item.FindControl("div_remark") as HtmlGenericControl;
+            HtmlGenericControl showRemark = e.Item.FindControl("showRemark") as HtmlGenericControl;
+            HtmlInputControl inputRemark = e.Item.FindControl("inputRemark") as HtmlInputControl;
+            System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
+            var remark = rowv["remark"].ToString();
+            var rank = rowv["rank"].ToString();
+            if (remark.Length > 0 || rank == supervisorRank)
+            {
+                divRemark.Visible = true;
+                if (rank == supervisorRank)
+                {
+                    showRemark.Visible = false;
+                    inputRemark.Visible = true;
+                    inputRemark.Attributes["title"] = "inputRemark";
+                }
+                else
+                {
+                    showRemark.Visible = true;
+                    inputRemark.Visible = false;
+                }
+            }
+            else
+            {
+                divRemark.Visible = false;
+            }
+        }
+    }
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -188,7 +271,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform055.js?20230310001"></script>
+    <script src="../../scripts/eForm/eform055.js?20230316001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -342,17 +425,22 @@
                                         <div class="col-2 Title">單位</div>
                                         <div class="col-2 Title TBborder">姓名</div>
                                         <div class="col-1 Title TBborder">主管初評</div>
-                                        <div class="col-1 Title TBborder">部處主管</div>
+                                        <%--<div class="col-1 Title TBborder">部處主管</div>
                                         <div class="col-1 Title TBborder">副總經理</div>
                                         <div class="col-1 Title TBborder">總經理</div>
                                         <div class="col-1 Title TBborder">營運長</div>
-                                        <div class="col-1 Title TBborder">執行長</div>
+                                        <div class="col-1 Title TBborder">執行長</div>--%>
+                                        <asp:Repeater ID="rptLeaderJobTitle" runat="server">
+                                            <ItemTemplate>
+                                                <div class="col-1 Title TBborder"><%#Eval("jobtitle") %></div>
+                                            </ItemTemplate>
+                                        </asp:Repeater>
                                         <div class="col-1 Title TBborder">考核評等</div>
                                         <div class="col-1 Title TBborder">調整說明</div>
                                     </div>
                                     <asp:Repeater ID="rptDept" runat="server" OnItemDataBound="rptDept_ItemDataBound">
                                         <ItemTemplate>
-                                            <div class="TBborder" id="emplist_<%#Eval("deptno") %>">
+                                            <div class="TBborder" id="emplist_<%#Eval("deptno") %>" name="emplist">
                                                 <%--單一同仁--%>
                                                 <asp:Repeater ID="rptEmp" runat="server" OnItemDataBound="rptEmp_ItemDataBound">
                                                     <ItemTemplate>
@@ -361,17 +449,17 @@
                                                                 <div class="col-2 Title TBborder" name="deptinfo" title="<%#Eval("deptno") %>"><%#Eval("deptabbv") %></div>
                                                                 <div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><%#Eval("empnamec") %></div>
                                                                 <div class="col-1 ContentA AlignC TBborder"><%#Eval("last_sign") != null && Eval("last_sign").ToString().IndexOf("-") > -1 ? Eval("last_sign").ToString().Split('-')[1] : "-" %></div>
+                                                                <%--<div class="col-1 ContentA AlignC TBborder">-</div>
                                                                 <div class="col-1 ContentA AlignC TBborder">-</div>
                                                                 <div class="col-1 ContentA AlignC TBborder">-</div>
                                                                 <div class="col-1 ContentA AlignC TBborder">-</div>
-                                                                <div class="col-1 ContentA AlignC TBborder">-</div>
-                                                                <div class="col-1 ContentA AlignC TBborder">-</div>
+                                                                <div class="col-1 ContentA AlignC TBborder">-</div>--%>
 
-                                                                <asp:Repeater ID="rptLeaderScore" runat="server">
+                                                                <asp:Repeater ID="rptLeaderScore" runat="server" OnItemDataBound="rptLeaderScore_ItemDataBound">
                                                                     <ItemTemplate>
                                                                         <div class="col-1 ContentA AlignC TBborder">
-                                                                            <span><%#Eval("score") %></span>
-                                                                            <input value="<%#Eval("score") %>" />
+                                                                            <span id="showScore" runat="server"></span>
+                                                                            <input class="form-control" id="inputScore" runat="server" onchange="fillD1Table();countingRemarkedInDeptInfo();" />
                                                                         </div>
                                                                     </ItemTemplate>
                                                                 </asp:Repeater>
@@ -383,7 +471,7 @@
                                                             </div>
                                                             <%--主管調整說明(預設隱藏)--%>
                                                             <div class="hidden" id="leader_remark_<%#Eval("empno") %>">
-                                                                <div class="row TBNOborder">
+                                                                <%--<div class="row TBNOborder">
                                                                     <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="leader_remark0">直屬主管</div>
                                                                     <div class="col-10 ContentA AlignL TBborder">
                                                                         <span><%#Eval("v_memo") %></span>
@@ -418,16 +506,15 @@
                                                                     <div class="col-10 ContentA AlignL TBborder">
                                                                         <input class="form-control w-100" />
                                                                     </div>
-                                                                </div>
+                                                                </div>--%>
 
-                                                                <asp:Repeater ID="rptLeaderRemark" runat="server">
+                                                                <asp:Repeater ID="rptLeaderRemark" runat="server" OnItemDataBound="rptLeaderRemark_ItemDataBound">
                                                                     <ItemTemplate>
-                                                                        <div class="row">
-                                                                            <div class="col-4 ContentA AlignC bg-light-gray" id="leader_remark"><%#Eval("jobtitle") %></div>
-                                                                            <div class="col-8 ContentA AlignL">
-                                                                                <span><%#Eval("remark") %></span>
-                                                                                <input class="form-control w-100" value="<%#Eval("remark") %>" />
-
+                                                                        <div class="row TBNOborder" runat="server" id="div_remark">
+                                                                            <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="leader_remark"><%#Eval("rank").ToString() %></div>
+                                                                            <div class="col-8 ContentA AlignL TBborder">
+                                                                                <span runat="server" id="showRemark"></span>
+                                                                                <input runat="server" id="inputRemark" class="form-control w-100" />
                                                                             </div>
                                                                         </div>
                                                                     </ItemTemplate>
@@ -554,6 +641,16 @@
                     }
                 }
                 fillD1Table();
+                //計算部門評等人數
+                var depts = $('div[name="emplist"]');
+                for (var i = 0; i < depts.length; i++) {
+                    countingRemarkedInDeptInfo(depts[i].id.replace('emplist_', ''));
+                }
+                //計算分配表上差異人數
+                var groups = $('div[name="deptlist"]');
+                for (var i = 0; i < groups.length; i++) {
+                    diffDistribu(groups[i].id.replace('deptlist_', ''));
+                }
             });
         </script>
     </form>
