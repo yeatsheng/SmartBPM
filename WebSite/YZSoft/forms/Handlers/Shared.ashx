@@ -139,7 +139,8 @@ public class Shared : YZServiceHandler
                     {
                         AllowCopy = "Y",
                         AllowPrint = "Y",
-                        AllowReadFiles = "Y"
+                        AllowReadFiles = "Y",
+                        AllowReadForm = "Y"
                     };
                 }
                 #endregion
@@ -152,7 +153,8 @@ public class Shared : YZServiceHandler
                     {
                         AllowCopy = "Y",
                         AllowPrint = "Y",
-                        AllowReadFiles = "Y"
+                        AllowReadFiles = "Y",
+                        AllowReadForm = "Y"
                     };
                 }
 
