@@ -1,0 +1,9 @@
+﻿/// <summary>
+/// FRM036DestinationUser 的摘要描述
+/// </summary>
+public class FRM036DestinationUser
+{
+    public string DestinationUserE { get; set; }
+    public string DestinationUserF { get; set; }
+    public string DestinationUserA { get; set; }
+}
