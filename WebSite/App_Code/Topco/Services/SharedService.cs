@@ -138,7 +138,7 @@ public class SharedService
         var result = false;
         var sql = @"
             WITH t AS (
-	            SELECT CoCode,eFormID,CheckCopy,CheckPrint,CheckReadFiles 
+	            SELECT CoCode,eFormID,CheckCopy,CheckPrint,CheckReadFiles,CheckReadForm
 	            FROM TOPCO_EFORM.dbo.APP_EFORMSNID 
 	            WHERE CoCode=@CoCode and eFormID=@FormID
             )
@@ -147,6 +147,8 @@ public class SharedService
             SELECT 1 FROM t WHERE ISNULL(t.CheckPrint,'') = 'Y'
             UNION
             SELECT 1 FROM t WHERE ISNULL(t.CheckReadFiles,'') = 'Y'
+            UNION
+            SELECT 1 FROM t WHERE ISNULL(t.CheckReadForm,'') = 'Y'
         ";
         var sqlParams = new
         {
@@ -191,11 +193,11 @@ public class SharedService
         f as (
 	        SELECT * FROM t WHERE CoCode = @Cocode AND Empno = @Empno AND ISNULL(eFormCoCode, '') = @eFormCoCode AND  ISNULL(eFormInstID, '') = @eFormInstID 
         )
-        SELECT AllowCopy,AllowPrint,AllowReadFiles FROM d
+        SELECT AllowCopy,AllowPrint,AllowReadFiles,AllowReadForm FROM d
         UNION
-        SELECT AllowCopy,AllowPrint,AllowReadFiles FROM e
+        SELECT AllowCopy,AllowPrint,AllowReadFiles,AllowReadForm FROM e
         UNION
-        SELECT AllowCopy,AllowPrint,AllowReadFiles FROM f
+        SELECT AllowCopy,AllowPrint,AllowReadFiles,AllowReadForm FROM f
         ";
         var sqlParams = new
         {
@@ -217,7 +219,8 @@ public class SharedService
             {
                 AllowPrint = permissions.Any(x => !string.IsNullOrEmpty(x.AllowPrint) && x.AllowPrint == "Y") ? "Y" : "N",
                 AllowCopy = permissions.Any(x => !string.IsNullOrEmpty(x.AllowCopy) && x.AllowCopy == "Y") ? "Y" : "N",
-                AllowReadFiles = permissions.Any(x => !string.IsNullOrEmpty(x.AllowReadFiles) && x.AllowReadFiles == "Y") ? "Y" : "N"
+                AllowReadFiles = permissions.Any(x => !string.IsNullOrEmpty(x.AllowReadFiles) && x.AllowReadFiles == "Y") ? "Y" : "N",
+                AllowReadForm = permissions.Any(x => !string.IsNullOrEmpty(x.AllowReadForm) && x.AllowReadForm == "Y") ? "Y" : "N"
             };
         }
         catch (Exception ex)
