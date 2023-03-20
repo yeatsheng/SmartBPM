@@ -36,6 +36,11 @@ public class BaseForm : System.Web.UI.Page
     private bool _permission = true;
     private bool _isShowCostInfo = true;
     private string _permissionMsg;
+
+    /// <summary>
+    /// 是否為合約類表單
+    /// </summary>
+    public bool IsContractForm { get; set; }
     /// <summary>
     /// 開始執行時間
     /// </summary>
@@ -183,6 +188,13 @@ public class BaseForm : System.Web.UI.Page
                    </script>
                 ", CostInfo));
         }
+
+        ClientScript.RegisterStartupScript(this.GetType(), "IsContractForm",
+              string.Format(@"
+                <script>
+                   TOPCO.IsContractForm = '{0}'.toLowerCase() == true.toString();
+                   </script>
+                ", IsContractForm));
 
         try
         {

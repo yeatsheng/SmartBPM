@@ -124,7 +124,7 @@
                     var extraDesc = $runnginTRs.find("td.StepNameCell:contains('(')").html();
                     extraDesc = extraDesc.substring(extraDesc.indexOf('(') + 1).replace(')', '');
 
-                    if (extraDesc === '') return;
+                    if (extraDesc === undefined || extraDesc === '') return;
 
                     for (var i = 0; i < $runnginTRs.length; i++) {
                         var $runnginTR = $($runnginTRs[i]);
@@ -158,6 +158,7 @@
                     }
 
                 } catch (e) {
+                    console.log(e);
                     return;
                 }
             },
