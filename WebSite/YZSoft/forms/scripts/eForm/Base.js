@@ -336,20 +336,57 @@ TOPCO = {
             href: '/BPM/YZSoft/forms/style/eForm/sweetalert2.min.css'
         }).appendTo('head');
     },
-    banFormCopy: function () {
+    allowFormCopy: function (isAllow) {
+        if (isAllow === true) {
+            $('body').removeClass('no-select');
+            return;
+        }
         $('body').addClass('no-select');
-    },//禁止頁面選取功能
-    banFormReadFiles: function () {
+    },//禁止/開放頁面選取功能
+    allowFormReadFiles: function (isAllow) {
+        if (isAllow === true) {
+            $('#divFormFileUpload').find('a').addClass('link');
+            return;
+        }
         $('#divFormFileUpload').find('a').removeClass('link');
-    },//禁止附加檔案下載
-    banFormPrint: function () {
+    },//禁止/開放附加檔案下載
+    allowFormPrint: function (isAllow) {
+        if (isAllow === true) {
+            $('head').find('[media="print"]').remove();
+            return;
+        }
         $('head').append('<link href="../../style/eForm/NoPrint.css" rel="stylesheet" type="text/css" media="print">');
-    },//禁止表單列印
-    banFormReadForm: function () {
+    },//禁止/開放表單列印
+    allowFormReadForm: function (isAllow) {
+       
         var $link = $('div#divUsereFormHistory a');
+
+        if (isAllow === true) {
+
+            if (TOPCO.ReadForm === undefined) return;
+
+            for (var i = 0; i < TOPCO.ReadForm.length; i++) {
+                var $a = $('a#' + TOPCO.ReadForm[i].id);
+                $a.attr('href', TOPCO.ReadForm[i].href);
+                $a.attr('target', TOPCO.ReadForm[i].target);
+            }
+            return;
+        }
+
+        TOPCO.ReadForm = [];
+        for (var i = 0; i < $link.length; i++) {
+            var $a = $($link[i]);
+            TOPCO.ReadForm.push({
+                id: $a.attr('id'),
+                href: $a.attr('href'),
+                target: $a.attr('target')
+            });
+        }
         $link.attr('href', 'javascript:void(0)');
         $link.removeAttr('target');
-    },//禁止開啟附加表單
+
+       
+    },//禁止/開放開啟附加表單
     validateInputSize(data) {
         var invalidated = [];
 
@@ -475,9 +512,7 @@ agent.on({
                 TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
             }
         }
-
-        debugger;
-
+       
         function handlerPermission() {
             var postData = {
                 CoCode: YZSoft.LoginUser.CoCode,
@@ -502,10 +537,10 @@ agent.on({
                         YZSoft.TOPCO.AllowReadFiles = data.AllowReadFiles;
                         YZSoft.TOPCO.AllowReadForm = data.AllowReadForm;
 
-                        if (YZSoft.TOPCO.AllowCopy != 'Y') TOPCO.banFormCopy();
-                        if (YZSoft.TOPCO.AllowReadFiles != 'Y') TOPCO.banFormReadFiles();
-                        if (YZSoft.TOPCO.AllowPrint != 'Y') TOPCO.banFormPrint();
-                        if (YZSoft.TOPCO.AllowReadForm != 'Y') TOPCO.banFormReadForm();
+                        if (YZSoft.TOPCO.AllowCopy != 'Y') TOPCO.allowFormCopy();
+                        if (YZSoft.TOPCO.AllowReadFiles != 'Y') TOPCO.allowFormReadFiles();
+                        if (YZSoft.TOPCO.AllowPrint != 'Y') TOPCO.allowFormPrint();
+                        if (YZSoft.TOPCO.AllowReadForm != 'Y') TOPCO.allowFormReadForm();
 
                     } catch (e) {
                         return;
