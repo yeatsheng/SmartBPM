@@ -314,7 +314,7 @@ public class SharedService
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
-                return ee.Query<SignHistoryModel>(sql,sqlParams);
+                return ee.Query<SignHistoryModel>(sql, sqlParams);
             }
         }
         catch (Exception ex)
@@ -323,5 +323,29 @@ public class SharedService
         }
 
         return Enumerable.Empty<SignHistoryModel>();
+    }
+    /// <summary>
+    /// 取得附加檔案相關資訊
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <returns></returns>
+    public IEnumerable<AttachFileModel> GetAttachFileInfo(int taskId)
+    {
+        var sql = @"
+            select a.FileID, u.DisplayName + '('+u.Account+')' as OwnerName
+            from TOPCO_BPM.dbo.APP_EFORM_COMMON c
+            inner join BPMDB.dbo.YZAppAttachment a on CHARINDEX(a.FileID,c.AttachFiles) > 0
+            inner join BPMDB.dbo.BPMSysUsers u on u.Account = a.OwnerAccount
+            where c. TaskID = @taskId
+        ";
+        var sqlParams = new
+        {
+            taskId = taskId
+        };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            return ee.Query<AttachFileModel>(sql, sqlParams);
+        }
     }
 }
