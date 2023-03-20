@@ -174,6 +174,52 @@
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
+            $(document).ready(function () {
+                var tid = TOPCO.getUrlParams().tid;
+
+                if (tid === undefined) return;
+
+                var postData = { taskid: tid };
+                $.ajax({
+                    type: 'Post',
+                    url: '../../Handlers/Shared.ashx?method=SignHistory',
+                    async: true,
+                    data: JSON.stringify(postData),
+                    success: function (result) {
+                        try {
+                            var data = TOPCO.jsonStringToObj(result);
+                            if (data.success !== undefined && !data.success) {
+                                alert(data.errorMessage);
+                                return;
+                            }
+                            $.each(data, function (k, v) {
+                                //在收件匣開啟
+                                if (v.StepID !== undefined && v.StepID !== '') {
+                                    if (v.NodeName === '開始' && v.OwnerAccount === YZSoft.LoginUser.Account) {
+
+                                    }
+                                    //階層主管(原本簽核人和代理人)
+                                    if (v.NodeName.indexOf('階層主管') !== -1 && (v.OwnerAccount === YZSoft.LoginUser.Account || v.AgentAccount === YZSoft.LoginUser.Account)) {
+                                       
+                                    }
+                                }
+                                //在其他非收件匣的匣開啟
+                                else {
+
+                                }
+                            });
+
+                        } catch (e) {
+                            console.log(e);
+                            return;
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        returnData = null;
+                        return;
+                    }
+                });               
+            });
 		TOPCO.FnBeforeDraft = function (data) {
             return applyDoTransaction(data);
 		}
