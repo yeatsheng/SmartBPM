@@ -124,27 +124,6 @@ public class Shared : YZServiceHandler
 
             using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMDBConnString))
             {
-                #region 稽核判斷與處理
-                var isAudit = _sharedSrv.IsAudit(qData.Empno);
-
-                if (!isAudit)
-                {
-                    var fakeAuditEmpnos = _sharedSrv.GetCommonSettings(ee, "FormPermission_Ignore").FirstOrDefault().Value1;
-                    isAudit = fakeAuditEmpnos.Contains(qData.Empno);
-                }
-
-                if (isAudit)
-                {
-                    return new PermissionModel
-                    {
-                        AllowCopy = "Y",
-                        AllowPrint = "Y",
-                        AllowReadFiles = "Y",
-                        AllowReadForm = "Y"
-                    };
-                }
-                #endregion
-
                 var isCheck = _sharedSrv.HasCheckFormPermission(ee, qData);
 
                 if (!isCheck)
