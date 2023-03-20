@@ -30,9 +30,16 @@ function switchTab(group_id) {
     $('#tab_' + group_id).addClass('active')
 }
 $(document).on('click', 'img[name="remarkIcon"]', function () {
-    $('#leader_remark_' + this.id.replace('icon_', '')).toggleClass('hidden');
+    $('#leader_remark_' + this.title.replace('icon_', '')).toggleClass('hidden');
+    if ($('#leader_remark_' + this.title.replace('icon_', '')).attr('class').indexOf('hidden') > -1) {
+        let imgSrc = $('img[title=' + this.title + ']').attr('src');
+        $('img[title=' + this.title + ']').attr('src', imgSrc.replace('Collapse', 'Expand'));
+    } else {
+        let imgSrc = $('img[title=' + this.title + ']').attr('src');
+        $('img[title=' + this.title + ']').attr('src', imgSrc.replace('Expand', 'Collapse'));
+    }    
 });
-$(document).on('change', 'input[title="inputScore"]', function () {
+$(document).on('change', 'input[title="inputScore"], input[title="inputRemark"]', function () {
     fillD1Table();
     //計算部門評等人數
     var depts = $('div[name="emplist"]');
@@ -64,7 +71,6 @@ function fillD1Table() {
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[5].setValue(score);//評分
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[6].setValue(GetGradeByScore(score));//評等
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[7].setValue(remark);//調整說明
-        agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[8].setValue('');//主管層級
 
         countingRemarkedInDeptInfo(deptno);
     }
@@ -196,17 +202,50 @@ function GetGradeByScore(score) {
     }
     return grade;
 }
-
+function CheckScoreAndRemark() {
+    let msg = ''
+    let employees = $('div[name=empscore]');
+    for (var i = 0; i < employees.length; i++) {
+        let deptno = employees[i].querySelectorAll('div[name="deptinfo"]')[0].title;
+        let deptname = employees[i].querySelectorAll('div[name="deptinfo"]')[0].innerHTML;
+        let empno = employees[i].querySelectorAll('div[name="empinfo"]')[0].title;
+        let empname = employees[i].querySelectorAll('div[name="empinfo"]')[0].innerHTML;
+        let score = employees[i].querySelectorAll('input[title="inputScore"]')[0].value;
+        let remark = employees[i].querySelectorAll('input[title="inputRemark"]')[0].value;
+        let remarkSpans = employees[i].querySelectorAll('span[title="showRemark"]');
+        let hasOtherRemark = false;
+        for (var j = 0; j < remarkSpans.length; j++) {
+            if (remarkSpans[j].innerHTML.length > 0) {
+                hasOtherRemark = true;
+                break;
+            }
+        }
+        if (score >= 85 && remark.length == 0 && !hasOtherRemark) {
+            msg += empno + empname + '分數為甲等以上需填寫調整說明! \r\n';
+        }
+    }
+    return msg;
+}
 
 
 function doTransaction(data) {
+    TOPCO.tempData = data;
 
+    if (!validation(data)) return false;
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTransaction', data['FormData']);
+
+    if (resultData == null) {
+        return false;
+    }
     return true;
 }
 function validation(data) {
-    let alertMsg = 'test';
+    let alertMsg = '';
 
     TOPCO.tempData = data;
+
+    alertMsg = CheckScoreAndRemark();
 
     if (alertMsg.length > 0) {
         alert(alertMsg);

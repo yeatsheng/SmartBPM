@@ -14,9 +14,9 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
-    private string year = "2022";
-    private string helf = "B";
-    private string supervisorRank = "1";
+    private string year;
+    private string helf;
+    private string supervisorRank;
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM055";
@@ -33,6 +33,7 @@
         txtDeptName.XDataBind = txtDeptName.GetBPMBindingString(masterTable);
         txtLeaderNo.XDataBind = txtLeaderNo.GetBPMBindingString(masterTable);
         txtLeaderName.XDataBind = txtLeaderName.GetBPMBindingString(masterTable);
+        txtLeaderRank.XDataBind = txtLeaderRank.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         txtDeptNo_D.XDataBind = txtDeptNo_D.GetBPMBindingString(d1Table);
@@ -42,7 +43,6 @@
         txtScore.XDataBind = txtScore.GetBPMBindingString(d1Table);
         txtGrade.XDataBind = txtGrade.GetBPMBindingString(d1Table);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
-        txtLeader_Rank.XDataBind = txtLeader_Rank.GetBPMBindingString(d1Table);
 
         PageInit(srv);
     }
@@ -50,6 +50,8 @@
     {
         var formData = GetFormData<Form055Data>();
 
+        year = formData.FRM055.Year;
+        helf = formData.FRM055.Helf;
         supervisorRank = srv.GetSupervisorRank(year, helf, formData.FRM055.LeaderNo);
 
         System.Data.DataTable dt = srv.GetGroupUnderSupervisor(year, helf, formData.FRM055.LeaderNo);
@@ -135,14 +137,41 @@
             Repeater rptLeaderRemark = e.Item.FindControl("rptLeaderRemark") as Repeater;
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var empno = rowv["empno"];
-            System.Data.DataTable dt = srv.GetScoredByEmpNo(year, helf, empno.ToString(), "5");
+            var groupid = rowv["group_id"].ToString();
+            var target = srv.GetApproveCountByGroupId(year, helf, formData.FRM055.LeaderNo, groupid);
+            var hasRemark = false;
+            System.Data.DataTable dt = srv.GetScoreByEmpNo(year, helf, empno.ToString(), target, groupid);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderScore.DataSource = dt;
                 rptLeaderScore.DataBind();
+            }
+            dt = srv.GetRemarkByEmpNo(year, helf, empno.ToString(), target, groupid);
+            if (dt.Rows.Count > 0)
+            {
                 rptLeaderRemark.DataSource = dt;
                 rptLeaderRemark.DataBind();
+                foreach (System.Data.DataRow dr in dt.Rows)
+                {
+                    if (dr["remark"].ToString().Trim().Length > 0)
+                    {
+                        hasRemark = true;
+                        break;
+                    }
+                }
             }
+
+            HtmlImage remarkIcon = e.Item.FindControl("remarkIcon") as HtmlImage;
+            if (hasRemark)
+            {
+                remarkIcon.Src = "../../images/eform/iconExpand_with_commet.png";
+            }
+            else
+            {
+                remarkIcon.Src = "../../images/eform/iconExpand_without_commet.png";
+            }
+            remarkIcon.Attributes["title"] = "icon_" + empno;
+            remarkIcon.Attributes["name"] = "remarkIcon";
         }
     }
     public string GetGradeByScore(string score)
@@ -244,11 +273,14 @@
                     showRemark.Visible = false;
                     inputRemark.Visible = true;
                     inputRemark.Attributes["title"] = "inputRemark";
+                    inputRemark.Attributes["value"] = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
                 }
                 else
                 {
                     showRemark.Visible = true;
                     inputRemark.Visible = false;
+                    showRemark.Attributes["title"] = "showRemark";
+                    showRemark.InnerHtml = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
                 }
             }
             else
@@ -271,7 +303,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform055.js?20230316001"></script>
+    <script src="../../scripts/eForm/eform055.js?20230320005"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -342,13 +374,13 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder">分配人數</div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col-1 Title bg-light-blue TBborder">考核評等</div>
-                                                <div class="col-1 Title bg-light-blue TBborder">單位人數</div>
-                                                <div class="col-2 Title bg-light-blue TBborder">優等</div>
-                                                <div class="col-2 Title bg-light-blue TBborder">甲等</div>
-                                                <div class="col-2 Title bg-light-blue TBborder">乙等</div>
-                                                <div class="col-2 Title bg-light-blue TBborder">丙等</div>
-                                                <div class="col-2 Title bg-light-blue TBborder">丁等</div>
+                                                <div class="col Title bg-light-blue TBborder">考核評等</div>
+                                                <div class="col Title bg-light-blue TBborder">單位人數</div>
+                                                <div class="col Title bg-light-blue TBborder">優等</div>
+                                                <div class="col Title bg-light-blue TBborder">甲等</div>
+                                                <div class="col Title bg-light-blue TBborder">乙等</div>
+                                                <div class="col Title bg-light-blue TBborder">丙等</div>
+                                                <div class="col Title bg-light-blue TBborder">丁等</div>
                                             </div>
                                         </div>
                                     </div>
@@ -356,22 +388,22 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder"><%#Eval("groupname") %></div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col-1 ContentA AlignC TBborder">分配比例</div>
-                                                <div class="col-1 ContentA AlignC TBborder">100%</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="distri_ratio_s_<%#Eval("groupid") %>"><%#Eval("ratio_s") %>%</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="distri_ratio_a_<%#Eval("groupid") %>"><%#Eval("ratio_a") %>%</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="distri_ratio_b_<%#Eval("groupid") %>"><%#Eval("ratio_b") %>%</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="distri_ratio_c_<%#Eval("groupid") %>"><%#Eval("ratio_c") %>%</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="distri_ratio_d_<%#Eval("groupid") %>"><%#Eval("ratio_d") %>%</div>
+                                                <div class="col ContentA AlignC TBborder">分配比例</div>
+                                                <div class="col ContentA AlignC TBborder">100%</div>
+                                                <div class="col ContentA AlignC TBborder" id="distri_ratio_s_<%#Eval("groupid") %>"><%#Eval("ratio_s") %>%</div>
+                                                <div class="col ContentA AlignC TBborder" id="distri_ratio_a_<%#Eval("groupid") %>"><%#Eval("ratio_a") %>%</div>
+                                                <div class="col ContentA AlignC TBborder" id="distri_ratio_b_<%#Eval("groupid") %>"><%#Eval("ratio_b") %>%</div>
+                                                <div class="col ContentA AlignC TBborder" id="distri_ratio_c_<%#Eval("groupid") %>"><%#Eval("ratio_c") %>%</div>
+                                                <div class="col ContentA AlignC TBborder" id="distri_ratio_d_<%#Eval("groupid") %>"><%#Eval("ratio_d") %>%</div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-1 ContentA AlignC bg-light-gray TBborder">分配人數</div>
-                                                <div class="col-1 ContentA AlignC bg-light-gray TBborder" id="distri_count_total_<%#Eval("groupid") %>"><%#Eval("count_total") %></div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="distri_count_s_<%#Eval("groupid") %>"><%#Eval("count_s") %></div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="distri_count_a_<%#Eval("groupid") %>"><%#Eval("count_a") %></div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="distri_count_b_<%#Eval("groupid") %>"><%#Eval("count_b") %></div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="distri_count_c_<%#Eval("groupid") %>"><%#Eval("count_c") %></div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="distri_count_d_<%#Eval("groupid") %>"><%#Eval("count_d") %></div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder">分配人數</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_total_<%#Eval("groupid") %>"><%#Eval("count_total") %></div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_s_<%#Eval("groupid") %>"><%#Eval("count_s") %></div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_a_<%#Eval("groupid") %>"><%#Eval("count_a") %></div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_b_<%#Eval("groupid") %>"><%#Eval("count_b") %></div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_c_<%#Eval("groupid") %>"><%#Eval("count_c") %></div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_d_<%#Eval("groupid") %>"><%#Eval("count_d") %></div>
                                             </div>
                                         </div>
                                     </div>
@@ -379,22 +411,22 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder"><%#Eval("empname") %> <%#Eval("jobtitle") %></div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col-1 ContentA AlignC TBborder">實際人數</div>
-                                                <div class="col-1 ContentA AlignC TBborder" id="marked_count_total_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="marked_count_s_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="marked_count_a_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="marked_count_b_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="marked_count_c_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC TBborder" id="marked_count_d_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC TBborder">實際人數</div>
+                                                <div class="col ContentA AlignC TBborder" id="marked_count_total_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC TBborder" id="marked_count_s_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC TBborder" id="marked_count_a_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC TBborder" id="marked_count_b_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC TBborder" id="marked_count_c_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC TBborder" id="marked_count_d_<%#Eval("groupid") %>">0</div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-1 ContentA AlignC bg-light-gray TBborder">差異人數</div>
-                                                <div class="col-1 ContentA AlignC bg-light-gray TBborder" id="diff_count_total_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="diff_count_s_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="diff_count_a_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="diff_count_b_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="diff_count_c_<%#Eval("groupid") %>">0</div>
-                                                <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="diff_count_d_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder">差異人數</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_total_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_s_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_a_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_b_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_c_<%#Eval("groupid") %>">0</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_d_<%#Eval("groupid") %>">0</div>
                                             </div>
                                         </div>
                                     </div>
@@ -430,11 +462,15 @@
                                         <div class="col-1 Title TBborder">總經理</div>
                                         <div class="col-1 Title TBborder">營運長</div>
                                         <div class="col-1 Title TBborder">執行長</div>--%>
-                                        <asp:Repeater ID="rptLeaderJobTitle" runat="server">
-                                            <ItemTemplate>
-                                                <div class="col-1 Title TBborder"><%#Eval("jobtitle") %></div>
-                                            </ItemTemplate>
-                                        </asp:Repeater>
+                                        <div class="col-5">
+                                            <div class="row TBNOborder">
+                                                <asp:Repeater ID="rptLeaderJobTitle" runat="server">
+                                                    <ItemTemplate>
+                                                        <div class="col Title TBborder"><%#Eval("jobtitle") %></div>
+                                                    </ItemTemplate>
+                                                </asp:Repeater>
+                                            </div>
+                                        </div>
                                         <div class="col-1 Title TBborder">考核評等</div>
                                         <div class="col-1 Title TBborder">調整說明</div>
                                     </div>
@@ -449,70 +485,30 @@
                                                                 <div class="col-2 Title TBborder" name="deptinfo" title="<%#Eval("deptno") %>"><%#Eval("deptabbv") %></div>
                                                                 <div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><%#Eval("empnamec") %></div>
                                                                 <div class="col-1 ContentA AlignC TBborder"><%#Eval("last_sign") != null && Eval("last_sign").ToString().IndexOf("-") > -1 ? Eval("last_sign").ToString().Split('-')[1] : "-" %></div>
-                                                                <%--<div class="col-1 ContentA AlignC TBborder">-</div>
-                                                                <div class="col-1 ContentA AlignC TBborder">-</div>
-                                                                <div class="col-1 ContentA AlignC TBborder">-</div>
-                                                                <div class="col-1 ContentA AlignC TBborder">-</div>
-                                                                <div class="col-1 ContentA AlignC TBborder">-</div>--%>
-
-                                                                <asp:Repeater ID="rptLeaderScore" runat="server" OnItemDataBound="rptLeaderScore_ItemDataBound">
-                                                                    <ItemTemplate>
-                                                                        <div class="col-1 ContentA AlignC TBborder">
-                                                                            <span id="showScore" runat="server"></span>
-                                                                            <input class="form-control" id="inputScore" runat="server" onchange="fillD1Table();countingRemarkedInDeptInfo();" />
-                                                                        </div>
-                                                                    </ItemTemplate>
-                                                                </asp:Repeater>
-
+                                                                <div class="col-5">
+                                                                    <div class="row">
+                                                                        <asp:Repeater ID="rptLeaderScore" runat="server" OnItemDataBound="rptLeaderScore_ItemDataBound">
+                                                                            <ItemTemplate>
+                                                                                <div class="col ContentA AlignC TBborder">
+                                                                                    <span id="showScore" runat="server"></span>
+                                                                                    <input class="form-control AlignC" id="inputScore" runat="server" onchange="fillD1Table();countingRemarkedInDeptInfo();" />
+                                                                                </div>
+                                                                            </ItemTemplate>
+                                                                        </asp:Repeater>
+                                                                    </div>
+                                                                </div>
                                                                 <div class="col-1 ContentA AlignC TBborder" id="grade_<%#Eval("empno") %>"><%#GetGradeByScore(Eval("last_high").ToString()) %></div>
                                                                 <div class="col-1 ContentA AlignC TBborder">
-                                                                    <img src="../../images/eform/iconExpand.png" style="width: 28px;" name="remarkIcon" id="icon_<%#Eval("empno") %>" />
+                                                                    <img runat="server" src="../../images/eform/iconExpand.png" style="width: 28px;" id="remarkIcon" title="remarkIcon" />
                                                                 </div>
                                                             </div>
                                                             <%--主管調整說明(預設隱藏)--%>
                                                             <div class="hidden" id="leader_remark_<%#Eval("empno") %>">
-                                                                <%--<div class="row TBNOborder">
-                                                                    <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="leader_remark0">直屬主管</div>
-                                                                    <div class="col-10 ContentA AlignL TBborder">
-                                                                        <span><%#Eval("v_memo") %></span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="row TBNOborder">
-                                                                    <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="leader_remark1">部處主管</div>
-                                                                    <div class="col-10 ContentA AlignL TBborder">
-                                                                        <input class="form-control w-100" />
-                                                                    </div>
-                                                                </div>
-                                                                <div class="row TBNOborder">
-                                                                    <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="leader_remark2">副總經理</div>
-                                                                    <div class="col-10 ContentA AlignL TBborder">
-                                                                        <input class="form-control w-100" />
-                                                                    </div>
-                                                                </div>
-                                                                <div class="row TBNOborder">
-                                                                    <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="leader_remark3">總經理</div>
-                                                                    <div class="col-10 ContentA AlignL TBborder">
-                                                                        <input class="form-control w-100" />
-                                                                    </div>
-                                                                </div>
-                                                                <div class="row TBNOborder">
-                                                                    <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="leader_remark4">營運長</div>
-                                                                    <div class="col-10 ContentA AlignL TBborder">
-                                                                        <input class="form-control w-100" />
-                                                                    </div>
-                                                                </div>
-                                                                <div class="row TBNOborder">
-                                                                    <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="leader_remark5">執行長</div>
-                                                                    <div class="col-10 ContentA AlignL TBborder">
-                                                                        <input class="form-control w-100" />
-                                                                    </div>
-                                                                </div>--%>
-
                                                                 <asp:Repeater ID="rptLeaderRemark" runat="server" OnItemDataBound="rptLeaderRemark_ItemDataBound">
                                                                     <ItemTemplate>
                                                                         <div class="row TBNOborder" runat="server" id="div_remark">
-                                                                            <div class="col-2 ContentA AlignC bg-light-gray TBborder" id="leader_remark"><%#Eval("rank").ToString() %></div>
-                                                                            <div class="col-8 ContentA AlignL TBborder">
+                                                                            <div class="col-2 ContentA AlignC bg-light-gray TBborder"><%#Eval("jobtitle").ToString() %></div>
+                                                                            <div class="col-10 ContentA AlignL TBborder">
                                                                                 <span runat="server" id="showRemark"></span>
                                                                                 <input runat="server" id="inputRemark" class="form-control w-100" />
                                                                             </div>
@@ -526,23 +522,29 @@
                                                 </asp:Repeater>
                                                 <%--部門總計--%>
                                                 <div name="deptTotal" class="row TBNOborder">
-                                                    <div class="col-6 TBborder Title bg-light-blue">部門評等人數</div>
-                                                    <div class="col-6">
+                                                    <div class="col-5 TBborder Title bg-light-blue">部門評等人數</div>
+                                                    <div class="col-5">
                                                         <div class="row">
-                                                            <div class="col-2 TBborder Title bg-light-blue">優等</div>
-                                                            <div class="col-2 TBborder Title bg-light-blue">甲等</div>
-                                                            <div class="col-2 TBborder Title bg-light-blue">乙等</div>
-                                                            <div class="col-2 TBborder Title bg-light-blue">丙等</div>
-                                                            <div class="col-2 TBborder Title bg-light-blue">丁等</div>
-                                                            <div class="col-2 TBborder Title bg-light-blue">總人數</div>
+                                                            <div class="col TBborder Title bg-light-blue">優等</div>
+                                                            <div class="col TBborder Title bg-light-blue">甲等</div>
+                                                            <div class="col TBborder Title bg-light-blue">乙等</div>
+                                                            <div class="col TBborder Title bg-light-blue">丙等</div>
+                                                            <div class="col TBborder Title bg-light-blue">丁等</div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-2 TBborder ContentA AlignC bg-light-gray" id="deptcount_s_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col-2 TBborder ContentA AlignC bg-light-gray" id="deptcount_a_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col-2 TBborder ContentA AlignC bg-light-gray" id="deptcount_b_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col-2 TBborder ContentA AlignC bg-light-gray" id="deptcount_c_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col-2 TBborder ContentA AlignC bg-light-gray" id="deptcount_d_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col-2 TBborder ContentA AlignC bg-light-gray" id="deptcount_total_<%#Eval("deptno") %>"><%#Eval("deptcount") %></div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_s_<%#Eval("deptno") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_a_<%#Eval("deptno") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_b_<%#Eval("deptno") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_c_<%#Eval("deptno") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_d_<%#Eval("deptno") %>">0</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-2">
+                                                        <div class="row">
+                                                            <div class="col TBborder Title bg-light-blue">總人數</div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_total_<%#Eval("deptno") %>"><%#Eval("deptcount") %></div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -561,6 +563,7 @@
                             <aspxform:XTextBox ID="txtDeptName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtLeaderNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtLeaderName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtLeaderRank" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             <table id="tableD1" runat="server" class="w-100">
                                 <tbody>
                                     <tr>
@@ -572,7 +575,6 @@
                                         <th style="background: #f6f6f6;">評分</th>
                                         <th style="background: #f6f6f6;">評等</th>
                                         <th style="background: #f6f6f6;">調整說明</th>
-                                        <th style="background: #f6f6f6;">主管層級</th>
                                     </tr>
                                     <tr>
                                         <td>
@@ -599,9 +601,6 @@
                                         <td>
                                             <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                         </td>
-                                        <td>
-                                            <aspxform:XTextBox ID="txtLeader_Rank" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -627,6 +626,7 @@
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
+                return doTransaction(data);
             }
 
             TOPCO.FnsReady.push(function () {

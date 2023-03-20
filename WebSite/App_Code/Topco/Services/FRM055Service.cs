@@ -121,9 +121,9 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
     }
     public DataTable GetApproveSettingByEmpNo(string year, string helf, string supervisor, string group)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
-            var sql = @"select * from frm055_r2 where year = @year and helf = @helf and empno = @empno and groupid = @groupid order by rank ";
+            var sql = @"select * from frm055_title_setting where year = :year and helf = :helf and empno = :empno and groupid = :groupid order by rank ";
             var sqlParas = new
             {
                 year = year,
@@ -135,7 +135,25 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             return ee.ExecuteDataTable(sql, sqlParas);
         }
     }
-    public DataTable GetScoredByEmpNo(string year, string helf, string empno, string target)
+    public string GetApproveCountByGroupId(string year, string helf, string supervisor, string group)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sql = @"select count(*) as approveCount from frm055_title_setting where year = :year and helf = :helf and empno = :empno and groupid = :groupid";
+            var sqlParas = new
+            {
+                year = year,
+                helf = helf,
+                empno = supervisor,
+                groupid = group
+            };
+            var approveCount = Convert.ToString(ee.ExecuteScalar(sql, sqlParas));
+            if (approveCount == null || approveCount.Length == 0) approveCount = "5";
+
+            return approveCount;
+        }
+    }
+    public DataTable GetScoreByEmpNo(string year, string helf, string empno, string target, string groupid)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
@@ -143,14 +161,39 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             var target_value = Convert.ToInt16(target);
             for (int i = 1; i <= target_value; i++)
             {
-                sqls.Add(@"select " + i + " as rank, 'jobtitle' as jobtitle, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+                sqls.Add(@"select " + i + " as rank, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
             }
             var sql = string.Join("union all ", sqls);
             var sqlParas = new
             {
                 year = year,
                 helf = helf,
-                empno = empno
+                empno = empno,
+                groupid = groupid
+            };
+
+
+            return ee.ExecuteDataTable(sql, sqlParas);
+        }
+    }
+    public DataTable GetRemarkByEmpNo(string year, string helf, string empno, string target, string groupid)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sqls = new List<string>();
+            var target_value = Convert.ToInt16(target);
+            sqls.Add(@"select 0 as rank, cast('直屬主管' as nvarchar2(10)) as jobtitle, signuser01 as score, v_memo2 as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+            for (int i = 1; i <= target_value; i++)
+            {
+                sqls.Add(@"select " + i + " as rank, (select jobtitle from frm055_title_setting where rank = '" + i + "' and groupid = :groupid) as jobtitle, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+            }
+            var sql = string.Join("union all ", sqls);
+            var sqlParas = new
+            {
+                year = year,
+                helf = helf,
+                empno = empno,
+                groupid = groupid
             };
 
 
