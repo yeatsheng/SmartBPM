@@ -215,7 +215,7 @@
             divDTitle.Visible = false;
             uceFormComment.Visible = false;
         }
-
+        lblHour.Text = PageLangs.Get("EForm031_Hour", "小時");
     }
 
 </script>
@@ -493,7 +493,7 @@
                                             <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div>
                                     </td>
                                     <td class="pt-0 pl-0 pb-0 pr-0">
-                                        <div class="row TBborder" style="height:70px;">
+                                        <div class="row TBborder">
                                             <div class="col-2 Title bg-gray">
                                                 <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
                                             </div>
@@ -505,10 +505,11 @@
                                                 <%=PageLangs.Get("EForm031_ExpFinishHour", "工時估算")%>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <aspxform:XLabel ID="lblExpfinishHourD" runat="server"></aspxform:XLabel><span class="Title"><%=PageLangs.Get("EForm031_Hour", "小時")%></span>
+                                                <aspxform:XLabel ID="lblExpfinishHourD" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblHour" runat="server"><</aspxform:XLabel>
                                             </div>
                                         </div>
-                                        <div class="row TBborder" style="height:70px;">
+                                        <div class="row TBborder">
                                             <div class="col-2 Title bg-gray">
                                                 <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
                                             </div>
@@ -544,7 +545,7 @@
                                             </div>
                                         </div>
                                         <div class="row TBborder">
-                                            <div class="col-12 Title bg-gray">
+                                            <div class="col-12 ContentB bg-gray">
                                             </div>
                                         </div>
                                     </td>

@@ -104,9 +104,34 @@ public class eForm031 : YZServiceHandler
         var frm031_d1 = formData.FRM031_D1;
         var count = frm031_d1.Count;
         var efdate = Convert.ToDateTime(frm031_d1[0].ExpfinishDateD).FormatString();
+        var efhour = Convert.ToString(Math.Truncate(frm031_d1[0].ExpfinishHourD));
+        var actdate = !string.IsNullOrEmpty(frm031_d1[0].ActfinishDateD) ? Convert.ToDateTime(frm031_d1[0].ActfinishDateD).FormatString() : "";
+        var delidate = !string.IsNullOrEmpty(frm031_d1[0].DeliveryDateD) ? Convert.ToDateTime(frm031_d1[0].DeliveryDateD).FormatString() : "";
         if (count > 1 && frm031_d1[1].ExpfinishDateD != frm031_d1[0].ExpfinishDateD)
         {
             efdate = "<span style=\"text-decoration: line-through;\">" + Convert.ToDateTime(frm031_d1[1].ExpfinishDateD).FormatString() + "</span> -> <span style=\"Color:red;\">" + Convert.ToDateTime(frm031_d1[0].ExpfinishDateD).FormatString() + "</span>";
+        }
+        if (count > 1 && Math.Truncate(frm031_d1[1].ExpfinishHourD) != Math.Truncate(frm031_d1[0].ExpfinishHourD))
+        {
+            efhour = "<span style=\"text-decoration: line-through;\">" + Math.Truncate(frm031_d1[1].ExpfinishHourD) + "</span> -> <span style=\"Color:red;\">" + Math.Truncate(frm031_d1[0].ExpfinishHourD) + "</span>";
+        }
+        if (count > 1 && frm031_d1[1].ActfinishDateD != frm031_d1[0].ActfinishDateD)
+        {
+            if (string.IsNullOrEmpty(frm031_d1[0].ActfinishDateD))
+                actdate = Convert.ToDateTime(frm031_d1[1].ActfinishDateD).FormatString();
+            else if (string.IsNullOrEmpty(frm031_d1[1].ActfinishDateD))
+                actdate = Convert.ToDateTime(frm031_d1[0].ActfinishDateD).FormatString();
+            else
+                actdate = "<span style=\"text-decoration: line-through;\">" + Convert.ToDateTime(frm031_d1[1].ActfinishDateD).FormatString() + "</span> -> <span style=\"Color:red;\">" + Convert.ToDateTime(frm031_d1[0].ActfinishDateD).FormatString() + "</span>";
+        }
+        if (count > 1 && frm031_d1[1].DeliveryDateD != frm031_d1[0].DeliveryDateD)
+        {
+            if (string.IsNullOrEmpty(frm031_d1[0].DeliveryDateD))
+                delidate = Convert.ToDateTime(frm031_d1[1].DeliveryDateD).FormatString();
+            else if (string.IsNullOrEmpty(frm031_d1[1].DeliveryDateD))
+                delidate = Convert.ToDateTime(frm031_d1[0].DeliveryDateD).FormatString();
+            else
+                delidate = "<span style=\"text-decoration: line-through;\">" + Convert.ToDateTime(frm031_d1[1].DeliveryDateD).FormatString() + "</span> -> <span style=\"Color:red;\">" + Convert.ToDateTime(frm031_d1[0].DeliveryDateD).FormatString() + "</span>";
         }
         var formurl = "<a href=\"" + _configSrv.GetSetting("PreSiteURL") + "/BPM/yzsoft/forms/Read.aspx?tid=" + tid + "\" style=\"Color:Blue;\" target=\"_blank\">電腦程式需求單</a>";
         var updatelist = frm031_d1[0].UpdateList;
@@ -127,15 +152,9 @@ public class eForm031 : YZServiceHandler
         _sb.AppendFormat("主旨：{0}<br>", formData.FRM031.Gist);
         _sb.AppendFormat("接單日期：{0}<br>", Convert.ToDateTime(formData.FRM031.AcceptDate).FormatString());
         _sb.AppendFormat("預計完成日：{0}<br>", efdate);
-        _sb.AppendFormat("工時估算：{0}<br>", Math.Truncate(frm031_d1[0].ExpfinishHourD) + "小時");
-        if (!string.IsNullOrEmpty(frm031_d1[0].ActfinishDateD))
-            _sb.AppendFormat("實際完成日：{0}<br>", Convert.ToDateTime(frm031_d1[0].ActfinishDateD).FormatString());
-        else
-            _sb.AppendFormat("實際完成日：{0}<br>", "");
-        if (!string.IsNullOrEmpty(frm031_d1[0].DeliveryDateD))
-            _sb.AppendFormat("交付驗收日：{0}<br>", Convert.ToDateTime(frm031_d1[0].DeliveryDateD).FormatString());
-        else
-            _sb.AppendFormat("交付驗收日：{0}<br>", "");
+        _sb.AppendFormat("工時估算：{0}<br>", efhour + "小時");
+        _sb.AppendFormat("實際完成日：{0}<br>", actdate);
+        _sb.AppendFormat("交付驗收日：{0}<br>", delidate);
         _sb.AppendFormat("更新說明：<br>{0}<br>", updatelist);
         _sb.AppendFormat("表單連結：{0}<br>", formurl);
         _sb.Append("<br>");
