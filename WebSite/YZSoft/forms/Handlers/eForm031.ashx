@@ -109,6 +109,12 @@ public class eForm031 : YZServiceHandler
             efdate = "<span style=\"text-decoration: line-through;\">" + Convert.ToDateTime(frm031_d1[1].ExpfinishDateD).FormatString() + "</span> -> <span style=\"Color:red;\">" + Convert.ToDateTime(frm031_d1[0].ExpfinishDateD).FormatString() + "</span>";
         }
         var formurl = "<a href=\"" + _configSrv.GetSetting("PreSiteURL") + "/BPM/yzsoft/forms/Read.aspx?tid=" + tid + "\" style=\"Color:Blue;\" target=\"_blank\">電腦程式需求單</a>";
+        var updatelist = frm031_d1[0].UpdateList;
+        updatelist = updatelist.Replace(" ","&nbsp;");
+        updatelist = updatelist.Replace("\r\n","<br>");
+        updatelist = updatelist.Replace("\n","<br>");
+        updatelist = updatelist.Replace("\n\r", "<br>");
+        updatelist = updatelist.Replace("\r","<br>");
 
         StringBuilder _sb = new StringBuilder();
         _sb.Append("本郵件為電子表單系統自動通知，請勿回覆，謝謝!<br>");
@@ -130,7 +136,7 @@ public class eForm031 : YZServiceHandler
             _sb.AppendFormat("交付驗收日：{0}<br>", Convert.ToDateTime(frm031_d1[0].DeliveryDateD).FormatString());
         else
             _sb.AppendFormat("交付驗收日：{0}<br>", "");
-        _sb.AppendFormat("更新說明：<br>{0}<br>", frm031_d1[0].UpdateList);
+        _sb.AppendFormat("更新說明：<br>{0}<br>", updatelist);
         _sb.AppendFormat("表單連結：{0}<br>", formurl);
         _sb.Append("<br>");
         _sb.Append("<br>");
