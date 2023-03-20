@@ -203,9 +203,10 @@ public class BaseForm : System.Web.UI.Page
                 if ((item as HtmlLink) != null)
                 {
                     var link = item as HtmlLink;
-                    if (!link.Href.Contains("style.css")) continue;
 
-                    link.Href = string.Format("../../style/eForm/style.css?{0}", CSS_VERSION);
+                    if (!link.Href.Contains("style.css") && !link.Href.Contains("style.min.css")) continue;
+
+                    link.Href = string.Format("../../style/eForm/style.min.css?{0}", CSS_VERSION);
                 }
             }
 
