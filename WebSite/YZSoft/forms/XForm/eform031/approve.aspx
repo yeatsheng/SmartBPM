@@ -422,7 +422,7 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm031_AcceptDate", "接單日期")%>
                             </div>
-                            <div class="col-2 ContentB divD">
+                            <div class="col-2 ContentB divD" style="word-break:break-all;">
                                 <aspxform:XLabel ID="lblAcceptDate" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidAcceptDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
