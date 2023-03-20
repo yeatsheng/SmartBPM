@@ -477,7 +477,7 @@
                                 <%--<button type="button" onclick="PostSave(this,false)">點我會儲存</button>--%>
                             </div>
                         </div>
-                        <table class="table table-bordered" id="tableD1" runat="server" dynamicarea="2,0">
+                        <table class="table" id="tableD1" runat="server" dynamicarea="2,0">
                             <thead class="table-secondary">
                                 <tr>
                                     <th class="d-none" style="width: 100px;" id="thGno" runat="server"></th>
@@ -493,7 +493,7 @@
                                             <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div>
                                     </td>
                                     <td class="pt-0 pl-0 pb-0 pr-0">
-                                        <div class="row TBborder" style="height:60px;">
+                                        <div class="row TBborder" style="height:70px;">
                                             <div class="col-2 Title bg-gray">
                                                 <%=PageLangs.Get("EForm031_ExpfinishDate", "預計完成日")%>
                                             </div>
@@ -508,7 +508,7 @@
                                                 <aspxform:XLabel ID="lblExpfinishHourD" runat="server"></aspxform:XLabel><span class="Title"><%=PageLangs.Get("EForm031_Hour", "小時")%></span>
                                             </div>
                                         </div>
-                                        <div class="row TBborder" style="height:60px;">
+                                        <div class="row TBborder" style="height:70px;">
                                             <div class="col-2 Title bg-gray">
                                                 <%=PageLangs.Get("EForm031_ActfinishDate", "實際完成日")%>
                                             </div>

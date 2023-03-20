@@ -341,14 +341,14 @@ function addD1Row() {
         return;
     }
     grid.insertBlockAbove(0, 1);//在第一行前面添加一行
-    $("div[id=lblExpfinishDateD]").eq(0).find('span').text($('#dtpExpfinishDate input').val());
-    $("div[id=hidExpfinishDateD]").eq(0).find('input').val($('#dtpExpfinishDate input').val());
+    $("div[id=lblExpfinishDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpExpfinishDate input').val())));
+    $("div[id=hidExpfinishDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpExpfinishDate input').val())));
     $("div[id=lblExpfinishHourD]").eq(0).find('span').text($('#txtExpfinishHour input').val());
     if ($('#dtpActfinishDate input').val() != '' && $('#dtpDeliveryDate input').val() != '') {
-        $("div[id=lblActfinishDateD]").eq(0).find('span').text($('#dtpActfinishDate input').val());
-        $("div[id=hidActfinishDateD]").eq(0).find('input').val($('#dtpActfinishDate input').val());
-        $("div[id=lblDeliveryDateD]").eq(0).find('span').text($('#dtpDeliveryDate input').val());
-        $("div[id=hidDeliveryDateD]").eq(0).find('input').val($('#dtpDeliveryDate input').val());
+        $("div[id=lblActfinishDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpActfinishDate input').val())));
+        $("div[id=hidActfinishDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpActfinishDate input').val())));
+        $("div[id=lblDeliveryDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpDeliveryDate input').val())));
+        $("div[id=hidDeliveryDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpDeliveryDate input').val())));
     }
     
     var $uctUpdateList_hidData = $("div[id=uctUpdateList_hidData]").eq(0).find('textarea');
