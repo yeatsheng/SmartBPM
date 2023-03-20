@@ -49,10 +49,10 @@ public class eForm031 : YZServiceHandler
             case "F":
                 break;
             default:
-                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
-                result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
+                //result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                //result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                //result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                //result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
                 break;
         }
 
@@ -103,12 +103,8 @@ public class eForm031 : YZServiceHandler
         var _configSrv = new ConfigService();
         var frm031_d1 = formData.FRM031_D1;
         var count = frm031_d1.Count;
-        var efdate = "";
-        if (count == 1)
-        {
-            efdate = frm031_d1[0].ExpfinishDateD;
-        }
-        else
+        var efdate = Convert.ToDateTime(frm031_d1[0].ExpfinishDateD).FormatString();
+        if (count > 1 && frm031_d1[1].ExpfinishDateD != frm031_d1[0].ExpfinishDateD)
         {
             efdate = "<span style=\"text-decoration: line-through;\">" + Convert.ToDateTime(frm031_d1[1].ExpfinishDateD).FormatString() + "</span> -> <span style=\"Color:red;\">" + Convert.ToDateTime(frm031_d1[0].ExpfinishDateD).FormatString() + "</span>";
         }
@@ -121,13 +117,19 @@ public class eForm031 : YZServiceHandler
         _sb.Append("<br>");
         _sb.Append("電腦程式需求單進度更新訊息如下：<br>");
         _sb.AppendFormat("系統類別：{0}<br>", formData.FRM031.SystemName);
-        _sb.AppendFormat("接案人：{0}<br>", formData.FRM031.ReceiveEmpDetail);
+        _sb.AppendFormat("接案人：{0}<br>", formData.FRM031.ReceiveEmpDetail.Replace(formData.FRM031.ReceiveEmpNo + "_", ""));
         _sb.AppendFormat("主旨：{0}<br>", formData.FRM031.Gist);
         _sb.AppendFormat("接單日期：{0}<br>", Convert.ToDateTime(formData.FRM031.AcceptDate).FormatString());
         _sb.AppendFormat("預計完成日：{0}<br>", efdate);
-        _sb.AppendFormat("工時估算：{0}<br>", frm031_d1[0].ExpfinishHourD);
-        _sb.AppendFormat("實際完成日：{0}<br>", Convert.ToDateTime(formData.FRM031.ActfinishDate).FormatString());
-        _sb.AppendFormat("交付驗收日：{0}<br>", Convert.ToDateTime(formData.FRM031.DeliveryDate).FormatString());
+        _sb.AppendFormat("工時估算：{0}<br>", Math.Truncate(frm031_d1[0].ExpfinishHourD) + "小時");
+        if (!string.IsNullOrEmpty(frm031_d1[0].ActfinishDateD))
+            _sb.AppendFormat("實際完成日：{0}<br>", Convert.ToDateTime(frm031_d1[0].ActfinishDateD).FormatString());
+        else
+            _sb.AppendFormat("實際完成日：{0}<br>", "");
+        if (!string.IsNullOrEmpty(frm031_d1[0].DeliveryDateD))
+            _sb.AppendFormat("交付驗收日：{0}<br>", Convert.ToDateTime(frm031_d1[0].DeliveryDateD).FormatString());
+        else
+            _sb.AppendFormat("交付驗收日：{0}<br>", "");
         _sb.AppendFormat("更新說明：<br>{0}<br>", frm031_d1[0].UpdateList);
         _sb.AppendFormat("表單連結：{0}<br>", formurl);
         _sb.Append("<br>");
