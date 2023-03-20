@@ -49,10 +49,10 @@ public class eForm031 : YZServiceHandler
             case "F":
                 break;
             default:
-                //result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                //result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                //result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
-                //result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
                 break;
         }
 
