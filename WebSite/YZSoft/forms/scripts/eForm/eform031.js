@@ -378,10 +378,10 @@ function addD1Row() {
         $("div[id=lblUpdateList]").eq(i).find('span').removeClass('text-primary');
         $("div[id=uctUpdateList_lblData]").eq(i).removeClass('text-primary');
     }
-    $('#dtpExpfinishDate input').val('');
-    $('#txtExpfinishHour input').val('');
-    $('#dtpActfinishDate input').val('');
-    $('#dtpDeliveryDate input').val('');
+    //$('#dtpExpfinishDate input').val('');
+    //$('#txtExpfinishHour input').val('');
+    //$('#dtpActfinishDate input').val('');
+    //$('#dtpDeliveryDate input').val('');
     $('#txtUpdateList textarea').val('');
 
     PostSave(this, false);

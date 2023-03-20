@@ -632,6 +632,11 @@
                         $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
                         $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
                         $("div[id=uctUpdateList_lblData]").eq(0).addClass('text-primary');
+
+                        $('#dtpExpfinishDate input').val($("div[id=lblExpfinishDateD]").eq(0).find('span').text());
+                        $('#txtExpfinishHour input').val($("div[id=lblExpfinishHourD]").eq(0).find('span').text());
+                        $('#dtpActfinishDate input').val($("div[id=lblActfinishDateD]").eq(0).find('span').text());
+                        $('#dtpDeliveryDate input').val($("div[id=lblDeliveryDateD]").eq(0).find('span').text());
                     }
                 }
                 
