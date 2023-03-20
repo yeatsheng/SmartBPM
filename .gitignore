@@ -8,4 +8,5 @@ Topco.Process/.vs/
 *.nupkg
 *.xdt
 *.pdb
+*.bak
 WebSite/packages/

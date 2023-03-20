@@ -236,7 +236,6 @@
     function backTo() {
 
         var matchCookies = decodeURIComponent(document.cookie).split(';').filter(function (c) { return c.indexOf('INBOX_QUERY=') >= 0 });
-        debugger;
         if (matchCookies.length == 0) {
             TOPCO.gotoInBox();
             return;

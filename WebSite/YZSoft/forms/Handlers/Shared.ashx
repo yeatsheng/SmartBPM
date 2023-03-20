@@ -191,6 +191,28 @@ public class Shared : YZServiceHandler
             _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
         }
     }
+
+    /// <summary>
+    /// 公開指定表單給登入對象
+    /// </summary>
+    /// <param name="context"></param>
+    public object SignHistory(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+             var data = yzReq.GetFromPostData<HandleFormModel>();
+
+            if (data == null || !data.taskid.HasValue) return null;
+
+            return _sharedSrv.GetSignHistory(data.taskid.Value);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }
+        return null;
+    }
 }
 
 class CoSignPostModel
