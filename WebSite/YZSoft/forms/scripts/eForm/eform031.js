@@ -54,8 +54,10 @@
                     }
                     TOPCO.setFormValue('FRM031', 'DisposeList', disposelist.join("<br><br>"));
                     TOPCO.setFormValue('FRM031', 'ExpfinishDate', $("div[id=lblExpfinishDateD]").eq(0).find('span').text());
-                    if ($("div[id=lblActfinishDateD]").eq(0).find('span').text() != '' && $("div[id=lblDeliveryDateD]").eq(0).find('span').text() != '') {
-                        TOPCO.setFormValue('FRM031', 'ActfinishDate', $("div[id=lblActfinishDateD]").eq(0).find('span').text());
+                    if ($("div[id=lblActfinishDateD]").eq(0).find('span').text() != '') {
+                        TOPCO.setFormValue('FRM031', 'ActfinishDate', $("div[id=lblActfinishDateD]").eq(0).find('span').text());                       
+                    }
+                    if ($("div[id=lblDeliveryDateD]").eq(0).find('span').text() != '') {
                         TOPCO.setFormValue('FRM031', 'DeliveryDate', $("div[id=lblDeliveryDateD]").eq(0).find('span').text());
                     }
                 }
@@ -350,9 +352,11 @@ function addD1Row() {
     $("div[id=lblExpfinishDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpExpfinishDate input').val())));
     $("div[id=hidExpfinishDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpExpfinishDate input').val())));
     $("div[id=lblExpfinishHourD]").eq(0).find('span').text($('#txtExpfinishHour input').val());
-    if ($('#dtpActfinishDate input').val() != '' && $('#dtpDeliveryDate input').val() != '') {
+    if ($('#dtpActfinishDate input').val() != '') {
         $("div[id=lblActfinishDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpActfinishDate input').val())));
         $("div[id=hidActfinishDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpActfinishDate input').val())));
+    }
+    if ($('#dtpDeliveryDate input').val() != '') {
         $("div[id=lblDeliveryDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpDeliveryDate input').val())));
         $("div[id=hidDeliveryDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpDeliveryDate input').val())));
     }

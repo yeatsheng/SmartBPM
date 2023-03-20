@@ -85,7 +85,7 @@ public class eForm031 : YZServiceHandler
                     ExecDate = DateTime.Now,
                     Receiver = formData.APP_EFORM_COMMON.ApplyEmpNo,
                     CcReceiver = formData.FRM031.ReceiveEmpNo,
-                    Subject = string.Format("【通知】電腦程式需求單({0})", formData.APP_EFORM_COMMON.FormInstID),
+                    Subject = string.Format("【通知】電腦程式需求單({0}) - 專案進度更新", formData.APP_EFORM_COMMON.FormInstID),
                     Body = mailContent.ToString()
                 })
             };
