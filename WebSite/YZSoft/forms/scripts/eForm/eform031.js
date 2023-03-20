@@ -330,7 +330,13 @@ function addD1Row() {
         return;
     }
     //檢核輸入資料與前一筆資料是否相同。若更新歷程的明細有資料，最後一筆欄位有值的資料與目前輸入欄位的值相同時
-    if (length > 0 && formatInputDate(new Date($('#dtpExpfinishDate input').val())) == formatInputDate(new Date($("div[id=lblExpfinishDateD]").eq(0).find('span').text()))) {
+    if (length > 0 &&
+        (formatInputDate(new Date($('#dtpExpfinishDate input').val())) == formatInputDate(new Date($("div[id=lblExpfinishDateD]").eq(0).find('span').text())))
+        && (formatInputDate(new Date($('#dtpActfinishDate input').val())) == formatInputDate(new Date($("div[id=lblActfinishDateD]").eq(0).find('span').text())))
+        && (formatInputDate(new Date($('#dtpDeliveryDate input').val())) == formatInputDate(new Date($("div[id=lblDeliveryDateD]").eq(0).find('span').text())))
+        && ($('#txtExpfinishHour input').val() == $("div[id=lblExpfinishHourD]").eq(0).find('span').text())
+        && ($('#txtUpdateList textarea').val() == $("div[id=uctUpdateList_lblData]").eq(0).text())
+    ) {
         alert(validateMsg['d1SameValue']);
         return;
     }
