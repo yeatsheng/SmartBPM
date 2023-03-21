@@ -417,7 +417,7 @@ public class FRM031Service
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
                 xtime = DateTime.Now.ToString("HH:mm:ss"),
                 plan_subj_c = formData.FRM031.Gist,
-                pps_cocode = formData.FRM031.CoCode,
+                pps_cocode = formData.APP_EFORM_COMMON.Cocode,
                 pps_empno = formData.APP_EFORM_COMMON.ApplyEmpNo,
                 pps_deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
                 pps_date = "",
