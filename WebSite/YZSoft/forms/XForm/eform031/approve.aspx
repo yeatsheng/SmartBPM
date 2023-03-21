@@ -78,6 +78,7 @@
             }
             if (bpStation.Equals("E"))
             {
+                divDTitle.Visible = false;
                 divCStation.Visible = true;
                 lblForwardBpRoleName.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
@@ -95,6 +96,7 @@
             }
             if (bpStation.Equals("F") || bpStation.Equals("G") || bpStation.Equals("FINISH"))
             {
+                divDTitle.Visible = false;
                 divCStation.Visible = true;
                 lblForwardBpRoleName.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
@@ -125,6 +127,7 @@
             }
             if (bpStation.Equals(""))
             {
+                divDTitle.Visible = false;
                 divCStation.Visible = true;
                 lblForwardBpRoleName.Visible = true;
                 lblReceiveEmpDetail.Visible = true;
