@@ -44,8 +44,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     /// 指定申請人工號
     /// </summary>
     public string ApplyEmpNo { get; set; }
-
-
+    /// <summary>
+    /// 指定申請部門名稱
+    /// </summary>
+    public string ApplyDeptName { get; set; }
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -97,13 +99,13 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
         if (!ReadOnly)
         {
-            lblApplyEmpNo.Text = userInfo.UserID;
-            lblApplyEmpName.Text = userInfo.UserName;
+            lblApplyEmpNo.Text = ApplyEmpNo ?? userInfo.UserID;
+            lblApplyEmpName.Text = ApplyEmpName ?? userInfo.UserName;
             lblApplyDate.Text = applyDate.FormatString();
             hidApplyEmpNo.Text = userInfo.UserID;
             hidApplyDate.Text = applyDate.ToString();
             hidApplyDeptNO.Text = userInfo.UserDeptNo;
-            lblApplyDeptName.Text = hidApplyDeptName.Text = userInfo.UserDeptName;
+            lblApplyDeptName.Text = hidApplyDeptName.Text = ApplyDeptName ?? userInfo.UserDeptName;
             lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
             hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
             lblTitle.Text = userInfo.UserDutyScript;
