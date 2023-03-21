@@ -195,17 +195,35 @@
                             $.each(data, function (k, v) {
                                 //在收件匣開啟
                                 if (v.StepID !== undefined && v.StepID !== '') {
-                                    if (v.NodeName === '開始' && v.OwnerAccount === YZSoft.LoginUser.Account) {
-
+                                    //發起人、階層主管(原本簽核人和代理人)
+                                    if ((v.NodeName === '開始' && v.OwnerAccount === YZSoft.LoginUser.Account) || (v.NodeName.indexOf('階層主管') !== -1 && (v.OwnerAccount === YZSoft.LoginUser.Account || v.AgentAccount === YZSoft.LoginUser.Account))) {
+                                        //權限開放
+                                        TOPCO.allowFormCopy(true);
+                                        TOPCO.allowFormReadFiles(true);
+                                        TOPCO.allowFormReadForm(true);
                                     }
-                                    //階層主管(原本簽核人和代理人)
-                                    if (v.NodeName.indexOf('階層主管') !== -1 && (v.OwnerAccount === YZSoft.LoginUser.Account || v.AgentAccount === YZSoft.LoginUser.Account)) {
-                                       
+                                    else {
+                                        //權限鎖定
+                                        TOPCO.allowFormCopy();
+                                        TOPCO.allowFormReadFiles();
+                                        TOPCO.allowFormReadForm();
                                     }
                                 }
                                 //在其他非收件匣的匣開啟
                                 else {
-
+                                    //發起人、階層主管處理人
+                                    if ((v.NodeName === '開始' && v.HandlerAccount === YZSoft.LoginUser.Account) || (v.NodeName.indexOf('階層主管') !== -1 && v.HandlerAccount === YZSoft.LoginUser.Account)) {
+                                        //權限開放
+                                        TOPCO.allowFormCopy(true);
+                                        TOPCO.allowFormReadFiles(true);
+                                        TOPCO.allowFormReadForm(true);
+                                    }
+                                    else {
+                                        //權限鎖定
+                                        TOPCO.allowFormCopy();
+                                        TOPCO.allowFormReadFiles();
+                                        TOPCO.allowFormReadForm();
+                                    }
                                 }
                             });
 
