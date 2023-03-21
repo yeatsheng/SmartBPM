@@ -36,6 +36,17 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     /// </summary>
     public string OnClientDeptChange { get; set; }
 
+    /// <summary>
+    /// 指定申請人名稱
+    /// </summary>
+    public string ApplyEmpName { get; set; }
+    /// <summary>
+    /// 指定申請人工號
+    /// </summary>
+    public string ApplyEmpNo { get; set; }
+
+
+
     protected void Page_Load(object sender, EventArgs e)
     {
         BindingControl();

@@ -312,6 +312,7 @@ TOPCO = {
         });
     },//跳出提示訊息
     confirm: function (msg, func, icon) {
+        debugger;
         TOPCO.initSwal();
         Swal.fire({
             icon: icon,
@@ -400,6 +401,12 @@ agent.on({
             var body = document.getElementsByTagName('body')[0];
             parentBody.className = '';
             body.className = '';
+
+            if (targetDiv === undefined) {
+                window.clearInterval(intervalId);
+                return;
+            }
+
             targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
         }, 10);
 
