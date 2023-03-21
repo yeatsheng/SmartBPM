@@ -338,10 +338,10 @@ TOPCO = {
     },
     allowFormCopy: function (isAllow) {
         if (isAllow === true) {
-            $('iframe body').removeClass('no-select');
+            $('body').removeClass('no-select');
             return;
         }
-        $('iframe body').addClass('no-select');
+        $('body').addClass('no-select');
     },//禁止/開放頁面選取功能
     allowFormReadFiles: function (isAllow) {
         if (isAllow === true) {

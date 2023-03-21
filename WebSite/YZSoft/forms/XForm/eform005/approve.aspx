@@ -226,7 +226,7 @@
                             });
                             TOPCO.allowFormCopy(isAllow);
                             TOPCO.allowFormReadFiles(isAllow);
-                            TOPCO.allowFormReadForm(isAllow);
+                            TOPCO.allowFormPrint(isAllow);
                         } catch (e) {
                             console.log(e);
                             return;
