@@ -423,7 +423,7 @@
                         </div>
                         <div class="col-12 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_ProjectUpdate", "■  專案進度與更新歷程")%></span></div>
                         <div id="divDTitle" runat="server">
-                            <div class="row TBborder mt-4">
+                            <div class="row TBborder">
                                 <div class="col-2 Title bg-gray">
                                     <%=PageLangs.Get("EForm031_AcceptDate", "接單日期")%>
                                 </div>
