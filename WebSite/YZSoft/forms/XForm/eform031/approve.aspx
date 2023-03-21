@@ -559,8 +559,8 @@
                         </table>
                     </div>
                     <div id="divEStation" runat="server" visible="false">
-                        <div class="col-2 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_AcceptanceContent", "■  驗收內容")%></span></div>
-                        <div class="row TBborder mt-4">
+                        <div class="col-12 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_AcceptanceContent", "■  驗收內容")%></span></div>
+                        <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span id="spanCheckList" class="font-red" runat="server" visible="false">*</span>
                                 <%=PageLangs.Get("EForm031_CheckList", "驗收意見")%>
