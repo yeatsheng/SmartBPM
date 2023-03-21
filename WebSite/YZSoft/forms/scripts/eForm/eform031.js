@@ -44,15 +44,16 @@
                     TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
                 if (bpStation == "D") {
-                    var disposelist = [];
-                    if ($('#hidDisposeList input').val() != '') {
-                        disposelist.push($('#hidDisposeList input').val());
-                    }
-                    var newdisposelist = $("#txtDisposeList textarea").val();
-                    if (newdisposelist != '') {
-                        disposelist.push(newdisposelist);
-                    }
-                    TOPCO.setFormValue('FRM031', 'DisposeList', disposelist.join("<br><br>"));
+                    //多位接案人狀況
+                    //var disposelist = [];
+                    //if ($('#hidDisposeList input').val() != '') {
+                    //    disposelist.push($('#hidDisposeList input').val());
+                    //}
+                    //var newdisposelist = $("#txtDisposeList textarea").val();
+                    //if (newdisposelist != '') {
+                    //    disposelist.push(newdisposelist);
+                    //}
+                    //TOPCO.setFormValue('FRM031', 'DisposeList', disposelist.join("<br><br>"));
                     TOPCO.setFormValue('FRM031', 'ExpfinishDate', $("div[id=lblExpfinishDateD]").eq(0).find('span').text());
                     if ($("div[id=lblActfinishDateD]").eq(0).find('span').text() != '') {
                         TOPCO.setFormValue('FRM031', 'ActfinishDate', $("div[id=lblActfinishDateD]").eq(0).find('span').text());                       
