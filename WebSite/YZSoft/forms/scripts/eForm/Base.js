@@ -549,8 +549,7 @@ agent.on({
                             if (tid === undefined) return;
 
                             var applyempno = ''; //發起人
-                            var ownerA = []; //階層主管簽核人或代理人
-                            var handlerA = []; //階層主管處理人
+                            var ownerA = []; //階層主管
                             var isAllow = false;
                             var postData = { taskid: tid };
                             $.ajax({
@@ -570,14 +569,10 @@ agent.on({
                                                 applyempno = v.OwnerAccount;
                                             if (v.NodeName.indexOf('階層主管') !== -1) {
                                                 ownerA.push(v.OwnerAccount);
-                                                handlerA.push(v.HandlerAccount);
-                                                if (v.AgentAccount !== undefined && v.AgentAccount !== '' && v.AgentAccount !== null) {
-                                                    ownerA.push(v.AgentAccount);
-                                                }
                                             }
 
-                                            //發起人、階層主管簽核人或代理人、階層主管處理人
-                                            if ((applyempno === YZSoft.LoginUser.Account) || (ownerA.indexOf(YZSoft.LoginUser.Account) !== -1) || (handlerA.indexOf(YZSoft.LoginUser.Account) !== -1)) {
+                                            //發起人、階層主管
+                                            if ((applyempno === YZSoft.LoginUser.Account) || (ownerA.indexOf(YZSoft.LoginUser.Account) !== -1)) {
                                                 //權限開放
                                                 isAllow = true;
                                             }
