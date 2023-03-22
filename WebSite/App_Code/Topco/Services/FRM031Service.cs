@@ -47,7 +47,7 @@ public class FRM031Service
         var deptno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? GetDeptNo(formData.APP_EFORM_COMMON.Cocode, misadmin) : formData.APP_EFORM_COMMON.ApplyDeptNO;
         var empno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? misadmin : formData.APP_EFORM_COMMON.ApplyEmpNo;
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
-        if(new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman))
+        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman) && nextUsers.Split(';').ToList().Count() > 1)
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
@@ -69,7 +69,7 @@ public class FRM031Service
             bpChainId = "supers-5";
         }
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman))
+        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman) && nextUsers.Split(';').ToList().Count() > 1)
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
