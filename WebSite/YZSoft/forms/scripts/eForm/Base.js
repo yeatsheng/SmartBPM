@@ -576,21 +576,10 @@ agent.on({
                                                 }
                                             }
 
-                                            //在收件匣開啟
-                                            if (v.StepID !== undefined && v.StepID !== '' && v.StepID !== null) {
-                                                //發起人、階層主管(原本簽核人和代理人)
-                                                if ((applyempno === YZSoft.LoginUser.Account) || (ownerA.indexOf(YZSoft.LoginUser.Account) !== -1)) {
-                                                    //權限開放
-                                                    isAllow = true;
-                                                }
-                                            }
-                                            //在其他非收件匣的匣開啟
-                                            else {
-                                                //發起人、階層主管處理人
-                                                if ((applyempno === YZSoft.LoginUser.Account) || (handlerA.indexOf(YZSoft.LoginUser.Account) !== -1)) {
-                                                    //權限開放
-                                                    isAllow = true;
-                                                }
+                                            //發起人、階層主管簽核人或代理人、階層主管處理人
+                                            if ((applyempno === YZSoft.LoginUser.Account) || (ownerA.indexOf(YZSoft.LoginUser.Account) !== -1) || (handlerA.indexOf(YZSoft.LoginUser.Account) !== -1)) {
+                                                //權限開放
+                                                isAllow = true;
                                             }
                                         });
                                         TOPCO.allowFormCopy(isAllow);
