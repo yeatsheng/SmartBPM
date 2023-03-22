@@ -227,6 +227,7 @@
                             TOPCO.allowFormCopy(isAllow);
                             TOPCO.allowFormReadFiles(isAllow);
                             TOPCO.allowFormPrint(isAllow);
+                            TOPCO.allowFormReadForm(isAllow);
                         } catch (e) {
                             console.log(e);
                             return;
