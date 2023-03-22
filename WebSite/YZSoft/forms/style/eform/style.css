@@ -1892,6 +1892,16 @@ input[type=date]::-webkit-clear-button {
     opacity: 1;
 }
 
+.yz-xform-field-attachments-item {
+    background: #EFF9D7;
+    margin-bottom: -1px;
+    border: 1px solid #BCCB96;
+    box-sizing: border-box;
+    line-height: 33px;
+    height: 35px;
+    position: relative;
+    overflow: hidden;
+}
 
 @media print {
     body {
@@ -1924,4 +1934,16 @@ input[type=date]::-webkit-clear-button {
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
+}
+
+span.uploader {
+    background: #CFE1A2;
+    color: #3F5014;
+    padding: 5px;
+    border-radius: 7px;
+    margin-left: 10px;
+}
+
+.yz-xform-field-attachments-item a {
+    background: no-repeat 7px 7px;
 }
