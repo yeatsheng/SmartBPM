@@ -477,7 +477,6 @@ agent.on({
         });
 
         if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
-        if (!isNaN(TOPCO.getUrlParams().tid)) handlerFormPermission();
 
         if (/(iPhone|iPad)/i.test(navigator.userAgent)) {
             console.log('is iphone');
@@ -551,71 +550,6 @@ agent.on({
                     return;
                 }
             });
-        }
-        function handlerFormPermission() {
-            var tid = TOPCO.getUrlParams().tid;
-
-            if (tid === undefined) return;
-
-            var applyempno = ''; //發起人
-            var ownerA = []; //階層主管簽核人或代理人
-            var handlerA = []; //階層主管處理人
-            var isAllow = false;
-            var postData = { taskid: tid };
-            $.ajax({
-                type: 'Post',
-                url: '../../Handlers/Shared.ashx?method=SignHistory',
-                async: true,
-                data: JSON.stringify(postData),
-                success: function (result) {
-                    try {
-                        var data = TOPCO.jsonStringToObj(result);
-                        if (data.success !== undefined && !data.success) {
-                            alert(data.errorMessage);
-                            return;
-                        }
-                        $.each(data, function (k, v) {
-                            if (v.NodeName === '開始')
-                                applyempno = v.OwnerAccount;
-                            if (v.NodeName.indexOf('階層主管') !== -1) {
-                                ownerA.push(v.OwnerAccount);
-                                handlerA.push(v.HandlerAccount);
-                                if (v.AgentAccount !== undefined && v.AgentAccount !== '' && v.AgentAccount !== null) {
-                                    ownerA.push(v.AgentAccount);
-                                }
-                            }
-
-                            //在收件匣開啟
-                            if (v.StepID !== undefined && v.StepID !== '' && v.StepID !== null) {
-                                //發起人、階層主管(原本簽核人和代理人)
-                                if ((applyempno === YZSoft.LoginUser.Account) || (ownerA.indexOf(YZSoft.LoginUser.Account) !== -1)) {
-                                    //權限開放
-                                    isAllow = true;
-                                }
-                            }
-                            //在其他非收件匣的匣開啟
-                            else {
-                                //發起人、階層主管處理人
-                                if ((applyempno === YZSoft.LoginUser.Account) || (handlerA.indexOf(YZSoft.LoginUser.Account) !== -1)) {
-                                    //權限開放
-                                    isAllow = true;
-                                }
-                            }
-                        });
-                        TOPCO.allowFormCopy(isAllow);
-                        TOPCO.allowFormReadFiles(isAllow);
-                        TOPCO.allowFormPrint(isAllow);
-                        TOPCO.allowFormReadForm(isAllow);
-                    } catch (e) {
-                        console.log(e);
-                        return;
-                    }
-                },
-                error: function (jqXHR, textStatus, errorThrown) {
-                    returnData = null;
-                    return;
-                }
-            });  
         }
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
