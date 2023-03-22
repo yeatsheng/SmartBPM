@@ -104,16 +104,16 @@ public class eForm031 : YZServiceHandler
         var frm031_d1 = formData.FRM031_D1;
         var count = frm031_d1.Count;
         var efdate = Convert.ToDateTime(frm031_d1[0].ExpfinishDateD).FormatString();
-        var efhour = Convert.ToString(Math.Truncate(frm031_d1[0].ExpfinishHourD));
+        var efhour = Convert.ToString(frm031_d1[0].ExpfinishHourD);
         var actdate = !string.IsNullOrEmpty(frm031_d1[0].ActfinishDateD) ? Convert.ToDateTime(frm031_d1[0].ActfinishDateD).FormatString() : "";
         var delidate = !string.IsNullOrEmpty(frm031_d1[0].DeliveryDateD) ? Convert.ToDateTime(frm031_d1[0].DeliveryDateD).FormatString() : "";
         if (count > 1 && frm031_d1[1].ExpfinishDateD != frm031_d1[0].ExpfinishDateD)
         {
             efdate = "<span style=\"text-decoration: line-through;\">" + Convert.ToDateTime(frm031_d1[1].ExpfinishDateD).FormatString() + "</span> -> <span style=\"Color:red;\">" + Convert.ToDateTime(frm031_d1[0].ExpfinishDateD).FormatString() + "</span>";
         }
-        if (count > 1 && Math.Truncate(frm031_d1[1].ExpfinishHourD) != Math.Truncate(frm031_d1[0].ExpfinishHourD))
+        if (count > 1 && frm031_d1[1].ExpfinishHourD != frm031_d1[0].ExpfinishHourD)
         {
-            efhour = "<span style=\"text-decoration: line-through;\">" + Math.Truncate(frm031_d1[1].ExpfinishHourD) + "</span> -> <span style=\"Color:red;\">" + Math.Truncate(frm031_d1[0].ExpfinishHourD) + "</span>";
+            efhour = "<span style=\"text-decoration: line-through;\">" + frm031_d1[1].ExpfinishHourD + "</span> -> <span style=\"Color:red;\">" + frm031_d1[0].ExpfinishHourD + "</span>";
         }
         if (count > 1 && frm031_d1[1].ActfinishDateD != frm031_d1[0].ActfinishDateD)
         {
