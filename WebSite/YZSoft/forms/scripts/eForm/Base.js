@@ -566,7 +566,7 @@ agent.on({
                                             return;
                                         }
                                         $.each(data, function (k, v) {
-                                            if (v.NodeName === '開始')
+                                            if (v.NodeName.index('開始') !== -1)
                                                 applyempno = v.OwnerAccount;
                                             if (v.NodeName.indexOf('階層主管') !== -1) {
                                                 //原本簽核人
