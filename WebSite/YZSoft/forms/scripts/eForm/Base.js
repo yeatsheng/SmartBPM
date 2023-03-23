@@ -549,7 +549,8 @@ agent.on({
                             if (tid === undefined) return;
 
                             var applyempno = ''; //發起人
-                            var ownerA = []; //階層主管
+                            var owner = []; //階層主管
+                            var cosign = [];//加簽
                             var isAllow = false;
                             var postData = { taskid: tid };
                             $.ajax({
@@ -568,11 +569,17 @@ agent.on({
                                             if (v.NodeName === '開始')
                                                 applyempno = v.OwnerAccount;
                                             if (v.NodeName.indexOf('階層主管') !== -1) {
-                                                ownerA.push(v.OwnerAccount);
+                                                //原本簽核人
+                                                if (v.ConSignBy === null)
+                                                    owner.push(v.OwnerAccount);
+                                                //加簽的人只在收件匣有權限
+                                                else
+                                                    if (v.HandlerAccount === null)
+                                                        cosign.push(v.OwnerAccount);
                                             }
 
                                             //發起人、階層主管
-                                            if ((applyempno === YZSoft.LoginUser.Account) || (ownerA.indexOf(YZSoft.LoginUser.Account) !== -1)) {
+                                            if ((applyempno === YZSoft.LoginUser.Account) || (owner.indexOf(YZSoft.LoginUser.Account) !== -1) || (cosign.indexOf(YZSoft.LoginUser.Account) !== -1)) {
                                                 //權限開放
                                                 isAllow = true;
                                             }
