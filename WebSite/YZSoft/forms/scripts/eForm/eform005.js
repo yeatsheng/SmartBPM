@@ -131,14 +131,14 @@ function validationD1(data) {
         if (msg != '')
             return msg;
     }
-    if (frm005['Topic'] == '') {
+    if (frm005['Topic'] == '' || frm005['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
         msg += (validateMsg['txtTopicValue'] + '\n');
         result = false;
         $("div[id=lblTopicTitle]").find('span').addClass('font-red');
         if (msg != '')
             return msg;
     }
-    if (frm005['Context'] == '') {
+    if (frm005['Context'] == '' || frm005['Context'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
         msg += (validateMsg['txtContextValue'] + '\n');
         result = false;
         $("div[id=lblContextTitle]").find('span').addClass('font-red');
