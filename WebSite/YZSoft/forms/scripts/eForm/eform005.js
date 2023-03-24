@@ -163,7 +163,7 @@ function ApplyTypeValueChange(val, e, target) {
     else {
         $('#divExp').addClass('d-none');
     }
-    $(target).find('span').text($(target).parent().parent().find('select option:selected').attr('applytypetip'));
+    /*$(target).find('span').text($(target).parent().parent().find('select option:selected').attr('applytypetip'));*/
     return false;
 }
 function ApplyTypeChange(val, e, target) {
