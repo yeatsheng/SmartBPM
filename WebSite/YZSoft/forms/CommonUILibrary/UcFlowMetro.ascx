@@ -147,7 +147,7 @@
                         matchData = matchData[0];
 
                         if (isConsignStep === true) {
-                            $runnginTR.find('td.SignCell').append('<div>' + extraDesc + ' By ' + matchData.ConSignBy + '</div>');
+                            $runnginTR.find('td.SignCell').append('<div>' + extraDesc + ' by ' + matchData.ConSignBy + '</div>');
                         }
 
                         if (matchData.IsRisedConsign === true && matchData.FinishAt !== null) {

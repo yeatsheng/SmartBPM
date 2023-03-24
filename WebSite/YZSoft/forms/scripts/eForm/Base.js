@@ -469,7 +469,9 @@ agent.on({
         //有EIP外框
         if (window.parent.parent.location.href != window.parent.location.href) {
             var eipPrint = window.parent.parent.document.getElementById('panelicon');
-            if (eipPrint !== null) eipPrint.remove();
+            if (eipPrint !== null) {
+                eipPrint.style.display = "none";
+            }
         }
 
         TOPCO.FnsReady.forEach(function (f) {
@@ -654,4 +656,11 @@ $(document).keydown(function (e) {
 
     if (key === 13) return false;
 
+});
+
+$(window).bind('beforeunload', function (e) {
+    var eipPrint = window.parent.parent.document.getElementById('panelicon');
+    if (eipPrint === null || eipPrint === undefined) return;
+    eipPrint.style.removeProperty('display');
+    debugger;
 });
