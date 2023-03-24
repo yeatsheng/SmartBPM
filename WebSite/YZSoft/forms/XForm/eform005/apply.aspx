@@ -54,14 +54,20 @@
             ddlApplyType.Items.Add(listitem);
         }
 
+        var applytypetiphr = "";
+        var tiptitlekey = "";
         //類別選單多語化
         foreach (ListItem listItem in ddlApplyType.Items)
         {
             if (!string.IsNullOrEmpty(listItem.Attributes["titlekey"]))
                 listItem.Text = PageLangs.Get(listItem.Attributes["titlekey"], listItem.Text);
             if (!string.IsNullOrEmpty(listItem.Attributes["applytypetip"]) && !string.IsNullOrEmpty(listItem.Attributes["tiptitlekey"]))
-                lblApplyTypeExp.Text = PageLangs.Get(listItem.Attributes["tiptitlekey"], lblApplyTypeExp.Text);
+            {
+                applytypetiphr = listItem.Attributes["applytypetip"];
+                tiptitlekey = listItem.Attributes["tiptitlekey"];
+            }
         }
+        lblApplyTypeExp.Text = PageLangs.Get(tiptitlekey, applytypetiphr);
         foreach (ListItem listItem in rblIsReportToChairman.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform005_ReportToChairman_{0}", listItem.Value), listItem.Text);
