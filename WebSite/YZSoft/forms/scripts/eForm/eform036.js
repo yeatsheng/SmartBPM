@@ -17,3 +17,43 @@ function validation(data) {
 
     return msg == '';
 }
+
+function SystemValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    if (val !== '') {
+        $('#divStep2').removeClass('d-none');
+    }
+    else {
+        $('#divStep2').addClass('d-none');
+    }
+    if (val === '2') {
+        $('#divEForm').removeClass('d-none');
+    }
+    else {
+        $('#divEForm').addClass('d-none');
+    }
+    if (val === '3') {
+        $('#divReport').removeClass('d-none');
+    }
+    else {
+        $('#divReport').addClass('d-none');
+    }
+    return true;
+}
+function ReportClassValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    if (val === '1' || val === '3') {
+        $('#dtpReportDate').removeClass('d-none');
+        $('#ddlWeek').addClass('d-none');
+        $('#lblDateTitle').removeClass('d-none');
+        $('#lblWeekTitle').addClass('d-none');
+    }
+    else if (val === '2') {
+        $('#dtpReportDate').addClass('d-none');
+        $('#ddlWeek').removeClass('d-none');
+        $('#lblDateTitle').addClass('d-none');
+        $('#lblWeekTitle').removeClass('d-none');
+    }
+    return true;
+}
+

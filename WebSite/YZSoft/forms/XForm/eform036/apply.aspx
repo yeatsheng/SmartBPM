@@ -17,9 +17,48 @@
     {
         var masterTable = "FRM036";
         var srv = new FRM036Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform036_FormName", "資料異動申請單");
-    }
 
+        // 多國語處理
+        InitializeLang();
+
+        ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
+        ddlSystemId.DataBind();
+        ddlSystemId.Items.Insert(0, "");
+
+        if (LoginUser.CoCode.Equals("H"))
+        {
+            rblReportClass.Items.Add(new ListItem("建越工程日誌","3"));
+        }
+
+        ddlSystemId.XDataBind = ddlSystemId.GetBPMBindingString(masterTable);
+        hidSystemName.XDataBind = hidSystemName.GetBPMBindingString(masterTable);
+        rblReportClass.XDataBind = rblReportClass.GetBPMBindingString(masterTable);
+        hidReportClassName.XDataBind = hidReportClassName.GetBPMBindingString(masterTable);
+
+        hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
+        hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
+        hidReportClassName.Express = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
+        hidReportClassName.HiddenExpress = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
+
+        ucSelectCoSign.DialogSource = srv.GetCoSign(LoginUser.CoCode);
+    }
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+        uceFormHeader.FormName = PageLangs.Get("eform036_FormName", "資料異動申請單");
+        lblSystemIdTitle.Text = PageLangs.Get("EForm036_SystemId", "系統類別");
+        lblGistTitle.Text = PageLangs.Get("EForm036_Gist", "主旨");
+        lblRemarkTitle.Text = PageLangs.Get("EForm036_Remark", "原因說明");
+        lblDateTitle.Text= PageLangs.Get("EForm036_ReportDate", "欲調整日期");
+        lblWeekTitle.Text= PageLangs.Get("EForm036_ReportWeek", "欲調整週數");
+        ucSelectCoSign.DialogBtnText = PageLangs.Get("EForm005_staff unit", "會簽幕僚單位");
+        foreach (ListItem listItem in ddlSystemId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform036_System_{0}", listItem.Value), listItem.Text);
+        }
+    }
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -45,14 +84,130 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <div class="row TBborder mt-4">
+                        <div class="col-12 ContentB bg-gray fw-bolder">
+                            <%=PageLangs.Get("EForm036_Step1", "Step 1. 依需求選取系統類別")%>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblSystemIdTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDropDownList ID="ddlSystemId" DataValueField="SystemId" DataTextField="SystemName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidSystemName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                           <%=PageLangs.Get("EForm036_FinishDate", "需求完成日")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDateTimePicker ID="dtpFinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblGistTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblRemarkTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtRemark" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div id="divStep2" class="row TBborder mt-4 d-none">
+                        <div class="col-12 ContentB bg-gray fw-bolder">
+                            <%=PageLangs.Get("EForm036_Step2", "Step 2. 填寫異動內容")%>
+                        </div>
+                    </div>
+                    <div id="divEForm" class="d-none">
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm036_EFormClass", "表單類別")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDropDownList ID="XDropDownList1" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm036_Step2", "表單編號")%>
+                            </div>
+                            <div class="col-2 ContentB">
+                                <aspxform:XTextBox ID="XTextBox2" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm036_Step2", "表單發起日")%>
+                            </div>
+                            <div class="col-6 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateS" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <div class="symbol">&nbsp;~&nbsp;</div>
+                                <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <button class="btn btn-secondary" type="button" onclick="SelectD1Row();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
+                            </div>
+                            <div class="row TBborder">
+                                <div class="col-12 ContentB">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="divReport" class="d-none">
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("eform036_Report", "日/週報")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblReportClass" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" Text="日報" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="2" Text="週報"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="hidReportClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">                               
+                                <aspxform:XLabel ID="lblDateTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblWeekTitle" runat="server"></aspxform:XLabel>                               
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpReportDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                <button class="btn btn-secondary" type="button" onclick="SelectD1Row();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <div class="col-12">
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform036_Desc", "注意事項")%>：
+                            </h2>
+                            <p class="ListText font-red">
+                                <%=PageLangs.Get("eform036_Exp1", "1.原因說明欄請詳填修改理由。")%>
+                            </p>
+                            <p class="ListText font-red">
+                                <%=PageLangs.Get("eform036_Exp2", "2.選取表單異動時，")%><span class="fw-bolder"><%=PageLangs.Get("eform036_Exp2_1", "僅能異動自己發起且已歸檔的表單")%></span><%=PageLangs.Get("eform036_Exp2_2", "，可透過查詢功能查詢欲異動的表單，並選擇為異動資料。")%>
+                            </p>
+                            <p class="ListText font-red">
+                                <%=PageLangs.Get("eform036_Exp3", "3.選取表單異動時，此資料異動申請除原應簽核人員外，另將送至原表單的簽核人員進行簽核。")%>
+                            </p>
+                        </div>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>                  
                 </div>
             </section>
             <footer>
