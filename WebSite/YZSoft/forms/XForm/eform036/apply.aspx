@@ -25,6 +25,7 @@
         ddlSystemId.DataBind();
         ddlSystemId.Items.Insert(0, "");
 
+        //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
         {
             rblReportClass.Items.Add(new ListItem("建越工程日誌","3"));
@@ -57,6 +58,10 @@
         foreach (ListItem listItem in ddlSystemId.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform036_System_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblReportClass.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform036_ReportClass_{0}", listItem.Value), listItem.Text);
         }
     }
 </script>
@@ -155,9 +160,38 @@
                                 <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <button class="btn btn-secondary" type="button" onclick="SelectD1Row();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
                             </div>
-                            <div class="row TBborder">
-                                <div class="col-12 ContentB">
-                                </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-12 TitleTleft">
+                                <table class="table table-bordered" id="table1" runat="server">
+                                    <thead class="table-secondary">
+                                        <tr class="table-secondary">
+                                            <td>
+                                                <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原資料(請依查詢結果選擇異動表單)")%></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <aspxform:XDropDownList ID="XDropDownList3" runat="server" CssClass="w-75"></aspxform:XDropDownList>
+                                                <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "選擇")%></button>
+                                            </td>
+                                        </tr>
+                                        <tr class="table-warning">
+                                            <td colspan="4">
+                                                <span class="font-red">*</span>
+                                                <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>                                   
+                                            </td>
+                                        </tr>                                        
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="text-center">
+                                            <td colspan="4">
+                                                <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -183,6 +217,57 @@
                                 <aspxform:XDateTimePicker ID="dtpReportDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-25"></aspxform:XDropDownList>
                                 <button class="btn btn-secondary" type="button" onclick="SelectD1Row();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="divERPTT" class="d-none">
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm036_SystemName", "系統名稱")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDropDownList ID="XDropDownList2" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-12 TitleTleft">
+                                <table class="table table-bordered" id="tableD1" runat="server">
+                                    <thead class="table-secondary">
+                                        <tr class="table-warning">
+                                            <td colspan="4">
+                                                <span class="font-red">*</span>
+                                                <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>                                   
+                                            </td>
+                                        </tr>
+                                        <tr class="text-center">
+                                            <td class="table-warning"></td>
+                                            <td class="table-warning fw-bolder w-25"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
+                                            <td class="table-secondary fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
+                                            <td class="table-danger fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="TBborder" style="width:100px;" id="thGno" runat="server"></td>
+                                            <td>
+                                                <aspxform:XDropDownList ID="XDropDownList4" runat="server" CssClass="w-100 pt-3"></aspxform:XDropDownList>
+                                                <aspxform:XTextBox ID="XTextBox5" runat="server" CssClass="w-100 pt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                            </td>
+                                            <td>
+                                                <aspxform:XTextBox ID="txtSourceData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                            </td>
+                                            <td>
+                                                <aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                            </td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="text-center">
+                                            <td colspan="4">
+                                                <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
                             </div>
                         </div>
                     </div>

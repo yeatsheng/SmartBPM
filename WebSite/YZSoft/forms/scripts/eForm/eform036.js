@@ -26,7 +26,7 @@ function SystemValueChange(val, e, target) {
     else {
         $('#divStep2').addClass('d-none');
     }
-    if (val === '2') {
+    if (val === '2' || val === '1' || val === '4') {
         $('#divEForm').removeClass('d-none');
     }
     else {
@@ -37,6 +37,12 @@ function SystemValueChange(val, e, target) {
     }
     else {
         $('#divReport').addClass('d-none');
+    }
+    if (val === '0' || val === '6') {
+        $('#divERPTT').removeClass('d-none');
+    }
+    else {
+        $('#divERPTT').addClass('d-none');
     }
     return true;
 }
