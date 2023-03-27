@@ -7,7 +7,7 @@ Ext.define('YZSoft.forms.field.DateTimePicker', {
     hourEleSelector: '.yz-xform-field-ele-hour',
     minutesEleSelector: '.yz-xform-field-ele-minutes',
     focusCls: 'yz-xform-field-focus',
-    dateFieldformat: 'Y-m-d',
+    dateFieldformat: 'Y/m/d',
     supportSpoor: true,
 
     constructor: function (agent, dom) {
@@ -85,7 +85,7 @@ Ext.define('YZSoft.forms.field.DateTimePicker', {
             strDate = Ext.String.format('{0} {1}:{2}', strDate, ctrls.dom.hour.value || '00', ctrls.dom.minutes.value || '00');
 
         var date = me.parseDate(strDate);
-        return date ? Ext.Date.format(date, 'Y-m-d H:i:s') : '';
+        return date ? Ext.Date.format(date, 'Y/m/d H:i:s') : '';
     },
 
     parseDate: function (strDate) {
@@ -99,10 +99,13 @@ Ext.define('YZSoft.forms.field.DateTimePicker', {
         else if (strDate.length == 16)
             strDate += ':00';
 
-        return Ext.Date.parse(strDate, 'Y-m-d H:i:s', true);
+        return Ext.Date.parse(strDate, 'Y/m/d H:i:s', true);
     },
 
     setValue: function (value) {
+
+        value = value.replaceAll('-', '/');
+
         var me = this,
             et = me.getEleType(),
             step = et.step,
@@ -116,7 +119,7 @@ Ext.define('YZSoft.forms.field.DateTimePicker', {
             strMinutes = '00';
         }
         else {
-            strDate = Ext.Date.format(date, 'Y-m-d');
+            strDate = Ext.Date.format(date, 'Y/m/d');
             strHour = Ext.Date.format(date, 'H');
             strMinutes = Ext.Date.format(date, 'i');
 
