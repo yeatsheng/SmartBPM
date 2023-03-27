@@ -64,6 +64,7 @@ function ReportClassValueChange(val, e, target) {
 }
 
 function GetFormData() {
+    $('#divEFormD1').removeClass('d-none');
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
     var formid = $('#atcERPDocType_txt_Value').val();

@@ -168,8 +168,8 @@
                                 <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
                             </div>
                         </div>
-                        <div class="row TBborder">
-                            <div class="col-12 TitleTleft">
+                        <div class="row TBborder TitleTleft">
+                            <div id="divEFormD1" class="col-12 d-none">
                                 <table class="table table-bordered" id="table1" runat="server">
                                     <thead class="table-secondary">
                                         <tr class="table-secondary">
