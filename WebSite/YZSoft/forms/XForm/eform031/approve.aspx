@@ -31,6 +31,7 @@
             ddlForwardBpRole.Items.Add(listitem);
         }
 
+        hidSystemId.XDataBind = hidSystemId.GetBPMBindingString(masterTable);
         lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
         lblRequireClassName.XDataBind = lblRequireClassName.GetBPMBindingString(masterTable);
         lblFrequency.XDataBind = lblFrequency.GetBPMBindingString(masterTable);
@@ -252,6 +253,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblSystemName" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidSystemId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
