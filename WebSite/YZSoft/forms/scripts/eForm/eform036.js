@@ -64,6 +64,8 @@ function ReportClassValueChange(val, e, target) {
 }
 
 function GetFormData() {
+    var grid = agent.findGridFromTableName('', 'FRM036_D1');
+    grid.clearBlocks();
     $('#divEFormD1').removeClass('d-none');
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
@@ -72,7 +74,7 @@ function GetFormData() {
     var end = $('#dtpEndDate input').val();
     var forminstid = $('#txtFormInstID input').val();
     var formdata = '';
-    $('#ddlEFormData select').append($('<option>').val('').text('請選擇...'));
+    $('#ddlEFormInstID select').append($('<option>').val('').text('請選擇...'));
     if (cocode == "" && empno == "" && formid == "" && start == "" && end == "" && forminstid == "") return;
 
     TOPCO.showLoading();
@@ -84,7 +86,7 @@ function GetFormData() {
 
             $.each(data, function (k, v) {
                 formdata = '(' + v.CoCode + ') ' + v.FormInstID + ' ' + v.Folio;
-                $('#ddlEFormData select').append($('<option>').val(v.FormInstID).text(formdata));
+                $('#ddlEFormInstID select').append($('<option>').val(v.FormInstID).text(formdata));
             });
             TOPCO.showLoading(false);
         },
@@ -93,4 +95,16 @@ function GetFormData() {
             alert(queryFormError);
         }
     });
+}
+
+function addD1Row() {
+    var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
+    grid.appendBlock(0);//增加一行明細
+    $('#lblEFormInstID span').text($('#ddlEFormInstID').find('select option:selected').text());
+}
+function delD1Row(obj) {
+    var index = parseInt($(obj).parent().parent().parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+    var grid = agent.findGridFromTableName('', 'FRM036_D1');
+    grid.deleteBlocks(index - 1, 1);
 }

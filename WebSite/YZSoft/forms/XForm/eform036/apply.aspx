@@ -16,6 +16,7 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM036";
+        var d1Table = "FRM036_D1";
         var srv = new FRM036Service(_dbSrv);
 
         // 多國語處理
@@ -45,6 +46,10 @@
 
         atcERPDocType.DataSource = srv.GetERPDocType(LoginUser.CoCode, LoginUser.UserID);
         atcERPDocType.DataBind();
+
+        tableD1.SetGridAttr(d1Table);
+        lblEFormInstID.XDataBind = lblEFormInstID.GetBPMBindingString(d1Table);
+        txtSourceData.XDataBind = txtSourceData.GetBPMBindingString(d1Table);
     }
     /// <summary>
     /// 初始化多語系
@@ -170,33 +175,63 @@
                         </div>
                         <div class="row TBborder TitleTleft">
                             <div id="divEFormD1" class="col-12 d-none">
-                                <table class="table table-bordered" id="table1" runat="server">
-                                    <thead class="table-secondary">
-                                        <tr class="table-secondary">
+                                <table class="table table-bordered" >
+                                    <tr class="table-secondary">
                                             <td>
                                                 <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原資料(請依查詢結果選擇異動表單)")%></span>
                                             </td>
                                         </tr>
                                         <tr>
                                             <td>
-                                                <aspxform:XDropDownList ID="ddlEFormData" runat="server" CssClass="w-75"></aspxform:XDropDownList>
+                                                <aspxform:XDropDownList ID="ddlEFormInstID" runat="server" CssClass="w-75"></aspxform:XDropDownList>
                                                 <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "選擇")%></button>
                                             </td>
                                         </tr>
+                                </table>
+                                <table class="table table-bordered" id="tableD1" runat="server">
+                                    <thead class="table-secondary">                                        
                                         <tr class="table-warning">
-                                            <td colspan="4">
-                                                <span class="font-red">*</span>
-                                                <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>                                   
+                                            <td class="d-none"></td>
+                                            <td>
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <span class="font-red">*</span>
+                                                        <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>
+                                                    </div>
+                                                </div>                         
                                             </td>
                                         </tr>                                        
                                     </thead>
                                     <tbody>
+                                        <tr>
+                                            <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                            <td>
+                                                <div class="row">
+                                                    <div class="col-1">
+                                                        <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
+                                                    </div>
+                                                    <div class="col-11">
+                                                        <aspxform:XLabel ID="lblEFormInstID" runat="server"></aspxform:XLabel>
+                                                    </div>
+                                                </div>
+                                                <table class="table table-bordered">
+                                                    <tr>
+                                                        <td></td>
+                                                        <td><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
+                                                        <td><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
+                                                        <td><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                    </tr>
+                                                     <tr>
+                                                        <td></td>
+                                                        <td><aspxform:XDropDownList ID="XDropDownList1" runat="server" CssClass="w-100 pt-3"></aspxform:XDropDownList></td>
+                                                        <td><aspxform:XTextBox ID="txtSourceData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                        <td><aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                    </tr>
+                                                </table>                        
+                                            </td>
+                                        </tr>
                                     </tbody>
                                     <tfoot>
-                                        <tr class="text-center">
-                                            <td colspan="4">
-                                                <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button></td>
-                                        </tr>
                                     </tfoot>
                                 </table>
                             </div>
@@ -238,33 +273,9 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-12 TitleTleft">
-                                <table class="table table-bordered" id="tableD1" runat="server">
+                                <%--<table class="table table-bordered" id="tableD1" runat="server">
                                     <thead class="table-secondary">
-                                        <tr class="table-warning">
-                                            <td colspan="4">
-                                                <span class="font-red">*</span>
-                                                <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>                                   
-                                            </td>
-                                        </tr>
-                                        <tr class="text-center">
-                                            <td class="table-warning"></td>
-                                            <td class="table-warning fw-bolder w-25"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                            <td class="table-secondary fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                            <td class="table-danger fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
-                                        </tr>
-                                        <tr>
-                                            <td class="TBborder" style="width:100px;" id="thGno" runat="server"></td>
-                                            <td>
-                                                <aspxform:XDropDownList ID="XDropDownList4" runat="server" CssClass="w-100 pt-3"></aspxform:XDropDownList>
-                                                <aspxform:XTextBox ID="XTextBox5" runat="server" CssClass="w-100 pt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                            </td>
-                                            <td>
-                                                <aspxform:XTextBox ID="txtSourceData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                            </td>
-                                            <td>
-                                                <aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                            </td>
-                                        </tr>
+                                        
                                     </thead>
                                     <tbody>
                                     </tbody>
@@ -274,7 +285,7 @@
                                                 <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button></td>
                                         </tr>
                                     </tfoot>
-                                </table>
+                                </table>--%>
                             </div>
                         </div>
                     </div>
@@ -320,7 +331,7 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>
