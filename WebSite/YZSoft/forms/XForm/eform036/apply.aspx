@@ -42,6 +42,9 @@
         hidReportClassName.HiddenExpress = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
 
         ucSelectCoSign.DialogSource = srv.GetCoSign(LoginUser.CoCode);
+
+        atcERPDocType.DataSource = srv.GetERPDocType(LoginUser.CoCode, LoginUser.UserID);
+        atcERPDocType.DataBind();
     }
     /// <summary>
     /// 初始化多語系
@@ -141,7 +144,11 @@
                                 <%=PageLangs.Get("EForm036_EFormClass", "表單類別")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="XDropDownList1" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                <cc1:AutoComplete ID="atcERPDocType" runat="server" ValueField="eFormID" TextField="eFormNameAll" SearchField="eFormID,eFormName">
+                                    <Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="eFormNameAll" Title="表單類別" Width="500px" />
+                                    </Columns>
+                                </cc1:AutoComplete>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -149,16 +156,16 @@
                                 <%=PageLangs.Get("EForm036_Step2", "表單編號")%>
                             </div>
                             <div class="col-2 ContentB">
-                                <aspxform:XTextBox ID="XTextBox2" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtFormInstID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm036_Step2", "表單發起日")%>
                             </div>
                             <div class="col-6 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateS" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XDateTimePicker ID="dtpStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <div class="symbol">&nbsp;~&nbsp;</div>
-                                <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <button class="btn btn-secondary" type="button" onclick="SelectD1Row();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
+                                <aspxform:XDateTimePicker ID="dtpEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -172,7 +179,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                <aspxform:XDropDownList ID="XDropDownList3" runat="server" CssClass="w-75"></aspxform:XDropDownList>
+                                                <aspxform:XDropDownList ID="ddlEFormData" runat="server" CssClass="w-75"></aspxform:XDropDownList>
                                                 <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "選擇")%></button>
                                             </td>
                                         </tr>

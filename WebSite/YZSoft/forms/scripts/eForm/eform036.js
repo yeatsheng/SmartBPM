@@ -63,3 +63,33 @@ function ReportClassValueChange(val, e, target) {
     return true;
 }
 
+function GetFormData() {
+    var cocode = YZSoft.LoginUser.CoCode;
+    var empno = YZSoft.LoginUser.Account;
+    var formid = $('#atcERPDocType_txt_Value').val();
+    var start = $('#dtpStartDate input').val();
+    var end = $('#dtpEndDate input').val();
+    var forminstid = $('#txtFormInstID input').val();
+    var formdata = '';
+    $('#ddlEFormData select').append($('<option>').val('').text('請選擇...'));
+    if (cocode == "" && empno == "" && formid == "" && start == "" && end == "" && forminstid == "") return;
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm036.ashx?method=GetFormData&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid,
+        success: function (result) {
+            var data = JSON.parse(result);
+
+            $.each(data, function (k, v) {
+                formdata = '(' + v.CoCode + ') ' + v.FormInstID + ' ' + v.Folio;
+                $('#ddlEFormData select').append($('<option>').val(v.FormInstID).text(formdata));
+            });
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+}

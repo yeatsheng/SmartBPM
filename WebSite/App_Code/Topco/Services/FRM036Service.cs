@@ -137,5 +137,85 @@ public class FRM036Service
             return ee.Query<CoSignDialogSelectModel>(sql, sqlParams);
         }
     }
+
+    /// <summary>
+    /// 取得表單類別
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="suser"></param>
+    /// <returns></returns>
+    public DataTable GetERPDocType(string cocode,string suser)
+    {
+        var sql = "";
+        var sqlParams = new { Cocode = cocode, SUser = suser };
+        var dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            sql = string.Format(@"with BPM_BASE as (
+	SELECT e.Cocode, e.FormInstID, e.Folio
+	FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+	inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
+	WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State = N'Approved' 
+),
+BPM as (
+	select distinct Left(REPLACE(FormInstID, Cocode + '.', ''), CHARINDEX('.', REPLACE(FormInstID, Cocode + '.', ''), 1) - 1) as eFormID
+	from BPM_BASE
+	where CHARINDEX('.', REPLACE(FormInstID, Cocode + '.', ''), 1) > 0
+),
+K2_BASE as (
+	select ROW_NUMBER() over (partition by eFormID order by len(eFormName) asc) as rowNum, *
+	from [TOPCO_EFORM].[dbo].[APP_EFORM]
+	where Status = '1' and Cocode = @Cocode
+),
+K2 as (
+	select distinct DocID as formid
+	from [TOPCO_EFORM].[dbo].[APP_EFORM_HISTORY]
+	where Cocode = @Cocode and SUser = @SUser and eFormAction = N'START' and eFormStatus = N'FILED'
+)
+select distinct eFormID, eFormName,eFormID+' '+eFormName as eFormNameAll
+from K2_BASE
+where rowNum = 1 and eFormID in (
+	select * from K2
+	union
+	select * from BPM
+)
+order by eFormID
+");
+            dt = ee.ExecuteDataTable(sql, sqlParams);           
+            return dt;
+        }
+    }
+
+    public DataTable GetFormData(string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"with BPM as (
+SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio
+FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
+WHERE t.State = N'Approved' and e.Cocode = @CoCode and e.SUser = @SUser
+		and Left(REPLACE(e.FormInstID, e.Cocode + '.', ''), CHARINDEX('.', REPLACE(e.FormInstID, e.Cocode + '.', ''), 1) - 1) = @FormId
+		and Convert(nvarchar(10), e.ApplyDate, 111) >= @StartDate
+		and Convert(nvarchar(10), e.ApplyDate, 111) <= @EndDate
+		and e.FormInstID = @FormInstID
+),
+K2 as (
+select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio
+from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY
+where eFormAction = N'START' and eFormStatus = N'FILED' 
+		and Cocode = @CoCode and SUser = @SUser and DocID = @FormId
+		and Convert(nvarchar(12), SDateTime, 111) >= @StartDate
+		and Convert(nvarchar(12), SDateTime, 111) <= @EndDate
+		and eFormInstID = @FormInstID 
+)
+select * from BPM
+union
+select * from K2
+");
+            var sqlParams = new { CoCode = cocode, Suser = empno, FormId = formid, StartDate = start, EndDate = end, FormInstID = forminstid };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
     #endregion
 }

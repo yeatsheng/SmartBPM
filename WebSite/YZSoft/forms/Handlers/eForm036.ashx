@@ -39,7 +39,7 @@ public class eForm036 : YZServiceHandler
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
-             case "F":
+            case "F":
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
@@ -56,5 +56,19 @@ public class eForm036 : YZServiceHandler
         }
 
         return result;
-    }    
+    }
+
+    public object GetFormData(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Cocode = yz.GetString("CoCode");
+        var Empno = yz.GetString("EmpNo");
+        var FormID=yz.GetString("FormID");
+        var StartDate=yz.GetString("StartDate");
+        var EndDate = yz.GetString("EndDate");
+        var FormInstID = yz.GetString("FormInstID");
+
+        var dt = _frmSrv.GetFormData(Cocode, Empno, FormID, Convert.ToDateTime(StartDate), Convert.ToDateTime(EndDate), FormInstID);
+        return dt;
+    }
 }
