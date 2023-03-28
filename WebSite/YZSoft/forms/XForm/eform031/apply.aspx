@@ -140,7 +140,7 @@
                             <aspxform:XTextBox ID="hidAcceptDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
                             <aspxform:XLabel ID="lblGistTitle" runat="server"></aspxform:XLabel>
