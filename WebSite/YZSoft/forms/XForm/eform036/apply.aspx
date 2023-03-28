@@ -17,6 +17,7 @@
     {
         var masterTable = "FRM036";
         var d1Table = "FRM036_D1";
+        var d2Table = "FRM036_D2";
         var srv = new FRM036Service(_dbSrv);
 
         // 多國語處理
@@ -49,7 +50,8 @@
 
         tableD1.SetGridAttr(d1Table);
         lblEFormInstID.XDataBind = lblEFormInstID.GetBPMBindingString(d1Table);
-        txtSourceData.XDataBind = txtSourceData.GetBPMBindingString(d1Table);
+        tableD2.SetGridAttr(d2Table);
+        txtSourceData1.XDataBind = txtSourceData1.GetBPMBindingString(d2Table);
     }
     /// <summary>
     /// 初始化多語系
@@ -119,6 +121,11 @@
                         <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dtpFinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                         </div>
+                    </div>                   
+                    <div class="row TBborder mt-4">
+                        <div class="col-12 ContentB bg-gray fw-bolder">
+                            <%=PageLangs.Get("EForm036_Step2", "Step 2. 填寫異動主旨與說明")%>
+                        </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
@@ -138,9 +145,9 @@
                             <aspxform:XTextBox ID="txtRemark" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div id="divStep2" class="row TBborder mt-4 d-none">
+                    <div id="divStep3" class="row TBborder mt-4 d-none">
                         <div class="col-12 ContentB bg-gray fw-bolder">
-                            <%=PageLangs.Get("EForm036_Step2", "Step 2. 填寫異動內容")%>
+                            <%=PageLangs.Get("EForm036_Step3", "Step 3. 填寫異動內容")%>
                         </div>
                     </div>
                     <div id="divEForm" class="d-none">
@@ -206,7 +213,7 @@
                                         <tr>
                                             <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                             <td>
-                                                <div class="row">
+                                                <div class="row bg-yellow">
                                                     <div class="col-1">
                                                         <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
                                                     </div>
@@ -214,20 +221,34 @@
                                                         <aspxform:XLabel ID="lblEFormInstID" runat="server"></aspxform:XLabel>
                                                     </div>
                                                 </div>
-                                                <table class="table table-bordered">
-                                                    <tr>
-                                                        <td></td>
-                                                        <td><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                                        <td><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                                        <td><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
-                                                    </tr>
-                                                     <tr>
-                                                        <td></td>
-                                                        <td><aspxform:XDropDownList ID="XDropDownList1" runat="server" CssClass="w-100 pt-3"></aspxform:XDropDownList></td>
-                                                        <td><aspxform:XTextBox ID="txtSourceData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
-                                                        <td><aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
-                                                    </tr>
-                                                </table>                        
+                                                <table class="table table-bordered mt-3" id="tableD2" runat="server">
+                                                    <thead class="table-secondary">
+                                                        <tr>
+                                                            <td class="table-warning"></td>
+                                                            <td class="table-warning"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
+                                                            <td class="table-secondary"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
+                                                            <td class="table-danger"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="bg-yellow">
+                                                                <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                                            <td class="bg-yellow">
+                                                                <aspxform:XDropDownList ID="XDropDownList1" runat="server" CssClass="w-100 pt-3"></aspxform:XDropDownList></td>
+                                                            <td class="table-light">
+                                                                <aspxform:XTextBox ID="txtSourceData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                            <td class="bg-red">
+                                                                <aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr class="text-center">
+                                                            <td colspan="4">
+                                                                <button id="btnaddD2" class="btn btn-secondary" type="button" onclick="addD2Row(this);"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button></td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
                                             </td>
                                         </tr>
                                     </tbody>

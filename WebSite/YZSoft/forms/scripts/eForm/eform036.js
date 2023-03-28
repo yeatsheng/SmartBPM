@@ -21,10 +21,10 @@ function validation(data) {
 function SystemValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     if (val !== '') {
-        $('#divStep2').removeClass('d-none');
+        $('#divStep3').removeClass('d-none');
     }
     else {
-        $('#divStep2').addClass('d-none');
+        $('#divStep3').addClass('d-none');
     }
     if (val === '2' || val === '1' || val === '4') {
         $('#divEForm').removeClass('d-none');
@@ -99,12 +99,23 @@ function GetFormData() {
 
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
+    var length = grid.getBlockCountDom();//獲取當前明細表總行數
+    var count = length + 1;
     grid.appendBlock(0);//增加一行明細
     $('#lblEFormInstID span').text($('#ddlEFormInstID').find('select option:selected').text());
+    $('#btnaddD2').attr('id', 'btnaddD2_' + count);
 }
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     grid.deleteBlocks(index - 1, 1);
+}
+function addD2Row(obj) {
+    var index = parseInt($(obj).parent().parent().parent().parent().parent().parent().find('td span').first().html());
+    var id = $(obj).prop('id');
+    var idIndex = parseInt(id.split('_')[1]);
+    var grid = agent.findGridFromTableName('', 'FRM036_D2');//取得BPM明細物件
+    if (index === idIndex)
+        grid.appendBlock(0);//增加一行明細
 }
