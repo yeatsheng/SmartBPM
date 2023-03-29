@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
@@ -23,8 +24,8 @@
         uceFormHeader.FormName = PageLangs.Get("eform031_FormName", "電腦程式需求單");
 
         var forward = srv.GetBpRole();
-        ddlForwardBpRole.Items.Add(new ListItem("",""));
-        foreach(var item in forward)
+        ddlForwardBpRole.Items.Add(new ListItem("", ""));
+        foreach (var item in forward)
         {
             ListItem listitem = new ListItem(item.BPRoleName, item.BPRoleID);
             listitem.Attributes.Add("memberempno", item.MemberEmpNo);
@@ -242,11 +243,11 @@
     <form runat="server">
         <div class="bpm-form" runat="server">
             <header class="header">
-                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm031_SysClass", "系統類別")%>
@@ -281,30 +282,6 @@
                             <aspxform:XTextBox ID="hidFinishDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_Gist", "主旨")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblGist" runat="server"></aspxform:XLabel>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_RequireList", "需求說明")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <uc3:ucHtmlText ID="uctRequireList" runat="server" />
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm031_Benefit", "效益說明")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <uc3:ucHtmlText ID="uctBenefit" runat="server" />                                                
-                        </div>
-                    </div>
                     <div id="divCStation" runat="server" visible="false">
                         <div class="row TBborder">
                             <div id="divForward" class="col-2 Title bg-gray">
@@ -335,7 +312,7 @@
                                 <aspxform:XTextBox ID="hidReceiveEmpDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <div id="divCReceiver" class="row" runat="server" visible="false">
                                     <div class="col-12">
-                                    <%--<div class="col-8">--%>
+                                        <%--<div class="col-8">--%>
                                         <div class="row">
                                             <div class="col-4">
                                                 <cc1:AutoComplete ID="atcReceiver" TextField="empnamec" ValueField="empno"
@@ -355,7 +332,7 @@
                                         </div>
                                     </div>
                                     <div class="col-12 mt-2">
-                                    <%--<div class="col-8 mt-2">--%>
+                                        <%--<div class="col-8 mt-2">--%>
                                         <div class="row">
                                             <div class="col-6"><span class="font-red"><%=PageLangs.Get("eform031_ReceiveEmpExp", "請負責的MIS主管，選擇接案人！")%></span></div>
                                         </div>
@@ -364,7 +341,7 @@
                                         <div class="row">
                                             <div class="col-6">
                                                 <table class="table table-bordered d-none" id="receiverTable">
-                                                <%--<table class="table table-bordered" id="receiverTable">--%>
+                                                    <%--<table class="table table-bordered" id="receiverTable">--%>
                                                     <thead>
                                                         <tr>
                                                             <th>&nbsp;</th>
@@ -381,7 +358,61 @@
                                 </div>
                             </div>
                         </div>
-                    </div>                  
+                    </div>
+                    <div id="divGStation" class="row TBborder" runat="server" visible="false">
+                        <div class="col-2 Title bg-gray">
+                            <span id="spanProgramManager" class="font-red" runat="server" visible="false">*</span>
+                            <%=PageLangs.Get("EForm031_ProManager", "程式管理人")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <div id="divProgramManager" class="row" runat="server" visible="false">
+                                <div class="col-12 text-start">
+                                    <aspxform:XLabel ID="lblProgramManagerDetail" runat="server" Visible="false"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="hidProgramManager" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="hidProgramManagerDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                </div>
+                                <div id="divProgramManageratc" class="col-6" runat="server" visible="false">
+                                    <cc1:AutoComplete ID="atcProgramManager" TextField="empnamec" ValueField="empno"
+                                        runat="server" SearchField="empno,empnamec">
+                                        <Columns>
+                                            <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                                Title="工號" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
+                                                Title="員工姓名" />
+                                        </Columns>
+                                    </cc1:AutoComplete>
+                                </div>
+                                <div id="divProgramManagerExp" class="col-10 text-start" runat="server" visible="false">
+                                    <span class="font-red"><%=PageLangs.Get("eform031_ProgramManagerExp", "如果需要轉單，請選擇轉單的對象！")%></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_Gist", "主旨")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblGist" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_RequireList", "需求說明")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <uc3:ucHtmlText ID="uctRequireList" runat="server" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm031_Benefit", "效益說明")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <uc3:ucHtmlText ID="uctBenefit" runat="server" />
+                        </div>
+                    </div>
                     <div id="divDStation" runat="server" visible="false">
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
@@ -391,36 +422,7 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtDisposeList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidDisposeList" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <uc3:ucHtmlText ID="uctDisposeList" runat="server" Visible="false" /> 
-                            </div>
-                        </div>
-                        <div id="divGStation" class="row TBborder" runat="server" visible="false">
-                            <div class="col-2 Title bg-gray">
-                                <span id="spanProgramManager" class="font-red" runat="server" visible="false">*</span>
-                                <%=PageLangs.Get("EForm031_ProManager", "程式管理人")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <div id="divProgramManager" class="row" runat="server" visible="false">
-                                    <div class="col-12 text-start">
-                                        <aspxform:XLabel ID="lblProgramManagerDetail" runat="server" Visible="false"></aspxform:XLabel>
-                                        <aspxform:XTextBox ID="hidProgramManager" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                        <aspxform:XTextBox ID="hidProgramManagerDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                    </div>
-                                    <div id="divProgramManageratc" class="col-6" runat="server" visible="false">
-                                        <cc1:AutoComplete ID="atcProgramManager" TextField="empnamec" ValueField="empno"
-                                            runat="server" SearchField="empno,empnamec">
-                                            <Columns>
-                                                <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
-                                                    Title="工號" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
-                                                    Title="員工姓名" />
-                                            </Columns>
-                                        </cc1:AutoComplete>
-                                    </div>
-                                    <div id="divProgramManagerExp" class="col-10 text-start" runat="server" visible="false">
-                                        <span class="font-red"><%=PageLangs.Get("eform031_ProgramManagerExp", "如果需要轉單，請選擇轉單的對象！")%></span>
-                                    </div>
-                                </div>
+                                <uc3:ucHtmlText ID="uctDisposeList" runat="server" Visible="false" />
                             </div>
                         </div>
                         <div class="col-12 mt-4 text-start h5"><span><%=PageLangs.Get("EForm031_ProjectUpdate", "■  專案進度與更新歷程")%></span></div>
@@ -475,7 +477,7 @@
                                     <aspxform:XTextBox ID="txtUpdateList" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 </div>
                             </div>
-                        </div>                        
+                        </div>
                         <div id="divAddD1Row" class="row TBborder" runat="server" visible="false">
                             <div class="col-12 mt-2 mb-2">
                                 <button class="btn btn-secondary text-start" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm031_Save", "存檔")%></button>
@@ -495,7 +497,8 @@
                                 <tr>
                                     <td class="d-none" style="width: 100px;">
                                         <div class="Title RowStyle">
-                                            <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div>
+                                            <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                        </div>
                                     </td>
                                     <td class="pt-0 pl-0 pb-0 pr-0">
                                         <div class="row TBborder">
@@ -530,7 +533,7 @@
                                                 <aspxform:XTextBox ID="hidDeliveryDateD" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
-                                        <div class="row TBborder" style="border-bottom:0px;">
+                                        <div class="row TBborder" style="border-bottom: 0px;">
                                             <div class="col-2 Title bg-gray">
                                                 <%=PageLangs.Get("EForm031_UpdateList", "更新說明")%>
                                             </div>
@@ -538,10 +541,10 @@
                                                 <uc3:ucHtmlText ID="uctUpdateList" runat="server" />
                                             </div>
                                         </div>
-                                        <div class="row TBborder" style="border-top:0px;">
+                                        <div class="row TBborder" style="border-top: 0px;">
                                             <div class="col-2 Title bg-gray">
                                             </div>
-                                            <div class="col-10" style="text-align-last:right;">
+                                            <div class="col-10" style="text-align-last: right;">
                                                 <aspxform:XTextBox ID="hidXUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidXUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XLabel ID="lblXDateTime" CssClass="fst-italic" runat="server"></aspxform:XLabel>
@@ -583,7 +586,7 @@
                                 <aspxform:XTextBox ID="hidCheckDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                    </div>                    
+                    </div>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
@@ -602,7 +605,7 @@
                         </div>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
-                    </div>                    
+                    </div>
                 </div>
             </section>
             <footer>
@@ -613,10 +616,10 @@
                 <input type="hidden" id="hidDataPid" runat="server" />
             </div>
         </div>
-        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
-                return applyDoTransaction(data,'存檔');
+                return applyDoTransaction(data, '存檔');
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
@@ -644,7 +647,7 @@
                         $('#dtpDeliveryDate input').val($("div[id=lblDeliveryDateD]").eq(0).find('span').text());
                     }
                 }
-                
+
                 if ($("#hidBpStation").val() == "E" || $("#hidBpStation").val() == "F" || $("#hidBpStation").val() == "G" || $("#hidBpStation").val() == "FINISH" || $("#hidBpStation").val() == "") {
                     $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
                     $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
