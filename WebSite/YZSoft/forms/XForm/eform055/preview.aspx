@@ -507,7 +507,7 @@
                                                                             <ItemTemplate>
                                                                                 <div class="col ContentA AlignC TBborder">
                                                                                     <span id="showScore" runat="server"></span>
-                                                                                    <input class="form-control AlignC" id="inputScore" runat="server" onchange="fillD1Table();countingRemarkedInDeptInfo();" />
+                                                                                    <input class="form-control AlignC" id="inputScore" runat="server" />
                                                                                 </div>
                                                                             </ItemTemplate>
                                                                         </asp:Repeater>
