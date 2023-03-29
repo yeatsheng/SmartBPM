@@ -65,6 +65,7 @@
         lblDateTitle.Text= PageLangs.Get("EForm036_ReportDate", "欲調整日期");
         lblWeekTitle.Text= PageLangs.Get("EForm036_ReportWeek", "欲調整週數");
         ucSelectCoSign.DialogBtnText = PageLangs.Get("EForm005_staff unit", "會簽幕僚單位");
+        btnAddD2.Text = PageLangs.Get("EForm036_AddApply", "加入異動資料");
         foreach (ListItem listItem in ddlSystemId.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform036_System_{0}", listItem.Value), listItem.Text);
@@ -228,11 +229,12 @@
                                                             <td class="table-warning"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
                                                             <td class="table-secondary"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
                                                             <td class="table-danger"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                            <td></td>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td class="bg-yellow">
+                                                            <td class="bg-yellow align-middle">
                                                                 <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                                             <td class="bg-yellow">
                                                                 <aspxform:XDropDownList ID="XDropDownList1" runat="server" CssClass="w-100 pt-3"></aspxform:XDropDownList></td>
@@ -240,12 +242,19 @@
                                                                 <aspxform:XTextBox ID="txtSourceData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                            <td class="align-middle">
+                                                                <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
+                                                                    <img src="../../images/eform/trash.gif" style="border-width: 0px;">
+                                                                </a>
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                     <tfoot>
                                                         <tr class="text-center">
                                                             <td colspan="4">
-                                                                <button id="btnaddD2" class="btn btn-secondary" type="button" onclick="addD2Row(this);"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button></td>
+                                                                <aspxform:XAddBlockButton id="btnAddD2" CssClass="btn btn-secondary" runat="server" TableName="FRM036_D2" DataSource="Topco_BPM"></aspxform:XAddBlockButton>
+                                                                <%--<button class="btn btn-secondary" type="button" onclick="addD2Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button>--%>
+                                                            </td>
                                                         </tr>
                                                     </tfoot>
                                                 </table>
