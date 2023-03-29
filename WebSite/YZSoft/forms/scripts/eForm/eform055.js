@@ -37,7 +37,21 @@ $(document).on('click', 'img[name="remarkIcon"]', function () {
     } else {
         let imgSrc = $('img[title=' + this.title + ']').attr('src');
         $('img[title=' + this.title + ']').attr('src', imgSrc.replace('Expand', 'Collapse'));
-    }    
+    }
+});
+$(document).on('click', '#btnExpand', function () {
+    let icons = $('img[name=remarkIcon]');
+    for (var i = 0; i < icons.length; i++) {
+        let icon = icons[i];
+        $("#" + icon.title.replace('icon_', 'leader_remark_')).removeClass('hidden');
+    }
+});
+$(document).on('click', '#btnCollapse', function () {
+    let icons = $('img[name=remarkIcon]');
+    for (var i = 0; i < icons.length; i++) {
+        let icon = icons[i];
+        $("#" + icon.title.replace('icon_', 'leader_remark_')).addClass('hidden');
+    }
 });
 $(document).on('change', 'input[title="inputScore"], input[title="inputRemark"]', function () {
     fillD1Table();
@@ -223,6 +237,9 @@ function CheckScoreAndRemark() {
         if (score >= 85 && remark.length == 0 && !hasOtherRemark) {
             msg += empno + empname + '分數為甲等以上需填寫調整說明! \r\n';
         }
+        if (score.length == 0) {
+            msg += empno + empname + '分數未填寫! \r\n';
+        }
     }
     return msg;
 }
@@ -252,4 +269,24 @@ function validation(data) {
         return false;
     }
     return true;
+}
+function doTemporarySave(data) {
+    TOPCO.tempData = data;
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTransaction', data['FormData']);
+
+    if (resultData == null) {
+        return false;
+    }
+    return false;
+}
+function checkDecimal(trigger) {
+    // Define a regular expression pattern for decimal numbers
+    var value = trigger.value;
+
+    if (value != null) {
+        value = value.replace(/[^\d.]/g, "").replace(/^\./g, "").replace(/\.{2,}/g, ".").replace(".", "$#$").replace(/\./g, "").replace("$#$", ".");
+    }
+
+    document.getElementById(trigger.id).value = value;
 }

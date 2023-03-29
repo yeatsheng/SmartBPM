@@ -52,7 +52,7 @@
 
         year = formData.FRM055.Year;
         helf = formData.FRM055.Helf;
-        supervisorRank = srv.GetSupervisorRank(year, helf, formData.FRM055.LeaderNo);
+        supervisorRank = srv.GetSupervisorInfo(year, helf, formData.FRM055.LeaderNo).Rows[0]["user_role"].ToString();
 
         System.Data.DataTable dt = srv.GetGroupUnderSupervisor(year, helf, formData.FRM055.LeaderNo);
         var groups = new List<string>();
@@ -117,8 +117,9 @@
         {
             Repeater rptEmp = e.Item.FindControl("rptEmp") as Repeater;
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
+            var cocode = rowv["cocode"];
             var deptno = rowv["deptno"];
-            System.Data.DataTable dt = srv.GetEmployeesUnderSupervisorByDeptno(year, helf, deptno.ToString(), formData.FRM055.LeaderNo);
+            System.Data.DataTable dt = srv.GetEmployeesUnderSupervisorByDeptno(year, helf, cocode.ToString(), deptno.ToString(), formData.FRM055.LeaderNo);
             if (dt.Rows.Count > 0)
             {
                 rptEmp.DataSource = dt;
@@ -138,6 +139,7 @@
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var empno = rowv["empno"];
             var groupid = rowv["group_id"].ToString();
+            var suvisor = rowv["suvisor"].ToString();
             var target = srv.GetApproveCountByGroupId(year, helf, formData.FRM055.LeaderNo, groupid);
             var hasRemark = false;
             System.Data.DataTable dt = srv.GetScoreByEmpNo(year, helf, empno.ToString(), target, groupid);
@@ -146,7 +148,7 @@
                 rptLeaderScore.DataSource = dt;
                 rptLeaderScore.DataBind();
             }
-            dt = srv.GetRemarkByEmpNo(year, helf, empno.ToString(), target, groupid);
+            dt = srv.GetRemarkByEmpNo(year, helf, empno.ToString(), target, groupid, suvisor);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderRemark.DataSource = dt;
@@ -232,8 +234,8 @@
             if (rank == supervisorRank)
             {
                 showScore.Visible = false;
-                inputScore.Visible = true;
                 inputScore.Attributes["title"] = "inputScore";
+                inputScore.Attributes["onkeyup"] = "checkDecimal(this)";
                 if (score.Length > 0)
                 {
                     inputScore.Attributes["value"] = score;
@@ -245,7 +247,6 @@
             }
             else
             {
-                showScore.Visible = true;
                 inputScore.Visible = false;
                 if (score.Length > 0)
                 {
@@ -267,17 +268,14 @@
             var rank = rowv["rank"].ToString();
             if (remark.Length > 0 || rank == supervisorRank)
             {
-                divRemark.Visible = true;
                 if (rank == supervisorRank)
                 {
                     showRemark.Visible = false;
-                    inputRemark.Visible = true;
                     inputRemark.Attributes["title"] = "inputRemark";
                     inputRemark.Attributes["value"] = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
                 }
                 else
                 {
-                    showRemark.Visible = true;
                     inputRemark.Visible = false;
                     showRemark.Attributes["title"] = "showRemark";
                     showRemark.InnerHtml = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
@@ -303,7 +301,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform055.js?20230320005"></script>
+    <script src="../../scripts/eForm/eform055.js?20230329001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -332,6 +330,79 @@
             border-right: 1px solid #b6b6b6 !important;
             background: #DDDDDD;
         }
+        /*浮動按鈕*/
+        #btnSave {
+            position: fixed;
+            top: 255px;
+            right: 20px;
+            cursor: pointer;
+            border: 1px solid #9BBA12;
+            border-radius: 0 0 5px 5px;
+            width: 30px;
+            line-height: 20px;
+            padding: 22px 0;
+            white-space: normal;
+            background: #c3d825;
+            background: -moz-linear-gradient(top, #c3d825 0%, #afce14 100%);
+            background: -webkit-linear-gradient(top, #c3d825 0%,#afce14 100%);
+            background: linear-gradient(to bottom, #c3d825 0%,#afce14 100%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#c3d825', endColorstr='#afce14',GradientType=0 );
+            color: #FFF;
+            box-shadow: 0 3px 4px 0 rgba(0,0,0,0.05);
+            text-shadow: 0.1em 0.1em 0.05em #ACBF35;
+        }
+
+        #btnExpand {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            border: 1px solid #B5B5B5;
+            cursor: pointer;
+            width: 30px;
+            white-space: normal;
+            background: #ededed;
+            background: -moz-linear-gradient(top, #ededed 0%, #f2f2f2 8%, #dbdbdb 50%, #d1d1d1 99%);
+            background: -webkit-linear-gradient(top, #ededed 0%,#f2f2f2 8%,#dbdbdb 50%,#d1d1d1 99%);
+            background: linear-gradient(to bottom, #ededed 0%,#f2f2f2 8%,#dbdbdb 50%,#d1d1d1 99%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ededed', endColorstr='#d1d1d1',GradientType=0 );
+            border-radius: 5px 5px 0 0;
+            color: #333;
+            line-height: 19px;
+            padding: 15px 0;
+        }
+
+        #btnCollapse {
+            position: fixed;
+            top: 180px;
+            right: 20px;
+            border: 1px solid #B5B5B5;
+            cursor: pointer;
+            white-space: normal;
+            width: 30px;
+            background: #ededed;
+            background: -moz-linear-gradient(top, #ededed 0%, #f2f2f2 8%, #dbdbdb 50%, #d1d1d1 99%);
+            background: -webkit-linear-gradient(top, #ededed 0%,#f2f2f2 8%,#dbdbdb 50%,#d1d1d1 99%);
+            background: linear-gradient(to bottom, #ededed 0%,#f2f2f2 8%,#dbdbdb 50%,#d1d1d1 99%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ededed', endColorstr='#d1d1d1',GradientType=0 );
+            line-height: 19px;
+            padding: 10px 0;
+            color: #333;
+        }
+
+        #btnSave:hover {
+            background: #A5BC0B;
+            color: #FFF
+        }
+
+        #btnExpand:hover {
+            background: #999 !important;
+            color: #FFF
+        }
+
+        #btnCollapse:hover {
+            background: #999 !important;
+            color: #FFF
+        }
     </style>
 </head>
 <body>
@@ -342,10 +413,10 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div align="left" id="priority"></div>
                     <%--提示訊息--%>
-                    <div style="text-align: left; color: blue;">
+                    <div style="text-align: left; color: blue; margin: 1rem 0;">
                         <span>親愛的主管：您好!</span>
                         <br>
                         <span>一、正值系統繁忙時間，請隨時存檔，以免資料遺失。請您儘速完成本表單，以免影響整體考核進度，感謝您的配合。</span>
@@ -363,7 +434,7 @@
                         <span>一覽全部的評分數進行比例分配。</span>
                     </div>
                     <%--分配人數--%>
-                    <div>
+                    <div style="margin: 1rem 0;">
                         <asp:Repeater ID="rptDistri" runat="server">
                             <ItemTemplate>
                                 <div name="distri_table" id="distri_table_<%#Eval("groupid") %>">
@@ -457,11 +528,6 @@
                                         <div class="col-2 Title">單位</div>
                                         <div class="col-2 Title TBborder">姓名</div>
                                         <div class="col-1 Title TBborder">主管初評</div>
-                                        <%--<div class="col-1 Title TBborder">部處主管</div>
-                                        <div class="col-1 Title TBborder">副總經理</div>
-                                        <div class="col-1 Title TBborder">總經理</div>
-                                        <div class="col-1 Title TBborder">營運長</div>
-                                        <div class="col-1 Title TBborder">執行長</div>--%>
                                         <div class="col-5">
                                             <div class="row TBNOborder">
                                                 <asp:Repeater ID="rptLeaderJobTitle" runat="server">
@@ -555,6 +621,17 @@
                             </ItemTemplate>
                         </asp:Repeater>
                         <div>
+                            <table width="100%">
+                                <tr>
+                                    <td>
+                                        <button id="btnSave" type="button" onclick="$('#Custom_PostSaveDraft_XButton').click();">儲存</button>
+                                        <button id="btnExpand" type="button">全展開</button>
+                                        <button id="btnCollapse" type="button">全收合</button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="display: none;">
                             <input id="listCount" runat="server" />
                             <aspxform:XTextBox ID="txtYear" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtHelf" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -609,7 +686,7 @@
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="True" ></uc3:uceFormApply>
                 </div>
             </section>
             <footer>
@@ -622,13 +699,13 @@
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
+                return doTemporarySave(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
                 return doTransaction(data);
             }
-
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 var grid = agent.findGridFromTableName('', 'FRM055_D1');

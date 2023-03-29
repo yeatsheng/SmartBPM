@@ -55,13 +55,33 @@ public class eForm055 : YZServiceHandler
             ee.BeginTransaction();
             try
             {
-                //FiledFormStatus(ee, formData);
+                FiledFormStatus(ee, formData);
                 ee.Commit();
             }
             catch (Exception ex)
             {
                 ee.Rollback();
                 _logSrv.Log(LogLevel.Warning, string.Format("FRM055 Filed Failed; ex= {0}", ex));
+            }
+        }
+    }
+    public void DoTemporarySave(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form055Data>();
+        //更新到考核資料表dmb005
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            ee.BeginTransaction();
+            try
+            {
+                UpdateDMB005(ee, formData);
+                ee.Commit();
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, string.Format("FRM055 Update DMB005 Failed; ex= {0}", ex));
             }
         }
     }
@@ -76,9 +96,9 @@ public class eForm055 : YZServiceHandler
                 year = formData.FRM055.Year,
                 helf = formData.FRM055.Helf,
                 empno = detail.EmpNo,
-                score = formData.FRM055.LeaderNo + "-" + detail.Score,
+                score = detail.Score.Length > 0 ? formData.FRM055.LeaderNo + "-" + detail.Score : null,
                 remark = detail.Remark.Length > 0 ? formData.FRM055.LeaderNo + "-" + detail.Remark : null,
-                doc_no = formData.FRM055.FormInstID,
+                doc_no = formData.APP_EFORM_COMMON.FormInstID,
                 suvisor = formData.FRM055.LeaderNo,                
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
                 xtime = DateTime.Now.ToString("HH:mm:ss")
@@ -95,7 +115,7 @@ public class eForm055 : YZServiceHandler
         {
             Cocode = formData.FRM055.CoCode,
             EmpNo = formData.FRM055.LeaderNo,
-            FormInstID = formData.FRM055.FormInstID,
+            FormInstID = formData.APP_EFORM_COMMON.FormInstID,
             Obj_year = formData.FRM055.Year,
             Obj_ver = formData.FRM055.Helf
         };

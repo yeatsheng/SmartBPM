@@ -34,7 +34,7 @@ public class FRM055Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = "select * from frm055_r1 where empno = @empno and year = @year and helf = @helf order by groupid";
+            var sql = "select * from frm055_r1 where empno = @empno and year = @year and helf = @helf order by sorting";
             var sqlParas = new
             {
                 year = year,
@@ -66,16 +66,17 @@ public class FRM055Service
             return ee.ExecuteDataTable(sql, sqlParas);
         }
     }
-    public DataTable GetEmployeesUnderSupervisorByDeptno(string year, string helf, string deptno, string supervisor)
+    public DataTable GetEmployeesUnderSupervisorByDeptno(string year, string helf, string cocode, string deptno, string supervisor)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
-            var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo2 as v_memo from frm055_employees a inner join dmb005 b on a.cocode = b.cocode and a.empno = b.empno and a.year = b.year and a.helf = b.helf 
-where a.year = :year and a.helf = :helf and a.deptno = :deptno and a.suvisor = :suvisor order by a.empno";
+            var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo2 as v_memo, a. suvisor from frm055_employees a inner join dmb005 b on a.cocode = b.cocode and a.empno = b.empno and a.year = b.year and a.helf = b.helf 
+where a.year = :year and a.helf = :helf and a.cocode = :cocode and a.deptno = :deptno and a.suvisor = :suvisor order by a.empno";
             var sqlParas = new
             {
                 year = year,
                 helf = helf,
+                cocode = cocode,
                 deptno = deptno,
                 suvisor = supervisor
             };
@@ -176,7 +177,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             return ee.ExecuteDataTable(sql, sqlParas);
         }
     }
-    public DataTable GetRemarkByEmpNo(string year, string helf, string empno, string target, string groupid)
+    public DataTable GetRemarkByEmpNo(string year, string helf, string empno, string target, string groupid, string suvisor)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
@@ -185,7 +186,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             sqls.Add(@"select 0 as rank, cast('直屬主管' as nvarchar2(10)) as jobtitle, signuser01 as score, v_memo2 as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
             for (int i = 1; i <= target_value; i++)
             {
-                sqls.Add(@"select " + i + " as rank, (select jobtitle from frm055_title_setting where rank = '" + i + "' and groupid = :groupid) as jobtitle, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+                sqls.Add(@"select " + i + " as rank, (select jobtitle from frm055_title_setting where rank = '" + i + "' and groupid = :groupid and empno = :suvisor and year = :year and helf = :helf) as jobtitle, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
             }
             var sql = string.Join("union all ", sqls);
             var sqlParas = new
@@ -193,18 +194,19 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
                 year = year,
                 helf = helf,
                 empno = empno,
-                groupid = groupid
+                groupid = groupid,
+                suvisor = suvisor
             };
 
 
             return ee.ExecuteDataTable(sql, sqlParas);
         }
     }
-    public string GetSupervisorRank(string year, string helf, string supervisor)
+    public DataTable GetSupervisorInfo(string year, string helf, string supervisor)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
-            var sql = @"select user_role from frm055_supervisors where year = :year and helf = :helf and supervisor = :supervisor";
+            var sql = @"select * from frm055_supervisors where year = :year and helf = :helf and supervisor = :supervisor";
             var sqlParas = new
             {
                 year = year,
@@ -212,7 +214,22 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
                 supervisor = supervisor
             };
 
-            return Convert.ToString(ee.ExecuteScalar(sql, sqlParas));
+            return ee.ExecuteDataTable(sql, sqlParas);
+        }
+    }
+    public bool GetPreviewAuthByEmpno(string year, string helf, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EIPDBConnString))
+        {
+            var sql = @"select * from evaluation_undertaker where empno = @empno and status = 'Y'";
+            var sqlParas = new
+            {
+                year = year,
+                helf = helf,
+                empno = empno
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParas).Rows.Count > 0;
         }
     }
 }
