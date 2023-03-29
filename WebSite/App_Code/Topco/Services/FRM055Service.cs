@@ -219,9 +219,9 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
     }
     public bool GetPreviewAuthByEmpno(string year, string helf, string empno)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EIPDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
         {
-            var sql = @"select * from evaluation_undertaker where empno = @empno and status = 'Y'";
+            var sql = @"select * from topco.dbo.evaluation_undertaker where empno = @empno and status = 'Y'";
             var sqlParas = new
             {
                 year = year,
