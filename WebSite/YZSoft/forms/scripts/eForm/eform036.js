@@ -72,8 +72,11 @@ function GetFormData() {
     var formid = $('#atcERPDocType_txt_Value').val();
     var start = $('#dtpStartDate input').val();
     var end = $('#dtpEndDate input').val();
-    var forminstid = $('#txtFormInstID input').val();
+    var forminstid = "0";
+    if ($('#txtFormInstID input').val() !== '')
+        forminstid = $('#txtFormInstID input').val();
     var formdata = '';
+    $('#ddlEFormInstID select').empty();
     $('#ddlEFormInstID select').append($('<option>').val('').text('請選擇...'));
     if (cocode == "" && empno == "" && formid == "" && start == "" && end == "" && forminstid == "") return;
 

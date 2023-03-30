@@ -190,15 +190,16 @@ order by eFormID
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
+            var forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
             var sql = string.Format(@"with BPM as (
 SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio
 FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
 inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
 WHERE t.State = N'Approved' and e.Cocode = @CoCode and e.SUser = @SUser
-		and Left(REPLACE(e.FormInstID, e.Cocode + '.', ''), CHARINDEX('.', REPLACE(e.FormInstID, e.Cocode + '.', ''), 1) - 1) = @FormId
+		and Left(REPLACE(e.FormInstID, e.Cocode + '.', ''), CASE WHEN (CHARINDEX('.', REPLACE(e.FormInstID, e.Cocode + '.', ''), 1) - 1) < 0 THEN 0 ELSE (CHARINDEX('.', REPLACE(e.FormInstID, e.Cocode + '.', ''), 1) - 1) END) = @FormId
 		and Convert(nvarchar(10), e.ApplyDate, 111) >= @StartDate
 		and Convert(nvarchar(10), e.ApplyDate, 111) <= @EndDate
-		and e.FormInstID = @FormInstID
+		{0}
 ),
 K2 as (
 select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio
@@ -207,12 +208,12 @@ where eFormAction = N'START' and eFormStatus = N'FILED'
 		and Cocode = @CoCode and SUser = @SUser and DocID = @FormId
 		and Convert(nvarchar(12), SDateTime, 111) >= @StartDate
 		and Convert(nvarchar(12), SDateTime, 111) <= @EndDate
-		and eFormInstID = @FormInstID 
+		{0}
 )
 select * from BPM
 union
 select * from K2
-");
+", forminstidstr);
             var sqlParams = new { CoCode = cocode, Suser = empno, FormId = formid, StartDate = start, EndDate = end, FormInstID = forminstid };
             return ee.ExecuteDataTable(sql, sqlParams);
         }
