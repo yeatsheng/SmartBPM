@@ -226,9 +226,9 @@
                                                     <thead class="table-secondary">
                                                         <tr>
                                                             <td class="table-warning"></td>
-                                                            <td class="table-warning"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                                            <td class="table-secondary"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                                            <td class="table-danger"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                            <td class="table-warning fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
+                                                            <td class="table-secondary fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
+                                                            <td class="table-danger fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
                                                             <td></td>
                                                         </tr>
                                                     </thead>
@@ -361,6 +361,9 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
         });
+            validateMsg = {
+                FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',
+            };
         </script>
     </form>
 </body>

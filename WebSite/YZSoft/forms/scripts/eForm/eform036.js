@@ -103,6 +103,12 @@ function GetFormData() {
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
+    for (var i = 0; i < length; i++) {
+        if ($("div[id=lblEFormInstID]").eq(i).find('span').text() === $('#ddlEFormInstID').find('select option:selected').text()) {
+            alert(validateMsg['FormSameValue']);
+            return;
+        }
+    }
     grid.appendBlock(0);//增加一行明細
     $("div[id=lblEFormInstID]").eq(length).find('span').text($('#ddlEFormInstID').find('select option:selected').text());
     $('[id=tableD2]').each(function () {
