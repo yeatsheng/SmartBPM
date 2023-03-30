@@ -243,7 +243,7 @@
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var remark = rowv["remark"].ToString();
             var rank = rowv["rank"].ToString();
-            if (remark.Length > 0)
+            if (remark.Length > 0 || rank == supervisorRank)
             {
                 if (rank == supervisorRank)
                 {
