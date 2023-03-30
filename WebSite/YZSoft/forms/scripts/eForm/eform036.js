@@ -112,7 +112,8 @@ function addD1Row() {
     grid.appendBlock(0);//增加一行明細
     $("div[id=lblEFormInstID]").eq(length).find('span').text($('#ddlEFormInstID').find('select option:selected').text());
     $('[id=tableD2]').each(function () {
-        $(this).find('tr:eq(1) td:last').addClass('d-none');
+        $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
+        $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
     })
 }
 function delD1Row(obj) {
