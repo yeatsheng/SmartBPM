@@ -201,7 +201,7 @@ public class Shared : YZServiceHandler
         try
         {
             var yzReq = new YZRequest(context);
-             var data = yzReq.GetFromPostData<HandleFormModel>();
+            var data = yzReq.GetFromPostData<HandleFormModel>();
 
             if (data == null || !data.taskid.HasValue) return null;
 
@@ -213,26 +213,26 @@ public class Shared : YZServiceHandler
         }
         return null;
     }
-}
+    /// <summary>
+    /// 取得附加檔案相關資訊
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object AttachFileInfo(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<HandleFormModel>();
 
-class CoSignPostModel
-{
-    public string formCocode { get; set; }
-    public List<string> userids { get; set; }
-}
+            if (data == null || !data.taskid.HasValue) return null;
 
-class HandleFormModel
-{
-    public int? taskid { get; set; }
-    public string dfaftid { get; set; }
-}
-
-class OrderEmpModel
-{
-    public string empnos { get; set; }
-}
-
-class TaskPublicModel
-{
-    public List<int> TaskIDs { get; set; }
+            return _sharedSrv.GetAttachFileInfo(data.taskid.Value);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }
+        return null;
+    }
 }

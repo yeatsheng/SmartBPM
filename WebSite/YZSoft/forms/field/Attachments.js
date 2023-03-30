@@ -336,6 +336,8 @@ Ext.define('YZSoft.forms.field.Attachments', {
                     me.addAttachItem(file);
                 });
                 me.updateValue();
+
+                if (typeof (TOPCO.ShowUploaderInfo) === 'function') TOPCO.ShowUploaderInfo(action.result.files);                
             },
             failure: function (action) {
                 me.updateValue();

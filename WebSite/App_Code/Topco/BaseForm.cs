@@ -1,8 +1,13 @@
-﻿using Newtonsoft.Json;
+﻿using BPM;
+using iTextSharp.text.pdf.parser;
+using Newtonsoft.Json;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Web;
+using System.Web.Caching;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using Topco.DAL.Services.DB;
@@ -25,9 +30,6 @@ public class BaseForm : System.Web.UI.Page
     public readonly IEncryptService _encrySrv;
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
-
-    private const string JS_VERSION = "20230329001";//JS共用函式庫統一版本
-    private const string CSS_VERSION = "20230111001";//css共用函式庫統一版本
 
     private Dictionary<string, string> _pageLangs;
     private Dictionary<string, string> _commonLangs;
@@ -192,10 +194,10 @@ public class BaseForm : System.Web.UI.Page
                     var ctrl = item as LiteralControl;
                     var text = ctrl.Text;
                     if (string.IsNullOrEmpty(text) || !text.Contains("Base.min.js")) continue;
+
                     var jss = text.Split(new string[] { "\r\n" }, System.StringSplitOptions.None);
                     var baseJS = jss.FirstOrDefault(x => x.Contains("Base.min.js"));
-
-                    ctrl.Text = text.Replace(baseJS, string.Format("    <script src=\"../../scripts/eForm/Base.min.js?{0}\"></script>", JS_VERSION));
+                    ctrl.Text = text.Replace(baseJS, string.Format("    <script src=\"../../scripts/eForm/Base.min.js?{0}\"></script>", GetFileHashCode("Base.min.js")));
 
                     continue;
                 }
@@ -203,9 +205,10 @@ public class BaseForm : System.Web.UI.Page
                 if ((item as HtmlLink) != null)
                 {
                     var link = item as HtmlLink;
-                    if (!link.Href.Contains("style.css")) continue;
 
-                    link.Href = string.Format("../../style/eForm/style.css?{0}", CSS_VERSION);
+                    if (!link.Href.Contains("style.css") && !link.Href.Contains("style.min.css")) continue;
+
+                    link.Href = string.Format("../../style/eForm/style.min.css?{0}", GetFileHashCode("style.min.css"));
                 }
             }
 
@@ -374,5 +377,27 @@ public class BaseForm : System.Web.UI.Page
         if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
 
         return result.Split('-').FirstOrDefault();
+    }
+
+    private string GetFileHashCode(string targetFile)
+    {
+        var cacheKey = targetFile;
+        var cache = HttpRuntime.Cache;
+
+        if (cache.Get(cacheKey) == null)
+        {
+            var fileExt = System.IO.Path.GetExtension(targetFile);
+            var typePath = fileExt.Contains("js") ? "scripts" : "style";
+            var filePath = Server.MapPath(string.Format("/BPM/YZSoft/forms/{0}/eform/{1}", typePath, targetFile));
+
+            if (!System.IO.File.Exists(filePath)) return string.Empty;
+
+            var text = System.IO.File.ReadAllText(filePath);
+            var hashMessage = System.Security.Cryptography.SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes(text));
+            var value = BitConverter.ToString(hashMessage).Replace("-", "").ToLower();
+            cache.Insert(cacheKey, value);
+        }
+
+        return Convert.ToString(cache.Get(cacheKey));
     }
 }

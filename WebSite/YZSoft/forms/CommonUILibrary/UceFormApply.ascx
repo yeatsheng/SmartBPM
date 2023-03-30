@@ -123,14 +123,14 @@
 
             var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
 
-            if (result.success === true) {
+            if (result.success === true && (TOPCO.isDoneToInBox === undefined || TOPCO.isDoneToInBox === true)) {
                 TOPCO.showLoading();
                 TOPCO.gotoInBox(inboxType);
             }
         }
     });
 
-    PostSave = function (btn_ele) {
+    PostSave = function (btn_ele, isDoneToInBox) {
 
         if (!YZSoft.TOPCO.Custom_initComplete) return;
 
@@ -148,6 +148,9 @@
         if (btn) {
             TOPCO.isFromPostSave = true;
             TOPCO.showLoading();
+
+            if (isDoneToInBox !== undefined) TOPCO.isDoneToInBox = isDoneToInBox;
+
             btn.click();
         }
 
@@ -172,7 +175,7 @@
     }
 
     Approve = function (btn_ele, ext) {
-       
+
         if ($(btn_ele).data('type') == 'apply') {
             //申請發單回收件匣不用暫存紀錄
             localStorage.setItem('CLEAR_INBOX_RECORD', 'Y');
@@ -233,7 +236,6 @@
     function backTo() {
 
         var matchCookies = decodeURIComponent(document.cookie).split(';').filter(function (c) { return c.indexOf('INBOX_QUERY=') >= 0 });
-        debugger;
         if (matchCookies.length == 0) {
             TOPCO.gotoInBox();
             return;

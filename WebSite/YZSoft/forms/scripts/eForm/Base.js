@@ -9,6 +9,7 @@ TOPCO = {
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
+    FnAfterSave: undefined,//暫存後事件
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () {
@@ -376,20 +377,31 @@ TOPCO = {
         }
         TOPCO.alert(text);
         return false;
-    },//驗證送出的資料是否符合資料庫欄位長度
-    deleteblock: function  (tableName, e) {
-    if (typeof (e) == "undefined") {
-        var ev = window.event;
-        var el = ev.target || ev.srcElement;
-        var vp = { x: ev.pageX, y: ev.pageY };
-        var g = YZSoft.forms.field.GridBase.hitTestGrid(vp);
-        var bi = -1;
-        if (g)
-            bi = YZSoft.forms.field.GridBase.hitTestBlock(g, vp.y);
-        if (agent.findGridFromTableName('', tableName))
-            agent.findGridFromTableName('', tableName).deleteBlocks(bi, 1);
+    },//驗證送出的資料是否符合資料庫欄位長度    
+    toHtmlText(text) {
+
+        if (text === null || text === undefined) return '';
+
+        text = text.replaceAll(' ', '&nbsp;');
+        text = text.replaceAll('\r\n', '<br/>');
+        text = text.replaceAll('\n', '<br/>');
+        text = text.replaceAll('\n\r', '<br/>');
+        text = text.replaceAll('\r', '<br/>');
+        return text;
+    },//轉換字串格式為html
+    deleteblock: function (tableName, e) {
+        if (typeof (e) == "undefined") {
+            var ev = window.event;
+            var el = ev.target || ev.srcElement;
+            var vp = { x: ev.pageX, y: ev.pageY };
+            var g = YZSoft.forms.field.GridBase.hitTestGrid(vp);
+            var bi = -1;
+            if (g)
+                bi = YZSoft.forms.field.GridBase.hitTestBlock(g, vp.y);
+            if (agent.findGridFromTableName('', tableName))
+                agent.findGridFromTableName('', tableName).deleteBlocks(bi, 1);
         } else {
-          agent.findGridFromTableName(Ext.getDom(e), tableName).deleteBlocks(0, 1);
+            agent.findGridFromTableName(Ext.getDom(e), tableName).deleteBlocks(0, 1);
         }
     }//刪除當前明細行
 };
@@ -426,7 +438,9 @@ agent.on({
         //有EIP外框
         if (window.parent.parent.location.href != window.parent.location.href) {
             var eipPrint = window.parent.parent.document.getElementById('panelicon');
-            if (eipPrint !== null) eipPrint.remove();
+            if (eipPrint !== null) {
+                eipPrint.style.display = "none";
+            }
         }
 
         TOPCO.FnsReady.forEach(function (f) {
@@ -537,6 +551,8 @@ agent.on({
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
+    }, afterSave: function (actioName, result) {
+        if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
     }
 });
 
@@ -549,4 +565,11 @@ $(document).keydown(function (e) {
 
     if (key === 13) return false;
 
+});
+
+$(window).bind('beforeunload', function (e) {
+    var eipPrint = window.parent.parent.document.getElementById('panelicon');
+    if (eipPrint === null || eipPrint === undefined) return;
+    eipPrint.style.removeProperty('display');
+    debugger;
 });
