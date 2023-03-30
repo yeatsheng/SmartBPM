@@ -1,5 +1,7 @@
 ﻿var confirmButtonText = '確認';
 var cancelButtonText = '取消';
+var validateInputSizeText = '以下資料長度超出限制，請調整輸入內容';
+var hintInputSizeText = '上限字數';
 
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
@@ -7,6 +9,7 @@ TOPCO = {
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
+    FnAfterSave: undefined,//暫存後事件
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () {
@@ -340,7 +343,53 @@ TOPCO = {
     },//禁止頁面選取功能
     banFormReadFiles: function () {
         $('#divFormFileUpload').find('a').removeClass('link');
-    }//禁止附加檔案下載
+    },//禁止附加檔案下載
+    validateInputSize(data) {
+        var invalidated = [];
+
+        for (var t = 0; t < agent.FormTables.length; t++) {
+            var table = agent.FormTables[t];
+            var tableName = table['TableName'];
+            var fValue = data.FormData[tableName];
+
+            if (fValue === undefined) continue;
+
+            for (var c = 0; c < table.Columns.length; c++) {
+                var cName = table.Columns[c].ColumnName;
+                var cLength = table.Columns[c].Length;
+
+                if (cLength < 0) continue;
+
+                
+
+                var cValue = fValue[cName];
+
+                if (cValue === undefined || cValue === null || cValue.length <= cLength) continue;
+
+                invalidated.push({ value: cValue, size: cLength, colName: cName });
+            }
+        }
+
+        if (invalidated.length === 0) return true;
+
+        var text = `${validateInputSizeText}\r\n\r\n`;
+        for (var i = 0; i < invalidated.length; i++) {
+            text += `${invalidated[i].colName}${hintInputSizeText}(${invalidated[i].size})：${invalidated[i].value}\r\n\r\n`;
+        }
+        TOPCO.alert(text);
+        return false;
+    },//驗證送出的資料是否符合資料庫欄位長度
+    toHtmlText(text) {
+
+        if (text === null || text === undefined) return '';
+
+        text = text.replaceAll(' ', '&nbsp;');
+        text = text.replaceAll('\r\n', '<br/>');
+        text = text.replaceAll('\n', '<br/>');
+        text = text.replaceAll('\n\r', '<br/>');
+        text = text.replaceAll('\r', '<br/>');
+        return text;
+    }//轉換字串格式為html
 };
 
 try {
@@ -375,7 +424,9 @@ agent.on({
         //有EIP外框
         if (window.parent.parent.location.href != window.parent.location.href) {
             var eipPrint = window.parent.parent.document.getElementById('panelicon');
-            if (eipPrint !== null) eipPrint.remove();
+            if (eipPrint !== null) {
+                eipPrint.style.display = "none";
+            }
         }
 
         TOPCO.FnsReady.forEach(function (f) {
@@ -464,6 +515,7 @@ agent.on({
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
         if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
         TOPCO.showLoading(false);
         return result;
     },
@@ -491,6 +543,8 @@ agent.on({
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
+    }, afterSave: function (actioName, result) {
+        if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
     }
 });
 
@@ -503,4 +557,11 @@ $(document).keydown(function (e) {
 
     if (key === 13) return false;
 
+});
+
+$(window).bind('beforeunload', function (e) {
+    var eipPrint = window.parent.parent.document.getElementById('panelicon');
+    if (eipPrint === null || eipPrint === undefined) return;
+    eipPrint.style.removeProperty('display');
+    debugger;
 });

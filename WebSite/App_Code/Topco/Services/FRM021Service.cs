@@ -189,9 +189,18 @@ public class FRM021Service
                                       where cocode=:cocode and deptno=:deptno");
             var sqlParams = new { cocode=formData.APP_EFORM_COMMON.Cocode,deptno=formData.APP_EFORM_COMMON.ApplyDeptNO };
             result = ee.ExecuteScalar(sql, sqlParams);
-            if(result.ToString().Equals("1"))
+            string sbu = Convert.ToString(result);
+            if (string.IsNullOrEmpty(sbu))
             {
-                issbu = true;
+                _logSrv.Log(LogLevel.Information, string.Format("GetIsSbu_{0}_{1}: the sbu is empty in dcd002$master.", 
+                    formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO));
+            }
+            else
+            {
+                if (sbu.Equals("1"))
+                {
+                    issbu = true;
+                }
             }
         }
         return issbu;

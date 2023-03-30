@@ -282,4 +282,70 @@ public class SharedService
             return int.TryParse(result, out count) && count > 0;
         }
     }
+    /// <summary>
+    /// 取得表單簽核歷程資訊
+    /// </summary>
+    /// <param name="taskid"></param>
+    /// <returns></returns>
+    public IEnumerable<SignHistoryModel> GetSignHistory(int taskid)
+    {
+        var sql = @"
+            with a as (
+	            select s.StepID,s.NodeName,s.RisedConsignID,s.BelongConsignID,u.DisplayName,s.FinishAt
+	            ,ROW_NUMBER() OVER(PARTITION BY u.DisplayName,s.RisedConsignID,s.NodeName ORDER BY s.StepID) AS RowNumber
+	            from BPMDB.dbo.BPMInstProcSteps s
+	            inner join BPMDB.dbo.BPMSysUsers u on u.Account = ISNULL(s.HandlerAccount,s.ExtRecipient)
+	            where s.taskid = @taskid and HumanStep = 1
+            ), t as (
+	            select a.StepID,a.NodeName,a.DisplayName,a.FinishAt,case when RowNumber = 1 then a.RisedConsignID else null end as 'RisedConsignID',a.BelongConsignID
+	            from a
+            )
+            select t.NodeName,t.DisplayName,t1.DisplayName as 'ConSignBy',CONVERT(varchar(16),t.FinishAt,120) as 'FinishAt',case when t.RisedConsignID is null then 0 else 1 end as 'IsRisedConsign'
+            from t
+            left join t as t1 on t.BelongConsignID = t1.RisedConsignID
+            order by t.StepID
+        ";
+        var sqlParams = new
+        {
+            taskid = taskid
+        };
+
+        try
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                return ee.Query<SignHistoryModel>(sql, sqlParams);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("taskid:{0}", taskid));
+        }
+
+        return Enumerable.Empty<SignHistoryModel>();
+    }
+    /// <summary>
+    /// 取得附加檔案相關資訊
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <returns></returns>
+    public IEnumerable<AttachFileModel> GetAttachFileInfo(int taskId)
+    {
+        var sql = @"
+            select a.FileID, u.DisplayName + '('+u.Account+')' as OwnerName
+            from TOPCO_BPM.dbo.APP_EFORM_COMMON c
+            inner join BPMDB.dbo.YZAppAttachment a on CHARINDEX(a.FileID,c.AttachFiles) > 0
+            inner join BPMDB.dbo.BPMSysUsers u on u.Account = a.OwnerAccount
+            where c. TaskID = @taskId
+        ";
+        var sqlParams = new
+        {
+            taskId = taskId
+        };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            return ee.Query<AttachFileModel>(sql, sqlParams);
+        }
+    }
 }

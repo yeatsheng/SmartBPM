@@ -191,26 +191,48 @@ public class Shared : YZServiceHandler
             _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
         }
     }
-}
 
-class CoSignPostModel
-{
-    public string formCocode { get; set; }
-    public List<string> userids { get; set; }
-}
+    /// <summary>
+    /// 公開指定表單給登入對象
+    /// </summary>
+    /// <param name="context"></param>
+    public object SignHistory(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<HandleFormModel>();
 
-class HandleFormModel
-{
-    public int? taskid { get; set; }
-    public string dfaftid { get; set; }
-}
+            if (data == null || !data.taskid.HasValue) return null;
 
-class OrderEmpModel
-{
-    public string empnos { get; set; }
-}
+            return _sharedSrv.GetSignHistory(data.taskid.Value);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }
+        return null;
+    }
+    /// <summary>
+    /// 取得附加檔案相關資訊
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object AttachFileInfo(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<HandleFormModel>();
 
-class TaskPublicModel
-{
-    public List<int> TaskIDs { get; set; }
+            if (data == null || !data.taskid.HasValue) return null;
+
+            return _sharedSrv.GetAttachFileInfo(data.taskid.Value);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }
+        return null;
+    }
 }

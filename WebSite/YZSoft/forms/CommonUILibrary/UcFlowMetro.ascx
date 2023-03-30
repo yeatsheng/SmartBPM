@@ -55,12 +55,12 @@
             var user = $signCell.html();
 
             hisInfo.push({
-                index:i,
+                index: i,
                 sign: $signCell.html(),
                 action: $actionCell.html(),
                 stepName: $($trHistory[i]).find('td.StepNameCell').html(),
                 signDate: $($trHistory[i]).find('td.DateCell').html()
-            });            
+            });
 
             if ($actionCell.html() === '送件(自動)' || $actionCell.html() === '送件(Auto)') $actionCell.html('<%=PageLangs.Get("EForm_Action_BYPASS", "跳關")%>');
             if ($actionCell.html() === '瞭解') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Understand", "瞭解")%>');
@@ -100,5 +100,71 @@
 
             $($trHistory[h.index]).hide();
         }
+
+        if ($trHistory.length === 0) return;
+
+        var tid = TOPCO.getUrlParams().tid;
+
+        if (tid === undefined) return;
+
+        var postData = { taskid: tid };
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/Shared.ashx?method=SignHistory',
+            async: true,
+            data: JSON.stringify(postData),
+            success: function (result) {
+                try {
+                    var data = TOPCO.jsonStringToObj(result);
+                    if (data.success !== undefined && !data.success) {
+                        alert(data.errorMessage);
+                        return;
+                    }
+                    var $runnginTRs = $('table.SignTraceDefault tr.DataRow');
+                    var extraDesc = $runnginTRs.find("td.StepNameCell:contains('(')").html();
+                    extraDesc = extraDesc.substring(extraDesc.indexOf('(') + 1).replace(')', '');
+
+                    if (extraDesc === '') return;
+
+                    for (var i = 0; i < $runnginTRs.length; i++) {
+                        var $runnginTR = $($runnginTRs[i]);
+                        var stepName = $runnginTR.find('td.StepNameCell').html();
+                        var signDate = $runnginTR.find('td.DateCell').html();
+                        var sign = $runnginTR.find('td.SignCell').html();
+                        var isConsignStep = stepName.indexOf('(') >= 0;
+
+                        if (isConsignStep === true) {
+                            stepName.substr(stepName.indexOf('(') + 1).replace(')', '');
+                            stepName = stepName.substr(0, stepName.indexOf('('));
+                        }
+
+                        if (signDate == '&nbsp;') signDate = null;
+
+                        var matchData = data.filter(function (d) { return d.NodeName == stepName && d.DisplayName == sign && d.FinishAt === signDate });
+
+                        if (matchData.length === 0) continue;
+
+                        matchData = matchData[0];
+
+                        if (isConsignStep === true) {
+                            $runnginTR.find('td.SignCell').append('<div>' + extraDesc + ' by ' + matchData.ConSignBy + '</div>');
+                        }
+
+                        if (matchData.IsRisedConsign === true && matchData.FinishAt !== null) {
+                            var $actionCell = $runnginTR.find('td.ActionCell');
+                            $actionCell.append('<div>(' + extraDesc + ')</div>');
+                        }
+
+                    }
+
+                } catch (e) {
+                    return;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                returnData = null;
+                return;
+            }
+        });
     });
 </script>
