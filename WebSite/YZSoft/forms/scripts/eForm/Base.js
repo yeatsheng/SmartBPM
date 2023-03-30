@@ -390,18 +390,18 @@ TOPCO = {
         return text;
     },//轉換字串格式為html
     deleteblock: function (tableName, e) {
-        if (typeof (e) == "undefined") {
-            var ev = window.event;
-            var el = ev.target || ev.srcElement;
-            var vp = { x: ev.pageX, y: ev.pageY };
-            var g = YZSoft.forms.field.GridBase.hitTestGrid(vp);
-            var bi = -1;
-            if (g)
-                bi = YZSoft.forms.field.GridBase.hitTestBlock(g, vp.y);
+        var ev = window.event;
+        var el = ev.target || ev.srcElement;
+        var vp = { x: ev.pageX, y: ev.pageY };
+        var g = YZSoft.forms.field.GridBase.hitTestGrid(vp);
+        var bi = -1;
+        if (g)
+            bi = YZSoft.forms.field.GridBase.hitTestBlock(g, vp.y);
+        if (typeof (e) == "undefined") {            
             if (agent.findGridFromTableName('', tableName))
                 agent.findGridFromTableName('', tableName).deleteBlocks(bi, 1);
         } else {
-            agent.findGridFromTableName(Ext.getDom(e), tableName).deleteBlocks(0, 1);
+            agent.findGridFromTableName(Ext.getDom(e), tableName).deleteBlocks(bi, 1);
         }
     }//刪除當前明細行
 };

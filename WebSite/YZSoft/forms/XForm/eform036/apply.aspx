@@ -251,7 +251,7 @@
                                                     </tbody>
                                                     <tfoot>
                                                         <tr class="text-center">
-                                                            <td colspan="4">
+                                                            <td colspan="5">
                                                                 <aspxform:XAddBlockButton id="btnAddD2" CssClass="btn btn-secondary" runat="server" TableName="FRM036_D2" DataSource="Topco_BPM"></aspxform:XAddBlockButton>
                                                                 <%--<button class="btn btn-secondary" type="button" onclick="addD2Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button>--%>
                                                             </td>
