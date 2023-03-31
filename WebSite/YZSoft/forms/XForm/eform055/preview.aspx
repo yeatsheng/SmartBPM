@@ -366,7 +366,7 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="false" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div align="left" id="priority"></div>
                     <%--提示訊息--%>
-                    <div style="text-align: left; color: blue;">
+                    <div style="text-align: left; color: blue; margin: 1rem 0;">
                         <span>親愛的主管：您好!</span>
                         <br>
                         <span>一、正值系統繁忙時間，請隨時存檔，以免資料遺失。請您儘速完成本表單，以免影響整體考核進度，感謝您的配合。</span>
@@ -384,7 +384,7 @@
                         <span>一覽全部的評分數進行比例分配。</span>
                     </div>
                     <%--分配人數--%>
-                    <div>
+                    <div style="margin: 1rem 0;">
                         <asp:Repeater ID="rptDistri" runat="server">
                             <ItemTemplate>
                                 <div name="distri_table" id="distri_table_<%#Eval("groupid") %>">
