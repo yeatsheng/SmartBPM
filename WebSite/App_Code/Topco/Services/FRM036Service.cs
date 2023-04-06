@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Web;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 
@@ -188,11 +189,13 @@ order by eFormID
 
     public DataTable GetFormData(string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid)
     {
+        var _configSrv = new ConfigService();
+        var presiteurl = _configSrv.GetSetting("PreSiteURL");
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
             var sql = string.Format(@"with BPM as (
-SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl
+SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio,'{1}/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl
 FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
 inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
 WHERE t.State = N'Approved' and e.Cocode = @CoCode and e.SUser = @SUser
@@ -202,7 +205,7 @@ WHERE t.State = N'Approved' and e.Cocode = @CoCode and e.SUser = @SUser
 		{0}
 ),
 K2 as (
-select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as FormUrl
+select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio,'{1}'+ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as FormUrl
 from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY
 where eFormAction = N'START' and eFormStatus = N'FILED' 
 		and Cocode = @CoCode and SUser = @SUser and DocID = @FormId
@@ -213,7 +216,7 @@ where eFormAction = N'START' and eFormStatus = N'FILED'
 select * from BPM
 union
 select * from K2
-", forminstidstr);
+", forminstidstr,presiteurl);
             var sqlParams = new { CoCode = cocode, Suser = empno, FormId = formid, StartDate = start, EndDate = end, FormInstID = forminstid };
             return ee.ExecuteDataTable(sql, sqlParams);
         }
