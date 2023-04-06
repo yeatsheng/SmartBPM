@@ -46,6 +46,9 @@ function SystemValueChange(val, e, target) {
     }
     return true;
 }
+function ChangeColumnTypeValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+}
 function ReportClassValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     if (val === '1' || val === '3') {
@@ -89,7 +92,7 @@ function GetFormData() {
 
             $.each(data, function (k, v) {
                 formdata = '(' + v.CoCode + ') ' + v.FormInstID + ' ' + v.Folio;
-                $('#ddlEFormInstID select').append($('<option>').val(v.FormInstID).text(formdata));
+                $('#ddlEFormInstID select').append($('<option>').val(v.FormInstID).text(formdata).attr('url' , v.FormUrl));
             });
             TOPCO.showLoading(false);
         },
@@ -104,21 +107,26 @@ function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
     for (var i = 0; i < length; i++) {
-        if ($("div[id=lblEFormInstID]").eq(i).find('span').text() === $('#ddlEFormInstID').find('select option:selected').text()) {
+        if ($("div[id=hplChangeInfo]").eq(i).find('a').text() === $('#ddlEFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
             return;
         }
     }
     grid.appendBlock(0);//增加一行明細
-    $("div[id=lblEFormInstID]").eq(length).find('span').text($('#ddlEFormInstID').find('select option:selected').text());
+    $("div[id=hplChangeInfo]").eq(length).find('a').text($('#ddlEFormInstID').find('select option:selected').text()).attr('href', $('#ddlEFormInstID').find('select option:selected').attr('url'));
     $('[id=tableD2]').each(function () {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
     })
+    $('#atcERPDocType_txt_Text').attr('disabled', true);
 }
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
+    var length = grid.getBlockCountDom();//獲取當前明細表總行數
+    if (length === 1) {
+        $('#atcERPDocType_txt_Text').attr('disabled', false);
+    }
     grid.deleteBlocks(index - 1, 1);
 }

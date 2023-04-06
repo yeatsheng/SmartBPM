@@ -192,7 +192,7 @@ order by eFormID
         {
             var forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
             var sql = string.Format(@"with BPM as (
-SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio
+SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl
 FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
 inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
 WHERE t.State = N'Approved' and e.Cocode = @CoCode and e.SUser = @SUser
@@ -202,7 +202,7 @@ WHERE t.State = N'Approved' and e.Cocode = @CoCode and e.SUser = @SUser
 		{0}
 ),
 K2 as (
-select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio
+select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as FormUrl
 from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY
 where eFormAction = N'START' and eFormStatus = N'FILED' 
 		and Cocode = @CoCode and SUser = @SUser and DocID = @FormId

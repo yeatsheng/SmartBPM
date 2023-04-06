@@ -49,9 +49,14 @@
         atcERPDocType.DataBind();
 
         tableD1.SetGridAttr(d1Table);
-        lblEFormInstID.XDataBind = lblEFormInstID.GetBPMBindingString(d1Table);
+        hplChangeInfo.XDataBind = hplChangeInfo.GetBPMBindingString(d1Table);
         tableD2.SetGridAttr(d2Table);
+        ddlChangeColumnType.XDataBind = ddlChangeColumnType.GetBPMBindingString(d2Table);
+        hidChangeColumnName.XDataBind = hidChangeColumnName.GetBPMBindingString(d2Table);
         txtSourceData1.XDataBind = txtSourceData1.GetBPMBindingString(d2Table);
+
+        hidChangeColumnName.Express = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
+        hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
     }
     /// <summary>
     /// 初始化多語系
@@ -219,7 +224,7 @@
                                                         <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
                                                     </div>
                                                     <div class="col-11">
-                                                        <aspxform:XLabel ID="lblEFormInstID" runat="server"></aspxform:XLabel>
+                                                        <aspxform:XHyperLink ID="hplChangeInfo" runat="server" Target="_blank"></aspxform:XHyperLink>
                                                     </div>
                                                 </div>
                                                 <table class="table table-bordered mt-3" id="tableD2" runat="server">
@@ -237,11 +242,13 @@
                                                             <td class="bg-yellow align-middle">
                                                                 <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                                             <td class="bg-yellow">
-                                                                <aspxform:XDropDownList ID="XDropDownList1" runat="server" CssClass="w-100 pt-3"></aspxform:XDropDownList></td>
+                                                                <aspxform:XDropDownList ID="ddlChangeColumnType" runat="server" CssClass="w-100 pt-3"></aspxform:XDropDownList>
+                                                                <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                            </td>
                                                             <td class="table-light">
                                                                 <aspxform:XTextBox ID="txtSourceData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
                                                             <td class="bg-red">
-                                                                <aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                                <aspxform:XTextBox ID="txtChangeData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
                                                             <td class="align-middle">
                                                                 <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
                                                                     <img src="../../images/eform/trash.gif" style="border-width: 0px;">
