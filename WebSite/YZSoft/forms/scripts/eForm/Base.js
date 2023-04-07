@@ -9,6 +9,7 @@ TOPCO = {
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
+    FnAfterSave: undefined,//暫存後事件
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () {
@@ -434,7 +435,18 @@ TOPCO = {
             break;
         }
         return result;
-    }
+    },
+    toHtmlText(text) {
+
+        if (text === null || text === undefined) return '';
+
+        text = text.replaceAll(' ', '&nbsp;');
+        text = text.replaceAll('\r\n', '<br/>');
+        text = text.replaceAll('\n', '<br/>');
+        text = text.replaceAll('\n\r', '<br/>');
+        text = text.replaceAll('\r', '<br/>');
+        return text;
+    }//轉換字串格式為html
 };
 
 try {
@@ -644,6 +656,8 @@ agent.on({
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
+    }, afterSave: function (actioName, result) {
+        if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
     }
 });
 
@@ -662,5 +676,4 @@ $(window).bind('beforeunload', function (e) {
     var eipPrint = window.parent.parent.document.getElementById('panelicon');
     if (eipPrint === null || eipPrint === undefined) return;
     eipPrint.style.removeProperty('display');
-    debugger;
 });
