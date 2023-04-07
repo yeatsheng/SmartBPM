@@ -271,7 +271,7 @@
                 ddlMailTypeIDValue: '<%= PageLangs.Get("eform194_validate_ddlMailTypeIDValue","請選擇系統種類") %>',
                 dtpAcceptDateValue: '<%= PageLangs.Get("eform194_validate_dtpAcceptDateValue","請選擇登錄日期") %>',
                 atcFromNameValue: '<%= PageLangs.Get("eform194_validate_atcFromNameValue","請選擇費用分攤部門") %>',
-                overTimeMsg: '<%= PageLangs.Get("eform194_validate_overTimeValue","登入日期時間已超過下午3點!") %>',
+                overTimeMsg: '<%= PageLangs.Get("eform194_validate_overTimeValue","超過三點不能發起今天日期!") %>',
             };
         });
     </script>
