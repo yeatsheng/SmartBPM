@@ -17,8 +17,6 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        IsContractForm = true;
-
         var masterTable = "FRM005";
         var srv = new FRM005Service(_dbSrv);
         var _procSrv = new ProcessService();
