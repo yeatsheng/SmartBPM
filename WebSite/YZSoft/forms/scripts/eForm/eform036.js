@@ -47,7 +47,28 @@ function SystemValueChange(val, e, target) {
     return true;
 }
 function ChangeColumnTypeValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find('select option:selected').text());   
+    return true;
+}
+function ControlTypeValueChange(val, e, target) {
+    if (val === '0') {
+        return false
+    }
+    return true;
+}
+function SourceControlTypeValueChange(val, e, target) {
+    var source = $(target).parent().parent().find('select option:selected').attr('source');
+    if (source === 'TextBox') {
+        return false;
+    }
+    return true;    
+}
+function ChangeControlTypeValueChange(val, e, target) {
+    var change = $(target).parent().parent().find('select option:selected').attr('change');
+    if (change === 'TextBox') {
+        return false;
+    }
+    return true;
 }
 function ReportClassValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
@@ -92,6 +113,34 @@ function GetFormData() {
 
             $.each(data, function (k, v) {
                 formdata = '(' + v.CoCode + ') ' + v.FormInstID + ' ' + v.Folio;
+                $('#ddlEFormInstID select').append($('<option>').val(v.FormInstID).text(formdata));
+            });
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+}
+
+function GetControl() {
+    var cocode = YZSoft.LoginUser.CoCode;
+    var systemid = $('#ddlSystemId select').val();
+    var systemsubid = '3';
+    $('#ddlChangeColumnType select').empty();
+    $('#ddlChangeColumnType select').append($('<option>').val('').text('請選擇...'));
+    if (cocode == "" && systemid == "" && systemsubid == "") return;
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm036.ashx?method=GetControl&CoCode=' + cocode + '&SystemId=' + systemid + '&SystemSubId=' + systemsubid,
+        success: function (result) {
+            var data = JSON.parse(result);
+
+            $.each(data, function (k, v) {
+                $('#ddlChangeColumnType select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
             });
             TOPCO.showLoading(false);
         },
@@ -118,6 +167,8 @@ function addD1Row() {
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
     })
     $('#atcERPDocType_txt_Text').attr('disabled', true);
+    $('input[name="btnAddD2"]').attr('onclick', 'GetControl()');
+    GetControl();
 }
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().parent().parent().find('td span').first().html());

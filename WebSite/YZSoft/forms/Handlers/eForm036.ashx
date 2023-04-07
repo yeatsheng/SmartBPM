@@ -71,4 +71,14 @@ public class eForm036 : YZServiceHandler
         var dt = _frmSrv.GetFormData(Cocode, Empno, FormID, Convert.ToDateTime(StartDate), Convert.ToDateTime(EndDate), FormInstID);
         return dt;
     }
+    public object GetControl(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Cocode = yz.GetString("CoCode");
+        var SystemId = yz.GetString("SystemId");
+        var SystemSubId=yz.GetString("SystemSubId");
+
+        var dt = _frmSrv.GetControl(Cocode, SystemId, SystemSubId);
+        return dt;
+    }
 }

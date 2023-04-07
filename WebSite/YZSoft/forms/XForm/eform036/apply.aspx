@@ -53,9 +53,12 @@
         tableD2.SetGridAttr(d2Table);
         ddlChangeColumnType.XDataBind = ddlChangeColumnType.GetBPMBindingString(d2Table);
         hidChangeColumnName.XDataBind = hidChangeColumnName.GetBPMBindingString(d2Table);
-        txtSourceData1.XDataBind = txtSourceData1.GetBPMBindingString(d2Table);
+        txtSourceData.XDataBind = txtSourceData.GetBPMBindingString(d2Table);
+        txtChangeData.XDataBind = txtChangeData.GetBPMBindingString(d2Table);
 
-        hidChangeColumnName.Express = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
+        txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
+        txtSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
+        txtChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
     }
     /// <summary>
@@ -241,14 +244,15 @@
                                                         <tr>
                                                             <td class="bg-yellow align-middle">
                                                                 <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                                            <td class="bg-yellow">
-                                                                <aspxform:XDropDownList ID="ddlChangeColumnType" runat="server" CssClass="w-100 pt-3"></aspxform:XDropDownList>
+                                                            <td class="bg-yellow w-15">
+                                                                <aspxform:XDropDownList ID="ddlChangeColumnType" runat="server" CssClass="pt-3"></aspxform:XDropDownList>
+                                                                <aspxform:XTextBox ID="txtChangeColumnName" runat="server" CssClass="w-100 pt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="table-light">
-                                                                <aspxform:XTextBox ID="txtSourceData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                                <aspxform:XTextBox ID="txtSourceData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
                                                             <td class="bg-red">
-                                                                <aspxform:XTextBox ID="txtChangeData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                                <aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
                                                             <td class="align-middle">
                                                                 <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
                                                                     <img src="../../images/eform/trash.gif" style="border-width: 0px;">

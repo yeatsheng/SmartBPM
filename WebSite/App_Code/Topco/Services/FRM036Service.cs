@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ICSharpCode.SharpZipLib.Zip;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -120,6 +121,27 @@ public class FRM036Service
             {
                 sqlParams.CoCode = "*";
                 result = ee.Query<FRM036_R1>(sql, sqlParams);
+            }
+            return result;
+        }
+    }
+    public DataTable GetControl(string cocode,string systemid,string systemsubId)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"select ChangeColumnType, ChangeColumnName, ChangeColumnKey, SourceControlType,ChangeControlType from TOPCO_BPM.dbo.FRM036_R3 where ((StartDate IS NULL AND EndDate IS NULL) OR (StartDate IS NULL AND GETDATE() < EndDate) OR (EndDate IS NULL AND GETDATE() > StartDate) OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) AND CoCode=@CoCode AND SystemId = @SystemId AND SystemSubId = @SystemSubId order by OrderNo asc");
+            dynamic sqlParams = new System.Dynamic.ExpandoObject();
+            sqlParams.CoCode = cocode;
+            sqlParams.SystemId = systemid;
+            sqlParams.SystemSubId = systemsubId;
+            var result = new DataTable();
+            result = ee.ExecuteDataTable(sql, sqlParams);
+            if (result.Rows.Count.Equals(0))
+            {
+                sqlParams.CoCode = "*";
+                sqlParams.SystemId = "*";
+                sqlParams.SystemSubId = "*";
+                result = ee.ExecuteDataTable(sql, sqlParams);
             }
             return result;
         }
