@@ -49,7 +49,7 @@
         atcERPDocType.DataBind();
 
         tableD1.SetGridAttr(d1Table);
-        hplChangeInfo.XDataBind = hplChangeInfo.GetBPMBindingString(d1Table);
+        lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
         tableD2.SetGridAttr(d2Table);
         ddlChangeColumnType.XDataBind = ddlChangeColumnType.GetBPMBindingString(d2Table);
         hidChangeColumnName.XDataBind = hidChangeColumnName.GetBPMBindingString(d2Table);
@@ -224,7 +224,7 @@
                                                         <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
                                                     </div>
                                                     <div class="col-11">
-                                                        <aspxform:XHyperLink ID="hplChangeInfo" runat="server" Target="_blank"></aspxform:XHyperLink>
+                                                        <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
                                                     </div>
                                                 </div>
                                                 <table class="table table-bordered mt-3" id="tableD2" runat="server">

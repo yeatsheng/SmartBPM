@@ -92,7 +92,6 @@ function GetFormData() {
 
             $.each(data, function (k, v) {
                 formdata = '(' + v.CoCode + ') ' + v.FormInstID + ' ' + v.Folio;
-                $('#ddlEFormInstID select').append($('<option>').val(v.FormInstID).text(formdata).attr('url' , v.FormUrl));
             });
             TOPCO.showLoading(false);
         },
@@ -107,13 +106,13 @@ function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
     for (var i = 0; i < length; i++) {
-        if ($("div[id=hplChangeInfo]").eq(i).find('a').text() === $('#ddlEFormInstID').find('select option:selected').text()) {
+        if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlEFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
             return;
         }
     }
     grid.appendBlock(0);//增加一行明細
-    $("div[id=hplChangeInfo]").eq(length).find('a').text($('#ddlEFormInstID').find('select option:selected').text()).attr('href', $('#ddlEFormInstID').find('select option:selected').attr('url'));
+    $("div[id=lblChangeInfo]").eq(length).find('span').text($('#ddlEFormInstID').find('select option:selected').text());
     $('[id=tableD2]').each(function () {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
