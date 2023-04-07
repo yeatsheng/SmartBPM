@@ -97,6 +97,12 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/eForm/eform005.js"></script>
+
+    <style>
+        .ddlhei{
+            height:38px;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
@@ -125,7 +131,7 @@
                             <div class="col-10 ContentB">
                                 <div class="row w-100">
                                     <div class="col-12">
-                                        <aspxform:XDropDownList ID="ddlApplyType" runat="server"></aspxform:XDropDownList>
+                                        <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="ddlhei"></aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                     <div id="divExp" class="col-12 mt-2 text-start d-none">
