@@ -38,7 +38,10 @@
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtContext.XDataBind = txtContext.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
-        lblApplyTypeExp.HiddenExpress = string.Format("javascript('ApplyTypeValueChange',{0})", ddlApplyType.XDataBind);
+        lblApplyTypeTip.XDataBind = lblApplyTypeTip.GetBPMBindingString(masterTable);
+        hidTipTitleKey.XDataBind = hidTipTitleKey.GetBPMBindingString(masterTable);
+        lblApplyTypeTip.HiddenExpress = string.Format("javascript('ApplyTypeValueChange',{0})", ddlApplyType.XDataBind);
+        hidTipTitleKey.HiddenExpress = string.Format("javascript('ApplyTypeValueChange1',{0})", ddlApplyType.XDataBind);
         hidApplyTypeName.Express = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
         hidApplyTypeName.HiddenExpress = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
 
@@ -67,7 +70,7 @@
                 tiptitlekey = listItem.Attributes["tiptitlekey"];
             }
         }
-        lblApplyTypeExp.Text = PageLangs.Get(tiptitlekey, applytypetiphr);
+        lblApplyTypeTip.Text = PageLangs.Get(tiptitlekey, applytypetiphr);
         foreach (ListItem listItem in rblIsReportToChairman.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform005_ReportToChairman_{0}", listItem.Value), listItem.Text);
@@ -135,7 +138,8 @@
                                         <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                     <div id="divExp" class="col-12 mt-2 text-start d-none">
-                                        <aspxform:XLabel ID="lblApplyTypeExp" CssClass="font-red" runat="server"></aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblApplyTypeTip" CssClass="font-red" runat="server"></aspxform:XLabel>
+                                        <aspxform:XTextBox ID="hidTipTitleKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                 </div>
                             </div>

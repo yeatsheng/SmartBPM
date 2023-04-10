@@ -163,8 +163,12 @@ function ApplyTypeValueChange(val, e, target) {
     else {
         $('#divExp').addClass('d-none');
     }
-    /*$(target).find('span').text($(target).parent().parent().find('select option:selected').attr('applytypetip'));*/
+    $(target).find('span').text($(target).parent().parent().find('select option:selected').attr('applytypetip'));
     return false;
+}
+function ApplyTypeValueChange1(val, e, target) {
+    $(target).find('input').val($(target).parent().parent().find('select option:selected').attr('tiptitlekey'));
+    return true;
 }
 function ApplyTypeChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());

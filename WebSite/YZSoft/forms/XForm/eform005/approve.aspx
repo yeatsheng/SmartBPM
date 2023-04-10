@@ -35,6 +35,10 @@
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+        lblApplyTypeTip.XDataBind = lblApplyTypeTip.GetBPMBindingString(masterTable);
+        hidTipTitleKey.XDataBind = hidTipTitleKey.GetBPMBindingString(masterTable);
+
+        lblApplyTypeTip.Text = PageLangs.Get(hidTipTitleKey.Text, lblApplyTypeTip.Text);
 
         //各關卡是否開放同意及瞭解鈕
         var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -122,7 +126,15 @@
                                 <%=PageLangs.Get("eform005_ApplyType", "類別")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblApplyTypeName" runat="server"></aspxform:XLabel>
+                                <div class="row w-100">
+                                    <div class="col-12 text-start">
+                                        <aspxform:XLabel ID="lblApplyTypeName" runat="server"></aspxform:XLabel>
+                                    </div>
+                                    <div class="col-12 mt-2 text-start">
+                                        <aspxform:XLabel ID="lblApplyTypeTip" CssClass="font-red" runat="server"></aspxform:XLabel>
+                                        <aspxform:XTextBox ID="hidTipTitleKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    </div>
+                                </div>                             
                             </div>
                         </div>
                         <div class="row TBborder">
