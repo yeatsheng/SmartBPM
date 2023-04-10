@@ -56,17 +56,29 @@ function ControlTypeValueChange(val, e, target) {
     }
     return true;
 }
-function SourceControlTypeValueChange(val, e, target) {
+function SourceControlTypeValueChange(val, type, e, target) {
     var source = $(target).parent().parent().find('select option:selected').attr('source');
-    if (source === 'TextBox') {
+    if (source === type) {
         return false;
+    }
+    else if (source === 'AutoComplete') {
+        $(target).parent().parent().find('#atcSourceData').removeClass('d-none');
+    }
+    else {
+        $(target).parent().parent().find('#atcSourceData').addClass('d-none');
     }
     return true;    
 }
-function ChangeControlTypeValueChange(val, e, target) {
+function ChangeControlTypeValueChange(val, type, e, target) {
     var change = $(target).parent().parent().find('select option:selected').attr('change');
-    if (change === 'TextBox') {
+    if (change === type) {
         return false;
+    }
+    else if (change === 'AutoComplete') {
+        $(target).parent().parent().find('#atcChangeData').removeClass('d-none');
+    }
+    else {
+        $(target).parent().parent().find('#atcChangeData').addClass('d-none');
     }
     return true;
 }
@@ -128,7 +140,7 @@ function GetControl(obj) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
-        count = parseInt($(obj).parent().parent().parent().parent().find('tr').length) - 2;
+        count = parseInt($(obj).parent().parent().parent().parent().find('tr:last').index() + 1) - 2;
         table = $(obj).parent().parent().parent().parent();
     }
 
@@ -144,9 +156,10 @@ function GetControl(obj) {
         success: function (result) {
             var data = JSON.parse(result);
 
+            $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').empty();
+            $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text('請選擇...'));
+                
             $.each(data, function (k, v) {
-                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').empty();
-                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text('請選擇...'));
                 $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
             });
             TOPCO.showLoading(false);

@@ -57,8 +57,11 @@
         txtChangeData.XDataBind = txtChangeData.GetBPMBindingString(d2Table);
 
         txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
-        txtSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
-        txtChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
+        txtSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
+        lblSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
+        txtChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
+        dtpChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
+        ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
     }
     /// <summary>
@@ -250,9 +253,24 @@
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="table-light">
-                                                                <aspxform:XTextBox ID="txtSourceData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                                <aspxform:XTextBox ID="txtSourceData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <aspxform:XLabel ID="lblSourceData" runat="server" Text="123"></aspxform:XLabel>
+                                                                <cc1:AutoComplete ID="atcSourceData" runat="server" CssClass="d-none">
+                                                                 <%--   <Columns>
+                                                                        <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressC" Title="中文地址" Width="700px" />
+                                                                    </Columns>--%>
+                                                                </cc1:AutoComplete>
+                                                            </td>
                                                             <td class="bg-red">
-                                                                <aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox></td>
+                                                                <aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <cc1:AutoComplete ID="atcChangeData" runat="server" CssClass="d-none">
+                                                                 <%--   <Columns>
+                                                                        <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressC" Title="中文地址" Width="700px" />
+                                                                    </Columns>--%>
+                                                                </cc1:AutoComplete>
+                                                                <aspxform:XDateTimePicker ID="dtpChangeData" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                                <aspxform:XDropDownList ID="ddlChangeData" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                                            </td>
                                                             <td class="align-middle">
                                                                 <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
                                                                     <img src="../../images/eform/trash.gif" style="border-width: 0px;">
