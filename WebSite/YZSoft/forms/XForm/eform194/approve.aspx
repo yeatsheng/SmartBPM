@@ -61,7 +61,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform194.js?20221221003"></script>
+    <script src="../../scripts/eForm/eform194.js?20221221004"></script>
 </head>
 <body>
     <form runat="server">
@@ -180,7 +180,7 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            return applyDoTransaction(data);
+            return approveDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
@@ -198,7 +198,6 @@
                 SendDateValue: '<%= PageLangs.Get("eform194_validate_MailMoneyValue","寄件日期為空，請在郵務管理平台填寫好收件人資訊後，再進行表單簽核！") %>',
                 MailNumberValue: '<%= PageLangs.Get("eform194_validate_MailMoneyValue","郵件號碼為空，請在郵務管理平台填寫好收件人資訊後，再進行表單簽核！") %>',
                 MailMoneyValue: '<%= PageLangs.Get("eform194_validate_MailMoneyValue","金額為空，請在郵務管理平台填寫好收件人資訊後，再進行表單簽核！") %>',
-
 
             };
         });

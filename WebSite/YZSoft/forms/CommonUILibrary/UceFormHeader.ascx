@@ -45,7 +45,7 @@
         }
 
         this.parent.document.title = $('#<%= lblFolio.ClientID %>').html();
-        if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID !== undefined) {
+        if (agent.FormTablesByName.APP_EFORM_COMMON !== undefined && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID !== undefined) {
             this.parent.document.title += '(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID + ')';
         }
     });
