@@ -124,12 +124,17 @@ function GetFormData() {
     });
 }
 
-function GetControl() {
+function GetControl(obj) {
+    var count = 0;
+    var table = obj;
+    if ($(obj).attr('id') !== 'tableD2') {
+        count = parseInt($(obj).parent().parent().parent().parent().find('tr').length) - 2;
+        table = $(obj).parent().parent().parent().parent();
+    }
+
     var cocode = YZSoft.LoginUser.CoCode;
     var systemid = $('#ddlSystemId select').val();
     var systemsubid = '3';
-    $('#ddlChangeColumnType select').empty();
-    $('#ddlChangeColumnType select').append($('<option>').val('').text('請選擇...'));
     if (cocode == "" && systemid == "" && systemsubid == "") return;
 
     TOPCO.showLoading();
@@ -140,7 +145,9 @@ function GetControl() {
             var data = JSON.parse(result);
 
             $.each(data, function (k, v) {
-                $('#ddlChangeColumnType select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
+                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').empty();
+                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text('請選擇...'));
+                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
             });
             TOPCO.showLoading(false);
         },
@@ -167,8 +174,10 @@ function addD1Row() {
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
     })
     $('#atcERPDocType_txt_Text').attr('disabled', true);
-    $('input[name="btnAddD2"]').attr('onclick', 'GetControl()');
-    GetControl();
+    $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
+
+    var table = $('#tableD1').find('tr #tableD2:eq(' + length + ')');
+    GetControl(table);
 }
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().parent().parent().find('td span').first().html());
