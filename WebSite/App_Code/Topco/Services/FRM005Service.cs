@@ -326,16 +326,12 @@ public class FRM005Service
     }
     public IEnumerable<CoSignDialogSelectModel> GetCoSign(string cocode)
     {
-        var Account_Admin = _procSrv.GetBPRoleUser(cocode, "Account_Admin"); //會計
-        var Financial_admin = _procSrv.GetBPRoleUser(cocode, "Financial_admin"); //財務
-        var sql = "";
-        var sqlParams = new { cocode = cocode };
-        List<string> empno = new List<string>() { "'" + Account_Admin + "'", "'" + Financial_admin + "'" };
-        var empnos = string.Join(",", empno.ToArray());
+        var sql = string.Format(@"select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec DisplayText, A.empno, A.empnamec as EmpName from dcd003$master A,dcd002$master B where B.cocode='A' and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and B.deptno in ('00230','00210','00192','00220','00180')");
+        if (cocode.Equals("T"))
+            sql = string.Format(@"select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec DisplayText, A.empno, A.empnamec as EmpName from dcd003$master A,dcd002$master B where B.cocode='T' and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and B.deptno in ('S3000','S2000','S3020','S2010')");
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            sql = string.Format(@"select deptabbv||' '||empname DisplayText,empno,empname from(select case when B.deptno='00180' then '財務單位' else '會計單位' end deptabbv,A.empno, A.empnamec as EmpName from dcd003$master A,dcd002$master B where B.cocode=:cocode and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and A.empno in (" + empnos + ") and B.deptno in ('00180','00220') order by B.deptno)");
-            return ee.Query<CoSignDialogSelectModel>(sql,sqlParams);
+            return ee.Query<CoSignDialogSelectModel>(sql);
         }
     }
     #endregion
