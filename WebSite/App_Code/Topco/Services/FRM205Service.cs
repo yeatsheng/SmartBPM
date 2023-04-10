@@ -1,0 +1,127 @@
+﻿using BPM.Client;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Reflection.Emit;
+using System.Web;
+using System.Windows.Forms;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Service.Authentication;
+
+/// <summary>
+/// FRM205Service 的摘要描述
+/// </summary>
+public class FRM205Service
+{
+    private readonly IDbService _dbSrv;
+    private readonly ProcessService _procSrv;
+    private const string FORM_ID = "205";
+    public FRM205Service(IDbService dbSrv)
+    {
+        _dbSrv = dbSrv;
+        _procSrv = new ProcessService();
+    }
+    /// <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationA(Form205Data formData)
+    {
+        var bpChainId = "supers-6";
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得相關會簽人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationB(Form205Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+    public DataTable GetPreworksByCocode(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = "select distinct Job, JobName, JobSort, Undertaker, UndertakerName from FRM205_R1 where Cocode = @cocode and Status = 'Y' order by JobSort";
+            var sqlParas = new
+            {
+                cocode = cocode
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParas);
+        }
+    }
+    public DataTable GetPreworkItemByJob(string cocode, string job)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = "select distinct Job, JobName, JobSort, Undertaker, UndertakerName, Item, ItemName, ItemSort from FRM205_R1 where Cocode = @cocode and Job = @job and Status = 'Y' order by ItemSort";
+            var sqlParas = new
+            {
+                cocode = cocode,
+                job = job
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParas);
+        }
+    }
+    public List<string> GetFRM205_R3(string cocode, string deptno, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = "select * from FRM205_R3 where cocode = @cocode and DeptNo = @deptno and EmpNo is null union select * from FRM205_R3 where cocode = @cocode and DeptNo is null and EmpNo = @empno";
+            var sqlParams = new
+            {
+                cocode = cocode,
+                deptno = deptno,
+                empno = empno
+            };
+            var listStr = new List<string>();
+            DataTable dt = ee.ExecuteDataTable(sql, sqlParams);
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow dr in dt.Rows)
+                {
+                    listStr.Add(dr["NewCocode"].ToString());
+                }
+            }
+            return listStr;
+        }
+    }
+    public DataTable GetCorporation(List<string> cocodes)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sql = "";
+            if (cocodes.IndexOf("*") > -1)
+            {
+                sql = "select cocode, coabbv from dcd001$master where eip_active = 'Y' order by cocode";
+            }
+            else
+            {
+                sql = string.Format("select cocode, coabbv from dcd001$master where eip_active = 'Y' and cocode in ('{0}') order by cocode", string.Join("', '", cocodes));
+            }
+            return ee.ExecuteDataTable(sql, null);
+        }
+    }
+    public DataTable GetComputers(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = "select distinct Category, Value, Text, Sort from FRM205_R4 where cocode in (@cocode, '*') order by Sort";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+}

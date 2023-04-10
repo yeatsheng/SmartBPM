@@ -1,0 +1,442 @@
+﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+
+<script runat="server">
+    private string cocode;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        var masterTable = "FRM205";
+        var d1Table = "FRM205_D1";
+
+        var srv = new FRM205Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform205_FormName", "新人報到通知單");
+        cocode = LoginUser.CoCode;
+
+        txtEmpNameC.XDataBind = txtEmpNameC.GetBPMBindingString(masterTable);
+        txtEmpNameE.XDataBind = txtEmpNameE.GetBPMBindingString(masterTable);
+        txtEmpNo.XDataBind = txtEmpNo.GetBPMBindingString(masterTable);
+        txtDutyScript.XDataBind = txtDutyScript.GetBPMBindingString(masterTable);
+        txtLocation.XDataBind = txtLocation.GetBPMBindingString(masterTable);
+        txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);
+
+        tableD1.SetGridAttr(d1Table);
+        txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
+        txtUndertaker.XDataBind = txtUndertaker.GetBPMBindingString(d1Table);
+        txtResult.XDataBind = txtResult.GetBPMBindingString(d1Table);
+
+        PageInit(srv);
+    }
+
+    protected void PageInit(FRM205Service srv)
+    {
+        var cocodes = srv.GetFRM205_R3(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID);
+        System.Data.DataTable dtCocode = srv.GetCorporation(cocodes);
+        ddlCocode.DataSource = dtCocode;
+        ddlCocode.DataBind();
+
+        System.Data.DataTable dtCom = srv.GetComputers(LoginUser.CoCode);
+        ddlComputer.DataSource = dtCom;
+        ddlComputer.DataBind();
+
+        System.Data.DataTable dtPrework = srv.GetPreworksByCocode(cocode);
+
+        listCount.Value = dtPrework.Rows.Count.ToString();
+
+        rptPrework.DataSource = dtPrework;
+        rptPrework.DataBind();
+    }
+
+    protected void rptPrework_ItemDataBound(object sender, RepeaterItemEventArgs e)
+    {
+        var srv = new FRM205Service(_dbSrv);
+        if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
+        {
+            RadioButtonList rbtPreworkItem = e.Item.FindControl("rbtPreworkItem") as RadioButtonList;
+            System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
+            var Job = rowv["Job"].ToString();
+            System.Data.DataTable dt = srv.GetPreworkItemByJob(cocode, Job);
+            if (dt.Rows.Count > 0)
+            {
+                rbtPreworkItem.DataSource = dt;
+                rbtPreworkItem.DataBind();
+                if (Job == "CardType")
+                {
+                    rbtPreworkItem.SelectedValue = "2";
+                }
+                else
+                {
+                    rbtPreworkItem.SelectedValue = "1";
+                }
+            }
+        }
+    }
+</script>
+<!DOCTYPE html>
+<html lang="en" xmlns:xform="xmlns:xform">
+<head runat="server">
+    <title><%=PageLangs.Get("eform205_FormName", "新人報到通知單")%></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
+    <link rel="stylesheet" href="../../style/eForm/style.css">
+    <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../style/eForm/all.css">
+    <script src="../../scripts/jquery-3.5.1.min.js"></script>
+    <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
+    <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform205.js?20230410001"></script>
+    <style>
+        .Title1 {
+            background-color: #f0ffff;
+        }
+
+        .Title2 {
+            background-color: #DAF0F2;
+            text-align: left !important;
+        }
+
+        .tr-box{
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <div class="bpm-form">
+            <header class="header">
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server" ReadOnly="false"></uc3:uceFormHeader>
+            </header>
+            <section class="main-box">
+                <div class="container-fluid">
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
+                    <br />
+                    <div class="row TBborder Title Title1">
+                        <span>新進人員報到通知單</span>
+                    </div>
+                    <%--第一部分--%>
+                    <div class="row TBborder Title Title2">
+                        <span>一、新進人員基本資料</span>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>報到日期</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <div class="DateElement">
+                                <span class="datepicker-toggle">
+                                    <span class="datepicker-toggle-button"></span>
+                                    <input class="datepicker-input" type="date" id="cpHireDate" value="" defaultvalue="" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>公司別</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <asp:DropDownList ID="ddlCocode" runat="server" CssClass="form-select w-25" DataValueField="cocode" DataTextField="coabbv" AutoPostBack="true" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>中文姓名</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtEmpNameC" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>英文姓名</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtEmpNameE" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>工號</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtEmpNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>性別</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <div class="col-12 tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="gender" id="rbtMale" value="M">
+                                    <label class="form-check-label" for="rbtMale"><%=PageLangs.Get("Eform205_Gender_Male", "男")%></label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="gender" id="rbtFemale" value="F">
+                                    <label class="form-check-label" for="rbtFemale"><%=PageLangs.Get("Eform205_Gender_Female", "女")%></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>職位</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtDutyScript" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>所屬部門</span>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <asp:DropDownList ID="ddlDept" runat="server" CssClass="form-select" DataValueField="deptno" DataTextField="deptname" />
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="otherDept" id="cbOtherDept" value="Other">
+                                <label class="form-check-label" for="cbOtherDept"><%=PageLangs.Get("Eform205_Other", "其他")%></label>
+                            </div>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <input class="form-control w-100" type="text" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>報到地點</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtLocation" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>直屬主管</span>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <div class="w100-btn">
+                                <cc1:AutoComplete ID="ccLeaderList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap">
+                                    <Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptname" HorizontalAlign="Center" Width="100px"
+                                            Title="部門" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                            Title="工號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
+                                            Title="姓名" />
+                                    </Columns>
+                                </cc1:AutoComplete>
+                            </div>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="otherLeader" id="cbOtherLeader" value="Other">
+                                <label class="form-check-label" for="cbOtherLeader"><%=PageLangs.Get("Eform205_Other", "其他")%></label>
+                            </div>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <input class="form-control w-100" type="text" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>生活輔導員</span>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <div class="w100-btn">
+                                <cc1:AutoComplete ID="ccAssistList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap">
+                                    <Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptname" HorizontalAlign="Center" Width="100px"
+                                            Title="部門" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                            Title="工號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
+                                            Title="姓名" />
+                                    </Columns>
+                                </cc1:AutoComplete>
+                            </div>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="otherAssist" id="cbOtherAssist" value="Other">
+                                <label class="form-check-label" for="cbOtherAssist"><%=PageLangs.Get("Eform205_Other", "其他")%></label>
+                            </div>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <input class="form-control w-100" type="text" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>電腦類型</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <asp:DropDownList ID="ddlComputer" runat="server" CssClass="form-select w-25" DataValueField="value" DataTextField="text" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>手機</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtMobilePhone" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <span>Mail需求</span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <div class="col-12 tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="needMail" id="rbYes" value="YES">
+                                    <label class="form-check-label" for="rbYes"><%=PageLangs.Get("Eform205_MoreAccounts_YES", "需要")%></label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="needMail" id="rbNo" value="NO">
+                                    <label class="form-check-label" for="rbNo"><%=PageLangs.Get("Eform205_MoreAccounts_NO", "不需要")%></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <%--報到前置作業--%>
+                    <div class="row TBborder Title2">
+                        <span>二、報到前置作業</span>
+                    </div>
+                    <asp:Repeater ID="rptPrework" runat="server" OnItemDataBound="rptPrework_ItemDataBound">
+                        <HeaderTemplate>
+                            <div class="row TBborder">
+                                <div class="col Title" style="background-color: #f0ffff;">作業明細</div>
+                                <div class="col Title" style="background-color: #f0ffff;">承辦同仁</div>
+                                <div class="col Title" style="background-color: #f0ffff;">前置作業檢核</div>
+                            </div>
+                        </HeaderTemplate>
+                        <ItemTemplate>
+                            <div class="row TBborder" name="jobtype">
+                                <div class="col Title bg-gray" title="<%#Eval("Job") %>"><%#Eval("JobName") %></div>
+                                <div class="col Title bg-gray" title="<%#Eval("Undertaker") %>"><%#Eval("UndertakerName") %></div>
+                                <div class="col Title">
+                                    <asp:RadioButtonList ID="rbtPreworkItem" runat="server" DataValueField="Item" DataTextField="ItemName" RepeatDirection="Horizontal" />
+                                </div>
+                            </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
+                        <uc3:uceFormComment ID="uceFormComment" runat="server" />
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
+                        <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                    </div>
+                    <div style="display: block;">
+                        <input id="listCount" runat="server" />
+                        <table id="tableD1" runat="server" class="w-100">
+                            <tbody>
+                                <tr>
+                                    <th style="background: #f6f6f6;">#</th>
+                                    <th style="background: #f6f6f6;">Job</th>
+                                    <th style="background: #f6f6f6;">Undertaker</th>
+                                    <th style="background: #f6f6f6;">Result</th>
+                                    <th style="background: #f6f6f6;">SUser</th>
+                                    <th style="background: #f6f6f6;">SDatetime</th>
+                                    <th style="background: #f6f6f6;">XUser</th>
+                                    <th style="background: #f6f6f6;">XDatetime</th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
+                                    </td>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtJob" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </td>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtUndertaker" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </td>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtResult" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </td>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtSUser" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </td>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtSDatetime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </td>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtXUser" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </td>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtXDatetime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </section>
+            <footer>
+            </footer>
+            <div>
+                <input type="hidden" id="hidBpStation" runat="server">
+            </div>
+        </div>
+        <uc3:loading ID="ucLoading" runat="server" />
+    </form>
+    <script type="text/javascript">
+        TOPCO.FnBeforeDraft = function (data) {
+            return applyDoTransaction(data);
+        }
+
+        TOPCO.FnBeforeSubmit = function (data) {
+            return applyDoTransaction(data);
+        }
+
+        TOPCO.FnsReady.push(function () {
+            //表單載入後事件
+            var grid = agent.findGridFromTableName('', 'FRM205_D1');
+            var $count = $('#listCount').val();
+            var domCount = grid.getBlockCountDom();
+
+            if ($count != domCount) {
+                for (var i = 0; i < parseInt($count) - 1; i++) {
+                    grid.appendBlock(0);
+                }
+            }
+        });
+        validateMsg = {
+            txtTopicValue: '<%= PageLangs.Get("eform205_validate_txtTopic","請填寫主旨") %>',
+            txtDescContentValue: '<%= PageLangs.Get("eform205_validate_txtDescContent","請填寫意見") %>',
+            CosignUserValue: '<%= PageLangs.Get("eform205_validate_CosignUser","請填寫會簽人員") %>',
+        };
+    </script>
+</body>
+</html>
