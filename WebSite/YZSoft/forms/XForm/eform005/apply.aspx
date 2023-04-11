@@ -51,26 +51,19 @@
         {
             ListItem listitem = new ListItem(item.ApplyTypeName, item.ApplyType);
             var applytypetip = !string.IsNullOrEmpty(item.ApplyTypeTip) ? item.ApplyTypeTip : "";
-            listitem.Attributes.Add("applytypetip", applytypetip);
-            listitem.Attributes.Add("tiptitlekey", item.TipTitleKey);
+            var tiptitlekey = !string.IsNullOrEmpty(item.TipTitleKey) ? item.TipTitleKey : "";
+            listitem.Attributes.Add("applytypetip", PageLangs.Get(tiptitlekey, applytypetip));
+            listitem.Attributes.Add("tiptitlekey", tiptitlekey);
             listitem.Attributes.Add("titlekey", item.TitleKey);
             ddlApplyType.Items.Add(listitem);
         }
 
-        var applytypetiphr = "";
-        var tiptitlekey = "";
         //類別選單多語化
         foreach (ListItem listItem in ddlApplyType.Items)
         {
             if (!string.IsNullOrEmpty(listItem.Attributes["titlekey"]))
                 listItem.Text = PageLangs.Get(listItem.Attributes["titlekey"], listItem.Text);
-            if (!string.IsNullOrEmpty(listItem.Attributes["applytypetip"]) && !string.IsNullOrEmpty(listItem.Attributes["tiptitlekey"]))
-            {
-                applytypetiphr = listItem.Attributes["applytypetip"];
-                tiptitlekey = listItem.Attributes["tiptitlekey"];
-            }
         }
-        lblApplyTypeTip.Text = PageLangs.Get(tiptitlekey, applytypetiphr);
         foreach (ListItem listItem in rblIsReportToChairman.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform005_ReportToChairman_{0}", listItem.Value), listItem.Text);
