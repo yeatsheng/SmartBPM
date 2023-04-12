@@ -31,13 +31,6 @@ public class FRM112Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
 
-            //var sql = string.Format(@"SELECT A.DEPTNO||''||B.DEPTABBV||''||A.EMPNO||''||A.EMPNAMEC EMPDATA,A.EMPNAMEC||''||A.EMPNO||''||B.COCODE EMPVALUES
-            //                        FROM DCD003$MASTER A, DCD002$MASTER B 
-            //                        WHERE A.COCODE=B.COCODE AND A.DEPTNO=B.DEPTNO 
-            //                        AND A.COCODE IN ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19')
-            //                        AND A.QUITDATE IS NULL AND A.ESTATUS IN ('1','2') 
-            //                        ORDER BY A.COCODE, A.DEPTNO, A.EMPNO
-            //                         ");
 
             var sql = string.Format(@"SELECT A.DEPTNO,B.DEPTABBV,A.EMPNO,A.EMPNAMEC EMPDATA,A.EMPNAMEC,A.EMPNO,B.COCODE EMPVALUES
                                     FROM DCD003$MASTER A, DCD002$MASTER B 
@@ -51,46 +44,6 @@ public class FRM112Service
         }
 
     }
-
-
-
-    /// 取得寄件人
-    //    public DataTable GetFrom()
-    //    {
-    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //        {
-    //            var sql = @"
-    //                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno  
-    //from dcd003$master d003　
-    //            inner join dcd002$master d002 on d002.status ='1'　
-    //            and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-    //          where d003.cocode in ('A','E','H','K','M','J07','L','J10') 
-    //				 and estatus = '1'　
-    //                 and dclass in ('05','06','07','08') 
-    //				 and quitdate is null 
-    //				 and empno = '{0}'
-    //               order by d003.cocode,d003.deptno,d003.empno
-
-    //";
-
-    //            return ee.ExecuteDataTable(sql);
-    //        }
-    //    }
-
-
-    //    //綁定寄信人員資料
-    //    public DataTable GetFrom()
-    //    {
-    //        var sql = @"select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec empdata,A.empnamec||'|'|| A.empno||'|'||B.cocode empvalues from dcd003$master A,dcd002$master B where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode in ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19') and A.quitdate is null and A.estatus in ('1','2') order by A.cocode,A.deptno,A.empno 
-    //";
-    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //        {
-    //            return ee.ExecuteDataTable(sql);
-    //        }
-    //    }
-
-    //綁定收信人資料
 
 
     /// <summary>
@@ -119,15 +72,16 @@ and A.cocode in ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19'
     //綁定寄信人所在地、收信人所在地(sql相同)
     public DataTable GetLocation() //由選取的寄信人撈取所在地?
     {
-        var sql = string.Format(@"
-                        select DISTINCT LOC_DESC,LOCATION from dhr008$master
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select LOC_DESC, LOCATION from FRM112_R1 where enable = 'Y' order by sort
 ");
 
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
             return ee.ExecuteDataTable(sql);
+
         }
+
     }
 
     /// <summary>
