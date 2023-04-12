@@ -20,6 +20,10 @@ function validation(data) {
 
 function SystemValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
+    agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
+    $('#divEFormD1 select').val('');
+    $('#dtpStartDate input').val('');
+    $('#dtpEndDate input').val('');
     if (val !== '') {
         $('#divStep3').removeClass('d-none');
     }
@@ -105,7 +109,7 @@ function GetFormData() {
     $('#divEFormD1').removeClass('d-none');
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
-    var formid = $('#atcERPDocType_txt_Value').val();
+    var formid = $('#atcDocType_txt_Value').val();
     var start = $('#dtpStartDate input').val();
     var end = $('#dtpEndDate input').val();
     var forminstid = "0";
@@ -201,4 +205,43 @@ function delD1Row(obj) {
         $('#atcERPDocType_txt_Text').attr('disabled', false);
     }
     grid.deleteBlocks(index - 1, 1);
+}
+function GetDocType(obj) {
+    var cocode = YZSoft.LoginUser.CoCode;
+    var empno = YZSoft.LoginUser.Account;
+    var doctype = $(obj).find('select option:selected').val();
+    if (cocode == "" && empno == "" && doctype == "") return;
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm036.ashx?DateFormat=text&method=GetDocType&CoCode=' + cocode + '&Empno=' + empno + '&DocType=' + doctype,
+        success: function (result) {
+            try {
+                if (result.indexOf('errorMessage') < 0) {
+                    var $divAtcDocType = $('#divAtcDocType');
+                    $divAtcDocType.html(TOPCO.convertToHTML(result));
+                    TOPCO.showLoading(false);
+                    return;
+                }
+
+                //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
+                var data = JSON.parse(result);
+                if (typeof (JSON.parse(result)) == 'object') {
+                    alert(data.errorMessage);
+                    TOPCO.showLoading(false);
+                    return;
+                }
+
+            } catch (e) {
+                console.log(result);
+            }
+
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
 }

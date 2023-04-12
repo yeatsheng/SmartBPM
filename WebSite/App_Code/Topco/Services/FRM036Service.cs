@@ -167,14 +167,17 @@ public class FRM036Service
     /// <param name="cocode"></param>
     /// <param name="suser"></param>
     /// <returns></returns>
-    public DataTable GetERPDocType(string cocode,string suser)
+    public DataTable GetDocType(string cocode,string suser,string doctype)
     {
         var sql = "";
         var sqlParams = new { Cocode = cocode, SUser = suser };
         var dt = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        doctype = !string.IsNullOrEmpty(doctype) ? doctype : "";
+        if (doctype.Equals("2"))
         {
-            sql = string.Format(@"with BPM_BASE as (
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                sql = string.Format(@"with BPM_BASE as (
 	SELECT e.Cocode, e.FormInstID, e.Folio
 	FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
 	inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
@@ -195,7 +198,7 @@ K2 as (
 	from [TOPCO_EFORM].[dbo].[APP_EFORM_HISTORY]
 	where Cocode = @Cocode and SUser = @SUser and eFormAction = N'START' and eFormStatus = N'FILED'
 )
-select distinct eFormID, eFormName,eFormID+' '+eFormName as eFormNameAll
+select distinct eFormID as doc_type, eFormName,eFormID+' '+eFormName as doc_type_desc
 from K2_BASE
 where rowNum = 1 and eFormID in (
 	select * from K2
@@ -204,9 +207,23 @@ where rowNum = 1 and eFormID in (
 )
 order by eFormID
 ");
-            dt = ee.ExecuteDataTable(sql, sqlParams);           
-            return dt;
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
         }
+        else if (doctype.Equals("1"))
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+            {
+                sql = string.Format(@"select distinct a.doc_type || ' ' || b.doc_desc as doc_type_desc,a.doc_type, b.doc_desc
+from APP_EFORM_HISTORY a, dcd802 b
+where a.cocode=b.cocode and a.doc_type=b.doc_type and a.cocode=:Cocode
+order by a.doc_type
+");
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
+        }
+
+        return dt;
     }
 
     public DataTable GetFormData(string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid)

@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform036/UcAtcDocType.ascx" TagPrefix="uc3" TagName="UcAtcDocType" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -26,6 +27,7 @@
         ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
         ddlSystemId.DataBind();
         ddlSystemId.Items.Insert(0, "");
+        ddlSystemId.Attributes.Add("onchange","GetDocType(this)");
 
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
@@ -44,9 +46,6 @@
         hidReportClassName.HiddenExpress = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
 
         ucSelectCoSign.DialogSource = srv.GetCoSign(LoginUser.CoCode);
-
-        atcERPDocType.DataSource = srv.GetERPDocType(LoginUser.CoCode, LoginUser.UserID);
-        atcERPDocType.DataBind();
 
         tableD1.SetGridAttr(d1Table);
         lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
@@ -167,12 +166,13 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm036_EFormClass", "表單類別")%>
                             </div>
-                            <div class="col-10 ContentB">
-                                <cc1:AutoComplete ID="atcERPDocType" runat="server" ValueField="eFormID" TextField="eFormNameAll" SearchField="eFormID,eFormName">
+                            <div class="col-10 ContentB" id="divAtcDocType">
+                                <uc3:UcAtcDocType runat="server" ID="UcAtcDocType" />
+                                <%--<cc1:AutoComplete ID="atcERPDocType" runat="server" ValueField="eFormID" TextField="eFormNameAll" SearchField="eFormID,eFormName">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="eFormNameAll" Title="表單類別" Width="500px" />
                                     </Columns>
-                                </cc1:AutoComplete>
+                                </cc1:AutoComplete>--%>
                             </div>
                         </div>
                         <div class="row TBborder">
