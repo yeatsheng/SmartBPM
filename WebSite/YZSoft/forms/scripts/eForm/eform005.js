@@ -47,11 +47,14 @@
         return false;
     }
     //將要寫入的資料補充進去
-    TOPCO.setFormValue('FRM005', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
-    TOPCO.setFormValue('FRM005', 'ProjName', approvetype);
-    TOPCO.setFormValue('FRM005', 'DestinationUserB', resultData.DestinationUserB);
-    TOPCO.setFormValue('FRM005', 'DestinationUserP', resultData.DestinationUserP);
-    TOPCO.setFormValue('FRM005', 'DestinationUserF', resultData.DestinationUserF);
+    if ($('#hidBpStation').val() == '') {
+        TOPCO.setFormValue('FRM005', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
+        TOPCO.setFormValue('FRM005', 'ProjName', approvetype);
+        TOPCO.setFormValue('FRM005', 'DestinationUserB', resultData.DestinationUserB);
+        TOPCO.setFormValue('FRM005', 'DestinationUserP', resultData.DestinationUserP);
+        TOPCO.setFormValue('FRM005', 'DestinationUserF', resultData.DestinationUserF);
+    }
+
     //為了不要上呈後，將階層主管簽核資料蓋掉，需要加上判斷
     if ($('#hidBpStation').val() == '' || ($('#hidBpStation').val() == 'A' && YZSoft.LoginUser.Account != $('#hidGroupChairman').val()))
         TOPCO.setFormValue('FRM005', 'DestinationUserA', resultData.DestinationUserA);

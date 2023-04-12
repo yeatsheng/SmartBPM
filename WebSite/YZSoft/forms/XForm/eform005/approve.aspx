@@ -56,6 +56,9 @@
             if (bpStation.Equals("B") || bpStation.Equals("F"))
             {
                 uceFormApply.HasUnderstand = true;
+
+                if (bpStation.Equals("B"))
+                    uceFormApply.HasRemind = true;
             }
             if ((formData.APP_EFORM_COMMON.Cocode.Equals("H") || formData.APP_EFORM_COMMON.Cocode.Equals("H01") || formData.APP_EFORM_COMMON.Cocode.Equals("P")) && bpStation.Equals("A") && (LoginUser.UserID.Equals(chairman) || LoginUser.UserID.Equals(authoritydirector)))
             {
@@ -130,7 +133,7 @@
                                     <div class="col-12 text-start">
                                         <aspxform:XLabel ID="lblApplyTypeName" runat="server"></aspxform:XLabel>
                                     </div>
-                                    <div class="col-12 mt-2 text-start">
+                                    <div id="divApplyTypeTip" class="col-12 mt-2 text-start d-none">
                                         <aspxform:XLabel ID="lblApplyTypeTip" CssClass="font-red" runat="server"></aspxform:XLabel>
                                         <aspxform:XTextBox ID="hidTipTitleKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
@@ -194,7 +197,10 @@
             return applyDoTransaction(data, action);
         }
 		
-		TOPCO.FnsReady.push(function () {
+        TOPCO.FnsReady.push(function () {
+            var formdata = agent.FormTablesByName.FRM005.Rows[0];
+            if (formdata["ApplyTypeTip"] !== '')
+                $('#divApplyTypeTip').removeClass('d-none');
             if ($('#rblIsReportToChairman_0').is(':checked')) {
                 $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red fw-bolder');
             }
