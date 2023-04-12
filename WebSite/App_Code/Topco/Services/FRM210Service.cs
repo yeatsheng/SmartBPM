@@ -121,8 +121,8 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
 
         foreach (DataRow dr in dt.Rows)
         {
-            dr["LeftRevLastesti"] = "-";
-            dr["LeftGrossLastesti"] = "-";
+            dr["LeftRevLastesti"] = "0";
+            dr["LeftGrossLastesti"] = "0";
 
             idx = 0;
             foreach (var item in lastEstimates.Where(w => w.ProductNo == dr["ProdGroup"].ToString()).OrderBy(o => o.Year).ThenBy(o => o.Month))
@@ -155,12 +155,12 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
         dt.Columns.Add("LeftGrossRate");
         foreach (DataRow dr in dt.Rows)
         {
-            if (dr["LeftRevLastesti"].ToString() != "-")
+            if (dr["LeftRevLastesti"].ToString() != "-" && dr["LeftGrossThisEsti"].ToString() != "-")
             {
                 dr["LeftRevThisEsti"] = dr["LeftRevLastesti"];
                 dr["LeftGrossThisEsti"] = dr["LeftGrossLastesti"];
                 dr["LeftRevRate"] = Convert.ToDouble(dr["LeftRevBG"]) > 0 && Convert.ToDouble(dr["LeftRevLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && Convert.ToDouble(dr["LeftGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftGrossLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
+                dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && Convert.ToDouble(dr["LeftGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftGrossLastesti"]) / Convert.ToDouble(dr["LeftGrossBG"]) * 100).ToString("F0") + "%" : "-";
             }
 
             idx = 0;

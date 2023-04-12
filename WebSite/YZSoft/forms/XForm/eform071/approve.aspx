@@ -9,11 +9,13 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
         var formData = GetFormData<Form071Data>();
+        hidTitle.Value = formData.APP_EFORM_COMMON.Title;
         if(formData.FRM071.IsSbu)
         {
             divNormal.Visible = false;
@@ -54,8 +56,8 @@
         lblSbuDate7.XDataBind = lblDate7.GetBPMBindingString(masterTable);
 
         //一般人內容欄位
-        lblJobTopic.XDataBind = lblJobTopic.GetBPMBindingString(d1Table);
-        lblJobScript.XDataBind = lblJobScript.GetBPMBindingString(d1Table);
+        uctJobTopic.XDataBind = uctJobTopic.GetBPMBindingString(d1Table);
+        uctJobScript.XDataBind = uctJobScript.GetBPMBindingString(d1Table);
         lblSun.XDataBind = lblSun.GetBPMBindingString(d1Table);
         lblMon.XDataBind = lblMon.GetBPMBindingString(d1Table);
         lblTues.XDataBind = lblTues.GetBPMBindingString(d1Table);
@@ -74,25 +76,31 @@
         lblSumTotal.XDataBind = lblSumTotal.GetBPMBindingString(masterTable);
 
         //業務內容欄位       
-        lblDate1_M_Desc.XDataBind = lblDate1_M_Desc.GetBPMBindingString(masterTable);
-        lblDate1_A_Desc.XDataBind = lblDate1_A_Desc.GetBPMBindingString(masterTable);
-        lblDate2_M_Desc.XDataBind = lblDate2_M_Desc.GetBPMBindingString(masterTable);
-        lblDate2_A_Desc.XDataBind = lblDate2_A_Desc.GetBPMBindingString(masterTable);
-        lblDate3_M_Desc.XDataBind = lblDate3_M_Desc.GetBPMBindingString(masterTable);
-        lblDate3_A_Desc.XDataBind = lblDate3_A_Desc.GetBPMBindingString(masterTable);
-        lblDate4_M_Desc.XDataBind = lblDate4_M_Desc.GetBPMBindingString(masterTable);
-        lblDate4_A_Desc.XDataBind = lblDate4_A_Desc.GetBPMBindingString(masterTable);
-        lblDate5_M_Desc.XDataBind = lblDate5_M_Desc.GetBPMBindingString(masterTable);
-        lblDate5_A_Desc.XDataBind = lblDate5_A_Desc.GetBPMBindingString(masterTable);
-        lblDate6_M_Desc.XDataBind = lblDate6_M_Desc.GetBPMBindingString(masterTable);
-        lblDate6_A_Desc.XDataBind = lblDate6_A_Desc.GetBPMBindingString(masterTable);
-        lblDate7_M_Desc.XDataBind = lblDate7_M_Desc.GetBPMBindingString(masterTable);
-        lblDate7_A_Desc.XDataBind = lblDate7_A_Desc.GetBPMBindingString(masterTable);
-        lblImportant.XDataBind = lblImportant.GetBPMBindingString(masterTable);
+        uctDate1_M_Desc.XDataBind = uctDate1_M_Desc.GetBPMBindingString(masterTable);
+        uctDate1_A_Desc.XDataBind = uctDate1_A_Desc.GetBPMBindingString(masterTable);
+        uctDate2_M_Desc.XDataBind = uctDate2_M_Desc.GetBPMBindingString(masterTable);
+        uctDate2_A_Desc.XDataBind = uctDate2_A_Desc.GetBPMBindingString(masterTable);
+        uctDate3_M_Desc.XDataBind = uctDate3_M_Desc.GetBPMBindingString(masterTable);
+        uctDate3_A_Desc.XDataBind = uctDate3_A_Desc.GetBPMBindingString(masterTable);
+        uctDate4_M_Desc.XDataBind = uctDate4_M_Desc.GetBPMBindingString(masterTable);
+        uctDate4_A_Desc.XDataBind = uctDate4_A_Desc.GetBPMBindingString(masterTable);
+        uctDate5_M_Desc.XDataBind = uctDate5_M_Desc.GetBPMBindingString(masterTable);
+        uctDate5_A_Desc.XDataBind = uctDate5_A_Desc.GetBPMBindingString(masterTable);
+        uctDate6_M_Desc.XDataBind = uctDate6_M_Desc.GetBPMBindingString(masterTable);
+        uctDate6_A_Desc.XDataBind = uctDate6_A_Desc.GetBPMBindingString(masterTable);
+        uctDate7_M_Desc.XDataBind = uctDate7_M_Desc.GetBPMBindingString(masterTable);
+        uctDate7_A_Desc.XDataBind = uctDate7_A_Desc.GetBPMBindingString(masterTable);
+        uctImportant.XDataBind = uctImportant.GetBPMBindingString(masterTable);
 
         //共有欄位
-        lblReviewJob.XDataBind = lblReviewJob.GetBPMBindingString(masterTable);
-        lblNextWeekJob.XDataBind = lblNextWeekJob.GetBPMBindingString(masterTable);
+        uctReviewJob.XDataBind = uctReviewJob.GetBPMBindingString(masterTable);
+        uctNextWeekJob.XDataBind = uctNextWeekJob.GetBPMBindingString(masterTable);
+
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 </script>
 <!DOCTYPE html>
@@ -107,6 +115,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/Numeral.js"></script>
     <script src="../../scripts/eForm/eform071.js"></script>
 </head>
 <body>
@@ -117,14 +126,14 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <div id="divNormal" runat="server">
                         <div class="row mt-4">
                         </div>
                         <table class="table" id="tableD1" runat="server" xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM071_D1" dynamicarea="2,1">
                             <thead>
                                 <tr class="bg-gray">
-                                    <th scope="col" colspan="12">
+                                    <th scope="col" colspan="11">
                                         <aspxform:XLabel ID="lblYear" runat="server"></aspxform:XLabel>
                                         <%=PageLangs.Get("eform071_Year", "年")%> <%=PageLangs.Get("eform071_The", "第")%>
                                 <aspxform:XLabel ID="lblWeekNumber" runat="server"></aspxform:XLabel>
@@ -135,10 +144,9 @@
                                         )</th>                                   
                                 </tr>
                                 <tr class="bg-gray">
-                                    <th scope="col" style="width:3%;"></th>
-                                    <th scope="col"><%=PageLangs.Get("eform071_GridLineNo", "項次")%></th>
-                                    <th scope="col"><%=PageLangs.Get("eform071_Topic", "主題")%></th>
-                                    <th scope="col"><%=PageLangs.Get("eform071_Script", "內容說明")%></th>
+                                    <th scope="col" style="width:5%;"><%=PageLangs.Get("eform071_GridLineNo", "項次")%></th>
+                                    <th class="text-start" scope="col" style="width:22%;"><%=PageLangs.Get("eform071_Topic", "主題")%></th>
+                                    <th class="text-start" scope="col" style="width:32%;"><%=PageLangs.Get("eform071_Script", "內容說明")%></th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate1" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sun", "日")%>)</th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate2" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Mon", "一")%>)</th>
                                     <th scope="col" style="width:5%;"><aspxform:XLabel ID="lblDate3" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Tues", "二")%>)</th>
@@ -151,16 +159,14 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="text-start align-middle">
-                                    </td>
-                                    <td class="align-middle">
+                                    <td class="align-middle text-start">
                                         <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
                                     </td>
-                                    <td class="align-middle">
-                                        <aspxform:XLabel ID="lblJobTopic" runat="server"></aspxform:XLabel>                                       
+                                    <td class="align-middle text-start">
+                                         <uc3:ucHtmlText ID="uctJobTopic" runat="server" />
                                     </td>
-                                    <td class="align-middle">
-                                        <aspxform:XLabel ID="lblJobScript" runat="server"></aspxform:XLabel>    
+                                    <td class="align-middle text-start">
+                                         <uc3:ucHtmlText ID="uctJobScript" runat="server" />
                                     </td>
                                     <td class="align-middle">
                                         <aspxform:XLabel ID="lblSun" runat="server"></aspxform:XLabel>                                           
@@ -190,7 +196,7 @@
                             </tbody>
                             <tfoot>
                                 <tr class="table-warning">
-                                    <td colspan="4"><%=PageLangs.Get("eform071_TotalHours", "合計時數")%></td>
+                                    <td colspan="3" class="align-middle"><%=PageLangs.Get("eform071_TotalHours", "合計時數")%></td>
                                     <td>
                                         <aspxform:XLabel ID="lblSumSun" runat="server"></aspxform:XLabel>
                                     </td>
@@ -247,77 +253,77 @@
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate1" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sun", "日")%>)
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate1_M_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate1_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate1_A_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate1_A_Desc" runat="server" />
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate2" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Mon", "一")%>)
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate2_M_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate2_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate2_A_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate2_A_Desc" runat="server" />
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate3" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Tues", "二")%>)
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate3_M_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate3_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate3_A_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate3_A_Desc" runat="server" />
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate4" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Wed", "三")%>)
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate4_M_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate4_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate4_A_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate4_A_Desc" runat="server" />
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate5" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Thur", "四")%>)
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate5_M_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate5_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate5_A_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate5_A_Desc" runat="server" />
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate6" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Fri", "五")%>)
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate6_M_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate6_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate6_A_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate6_A_Desc" runat="server" />
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title">
                                 <aspxform:XLabel ID="lblSbuDate7" runat="server"></aspxform:XLabel>(<%=PageLangs.Get("eform071_Sat", "六")%>)
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate7_M_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate7_M_Desc" runat="server" />
                             </div>
-                            <div class="col-5 Title">
-                                <aspxform:XLabel ID="lblDate7_A_Desc" runat="server"></aspxform:XLabel>
+                            <div class="col-5 ContentB">
+                                <uc3:ucHtmlText ID="uctDate7_A_Desc" runat="server" />
                             </div>
                         </div>
                         <div class="row TBborder mt-4">
@@ -326,8 +332,8 @@
                             </div>
                         </div>
                         <div class="row TBborder">
-                            <div class="col-12 Title">
-                                <aspxform:XLabel ID="lblImportant" runat="server"></aspxform:XLabel>
+                            <div class="col-12 ContentB">
+                                <uc3:ucHtmlText ID="uctImportant" runat="server" />
                             </div>
                         </div>
                     </div>
@@ -340,17 +346,17 @@
                         </div>
                     </div>
                     <div class="row TBborder">
-                        <div class="col-6 Title Border-right">
-                            <aspxform:XLabel ID="lblReviewJob" runat="server"></aspxform:XLabel>
+                        <div class="col-6 ContentB Border-right">
+                            <uc3:ucHtmlText ID="uctReviewJob" runat="server" />
                         </div>
-                        <div class="col-6 Title">
-                            <aspxform:XLabel ID="lblNextWeekJob" runat="server"></aspxform:XLabel>
+                        <div class="col-6 ContentB">
+                            <uc3:ucHtmlText ID="uctNextWeekJob" runat="server" />
                         </div>
                     </div>
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
-                        <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
+                        <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                         <uc3:uceFormApply ID="uceFormApply" runat="server" />
                     </div>
@@ -359,9 +365,15 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidTitle" runat="server" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
+        <script type="text/javascript">
+            TOPCO.FnsReady.push(function () {
+                $('#tableD1 span').removeClass('ml-1');
+            });
+        </script>
     </form>
 </body>
 </html>

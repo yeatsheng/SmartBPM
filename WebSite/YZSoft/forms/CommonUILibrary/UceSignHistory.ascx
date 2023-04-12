@@ -6,7 +6,7 @@
     <div class="col-2 Title bg-gray">
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
     </div>
-    <div class="col-10 ContentB BrText">
+    <div class="col-10 ContentB BrText TBContent">
         <aspxform:XSignTrace ID="XSignTrace1" runat="server" BorderColor="#dcdcdc" BorderWidth="1" Width="650px" />
     </div>
 </div>
@@ -17,7 +17,7 @@
         $tableSign.find('td.StepNameCell').hide();
         $tableSign.find('td.NoColumn').hide();
         $tableSign.find('td.StepNameColumn').hide();
-        $tableSign.addClass('w-100');
+        /*$tableSign.addClass('w-100');*/
 
         if ($tableSign.find('.DataRow').length === 0) {
             $('#divSignHistory').hide();
@@ -25,7 +25,10 @@
         }
 
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
+
         $trHistory.remove();
+
+        matchHumanAction = ['送件', '瞭解', '上呈', '退回', 'Return', '撤回'];
         $trHistory.sort(function (a, b) {
 
             var x = $(a).find('td.DateCell').html();
@@ -42,7 +45,14 @@
             $('table.SignTraceDefault tbody').append(dom);
 
             var $dom = $(dom)
-            if ($dom.hasClass('Running') === true) $dom.addClass('table-warning');
+            if ($dom.hasClass('Running') === true) {
+                $dom.addClass('table-warning');
+                return;
+            }
+          
+            if (matchHumanAction.filter(function (m) { return $dom.find('td.ActionCell').html().indexOf(m) >= 0 }).length == 0) {
+                $dom.hide()
+            }
         })
     });
 </script>

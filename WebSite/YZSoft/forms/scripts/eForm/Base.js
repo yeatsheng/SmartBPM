@@ -1,5 +1,7 @@
 ﻿var confirmButtonText = '確認';
 var cancelButtonText = '取消';
+var validateInputSizeText = '以下資料長度超出限制，請調整輸入內容';
+var hintInputSizeText = '上限字數';
 
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
@@ -7,6 +9,7 @@ TOPCO = {
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
+    FnAfterSave: undefined,//暫存後事件
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () {
@@ -28,8 +31,19 @@ TOPCO = {
         return false;
     },//觸發BPM工具列按鈕
     gotoInBox: function (type) {
+
+        if (window.parent.location.href === window.parent.parent.location.href) {
+            window.parent.location.href = '/BPM/yzsoft/forms/CloseWindow.html';
+            return;
+        }
         type = type === undefined ? 'INBOX' : type;
         var extentParams = '?Type=' + type;
+
+        if (decodeURIComponent(document.cookie).indexOf(('&Type=' + type + '&')) > 0 && localStorage.getItem('CLEAR_INBOX_RECORD') == null) {
+            extentParams = '';
+        }
+
+        localStorage.removeItem('CLEAR_INBOX_RECORD');
         window.parent.location.href = TOPCO.INBOX_URL + extentParams;
     },//回到收件匣
     showLoading: function (isShow) {
@@ -262,6 +276,8 @@ TOPCO = {
         $('div[id*="divRecedeBack"]').find('select').removeAttr('disabled');
         $('div[id*="divRemind"]').find('input').removeAttr('disabled');
 
+        $('div.FBtn button').removeAttr('disabled');
+
     },//鎖住表單上所有控件
     clearEmptyItem: function (data, tableName, mustHasValColNames) {
         var items = data.FormData[tableName];
@@ -288,9 +304,10 @@ TOPCO = {
     },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
         TOPCO.initSwal();
+        msg = msg.replaceAll('\n', '<br>');
         Swal.fire({
             icon: icon,
-            text: msg,
+            html: msg,
             confirmButtonText: confirmButtonText
         }).then((result) => {
             if (func === undefined) return;
@@ -298,6 +315,7 @@ TOPCO = {
         });
     },//跳出提示訊息
     confirm: function (msg, func, icon) {
+        debugger;
         TOPCO.initSwal();
         Swal.fire({
             icon: icon,
@@ -325,7 +343,53 @@ TOPCO = {
     },//禁止頁面選取功能
     banFormReadFiles: function () {
         $('#divFormFileUpload').find('a').removeClass('link');
-    }//禁止附加檔案下載
+    },//禁止附加檔案下載
+    validateInputSize(data) {
+        var invalidated = [];
+
+        for (var t = 0; t < agent.FormTables.length; t++) {
+            var table = agent.FormTables[t];
+            var tableName = table['TableName'];
+            var fValue = data.FormData[tableName];
+
+            if (fValue === undefined) continue;
+
+            for (var c = 0; c < table.Columns.length; c++) {
+                var cName = table.Columns[c].ColumnName;
+                var cLength = table.Columns[c].Length;
+
+                if (cLength < 0) continue;
+
+                
+
+                var cValue = fValue[cName];
+
+                if (cValue === undefined || cValue === null || cValue.length <= cLength) continue;
+
+                invalidated.push({ value: cValue, size: cLength, colName: cName });
+            }
+        }
+
+        if (invalidated.length === 0) return true;
+
+        var text = `${validateInputSizeText}\r\n\r\n`;
+        for (var i = 0; i < invalidated.length; i++) {
+            text += `${invalidated[i].colName}${hintInputSizeText}(${invalidated[i].size})：${invalidated[i].value}\r\n\r\n`;
+        }
+        TOPCO.alert(text);
+        return false;
+    },//驗證送出的資料是否符合資料庫欄位長度
+    toHtmlText(text) {
+
+        if (text === null || text === undefined) return '';
+
+        text = text.replaceAll(' ', '&nbsp;');
+        text = text.replaceAll('\r\n', '<br/>');
+        text = text.replaceAll('\n', '<br/>');
+        text = text.replaceAll('\n\r', '<br/>');
+        text = text.replaceAll('\r', '<br/>');
+        return text;
+    }//轉換字串格式為html
 };
 
 try {
@@ -360,7 +424,9 @@ agent.on({
         //有EIP外框
         if (window.parent.parent.location.href != window.parent.location.href) {
             var eipPrint = window.parent.parent.document.getElementById('panelicon');
-            if (eipPrint !== null) eipPrint.remove();
+            if (eipPrint !== null) {
+                eipPrint.style.display = "none";
+            }
         }
 
         TOPCO.FnsReady.forEach(function (f) {
@@ -368,6 +434,47 @@ agent.on({
         });
 
         if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
+
+        if (/(iPhone|iPad)/i.test(navigator.userAgent)) {
+            console.log('is iphone');
+        }
+
+        intervalId = window.setInterval(function () {
+            var parentBody = window.parent.document.getElementsByTagName('body')[0];
+            if (parentBody.className === '') {
+                window.clearInterval(intervalId);
+                return;
+            }
+
+            console.log('remove all class');
+
+            var targetDiv = window.parent.document.getElementsByClassName('yz-border-t')[0];
+            var body = document.getElementsByTagName('body')[0];
+            parentBody.className = '';
+            body.className = '';
+
+            if (targetDiv === undefined) {
+                window.clearInterval(intervalId);
+                return;
+            }
+
+            targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
+        }, 10);
+
+        //將附加表單開放給簽核人員檢視
+        if (TOPCO.getUrlParams().pid != undefined
+            && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
+            && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
+            var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
+            var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
+            if (!isNaN(taskId)) {
+                var postData = {
+                    TaskIDs: []
+                };
+                postData.TaskIDs.push(taskId);
+                TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
+            }
+        }
 
         function handlerPermission() {
             var postData = {
@@ -407,7 +514,8 @@ agent.on({
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
-        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data);
+        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
         TOPCO.showLoading(false);
         return result;
     },
@@ -425,14 +533,18 @@ agent.on({
     afterSubmit: function (proc, info) {
         if (info.success != true) TOPCO.showLoading(false);
 
+        var urlParams = TOPCO.getUrlParams();
         var postData = {
             TaskID: info.TaskID,
+            StepID: parseInt(urlParams.pid),
             HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
         };
 
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
+    }, afterSave: function (actioName, result) {
+        if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
     }
 });
 
@@ -447,11 +559,9 @@ $(document).keydown(function (e) {
 
 });
 
-$(window).resize(function () {
-    var win = $(this).width();
-    if (win < 768) { //宽度小于1493时，按1493和窗口实际宽度计算等比
-        $("body").css("zoom", win / 768);
-    } else {
-        $("body").css("zoom", "normal");
-    }
-}).trigger('resize');
+$(window).bind('beforeunload', function (e) {
+    var eipPrint = window.parent.parent.document.getElementById('panelicon');
+    if (eipPrint === null || eipPrint === undefined) return;
+    eipPrint.style.removeProperty('display');
+    debugger;
+});

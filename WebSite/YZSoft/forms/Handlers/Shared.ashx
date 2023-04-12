@@ -165,21 +165,74 @@ public class Shared : YZServiceHandler
             throw ex;
         }
     }
-}
+    /// <summary>
+    /// 公開指定表單給登入對象
+    /// </summary>
+    /// <param name="context"></param>
+    public void TaskPublic(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<TaskPublicModel>();
 
-class CoSignPostModel
-{
-    public string formCocode { get; set; }
-    public List<string> userids { get; set; }
-}
+            if (!data.TaskIDs.Any()) return;
 
-class HandleFormModel
-{
-    public int? taskid { get; set; }
-    public string dfaftid { get; set; }
-}
+            using (var conn = _bpmClientSrv.GetConnection(_configSrv.GetSetting("BPMServerName"), _configSrv.GetSetting("BPMServerUID"), _configSrv.GetSetting("BPMServerPWD"), _configSrv.GetSetting("BPMServerPort")))
+            {
+                foreach (var taskid in data.TaskIDs)
+                {
+                    _bpmSrv.TaskPublic(conn, taskid, LoginUser.UserID);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }
+    }
 
-class OrderEmpModel
-{
-    public string empnos { get; set; }
+    /// <summary>
+    /// 公開指定表單給登入對象
+    /// </summary>
+    /// <param name="context"></param>
+    public object SignHistory(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<HandleFormModel>();
+
+            if (data == null || !data.taskid.HasValue) return null;
+
+            return _sharedSrv.GetSignHistory(data.taskid.Value);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }
+        return null;
+    }
+    /// <summary>
+    /// 取得附加檔案相關資訊
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object AttachFileInfo(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<HandleFormModel>();
+
+            if (data == null || !data.taskid.HasValue) return null;
+
+            return _sharedSrv.GetAttachFileInfo(data.taskid.Value);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }
+        return null;
+    }
 }

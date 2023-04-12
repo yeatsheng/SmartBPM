@@ -40,63 +40,6 @@ public class eForm012 : YZServiceHandler
         _processSrv = new ProcessService();
     }
 
-    public object DoTransaction(HttpContext context)//控制流程，另一檔案FRM012DestinationUser裡控制
-    {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form012Data>(); //Form012Data強行別的class去接，formData可以接到全部的資料，表、名稱、欄位
-        var result = new FRM012DestinationUser(); //關卡相關
-        var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
-        result.BpStation = bpStation;
-        //result.HasReceiver = formData.FRM012.HasReceiver;
-
-        switch (bpStation)
-        {
-            //case "H":
-            //case "A":
-            //case "J":
-            //case "K":
-            //case "B":
-            //case "F":
-            //case "G":
-            //case "I":
-            //case "Finish":
-            //    break;
-            //default:
-            //    //result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
-            //    //result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-            //    //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-            //    break;
-        }
-
-        return result;
-    }
-
-    //049範例
-    public object GetAcEmp(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var cocode = yz.GetString("CoCode");
-
-        var uc = new UserControl();
-        var ucAtcSelectEmp = uc.LoadControl("~/YZSoft/forms/CommonUILibrary/eform012/UcAtcSelectEmp.ascx");//載入對應的控件
-        var ucType = ucAtcSelectEmp.GetType();//取得對應控件的型態
-        var html = string.Empty;
-
-        ucType.GetProperty("CoCode").SetValue(ucAtcSelectEmp, cocode, null);//設定控件的屬性
-        ucAtcSelectEmp.DataBind();//控件綁定
-
-        using (var myTextWriter = new StringWriter(new StringBuilder()))
-        using (var myWriter = new HtmlTextWriter(myTextWriter))
-        {
-            ucAtcSelectEmp.RenderControl(myWriter);//輸出控件html格式
-            html = myTextWriter.ToString();
-        }
-
-        return html;
-    }
-
-
-
 
     class ApplyTypeContentResult : Result
     {

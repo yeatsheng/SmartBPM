@@ -45,6 +45,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcHtmlText : System.Web.UI.Use
         {
             _XDataBind = value;
 
+            hidData.XDataBind = value;
+
             if (string.IsNullOrEmpty(XDataBind)) return;
 
             var text = XDataBind.Split(':').LastOrDefault();
@@ -58,16 +60,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcHtmlText : System.Web.UI.Use
         }
     }
 
-    public string TargetId
-    {
-        get
-        {
-            return string.Format("span{0}_{1}", TableName, ColName);
-        }
-    }
-
     protected void Page_Load(object sender, EventArgs e)
     {
-
+        lblData.Express = string.Format("javascript('UcHtmlText',{0})", hidData.XDataBind);
     }
 }

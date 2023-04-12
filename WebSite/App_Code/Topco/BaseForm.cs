@@ -1,9 +1,13 @@
-﻿using Newtonsoft.Json;
+﻿using BPM;
+using iTextSharp.text.pdf.parser;
+using Newtonsoft.Json;
 using System;
+using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
+using System.Text;
 using System.Web;
+using System.Web.Caching;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using Topco.DAL.Services.DB;
@@ -26,9 +30,6 @@ public class BaseForm : System.Web.UI.Page
     public readonly IEncryptService _encrySrv;
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
-
-    private const string JS_VERSION = "20221124001";//JS共用函式庫統一版本
-    private const string CSS_VERSION = "20220926001";//css共用函式庫統一版本
 
     private Dictionary<string, string> _pageLangs;
     private Dictionary<string, string> _commonLangs;
@@ -96,6 +97,7 @@ public class BaseForm : System.Web.UI.Page
                 var request = new YZRequest(Context);
                 _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：reqCoCode={0},empno={1}", request.GetString("cocode", string.Empty), _tamSrv.LoginUser.UserID));
                 _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：CoCode={0},empno={1}", _tamSrv.LoginUser.CoCode, _tamSrv.LoginUser.UserID));
+                throw new Exception(string.Format("查無您({0})在該公司({1})的人事資料", _tamSrv.LoginUser.UserID, request.GetString("cocode", _tamSrv.LoginUser.CoCode)));
             }
 
             return _loginUserVM;
@@ -155,19 +157,7 @@ public class BaseForm : System.Web.UI.Page
         _bpmSrv = new BPMService(_dbSrv);
         _commonLangs = new Dictionary<string, string>();
 
-
         SetPageLangs();
-
-        //繁體語系吃預設文字
-        if (LoginUser == null && LoginUser.Language != "zh_TW")
-        {
-            _commonLangs = _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, new LangQueryModel
-            {
-                ProjName = "BPM",
-                PageName = "*",
-                Lang = LoginUser.Language,
-            });
-        }
 
         PermissionMsg = _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限");
 
@@ -204,10 +194,10 @@ public class BaseForm : System.Web.UI.Page
                     var ctrl = item as LiteralControl;
                     var text = ctrl.Text;
                     if (string.IsNullOrEmpty(text) || !text.Contains("Base.min.js")) continue;
+
                     var jss = text.Split(new string[] { "\r\n" }, System.StringSplitOptions.None);
                     var baseJS = jss.FirstOrDefault(x => x.Contains("Base.min.js"));
-
-                    ctrl.Text = text.Replace(baseJS, string.Format("    <script src=\"../../scripts/eForm/Base.min.js?{0}\"></script>", JS_VERSION));
+                    ctrl.Text = text.Replace(baseJS, string.Format("    <script src=\"../../scripts/eForm/Base.min.js?{0}\"></script>", GetFileHashCode("Base.min.js")));
 
                     continue;
                 }
@@ -215,9 +205,10 @@ public class BaseForm : System.Web.UI.Page
                 if ((item as HtmlLink) != null)
                 {
                     var link = item as HtmlLink;
-                    if (!link.Href.Contains("style.css")) continue;
 
-                    link.Href = string.Format("../../style/eForm/style.css?{0}", CSS_VERSION);
+                    if (!link.Href.Contains("style.css") && !link.Href.Contains("style.min.css")) continue;
+
+                    link.Href = string.Format("../../style/eForm/style.min.css?{0}", GetFileHashCode("style.min.css"));
                 }
             }
 
@@ -233,10 +224,15 @@ public class BaseForm : System.Web.UI.Page
 
         var waData = new WAModel
         {
-            Action = Request.AppRelativeCurrentExecutionFilePath.Replace("~/YZSoft/Forms/XForm/", ""),
-            App = "BPM",
+            Action = PageName,
             ReqUrl = _tamSrv.GetReqURL(),
-            Timeout = string.Format("{0:0.00}", (DateTime.Now.Ticks - BeginTime.Ticks) / 10000000.0)
+            Timeout = string.Format("{0:0.00}", (DateTime.Now.Ticks - BeginTime.Ticks) / 10000000.0),
+            JsonAPPSource = new WAAPPModel
+            {
+                PageName = PageName,
+                ProjName = "BPM",
+                Category = "BPM",
+            }
         };
 
         _wamSrv.SaveWA(waData);
@@ -259,6 +255,11 @@ public class BaseForm : System.Web.UI.Page
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             if (!_tamSrv.IsAuthenticated(ee)) return;
+
+            if (_tamSrv.LoginUser == null)
+            {
+                throw new Exception("查無人事資料");
+            }
 
             var request = new YZRequest(Context);
             var reqCoCode = request.GetString("cocode", string.Empty);
@@ -376,5 +377,27 @@ public class BaseForm : System.Web.UI.Page
         if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
 
         return result.Split('-').FirstOrDefault();
+    }
+
+    private string GetFileHashCode(string targetFile)
+    {
+        var cacheKey = targetFile;
+        var cache = HttpRuntime.Cache;
+
+        if (cache.Get(cacheKey) == null)
+        {
+            var fileExt = System.IO.Path.GetExtension(targetFile);
+            var typePath = fileExt.Contains("js") ? "scripts" : "style";
+            var filePath = Server.MapPath(string.Format("/BPM/YZSoft/forms/{0}/eform/{1}", typePath, targetFile));
+
+            if (!System.IO.File.Exists(filePath)) return string.Empty;
+
+            var text = System.IO.File.ReadAllText(filePath);
+            var hashMessage = System.Security.Cryptography.SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes(text));
+            var value = BitConverter.ToString(hashMessage).Replace("-", "").ToLower();
+            cache.Insert(cacheKey, value);
+        }
+
+        return Convert.ToString(cache.Get(cacheKey));
     }
 }

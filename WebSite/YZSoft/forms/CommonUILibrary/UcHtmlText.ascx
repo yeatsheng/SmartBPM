@@ -1,19 +1,12 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UcHtmlText.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UcHtmlText" %>
-<span id="<%= TargetId %>" class="text-start"></span>
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
+
+<aspxform:XLabel ID="lblData" runat="server" CssClass="w-100 text-start ml-1 mt-1 text-break"></aspxform:XLabel>
+<div class="d-none">
+    <aspxform:XTextBox ID="hidData" runat="server" TextMode="MultiLine"></aspxform:XTextBox>
+</div>
 <script type="text/javascript">
-    TOPCO.FnsReady.push(function () {
-        var $div = $('#<%= TargetId %>');
-        var tableName = '<%= TableName %>';
-        var colName = '<%= ColName %>';
-        var text = '';
-
-        try {
-            text = agent.FormTablesByName[tableName].Rows[0][colName];
-            text = text.replaceAll('\r\n', '<br/>');
-        } catch (e) {
-
-        }
-
-        $('#<%= TargetId %>').html(text);
-    });
+    function UcHtmlText(text, e, target) {
+        $(target).html(TOPCO.toHtmlText(text));
+    }
 </script>

@@ -42,108 +42,129 @@
         handleBatchHistory();
 
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
-       <%-- var $lblStats = $('#<%= lblStats.ClientID %>');
-        var $ulFlow = $('#<%= ulFlow.ClientID %>');--%>
 
-        <%--if ($trHistory.length === 0) {
-            $lblStats.html('<%=PageLangs.Get("EForm_ApplyStatus", "目前狀態：發起")%>');
-          $('#<%= h2Status.ClientID %>').addClass('font-black');
-            $ulFlow.remove();
-        }--%>
+        if ($trHistory.length <= 0) return;
 
-        if ($trHistory.length > 0) {
+        var coSignName = '<%=PageLangs.Get("countersigned", "會簽中")%>';
+        var instSignName = '<%=PageLangs.Get("instSignName", "加簽中")%>';
+        var hisInfo = [];
 
-            var lastUser = '';
-            var appendUsers = [];
-            var coSignName = '<%=PageLangs.Get("countersigned", "會簽中")%>';
-            var instSignName = '<%=PageLangs.Get("instSignName", "加簽中")%>';
-            var length = $trHistory.length;
+        for (var i = 0; i < $trHistory.length; i++) {
+            var $signCell = $($trHistory[i]).find('td.SignCell');
+            var $actionCell = $($trHistory[i]).find('td.ActionCell');
+            var user = $signCell.html();
 
-           <%--$('#<%= h2Status.ClientID %>').addClass('font-red');--%>
+            hisInfo.push({
+                index: i,
+                sign: $signCell.html(),
+                action: $actionCell.html(),
+                stepName: $($trHistory[i]).find('td.StepNameCell').html(),
+                signDate: $($trHistory[i]).find('td.DateCell').html()
+            });
 
-            for (var i = 0; i < $trHistory.length; i++) {
-                var $signCell = $($trHistory[i]).find('td.SignCell');
-                var $actionCell = $($trHistory[i]).find('td.ActionCell');
-                var user = $signCell.html();
-                var stepName = $($trHistory[i]).find('td.StepNameCell').html();
-                if ($actionCell.html() === '送件(自動)') $actionCell.html('<%=PageLangs.Get("EForm_Action_BYPASS", "跳關")%>');
-                if ($actionCell.html() === '瞭解') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Understand", "瞭解")%>');
-                if ($actionCell.html() === '上呈') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_ReportTo", "上呈")%>');
-                if ($actionCell.html().indexOf('退回') >= 0 || $actionCell.html().indexOf('Return') >= 0 || $actionCell.html().indexOf('撤回') >= 0) {
-                    $actionCell.html('<%=PageLangs.Get("EForm_Action_REJECT", "退件")%>');
-                    $actionCell.addClass('reject');
-                }
-
-                if ($actionCell.html() === '送件') {
-                    $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Send", "送件")%>');
-                    if (i > 0 && $($trHistory[i - 1]).find('td.ActionCell').hasClass('reject') === false) {
-                        $actionCell.html('<%=PageLangs.Get("EForm_Action_AGREE", "同意")%>');
-                    }
-                }
-
-                //代理資訊調整
-                if (user.indexOf('Owner') >= 0) {
-                    var target = user.substring(user.indexOf('(') + 1, user.indexOf(')'));
-                    var newTarget = target.replace(target.split(':')[0], '<%=PageLangs.Get("EForm_FlowMetro_Substitute", "代理")%>');
-                    user = user.replace(target, newTarget);
-                    $signCell.html(user);
-                    user = user.replace('<span class="Owner">', '').replace('</span>', '');
-                }
-
-                if (user == '&nbsp;') {
-                    length -= 1;
-                    continue;
-                }
-
-                if ($($trHistory[i]).attr('class').indexOf('Running') >= 0) {
-                    if (stepName != undefined && stepName.indexOf('會簽') >= 0) {
-                        length -= 1;
-                        lastUser = coSignName;
-                        continue;
-                    }
-                    var $stepcells = $trHistory.parent().find('.Running');
-                    if ($stepcells.find('td.StepNameCell').html() === stepName && $stepcells.find('td.SignCell').html() !== user) {
-                        length -= 1;
-                        lastUser = coSignName;
-                        continue;
-                    }
-
-                    var consignText = ['Consign', '加簽', '加签'];
-                    if (stepName != undefined && consignText.filter(function (t) { return stepName.indexOf(t) >= 0 }).length > 0) {
-                        length -= 1;
-                        lastUser = instSignName;
-                        continue;
-                    }
-
-                    lastUser = user;
-                    continue;
-                }
-                appendUsers.push(user);
+            if ($actionCell.html() === '送件(自動)' || $actionCell.html() === '送件(Auto)') $actionCell.html('<%=PageLangs.Get("EForm_Action_BYPASS", "跳關")%>');
+            if ($actionCell.html() === '瞭解') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Understand", "瞭解")%>');
+            if ($actionCell.html() === '上呈') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_ReportTo", "上呈")%>');
+            if ($actionCell.html().indexOf('退回') >= 0 || $actionCell.html().indexOf('Return') >= 0 || $actionCell.html().indexOf('撤回') >= 0) {
+                $actionCell.html('<%=PageLangs.Get("EForm_Action_REJECT", "退件")%>');
+                $actionCell.addClass('reject');
             }
 
-            if (lastUser != '') appendUsers.push(lastUser);
-            if (lastUser == coSignName) length += 1;
-            for (var i = 0; i < appendUsers.length; i++) {
-                var isRunning = $($trHistory[i]).attr('class').indexOf('Running') > 0
-                var isLast = i == appendUsers.length - 1;
-                var className = 'step-item success';
-                var contentHtml = isLast && isRunning ? '<div class="S_here"></div>' : '<div><i class="fa fa-check"></i></div>';
-                var user = appendUsers[i];
-                var agnetHtml = '';
-                    
-                if (user.indexOf('(') >= 0) {
-                    var splitIndex = user.indexOf('(');
-                    agnetHtml = '<div class="proxy">' + user.substring(splitIndex) + '</div>';
-                    user = user.substring(0, splitIndex);
+            if ($actionCell.html() === '送件') {
+                $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Send", "送件")%>');
+                if (i > 0 && $($trHistory[i - 1]).find('td.ActionCell').hasClass('reject') === false) {
+                    $actionCell.html('<%=PageLangs.Get("EForm_Action_AGREE", "同意")%>');
                 }
-
-                /*$ulFlow.append('<li class="' + className + '" step-name="' + user + '">' + contentHtml + agnetHtml + '</li>');*/
             }
 
-            if ($trHistory.length > 0 && $($trHistory[$trHistory.length - 1]).hasClass('TaskState_Approved')) {
-                $($trHistory[$trHistory.length - 2]).find('.ActionCell').html('<%=PageLangs.Get("Archive", "歸檔")%>');
-                $($trHistory[$trHistory.length - 1]).remove();
+            //代理資訊調整
+            if (user.indexOf('Owner') >= 0) {
+                var target = user.substring(user.indexOf('(') + 1, user.indexOf(')'));
+                var newTarget = target.replace(target.split(':')[0], '<%=PageLangs.Get("EForm_FlowMetro_Substitute", "代理")%>');
+                user = user.replace(target, newTarget);
+                $signCell.html(user);
+                user = user.replace('<span class="Owner">', '').replace('</span>', '');
             }
         }
+
+        if ($trHistory.length > 0 && $($trHistory[$trHistory.length - 1]).hasClass('TaskState_Approved')) {
+            $($trHistory[$trHistory.length - 2]).find('.ActionCell').html('<%=PageLangs.Get("Archive", "歸檔")%>');
+            $($trHistory[$trHistory.length - 1]).remove();
+        }
+
+        var checkInfo = hisInfo.filter(function (h) { return h["sign"].indexOf('(') >= 0 });
+        for (var i = 0; i < checkInfo.length; i++) {
+            var h = checkInfo[i];
+            var reptCount = hisInfo.filter(function (x) { return h['sign'].indexOf(x['sign']) === 0 && h['stepName'] == x['stepName'] && h['signDate'] == x['signDate'] && h['index'] != x['index'] }).length;
+            if (reptCount == 0) continue;
+
+            $($trHistory[h.index]).hide();
+        }
+
+        if ($trHistory.length === 0) return;
+
+        var tid = TOPCO.getUrlParams().tid;
+
+        if (tid === undefined) return;
+
+        var postData = { taskid: tid };
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/Shared.ashx?method=SignHistory',
+            async: true,
+            data: JSON.stringify(postData),
+            success: function (result) {
+                try {
+                    var data = TOPCO.jsonStringToObj(result);
+                    if (data.success !== undefined && !data.success) {
+                        alert(data.errorMessage);
+                        return;
+                    }
+                    var $runnginTRs = $('table.SignTraceDefault tr.DataRow');
+                    var extraDesc = $runnginTRs.find("td.StepNameCell:contains('(')").html();
+                    extraDesc = extraDesc.substring(extraDesc.indexOf('(') + 1).replace(')', '');
+
+                    if (extraDesc === '') return;
+
+                    for (var i = 0; i < $runnginTRs.length; i++) {
+                        var $runnginTR = $($runnginTRs[i]);
+                        var stepName = $runnginTR.find('td.StepNameCell').html();
+                        var signDate = $runnginTR.find('td.DateCell').html();
+                        var sign = $runnginTR.find('td.SignCell').html();
+                        var isConsignStep = stepName.indexOf('(') >= 0;
+
+                        if (isConsignStep === true) {
+                            stepName.substr(stepName.indexOf('(') + 1).replace(')', '');
+                            stepName = stepName.substr(0, stepName.indexOf('('));
+                        }
+
+                        if (signDate == '&nbsp;') signDate = null;
+
+                        var matchData = data.filter(function (d) { return d.NodeName == stepName && d.DisplayName == sign && d.FinishAt === signDate });
+
+                        if (matchData.length === 0) continue;
+
+                        matchData = matchData[0];
+
+                        if (isConsignStep === true) {
+                            $runnginTR.find('td.SignCell').append('<div>' + extraDesc + ' by ' + matchData.ConSignBy + '</div>');
+                        }
+
+                        if (matchData.IsRisedConsign === true && matchData.FinishAt !== null) {
+                            var $actionCell = $runnginTR.find('td.ActionCell');
+                            $actionCell.append('<div>(' + extraDesc + ')</div>');
+                        }
+
+                    }
+
+                } catch (e) {
+                    return;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                returnData = null;
+                return;
+            }
+        });
     });
 </script>

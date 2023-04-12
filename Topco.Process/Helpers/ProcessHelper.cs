@@ -758,6 +758,8 @@ namespace Topco.Process
             var userList = users.Split(';');
             var isGetFirst = false;
 
+            if (context.EnterStep == null) return userList.FirstOrDefault();//運維介入流程時，預抓第一筆人員資料
+
             _logSrv.Log(LogLevel.Information, string.Format("{0} EnterStep:NodeName={1},OwnerAccount={2},TaskID={3},AutoProcess={4},currentUserId={5},Memo={6}",
                   DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fffffff"),
                   context.EnterStep.NodeName,

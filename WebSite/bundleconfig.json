@@ -16,5 +16,11 @@
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/CommonUILibrary/SelectCoSign.js"
     ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/style/eform/style.min.css",
+    "inputFiles": [
+      "YZSoft/forms/style/eform/style.css"
+    ]
   }
 ]

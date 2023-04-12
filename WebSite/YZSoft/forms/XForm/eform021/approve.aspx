@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
@@ -22,7 +23,11 @@
         var srv = new FRM021Service(_dbSrv);
         var _procSrv = new ProcessService();
         var formData = GetFormData<Form021Data>();
+        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
+        lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
+        lblLendDateTitle.Text = PageLangs.Get("EForm021_LendDate", "借出日期");
+        lblRealReturnDateTitle.Text = PageLangs.Get("EForm021_RealReturnDate", "歸還日期");
 
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
@@ -41,9 +46,9 @@
         lblQty.XDataBind = lblQty.GetBPMBindingString(d1Table);
         hidNeedDate.XDataBind = hidNeedDate.GetBPMBindingString(d1Table);
         hidReturnDate.XDataBind = hidReturnDate.GetBPMBindingString(d1Table);
-        hidLendDate.XDataBind = hidLendDate.GetBPMBindingString(d1Table);
-        hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(d1Table);
+        dtpLendDate.XDataBind = dtpLendDate.GetBPMBindingString(d1Table);
+        dtpRealReturnDate.XDataBind = dtpRealReturnDate.GetBPMBindingString(d1Table);
 
         if (formData.FRM021.IsShowDocClass.Equals("Y"))
         {
@@ -62,17 +67,36 @@
 
         lblNeedDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidNeedDate.XDataBind);
         lblReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidReturnDate.XDataBind);
-        lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
-        lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
 
+        hidGroupChairman.Value = groupChairman;
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
-        if (GetBPstation() == "A" && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
+        if (GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
         {
             uceFormApply.HasReportTo = true;
+            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
         }
-        if (GetBPstation() == "B")
-        {
 
+        hidLendDate.XDataBind = hidLendDate.GetBPMBindingString(d1Table);
+        lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
+        hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
+        lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+            hidDestinationUserA.Value = formData.FRM021.DestinationUserA;
+            hidApproveType.Value = formData.FRM021.ApproveType;
+        }
+
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
+
+        foreach (ListItem listItem in rblDocClass.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
         }
     }
 
@@ -91,22 +115,27 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/eForm/eform021.js"></script>
+    <style>
+        .RowStyle{
+            margin-top:100px;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
             <header class="header">
-                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                     </div>
-                     <table class="table table-bordered" id="tableD1" runat="server">
+                    <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
-                                <th class="d-none">#</th>
+                                <th class="TBborder d-none" style="width:100px;" id="thGno" runat="server"></th>
                                 <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
@@ -121,7 +150,8 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                <td class="TBborder bg-yellow d-none" style="width:100px;">
+                                    <div class="Title RowStyle"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div></td>
                                 <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
@@ -164,7 +194,7 @@
                                             <aspxform:XTextBox ID="hidNeedDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                         <div class="col-2 Title">
-                                            <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Text="預計歸還日期" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblReturnDateTitle" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
                                             <aspxform:XLabel ID="lblReturnDate" runat="server" Visible="false"></aspxform:XLabel>
@@ -176,31 +206,33 @@
                                             <%=PageLangs.Get("EForm021_Remark", "用途說明")%>
                                         </div>
                                         <div class="col-10 ContentB">
-                                             <uc3:ucHtmlText ID="uctRemark" runat="server" />
+                                            <uc3:ucHtmlText ID="uctRemark" runat="server" />
                                         </div>
                                     </div>
-                                    <div class="row TBborder" runat="server" visible="false"> 
+                                    <div id="divBStation" class="row TBborder d-none" runat="server">
                                         <div class="col-2 Title bg-gray">
-                                            <%=PageLangs.Get("EForm021_LendDate", "借出日期")%>
+                                            <aspxform:XLabel ID="lblLendDateStar" CssClass="font-red d-none" runat="server" Text="*"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblLendDateTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
-                                            <aspxform:XDateTimePicker ID="dtpLendDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
-                                            <aspxform:XLabel ID="lblLendDate" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XDateTimePicker ID="dtpLendDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="d-none" />
+                                            <aspxform:XLabel ID="lblLendDate" runat="server" CssClass="d-none"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidLendDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
-                                        <div class="col-2 Title">
-                                            <%=PageLangs.Get("EForm021_RealReturnDate", "歸還日期")%>
+                                        <div class="col-2 Title bg-gray">
+                                            <aspxform:XLabel ID="lblRealReturnDateStar" CssClass="font-red d-none" runat="server" Text="*"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblRealReturnDateTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-4 ContentB">
-                                            <aspxform:XDateTimePicker ID="dtpRealReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
-                                            <aspxform:XLabel ID="lblRealReturnDate" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XDateTimePicker ID="dtpRealReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="d-none" />
+                                            <aspxform:XLabel ID="lblRealReturnDate" runat="server" CssClass="d-none"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidRealReturnDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
-                                </td>                                
-                            </tr>                           
-                         </tbody>
-                         <tfoot>                            
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
                         </tfoot>
                     </table>
                     <div class="mt-4">
@@ -217,21 +249,57 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidApproveType" runat="server">
+                <input type="hidden" id="hidDestinationUserA" runat="server">
+                <input type="hidden" id="hidIsReportToChairman" runat="server">
+                <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
         </div>
-        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
-		TOPCO.FnBeforeDraft = function (data) {
-            return applyDoTransaction(data);
-		}
+            TOPCO.FnBeforeDraft = function (data) {
+                return applyDoTransaction(data);
+            }
 
-		TOPCO.FnBeforeSubmit = function (data) {
-            return applyDoTransaction(data);
-		}
-		
-		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
-        });
+            TOPCO.FnBeforeSubmit = function (data, action) {
+                return applyDoTransaction(data, action);
+            }
+
+            TOPCO.FnsReady.push(function () {
+                var rows = agent.FormTablesByName['FRM021_D1'].Rows;
+                var count = rows.length;
+                for (var i = 0; i < count; i++) {
+                    if ($('#hidBpStation').val() == 'B' && rows[i]['DocClass'] == '0' && rows[i]['DocNo'] != '28') {
+                        $("div[id=divBStation]").eq(i).removeClass('d-none');
+                        $("div[id=lblLendDateStar]").eq(i).removeClass('d-none');
+                        $("div[id=lblRealReturnDateStar]").eq(i).removeClass('d-none');
+                        $("div[id=dtpLendDate]").eq(i).removeClass('d-none');
+                        $("div[id=dtpRealReturnDate]").eq(i).removeClass('d-none');
+                    }
+                    if (rows[i]['LendDate'] != '' && rows[i]['RealReturnDate'] != '') {
+                        $("div[id=divBStation]").eq(i).removeClass('d-none');
+                        $("div[id=lblLendDate]").eq(i).removeClass('d-none');
+                        $("div[id=lblRealReturnDate]").eq(i).removeClass('d-none');
+                    }
+                }
+                //多筆時顯示編號
+                if (count > 1) {
+                    for (var i = 0; i < count; i++) {
+                        $("div[id=gnoD1]").eq(i).parent().parent().removeClass('d-none');
+                    }
+                    if ($('#hidApproveType').val() != '') {
+                        $('#thGno').removeClass('d-none');
+                    }
+                }
+            });
+
+            validateMsg = {
+                dtpLendDateValue: '<%= PageLangs.Get("eform021_validate_dtpLendDate","借出日期為必填！") %>',
+                dtpLendDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpLendDateError","借出日期需大於等於系統日！") %>',
+                dtpRealReturnDateValue: '<%= PageLangs.Get("eform021_validate_dtpRealReturnDate","歸還日期為必填！") %>',
+                dtpRealReturnDateErrorValue: '<%= PageLangs.Get("eform021_validate_dtpRealReturnDateError","歸還日期需大於等於系統日！") %>',
+            };
         </script>
     </form>
 </body>

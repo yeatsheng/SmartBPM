@@ -12,11 +12,20 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
     private const string BindTable = "APP_EFORM_COMMON";
     private string _fileTypes = "*.*";
 
+    /// <summary>
+    /// 是否顯示上傳者資訊
+    /// </summary>
+    public bool IsShowUploader { get; set; }
+
     public string FileTypes
     {
         get { return _fileTypes; }
         set { _fileTypes = value; }
     }
+    /// <summary>
+    /// 下方提示訊息
+    /// </summary>
+    public string UnderHint { get; set; }
 
     public bool ReadOnly { get; set; }
     protected void Page_Load(object sender, EventArgs e)

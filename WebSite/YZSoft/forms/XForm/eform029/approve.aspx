@@ -126,9 +126,12 @@
 
         //使用人員名單
         acEmp.Columns[0].Title = PageLangs.Get("EmpNo", acEmp.Columns[0].Title);
-        acEmp.Columns[1].Title = PageLangs.Get("ChineseName", acEmp.Columns[1].Title);
+        acEmp.Columns[1].Title = PageLangs.Get("EForm_empname", acEmp.Columns[1].Title);
         acEmp.Columns[2].Title = PageLangs.Get("EForm_CoSign_empnamee", acEmp.Columns[2].Title);
 
+        //接案人
+        ccReceiver.Columns[0].Title = PageLangs.Get("EmpNo", ccReceiver.Columns[0].Title);
+        ccReceiver.Columns[1].Title = PageLangs.Get("EForm_empname", ccReceiver.Columns[1].Title);
     }
 </script>
 <!DOCTYPE html>
@@ -368,8 +371,8 @@
                                         <Columns>
                                             <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
                                                 Title="工號" />
-                                            <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px"
-                                                Title="中文姓名" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
+                                                Title="員工姓名" />
                                         </Columns>
                                     </cc1:AutoComplete>
                                     <button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addReceiver();"><%= PageLangs.Get("Add1", "新增") %></button>
@@ -393,8 +396,8 @@
 
                     <div class="not007" id="divReason">
                         <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>
-                        <div class="row TBborder" style="text-align: left;">
-                            <label id="lblReason" class="m-2" style="text-wrap: normal; white-space: nowrap;"></label>
+                        <div class="row TBborder ContentA BrText AlignL" style="text-align: left;">
+                            <label id="lblReason"></label>
                         </div>
                     </div>
                     <br>
@@ -447,8 +450,8 @@
                                     OnClientSelectedValueChanged="function(){$('#btnSetupUsagerAdd').focus();}">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="80px" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="80px" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="80px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="150px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="120px" />
                                     </Columns>
                                 </cc1:AutoComplete>
 
