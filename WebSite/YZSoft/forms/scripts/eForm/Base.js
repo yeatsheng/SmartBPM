@@ -354,9 +354,13 @@ TOPCO = {
     allowFormPrint: function (isAllow) {
         if (isAllow === true) {
             $('head').find('[media="print"]').remove();
+            $('body').removeAttr('oncontextmenu');
             return;
         }
+        debugger;
         $('head').append('<link href="../../style/eForm/NoPrint.css" rel="stylesheet" type="text/css" media="print">');
+        $('body').attr('oncontextmenu','return false;');
+        //oncontextmenu ="return false"
     },//禁止/開放表單列印
     allowFormReadForm: function (isAllow) {
 
