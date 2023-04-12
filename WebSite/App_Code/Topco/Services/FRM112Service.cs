@@ -76,33 +76,10 @@ and A.cocode in ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19'
         {
             var sql = string.Format(@"
                         select LOC_DESC, LOCATION from FRM112_R1 where enable = 'Y' order by sort
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"
-                        select LOC_DESC, LOCATION from FRM112_R1 where enable = 'Y' order by sort
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"
-
-        
-        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        //{
-        //    return ee.ExecuteDataTable(sql);
-        //}
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"
-                        select LOC_DESC, LOCATION from FRM112_R1 where enable = 'Y' order by sort
 ");
 
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
             return ee.ExecuteDataTable(sql);
+
         }
 
     }
