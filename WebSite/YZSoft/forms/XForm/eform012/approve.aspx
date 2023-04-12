@@ -15,40 +15,100 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        var masterTable = "FRM012";
-        var srv = new FRM012Service(_dbSrv);
-        var formName = PageLangs.Get("EFormName_012", "值星日誌");
+        var masterTable = "FRM112";
+        var srv = new FRM112Service(_dbSrv);
+        var formName = PageLangs.Get("EFormName_112", "郵件收發單");
         Title = formName;
         uceFormHeader.FormName = formName;
-        // 多國語處理
-        //InitializeLang();
-        chkCheckItem1.Text = PageLangs.Get("EForm012_CheckItem1", "空調開關");
-        chkCheckItem2.Text = PageLangs.Get("EForm012_CheckItem2", "門窗上鎖");
-        chkCheckItem3.Text = PageLangs.Get("EForm012_CheckItem3", "電腦、印表機電源");
-        chkCheckItem4.Text = PageLangs.Get("EForm012_CheckItem4", "其他設備電源開關");
-        chkCheckItem5.Text = PageLangs.Get("EForm012_CheckItem5", "點收公務卡");
-        chkchkReport1.Text = PageLangs.Get("EForm012_ckReport1", "設備損壞");
-        chkchkReport2.Text = PageLangs.Get("EForm012_ckReport2", "耗材補充");
-        chkchkReport3.Text = PageLangs.Get("EForm012_ckReport3", "其他");
-        chkchkReport4.Text = PageLangs.Get("EForm012_ckReport4", "回報資產管理中心主管");
+        var bpStation = GetBPstation();
+        //var formData = GetFormData<Form112Data>();
+
+        //A-收信人顯示簽收人欄位、簽收日期
+        if (bpStation.Equals("A"))
+        {
+            txtSignerName.Visible = true;
+            //divEditSigner.Visible = true;
+            //txtSignerName.XDataBind = LoginUser.UserName; 
+
+            txtSignerName.XDataBind = lblToName.GetBPMBindingString(tableName: masterTable, colName: "ToName");
+            dptSignDate.XDataBind = dptSignDate.GetBPMBindingString(masterTable);
+
+            //atcSigner.XDataBindText = atcSigner.GetBPMBindingString(tableName: masterTable, colName: "SignerName");
+            //atcSigner.XDataBindValue = atcSigner.GetBPMBindingString(tableName: masterTable, colName: "SignerID");
+
+            //atcSigner.DataSource = srv.GetTo();
+            //atcSigner.DataBind();
+
+        }
+        else {
+            lblSignerName.Visible = true;
+            //atcSigner.Visible = false;
+            lblSignDate.Visible = true;
+            //divEditSigner.Visible = false;
+            //lblSignerName.Visible = false;
+            dptSignDate.Visible = false;
+            lblSignerName.XDataBind = lblSignerName.GetBPMBindingString(tableName: masterTable, colName: "SignerName");
+            //lblSignDate.XDataBind = lblSignDate.GetBPMBindingString(masterTable);
+
+            hidSignDate.XDataBind = hidSignDate.GetBPMBindingString(masterTable);
+            hidSignDate.HiddenExpress = string.Format("javascript('genDateLabel',{0})", hidSignDate.XDataBind);//轉日期格式
+        }
 
 
-        dtpDutyDate.XDataBind = dtpDutyDate.GetBPMBindingString(masterTable);//值星日期
-        ddlDutyArea.XDataBind = ddlDutyArea.GetBPMBindingString(masterTable);
-        chkCheckItem1.XDataBind = chkCheckItem1.GetBPMBindingString(masterTable);
-        chkCheckItem2.XDataBind = chkCheckItem2.GetBPMBindingString(masterTable);
-        chkCheckItem3.XDataBind = chkCheckItem3.GetBPMBindingString(masterTable);
-        chkCheckItem4.XDataBind = chkCheckItem4.GetBPMBindingString(masterTable);
-        chkCheckItem5.XDataBind = chkCheckItem5.GetBPMBindingString(masterTable);
+        //多國語處理
+        InitializeLang();
 
-        chkchkReport1.XDataBind = chkchkReport1.GetBPMBindingString(masterTable);
-        chkchkReport2.XDataBind = chkchkReport2.GetBPMBindingString(masterTable);
-        chkchkReport3.XDataBind = chkchkReport3.GetBPMBindingString(masterTable);
-        chkchkReport4.XDataBind = chkchkReport4.GetBPMBindingString(masterTable);
-        txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);//備註
-        lblODEmpName.XDataBind = lblODEmpName.GetBPMBindingString(masterTable);
-        lblDelegateEmpName.XDataBind = lblDelegateEmpName.GetBPMBindingString(masterTable);
+        //var formData = GetFormData<Form112Data>();
+        //if (formData != null)
+        //{
+        //    //UcAtcSelectEmp.CoCode = formData.FRM112.ChangeEmpCocode;
+        //    //UcAtcInDeptno.CoCode = formData.FRM049.NewCocode;
+        //    //UcAtcInLeader.CoCode = formData.FRM049.NewCocode;
+        //}
 
+        rblMailSource.XDataBind = rblMailSource.GetBPMBindingString(masterTable);
+        rblMailType.XDataBind = rblMailType.GetBPMBindingString(masterTable);
+
+        //dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
+        //lblAcceptDate.Visible = true;
+        lblAcceptDate.XDataBind = lblAcceptDate.GetBPMBindingString(masterTable);
+        lblAcceptDate.HiddenExpress = string.Format("javascript('genAcceptDate',{0})", lblAcceptDate.XDataBind);
+
+        hidAcceptDate.XDataBind = hidAcceptDate.GetBPMBindingString(masterTable);
+        hidAcceptDate.HiddenExpress = string.Format("javascript('genDateLabel',{0})", hidAcceptDate.XDataBind);
+
+        lblMailNumber.XDataBind = lblMailNumber.GetBPMBindingString(masterTable);
+        lblExpressCompany.XDataBind = lblExpressCompany.GetBPMBindingString(masterTable);
+        lblPieces.XDataBind = lblPieces.GetBPMBindingString(masterTable);
+        txtFromDescription.XDataBind = txtFromDescription.GetBPMBindingString(masterTable);
+
+        lblFromLocation.XDataBind = lblFromLocation.GetBPMBindingString(masterTable);
+        lblToLocation.XDataBind = lblToLocation.GetBPMBindingString(masterTable);
+        lblFromName.XDataBind = lblFromName.GetBPMBindingString(masterTable);
+
+        lblToName.XDataBind = lblToName.GetBPMBindingString(masterTable);
+
+
+
+        Bind(srv);
+    }
+    /// <summary>
+    /// 資料繫結
+    /// </summary>
+    private void Bind(FRM112Service srv)
+    {
+        LoginUser.CoCode = "";
+
+        //寄信人function
+        //atcFrom.DataSource = srv.GetFrom();//service裡面的sql
+        //atcFrom.DataBind();
+        //收信人function
+        //atcOD.DataSource = srv.GetOD(LoginUser.UserID);//LoginUser.UserID先抓登入人員工號給FRM012Service
+        //atcTo.DataSource = srv.GetTo();
+        //atcTo.DataBind();
+
+        //atcSigner.DataSource = srv.GetTo();
+        //atcSigner.DataBind();
     }
 
     /// <summary>
@@ -56,13 +116,27 @@
     /// </summary>
     private void InitializeLang()
     {
+        //郵件來源
+        foreach (ListItem listItem in rblMailSource.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm112_MailSource_{0}", listItem.Value), listItem.Text);
+        }
+        //郵件類別
+        foreach (ListItem listItem in rblMailType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm112_MailType_{0}", listItem.Value), listItem.Text);
+        }
+        //EForm112_MailType_01", "公務車文件"
+        //EForm112_MailType_02", "掛號"
+        //EForm112_MailType_03", "快遞"
+        //EForm112_MailType_04", "資產標籤"
 
     }
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("eform012_FormName", "值星日誌")%></title>
+    <title><%=PageLangs.Get("eform112_FormName", "郵件收發單")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220608001">
@@ -72,6 +146,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform112.js?20230411001"></script>
 </head>
 <body>
     <form runat="server">
@@ -81,141 +156,177 @@
             </HEADER>
             <SECTION class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <br/>
-
-                    <div class="row TBborder">
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm012_DutyDate", "值星日期")%>
+                            <%=PageLangs.Get("EForm112_MailSource", "郵件來源")%>：
                         </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XDateTimePicker ID="dtpDutyDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
-                            <%--<aspxform:XLabel ID="lblDutyDate" runat="server" Text="Label"></aspxform:XLabel>--%>
+                        <div class="col-10 ContentB">
+                            <div class="col-12 tr-box">
+                                    <aspxform:XRadioButtonList ID="rblMailSource" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                        <asp:ListItem Value="1" Text="內部"></asp:ListItem>
+                                        <asp:ListItem Value="2" Text="外部"></asp:ListItem>
+                                    </aspxform:XRadioButtonList>                                                                             
+                            </div>
                         </div>
-                        
-                        <div class="col-2 Title bg-gray">	
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm012_DutyArea", "值星區域")%>
-
                         </div>
-                        <div class="col-4 ContentA AlignL">
-                            <div class="col-9">
-                                        <div class="DownText">
-                                            <aspxform:XDropDownList ID="ddlDutyArea" runat="server" Enabled="false" >
-                                                <asp:ListItem Value="0" Text=""></asp:ListItem>
-                                                <asp:ListItem Value="01" Text="台北-1F"></asp:ListItem>
-                                                <asp:ListItem Value="02" Text="台北-2F"></asp:ListItem>
-                                                <asp:ListItem Value="03" Text="台北-3F"></asp:ListItem>
-                                                <asp:ListItem Value="04" Text="台北-4F"></asp:ListItem>
-                                                <asp:ListItem Value="05" Text="台北-5F"></asp:ListItem>
-                                                <asp:ListItem Value="06" Text="台北-6F"></asp:ListItem>
-                                                <asp:ListItem Value="07" Text="台北-7F"></asp:ListItem>
-                                                <asp:ListItem Value="08" Text="台北-8F"></asp:ListItem>
-                                                <asp:ListItem Value="09" Text="台北-9F"></asp:ListItem>
-                                                <asp:ListItem Value="10" Text="竹科-3F"></asp:ListItem>
-                                                <asp:ListItem Value="11" Text="竹科-4F"></asp:ListItem>
-                                                <asp:ListItem Value="12" Text="竹科-6F"></asp:ListItem>
-                                                <asp:ListItem Value="13" Text="湖口"></asp:ListItem>
-                                                <asp:ListItem Value="14" Text="其他"></asp:ListItem>
-                                            </aspxform:XDropDownList>
-                                        </div>
-                                    </div>
+                        <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm112_MailType", "郵件類別")%>：
+                        </div>
+                        <div class="col-10 ContentB">
+                            <div class="col-12 tr-box">
+                                <aspxform:XRadioButtonList ID="rblMailType" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                    <asp:ListItem Value="1" Text="公務車文件"></asp:ListItem>
+                                    <asp:ListItem Value="2" Text="掛號"></asp:ListItem>
+                                    <asp:ListItem Value="3" Text="快遞"></asp:ListItem>
+                                    <asp:ListItem Value="4" Text="資產標籤"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                            </div>
                         </div>
                     </div>
 
-                    <div style="display:none">
-                        <aspxform:XCheckBox ID="XCheckBox3" runat="server" />
-                        <aspxform:XCheckBox ID="XCheckBox4" runat="server" />
-                        <aspxform:XCheckBox ID="XCheckBox5" runat="server" />
-                        <aspxform:XCheckBox ID="XCheckBox6" runat="server" />
-                        <aspxform:XCheckBox ID="XCheckBox7" runat="server" />
-                        <aspxform:XCheckBox ID="XCheckBox8" runat="server" />
-                        </div>
-
-
-                     <div class="row TBborder">
+                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_CheckItemTitle", "檢查項目")%>
+                            <%=PageLangs.Get("EForm112_AcceptDate", "登錄日期")%>：
                         </div>
-                         <div class="col-10 ContentB BrText AlignL">
-                             <div class="col-12 tr-box AlignL">
-                                 <aspxform:XCheckBox ID="chkCheckItem1" runat="server" checkedValue="1" class="form-check-input" Enabled="false" OnSelectedIndexChanged="XCheckBoxList1_SelectedIndexChanged" />
-                                 <aspxform:XCheckBox ID="chkCheckItem2" runat="server" checkedValue="1" class="form-check-input" Enabled="false" />
-                                 <aspxform:XCheckBox ID="chkCheckItem3" runat="server" checkedValue="1" class="form-check-input" Enabled="false" />
-                                 <aspxform:XCheckBox ID="chkCheckItem4" runat="server" checkedValue="1" class="form-check-input" Enabled="false" />
-                                 <aspxform:XCheckBox ID="chkCheckItem5" runat="server" checkedValue="1" Enabled="false" />
-                             </div>
-                         </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblAcceptDate" runat="server" Text="" ></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidAcceptDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                        
+                        <!--申請欄位-->
+                        <div class="col-2 Title bg-gray">	
+                            <%=PageLangs.Get("EForm112_Pieces", "件數")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblPieces" runat="server" Text="" ></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm112_MailNumber", "郵件號碼")%>：
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblMailNumber" runat="server" Text=""></aspxform:XLabel>
+                        </div>
+                        <div class="col-2 Title bg-gray">	
+                            <%=PageLangs.Get("EForm112_ExpressCompany", "快遞公司")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblExpressCompany" runat="server" Text=""></aspxform:XLabel>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm112_sender", "寄信人")%>：                           
+                        </div>
+                       
+                        <div class="col-4 ContentA AlignL">
+                                <aspxform:XLabel ID="lblFromName" runat="server" Text=""></aspxform:XLabel>
+                        </div>
+                       
+
+                        <div class="col-2 Title bg-gray">	
+                            <%=PageLangs.Get("EForm112_FromLocation", "寄信人所在地")%>                          
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblFromLocation" runat="server" Text="Label"></aspxform:XLabel>
+                            <%--<aspxform:XLabel ID="lbFromLocation" runat="server"></aspxform:XLabel>--%>
+                        </div>
+                    </div>
+            
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm112_receive", "收信人")%>：                           
+                        </div>
+                        <div class="col-4 ContentA AlignL" >
+                                <aspxform:XLabel ID="lblToName" runat="server" Text=""></aspxform:XLabel>
+                        </div>
+                   
+                        <div class="col-2 Title bg-gray">	
+                            <%=PageLangs.Get("EForm112_ToLocation", "收信人所在地")%>                          
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblToLocation" runat="server" Text="Label"></aspxform:XLabel>
+                        </div>
                     </div>
 
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_CheckItemTitle", "庶務問題回報")%>
-                        </div>
-                        <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-12 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkchkReport1" runat="server" checkedValue="1" class="form-check-input" Enabled="false" />
-                                <aspxform:XCheckBox ID="chkchkReport2" runat="server" checkedValue="1" class="form-check-input" Enabled="false" />
-                                <aspxform:XCheckBox ID="chkchkReport3" runat="server" checkedValue="1" class="form-check-input" Enabled="false" />
-                                <label class="TableText font-red"><%=PageLangs.Get("EForm012_ckReport4Mark", "（回報行政部門主管）")%></label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row TBborder not007 reject-control" >
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_", "大樓結構問題回報")%>
-                        </div>
-                        <div class="col-10 ContentB BrText">
-                            <div class="col-12 tr-box">
-                                <aspxform:XCheckBox ID="chkchkReport4" runat="server" type="checkbox" checkedValue="1" class="form-check-input" Enabled="false" />
-                                <label class="TableText font-red"><%=PageLangs.Get("EForm012_CheckItemMark", "（問題說明請詳細備註）")%></label>
-                            </div>                      
-                        </div>
-                    </div>
-                    
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm012_remark", "備註")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
-                        </div>
-                    </div>
-
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_Delegate", "委託人員")%>
-                            
+                            <%=PageLangs.Get("EForm112_SignerID", "簽收人")%>：
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <div class="col-9">
-                                <aspxform:XLabel ID="lblDelegateEmpName" runat="server" Text="Label"></aspxform:XLabel>                             
-                            </div>
+                                    <aspxform:XLabel ID="lblSignerName" runat="server" Text="" visible="false"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="txtSignerName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" visible="false"></aspxform:XTextBox>
                         </div>
-                   
+                        <%--<div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblSignerName" runat="server" Text="" visible="false"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="txtSignerName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" visible="false"></aspxform:XTextBox>
+                        </div>--%>
                         <div class="col-2 Title bg-gray">	
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm012_OD", "值星主管")%>                          
+                            <%=PageLangs.Get("EForm112_SignDate", "簽收日期")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <div class="col-9">
-                                    <aspxform:XLabel ID="lblODEmpName" runat="server"></aspxform:XLabel>                                  
-                                    <%--<input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />--%>
-                            </div>
+                            <aspxform:XLabel ID="lblSignDate" runat="server" Text="" visible="false"></aspxform:XLabel>
+                            <aspxform:XDateTimePicker ID="dptSignDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" /> 
+                            <aspxform:XTextBox ID="hidSignDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                 
+
+                    <%--<div class="row TBborder">
+                        <div class="col-12 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm006_DescContent", "說明")%>
+                        </div>
+                    
+                    </div>--%>
+                    
+
                     <div class="mt-4">
-                    <!-- 各表單內容 -->
-                    <%--<uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>--%>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                        <!-- 各表單內容 -->
+                    <%--<uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>--%>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                        </div>
+                    <div class="row TBborder">
+                        <div class="col-12 Title bg-gray">
+                            <%=PageLangs.Get("EForm112_caption", "說明")%>：
+                        </div>
+                        <div class="col-12 ContentB">
+                            <aspxform:XTextBox ID="txtFromDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="not007">
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm112_caption", "說明：")%>
+                        </h2>
+                        <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm112_caption_1", "1、同仁如有公務車文件傳送需求，請事先填寫。")%>
+                        </p>
+                        <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm112_caption_2", "2、申請時請務必填寫：件數、寄信人、寄信人所在地、收信人、收信人所在地及說明。")%>
+                        </p>
+                        <p class="ListText font-red" >
+                            <span style="color:#831E16"><%=PageLangs.Get("EForm112_caption_31", "3、請於")%></span>
+                            <span style="color:red"><%=PageLangs.Get("EForm112_caption_32", "下午四點")%></span>
+                            <span style="color:#831E16"><%=PageLangs.Get("EForm112_caption_33", "前填寫完畢後將公務車文件交與總收發人員。")%></span>
+                        </p>
+                        <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm112_caption_4", "4、請於確定收到文件後按同意。")%>
+                        </p>
+                        <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm112_caption_5", "5、當郵件類別屬資產標籤時，請收件人收到資產標籤貼紙後貼於資產上，並將簽收單簽名後上傳方可歸檔。")%>
+                        </p>
+                        
+                    </div>
+
+                    <div class="mt-4">
+                        <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                        <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                         <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>                    
+                        <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                         </div>
                 </div>
             </SECTION>
@@ -224,8 +335,21 @@
             <div>
             </div>
         </div>
-        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
-        
+        <uc3:loading id="ucLoading" runat="server"></uc3:loading>       
     </form>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //必填欄位
+            validateMsg = {
+                <%--txtRemarkValue: '<%= PageLangs.Get("eform012_validate_txtRemark","請填寫備註") %>',--%>
+
+
+                <%--CosignUserValue: '<%= PageLangs.Get("eform006_validate_CosignUser","請填寫會簽人員") %>',--%>
+                <%--DropDownList(029方法)
+                noSystemName: '<%=string.Format(PageLangs.Get("EForm_Msg_PleaseSelect", "請選擇{0}!"), PageLangs.Get("EForm029_SystemName", "系統名稱"))%>',--%>
+
+            };
+        });
+    </script>
 </body>
 </html>
