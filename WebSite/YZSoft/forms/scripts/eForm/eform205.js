@@ -130,5 +130,4 @@ function formatInputDate(date) {
 function demo(obj, cols, val) {
     var cacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
     TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + cacheName);
-
 }

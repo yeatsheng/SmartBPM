@@ -43,6 +43,12 @@
         txtUndertaker.XDataBind = txtUndertaker.GetBPMBindingString(d1Table);
         txtResult.XDataBind = txtResult.GetBPMBindingString(d1Table);
 
+        atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
+        atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
+        
+        atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
+        atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
+
         PageInit(srv);
     }
 
@@ -62,8 +68,8 @@
         listCount.Value = dtPrework.Rows.Count.ToString();
 
         rptPrework.DataSource = dtPrework;
-        rptPrework.DataBind();        
-        
+        rptPrework.DataBind();
+
         var dtLeader = new System.Data.DataTable();
         dtLeader.Columns.Add("deptname", typeof(string));
         dtLeader.Columns.Add("empno", typeof(int));
@@ -76,7 +82,6 @@
 
         atcAssistList.DataSource = new System.Data.DataTable();
         atcAssistList.DataBind();
-
     }
 
     protected void rptPrework_ItemDataBound(object sender, RepeaterItemEventArgs e)
@@ -127,7 +132,7 @@
             text-align: left !important;
         }
 
-        .tr-box{
+        .tr-box {
             margin-top: 5px;
         }
     </style>
