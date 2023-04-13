@@ -29,7 +29,14 @@
         txtEmpNo.XDataBind = txtEmpNo.GetBPMBindingString(masterTable);
         txtDutyScript.XDataBind = txtDutyScript.GetBPMBindingString(masterTable);
         txtLocation.XDataBind = txtLocation.GetBPMBindingString(masterTable);
-        txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);
+        txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);        
+        
+        atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
+        atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
+        
+        atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
+        atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
+
 
         tableD1.SetGridAttr(d1Table);
         txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
@@ -55,7 +62,21 @@
         listCount.Value = dtPrework.Rows.Count.ToString();
 
         rptPrework.DataSource = dtPrework;
-        rptPrework.DataBind();
+        rptPrework.DataBind();        
+        
+        var dtLeader = new System.Data.DataTable();
+        dtLeader.Columns.Add("deptname", typeof(string));
+        dtLeader.Columns.Add("empno", typeof(int));
+        dtLeader.Columns.Add("empnamec", typeof(string));
+
+        dtLeader.Rows.Add("Sales", 1, "John");
+        dtLeader.Rows.Add("Marketing", 2, "Jane");
+        atcLeaderList.DataSource = dtLeader;
+        atcLeaderList.DataBind();
+
+        atcAssistList.DataSource = new System.Data.DataTable();
+        atcAssistList.DataBind();
+
     }
 
     protected void rptPrework_ItemDataBound(object sender, RepeaterItemEventArgs e)
@@ -73,11 +94,11 @@
                 rbtPreworkItem.DataBind();
                 if (Job == "CardType")
                 {
-                    rbtPreworkItem.SelectedValue = "2";
+                    rbtPreworkItem.SelectedValue = "1";
                 }
                 else
                 {
-                    rbtPreworkItem.SelectedValue = "1";
+                    rbtPreworkItem.SelectedValue = "2";
                 }
             }
         }
@@ -95,7 +116,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230410001"></script>
+    <script src="../../scripts/eForm/eform205.js?20230413001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -148,7 +169,7 @@
                             <span>公司別</span>
                         </div>
                         <div class="col-10 ContentB">
-                            <asp:DropDownList ID="ddlCocode" runat="server" CssClass="form-select w-25" DataValueField="cocode" DataTextField="coabbv" AutoPostBack="true" />
+                            <asp:DropDownList ID="ddlCocode" runat="server" CssClass="form-select w-25" DataValueField="cocode" DataTextField="coabbv"/>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -239,7 +260,7 @@
                         </div>
                         <div class="col-4 ContentB">
                             <div class="w100-btn">
-                                <cc1:AutoComplete ID="ccLeaderList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap">
+                                <cc1:AutoComplete ID="atcLeaderList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap" OnClientSelectedValueChanged="demo">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="deptname" HorizontalAlign="Center" Width="100px"
                                             Title="部門" />
@@ -268,7 +289,7 @@
                         </div>
                         <div class="col-4 ContentB">
                             <div class="w100-btn">
-                                <cc1:AutoComplete ID="ccAssistList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap">
+                                <cc1:AutoComplete ID="atcAssistList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="deptname" HorizontalAlign="Center" Width="100px"
                                             Title="部門" />
@@ -327,7 +348,7 @@
                         </div>
                     </div>
                     <%--報到前置作業--%>
-                    <div class="row TBborder Title2">
+                    <div class="row TBborder Title Title2">
                         <span>二、報到前置作業</span>
                     </div>
                     <asp:Repeater ID="rptPrework" runat="server" OnItemDataBound="rptPrework_ItemDataBound">

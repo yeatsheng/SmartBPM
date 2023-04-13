@@ -5,6 +5,8 @@ $(document).ready(function () {
     var formatedDate = formatInputDate(now);
 
     $("#cpHireDate").val(formatedDate);
+
+    fillCosignUsers();
 });
 
 function applyDoTransaction(data) {
@@ -14,48 +16,38 @@ function applyDoTransaction(data) {
     fillMasterFormData();
     fillD1Table();
 
-    return false;
+    //if (!validation(data)) return false;
 
-    if (!validation(data)) return false;
-
-    $.ajax({
-        type: 'Post',
-        url: '../../Handlers/eForm006.ashx?method=DoTransaction',
-        async: false,
-        data: JSON.stringify(data['FormData']),
-        success: function (result) {
-
-            try {
-                var data = JSON.parse(result);
-
-                //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM006', 'DestinationUserA', data.DestinationUserA);
-                TOPCO.setFormValue('FRM006', 'DestinationUserB', data.DestinationUserB);
-            } catch (e) {
-                return false;
-            }
-
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            return false;
-        }
-    });
+    //var resultData = TOPCO.ajax('../../Handlers/eForm205.ashx?method=DoTransaction', data['FormData']);
 
     return true;
 }
 function fillMasterFormData() {
+    let gender;
+    let genderInputs = $('input[name=gender]');
+    for (var i = 0; i < genderInputs.length; i++) {
+        if (genderInputs[i].checked) {
+            gender = genderInputs[i].value;
+        }
+    }
+    let mailReq;
+    let mailReqInputs = $('input[name=needMail]');
+    for (var i = 0; i < mailReqInputs.length; i++) {
+        if (mailReqInputs[i].checked) {
+            mailReq = mailReqInputs[i].value;
+        }
+    }
+
     TOPCO.setFormValue(formId, 'NewCocode', $('#ddlCocode :selected').val());
-    TOPCO.setFormValue(formId, 'Gender', '');
-    TOPCO.setFormValue(formId, 'DeptNo', '');
-    TOPCO.setFormValue(formId, 'DeptName', '');
+    TOPCO.setFormValue(formId, 'Gender', gender);
+    TOPCO.setFormValue(formId, 'DeptNo', $('#ddlDept :selected').val());
+    TOPCO.setFormValue(formId, 'DeptName', $('#ddlDept :selected').text());
     TOPCO.setFormValue(formId, 'Leader', '');
     TOPCO.setFormValue(formId, 'LeaderName', '');
     TOPCO.setFormValue(formId, 'Assist', '');
     TOPCO.setFormValue(formId, 'AssistName', '');
-    TOPCO.setFormValue(formId, 'Computer', '');
-    TOPCO.setFormValue(formId, 'MailRequire', '');
+    TOPCO.setFormValue(formId, 'Computer', $('#ddlComputer :selected').val());
+    TOPCO.setFormValue(formId, 'MailRequire', mailReq);
     TOPCO.setFormValue(formId, 'HireDate', $('#cpHireDate').val().replaceAll("-", "/"));
 }
 function fillD1Table() {
@@ -68,11 +60,30 @@ function fillD1Table() {
         agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[1].setValue(job);
         agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[2].setValue(undertaker);
         agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[3].setValue(result);
-        agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[4].setValue(result);
-        agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[5].setValue(result);
-        agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[6].setValue(result);
-        agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[7].setValue(result);
+        agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[4].setValue(YZSoft.LoginUser.Account);
+        agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[5].setValue(GetDatetimeNow());
+        agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[6].setValue(YZSoft.LoginUser.Account);
+        agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[7].setValue(GetDatetimeNow());
     }
+}
+function GetDatetimeNow() {
+    var now = new Date();
+
+    var year = now.getFullYear();
+    var month = String(now.getMonth() + 1).padStart(2, '0');
+    var day = String(now.getDate()).padStart(2, '0');
+    var hours = String(now.getHours()).padStart(2, '0');
+    var minutes = String(now.getMinutes()).padStart(2, '0');
+    var seconds = String(now.getSeconds()).padStart(2, '0');
+
+    return year + '/' + month + '/' + day + ' ' + hours + ':' + minutes + ':' + seconds;
+
+}
+function fillCosignUsers() {
+    let qData = {};
+    qData["cocode"] = 'A';//YZSoft.LoginUser.CoCode
+    let result = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDefaultCosignUsers&cocode=A');
+    $('#ucSelectCoSign_macCoSign').attr('oldvalue', result.cosignusers)
 }
 
 function validation(data) {
@@ -114,4 +125,10 @@ function formatInputDate(date) {
     var day = date.getDate();
 
     return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+}
+
+function demo(obj, cols, val) {
+    var cacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + cacheName);
+
 }
