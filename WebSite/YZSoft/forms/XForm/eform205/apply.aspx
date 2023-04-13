@@ -36,6 +36,12 @@
         txtUndertaker.XDataBind = txtUndertaker.GetBPMBindingString(d1Table);
         txtResult.XDataBind = txtResult.GetBPMBindingString(d1Table);
 
+        atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
+        atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
+        
+        atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
+        atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
+
         PageInit(srv);
     }
 
@@ -56,6 +62,19 @@
 
         rptPrework.DataSource = dtPrework;
         rptPrework.DataBind();
+
+        var dtLeader = new System.Data.DataTable();
+        dtLeader.Columns.Add("deptname", typeof(string));
+        dtLeader.Columns.Add("empno", typeof(int));
+        dtLeader.Columns.Add("empnamec", typeof(string));
+
+        dtLeader.Rows.Add("Sales", 1, "John");
+        dtLeader.Rows.Add("Marketing", 2, "Jane");
+        atcLeaderList.DataSource = dtLeader;
+        atcLeaderList.DataBind();
+
+        atcAssistList.DataSource = new System.Data.DataTable();
+        atcAssistList.DataBind();
     }
 
     protected void rptPrework_ItemDataBound(object sender, RepeaterItemEventArgs e)
@@ -106,7 +125,7 @@
             text-align: left !important;
         }
 
-        .tr-box{
+        .tr-box {
             margin-top: 5px;
         }
     </style>
@@ -239,7 +258,7 @@
                         </div>
                         <div class="col-4 ContentB">
                             <div class="w100-btn">
-                                <cc1:AutoComplete ID="ccLeaderList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap">
+                                <cc1:AutoComplete ID="atcLeaderList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap" OnClientSelectedValueChanged="demo">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="deptname" HorizontalAlign="Center" Width="100px"
                                             Title="部門" />
@@ -268,7 +287,7 @@
                         </div>
                         <div class="col-4 ContentB">
                             <div class="w100-btn">
-                                <cc1:AutoComplete ID="ccAssistList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap">
+                                <cc1:AutoComplete ID="atcAssistList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="deptname" HorizontalAlign="Center" Width="100px"
                                             Title="部門" />
