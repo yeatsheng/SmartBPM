@@ -49,13 +49,17 @@ TOPCO = {
     showLoading: function (isShow) {
         if (isShow == undefined) isShow = true;
 
-        if (isShow === true) {
-            TOPCO.isShowLoading = true;
-            loadingModal.show(loadingModalEL);
-            return;
-        }
+        try {
+            if (isShow === true) {
+                TOPCO.isShowLoading = true;
+                loadingModal.show(loadingModalEL);
+                return;
+            }
 
-        loadingModal.hide(loadingModalEL);
+            loadingModal.hide(loadingModalEL);
+        } catch (e) {
+
+        }
         TOPCO.isShowLoading = false;
     }, //遮罩開關
     getToolBarItmeIndex: function (name) {
@@ -315,6 +319,7 @@ TOPCO = {
         });
     },//跳出提示訊息
     confirm: function (msg, func, icon) {
+        debugger;
         TOPCO.initSwal();
         Swal.fire({
             icon: icon,
@@ -467,68 +472,83 @@ try {
 
 agent.on({
     ready: function () {
-        TOPCO.isExecDatePickerOnChange = true;
-        //表單送件時轉址位置設定
-        parent.yzfuncbuffer_windowclose = TOPCO.gotoInBox;
-        loadingModalEL = document.getElementById('loadingModal');
-        if (loadingModalEL != null) {
-            loadingModal = new bootstrap.Modal(loadingModalEL);
-            loadingModalEL.addEventListener('shown.bs.modal', function (event) {
-                if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
-            })
-        }
+        try {
+            TOPCO.isExecDatePickerOnChange = true;
+            //表單送件時轉址位置設定
+            parent.yzfuncbuffer_windowclose = TOPCO.gotoInBox;
 
-        if (TOPCO.getUrlParams().did !== undefined) {
-            $('#uceFormApplyInfoHR_lblFormInstID span').html(TOPCO.getUrlParams().did);
-        }
+            try {
+                loadingModalEL = document.getElementById('loadingModal');
+                if (loadingModalEL != null) {
+                    loadingModal = new bootstrap.Modal(loadingModalEL);
+                    loadingModalEL.addEventListener('shown.bs.modal', function (event) {
+                        if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
+                    })
+                }
+            } catch (e) {
 
-        //有EIP外框
-        if (window.parent.parent.location.href != window.parent.location.href) {
-            var eipPrint = window.parent.parent.document.getElementById('panelicon');
-            if (eipPrint !== null) {
-                eipPrint.style.display = "none";
-            }
-        }
-
-        TOPCO.FnsReady.forEach(function (f) {
-            f();
-        });
-
-        if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
-
-        if (/(iPhone|iPad)/i.test(navigator.userAgent)) {
-            console.log('is iphone');
-        }
-
-        intervalId = window.setInterval(function () {
-            var parentBody = window.parent.document.getElementsByTagName('body')[0];
-            if (parentBody.className === '') {
-                window.clearInterval(intervalId);
-                return;
             }
 
-            console.log('remove all class');
-
-            var targetDiv = window.parent.document.getElementsByClassName('yz-border-t')[0];
-            var body = document.getElementsByTagName('body')[0];
-            parentBody.className = '';
-            body.className = '';
-            targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
-        }, 10);
-
-        //將附加表單開放給簽核人員檢視
-        if (TOPCO.getUrlParams().pid != undefined
-            && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
-            && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
-            var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
-            var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
-            if (!isNaN(taskId)) {
-                var postData = {
-                    TaskIDs: []
-                };
-                postData.TaskIDs.push(taskId);
-                TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
+            if (TOPCO.getUrlParams().did !== undefined) {
+                $('#uceFormApplyInfoHR_lblFormInstID span').html(TOPCO.getUrlParams().did);
             }
+
+            //有EIP外框
+            if (window.parent.parent.location.href != window.parent.location.href) {
+                var eipPrint = window.parent.parent.document.getElementById('panelicon');
+                if (eipPrint !== null) {
+                    eipPrint.style.display = "none";
+                }
+            }
+
+            TOPCO.FnsReady.forEach(function (f) {
+                f();
+            });
+
+            if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
+
+            if (/(iPhone|iPad)/i.test(navigator.userAgent)) {
+                console.log('is iphone');
+            }
+
+            intervalId = window.setInterval(function () {
+                var parentBody = window.parent.document.getElementsByTagName('body')[0];
+                if (parentBody.className === '') {
+                    window.clearInterval(intervalId);
+                    return;
+                }
+
+                console.log('remove all class');
+
+                var targetDiv = window.parent.document.getElementsByClassName('yz-border-t')[0];
+                var body = document.getElementsByTagName('body')[0];
+                parentBody.className = '';
+                body.className = '';
+
+                if (targetDiv === undefined) {
+                    window.clearInterval(intervalId);
+                    return;
+                }
+
+                targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
+            }, 10);
+
+            //將附加表單開放給簽核人員檢視
+            if (TOPCO.getUrlParams().pid != undefined
+                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
+                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
+                var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
+                var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
+                if (!isNaN(taskId)) {
+                    var postData = {
+                        TaskIDs: []
+                    };
+                    postData.TaskIDs.push(taskId);
+                    TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
+                }
+            }
+        } catch (e) {
+
         }
 
         function handlerPermission() {

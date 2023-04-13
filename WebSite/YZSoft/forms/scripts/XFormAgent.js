@@ -3075,6 +3075,8 @@ YZSoft.TOPCO.PREFIX = "";
 YZSoft.TOPCO.Custom_initComplete = false;
 YZSoft.TOPCO.Custom_init = function () {
 
+    if (window.frameElement === null || window.frameElement === undefined) return;
+
     var namePrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "$";
     var idPrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "_";
 
@@ -3122,7 +3124,7 @@ YZSoft.TOPCO.Custom_init = function () {
     //if (YZSoft.TOPCO.Custom_RecedeBack_XButton !== undefined) YZSoft.TOPCO.Custom_RecedeBack_XButton.style.display = 'none';
     //if (YZSoft.TOPCO.Custom_RecedeBack_XDropDownLis !== undefined) YZSoft.TOPCO.Custom_RecedeBack_XDropDownLis.style.display = 'none';
     if (YZSoft.TOPCO.Custom_Pickback_XButton !== undefined) YZSoft.TOPCO.Custom_Pickback_XButton.style.display = 'none';
-
+   
     // 表單參數    
     YZSoft.TOPCO.params = window.frameElement.containerPanel.config.params;
 

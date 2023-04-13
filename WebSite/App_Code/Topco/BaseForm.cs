@@ -30,7 +30,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly IEncryptService _encrySrv;
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
-    
+
     private Dictionary<string, string> _pageLangs;
     private Dictionary<string, string> _commonLangs;
     private UserInfoModel _loginUserVM;

@@ -308,6 +308,7 @@ function MailTypeOpen(val) {
     if (val == "2") {
         $('#rblMailType_1 input').attr('disabled', true);
         $('#rblMailType_1 input').prop('checked', false);
+        $('#rblMailType_2 input').prop('checked', true);
         $('#rblMailType_2 input').attr('disabled', false);
         $('#rblMailType_3 input').attr('disabled', false);
         $('#rblMailType_4 input').attr('disabled', false);       

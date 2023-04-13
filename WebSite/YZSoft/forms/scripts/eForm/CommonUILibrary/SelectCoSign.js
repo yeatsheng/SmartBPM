@@ -175,6 +175,9 @@ function chkSelect() {
 }
 
 TOPCO.FnsReady.push(function () {
+
+    if (agent.FormTablesByName['APP_EFORM_COSIGN'] === undefined) return;
+
     var rows = agent.FormTablesByName['APP_EFORM_COSIGN'].Rows;
     var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
     var emps = '';
