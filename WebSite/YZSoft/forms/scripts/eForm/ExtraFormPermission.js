@@ -1,0 +1,64 @@
+﻿//合約類表單額外權限處理
+function handleContractForm() {
+    return;//TODO：TEST & DEBUG
+    var tid = TOPCO.getUrlParams().tid;
+
+    if (tid === undefined) return;
+
+    var applyempno = ''; //發起人
+    var owner = []; //階層主管
+    var cosign = [];//加簽
+    var agent = [];//代理人
+    var isAllow = false;
+    var postData = { taskid: tid };
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/Shared.ashx?method=SignHistory',
+        async: true,
+        data: JSON.stringify(postData),
+        success: function (result) {
+            try {
+                var data = TOPCO.jsonStringToObj(result);
+                if (data.success !== undefined && !data.success) {
+                    alert(data.errorMessage);
+                    return;
+                }
+                $.each(data, function (k, v) {
+                    if (v.NodeName.indexOf('開始') !== -1)
+                        applyempno = v.OwnerAccount;
+                    if (v.NodeName.indexOf('階層主管') !== -1) {
+                        //原本簽核人
+                        if (v.ConSignBy === null) {
+                            owner.push(v.OwnerAccount);
+                            //代理的人只在收件匣有權限
+                            if (v.HandlerAccount === null)
+                                agent.push(v.AgentAccount);
+                        }
+                        //加簽的人只在收件匣有權限
+                        else
+                            if (v.HandlerAccount === null)
+                                cosign.push(v.OwnerAccount);
+                    }
+
+                    //發起人、階層主管
+                    if ((applyempno === YZSoft.LoginUser.Account) || (owner.indexOf(YZSoft.LoginUser.Account) !== -1) || (cosign.indexOf(YZSoft.LoginUser.Account) !== -1) || (agent.indexOf(YZSoft.LoginUser.Account) !== -1)) {
+                        //權限開放
+                        isAllow = true;
+                    }
+                });
+                TOPCO.allowFormCopy(isAllow);
+                TOPCO.allowFormReadFiles(isAllow);
+                TOPCO.allowFormPrint(isAllow);
+                TOPCO.allowFormReadForm(isAllow);
+
+            } catch (e) {
+                console.log(e);
+                return;
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            returnData = null;
+            return;
+        }
+    });
+}
