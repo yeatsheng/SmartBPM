@@ -36,31 +36,32 @@ public class eForm205 : YZServiceHandler
         _logSrv = new LogService();
         _frmSrv = new FRM205Service(_dbSrv);
     }
+    public object DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form205Data>();
+
+        return new RespData
+        {
+            success = true,
+            cosignusers = _frmSrv.GetAllUsersInStationB(formData)
+        };
+    }
     public object GetDefaultCosignUsers(HttpContext context)
     {
         var yz = new YZRequest(context);
         var cocode = yz.GetString("CoCode");
-        var dfCosignUsers = "";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in (@cocode, '*')";
-            var sqlParams = new
-            {
-                cocode = cocode
-            };
-            IEnumerable<CosignUser> cosignUsers = ee.Query<CosignUser>(sql, sqlParams);
-            List<string> lstUsers = new List<string>();
-            foreach (var cosignUser in cosignUsers)
-            {
-                lstUsers.Add(cosignUser.EmpNo);
-            }
-            dfCosignUsers = "'" + string.Join(",", lstUsers) + "'";
-        }
         return new RespData
         {
             success = true,
-            cosignusers = dfCosignUsers
+            cosignusers = _frmSrv.GetDefaultCosignUsers(cocode)
         };
+    }
+    public System.Data.DataTable GetDeptList(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("CoCode");
+        return _frmSrv.GetDeptList(cocode);
     }
     class RespData
     {
@@ -72,16 +73,11 @@ public class eForm205 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var cacheName = yzReq.GetString("cacheName", "");
-        var cocode = yzReq.GetString("CoCode", "A");
+        var cocode = yzReq.GetString("cocode", "A");
 
         //TODO 依照傳遞過來的參數抓出對應的資料
-        var dt = new System.Data.DataTable();
-        dt.Columns.Add("deptname", typeof(string));
-        dt.Columns.Add("empno", typeof(int));
-        dt.Columns.Add("empnamec", typeof(string));
-        dt.Rows.Add("Sales", 1, "John");
-        dt.Rows.Add("Marketing", 2, "Jane");
-
+        var dt = _frmSrv.GetEmpnoList(cocode);
+            
         HttpContext.Current.Session[cacheName] = dt;
     }
 }

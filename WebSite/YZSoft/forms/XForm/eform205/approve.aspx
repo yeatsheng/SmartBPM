@@ -15,9 +15,9 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        var masterTable = "FRM006";
-        var srv = new FRM006Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform006_FormName", "內部通知單");
+        var masterTable = "FRM205";
+        var srv = new FRM205Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform205_FormName", "內部通知單");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         uctDescContent.XDataBind = uctDescContent.GetBPMBindingString(masterTable);
         if (GetBPstation() == "B")
@@ -39,7 +39,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("eform006_FormName", "內部通知單")%></title>
+    <title><%=PageLangs.Get("eform205_FormName", "內部通知單")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css">
@@ -48,7 +48,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform006.js"></script>
+    <script src="../../scripts/eForm/eform205.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -61,7 +61,7 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm006_Topic", "主旨")%>
+                            <%=PageLangs.Get("EForm205_Topic", "主旨")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
@@ -69,7 +69,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm006_DescContent", "意見")%>
+                            <%=PageLangs.Get("EForm205_DescContent", "意見")%>
                         </div>
                         <div class="col-10 ContentB">
                             <uc3:ucHtmlText ID="uctDescContent" runat="server" />
@@ -95,11 +95,11 @@
         <uc3:loading ID="ucLoading" runat="server" />
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
-                return applyDoTransaction(data);
+                return true
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
-                return applyDoTransaction(data);
+                return true
             }
 
             TOPCO.FnsReady.push(function () {

@@ -29,11 +29,11 @@
         txtEmpNo.XDataBind = txtEmpNo.GetBPMBindingString(masterTable);
         txtDutyScript.XDataBind = txtDutyScript.GetBPMBindingString(masterTable);
         txtLocation.XDataBind = txtLocation.GetBPMBindingString(masterTable);
-        txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);        
-        
+        txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);
+
         atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
         atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
-        
+
         atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
         atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
 
@@ -45,7 +45,7 @@
 
         atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
         atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
-        
+
         atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
         atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
 
@@ -58,6 +58,8 @@
         System.Data.DataTable dtCocode = srv.GetCorporation(cocodes);
         ddlCocode.DataSource = dtCocode;
         ddlCocode.DataBind();
+        ListItem listItem = new ListItem { Value = "", Text = "" };
+        ddlCocode.Items.Insert(0, listItem);
 
         System.Data.DataTable dtCom = srv.GetComputers(LoginUser.CoCode);
         ddlComputer.DataSource = dtCom;
@@ -69,19 +71,6 @@
 
         rptPrework.DataSource = dtPrework;
         rptPrework.DataBind();
-
-        var dtLeader = new System.Data.DataTable();
-        dtLeader.Columns.Add("deptname", typeof(string));
-        dtLeader.Columns.Add("empno", typeof(int));
-        dtLeader.Columns.Add("empnamec", typeof(string));
-
-        dtLeader.Rows.Add("Sales", 1, "John");
-        dtLeader.Rows.Add("Marketing", 2, "Jane");
-        atcLeaderList.DataSource = dtLeader;
-        atcLeaderList.DataBind();
-
-        atcAssistList.DataSource = new System.Data.DataTable();
-        atcAssistList.DataBind();
     }
 
     protected void rptPrework_ItemDataBound(object sender, RepeaterItemEventArgs e)
@@ -121,7 +110,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230414006"></script>
+    <script src="../../scripts/eForm/eform205.js?20230414017"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -174,7 +163,7 @@
                             <span>公司別</span>
                         </div>
                         <div class="col-10 ContentB">
-                            <asp:DropDownList ID="ddlCocode" runat="server" CssClass="form-select w-25" DataValueField="cocode" DataTextField="coabbv" onchange="GetLeaderAndAssistByCocode();"/>
+                            <asp:DropDownList ID="ddlCocode" runat="server" CssClass="form-select w-25" DataValueField="cocode" DataTextField="coabbv" onchange="getDeptListByCocode();getLeaderAndAssistByCocode();" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -457,6 +446,14 @@
                     grid.appendBlock(0);
                 }
             }
+
+            var now = new Date();
+
+            var formatedDate = formatInputDate(now);
+
+            $("#cpHireDate").val(formatedDate);
+
+            fillCosignUsers();
         });
         validateMsg = {
             txtTopicValue: '<%= PageLangs.Get("eform205_validate_txtTopic","請填寫主旨") %>',

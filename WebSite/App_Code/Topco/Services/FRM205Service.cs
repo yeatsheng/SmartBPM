@@ -124,4 +124,55 @@ public class FRM205Service
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
+    public DataTable GetDeptList(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @" SELECT DEPTNO, DEPTNO || DEPTABBV AS DEPTABBV FROM DCD002$MASTER WHERE COCODE=:COCODE AND STATUS='1' ORDER BY DEPTNO";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+    public DataTable GetEmpnoList(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @"SELECT B.DEPTABBV as deptname, A.EMPNO, A.EMPNAMEC
+FROM DCD003$MASTER A, DCD002$MASTER B 
+WHERE A.COCODE = B.COCODE AND A.DEPTNO = B.DEPTNO AND A.COCODE=:COCODE
+AND A.QUITDATE IS NULL
+AND SUBSTR(EMPNO, 1,1) NOT IN  (' ', '!', '#', '*', '?', '@')
+AND A.ESTATUS <> 3
+ORDER BY A.EMPNO";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParams); ;
+        }
+    }
+    public string GetDefaultCosignUsers(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var dfCosignUsers = "";
+            var sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in (@cocode, '*')";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            IEnumerable<CosignUser> cosignUsers = ee.Query<CosignUser>(sql, sqlParams);
+            List<string> lstUsers = new List<string>();
+            foreach (var cosignUser in cosignUsers)
+            {
+                lstUsers.Add(cosignUser.EmpNo);
+            }
+            dfCosignUsers = string.Join(",", lstUsers);
+            return dfCosignUsers;
+        }
+    }
 }
