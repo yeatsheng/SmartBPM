@@ -27,7 +27,6 @@
         ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
         ddlSystemId.DataBind();
         ddlSystemId.Items.Insert(0, "");
-        ddlSystemId.Attributes.Add("onchange","GetDocType(this)");
 
         atcDocType.DataSource = new System.Data.DataTable();
         atcDocType.DataBind();
@@ -43,6 +42,7 @@
         rblReportClass.XDataBind = rblReportClass.GetBPMBindingString(masterTable);
         hidReportClassName.XDataBind = hidReportClassName.GetBPMBindingString(masterTable);
 
+        ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
         hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidReportClassName.Express = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);

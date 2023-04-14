@@ -206,13 +206,13 @@ function delD1Row(obj) {
     }
     grid.deleteBlocks(index - 1, 1);
 }
-function GetDocType(obj) {
+function GetDocType(val, str, el) {
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
-    var doctype = $(obj).find('select option:selected').val();
+    var doctype = val;
     var cacheName = atcDocType_txt_Text_parameter.extraParams.cacheName;
     TOPCO.ajax('../../Handlers/eForm036.ashx?method=GetDocType', { CacheName: cacheName, CoCode: cocode, Empno: empno, DocType: doctype });
-
+    return false;
 
 
 
