@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
+using Newtonsoft.Json;
 
 public class eForm036 : YZServiceHandler
 {
@@ -85,12 +86,13 @@ public class eForm036 : YZServiceHandler
     public void GetDocType(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
-        var cocode = yzReq.GetString("CoCode");
-        var empno = yzReq.GetString("Empno");
-        var doctype = yzReq.GetString("DocType");
+        var json = yzReq.GetPostData();
+        var data = JsonConvert.DeserializeObject<PostData>(json);
+        var cacheName = data.CacheName;
+        var cocode = data.CoCode;
+        var empno = data.Empno;
+        var doctype = data.DocType;
         var dt = new System.Data.DataTable();
-        dt.Clear();
         dt = _frmSrv.GetDocType(cocode, empno, doctype);
         HttpContext.Current.Session[cacheName] = dt;
         //var cocode = yz.GetString("CoCode");
@@ -116,4 +118,15 @@ public class eForm036 : YZServiceHandler
 
         //return html;
     }
+}
+
+public class PostData
+{
+    public string CacheName { get; set; }
+
+    public string CoCode { get; set; }
+
+    public string Empno { get; set; }
+
+    public string DocType { get; set; }
 }

@@ -29,6 +29,9 @@
         ddlSystemId.Items.Insert(0, "");
         ddlSystemId.Attributes.Add("onchange","GetDocType(this)");
 
+        atcDocType.DataSource = new System.Data.DataTable();
+        atcDocType.DataBind();
+
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
         {

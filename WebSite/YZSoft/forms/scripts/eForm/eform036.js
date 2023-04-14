@@ -211,7 +211,7 @@ function GetDocType(obj) {
     var empno = YZSoft.LoginUser.Account;
     var doctype = $(obj).find('select option:selected').val();
     var cacheName = atcDocType_txt_Text_parameter.extraParams.cacheName;
-    TOPCO.ajax('../../Handlers/eForm036.ashx?method=GetDocType&cacheName=' + cacheName + '&CoCode=' + cocode + '&Empno=' + empno + '&DocType=' + doctype);
+    TOPCO.ajax('../../Handlers/eForm036.ashx?method=GetDocType', { CacheName: cacheName, CoCode: cocode, Empno: empno, DocType: doctype });
 
 
 

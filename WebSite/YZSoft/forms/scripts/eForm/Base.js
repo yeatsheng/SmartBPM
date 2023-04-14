@@ -390,6 +390,7 @@ TOPCO = {
         return text;
     },//轉換字串格式為html
     deleteblock: function (tableName, e) {
+        var index = $(e).parent().parent().index();
         var ev = window.event;
         var el = ev.target || ev.srcElement;
         var vp = { x: ev.pageX, y: ev.pageY };
@@ -401,7 +402,7 @@ TOPCO = {
             if (agent.findGridFromTableName('', tableName))
                 agent.findGridFromTableName('', tableName).deleteBlocks(bi, 1);
         } else {
-            agent.findGridFromTableName(Ext.getDom(e), tableName).deleteBlocks(bi, 1);
+            agent.findGridFromTableName(Ext.getDom(e), tableName).deleteBlocks(index - 1, 1);
         }
     }//刪除當前明細行
 };
