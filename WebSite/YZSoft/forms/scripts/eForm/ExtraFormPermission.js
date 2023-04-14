@@ -1,6 +1,5 @@
 ﻿//合約類表單額外權限處理
 function handleContractForm() {
-    return;//TODO：TEST & DEBUG
     var tid = TOPCO.getUrlParams().tid;
 
     if (tid === undefined) return;
@@ -9,7 +8,10 @@ function handleContractForm() {
     var owner = []; //階層主管
     var cosign = [];//加簽
     var agent = [];//代理人
-    var isAllow = false;
+    var allowcopy = YZSoft.TOPCO.AllowCopy;
+    var allowprint = YZSoft.TOPCO.AllowPrint;
+    var allowreadfile = YZSoft.TOPCO.AllowReadFile;
+    var allowreadform = YZSoft.TOPCO.AllowReadForm;
     var postData = { taskid: tid };
     $.ajax({
         type: 'Post',
@@ -43,13 +45,16 @@ function handleContractForm() {
                     //發起人、階層主管
                     if ((applyempno === YZSoft.LoginUser.Account) || (owner.indexOf(YZSoft.LoginUser.Account) !== -1) || (cosign.indexOf(YZSoft.LoginUser.Account) !== -1) || (agent.indexOf(YZSoft.LoginUser.Account) !== -1)) {
                         //權限開放
-                        isAllow = true;
+                        allowcopy = 'Y';
+                        allowprint = 'Y';
+                        allowreadfile = 'Y';
+                        allowreadform = 'Y';
                     }
                 });
-                TOPCO.allowFormCopy(isAllow);
-                TOPCO.allowFormReadFiles(isAllow);
-                TOPCO.allowFormPrint(isAllow);
-                TOPCO.allowFormReadForm(isAllow);
+                if (allowcopy == 'Y') TOPCO.allowFormCopy(true);
+                if (allowprint == 'Y') TOPCO.allowFormPrint(true);
+                if (allowreadfile == 'Y') TOPCO.allowFormReadFiles(true);
+                if (allowreadform == 'Y') TOPCO.allowFormReadForm(true);
 
             } catch (e) {
                 console.log(e);
