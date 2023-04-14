@@ -167,12 +167,12 @@
                                 <%=PageLangs.Get("EForm036_EFormClass", "表單類別")%>
                             </div>
                             <div class="col-10 ContentB" id="divAtcDocType">
-                                <uc3:UcAtcDocType runat="server" ID="UcAtcDocType" />
-                                <%--<cc1:AutoComplete ID="atcERPDocType" runat="server" ValueField="eFormID" TextField="eFormNameAll" SearchField="eFormID,eFormName">
+<%--                                <uc3:UcAtcDocType runat="server" ID="UcAtcDocType" />--%>
+                                <cc1:AutoComplete ID="atcDocType" runat="server" ValueField="doc_type" TextField="doc_type_desc" SearchField="doc_type,doc_type_desc">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="eFormNameAll" Title="表單類別" Width="500px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="doc_type_desc" Title="表單類別" Width="500px" />
                                     </Columns>
-                                </cc1:AutoComplete>--%>
+                                </cc1:AutoComplete>
                             </div>
                         </div>
                         <div class="row TBborder">
