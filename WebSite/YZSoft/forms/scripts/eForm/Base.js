@@ -307,33 +307,41 @@ TOPCO = {
         }
     },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
-        TOPCO.initSwal();
-        msg = msg.replaceAll('\n', '<br>');
-        Swal.fire({
-            icon: icon,
-            html: msg,
-            confirmButtonText: confirmButtonText
-        }).then((result) => {
-            if (func === undefined) return;
-            func(result.isConfirmed, result);
+        TOPCO.initSwal(function () {
+            msg = msg.replaceAll('\n', '<br>');
+            Swal.fire({
+                icon: icon,
+                html: msg,
+                confirmButtonText: confirmButtonText
+            }).then((result) => {
+                if (func === undefined) return;
+                func(result.isConfirmed, result);
+            });
         });
     },//跳出提示訊息
     confirm: function (msg, func, icon) {
-        TOPCO.initSwal();
-        Swal.fire({
-            icon: icon,
-            text: msg,
-            showCancelButton: true,
-            confirmButtonText: confirmButtonText,
-            cancelButtonText: cancelButtonText
-        }).then((result) => {
-            func(result.isConfirmed, result);
+        TOPCO.initSwal(function () {
+            Swal.fire({
+                icon: icon,
+                text: msg,
+                showCancelButton: true,
+                confirmButtonText: confirmButtonText,
+                cancelButtonText: cancelButtonText
+            }).then((result) => {
+                func(result.isConfirmed, result);
+            });
         });
     },
-    initSwal() {
-        if (typeof (Swal) != 'undefined') return;
+    initSwal(func) {
 
-        $.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert2.min.js');
+        if (func === undefined) return;
+
+        if (typeof (Swal) != 'undefined') {
+            func();
+            return;
+        }
+
+        $.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert2.min.js', func);
 
         $('<link/>', {
             rel: 'stylesheet',
