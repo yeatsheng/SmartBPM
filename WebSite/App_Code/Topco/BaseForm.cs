@@ -323,7 +323,7 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     private void SetPageLangs()
     {
-        if (LoginUser == null || LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
+        if (LoginUser == null) return;
 
         var query = new LangQueryModel
         {
