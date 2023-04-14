@@ -121,7 +121,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230413001"></script>
+    <script src="../../scripts/eForm/eform205.js?20230414006"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -174,7 +174,7 @@
                             <span>公司別</span>
                         </div>
                         <div class="col-10 ContentB">
-                            <asp:DropDownList ID="ddlCocode" runat="server" CssClass="form-select w-25" DataValueField="cocode" DataTextField="coabbv"/>
+                            <asp:DropDownList ID="ddlCocode" runat="server" CssClass="form-select w-25" DataValueField="cocode" DataTextField="coabbv" onchange="GetLeaderAndAssistByCocode();"/>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -265,7 +265,7 @@
                         </div>
                         <div class="col-4 ContentB">
                             <div class="w100-btn">
-                                <cc1:AutoComplete ID="atcLeaderList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap" OnClientSelectedValueChanged="demo">
+                                <cc1:AutoComplete ID="atcLeaderList" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec,deptname" class="yz-xform-field-wrap">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="deptname" HorizontalAlign="Center" Width="100px"
                                             Title="部門" />

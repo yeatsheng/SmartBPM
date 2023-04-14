@@ -36,18 +36,43 @@ public class eForm205 : YZServiceHandler
         _logSrv = new LogService();
         _frmSrv = new FRM205Service(_dbSrv);
     }
-
-    public void DoTransaction(HttpContext context)
+    public object GetDefaultCosignUsers(HttpContext context)
     {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form207Data>();
-    }    
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("CoCode");
+        var dfCosignUsers = "";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in (@cocode, '*')";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            IEnumerable<CosignUser> cosignUsers = ee.Query<CosignUser>(sql, sqlParams);
+            List<string> lstUsers = new List<string>();
+            foreach (var cosignUser in cosignUsers)
+            {
+                lstUsers.Add(cosignUser.EmpNo);
+            }
+            dfCosignUsers = "'" + string.Join(",", lstUsers) + "'";
+        }
+        return new RespData
+        {
+            success = true,
+            cosignusers = dfCosignUsers
+        };
+    }
+    class RespData
+    {
+        public bool success { get; set; }
+        public string cosignusers { get; set; }
     }
 
     public void SetAssistListCache(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var cacheName = yzReq.GetString("cacheName", "");
+        var cocode = yzReq.GetString("CoCode", "A");
 
         //TODO 依照傳遞過來的參數抓出對應的資料
         var dt = new System.Data.DataTable();

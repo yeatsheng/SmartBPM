@@ -6,6 +6,7 @@ $(document).ready(function () {
 
     $("#cpHireDate").val(formatedDate);
 
+    getLeaderAndAssistByCocode();
     fillCosignUsers();
 });
 
@@ -82,8 +83,8 @@ function GetDatetimeNow() {
 function fillCosignUsers() {
     let qData = {};
     qData["cocode"] = 'A';//YZSoft.LoginUser.CoCode
-    let result = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDefaultCosignUsers&cocode=A');
-    $('#ucSelectCoSign_macCoSign').attr('oldvalue', result.cosignusers)
+    let result = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDefaultCosignUsers&cocode=A');    
+    TOPCO.appendCosignUsers(result.cosignusers);
 }
 
 function validation(data) {
@@ -127,7 +128,14 @@ function formatInputDate(date) {
     return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
 }
 
-function demo(obj, cols, val) {
-    var cacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
-    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + cacheName);
+function getLeaderAndAssistByCocode(obj, cols, val) {
+    let cocode = $('#ddlCocode :selected').val();
+    let qData = {};
+    qData["cocode"] = cocode;
+
+    let leaderCacheName = atcLeaderList_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName, qData);
+
+    let assistCacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName, qData);
 }
