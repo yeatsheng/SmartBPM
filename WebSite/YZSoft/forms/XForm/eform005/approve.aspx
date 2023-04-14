@@ -44,6 +44,7 @@
         var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var chairman=_procSrv.GetBPRoleUser("A", "Chairman");
         var authoritydirector=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "AuthorityDirector");
+        authoritydirector = !string.IsNullOrEmpty(authoritydirector) ? authoritydirector : "";
         var bpStation = GetBPstation();
         if (Request["pid"] != null)
         {
