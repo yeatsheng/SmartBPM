@@ -589,6 +589,7 @@ agent.on({
                             var applyempno = ''; //發起人
                             var owner = []; //階層主管
                             var cosign = [];//加簽
+                            var agent = [];//代理人
                             var isAllow = false;
                             var postData = { taskid: tid };
                             $.ajax({
@@ -608,8 +609,12 @@ agent.on({
                                                 applyempno = v.OwnerAccount;
                                             if (v.NodeName.indexOf('階層主管') !== -1) {
                                                 //原本簽核人
-                                                if (v.ConSignBy === null)
+                                                if (v.ConSignBy === null) {
                                                     owner.push(v.OwnerAccount);
+                                                    //代理的人只在收件匣有權限
+                                                    if (v.HandlerAccount === null)
+                                                        agent.push(v.AgentAccount);
+                                                }                                                   
                                                 //加簽的人只在收件匣有權限
                                                 else
                                                     if (v.HandlerAccount === null)
@@ -617,7 +622,7 @@ agent.on({
                                             }
 
                                             //發起人、階層主管
-                                            if ((applyempno === YZSoft.LoginUser.Account) || (owner.indexOf(YZSoft.LoginUser.Account) !== -1) || (cosign.indexOf(YZSoft.LoginUser.Account) !== -1)) {
+                                            if ((applyempno === YZSoft.LoginUser.Account) || (owner.indexOf(YZSoft.LoginUser.Account) !== -1) || (cosign.indexOf(YZSoft.LoginUser.Account) !== -1) || (agent.indexOf(YZSoft.LoginUser.Account) !== -1)) {
                                                 //權限開放
                                                 isAllow = true;
                                             }

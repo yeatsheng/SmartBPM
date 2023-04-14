@@ -48,27 +48,30 @@ public class FRM005Service
         List<string> applylist = new List<string>();
         List<string> projempnolist = new List<string>();
         applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (GetProjectData(formData, loginUser).Contains("_"))
-        {
-            if (!string.IsNullOrEmpty(GetProjectData(formData, loginUser).Split('_')[1]))
-            {
-                return "API_" + GetProjectData(formData, loginUser).Split('_')[1];
-            }
-            else
-            {
-                projempnolist = GetProjectData(formData, loginUser).Split('_')[0].Split(';').ToList(); //專案簽核人員資料
-            }
-        }
-        projempnolist = GetProjectData(formData, loginUser).Split(';').ToList(); //專案簽核人員資料
-
-        List<string> stationASigners = GetAllUsersInStationA(formData,loginUser).Split(';').ToList(); //階層主管簽核人員資料
-        var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
-        projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
-        var projempno = string.Join(";", projlist);
+        
         if (!string.IsNullOrEmpty(formData.FRM005.ProjNo))
         {
+            if (GetProjectData(formData, loginUser).Contains("_"))
+            {
+                if (!string.IsNullOrEmpty(GetProjectData(formData, loginUser).Split('_')[1]))
+                {
+                    return "API_" + GetProjectData(formData, loginUser).Split('_')[1];
+                }
+                else
+                {
+                    projempnolist = GetProjectData(formData, loginUser).Split('_')[0].Split(';').ToList(); //專案簽核人員資料
+                }
+            }
+            projempnolist = GetProjectData(formData, loginUser).Split(';').ToList(); //專案簽核人員資料
+
+            List<string> stationASigners = GetAllUsersInStationA(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
+            var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
+            projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
+            var projempno = string.Join(";", projlist);
+
             nextUser = projempno;
         }
+
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
