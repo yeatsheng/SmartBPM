@@ -104,6 +104,10 @@ public class BaseForm : System.Web.UI.Page
         }
         set { _loginUserVM = value; }
     }
+    /// <summary>
+    /// 是否為合約類表單
+    /// </summary>
+    public bool IsContractForm { get; set; }
     public Dictionary<string, string> PageLangs
     {
         get
@@ -184,6 +188,8 @@ public class BaseForm : System.Web.UI.Page
                    </script>
                 ", CostInfo));
         }
+
+        ClientScript.RegisterStartupScript(this.GetType(), "IsContractForm", string.Format(@"<script>TOPCO.IsContractForm=('{0}'.toLowerCase() === 'true');</script>", IsContractForm));
 
         try
         {
