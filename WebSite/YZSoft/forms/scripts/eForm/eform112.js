@@ -43,6 +43,7 @@ function applyDoTransaction(data) {//049
                 TOPCO.setFormValue('FRM112', 'IsGoToGPChairman', data.IsGoToGPChairman);
                 TOPCO.setFormValue('FRM112', 'ReportToPreSigner', data.ReportToPreSigner);
                 TOPCO.setFormValue('FRM112', 'HasReportToBtn', data.HasReportToBtn);
+                debugger;
                 setValue();
             } catch (e) {
                 return false;
@@ -92,7 +93,7 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['ddlFromLocationValue'] + '\n');
         result = false;
     } 
-    if (frm112['ToLocation'] == '') { //寄信人所在地
+    if (frm112['ToLocation'] == '') { //收信人所在地
         msg += (validateMsg['ddlToLocationValue'] + '\n');
         result = false;
     }
@@ -172,9 +173,16 @@ function loadTempData() {
 
 //透過HANDLER去呼叫那個mathod，mathod把資料傳回去給JS，JS把他設定給setformValue把他存到資料表裡面
 function setValue() {//寫入db
+    //if ($('#ddlFromLocation').val() == '') {
+    //    TOPCO.setFormValue('FRM112', 'FromLocation', $('#txtFromLocation input').val());
+    //}
+
+
     TOPCO.setFormValue('FRM112', 'MailSource', $("input:radio[name='rblMailSource']:checked").val());
     TOPCO.setFormValue('FRM112', 'MailType', $("input:radio[name='rblMailType']:checked").val());
-    TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation select').val().trim());//寄信人所在地
+    //TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation select').val().trim());//寄信人所在地
+    TOPCO.setFormValue('FRM112', 'FromLocation', $('#txtFromLocation input').val());
+
     TOPCO.setFormValue('FRM112', 'ToLocation', $('#ddlToLocation select').val().trim());//收信人所在地
     TOPCO.setFormValue('FRM112', 'AcceptDate', $('#dtpAcceptDate input').val());
     TOPCO.setFormValue('FRM112', 'MailNumber', $('#txtMailNumber input').val());
@@ -314,3 +322,45 @@ function MailTypeOpen(val) {
         $('#rblMailType_4 input').attr('disabled', false);       
     }
 }
+function txtFromchangeapply(val, stre, el) {
+    debugger;
+    alert("js內");
+
+    alert(val);
+    //$('#txtFrom input').val(validateMsg['txtFormName2Value']);
+    $('#txtFrom input').val = val;
+    //atcFrom$txt_Text
+
+
+    //var selFrom = $("#atcFrom$txt_Text input").val();
+    //alert(selFrom);
+
+
+    //var $NtxtFrom = $('#atcFrom input').val();
+    //$(el).parent().append($NtxtFrom);
+
+
+    //var showatcFrom = $("#atcFrom").find("option:selected").attr("atcFrom$txt_Text");
+    //alert(showatcFrom);
+}
+
+function FromLocationValueChange(val, b, target) {
+    debugger;
+    //alert(val);
+    //$("#txtFromLocation").val(val);
+
+    $('#txtFromLocation input').val(val);
+}
+
+function atcSelectEmpOnChange(obj, cols, val) {
+    debugger;
+    //var cocode = row.COCODE;
+    var EMPNAMEC = cols.EMPNAMEC;
+
+   //alert(EMPNAMEC);
+
+    //$('#txtFrom_txt_Text').val(data.EMPNAMEC);
+    $("#txtFrom").val(EMPNAMEC);
+
+}
+

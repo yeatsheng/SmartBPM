@@ -42,7 +42,18 @@
         txtExpressCompany.XDataBind = txtExpressCompany.GetBPMBindingString(masterTable);
         txtPieces.XDataBind = txtPieces.GetBPMBindingString(masterTable);
         txtFromDescription.XDataBind = txtFromDescription.GetBPMBindingString(masterTable);
+        
+        //txtFromLocation.XDataBind = txtFromLocation.GetBPMBindingString(masterTable);
         ddlFromLocation.XDataBind = ddlFromLocation.GetBPMBindingString(masterTable);
+
+        //ddlFromLocation.XDataBind = ddlFromLocation.GetBPMBindingString(masterTable);
+        //ddlFromLocation.Express = string.Format("javascript('FromLocationValueChange',{0})", ddlFromLocation.XDataBind);
+        
+
+        hidFromLocation.XDataBind = hidFromLocation.GetBPMBindingString(masterTable);
+        hidFromLocation.Express = string.Format("javascript('FromLocationValueChange',{0})", ddlFromLocation.XDataBind);
+        hidFromLocation.HiddenExpress = string.Format("javascript('FromLocationValueChange',{0})", ddlFromLocation.XDataBind);
+
         ddlToLocation.XDataBind = ddlToLocation.GetBPMBindingString(masterTable);
         atcFrom.XDataBindText = atcFrom.GetBPMBindingString(tableName: masterTable, colName: "FromName");
         atcFrom.XDataBindValue = atcFrom.GetBPMBindingString(tableName: masterTable, colName: "FromID");
@@ -65,6 +76,7 @@
         //HiddenExpress=>顯示不顯示
         //hidMailSource.HiddenExpress = string.Format("javascript('MailTypeOpen',{0})", rblMailSource.XDataBind);
         disMailType.DisableExpress = string.Format("javascript('MailTypeOpen',{0})", rblMailSource.XDataBind);
+
 
         Bind(srv);
     }
@@ -123,7 +135,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform112.js?20230411001"></script>
+    <script src="../../scripts/eForm/eform112.js?20230411008"></script>
 </head>
 <body>
     <form runat="server">
@@ -203,19 +215,28 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm112_sender", "寄信人")%>：                           
                         </div>
-                       
-                        <div class="col-4 ContentA AlignL">
+                       <div class="col-2 ContentA AlignL">
+                           <input class="w-100" id="txtFrom" runat="server"  BorderColor="#DCDCDC" BorderWidth="1" />
+                           <%--<aspxform:XTextBox ID="txtFrom" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>--%>
+                           </div>
+                        <div class="col-2 ContentA AlignL">
                                     <cc1:AutoComplete ID="atcFrom" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" 
-                                    OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
-
+                                    OnClientSelectedValueChanged="atcSelectEmpOnChange">
                                 </cc1:AutoComplete>
-
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <%=PageLangs.Get("EForm112_FromLocation", "寄信人所在地")%>                          
                         </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XDropDownList ID="ddlFromLocation" runat="server" DataTextField="LOC_DESC" DataValueField="LOC_DESC"></aspxform:XDropDownList>
+                        <div class="col-2 ContentA AlignL">
+                           <aspxform:XTextBox ID="txtFromLocation" runat="server" class="form-controlC" aria-describedby="button-addon2" aria-label="Recipient's username" BorderColor="#DCDCDC" BorderWidth="1" type="text" ></aspxform:XTextBox>
+                          <%--<input ID="txtFromLocation" runat="server" type="text" placeholder="">--%>
+                            
+<%--                        <input ID="txtFromLocation" runat="server" class="form-controlC" aria-describedby="button-addon2" aria-label="Recipient's username" type="text" placeholder="">--%>
+                       
+                            </div>
+                        <div class="col-2 ContentA AlignL">
+                            <aspxform:XDropDownList ID="ddlFromLocation" runat="server" DataTextField="LOC_DESC" DataValueField="LOC_DESC" OnClientSelectedValueChanged="ddlSelectFromLocation"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidFromLocation" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
             
