@@ -37,17 +37,18 @@
         atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
         atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
 
-
-        tableD1.SetGridAttr(d1Table);
-        txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
-        txtUndertaker.XDataBind = txtUndertaker.GetBPMBindingString(d1Table);
-        txtResult.XDataBind = txtResult.GetBPMBindingString(d1Table);
-
         atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
         atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
 
         atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
         atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
+                
+        tableD1.SetGridAttr(d1Table);
+        txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
+        txtUndertaker.XDataBind = txtUndertaker.GetBPMBindingString(d1Table);
+        txtResult.XDataBind = txtResult.GetBPMBindingString(d1Table);
+        txtSUser.XDataBind = txtSUser.GetBPMBindingString(d1Table);
+        txtXUser.XDataBind = txtXUser.GetBPMBindingString(d1Table);
 
         PageInit(srv);
     }
@@ -110,7 +111,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230414017"></script>
+    <script src="../../scripts/eForm/eform205.js?20230417014"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -235,7 +236,7 @@
                             </div>
                         </div>
                         <div class="col-4 ContentB">
-                            <input class="form-control w-100" type="text" />
+                            <input class="form-control w-100" type="text" id="tbOtherDept" disabled />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -273,7 +274,7 @@
                             </div>
                         </div>
                         <div class="col-4 ContentB">
-                            <input class="form-control w-100" type="text" />
+                            <input class="form-control w-100" type="text" id="tbOtherLeader" disabled />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -302,7 +303,7 @@
                             </div>
                         </div>
                         <div class="col-4 ContentB">
-                            <input class="form-control w-100" type="text" />
+                            <input class="form-control w-100" type="text" id="tbOtherAssist" disabled />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -331,11 +332,11 @@
                         <div class="col-10 ContentB">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="needMail" id="rbYes" value="YES">
+                                    <input class="form-check-input" type="radio" name="needMail" id="rbYes" value="Y">
                                     <label class="form-check-label" for="rbYes"><%=PageLangs.Get("Eform205_MoreAccounts_YES", "需要")%></label>
                                 </div>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="needMail" id="rbNo" value="NO">
+                                    <input class="form-check-input" type="radio" name="needMail" id="rbNo" value="N">
                                     <label class="form-check-label" for="rbNo"><%=PageLangs.Get("Eform205_MoreAccounts_NO", "不需要")%></label>
                                 </div>
                             </div>
@@ -382,9 +383,7 @@
                                     <th style="background: #f6f6f6;">Undertaker</th>
                                     <th style="background: #f6f6f6;">Result</th>
                                     <th style="background: #f6f6f6;">SUser</th>
-                                    <th style="background: #f6f6f6;">SDatetime</th>
                                     <th style="background: #f6f6f6;">XUser</th>
-                                    <th style="background: #f6f6f6;">XDatetime</th>
                                 </tr>
                                 <tr>
                                     <td>
@@ -454,6 +453,46 @@
             $("#cpHireDate").val(formatedDate);
 
             fillCosignUsers();
+
+            $('#cbOtherDept').on('click', function () {
+                if ($(this).is(':checked')) {
+                    $('#ddlDept').prop('disabled', true);
+                    $('#tbOtherDept').prop('disabled', false);
+
+                    $('#ddlDept').val('');
+                } else {
+                    $('#ddlDept').prop('disabled', false);
+                    $('#tbOtherDept').prop('disabled', true);
+
+                    $('#tbOtherDept').val('');
+                }
+            });
+            $('#cbOtherLeader').on('change', function () {
+                if ($(this).is(':checked')) {
+                    $('#atcLeaderList_txt_Text').prop('disabled', true);
+                    $('#tbOtherLeader').prop('disabled', false);
+
+                    $('#atcLeaderList_txt_Text').val('');
+                } else {
+                    $('#atcLeaderList_txt_Text').prop('disabled', false);
+                    $('#tbOtherLeader').prop('disabled', true);
+
+                    $('#tbOtherLeader').val('');
+                }
+            });
+            $('#cbOtherAssist').on('change', function () {
+                if ($(this).is(':checked')) {
+                    $('#atcAssistList_txt_Text').prop('disabled', true);
+                    $('#tbOtherAssist').prop('disabled', false);
+
+                    $('#atcAssistList_txt_Text').val('');
+                } else {
+                    $('#atcAssistList_txt_Text').prop('disabled', false);
+                    $('#tbOtherAssist').prop('disabled', true);
+
+                    $('#tbOtherAssist').val('');
+                }
+            });
         });
         validateMsg = {
             txtTopicValue: '<%= PageLangs.Get("eform205_validate_txtTopic","請填寫主旨") %>',
