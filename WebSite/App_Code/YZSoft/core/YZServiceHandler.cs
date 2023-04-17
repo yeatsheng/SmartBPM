@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
 using BPM;
 using BPM.Client;
@@ -224,9 +223,11 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
                 var request = new YZRequest(context);
                 var reqCoCode = request.GetString("cocode", string.Empty);
+
                 if (!string.IsNullOrEmpty(reqCoCode) && reqCoCode != tamSrv.LoginUser.CoCode)
                 {
-                    LoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
+                    var reqLoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
+                    if (reqLoginUser != null) LoginUser = reqLoginUser;
                 }
                 var query = new LangQueryModel
                 {
