@@ -175,4 +175,18 @@ ORDER BY A.EMPNO";
             return dfCosignUsers;
         }
     }
+    public bool CheckUserHasPermission(string cocode, string deptno, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = @"select * from FRM205_R3 where cocode = @cocode and deptno = @deptno union select * from FRM205_R3 where cocode = @cocode and empno = @empno";
+            var sqlParams = new
+            {
+                cocode = cocode,
+                deptno = deptno, 
+                empno = empno
+            };
+            return ee.ExecuteDataTable(sql, sqlParams).Rows.Count > 0;
+        }
+    }
 }

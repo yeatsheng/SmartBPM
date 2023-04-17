@@ -24,33 +24,42 @@
         uceFormHeader.FormName = PageLangs.Get("eform205_FormName", "新人報到通知單");
         cocode = LoginUser.CoCode;
 
-        txtEmpNameC.XDataBind = txtEmpNameC.GetBPMBindingString(masterTable);
-        txtEmpNameE.XDataBind = txtEmpNameE.GetBPMBindingString(masterTable);
-        txtEmpNo.XDataBind = txtEmpNo.GetBPMBindingString(masterTable);
-        txtDutyScript.XDataBind = txtDutyScript.GetBPMBindingString(masterTable);
-        txtLocation.XDataBind = txtLocation.GetBPMBindingString(masterTable);
-        txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);
+        //表單權限控管
+        if (!srv.CheckUserHasPermission(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID))
+        {
+            PermissionMsg = PageLangs.Get("eform205_CheckUser", "您沒有權限，本表單僅限人事使用！");
+            HasPermission = false;
+        }
+        else
+        {
+            txtEmpNameC.XDataBind = txtEmpNameC.GetBPMBindingString(masterTable);
+            txtEmpNameE.XDataBind = txtEmpNameE.GetBPMBindingString(masterTable);
+            txtEmpNo.XDataBind = txtEmpNo.GetBPMBindingString(masterTable);
+            txtDutyScript.XDataBind = txtDutyScript.GetBPMBindingString(masterTable);
+            txtLocation.XDataBind = txtLocation.GetBPMBindingString(masterTable);
+            txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);
 
-        atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
-        atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
+            atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
+            atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
 
-        atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
-        atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
+            atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
+            atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
 
-        atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
-        atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
+            atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
+            atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
 
-        atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
-        atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
-                
-        tableD1.SetGridAttr(d1Table);
-        txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
-        txtUndertaker.XDataBind = txtUndertaker.GetBPMBindingString(d1Table);
-        txtResult.XDataBind = txtResult.GetBPMBindingString(d1Table);
-        txtSUser.XDataBind = txtSUser.GetBPMBindingString(d1Table);
-        txtXUser.XDataBind = txtXUser.GetBPMBindingString(d1Table);
+            atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
+            atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
 
-        PageInit(srv);
+            tableD1.SetGridAttr(d1Table);
+            txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
+            txtUndertaker.XDataBind = txtUndertaker.GetBPMBindingString(d1Table);
+            txtResult.XDataBind = txtResult.GetBPMBindingString(d1Table);
+            txtSUser.XDataBind = txtSUser.GetBPMBindingString(d1Table);
+            txtXUser.XDataBind = txtXUser.GetBPMBindingString(d1Table);
+
+            PageInit(srv);
+        }
     }
 
     protected void PageInit(FRM205Service srv)
