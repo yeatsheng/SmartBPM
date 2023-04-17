@@ -229,13 +229,20 @@ order by a.doc_type
     public DataTable GetFormData(string type, string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid)
     {
         var sql = "";
-        var sqlParams = new { CoCode = cocode, Suser = empno, FormId = formid, StartDate = start, EndDate = end, FormInstID = forminstid };
+        dynamic sqlParams = new System.Dynamic.ExpandoObject();
+        sqlParams.CoCode = cocode;
+        sqlParams.Suser = empno;
+        sqlParams.FormId = formid;
+        sqlParams.StartDate = start;
+        sqlParams.EndDate = end;
+        sqlParams.FormInstID = forminstid;
         var dt = new DataTable();
+        var forminstidstr = "";
         if (type.Equals("2"))
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
-                var forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
+                forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
                 sql = string.Format(@"with BPM as (
 SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio
 FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
@@ -266,7 +273,29 @@ select * from K2
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
             {
-                var sql = string.Format(@"");
+                sqlParams.FormInstID = "%" + forminstid + "%";
+                forminstidstr = !forminstid.Equals("0") ? " and eFormInstID like :FormInstID " : "";
+                sql = string.Format(@"select A.cocode OriCocode, A.cocode, A.eforminstid, A.id, A.eforminstfolio, 
+        A.suser, A.susername, A.sdatetime, A.xuser, A.xusername, A.xdatetime, 
+        A.eformaction, A.procinstid, A.actinstid, A.itemclient, A.eformstatus, 
+        A.priority, A.doc_type, A.nextuser, A.nextusername
+from APP_EFORM_HISTORY A, (select procinstid,max(id) max_id
+                           from APP_EFORM_HISTORY
+                           group by procinstid) B
+where A.procinstid=B.procinstid and A.id=B.max_id
+and A.cocode=:CoCode and doc_type=:FormId and eFormStatus='FILED'
+and 
+( 
+    A.suser = :Suser
+    or  A.suser in (select empno from dcd003 where cocode= A.cocode
+                        and deptno = (select deptno from dcd003 where empno = :Suser and  cocode= A.cocode ) 
+                        and quitdate is not null
+                    ) 
+)
+{0}
+and to_char(SDateTime,'yyyyMMdd') >= :StartDate
+and to_char(SDateTime,'yyyyMMdd') <= :EndDate
+", forminstidstr);
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
