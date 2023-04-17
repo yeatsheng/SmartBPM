@@ -9,6 +9,8 @@ using BPM;
 using BPM.Client;
 using BPM.Client.Security;
 using YZSoft.Web.Trace;
+using System.Threading.Tasks;
+using System.Linq;
 
 namespace YZSoft.Services.REST.BPM
 {
@@ -161,14 +163,18 @@ namespace YZSoft.Services.REST.BPM
             JObject rv = new JObject();
 
             //讀取資料
-            BPMStepCollection steps = null;
             using (BPMConnection cn = new BPMConnection())
             {
                 cn.WebOpen();
-                steps = BPMProcStep.GetRecedableToSteps(cn, stepid);
+                var steps = BPMProcStep.GetRecedableToSteps(cn, stepid).AsEnumerable();
 
+                if (steps.Any())
+                {
+                    steps = BPMTask.GetAllSteps(cn, steps.FirstOrDefault().TaskID).Where(x => x.IsHumanStep && x.Finished);
+                }
+              
                 //將資料轉化為Json集合
-                rv[YZJsonProperty.total] = steps.Count;
+                rv[YZJsonProperty.total] = steps.Count();
 
                 JArray children = new JArray();
                 rv[YZJsonProperty.children] = children;
