@@ -298,9 +298,10 @@
 
         if ($('#Custom_ReportTo_XButton').length === 0 || $('#Custom_ReportTo_XButton').hasClass('d-none') === true) return Approve(obj);
 
+        TOPCO.Approve = obj;
         TOPCO.confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_3", "將略過集董轉至下關，是否繼續？") %>', function (isConfirm) {
             if (isConfirm == false) return false;
-            return Approve(document.getElementById('Custom_ReportTo_XButton'));
+            return Approve(TOPCO.Approve);
         }, 'warning');
     }
 </script>
