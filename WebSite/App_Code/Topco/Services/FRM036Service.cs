@@ -226,12 +226,17 @@ order by a.doc_type
         return dt;
     }
 
-    public DataTable GetFormData(string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid)
+    public DataTable GetFormData(string type, string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        var sql = "";
+        var sqlParams = new { CoCode = cocode, Suser = empno, FormId = formid, StartDate = start, EndDate = end, FormInstID = forminstid };
+        var dt = new DataTable();
+        if (type.Equals("2"))
         {
-            var forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
-            var sql = string.Format(@"with BPM as (
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                var forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
+                sql = string.Format(@"with BPM as (
 SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio
 FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
 inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
@@ -254,9 +259,18 @@ select * from BPM
 union
 select * from K2
 ", forminstidstr);
-            var sqlParams = new { CoCode = cocode, Suser = empno, FormId = formid, StartDate = start, EndDate = end, FormInstID = forminstid };
-            return ee.ExecuteDataTable(sql, sqlParams);
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
         }
+        else if (type.Equals("1"))
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+            {
+                var sql = string.Format(@"");
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
+        }
+        return dt;
     }
     #endregion
 }

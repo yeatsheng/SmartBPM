@@ -24,6 +24,7 @@ function SystemValueChange(val, e, target) {
     $('#divEFormD1 select').val('');
     $('#dtpStartDate input').val('');
     $('#dtpEndDate input').val('');
+    $('#divEFormD1').addClass('d-none');
     if (val !== '') {
         $('#divStep3').removeClass('d-none');
     }
@@ -32,6 +33,10 @@ function SystemValueChange(val, e, target) {
     }
     if (val === '2' || val === '1' || val === '4') {
         $('#divEForm').removeClass('d-none');
+        if (val === '1')
+            $('#weberpexp').removeClass('d-none');
+        else
+            $('#weberpexp').addClass('d-none');
     }
     else {
         $('#divEForm').addClass('d-none');
@@ -107,6 +112,7 @@ function GetFormData() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     grid.clearBlocks();
     $('#divEFormD1').removeClass('d-none');
+    var type = $('#ddlSystemId select').val();
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
     var formid = $('#atcDocType_txt_Value').val();
@@ -123,7 +129,7 @@ function GetFormData() {
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetFormData&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid,
+        url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid,
         success: function (result) {
             var data = JSON.parse(result);
 

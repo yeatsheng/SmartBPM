@@ -219,6 +219,7 @@
                                                     <div class="col-12">
                                                         <span class="font-red">*</span>
                                                         <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>
+                                                        <span id="weberpexp" class="d-none"><%=PageLangs.Get("EForm036_WebERPExp", "(成本中心異動, 將提報原始及異動後之單位主管簽核)")%></span>
                                                     </div>
                                                 </div>                         
                                             </td>
