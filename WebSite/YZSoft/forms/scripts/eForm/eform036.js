@@ -71,10 +71,10 @@ function SourceControlTypeValueChange(val, type, e, target) {
         return false;
     }
     else if (source === 'AutoComplete') {
-        $(target).parent().parent().find('#atcSourceData').removeClass('d-none');
+        $(target).parent().parent().find('#atcSourceData1').removeClass('d-none');
     }
     else {
-        $(target).parent().parent().find('#atcSourceData').addClass('d-none');
+        $(target).parent().parent().find('#atcSourceData1').addClass('d-none');
     }
     return true;    
 }
@@ -84,10 +84,10 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         return false;
     }
     else if (change === 'AutoComplete') {
-        $(target).parent().parent().find('#atcChangeData').removeClass('d-none');
+        $(target).parent().parent().find('#atcChangeData1').removeClass('d-none');
     }
     else {
-        $(target).parent().parent().find('#atcChangeData').addClass('d-none');
+        $(target).parent().parent().find('#atcChangeData1').addClass('d-none');
     }
     return true;
 }
@@ -126,6 +126,10 @@ function GetFormData() {
     $('#ddlEFormInstID select').append($('<option>').val('').text('請選擇...'));
     if (cocode == "" && empno == "" && formid == "" && start == "" && end == "" && forminstid == "") return;
 
+    var resultcocode = "";
+    var resultforminstid = "";
+    var resultfolio = "";
+
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -134,8 +138,16 @@ function GetFormData() {
             var data = JSON.parse(result);
 
             $.each(data, function (k, v) {
-                formdata = '(' + v.CoCode + ') ' + v.FormInstID + ' ' + v.Folio;
-                $('#ddlEFormInstID select').append($('<option>').val(v.FormInstID).text(formdata));
+                resultcocode = v.CoCode;
+                resultforminstid = v.FormInstID;
+                resultfolio = v.Folio;
+                if (type === '1') {
+                    resultcocode = v.COCODE;
+                    resultforminstid = v.FORMINSTID;
+                    resultfolio = v.FOLIO;
+                }
+                formdata = '(' + resultcocode + ') ' + resultforminstid + ' ' + resultfolio;
+                $('#ddlEFormInstID select').append($('<option>').val(resultforminstid).text(formdata));
             });
             TOPCO.showLoading(false);
         },
@@ -154,9 +166,9 @@ function GetControl(obj) {
         table = $(obj).parent().parent().parent().parent();
     }
 
-    var cocode = YZSoft.LoginUser.CoCode;
+    var cocode = '*';
     var systemid = $('#ddlSystemId select').val();
-    var systemsubid = '3';
+    var systemsubid = '*';
     if (cocode == "" && systemid == "" && systemsubid == "") return;
 
     TOPCO.showLoading();

@@ -31,6 +31,12 @@
         atcDocType.DataSource = new System.Data.DataTable();
         atcDocType.DataBind();
 
+        atcSourceData1.DataSource = srv.GetCostCentre(LoginUser.CoCode);
+        atcSourceData1.DataBind();
+
+        atcChangeData1.DataSource = srv.GetCostCentre(LoginUser.CoCode);
+        atcChangeData1.DataBind();
+
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
         {
@@ -55,15 +61,15 @@
         tableD2.SetGridAttr(d2Table);
         ddlChangeColumnType.XDataBind = ddlChangeColumnType.GetBPMBindingString(d2Table);
         hidChangeColumnName.XDataBind = hidChangeColumnName.GetBPMBindingString(d2Table);
-        txtSourceData.XDataBind = txtSourceData.GetBPMBindingString(d2Table);
-        txtChangeData.XDataBind = txtChangeData.GetBPMBindingString(d2Table);
+        txtSourceData1.XDataBind = txtSourceData1.GetBPMBindingString(d2Table);
+        txtChangeData1.XDataBind = txtChangeData1.GetBPMBindingString(d2Table);
 
         txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
-        txtSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
-        lblSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
-        txtChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
-        dtpChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
-        ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
+        txtSourceData1.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
+        lblSourceData1.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
+        txtChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
+        dtpChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
+        ddlChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
     }
     /// <summary>
@@ -257,23 +263,25 @@
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="table-light">
-                                                                <aspxform:XTextBox ID="txtSourceData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                                <aspxform:XLabel ID="lblSourceData" runat="server" Text="123"></aspxform:XLabel>
-                                                                <cc1:AutoComplete ID="atcSourceData" runat="server" CssClass="d-none">
-                                                                 <%--   <Columns>
-                                                                        <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressC" Title="中文地址" Width="700px" />
-                                                                    </Columns>--%>
+                                                                <aspxform:XTextBox ID="txtSourceData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <aspxform:XLabel ID="lblSourceData1" runat="server" Text="123"></aspxform:XLabel>
+                                                                <cc1:AutoComplete ID="atcSourceData1" runat="server" CssClass="d-none" ValueField="DEPTNO" TextField="DEPTNO_DEPTABBV" SearchField="DEPTNO,DEPTABBV">
+                                                                    <Columns>
+                                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" Title="部門代碼" Width="70px" />
+                                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門簡稱" Width="70px" />
+                                                                    </Columns>
                                                                 </cc1:AutoComplete>
                                                             </td>
                                                             <td class="bg-red">
-                                                                <aspxform:XTextBox ID="txtChangeData" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                                <cc1:AutoComplete ID="atcChangeData" runat="server" CssClass="d-none">
-                                                                 <%--   <Columns>
-                                                                        <cc1:AutoCompleteColumn BaseFieldName="CompanyAddressC" Title="中文地址" Width="700px" />
-                                                                    </Columns>--%>
+                                                                <aspxform:XTextBox ID="txtChangeData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <cc1:AutoComplete ID="atcChangeData1" runat="server" CssClass="d-none" ValueField="DEPTNO" TextField="DEPTNO_DEPTABBV" SearchField="DEPTNO,DEPTABBV">
+                                                                    <Columns>
+                                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" Title="部門代碼" Width="70px" />
+                                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門簡稱" Width="70px" />
+                                                                    </Columns>
                                                                 </cc1:AutoComplete>
-                                                                <aspxform:XDateTimePicker ID="dtpChangeData" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                                <aspxform:XDropDownList ID="ddlChangeData" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                                                <aspxform:XDateTimePicker ID="dtpChangeData1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                                <aspxform:XDropDownList ID="ddlChangeData1" runat="server" CssClass="w-25"></aspxform:XDropDownList>
                                                             </td>
                                                             <td class="align-middle">
                                                                 <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">

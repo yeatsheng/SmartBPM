@@ -178,35 +178,29 @@ public class FRM036Service
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
                 sql = string.Format(@"with BPM_BASE as (
-	SELECT e.Cocode, e.FormInstID, e.Folio
-	FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
-	inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
-	WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State = N'Approved' 
-),
-BPM as (
-	select distinct Left(REPLACE(FormInstID, Cocode + '.', ''), CHARINDEX('.', REPLACE(FormInstID, Cocode + '.', ''), 1) - 1) as eFormID
-	from BPM_BASE
-	where CHARINDEX('.', REPLACE(FormInstID, Cocode + '.', ''), 1) > 0
-),
-K2_BASE as (
-	select ROW_NUMBER() over (partition by eFormID order by len(eFormName) asc) as rowNum, *
-	from [TOPCO_EFORM].[dbo].[APP_EFORM]
-	where Status = '1' and Cocode = @Cocode
-),
-K2 as (
-	select distinct DocID as formid
-	from [TOPCO_EFORM].[dbo].[APP_EFORM_HISTORY]
-	where Cocode = @Cocode and SUser = @SUser and eFormAction = N'START' and eFormStatus = N'FILED'
-)
-select distinct eFormID as doc_type, eFormName,eFormID+' '+eFormName as doc_type_desc
-from K2_BASE
-where rowNum = 1 and eFormID in (
-	select * from K2
-	union
-	select * from BPM
-)
-order by eFormID
-");
+	                  SELECT e.Cocode, e.FormInstID, e.Folio
+	                  FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+	                  inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
+	                  WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State = N'Approved' ),
+                      BPM as (
+	                  select distinct Left(REPLACE(FormInstID, Cocode + '.', ''), CHARINDEX('.', REPLACE(FormInstID, Cocode + '.', ''), 1) - 1) as eFormID
+	                  from BPM_BASE
+	                  where CHARINDEX('.', REPLACE(FormInstID, Cocode + '.', ''), 1) > 0),
+                      K2_BASE as (
+	                  select ROW_NUMBER() over (partition by eFormID order by len(eFormName) asc) as rowNum, *
+	                  from [TOPCO_EFORM].[dbo].[APP_EFORM]
+	                  where Status = '1' and Cocode = @Cocode),
+                      K2 as (
+	                  select distinct DocID as formid
+	                  from [TOPCO_EFORM].[dbo].[APP_EFORM_HISTORY]
+	                  where Cocode = @Cocode and SUser = @SUser and eFormAction = N'START' and eFormStatus = N'FILED')
+                      select distinct eFormID as doc_type, eFormName,eFormID+' '+eFormName as doc_type_desc
+                      from K2_BASE
+                      where rowNum = 1 and eFormID in (
+	                  select * from K2
+ 	                  union
+	                  select * from BPM)
+                      order by eFormID");
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
@@ -215,17 +209,45 @@ order by eFormID
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
             {
                 sql = string.Format(@"select distinct a.doc_type || ' ' || b.doc_desc as doc_type_desc,a.doc_type, b.doc_desc
-from APP_EFORM_HISTORY a, dcd802 b
-where a.cocode=b.cocode and a.doc_type=b.doc_type and a.cocode=:Cocode
-order by a.doc_type
-");
+                      from APP_EFORM_HISTORY a, dcd802 b
+                      where a.cocode=b.cocode and a.doc_type=b.doc_type and a.cocode=:Cocode
+                      order by a.doc_type");
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
+        }
+        else if (doctype.Equals("4"))
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+            {
+                sql = string.Format(@"SELECT DISTINCT resdd.resdd001 as DocID, resca.resca003 as DocName
+                      FROM resdd
+                      INNER JOIN resda
+                      ON resdd.resdd001 = resda.resda001 AND resdd.resdd002 = resda.resda002
+                      INNER JOIN resak
+                      ON resda.resda016 = resak.resak001
+                      INNER JOIN resca
+                      ON resdd.resdd001 = resca.resca001
+                      WHERE 1 = 1
+	                  AND (resda.resda020 = 3 AND resda.resda021 = 2) 
+	                  AND replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak.resak015 else resda.resda065 END,1,3),'XX','') = @Cocode
+	                  AND (resak.resak001 = @SUser)");
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
 
         return dt;
     }
-
+    /// <summary>
+    /// 取得原表單資料
+    /// </summary>
+    /// <param name="type"></param>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="formid"></param>
+    /// <param name="start"></param>
+    /// <param name="end"></param>
+    /// <param name="forminstid"></param>
+    /// <returns></returns>
     public DataTable GetFormData(string type, string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid)
     {
         var sql = "";
@@ -244,28 +266,24 @@ order by a.doc_type
             {
                 forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
                 sql = string.Format(@"with BPM as (
-SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio
-FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
-inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
-WHERE t.State = N'Approved' and e.Cocode = @CoCode and e.SUser = @SUser
-		and Left(REPLACE(e.FormInstID, e.Cocode + '.', ''), CASE WHEN (CHARINDEX('.', REPLACE(e.FormInstID, e.Cocode + '.', ''), 1) - 1) < 0 THEN 0 ELSE (CHARINDEX('.', REPLACE(e.FormInstID, e.Cocode + '.', ''), 1) - 1) END) = @FormId
-		and Convert(nvarchar(10), e.ApplyDate, 111) >= @StartDate
-		and Convert(nvarchar(10), e.ApplyDate, 111) <= @EndDate
-		{0}
-),
-K2 as (
-select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio
-from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY
-where eFormAction = N'START' and eFormStatus = N'FILED' 
-		and Cocode = @CoCode and SUser = @SUser and DocID = @FormId
-		and Convert(nvarchar(12), SDateTime, 111) >= @StartDate
-		and Convert(nvarchar(12), SDateTime, 111) <= @EndDate
-		{0}
-)
-select * from BPM
-union
-select * from K2
-", forminstidstr);
+                      SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio
+                      FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+                      inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
+                      WHERE t.State = N'Approved' and e.Cocode = @CoCode and e.SUser = @SUser
+		              and Left(REPLACE(e.FormInstID, e.Cocode + '.', ''), CASE WHEN (CHARINDEX('.', REPLACE(e.FormInstID, e.Cocode + '.', ''), 1) - 1) < 0 THEN 0 ELSE (CHARINDEX('.', REPLACE(e.FormInstID, e.Cocode + '.', ''), 1) - 1) END) = @FormId
+		              and Convert(nvarchar(10), e.ApplyDate, 111) >= @StartDate
+		              and Convert(nvarchar(10), e.ApplyDate, 111) <= @EndDate
+		              {0}),K2 as (
+                      select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio
+                      from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY
+                      where eFormAction = N'START' and eFormStatus = N'FILED' 
+		              and Cocode = @CoCode and SUser = @SUser and DocID = @FormId
+		              and Convert(nvarchar(12), SDateTime, 111) >= @StartDate
+		              and Convert(nvarchar(12), SDateTime, 111) <= @EndDate
+		              {0})
+                      select * from BPM
+                      union
+                      select * from K2", forminstidstr);
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
@@ -273,33 +291,68 @@ select * from K2
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
             {
+                sqlParams.StartDate = start.ToString("yyyyMMdd");
+                sqlParams.EndDate = end.ToString("yyyyMMdd");
                 sqlParams.FormInstID = "%" + forminstid + "%";
                 forminstidstr = !forminstid.Equals("0") ? " and eFormInstID like :FormInstID " : "";
-                sql = string.Format(@"select A.cocode OriCocode, A.cocode, A.eforminstid, A.id, A.eforminstfolio, 
-        A.suser, A.susername, A.sdatetime, A.xuser, A.xusername, A.xdatetime, 
-        A.eformaction, A.procinstid, A.actinstid, A.itemclient, A.eformstatus, 
-        A.priority, A.doc_type, A.nextuser, A.nextusername
-from APP_EFORM_HISTORY A, (select procinstid,max(id) max_id
-                           from APP_EFORM_HISTORY
-                           group by procinstid) B
-where A.procinstid=B.procinstid and A.id=B.max_id
-and A.cocode=:CoCode and doc_type=:FormId and eFormStatus='FILED'
-and 
-( 
-    A.suser = :Suser
-    or  A.suser in (select empno from dcd003 where cocode= A.cocode
-                        and deptno = (select deptno from dcd003 where empno = :Suser and  cocode= A.cocode ) 
-                        and quitdate is not null
-                    ) 
-)
-{0}
-and to_char(SDateTime,'yyyyMMdd') >= :StartDate
-and to_char(SDateTime,'yyyyMMdd') <= :EndDate
-", forminstidstr);
+                sql = string.Format(@"select A.cocode OriCocode, A.cocode, A.eforminstid as FormInstID, A.id, A.eforminstfolio as Folio, 
+                      A.suser, A.susername, to_char(A.sdatetime,'yyyyMMdd') as sdatetime, A.xuser, A.xusername,to_char(A.xdatetime,'yyyyMMdd') as xdatetime, 
+                      A.eformaction, A.procinstid, A.actinstid, A.itemclient, A.eformstatus, 
+                      A.priority, A.doc_type, A.nextuser, A.nextusername
+                      from APP_EFORM_HISTORY A, (select procinstid,max(id) max_id
+                      from APP_EFORM_HISTORY
+                      group by procinstid) B
+                      where A.procinstid=B.procinstid and A.id=B.max_id
+                      and A.cocode=:CoCode and doc_type=:FormId and eFormStatus='FILED'
+                      and ( 
+                      A.suser = :Suser
+                      or  A.suser in (select empno from dcd003 where cocode= A.cocode
+                      and deptno = (select deptno from dcd003 where empno = :Suser and  cocode= A.cocode ) 
+                      and quitdate is not null))
+                      {0}
+                      and to_char(SDateTime,'yyyyMMdd') >= :StartDate
+                      and to_char(SDateTime,'yyyyMMdd') <= :EndDate", forminstidstr);
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
+        }
+        else if (type.Equals("4"))
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+            {
+                forminstidstr = !forminstid.Equals("0") ? " and resdd.resdd002 = @FormInstID " : "";
+                sql = string.Format(@"SELECT A.* 
+                      FROM (
+	                  SELECT DISTINCT replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak.resak015 else resda.resda065 END,1,3),'XX','') as CoCode,
+		              resdd.resdd001 as FormID, resca.resca003 as FormName, resdd.resdd002 as FormInstID,	
+		              resda.resda031 as Folio, 
+		              Convert(DateTime, resda.resda015) as SDateTime, Convert(DateTime, resda.resda015) as XDateTime,  
+		              resak.resak002 as SUserName, resak.resak001 as SUser
+	                  FROM resdd
+	                  INNER JOIN resda ON resdd.resdd001 = resda.resda001 AND resdd.resdd002 = resda.resda002
+	                  INNER JOIN resak ON resda.resda016 = resak.resak001
+	                  INNER JOIN resca ON resdd.resdd001 = resca.resca001
+	                  WHERE 1 = 1
+		              AND (resda.resda020 = 3 AND resda.resda021 = 2) 
+		              AND replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak.resak015 else resda.resda065 END,1,3),'XX','') = @CoCode
+		              AND resak.resak001 = @SUser
+		              AND resdd.resdd001 = @FormId
+		              AND Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) >= @StartDate
+		              AND Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) <= @EndDate
+		              {0}) A",forminstidstr);
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
         return dt;
+    }
+    public DataTable GetCostCentre(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            var sql = string.Format(@"select deptno,deptabbv,deptno||' '||deptabbv deptno_deptabbv,deptnamec,deptnamee
+                      from dcd002 where cocode=:cocode and status='1' order by deptno");
+            var sqlParams = new { cocode = cocode };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
     }
     #endregion
 }
