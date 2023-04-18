@@ -208,7 +208,7 @@ function addD1Row() {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
     })
-    $('#atcERPDocType_txt_Text').attr('disabled', true);
+    $('#atcDocType_txt_Text').attr('disabled', true);
     $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
 
     var table = $('#tableD1').find('tr #tableD2:eq(' + length + ')');
@@ -220,7 +220,7 @@ function delD1Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
     if (length === 1) {
-        $('#atcERPDocType_txt_Text').attr('disabled', false);
+        $('#atcDocType_txt_Text').attr('disabled', false);
     }
     grid.deleteBlocks(index - 1, 1);
 }

@@ -219,7 +219,7 @@ public class FRM036Service
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
             {
-                sql = string.Format(@"SELECT DISTINCT resdd.resdd001 as DocID, resca.resca003 as DocName
+                sql = string.Format(@"SELECT DISTINCT resdd.resdd001 as doc_type, resca.resca003 as doc_type_desc
                       FROM resdd
                       INNER JOIN resda
                       ON resdd.resdd001 = resda.resda001 AND resdd.resdd002 = resda.resda002
@@ -325,7 +325,7 @@ public class FRM036Service
 	                  SELECT DISTINCT replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak.resak015 else resda.resda065 END,1,3),'XX','') as CoCode,
 		              resdd.resdd001 as FormID, resca.resca003 as FormName, resdd.resdd002 as FormInstID,	
 		              resda.resda031 as Folio, 
-		              Convert(DateTime, resda.resda015) as SDateTime, Convert(DateTime, resda.resda015) as XDateTime,  
+		              Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) as SDateTime, Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) as XDateTime,  
 		              resak.resak002 as SUserName, resak.resak001 as SUser
 	                  FROM resdd
 	                  INNER JOIN resda ON resdd.resdd001 = resda.resda001 AND resdd.resdd002 = resda.resda002
@@ -338,7 +338,7 @@ public class FRM036Service
 		              AND resdd.resdd001 = @FormId
 		              AND Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) >= @StartDate
 		              AND Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) <= @EndDate
-		              {0}) A",forminstidstr);
+		              {0}) A", forminstidstr);
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
