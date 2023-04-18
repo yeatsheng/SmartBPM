@@ -3305,7 +3305,17 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
                     if (langData !== undefined && langData[data.NodeName] !== undefined) {
                         data.NodeName = langData[data.NodeName];
                     }                    
-                    var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(data.NodeName + ' - ' + data.OwnerDisplayName, data.StepID);
+                    var optionText = data.NodeName + ' - ' + data.OwnerDisplayName;
+
+                    if (data.IsConsignStep === true) {
+                        var appendText = '加簽';
+                        if (langData !== undefined && langData[appendText] !== undefined) {
+                            appendText = langData[appendText];
+                        }  
+                        optionText = data.NodeName + ' - ' + data.RecipientDisplayName + '(' + appendText+')';
+                    }
+                    
+                    var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(optionText, data.StepID);
                     agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).addOption(newOp);
                 }
             });
