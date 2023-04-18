@@ -131,7 +131,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("eform205_FormName", "內部通知單")%></title>
+    <title><%=PageLangs.Get("eform205_FormName", "新人報到通知單")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css">
@@ -140,7 +140,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230417015"></script>
+    <script src="../../scripts/eForm/eform205.js?20230418001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -167,16 +167,16 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
 
                     <div class="row TBborder Title Title1">
-                        <span>新進人員報到通知單</span>
+                        <span><%=PageLangs.Get("eform205_FormMainTitle", "新進人員報到通知單")%></span>
                     </div>
                     <%--第一部分--%>
                     <div class="row TBborder Title Title2">
-                        <span>一、新進人員基本資料</span>
+                        <span><%=PageLangs.Get("eform205_FormSubTitle_1", "一、新進人員基本資料")%></span>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>報到日期</span>
+                            <span><%=PageLangs.Get("eform205_HireDate", "報到日期")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblHireDate" runat="server"></aspxform:XLabel>
@@ -186,7 +186,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>公司別</span>
+                            <span><%=PageLangs.Get("eform205_CoCode", "公司別")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblNewCoName" runat="server"></aspxform:XLabel>
@@ -195,7 +195,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>中文姓名</span>
+                            <span><%=PageLangs.Get("eform205_EmpNameC", "中文姓名")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEmpNameC" runat="server"></aspxform:XLabel>
@@ -204,7 +204,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>英文姓名</span>
+                            <span><%=PageLangs.Get("eform205_EmpNameE", "英文姓名")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEmpNameE" runat="server"></aspxform:XLabel>
@@ -213,7 +213,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>工號</span>
+                            <span><%=PageLangs.Get("eform205_EmpNo", "工號")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEmpNo" runat="server"></aspxform:XLabel>
@@ -222,7 +222,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>性別</span>
+                            <span><%=PageLangs.Get("eform205_Gender", "性別")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblGenderText" runat="server"></aspxform:XLabel>
@@ -231,7 +231,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>職位</span>
+                            <span><%=PageLangs.Get("eform205_DutyScript", "職位")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblDutyScript" runat="server"></aspxform:XLabel>
@@ -240,7 +240,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>所屬部門</span>
+                            <span><%=PageLangs.Get("eform205_Dept", "所屬部門")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblDeptName" runat="server"></aspxform:XLabel>
@@ -249,7 +249,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>報到地點</span>
+                            <span><%=PageLangs.Get("eform205_Location", "報到地點")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblLocation" runat="server"></aspxform:XLabel>
@@ -258,7 +258,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>直屬主管</span>
+                            <span><%=PageLangs.Get("eform205_Leader", "直屬主管")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblLeader" runat="server"></aspxform:XLabel>
@@ -268,7 +268,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>生活輔導員</span>
+                            <span><%=PageLangs.Get("eform205_Assist", "生活輔導員")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblAssist" runat="server"></aspxform:XLabel>
@@ -278,7 +278,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>電腦類型</span>
+                            <span><%=PageLangs.Get("eform205_ComputerType", "電腦類型")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblComputerText" runat="server"></aspxform:XLabel>
@@ -287,7 +287,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>手機</span>
+                            <span><%=PageLangs.Get("eform205_Mobile", "手機")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblMobilePhone" runat="server"></aspxform:XLabel>
@@ -296,7 +296,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span>Mail需求</span>
+                            <span><%=PageLangs.Get("eform205_MailRequire", "Mail需求")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblMailRequireText" runat="server"></aspxform:XLabel>
@@ -304,14 +304,14 @@
                     </div>
                     <%--報到前置作業--%>
                     <div class="row TBborder Title Title2">
-                        <span>二、報到前置作業</span>
+                        <span><%=PageLangs.Get("eform205_FormSubTitle_2", "二、報到前置作業")%></span>
                     </div>
                     <asp:Repeater ID="rptPrework" runat="server" OnItemDataBound="rptPrework_ItemDataBound">
                         <HeaderTemplate>
                             <div class="row TBborder">
-                                <div class="col Title" style="background-color: #f0ffff;">作業明細</div>
-                                <div class="col Title" style="background-color: #f0ffff;">承辦同仁</div>
-                                <div class="col Title" style="background-color: #f0ffff;">前置作業檢核</div>
+                                <div class="col Title" style="background-color: #f0ffff;"><%=PageLangs.Get("eform205_JobName", "作業明細")%></div>
+                                <div class="col Title" style="background-color: #f0ffff;"><%=PageLangs.Get("eform205_Undertaker", "承辦同仁")%></div>
+                                <div class="col Title" style="background-color: #f0ffff;"><%=PageLangs.Get("eform205_Checklist", "前置作業檢核")%></div>
                             </div>
                         </HeaderTemplate>
                         <ItemTemplate>
@@ -327,15 +327,15 @@
                     <br />
                     <%--名片印製資料--%>
                     <div class="row TBborder Title Title2">
-                        <span>名片印製資料</span>
+                        <span><%=PageLangs.Get("eform205_CardInfo", "名片印製資料")%></span>
                     </div>
                     <div class="row TBborder">
-                        <div class="col Title" style="background-color: #f0ffff;">名片版本</div>
-                        <div class="col Title" style="background-color: #f0ffff;">中英文姓名</div>
-                        <div class="col Title" style="background-color: #f0ffff;">中英文部門名</div>
-                        <div class="col Title" style="background-color: #f0ffff;">中英文職稱</div>
-                        <div class="col Title" style="background-color: #f0ffff;">分機</div>
-                        <div class="col Title" style="background-color: #f0ffff;">行動電話</div>
+                        <div class="col Title" style="background-color: #f0ffff;"><%=PageLangs.Get("eform205_CardVersion", "名片版本")%></div>
+                        <div class="col Title" style="background-color: #f0ffff;"><%=PageLangs.Get("eform205_CardEmpName", "中英文姓名")%></div>
+                        <div class="col Title" style="background-color: #f0ffff;"><%=PageLangs.Get("eform205_CardDeptName", "中英文部門名")%></div>
+                        <div class="col Title" style="background-color: #f0ffff;"><%=PageLangs.Get("eform205_CardDutyScript", "中英文職稱")%></div>
+                        <div class="col Title" style="background-color: #f0ffff;"><%=PageLangs.Get("eform205_CardExtNumber", "分機")%></div>
+                        <div class="col Title" style="background-color: #f0ffff;"><%=PageLangs.Get("eform205_CardMobile", "行動電話")%></div>
                     </div>
                     <div class="row TBborder">
                         <div class="col Title">

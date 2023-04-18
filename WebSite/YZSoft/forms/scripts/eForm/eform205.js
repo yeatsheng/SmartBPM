@@ -38,7 +38,7 @@ function fillMasterFormData() {
     TOPCO.setFormValue(formId, 'NewCocode', $('#ddlCocode :selected').val());
     TOPCO.setFormValue(formId, 'NewCoName', $('#ddlCocode :selected').text());
     TOPCO.setFormValue(formId, 'Gender', gender);
-    TOPCO.setFormValue(formId, 'GenderText', gender == 'M' ? '男' : '女');
+    TOPCO.setFormValue(formId, 'GenderText', gender == 'M' ? valueText["MaleText"] : valueText["FemaleText"]);
 
     if ($('#cbOtherDept').is(':checked')) {
         TOPCO.setFormValue(formId, 'DeptNo', '');
@@ -62,7 +62,7 @@ function fillMasterFormData() {
     TOPCO.setFormValue(formId, 'Computer', $('#ddlComputer :selected').val());
     TOPCO.setFormValue(formId, 'ComputerText', $('#ddlComputer :selected').text());
     TOPCO.setFormValue(formId, 'MailRequire', mailReq);
-    TOPCO.setFormValue(formId, 'MailRequireText', mailReq == '1' ? '需要' : '不需要');
+    TOPCO.setFormValue(formId, 'MailRequireText', mailReq == '1' ? valueText["NeedText"] : valueText["NotNeedText"]);
     TOPCO.setFormValue(formId, 'HireDate', $('#cpHireDate').val().replaceAll("-", "/"));
 }
 function fillD1Table(data) {
@@ -126,18 +126,18 @@ function fillCosignUsers() {
 function validation(data) {
     var msg = '';
 
-    if (data.FormData.FRM205.NewCocode == undefined || data.FormData.FRM205.NewCocode.length == 0) msg += '公司別為必填欄位! \r\n';
-    if (data.FormData.FRM205.EmpNameC == undefined || data.FormData.FRM205.EmpNameC.length == 0) msg += '中文姓名為必填欄位! \r\n';
-    if (data.FormData.FRM205.EmpNameE == undefined || data.FormData.FRM205.EmpNameE.length == 0) msg += '英文姓名為必填欄位! \r\n';
-    if (data.FormData.FRM205.EmpNo == undefined || data.FormData.FRM205.EmpNo.length == 0) msg += '工號為必填欄位! \r\n';
-    if (data.FormData.FRM205.Gender == undefined || data.FormData.FRM205.Gender.length == 0) msg += '性別為必填欄位! \r\n';
-    if (data.FormData.FRM205.DutyScript == undefined || data.FormData.FRM205.DutyScript.length == 0) msg += '職位為必填欄位! \r\n';
-    if (data.FormData.FRM205.DeptName == undefined || data.FormData.FRM205.DeptName.length == 0) msg += '所屬部門為必填欄位! \r\n';
-    if (data.FormData.FRM205.Location == undefined || data.FormData.FRM205.Location.length == 0) msg += '報到地點為必填欄位! \r\n';
-    if (data.FormData.FRM205.LeaderName == undefined || data.FormData.FRM205.LeaderName.length == 0) msg += '直屬主管為必填欄位! \r\n';
-    if (data.FormData.FRM205.AssistName == undefined || data.FormData.FRM205.AssistName.length == 0) msg += '輔導員為必填欄位! \r\n';
-    if (data.FormData.FRM205.MobilePhone == undefined || data.FormData.FRM205.MobilePhone.length == 0) msg += '手機為必填欄位! \r\n';
-    if (data.FormData.FRM205.MailRequire == undefined || data.FormData.FRM205.MailRequire.length == 0) msg += '是否需要Mail為必填欄位! \r\n';
+    if (data.FormData.FRM205.NewCocode == undefined || data.FormData.FRM205.NewCocode.length == 0) msg += validateMsg["txtCocodeValue"] + '\r\n';
+    if (data.FormData.FRM205.EmpNameC == undefined || data.FormData.FRM205.EmpNameC.length == 0) msg += validateMsg["txtEmpNameCValue"] + '\r\n';
+    if (data.FormData.FRM205.EmpNameE == undefined || data.FormData.FRM205.EmpNameE.length == 0) msg += validateMsg["txtEmpNameEValue"] + '\r\n';
+    if (data.FormData.FRM205.EmpNo == undefined || data.FormData.FRM205.EmpNo.length == 0) msg += validateMsg["txtEmpNoValue"] + '\r\n';
+    if (data.FormData.FRM205.Gender == undefined || data.FormData.FRM205.Gender.length == 0) msg += validateMsg["txtGenderValue"] + '\r\n';
+    if (data.FormData.FRM205.DutyScript == undefined || data.FormData.FRM205.DutyScript.length == 0) msg += validateMsg["txtDutyScriptValue"] + '\r\n';
+    if (data.FormData.FRM205.DeptName == undefined || data.FormData.FRM205.DeptName.length == 0) msg += validateMsg["txtDeptValue"] + '\r\n';
+    if (data.FormData.FRM205.Location == undefined || data.FormData.FRM205.Location.length == 0) msg += validateMsg["txtLocationValue"] + '\r\n';
+    if (data.FormData.FRM205.LeaderName == undefined || data.FormData.FRM205.LeaderName.length == 0) msg += validateMsg["txtLeaderValue"] + '\r\n';
+    if (data.FormData.FRM205.AssistName == undefined || data.FormData.FRM205.AssistName.length == 0) msg += validateMsg["txtAssistValue"] + '\r\n';
+    if (data.FormData.FRM205.MobilePhone == undefined || data.FormData.FRM205.MobilePhone.length == 0) msg += validateMsg["txtMobileValue"] + '\r\n';
+    if (data.FormData.FRM205.MailRequire == undefined || data.FormData.FRM205.MailRequire.length == 0) msg += validateMsg["txtMailRequireValue"] + '\r\n';
 
 
     let jobs = document.getElementsByName("jobtype");
@@ -145,12 +145,12 @@ function validation(data) {
         let job = jobs[i].querySelector('div:first-child').title;
         let result = jobs[i].querySelector('div:nth-child(3) input:checked').value
         if (job == 'CardType' && result == '1') {
-            if (data.FormData.FRM205.CardVersion == undefined || data.FormData.FRM205.CardVersion.length == 0) msg += '名片印製版本為必填欄位! \r\n';
-            if (data.FormData.FRM205.CardEmpName == undefined || data.FormData.FRM205.CardEmpName.length == 0) msg += '名片印製中文姓名為必填欄位! \r\n';
-            if (data.FormData.FRM205.CardDeptName == undefined || data.FormData.FRM205.CardDeptName.length == 0) msg += '名片印製部門中英文名為必填欄位! \r\n';
-            if (data.FormData.FRM205.CardDutyScript == undefined || data.FormData.FRM205.CardDutyScript.length == 0) msg += '名片印製中英文職稱為必填欄位! \r\n';
-            if (data.FormData.FRM205.CardExtNumber == undefined || data.FormData.FRM205.CardExtNumber.length == 0) msg += '名片印製分機為必填欄位! \r\n';
-            if (data.FormData.FRM205.CardMobile == undefined || data.FormData.FRM205.CardMobile.length == 0) msg += '名片印製行動電話為必填欄位! \r\n';
+            if (data.FormData.FRM205.CardVersion == undefined || data.FormData.FRM205.CardVersion.length == 0) msg += validateMsg["txtCardVersionValue"] + '\r\n';
+            if (data.FormData.FRM205.CardEmpName == undefined || data.FormData.FRM205.CardEmpName.length == 0) msg += validateMsg["txtCardEmpNameValue"] + '\r\n';
+            if (data.FormData.FRM205.CardDeptName == undefined || data.FormData.FRM205.CardDeptName.length == 0) msg += validateMsg["txtCardDeptValue"] + '\r\n';
+            if (data.FormData.FRM205.CardDutyScript == undefined || data.FormData.FRM205.CardDutyScript.length == 0) msg += validateMsg["txtCardDutyScriptValue"] + '\r\n';
+            if (data.FormData.FRM205.CardExtNumber == undefined || data.FormData.FRM205.CardExtNumber.length == 0) msg += validateMsg["txtCardExtNumberValue"] + '\r\n';
+            if (data.FormData.FRM205.CardMobile == undefined || data.FormData.FRM205.CardMobile.length == 0) msg += validateMsg["txtMobileValue"] + '\r\n';
         }
     }
 
