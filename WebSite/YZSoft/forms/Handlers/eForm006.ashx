@@ -31,16 +31,13 @@ public class eForm006 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form006Data>();
         var result = new FRM006DestinationUser();
+        var bpStation = GetBPstation();
+        result.BpStation = bpStation;
 
         switch (GetBPstation())
         {
             case "A":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                break;
             case "B":
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                break;
             case "Finish":
                 break;
             default:
