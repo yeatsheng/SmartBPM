@@ -25,7 +25,12 @@ public class FRM205
     public string MailRequire { get; set; }
     public string MailRequireText { get; set; }
     public string DestinationUserB { get; set; }
-    public string XUser { get; set; }
+    public string CardVersion { get; set; }
+    public string CardEmpName { get; set; }
+    public string CardDeptName { get; set; }
+    public string CardDutyScript { get; set; }
+    public string CardExtNumber { get; set; }
+    public string CardMobile { get; set; }
 }
 public class CosignUser
 {

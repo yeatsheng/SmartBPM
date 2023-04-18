@@ -63,7 +63,7 @@ public class FRM205Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = "select distinct Job, JobName, JobSort, Undertaker, UndertakerName, Item, ItemName, ItemSort from FRM205_R1 where Cocode = @cocode and Job = @job and Status = 'Y' order by ItemSort";
+            var sql = "select distinct Job, JobName, JobSort, Undertaker, UndertakerName, Item, ItemName, ItemSort, DefaultChecked from FRM205_R1 where Cocode = @cocode and Job = @job and Status = 'Y' order by ItemSort";
             var sqlParas = new
             {
                 cocode = cocode,

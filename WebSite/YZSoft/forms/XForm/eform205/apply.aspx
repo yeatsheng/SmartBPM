@@ -51,6 +51,13 @@
             atcAssistList.XDataBindValue = atcAssistList.GetBPMBindingString(masterTable, colName: "Assist");
             atcAssistList.XDataBindText = atcAssistList.GetBPMBindingString(masterTable, colName: "AssistName");
 
+            txtCardVersion.XDataBind = txtCardVersion.GetBPMBindingString(masterTable);
+            txtCardEmpName.XDataBind = txtCardEmpName.GetBPMBindingString(masterTable);
+            txtCardDeptName.XDataBind = txtCardDeptName.GetBPMBindingString(masterTable);
+            txtCardDutyScript.XDataBind = txtCardDutyScript.GetBPMBindingString(masterTable);
+            txtCardExtNumber.XDataBind = txtCardExtNumber.GetBPMBindingString(masterTable);
+            txtCardMobile.XDataBind = txtCardMobile.GetBPMBindingString(masterTable);
+
             tableD1.SetGridAttr(d1Table);
             txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
             txtUndertaker.XDataBind = txtUndertaker.GetBPMBindingString(d1Table);
@@ -96,13 +103,12 @@
             {
                 rbtPreworkItem.DataSource = dt;
                 rbtPreworkItem.DataBind();
-                if (Job == "CardType")
+                for (int i = 0; i < dt.Rows.Count; i++)
                 {
-                    rbtPreworkItem.SelectedValue = "1";
-                }
-                else
-                {
-                    rbtPreworkItem.SelectedValue = "2";
+                    if (dt.Rows[i]["DefaultChecked"].ToString() == "Y")
+                    {
+                        rbtPreworkItem.SelectedValue = dt.Rows[i]["Item"].ToString();
+                    }
                 }
             }
         }
@@ -120,7 +126,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230417014"></script>
+    <script src="../../scripts/eForm/eform205.js?20230417015"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -373,6 +379,39 @@
                             </div>
                         </ItemTemplate>
                     </asp:Repeater>
+                    <br />
+                    <%--名片印製資料--%>
+                    <div class="row TBborder Title Title2">
+                        <span>名片印製資料</span>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col Title" style="background-color: #f0ffff;">名片版本</div>
+                        <div class="col Title" style="background-color: #f0ffff;">中英文姓名</div>
+                        <div class="col Title" style="background-color: #f0ffff;">中英文部門名</div>
+                        <div class="col Title" style="background-color: #f0ffff;">中英文職稱</div>
+                        <div class="col Title" style="background-color: #f0ffff;">分機</div>
+                        <div class="col Title" style="background-color: #f0ffff;">行動電話</div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col Title">
+                            <aspxform:XTextBox ID="txtCardVersion" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XTextBox ID="txtCardEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XTextBox ID="txtCardDeptName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XTextBox ID="txtCardDutyScript" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XTextBox ID="txtCardExtNumber" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XTextBox ID="txtCardMobile" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
@@ -382,7 +421,7 @@
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                         <uc3:uceFormApply ID="uceFormApply" runat="server" />
                     </div>
-                    <div style="display: block;">
+                    <div style="display: none;">
                         <input id="listCount" runat="server" />
                         <table id="tableD1" runat="server" class="w-100">
                             <tbody>
@@ -423,14 +462,13 @@
                             </tbody>
                         </table>
                     </div>
-
                 </div>
-            </section>
+        </section>
             <footer>
             </footer>
-            <div>
-                <input type="hidden" id="hidBpStation" runat="server">
-            </div>
+        <div>
+            <input type="hidden" id="hidBpStation" runat="server">
+        </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>

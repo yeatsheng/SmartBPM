@@ -37,6 +37,12 @@
         lblComputerText.XDataBind = lblComputerText.GetBPMBindingString(masterTable);
         lblMobilePhone.XDataBind = lblMobilePhone.GetBPMBindingString(masterTable);
         lblMailRequireText.XDataBind = lblMailRequireText.GetBPMBindingString(masterTable);
+        lblCardVersion.XDataBind = lblCardVersion.GetBPMBindingString(masterTable);
+        lblCardEmpName.XDataBind = lblCardEmpName.GetBPMBindingString(masterTable);
+        lblCardDeptName.XDataBind = lblCardDeptName.GetBPMBindingString(masterTable);
+        lblCardDutyScript.XDataBind = lblCardDutyScript.GetBPMBindingString(masterTable);
+        lblCardExtNumber.XDataBind = lblCardExtNumber.GetBPMBindingString(masterTable);
+        lblCardMobile.XDataBind = lblCardMobile.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
@@ -91,7 +97,7 @@
                 rbtPreworkItem.DataSource = dt;
                 rbtPreworkItem.DataBind();
                 rbtPreworkItem.Enabled = false;
-                
+
                 if (Undertaker == LoginUser.UserID || formData.APP_EFORM_COMMON.ApplyEmpNo == LoginUser.UserID)
                 {
                     rbtPreworkItem.Enabled = true;
@@ -134,7 +140,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230417014"></script>
+    <script src="../../scripts/eForm/eform205.js?20230417015"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -318,6 +324,39 @@
                             </div>
                         </ItemTemplate>
                     </asp:Repeater>
+                    <br />
+                    <%--名片印製資料--%>
+                    <div class="row TBborder Title Title2">
+                        <span>名片印製資料</span>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col Title" style="background-color: #f0ffff;">名片版本</div>
+                        <div class="col Title" style="background-color: #f0ffff;">中英文姓名</div>
+                        <div class="col Title" style="background-color: #f0ffff;">中英文部門名</div>
+                        <div class="col Title" style="background-color: #f0ffff;">中英文職稱</div>
+                        <div class="col Title" style="background-color: #f0ffff;">分機</div>
+                        <div class="col Title" style="background-color: #f0ffff;">行動電話</div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col Title">
+                            <aspxform:XLabel ID="lblCardVersion" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XLabel ID="lblCardEmpName" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XLabel ID="lblCardDeptName" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XLabel ID="lblCardDutyScript" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XLabel ID="lblCardExtNumber" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col Title">
+                            <aspxform:XLabel ID="lblCardMobile" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
