@@ -218,11 +218,11 @@
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="gender" id="rbtMale" value="M">
-                                    <label class="form-check-label" for="rbtMale"><%=PageLangs.Get("Eform205_Gender_Male", "男")%></label>
+                                    <label class="form-check-label" for="rbtMale"><%=PageLangs.Get("eform205_Gender_Male", "男")%></label>
                                 </div>
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="gender" id="rbtFemale" value="F">
-                                    <label class="form-check-label" for="rbtFemale"><%=PageLangs.Get("Eform205_Gender_Female", "女")%></label>
+                                    <label class="form-check-label" for="rbtFemale"><%=PageLangs.Get("eform205_Gender_Female", "女")%></label>
                                 </div>
                             </div>
                         </div>
@@ -247,7 +247,7 @@
                         <div class="col-2 Title bg-gray">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="checkbox" name="otherDept" id="cbOtherDept" value="Other">
-                                <label class="form-check-label" for="cbOtherDept"><%=PageLangs.Get("Eform205_Other", "其他")%></label>
+                                <label class="form-check-label" for="cbOtherDept"><%=PageLangs.Get("eform205_Other", "其他")%></label>
                             </div>
                         </div>
                         <div class="col-4 ContentB">
@@ -285,7 +285,7 @@
                         <div class="col-2 Title bg-gray">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="checkbox" name="otherLeader" id="cbOtherLeader" value="Other">
-                                <label class="form-check-label" for="cbOtherLeader"><%=PageLangs.Get("Eform205_Other", "其他")%></label>
+                                <label class="form-check-label" for="cbOtherLeader"><%=PageLangs.Get("eform205_Other", "其他")%></label>
                             </div>
                         </div>
                         <div class="col-4 ContentB">
@@ -314,7 +314,7 @@
                         <div class="col-2 Title bg-gray">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="checkbox" name="otherAssist" id="cbOtherAssist" value="Other">
-                                <label class="form-check-label" for="cbOtherAssist"><%=PageLangs.Get("Eform205_Other", "其他")%></label>
+                                <label class="form-check-label" for="cbOtherAssist"><%=PageLangs.Get("eform205_Other", "其他")%></label>
                             </div>
                         </div>
                         <div class="col-4 ContentB">
@@ -348,11 +348,11 @@
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="needMail" id="rbYes" value="Y">
-                                    <label class="form-check-label" for="rbYes"><%=PageLangs.Get("Eform205_MoreAccounts_YES", "需要")%></label>
+                                    <label class="form-check-label" for="rbYes"><%=PageLangs.Get("eform205_MoreAccounts_YES", "需要")%></label>
                                 </div>
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="needMail" id="rbNo" value="N">
-                                    <label class="form-check-label" for="rbNo"><%=PageLangs.Get("Eform205_MoreAccounts_NO", "不需要")%></label>
+                                    <label class="form-check-label" for="rbNo"><%=PageLangs.Get("eform205_MoreAccounts_NO", "不需要")%></label>
                                 </div>
                             </div>
                         </div>
@@ -565,10 +565,10 @@
             txtMobileValue: '<%= PageLangs.Get("eform205_validate_txtMobile","名片印製行動電話為必填欄位!")%>',
         };
         valueText = {
-            MaleText: '<%= PageLangs.Get("Eform205_Gender_Male", "男")%>',
-            FemaleText: '<%= PageLangs.Get("Eform205_Gender_Female", "女")%>',
-            NeedText: '<%= PageLangs.Get("Eform205_MoreAccounts_YES", "需要")%>',
-            NotNeedText: '<%= PageLangs.Get("Eform205_MoreAccounts_NO", "不需要")%>',
+            MaleText: '<%= PageLangs.Get("eform205_Gender_Male", "男")%>',
+            FemaleText: '<%= PageLangs.Get("eform205_Gender_Female", "女")%>',
+            NeedText: '<%= PageLangs.Get("eform205_MoreAccounts_YES", "需要")%>',
+            NotNeedText: '<%= PageLangs.Get("eform205_MoreAccounts_NO", "不需要")%>',
         };
     </script>
 </body>
