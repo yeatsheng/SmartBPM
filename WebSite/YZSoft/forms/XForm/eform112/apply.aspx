@@ -208,22 +208,22 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm112_sender", "寄信人")%>：                           
                         </div>
-                       <div class="col-2 ContentA AlignL">
-                           <aspxform:XTextBox ID="txtFromName" runat="server" class="form-controlC" aria-describedby="button-addon2" aria-label="Recipient's username" BorderColor="#DCDCDC" BorderWidth="1" type="text" ></aspxform:XTextBox>                                                       
+                       <div class="col-3 ContentA AlignL" >
+                           <aspxform:XTextBox ID="txtFromName" runat="server"  class="form-controlC" Width="100%" aria-describedby="button-addon2" aria-label="Recipient's username" BorderColor="#DCDCDC" BorderWidth="1" type="text" ></aspxform:XTextBox>                                                       
                            </div>
-                        <div class="col-2 ContentA AlignL">
-                                    <cc1:AutoComplete ID="atcFromID" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" 
-                                    OnClientSelectedValueChanged="atcSelectEmpOnChange">
+                        <div class="col-1 ContentA AlignL" >
+                                    <cc1:AutoComplete ID="atcFromID" TextField="" ValueField="empno" runat="server" SearchField="empno,empnamec" 
+                                    OnClientSelectedValueChanged="atcSelectEmpOnChange" style="width: 50px; color: white;">
                                 </cc1:AutoComplete>
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <%=PageLangs.Get("EForm112_FromLocation", "寄信人所在地")%>                          
                         </div>
-                        <div class="col-2 ContentA AlignL">
-                           <aspxform:XTextBox ID="txtFromLocation" runat="server" class="form-controlC" aria-describedby="button-addon2" aria-label="Recipient's username" BorderColor="#DCDCDC" BorderWidth="1" type="text" ></aspxform:XTextBox>                                                       
+                        <div class="col-3 ContentA AlignL">
+                           <aspxform:XTextBox ID="txtFromLocation" runat="server" class="form-controlC" Width="100%" aria-describedby="button-addon2" aria-label="Recipient's username" BorderColor="#DCDCDC" BorderWidth="1" type="text" ></aspxform:XTextBox>                                                       
                             </div>
-                        <div class="col-2 ContentA AlignL">
-                            <aspxform:XDropDownList ID="ddlFromLocation" runat="server" DataTextField="LOC_DESC" DataValueField="LOC_DESC" SearchField="LOC_DESC, LOCATION" onchange="ddlSelectFromLocation(this)"></aspxform:XDropDownList>
+                        <div class="col-1 ContentA AlignL" style="width: 50px;">
+                            <aspxform:XDropDownList ID="ddlFromLocation" runat="server" DataTextField="LOC_DESC" DataValueField="LOC_DESC" SearchField="LOC_DESC, LOCATION" onchange="ddlSelectFromLocation(this)" ></aspxform:XDropDownList>
                         </div>
                     </div>
             
