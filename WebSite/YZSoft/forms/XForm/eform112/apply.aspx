@@ -222,8 +222,8 @@
                         <div class="col-3 ContentA AlignL">
                            <aspxform:XTextBox ID="txtFromLocation" runat="server" class="form-controlC" Width="100%" aria-describedby="button-addon2" aria-label="Recipient's username" BorderColor="#DCDCDC" BorderWidth="1" type="text" ></aspxform:XTextBox>                                                       
                             </div>
-                        <div class="col-1 ContentA AlignL" style="width: 50px;">
-                            <aspxform:XDropDownList ID="ddlFromLocation" runat="server" DataTextField="" DataValueField="LOC_DESC" SearchField="LOC_DESC, LOCATION" onchange="ddlSelectFromLocation(this)" ></aspxform:XDropDownList>
+                        <div class="col-1 ContentA AlignL" >
+                            <aspxform:XDropDownList ID="ddlFromLocation" runat="server" Width="100%" DataTextField="" DataValueField="LOC_DESC" SearchField="LOC_DESC, LOCATION" onchange="ddlSelectFromLocation(this)" ></aspxform:XDropDownList>
                         </div>
                     </div>
             
