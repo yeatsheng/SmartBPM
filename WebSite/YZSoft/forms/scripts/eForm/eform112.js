@@ -1,5 +1,4 @@
 ﻿//var formId = "FRM112";
-
 $(document).ready(function () {//006
 
     TOPCO.FnBeforeDraft = function (data) {
@@ -10,8 +9,19 @@ $(document).ready(function () {//006
         return applyDoTransaction(data);
     }
 });
-TOPCO.FnsReady.push(function () {//006
+TOPCO.FnsReady.push(function () {//所有資料載完才跑
     //表單載入後事件
+    //$("#ddlFromLocation").change(function () {
+    //    // 获取所选值
+    //    var selectedValue = $(this).val();
+
+    //    // 在控制台输出所选值
+    //    console.log(selectedValue);
+
+    //    // 将所选值赋值给另一个元素
+    //    $('#txtFromLocation input').val(selectedValue);
+    //});
+
     TOPCO.lockRejectForm();
 });
 
@@ -80,7 +90,11 @@ function validation(data) { //必填欄位控卡
     }
 
 
-    if (frm112['FromID'] == '') { //寄信人
+    //if (frm112['FromID'] == '') { //寄信人
+    //    msg += (validateMsg['atcFromValue'] + '\n');
+    //    result = false;
+    //}
+    if (frm112['FromName'] == '') { //寄信人
         msg += (validateMsg['atcFromValue'] + '\n');
         result = false;
     }
@@ -173,15 +187,14 @@ function loadTempData() {
 
 //透過HANDLER去呼叫那個mathod，mathod把資料傳回去給JS，JS把他設定給setformValue把他存到資料表裡面
 function setValue() {//寫入db
-    //if ($('#ddlFromLocation').val() == '') {
-    //    TOPCO.setFormValue('FRM112', 'FromLocation', $('#txtFromLocation input').val());
-    //}
 
-
+    debugger;
     TOPCO.setFormValue('FRM112', 'MailSource', $("input:radio[name='rblMailSource']:checked").val());
     TOPCO.setFormValue('FRM112', 'MailType', $("input:radio[name='rblMailType']:checked").val());
     //TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation select').val().trim());//寄信人所在地
     TOPCO.setFormValue('FRM112', 'FromLocation', $('#txtFromLocation input').val());
+    //新增 $(obj).find('select').val();
+    TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation select').val());
 
     TOPCO.setFormValue('FRM112', 'ToLocation', $('#ddlToLocation select').val().trim());//收信人所在地
     TOPCO.setFormValue('FRM112', 'AcceptDate', $('#dtpAcceptDate input').val());
@@ -322,35 +335,6 @@ function MailTypeOpen(val) {
         $('#rblMailType_4 input').attr('disabled', false);       
     }
 }
-function txtFromchangeapply(val, stre, el) {
-    debugger;
-    alert("js內");
-
-    alert(val);
-    //$('#txtFrom input').val(validateMsg['txtFormName2Value']);
-    $('#txtFrom input').val = val;
-    //atcFrom$txt_Text
-
-
-    //var selFrom = $("#atcFrom$txt_Text input").val();
-    //alert(selFrom);
-
-
-    //var $NtxtFrom = $('#atcFrom input').val();
-    //$(el).parent().append($NtxtFrom);
-
-
-    //var showatcFrom = $("#atcFrom").find("option:selected").attr("atcFrom$txt_Text");
-    //alert(showatcFrom);
-}
-
-function FromLocationValueChange(val, b, target) {
-    debugger;
-    //alert(val);
-    //$("#txtFromLocation").val(val);
-
-    $('#txtFromLocation input').val(val);
-}
 
 function atcSelectEmpOnChange(obj, cols, val) {
     debugger;
@@ -360,7 +344,14 @@ function atcSelectEmpOnChange(obj, cols, val) {
    //alert(EMPNAMEC);
 
     //$('#txtFrom_txt_Text').val(data.EMPNAMEC);
-    $("#txtFrom").val(EMPNAMEC);
+    $("#txtFromName input").val(EMPNAMEC);
 
 }
+function ddlSelectFromLocation(obj) {
+    debugger;
+    var selectValue = $(obj).find('select').val();
 
+    //$('#txtFromLocation').val(selectValue);
+    $('#txtFromLocation input').val(selectValue);
+
+}
