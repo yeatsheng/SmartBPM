@@ -119,7 +119,7 @@ function GetDatetimeNow() {
 
 }
 function fillCosignUsers() {
-    let result = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDefaultCosignUsers&cocode=' + YZSoft.LoginUser.CoCode);
+    let result = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDefaultCosignUsers');
     TOPCO.appendCosignUsers(result.cosignusers);
 }
 
@@ -171,7 +171,7 @@ function getDeptListByCocode() {
     let cocode = $('#ddlCocode :selected').val();
 
     let optionsHTML = '';
-    let options = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDeptList&&cocode=' + cocode);
+    let options = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDeptList&&newcocode=' + cocode);
     for (var i = 0; i < options.length; i++) {
         optionsHTML += '<option value="' + options[i].DEPTNO + '">' + options[i].DEPTABBV + '</option>';
     }
@@ -182,8 +182,8 @@ function getLeaderAndAssistByCocode(obj, cols, val) {
     let cocode = $('#ddlCocode :selected').val();
 
     var leaderCacheName = atcLeaderList_txt_Text_parameter.extraParams.cacheName;
-    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&cocode=' + cocode);
+    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&newcocode=' + cocode);
 
     var assistCacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
-    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&cocode=' + cocode);
+    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
 }

@@ -50,7 +50,7 @@ public class eForm205 : YZServiceHandler
     public object GetDefaultCosignUsers(HttpContext context)
     {
         var yz = new YZRequest(context);
-        var cocode = yz.GetString("CoCode");
+        var cocode = yz.GetString("cocode", "A");
         return new RespData
         {
             success = true,
@@ -60,7 +60,7 @@ public class eForm205 : YZServiceHandler
     public System.Data.DataTable GetDeptList(HttpContext context)
     {
         var yz = new YZRequest(context);
-        var cocode = yz.GetString("CoCode");
+        var cocode = yz.GetString("newcocode");
         return _frmSrv.GetDeptList(cocode);
     }
     class RespData
@@ -73,7 +73,7 @@ public class eForm205 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var cacheName = yzReq.GetString("cacheName", "");
-        var cocode = yzReq.GetString("cocode", "A");
+        var cocode = yzReq.GetString("newcocode");
 
         //TODO 依照傳遞過來的參數抓出對應的資料
         var dt = _frmSrv.GetEmpnoList(cocode);
