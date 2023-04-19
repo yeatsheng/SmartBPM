@@ -159,7 +159,7 @@ public class BPMService
     {
         var ou = GetOU(cocode, empno);
 
-        if (ou == null) return string.Empty;
+        if (ou == null || string.IsNullOrEmpty(ou.Code)) return string.Empty;
 
         return ou.Code.Split('-').LastOrDefault();
     }
