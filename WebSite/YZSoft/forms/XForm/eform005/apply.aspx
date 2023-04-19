@@ -24,15 +24,19 @@
         lblContextTitle.Text = PageLangs.Get("eform005_Context", "說明");
         lblIsReportToChairmanTitle.Text = PageLangs.Get("eform005_IsReportToChairman", "上呈集團董事長");
 
-        uctApproveType.CoCode = LoginUser.CoCode;
-        uctApproveType.DeptNo = LoginUser.UserDeptNo;
-        uctApproveType.EmpNo = LoginUser.UserID;
         if (!uctApproveType.HasApproveType())
         {
             divApproveType.Visible = false;
             hidIsShowApproveType.Value = "false";
         }
-        uctApproveType.BindTable = masterTable;
+        else
+        {
+            uctApproveType.CoCode = LoginUser.CoCode;
+            uctApproveType.DeptNo = LoginUser.UserDeptNo;
+            uctApproveType.EmpNo = LoginUser.UserID;
+            uctApproveType.BindTable = masterTable;
+        }
+
         ddlApplyType.XDataBind = ddlApplyType.GetBPMBindingString(masterTable);
         hidApplyTypeName.XDataBind = hidApplyTypeName.GetBPMBindingString(masterTable);
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);

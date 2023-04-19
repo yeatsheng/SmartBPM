@@ -7,4 +7,5 @@ public class FRM005DestinationUser
     public string DestinationUserP { get; set; }
     public string DestinationUserA { get; set; }
     public string DestinationUserF { get; set; }
+    public string MailReceiver { get; set; }
 }

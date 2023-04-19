@@ -216,6 +216,16 @@ public class FRM005Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    public string GetMailReceiver(Form005Data formData)
+    {
+        var hradmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin");
+        var erpmis = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "ERP_MIS");
+        var webmis = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Web_MIS");
+        var MailList = new List<string>() { hradmin, erpmis, webmis };
+        MailList= MailList.Distinct().ToList();
+        var MailUsers = string.Join(";", MailList.ToArray());
+        return MailUsers;
+    }
     /// <summary>
     /// 取得專案簽核人員資料
     /// </summary>

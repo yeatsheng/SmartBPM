@@ -53,6 +53,7 @@
         TOPCO.setFormValue('FRM005', 'DestinationUserB', resultData.DestinationUserB);
         TOPCO.setFormValue('FRM005', 'DestinationUserP', resultData.DestinationUserP);
         TOPCO.setFormValue('FRM005', 'DestinationUserF', resultData.DestinationUserF);
+        TOPCO.setFormValue('FRM005', 'MailReceiver', resultData.MailReceiver);
     }
 
     //為了不要上呈後，將階層主管簽核資料蓋掉，需要加上判斷

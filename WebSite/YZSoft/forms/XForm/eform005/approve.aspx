@@ -25,14 +25,19 @@
         var formData = GetFormData<Form005Data>();
         uceFormHeader.FormName = PageLangs.Get("eform005_FormName", "簽呈");
 
-        uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
-        uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        uctApproveType.EmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+
         if (!uctApproveType.HasApproveType())
         {
             divApproveType.Visible = false;
         }
-        uctApproveType.BindTable = masterTable;
+        else
+        {
+            uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
+            uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
+            uctApproveType.EmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+            uctApproveType.BindTable = masterTable;
+        }
+
         lblApplyTypeName.XDataBind = lblApplyTypeName.GetBPMBindingString(masterTable);
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
