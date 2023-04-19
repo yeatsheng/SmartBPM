@@ -10,3 +10,4 @@ Topco.Process/.vs/
 *.pdb
 *.bak
 WebSite/packages/
+.vs/

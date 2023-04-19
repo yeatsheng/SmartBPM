@@ -16,8 +16,10 @@
                 var data = JSON.parse(result);
 
                 //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM006', 'DestinationUserA', data.DestinationUserA);
-                TOPCO.setFormValue('FRM006', 'DestinationUserB', data.DestinationUserB);
+                if (data.BpStation == "") {
+                    TOPCO.setFormValue('FRM006', 'DestinationUserA', data.DestinationUserA);
+                    TOPCO.setFormValue('FRM006', 'DestinationUserB', data.DestinationUserB);
+                }
             } catch (e) {
                 return false;
             }
