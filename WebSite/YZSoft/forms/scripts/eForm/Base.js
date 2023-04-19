@@ -5,6 +5,7 @@ var hintInputSizeText = '上限字數';
 
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
+    LogLevel: { Trace: 'Trace', Debug: 'Debug', Information: 'Information', Warning: 'Warning', Error: 'Error', Critical: 'Critical' },
     FnsReady: [],
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
@@ -319,7 +320,6 @@ TOPCO = {
         });
     },//跳出提示訊息
     confirm: function (msg, func, icon) {
-        debugger;
         TOPCO.initSwal();
         Swal.fire({
             icon: icon,
@@ -364,7 +364,7 @@ TOPCO = {
 
                 if (cLength < 0) continue;
 
-                
+
 
                 var cValue = fValue[cName];
 
@@ -393,7 +393,24 @@ TOPCO = {
         text = text.replaceAll('\n\r', '<br/>');
         text = text.replaceAll('\r', '<br/>');
         return text;
-    }//轉換字串格式為html
+    },//轉換字串格式為html
+    log: function (level, msg) {
+        var postData = {
+            Level: level,
+            Message: msg,
+        };
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/Shared.ashx?method=SendLog',
+            data: JSON.stringify(postData),
+            success: function () {
+               
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                console.log(errorThrown);
+            }
+        });
+    }//傳送LOG紀錄
 };
 
 try {
@@ -410,6 +427,7 @@ try {
 
 agent.on({
     ready: function () {
+
         try {
             TOPCO.isExecDatePickerOnChange = true;
             //表單送件時轉址位置設定
@@ -538,6 +556,7 @@ agent.on({
         if (!(TOPCO.isFromPostSave === true)) return result;
 
         TOPCO.isFromPostSave = undefined;
+
         if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
 
         TOPCO.showLoading(false);
@@ -576,5 +595,4 @@ $(window).bind('beforeunload', function (e) {
     var eipPrint = window.parent.parent.document.getElementById('panelicon');
     if (eipPrint === null || eipPrint === undefined) return;
     eipPrint.style.removeProperty('display');
-    debugger;
 });
