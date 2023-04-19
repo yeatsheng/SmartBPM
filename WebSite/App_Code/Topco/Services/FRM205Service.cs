@@ -160,12 +160,19 @@ ORDER BY A.EMPNO";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var dfCosignUsers = "";
-            var sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in (@cocode, '*')";
+            var sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in (@cocode)";
             var sqlParams = new
             {
                 cocode = cocode
             };
             IEnumerable<CosignUser> cosignUsers = ee.Query<CosignUser>(sql, sqlParams);
+            //若特定公司沒有就去抓基本設定
+            if (cosignUsers.Count() == 0)
+            {
+                sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in ('*')";
+                cosignUsers = ee.Query<CosignUser>(sql);
+            }
+
             List<string> lstUsers = new List<string>();
             foreach (var cosignUser in cosignUsers)
             {
