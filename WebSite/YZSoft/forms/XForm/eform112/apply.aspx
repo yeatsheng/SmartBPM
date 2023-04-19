@@ -42,14 +42,19 @@
         txtExpressCompany.XDataBind = txtExpressCompany.GetBPMBindingString(masterTable);
         txtPieces.XDataBind = txtPieces.GetBPMBindingString(masterTable);
         txtFromDescription.XDataBind = txtFromDescription.GetBPMBindingString(masterTable);
-        ddlFromLocation.XDataBind = ddlFromLocation.GetBPMBindingString(masterTable);
+
+        txtFromLocation.XDataBind = txtFromLocation.GetBPMBindingString(masterTable);
+        //ddlFromLocation.XDataBind = ddlFromLocation.GetBPMBindingString(masterTable);
+
         ddlToLocation.XDataBind = ddlToLocation.GetBPMBindingString(masterTable);
-        atcFrom.XDataBindText = atcFrom.GetBPMBindingString(tableName: masterTable, colName: "FromName");
-        atcFrom.XDataBindValue = atcFrom.GetBPMBindingString(tableName: masterTable, colName: "FromID");
-        atcFrom.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
-        atcFrom.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文")});
-        atcFrom.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
-        atcFrom.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+
+        txtFromName.XDataBind = txtFromName.GetBPMBindingString(masterTable);
+        //atcFrom.XDataBindText = atcFrom.GetBPMBindingString(tableName: masterTable, colName: "FromName");
+        atcFromID.XDataBindValue = atcFromID.GetBPMBindingString(tableName: masterTable, colName: "FromID");
+        atcFromID.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
+        atcFromID.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文") });
+        atcFromID.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號") });
+        atcFromID.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
         atcTo.XDataBindText = atcTo.GetBPMBindingString(tableName: masterTable, colName: "ToName");
         atcTo.XDataBindValue = atcTo.GetBPMBindingString(tableName: masterTable, colName: "ToID");
@@ -66,6 +71,7 @@
         //hidMailSource.HiddenExpress = string.Format("javascript('MailTypeOpen',{0})", rblMailSource.XDataBind);
         disMailType.DisableExpress = string.Format("javascript('MailTypeOpen',{0})", rblMailSource.XDataBind);
 
+
         Bind(srv);
     }
     /// <summary>
@@ -75,9 +81,9 @@
     {
         LoginUser.CoCode = "";
 
-        //寄信人function
-        atcFrom.DataSource = srv.GetFrom();//service裡面的sql
-        atcFrom.DataBind();
+        //寄信人function //atcFrom
+        atcFromID.DataSource = srv.GetFrom();//service裡面的sql
+        atcFromID.DataBind();
         //收信人function
         //atcTo.DataSource = srv.GetTo(LoginUser.UserID);//LoginUser.UserID先抓登入人員工號給FRM012Service
         atcTo.DataSource = srv.GetTo();
@@ -123,7 +129,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform112.js?20230411001"></script>
+    <script src="../../scripts/eForm/eform112.js?20230411027"></script>
 </head>
 <body>
     <form runat="server">
@@ -134,7 +140,6 @@
             <SECTION class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    
                     
                     
                     <div class="row TBborder mt-4">
@@ -203,19 +208,22 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm112_sender", "寄信人")%>：                           
                         </div>
-                       
-                        <div class="col-4 ContentA AlignL">
-                                    <cc1:AutoComplete ID="atcFrom" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" 
-                                    OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}">
-
+                       <div class="col-3 ContentA AlignL" >
+                           <aspxform:XTextBox ID="txtFromName" runat="server"  class="form-controlC" Width="100%" aria-describedby="button-addon2" aria-label="Recipient's username" BorderColor="#DCDCDC" BorderWidth="1" type="text" ></aspxform:XTextBox>                                                       
+                           </div>
+                        <div class="col-1 ContentA AlignL" >
+                                    <cc1:AutoComplete ID="atcFromID" TextField="" ValueField="empno" runat="server" SearchField="empno,empnamec" 
+                                    OnClientSelectedValueChanged="atcSelectEmpOnChange" style="width: 50px; color: white;">
                                 </cc1:AutoComplete>
-
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <%=PageLangs.Get("EForm112_FromLocation", "寄信人所在地")%>                          
                         </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XDropDownList ID="ddlFromLocation" runat="server" DataTextField="LOC_DESC" DataValueField="LOC_DESC"></aspxform:XDropDownList>
+                        <div class="col-3 ContentA AlignL">
+                           <aspxform:XTextBox ID="txtFromLocation" runat="server" class="form-controlC" Width="100%" aria-describedby="button-addon2" aria-label="Recipient's username" BorderColor="#DCDCDC" BorderWidth="1" type="text" ></aspxform:XTextBox>                                                       
+                            </div>
+                        <div class="col-1 ContentA AlignL" >
+                            <aspxform:XDropDownList ID="ddlFromLocation" runat="server" Width="100%" DataTextField="" DataValueField="LOC_DESC" SearchField="LOC_DESC, LOCATION" onchange="ddlSelectFromLocation(this)" ></aspxform:XDropDownList>
                         </div>
                     </div>
             
