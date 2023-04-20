@@ -268,7 +268,7 @@ public class BaseForm : System.Web.UI.Page
             }
 
             var request = new YZRequest(Context);
-            var reqCoCode = request.GetString("cocode", string.Empty);
+            var reqCoCode = request.GetString("cocode", string.Empty);            
 
             if (string.IsNullOrEmpty(reqCoCode) || reqCoCode == _tamSrv.LoginUser.CoCode)
             {
@@ -277,6 +277,9 @@ public class BaseForm : System.Web.UI.Page
             }
 
             _loginUserVM = _tamSrv.GetUserProfile(ee, reqCoCode, _tamSrv.LoginUser.UserID);
+
+            if (_loginUserVM.CoCode != reqCoCode) _loginUserVM.CoCode = reqCoCode;
+
             return;
         }
     }

@@ -46,20 +46,41 @@ public class BPMService
         var dic = new Dictionary<string, string>();
         try
         {
-            using (var conn = _bpmClientSrv.GetConnection())
+            var sql = @"
+                select m3.cocode,m3.deptno as UserDeptNo,m2.deptabbv as UserDeptName,m1.coabbv,m3.practice_cocode,m3.practice_deptno,pm2.deptabbv as Practice_Deptabbv,pm1.coabbv as Practice_Coabbv
+                from dcd003$master m3
+                left join dcd001$master m1 on m1.cocode = m3.cocode
+                left join dcd002$master m2 on m2.cocode = m3.cocode and m2.deptno = m3.deptno
+                left join dcd001$master pm1 on pm1.cocode = m3.practice_cocode
+                left join dcd002$master pm2 on pm2.cocode = m3.practice_cocode and pm2.deptno = m3.practice_deptno
+                where m3.cocode =:cocode and m3.empno like '_'||:empno and m3.quitdate is null
+            ";
+            var sqlParams = new
             {
-                var members = OrgSvr.SearchMember(conn, empno);
-                foreach (Member member in members)
+                cocode = cocode,
+                empno = empno.Substring(1)
+            };
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                var data = ee.Query<UserInfoModel>(sql, sqlParams);
+
+                foreach (var item in data)
                 {
-                    var ou = member.GetParentOU(conn);
-                    if (Convert.ToString(ou.ExtAttributes["cocode"]) != cocode) continue;
+                    var key = item.UserDeptNo;
+                    var value = item.UserDeptName;
 
-                    var name = ou.Name.Substring(0, ou.Name.IndexOf('('));
-                    var deptno = Convert.ToString(ou.ExtAttributes["deptno"]);
+                    if (!string.IsNullOrEmpty(item.Practice_Deptno))
+                    {
+                        key = item.Practice_Deptno;
+                        value = item.Practice_Deptabbv;
 
-                    if (dic.ContainsKey(deptno)) continue;
+                        //不同公司別的部門才要特別顯示公司名稱
+                        if(item.CoCode != item.Practice_Cocode) value += string.Format("({0})", item.Practice_Coabbv);
+                    }
 
-                    dic.Add(deptno, name);
+                    if (dic.ContainsKey(key)) continue;
+
+                    dic.Add(key, value);
                 }
             }
         }

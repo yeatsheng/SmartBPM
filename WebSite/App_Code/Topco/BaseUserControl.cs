@@ -84,6 +84,9 @@ public class BaseUserControl : System.Web.UI.UserControl
             }
 
             _loginUserVM = _tamSrv.GetUserProfile(ee, CoCode, _tamSrv.LoginUser.UserID);
+
+            if (_loginUserVM.CoCode != CoCode) _loginUserVM.CoCode = CoCode;
+
             return;
         }
     }
