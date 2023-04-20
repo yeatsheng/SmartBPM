@@ -28,18 +28,28 @@ function handleContractForm() {
                 $.each(data, function (k, v) {
                     if (v.NodeName.indexOf('開始') !== -1)
                         applyempno = v.OwnerAccount;
-                    if (v.NodeName.indexOf('階層主管') !== -1) {
-                        //原本簽核人
+                    //所有節點簽核人收件匣都有權限
+                    if (v.HandlerAccount === null) {
+                         //原本簽核人和代理人
                         if (v.ConSignBy === null) {
                             owner.push(v.OwnerAccount);
-                            //代理的人只在收件匣有權限
-                            if (v.HandlerAccount === null)
-                                agent.push(v.AgentAccount);
+                            agent.push(v.AgentAccount);
                         }
-                        //加簽的人只在收件匣有權限
+                        //加簽的人
+                        else {
+                            cosign.push(v.OwnerAccount);
+                        }
+                    }
+                    //階層主管簽核人收件匣和經辦匣都有權限
+                    if (v.NodeName.indexOf('階層主管') !== -1) {
+                        //原本簽核人和代理人
+                        if (v.ConSignBy === null) {
+                            owner.push(v.OwnerAccount);
+                            agent.push(v.AgentAccount);                                
+                        }
+                        //加簽的人
                         else
-                            if (v.HandlerAccount === null)
-                                cosign.push(v.OwnerAccount);
+                            cosign.push(v.OwnerAccount);
                     }
 
                     //發起人、階層主管
