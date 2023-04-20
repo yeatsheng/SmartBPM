@@ -11,7 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform036/UcAtcDocType.ascx" TagPrefix="uc3" TagName="UcAtcDocType" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform036/UcAtcCostCentre.ascx" TagPrefix="uc3" TagName="UcAtcCostCentre" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -30,9 +30,6 @@
 
         atcDocType.DataSource = new System.Data.DataTable();
         atcDocType.DataBind();
-
-        atcSourceData1.DataSource = srv.GetCostCentre(LoginUser.CoCode);
-        atcSourceData1.DataBind();
 
         atcChangeData1.DataSource = srv.GetCostCentre(LoginUser.CoCode);
         atcChangeData1.DataBind();
@@ -175,8 +172,7 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm036_EFormClass", "表單類別")%>
                             </div>
-                            <div class="col-10 ContentB" id="divAtcDocType">
-<%--                                <uc3:UcAtcDocType runat="server" ID="UcAtcDocType" />--%>
+                            <div class="col-10 ContentB">
                                 <cc1:AutoComplete ID="atcDocType" runat="server" ValueField="doc_type" TextField="doc_type_desc" SearchField="doc_type,doc_type_desc">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="doc_type_desc" Title="表單類別" Width="500px" />
@@ -265,12 +261,9 @@
                                                             <td class="table-light">
                                                                 <aspxform:XTextBox ID="txtSourceData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblSourceData1" runat="server" Text="123"></aspxform:XLabel>
-                                                                <cc1:AutoComplete ID="atcSourceData1" runat="server" CssClass="d-none" ValueField="DEPTNO" TextField="DEPTNO_DEPTABBV" SearchField="DEPTNO,DEPTABBV">
-                                                                    <Columns>
-                                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" Title="部門代碼" Width="70px" />
-                                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門簡稱" Width="70px" />
-                                                                    </Columns>
-                                                                </cc1:AutoComplete>
+                                                                <div id="divAtcSourceData">
+                                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcDocType" />
+                                                                </div>
                                                             </td>
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChangeData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>

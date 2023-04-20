@@ -230,45 +230,42 @@ function GetDocType(val, str, el) {
     var doctype = val;
     var cacheName = atcDocType_txt_Text_parameter.extraParams.cacheName;
     TOPCO.ajax('../../Handlers/eForm036.ashx?method=GetDocType', { CacheName: cacheName, CoCode: cocode, Empno: empno, DocType: doctype });
-    return false;
+    return false;   
+}
+function GetCostCentre(val, str, el) {
+    var cocode = YZSoft.LoginUser.CoCode;
+    if (cocode == "") return;
 
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm036.ashx?DateFormat=text&method=GetCostCentre&CoCode=' + cocode,
+        success: function (result) {
+            try {
+                if (result.indexOf('errorMessage') < 0) {
+                    var $divAtcSourceData = $('#divAtcSourceData');
+                    $divAtcSourceData.html(TOPCO.convertToHTML(result));
+                    TOPCO.showLoading(false);
+                    return;
+                }
 
+                //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
+                var data = JSON.parse(result);
+                if (typeof (JSON.parse(result)) == 'object') {
+                    alert(data.errorMessage);
+                    TOPCO.showLoading(false);
+                    return;
+                }
 
-    //var cocode = YZSoft.LoginUser.CoCode;
-    //var empno = YZSoft.LoginUser.Account;
-    //var doctype = $(obj).find('select option:selected').val();
-    //if (cocode == "" && empno == "" && doctype == "") return;
+            } catch (e) {
+                console.log(result);
+            }
 
-    //TOPCO.showLoading();
-    //$.ajax({
-    //    type: 'Get',
-    //    url: '../../Handlers/eForm036.ashx?DateFormat=text&method=GetDocType&CoCode=' + cocode + '&Empno=' + empno + '&DocType=' + doctype,
-    //    success: function (result) {
-    //        try {
-    //            if (result.indexOf('errorMessage') < 0) {
-    //                var $divAtcDocType = $('#divAtcDocType');
-    //                $divAtcDocType.html(TOPCO.convertToHTML(result));
-    //                TOPCO.showLoading(false);
-    //                return;
-    //            }
-
-    //            //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
-    //            var data = JSON.parse(result);
-    //            if (typeof (JSON.parse(result)) == 'object') {
-    //                alert(data.errorMessage);
-    //                TOPCO.showLoading(false);
-    //                return;
-    //            }
-
-    //        } catch (e) {
-    //            console.log(result);
-    //        }
-
-    //        TOPCO.showLoading(false);
-    //    },
-    //    error: function (jqXHR, textStatus, errorThrown) {
-    //        TOPCO.showLoading(false);
-    //        alert(queryFormError);
-    //    }
-    //});
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
 }
