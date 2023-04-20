@@ -61,6 +61,12 @@
         txtSourceData1.XDataBind = txtSourceData1.GetBPMBindingString(d2Table);
         txtChangeData1.XDataBind = txtChangeData1.GetBPMBindingString(d2Table);
 
+        tableD2ERP.SetGridAttr(d2Table);
+        ddlChangeColumnTypeERP.XDataBind = ddlChangeColumnTypeERP.GetBPMBindingString(d2Table);
+        hidChangeColumnNameERP.XDataBind = hidChangeColumnNameERP.GetBPMBindingString(d2Table);
+        txtSourceData1ERP.XDataBind = txtSourceData1ERP.GetBPMBindingString(d2Table);
+        txtChangeData1ERP.XDataBind = txtChangeData1ERP.GetBPMBindingString(d2Table);
+
         txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
         txtSourceData1.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
         lblSourceData1.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
@@ -337,19 +343,59 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-12 TitleTleft">
-                                <%--<table class="table table-bordered" id="tableD1" runat="server">
+                                <table class="table table-bordered mt-3" id="tableD2ERP" runat="server">
                                     <thead class="table-secondary">
-                                        
+                                        <tr>
+                                            <td class="table-warning"></td>
+                                            <td class="table-warning fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
+                                            <td class="table-secondary fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
+                                            <td class="table-danger fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                            <td></td>
+                                        </tr>
                                     </thead>
                                     <tbody>
+                                        <tr>
+                                            <td class="bg-yellow align-middle">
+                                                <aspxform:XGridLineNo ID="gnoD2ERP" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                            <td class="bg-yellow w-15">
+                                                <aspxform:XDropDownList ID="ddlChangeColumnTypeERP" runat="server" CssClass="pt-3"></aspxform:XDropDownList>
+                                                <aspxform:XTextBox ID="txtChangeColumnNameERP" runat="server" CssClass="w-100 pt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidChangeColumnNameERP" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            </td>
+                                            <td class="table-light">
+                                                <aspxform:XTextBox ID="txtSourceData1ERP" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                <aspxform:XLabel ID="lblSourceData1ERP" runat="server" Text="123"></aspxform:XLabel>
+                                                <div id="divAtcSourceDataERP">
+                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcCostCentreERP" />
+                                                </div>
+                                            </td>
+                                            <td class="bg-red">
+                                                <aspxform:XTextBox ID="txtChangeData1ERP" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                <cc1:AutoComplete ID="atcChangeData1ERP" runat="server" CssClass="d-none" ValueField="DEPTNO" TextField="DEPTNO_DEPTABBV" SearchField="DEPTNO,DEPTABBV">
+                                                    <Columns>
+                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" Title="部門代碼" Width="70px" />
+                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門簡稱" Width="70px" />
+                                                    </Columns>
+                                                </cc1:AutoComplete>
+                                                <aspxform:XDateTimePicker ID="dtpChangeData1ERP" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                <aspxform:XDropDownList ID="ddlChangeData1ERP" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                            </td>
+                                            <td class="align-middle">
+                                                <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
+                                                    <img src="../../images/eform/trash.gif" style="border-width: 0px;">
+                                                </a>
+                                            </td>
+                                        </tr>
                                     </tbody>
                                     <tfoot>
                                         <tr class="text-center">
-                                            <td colspan="4">
-                                                <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button></td>
+                                            <td colspan="5">
+                                                <aspxform:XAddBlockButton ID="XAddBlockButton1" CssClass="btn btn-secondary" runat="server" TableName="FRM036_D2" DataSource="Topco_BPM"></aspxform:XAddBlockButton>
+                                                <%--<button class="btn btn-secondary" type="button" onclick="addD2Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button>--%>
+                                            </td>
                                         </tr>
                                     </tfoot>
-                                </table>--%>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -392,8 +438,8 @@
 			//送件前事件
 		}
 		
-		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
+        TOPCO.FnsReady.push(function () {
+            GetCostCentre();
         });
             validateMsg = {
                 FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',

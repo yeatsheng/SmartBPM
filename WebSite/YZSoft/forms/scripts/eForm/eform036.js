@@ -232,7 +232,7 @@ function GetDocType(val, str, el) {
     TOPCO.ajax('../../Handlers/eForm036.ashx?method=GetDocType', { CacheName: cacheName, CoCode: cocode, Empno: empno, DocType: doctype });
     return false;   
 }
-function GetCostCentre(val, str, el) {
+function GetCostCentre() {
     var cocode = YZSoft.LoginUser.CoCode;
     if (cocode == "") return;
 
