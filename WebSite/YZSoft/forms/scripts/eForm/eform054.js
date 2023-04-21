@@ -91,27 +91,29 @@ function validation(data) {
 
     var date1 = new Date(frm054['UseDate']);
 
+    debugger;
     var date1Details = {
         year: date1.getFullYear(),
         month: date1.getMonth() + 1,
         date: date1.getDate(),
     };
+
     
- 
     if (date1.getFullYear() < today.getFullYear()) {
         alert("您必須選擇今天或以後的日期");
         return false;
     }
-    if (date1.getMonth() < today.getMonth()) {
+    if (date1.getMonth() < today.getMonth()) { // 4<3
         alert("您必須選擇今天或以後的日期");
         return false;
     }
-    else {
-        if (date1.getDate() < today.getDate()) {
+    if (date1.getMonth() == today.getMonth()) { //月份相等
+        if (date1.getDate() < today.getDate()) { //比較日期
             alert("您必須選擇今天或以後的日期");
             return false;
         }
     }
+
 
     if (frm054['ApplicationType'] == '1') { //車位種類選擇"停車位申請單"
         if (frm054['CarType'] == '') {//填寫車輛型式

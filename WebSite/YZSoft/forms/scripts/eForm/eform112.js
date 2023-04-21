@@ -1,5 +1,4 @@
 ﻿//var formId = "FRM112";
-
 $(document).ready(function () {//006
 
     TOPCO.FnBeforeDraft = function (data) {
@@ -10,8 +9,19 @@ $(document).ready(function () {//006
         return applyDoTransaction(data);
     }
 });
-TOPCO.FnsReady.push(function () {//006
+TOPCO.FnsReady.push(function () {//所有資料載完才跑
     //表單載入後事件
+    //$("#ddlFromLocation").change(function () {
+    //    // 获取所选值
+    //    var selectedValue = $(this).val();
+
+    //    // 在控制台输出所选值
+    //    console.log(selectedValue);
+
+    //    // 将所选值赋值给另一个元素
+    //    $('#txtFromLocation input').val(selectedValue);
+    //});
+
     TOPCO.lockRejectForm();
 });
 
@@ -43,6 +53,7 @@ function applyDoTransaction(data) {//049
                 TOPCO.setFormValue('FRM112', 'IsGoToGPChairman', data.IsGoToGPChairman);
                 TOPCO.setFormValue('FRM112', 'ReportToPreSigner', data.ReportToPreSigner);
                 TOPCO.setFormValue('FRM112', 'HasReportToBtn', data.HasReportToBtn);
+                debugger;
                 setValue();
             } catch (e) {
                 return false;
@@ -79,7 +90,11 @@ function validation(data) { //必填欄位控卡
     }
 
 
-    if (frm112['FromID'] == '') { //寄信人
+    //if (frm112['FromID'] == '') { //寄信人
+    //    msg += (validateMsg['atcFromValue'] + '\n');
+    //    result = false;
+    //}
+    if (frm112['FromName'] == '') { //寄信人
         msg += (validateMsg['atcFromValue'] + '\n');
         result = false;
     }
@@ -92,7 +107,7 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['ddlFromLocationValue'] + '\n');
         result = false;
     } 
-    if (frm112['ToLocation'] == '') { //寄信人所在地
+    if (frm112['ToLocation'] == '') { //收信人所在地
         msg += (validateMsg['ddlToLocationValue'] + '\n');
         result = false;
     }
@@ -172,9 +187,15 @@ function loadTempData() {
 
 //透過HANDLER去呼叫那個mathod，mathod把資料傳回去給JS，JS把他設定給setformValue把他存到資料表裡面
 function setValue() {//寫入db
+
+    debugger;
     TOPCO.setFormValue('FRM112', 'MailSource', $("input:radio[name='rblMailSource']:checked").val());
     TOPCO.setFormValue('FRM112', 'MailType', $("input:radio[name='rblMailType']:checked").val());
-    TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation select').val().trim());//寄信人所在地
+    //TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation select').val().trim());//寄信人所在地
+    TOPCO.setFormValue('FRM112', 'FromLocation', $('#txtFromLocation input').val());
+    //新增 $(obj).find('select').val();
+    TOPCO.setFormValue('FRM112', 'FromLocation', $('#ddlFromLocation select').val());
+
     TOPCO.setFormValue('FRM112', 'ToLocation', $('#ddlToLocation select').val().trim());//收信人所在地
     TOPCO.setFormValue('FRM112', 'AcceptDate', $('#dtpAcceptDate input').val());
     TOPCO.setFormValue('FRM112', 'MailNumber', $('#txtMailNumber input').val());
@@ -308,8 +329,29 @@ function MailTypeOpen(val) {
     if (val == "2") {
         $('#rblMailType_1 input').attr('disabled', true);
         $('#rblMailType_1 input').prop('checked', false);
+        $('#rblMailType_2 input').prop('checked', true);
         $('#rblMailType_2 input').attr('disabled', false);
         $('#rblMailType_3 input').attr('disabled', false);
         $('#rblMailType_4 input').attr('disabled', false);       
     }
+}
+
+function atcSelectEmpOnChange(obj, cols, val) {
+    debugger;
+    //var cocode = row.COCODE;
+    var EMPNAMEC = cols.EMPNAMEC;
+
+   //alert(EMPNAMEC);
+
+    //$('#txtFrom_txt_Text').val(data.EMPNAMEC);
+    $("#txtFromName input").val(EMPNAMEC);
+
+}
+function ddlSelectFromLocation(obj) {
+    debugger;
+    var selectValue = $(obj).find('select').val();
+
+    //$('#txtFromLocation').val(selectValue);
+    $('#txtFromLocation input').val(selectValue);
+
 }

@@ -32,6 +32,7 @@
         //var preSiteURL = "https://portaldev.topco-global.com";
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = preSiteURL + "/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls";
+        downloadXLS.HRef = url;
 
         #region BPM綁定主表資料欄位
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
@@ -221,7 +222,9 @@
                             </div>
                     <div class="not007">
                         <p style="text-align: left">
-                            <a href="https://portaldev.topco-global.com/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls" runat="server" id="downloadXLS" Target="_blank" download="郵政表收件範例下載.xls">郵政表收件範例下載 </a>
+<%--<a href="https://portaldev.topco-global.com/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls" runat="server" id="downloadXLS" Target="_blank" download="郵政表收件範例下載.xls">郵政表收件範例下載 </a>--%>
+                            
+                            <a href="url2" runat="server" id="downloadXLS">郵政表收件範例下載</a>
                         </p>
                     </div>
 
@@ -268,7 +271,7 @@
                 ddlMailTypeIDValue: '<%= PageLangs.Get("eform194_validate_ddlMailTypeIDValue","請選擇系統種類") %>',
                 dtpAcceptDateValue: '<%= PageLangs.Get("eform194_validate_dtpAcceptDateValue","請選擇登錄日期") %>',
                 atcFromNameValue: '<%= PageLangs.Get("eform194_validate_atcFromNameValue","請選擇費用分攤部門") %>',
-                overTimeMsg: '<%= PageLangs.Get("eform194_validate_overTimeValue","登入日期時間已超過下午3點!") %>',
+                overTimeMsg: '<%= PageLangs.Get("eform194_validate_overTimeValue","超過三點不能發起今天日期!") %>',
             };
         });
     </script>

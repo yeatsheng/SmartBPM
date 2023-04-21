@@ -35,7 +35,7 @@ public class eForm112 : YZServiceHandler
         result.BpStation = bpStation;
         result.SignerID = formData.FRM112.SignerID;
         result.SignerName = formData.FRM112.SignerName;
-            //result.SignDate = formData.FRM112.SignDate;
+        //result.SignDate = formData.FRM112.SignDate;
 
 
         //var StationD = !string.IsNullOrEmpty( _frmSrv.GetAllUsersInStationD(formData, LoginUser)) ?  _frmSrv.GetAllUsersInStationD(formData, LoginUser) : ""; //階層主管關卡簽核人
@@ -108,18 +108,46 @@ public class eForm112 : YZServiceHandler
 
 
 
+    //public object GetEmpData(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var Cocode = yz.GetString("CoCode");
+    //    var Empno = yz.GetString("EmpNo");
+    //    var RespData = new RespData();
+
+    //    var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
+    //    return new RespData
+    //    {
+    //        //success = true,
+    //        //cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
+    //        //coabbv = _frmSrv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
+    //        //deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
+    //        //deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
+    //        //duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
+    //        //dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
+    //        ////dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _frmSrv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
+    //        //leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
+    //        //leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
+    //        //jobtype = UserInfo_dt.Rows[0]["Job_Type"].ToString(),
+    //        //jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _frmSrv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
+    //    };
+    //}
+
+
     public object GetEmpData(HttpContext context)
     {
         var yz = new YZRequest(context);
         var Cocode = yz.GetString("CoCode");
         var Empno = yz.GetString("EmpNo");
+
+        var EMPNAMEC = yz.GetString("EMPNAMEC");
         var RespData = new RespData();
 
         var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
         return new RespData
         {
-            //success = true,
-            //cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
+            success = true,
+            EMPNAMEC = UserInfo_dt.Rows[0]["EMPNAMEC"].ToString(),
             //coabbv = _frmSrv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
             //deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
             //deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
@@ -132,7 +160,6 @@ public class eForm112 : YZServiceHandler
             //jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _frmSrv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
         };
     }
-
 }
 
 class RespData
@@ -146,6 +173,6 @@ class RespData
     public string dclass { get; set; }
     public string dclassname { get; set; }
 
-
+        public string EMPNAMEC { get; set; }
 }
 
