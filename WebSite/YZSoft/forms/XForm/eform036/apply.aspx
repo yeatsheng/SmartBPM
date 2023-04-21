@@ -61,12 +61,6 @@
         txtSourceData1.XDataBind = txtSourceData1.GetBPMBindingString(d2Table);
         txtChangeData1.XDataBind = txtChangeData1.GetBPMBindingString(d2Table);
 
-        tableD2ERP.SetGridAttr(d2Table);
-        ddlChangeColumnTypeERP.XDataBind = ddlChangeColumnTypeERP.GetBPMBindingString(d2Table);
-        hidChangeColumnNameERP.XDataBind = hidChangeColumnNameERP.GetBPMBindingString(d2Table);
-        txtSourceData1ERP.XDataBind = txtSourceData1ERP.GetBPMBindingString(d2Table);
-        txtChangeData1ERP.XDataBind = txtChangeData1ERP.GetBPMBindingString(d2Table);
-
         txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
         txtSourceData1.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
         lblSourceData1.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
@@ -173,8 +167,8 @@
                             <%=PageLangs.Get("EForm036_Step3", "Step 3. 填寫異動內容")%>
                         </div>
                     </div>
-                    <div id="divEForm" class="d-none">
-                        <div class="row TBborder">
+                    <div>
+                        <div class="row TBborder EForm d-none">
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm036_EFormClass", "表單類別")%>
                             </div>
@@ -186,7 +180,7 @@
                                 </cc1:AutoComplete>
                             </div>
                         </div>
-                        <div class="row TBborder">
+                        <div class="row TBborder EForm d-none">
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm036_Step2", "表單編號")%>
                             </div>
@@ -195,7 +189,7 @@
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm036_Step2", "表單發起日")%>
-                            </div>
+                            </div>                          
                             <div class="col-6 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <div class="symbol">&nbsp;~&nbsp;</div>
@@ -203,8 +197,39 @@
                                 <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
                             </div>
                         </div>
-                        <div class="row TBborder TitleTleft">
-                            <div id="divEFormD1" class="col-12 d-none">
+                        <div class="row TBborder Report d-none">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("eform036_Report", "日/週報")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblReportClass" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" Text="日報" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="2" Text="週報"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="hidReportClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                        <div class="row TBborder Report d-none">
+                            <div class="col-2 Title bg-gray">                               
+                                <aspxform:XLabel ID="lblDateTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblWeekTitle" runat="server"></aspxform:XLabel>                               
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpReportDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                <button class="btn btn-secondary" type="button" onclick="SelectD1Row();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
+                            </div>
+                        </div>
+                        <div class="row TBborder ERPTT d-none">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm036_PlatFormName", "系統名稱")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDropDownList ID="ddlPlatFormId" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            </div>
+                        </div>
+                        <div id="divData" class="row TBborder TitleTleft d-none">
+                            <div id="divD1" class="col-12 d-none">
                                 <table class="table table-bordered" >
                                     <tr class="table-secondary">
                                             <td>
@@ -306,99 +331,7 @@
                                 </table>
                             </div>
                         </div>
-                    </div>
-                    <div id="divReport" class="d-none">
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("eform036_Report", "日/週報")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XRadioButtonList ID="rblReportClass" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="1" Text="日報" Selected="True"></asp:ListItem>
-                                    <asp:ListItem Value="2" Text="週報"></asp:ListItem>
-                                </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="hidReportClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            </div>
-                        </div>
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">                               
-                                <aspxform:XLabel ID="lblDateTitle" runat="server"></aspxform:XLabel>
-                                <aspxform:XLabel ID="lblWeekTitle" runat="server"></aspxform:XLabel>                               
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpReportDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-25"></aspxform:XDropDownList>
-                                <button class="btn btn-secondary" type="button" onclick="SelectD1Row();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="divERPTT" class="d-none">
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm036_SystemName", "系統名稱")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="XDropDownList2" runat="server" CssClass="w-25"></aspxform:XDropDownList>
-                            </div>
-                        </div>
-                        <div class="row TBborder">
-                            <div class="col-12 TitleTleft">
-                                <table class="table table-bordered mt-3" id="tableD2ERP" runat="server">
-                                    <thead class="table-secondary">
-                                        <tr>
-                                            <td class="table-warning"></td>
-                                            <td class="table-warning fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                            <td class="table-secondary fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                            <td class="table-danger fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
-                                            <td></td>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="bg-yellow align-middle">
-                                                <aspxform:XGridLineNo ID="gnoD2ERP" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                            <td class="bg-yellow w-15">
-                                                <aspxform:XDropDownList ID="ddlChangeColumnTypeERP" runat="server" CssClass="pt-3"></aspxform:XDropDownList>
-                                                <aspxform:XTextBox ID="txtChangeColumnNameERP" runat="server" CssClass="w-100 pt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                <aspxform:XTextBox ID="hidChangeColumnNameERP" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            </td>
-                                            <td class="table-light">
-                                                <aspxform:XTextBox ID="txtSourceData1ERP" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                <aspxform:XLabel ID="lblSourceData1ERP" runat="server" Text="123"></aspxform:XLabel>
-                                                <div id="divAtcSourceDataERP">
-                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcCostCentreERP" />
-                                                </div>
-                                            </td>
-                                            <td class="bg-red">
-                                                <aspxform:XTextBox ID="txtChangeData1ERP" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                <cc1:AutoComplete ID="atcChangeData1ERP" runat="server" CssClass="d-none" ValueField="DEPTNO" TextField="DEPTNO_DEPTABBV" SearchField="DEPTNO,DEPTABBV">
-                                                    <Columns>
-                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" Title="部門代碼" Width="70px" />
-                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門簡稱" Width="70px" />
-                                                    </Columns>
-                                                </cc1:AutoComplete>
-                                                <aspxform:XDateTimePicker ID="dtpChangeData1ERP" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                <aspxform:XDropDownList ID="ddlChangeData1ERP" runat="server" CssClass="w-25"></aspxform:XDropDownList>
-                                            </td>
-                                            <td class="align-middle">
-                                                <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
-                                                    <img src="../../images/eform/trash.gif" style="border-width: 0px;">
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                    <tfoot>
-                                        <tr class="text-center">
-                                            <td colspan="5">
-                                                <aspxform:XAddBlockButton ID="XAddBlockButton1" CssClass="btn btn-secondary" runat="server" TableName="FRM036_D2" DataSource="Topco_BPM"></aspxform:XAddBlockButton>
-                                                <%--<button class="btn btn-secondary" type="button" onclick="addD2Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button>--%>
-                                            </td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+                    </div>                    
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>

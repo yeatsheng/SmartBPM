@@ -21,37 +21,37 @@ function validation(data) {
 function SystemValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
-    $('#divEFormD1 select').val('');
+    $('#divD1 select').val('');
     $('#dtpStartDate input').val('');
     $('#dtpEndDate input').val('');
-    $('#divEFormD1').addClass('d-none');
     if (val !== '') {
         $('#divStep3').removeClass('d-none');
+        $('#divData').removeClass('d-none');
     }
     else {
         $('#divStep3').addClass('d-none');
     }
     if (val === '2' || val === '1' || val === '4') {
-        $('#divEForm').removeClass('d-none');
+        $('.EForm').removeClass('d-none');
         if (val === '1')
             $('#weberpexp').removeClass('d-none');
         else
             $('#weberpexp').addClass('d-none');
     }
     else {
-        $('#divEForm').addClass('d-none');
+        $('.EForm').addClass('d-none');
     }
     if (val === '3') {
-        $('#divReport').removeClass('d-none');
+        $('.Report').removeClass('d-none');
     }
     else {
-        $('#divReport').addClass('d-none');
+        $('.Report').addClass('d-none');
     }
     if (val === '0' || val === '6') {
-        $('#divERPTT').removeClass('d-none');
+        $('.ERPTT').removeClass('d-none');
     }
     else {
-        $('#divERPTT').addClass('d-none');
+        $('.ERPTT').addClass('d-none');
     }
     return true;
 }
@@ -111,7 +111,7 @@ function ReportClassValueChange(val, e, target) {
 function GetFormData() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     grid.clearBlocks();
-    $('#divEFormD1').removeClass('d-none');
+    $('#divD1').removeClass('d-none');
     var type = $('#ddlSystemId select').val();
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
@@ -213,6 +213,10 @@ function addD1Row() {
 
     var table = $('#tableD1').find('tr #tableD2:eq(' + length + ')');
     GetControl(table);
+}
+function addD2Row() {
+    var grid = agent.findGridFromTableName('', 'FRM036_D2');//取得BPM明細物件
+    grid.appendBlock(0);//增加一行明細
 }
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().parent().parent().find('td span').first().html());
