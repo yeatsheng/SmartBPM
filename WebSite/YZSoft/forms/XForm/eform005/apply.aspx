@@ -174,6 +174,7 @@
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <div class="col-12">
                             <h2 class="SubTitle"><%=PageLangs.Get("eform005_Desc", "注意事項：")%>
                             </h2>
@@ -181,7 +182,6 @@
                                 <%=PageLangs.Get("eform005_Exp1", "本表單屬機密性文件，表單之申請人及其階層主管方可列印/複製內容/附檔，會簽人員等需列印或複製本表單者，敬請 提報[機密文件複製申請表]申請，感謝配合。")%>
                             </p>
                         </div>
-                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
