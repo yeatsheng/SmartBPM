@@ -41,7 +41,7 @@ public class BPMService
     /// <param name="empno">工號</param>
     /// <param name="options">不同公司別資料</param>
     /// <returns></returns>
-    public bool HasMultipleDept(string cocode, string empno, out Dictionary<string, string> options)
+    public bool HasMultipleDept(string cocode, string empno, out Dictionary<string, string> options, bool isShowPracticeDept = true)
     {
         var dic = new Dictionary<string, string>();
         try
@@ -69,13 +69,13 @@ public class BPMService
                     var key = item.UserDeptNo;
                     var value = item.UserDeptName;
 
-                    if (!string.IsNullOrEmpty(item.Practice_Deptno))
+                    if (isShowPracticeDept && !string.IsNullOrEmpty(item.Practice_Deptno))
                     {
                         key = item.Practice_Deptno;
                         value = item.Practice_Deptabbv;
 
-                        //不同公司別的部門才要特別顯示公司名稱
-                        if(item.CoCode != item.Practice_Cocode) value += string.Format("({0})", item.Practice_Coabbv);
+                        //不同公司別的服務部門才要特別顯示公司名稱
+                        if (item.CoCode != item.Practice_Cocode) value += string.Format("({0})", item.Practice_Coabbv);
                     }
 
                     if (dic.ContainsKey(key)) continue;
@@ -374,5 +374,30 @@ public class BPMService
     public User TaskPublic(BPMConnection conn, int taskId, string account)
     {
         return BPMTask.Public(conn, taskId, account);
+    }
+    /// <summary>
+    /// 取得流程名稱
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <returns></returns>
+    public string GetProcessName(int taskId)
+    {
+        if(taskId < 0) return string.Empty;
+
+        try
+        {
+            using (var conn = _bpmClientSrv.GetConnection())
+            {
+                var task = new BPMTask();
+                task.Open(conn, taskId);
+
+                return task.ProcessName;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, "taskid:" + taskId);
+        }
+        return string.Empty;
     }
 }

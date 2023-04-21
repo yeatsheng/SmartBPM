@@ -63,14 +63,14 @@
         <aspxform:XTextBox ID="hidGHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
-        <span ID="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></span>
+        <span id="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></span>
     </div>
     <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblWorkYears" runat="server"></aspxform:XLabel>
-        <span ID="lblYears" runat="server">
+        <span id="lblYears" runat="server">
             <%=PageLangs.Get("EForm_ApplyInfo_Year", "年")%>
         </span>
-        <span ID="lblGrpWorkYearsRemark" runat="server" ForeColor="Maroon">
+        <span id="lblGrpWorkYearsRemark" runat="server" forecolor="Maroon">
             <%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYearsRemark", "(不含留職停薪期間)")%>
         </span>
     </div>
@@ -84,10 +84,10 @@
         <aspxform:XTextBox ID="hidEStatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
-        <span ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></span>
+        <span id="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></span>
     </div>
     <div class="col-4 ContentA AlignC">
-        <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>       
+        <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>
     </div>
 </div>
 <div class="row TBborder">
@@ -108,11 +108,16 @@
 
 <aspxform:XTextBox ID="hidTaskID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
- <aspxform:XTextBox ID="hidCoAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
- <aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidCoAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
 <script>
     TOPCO.FnsReady.push(function () {
+        TOPCO.IsHintByPracticeCoCode = '<%= FormSetting.IsHintByPracticeCoCode %>'.toLowerCase() == true.toString();
+        TOPCO.LANGS = {
+            HintByPracticeCoCode: '<%= HintByPracticeCoCodeMsg %>'
+        };
+
         var $divPriority = $('#<%= ddlPriority.ClientID %>');
         var $ddlPriority = $divPriority.find('select');
         if ($ddlPriority.is(':disabled') === true) {
@@ -127,6 +132,10 @@
         }
         catch (ex) {
             multipleDeptInfos = undefined;
+        }
+
+        if (TOPCO.IsHintByPracticeCoCode === true && YZSoft.LoginUser.CoCode != YZSoft.LoginUser.Practice_Cocode) {
+            TOPCO.alert(TOPCO.LANGS.HintByPracticeCoCode, function () { }, 'info');
         }
     });
 
@@ -189,7 +198,7 @@
             }
         }
 
-        
+
         <% if (!string.IsNullOrEmpty(OnClientDeptChange)) %>
         <%{%>
         <%= OnClientDeptChange %>(text, val);
