@@ -56,6 +56,7 @@
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidReportClassName.Express = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
         hidReportClassName.HiddenExpress = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
+        txtPlatFormName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlPlatFormId.XDataBind);
         hidPlatFormName.Express = string.Format("javascript('PlatValueChange',{0})", ddlPlatFormId.XDataBind);
         hidPlatFormName.HiddenExpress = string.Format("javascript('PlatValueChange',{0})", ddlPlatFormId.XDataBind);
 
@@ -233,7 +234,8 @@
                                 <%=PageLangs.Get("EForm036_PlatFormName", "系統名稱")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlPlatFormId" DataValueField="PlatFormId" DataTextField="PlatFormName" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                <aspxform:XDropDownList ID="ddlPlatFormId" DataValueField="PlatFormId" DataTextField="PlatFormName" runat="server" CssClass="w-50"></aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="txtPlatFormName" runat="server" CssClass="w-50 pl-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidPlatFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -271,7 +273,7 @@
                                         <tr>
                                             <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                             <td>
-                                                <div class="row bg-yellow">
+                                                <div id="divChangeInfo" class="row bg-yellow">
                                                     <div class="col-1">
                                                         <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
                                                     </div>
@@ -373,14 +375,15 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
         TOPCO.FnsReady.push(function () {
+            TOPCO.lockRejectForm();
             GetCostCentre();
         });
             validateMsg = {

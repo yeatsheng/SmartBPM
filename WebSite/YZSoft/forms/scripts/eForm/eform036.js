@@ -4,8 +4,19 @@
 
     if (!validation(data)) return false;
 
-    TOPCO.showLoading();
-    
+    var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=DoTransaction', data['FormData']);
+
+    if (resultData == null) {
+        return false;
+    }
+
+    //將要寫入的資料補充進去
+    if ($('#hidBpStation').val() == '') {
+        TOPCO.setFormValue('FRM036', 'DestinationUserE', resultData.DestinationUserE);
+        TOPCO.setFormValue('FRM036', 'DestinationUserF', resultData.DestinationUserF);
+        TOPCO.setFormValue('FRM036', 'DestinationUserA', resultData.DestinationUserA);
+    }
+    return true;
 }
 function validation(data) {
     var msg = '';
@@ -51,10 +62,20 @@ function SystemValueChange(val, e, target) {
         $('.ERPTT').removeClass('d-none');
         $('#divD1').removeClass('d-none');
         $('#tableData').addClass('d-none');
+        var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
+        grid.appendBlock(0);//增加一行明細
+        $('#divChangeInfo').addClass('d-none');
+        GetControl($('#tableD2'));
+        $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
+        $('[id=tableD2]').each(function () {
+            $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
+            $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
+        })
     }
     else {
         $('.ERPTT').addClass('d-none');
         $('#divD1').addClass('d-none');
+        $('#tableData').removeClass('d-none');
     }
     return true;
 }
