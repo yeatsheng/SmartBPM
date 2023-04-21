@@ -52,7 +52,7 @@
         var bpStation = GetBPstation();
         if (Request["pid"] != null)
         {
-            if (LoginUser.UserID.Equals(groupChairman) && !formData.APP_EFORM_COMMON.Cocode.Equals("A") && !allowDept && !allowCocode)
+            if (LoginUser.UserID.Equals(groupChairman) && ((!formData.APP_EFORM_COMMON.Cocode.Equals("A") && allowDept) || !allowCocode))
             {
                 uceFormApply.HasUnderstand = true;
                 uceFormApply.HasApprove = false;
