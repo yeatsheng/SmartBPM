@@ -49,10 +49,17 @@ function SystemValueChange(val, e, target) {
     }
     if (val === '0' || val === '6') {
         $('.ERPTT').removeClass('d-none');
+        $('#divD1').removeClass('d-none');
+        $('#tableData').addClass('d-none');
     }
     else {
         $('.ERPTT').addClass('d-none');
+        $('#divD1').addClass('d-none');
     }
+    return true;
+}
+function PlatValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
 function ChangeColumnTypeValueChange(val, e, target) {

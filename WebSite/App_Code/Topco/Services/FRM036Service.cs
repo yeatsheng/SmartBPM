@@ -125,6 +125,28 @@ public class FRM036Service
             return result;
         }
     }
+    /// <summary>
+    /// 取得系統名稱資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public IEnumerable<FRM036_R4> GetPlatForm(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT PlatFormId, PlatFormName FROM FRM036_R4 WHERE CoCode = @CoCode ORDER BY OrderNo");
+            dynamic sqlParams = new System.Dynamic.ExpandoObject();
+            sqlParams.CoCode = cocode;
+            var result = new List<FRM036_R4>().AsEnumerable();
+            result = ee.Query<FRM036_R4>(sql, sqlParams);
+            if (!result.Any())
+            {
+                sqlParams.CoCode = "*";
+                result = ee.Query<FRM036_R4>(sql, sqlParams);
+            }
+            return result;
+        }
+    }
     public DataTable GetControl(string cocode,string systemid,string systemsubId)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))

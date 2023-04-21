@@ -28,6 +28,10 @@
         ddlSystemId.DataBind();
         ddlSystemId.Items.Insert(0, "");
 
+        ddlPlatFormId.DataSource = srv.GetPlatForm(LoginUser.CoCode);
+        ddlPlatFormId.DataBind();
+        ddlPlatFormId.Items.Insert(0, "請選擇...");
+
         atcDocType.DataSource = new System.Data.DataTable();
         atcDocType.DataBind();
 
@@ -44,12 +48,16 @@
         hidSystemName.XDataBind = hidSystemName.GetBPMBindingString(masterTable);
         rblReportClass.XDataBind = rblReportClass.GetBPMBindingString(masterTable);
         hidReportClassName.XDataBind = hidReportClassName.GetBPMBindingString(masterTable);
+        ddlPlatFormId.XDataBind = ddlPlatFormId.GetBPMBindingString(d1Table);
+        hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(d1Table);
 
         ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
         hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidReportClassName.Express = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
         hidReportClassName.HiddenExpress = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
+        hidPlatFormName.Express = string.Format("javascript('PlatValueChange',{0})", ddlPlatFormId.XDataBind);
+        hidPlatFormName.HiddenExpress = string.Format("javascript('PlatValueChange',{0})", ddlPlatFormId.XDataBind);
 
         ucSelectCoSign.DialogSource = srv.GetCoSign(LoginUser.CoCode);
 
@@ -225,12 +233,13 @@
                                 <%=PageLangs.Get("EForm036_PlatFormName", "系統名稱")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlPlatFormId" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                <aspxform:XDropDownList ID="ddlPlatFormId" DataValueField="PlatFormId" DataTextField="PlatFormName" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="hidPlatFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div id="divData" class="row TBborder TitleTleft d-none">
                             <div id="divD1" class="col-12 d-none">
-                                <table class="table table-bordered" >
+                                <table id="tableData" class="table table-bordered" >
                                     <tr class="table-secondary">
                                             <td>
                                                 <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原資料(請依查詢結果選擇異動表單)")%></span>
