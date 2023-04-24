@@ -1,17 +1,6 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UcFlowMetro.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UcFlowMetro" %>
 
 <div class="dottedline"></div>
-<%--<div class="dottedline">
-    <span>……………………………………………………………………………………………</span>
-</div>
-<h2 id="h2Status" class="CenterTitle " runat="server">
-    <asp:Label runat="server" ID="lblStats"><%=PageLangs.Get("EForm_FlowMetro_CurrentStatus", "目前狀態")%></asp:Label>
-</h2>
-
-<div class="custom-container">
-    <ul class="steps-bar" id="ulFlow" runat="server">
-    </ul>
-</div>--%>
 
 <script>
     function handleBatchHistory() {
@@ -31,8 +20,6 @@
 
             if ($('table.SignTraceDefault tr.DataRow').length <= 1) {
                 $('#divSignHistory').remove();
-               <%-- $('#<%= h2Status.ClientID %>').remove();
-                $('#<%= ulFlow.ClientID %>').remove();--%>
                 return;
             }
         }
@@ -96,7 +83,7 @@
         for (var i = 0; i < checkInfo.length; i++) {
             var h = checkInfo[i];
             var reptCount = hisInfo.filter(function (x) { return h['sign'].indexOf(x['sign']) === 0 && h['stepName'] == x['stepName'] && h['signDate'] == x['signDate'] && h['index'] != x['index'] }).length;
-            if (reptCount == 0) continue;
+            if (reptCount <= 1) continue;
 
             $($trHistory[h.index]).hide();
         }
