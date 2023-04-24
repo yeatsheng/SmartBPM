@@ -22,7 +22,33 @@ function validation(data) {
     var msg = '';
     var frm036 = data['FormData']['FRM036'];
 
-    
+    $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
+    $("div[id=lblGistTitle]").find('span').removeClass('font-red');
+    $("div[id=lblRemarkTitle]").find('span').removeClass('font-red');
+
+    if ($('#hidBpStation').val() == '') {
+        if (frm036['SystemId'] == '') {
+            msg += (validateMsg['ddlSystemValue'] + '\n');
+            result = false;
+            $("div[id=lblSystemTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm036['Gist'] == '' || frm036['Gist'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['txtGistValue'] + '\n');
+            result = false;
+            $("div[id=lblGistTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm036['Remark'] == '' || frm036['Remark'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['txtRemarkValue'] + '\n');
+            result = false;
+            $("div[id=lblRemarkTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
 
     if (msg != '') alert(msg);
 

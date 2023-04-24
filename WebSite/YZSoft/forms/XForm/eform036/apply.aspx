@@ -84,7 +84,7 @@
     private void InitializeLang()
     {
         uceFormHeader.FormName = PageLangs.Get("eform036_FormName", "資料異動申請單");
-        lblSystemIdTitle.Text = PageLangs.Get("EForm036_SystemId", "系統類別");
+        lblSystemTitle.Text = PageLangs.Get("EForm036_SystemId", "系統類別");
         lblGistTitle.Text = PageLangs.Get("EForm036_Gist", "主旨");
         lblRemarkTitle.Text = PageLangs.Get("EForm036_Remark", "原因說明");
         lblDateTitle.Text= PageLangs.Get("EForm036_ReportDate", "欲調整日期");
@@ -133,7 +133,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <aspxform:XLabel ID="lblSystemIdTitle" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSystemTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDropDownList ID="ddlSystemId" DataValueField="SystemId" DataTextField="SystemName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
@@ -159,7 +159,7 @@
                             <aspxform:XLabel ID="lblGistTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="50"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -385,6 +385,13 @@
         TOPCO.FnsReady.push(function () {
             TOPCO.lockRejectForm();
             GetCostCentre();
+            var now = new Date(); //當前日期
+            var today = formatInputDate(now);
+            var nowDay = now.getDate(); //當前日
+            var nowMonth = now.getMonth(); //當前月
+            var nowYear = now.getFullYear(); //當前年
+            var date = nowYear + nowMonth + nowDay;
+            $('#dtpEndDate input').val(today);
         });
             validateMsg = {
                 FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',
