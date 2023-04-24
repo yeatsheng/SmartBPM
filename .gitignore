@@ -11,3 +11,4 @@ Topco.Process/.vs/
 *.bak
 WebSite/packages/
 .vs/
+Topco.Process/bin/Release/
