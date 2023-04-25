@@ -46,10 +46,12 @@
 
         ddlSystemId.XDataBind = ddlSystemId.GetBPMBindingString(masterTable);
         hidSystemName.XDataBind = hidSystemName.GetBPMBindingString(masterTable);
+        txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
+        txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
         rblReportClass.XDataBind = rblReportClass.GetBPMBindingString(masterTable);
         hidReportClassName.XDataBind = hidReportClassName.GetBPMBindingString(masterTable);
-        ddlPlatFormId.XDataBind = ddlPlatFormId.GetBPMBindingString(d1Table);
-        hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(d1Table);
+        ddlPlatFormId.XDataBind = ddlPlatFormId.GetBPMBindingString(masterTable);
+        hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
 
         ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
         hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
@@ -370,6 +372,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -388,6 +391,9 @@
         });
             validateMsg = {
                 FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',
+                ddlSystemValue: '<%= PageLangs.Get("eform036_validate_System","系統類別為必填！") %>',
+                txtGistValue: '<%= PageLangs.Get("eform036_validate_Gist","主旨為必填！") %>',
+                txtRemarkValue: '<%= PageLangs.Get("eform036_validate_Remark","原因說明為必填！") %>',
             };
         </script>
     </form>

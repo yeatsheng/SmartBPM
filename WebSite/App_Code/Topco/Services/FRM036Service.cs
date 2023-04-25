@@ -92,11 +92,13 @@ public class FRM036Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"SELECT BPRoleID FROM FRM036_R1 WHERE Status = 'Y' AND CoCode = @CoCode AND SystemId=@SystemId");
-            var sqlParams = new { CoCode = cocode, SystemId = systemid };
+            dynamic sqlParams = new System.Dynamic.ExpandoObject();
+            sqlParams.CoCode = cocode;
+            sqlParams.SystemId = systemid;
             var result = ee.ExecuteScalar(sql, sqlParams);
             if (result == null)
             {
-                sql = string.Format(@"SELECT BPRoleID FROM FRM036_R1 WHERE Status = 'Y' AND CoCode = '*' AND SystemId=@SystemId");
+                sqlParams.CoCode = "*";
                 result = ee.ExecuteScalar(sql, sqlParams);
             }
             return result != null ? result.ToString() : string.Empty;
