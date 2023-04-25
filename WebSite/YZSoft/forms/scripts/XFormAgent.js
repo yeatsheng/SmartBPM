@@ -3295,30 +3295,47 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
                 langData = TOPCO.ajax(apiUrl);
             }
 
+            action.result.children.sort(function (a, b) { return new Date(b.FinishAt) - new Date(a.FinishAt); });
+
+            isBreak = false;
             Ext.each(action.result.children, function (data, index, countriesItSelf) {
                 if (data) {
 
                     //批次發單申請人同收件人，不顯示第一關選項
                     if (index === 0 && data.AgentAccount == 'sa' && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
 
+                    if (isBreak === true) return;
+
+                    var procStep = '關卡';
+                    var returnToApplicant = '退回發起人';
+                    var appendText = '加簽';
+
                     //進行關卡選項內容多語化置換
                     if (langData !== undefined && langData[data.NodeName] !== undefined) {
                         data.NodeName = langData[data.NodeName];
-                    }                    
-                    var optionText = data.NodeName + ' - ' + data.OwnerDisplayName;
-
-                    if (data.IsConsignStep === true) {
-                        var appendText = '加簽';
-                        if (langData !== undefined && langData[appendText] !== undefined) {
-                            appendText = langData[appendText];
-                        }  
-                        optionText = data.NodeName + ' - ' + data.RecipientDisplayName + '(' + appendText+')';
+                        procStep = langData[procStep];
+                        returnToApplicant = langData[returnToApplicant];
+                        appendText = langData[appendText];
                     }
-                    
+
+                    if (data.NodeName.indexOf('開始') >= 0) {
+                        data.NodeName = returnToApplicant;
+                        isBreak = true;
+                    }
+
+                    var procInfo = procStep + '：' + data.NodeName;
+                    var optionText = data.OwnerDisplayName + '(' + procInfo + ')';
+
+                    if (data.IsConsignStep === true) optionText = data.RecipientDisplayName + '(' + procInfo + ') - ' + appendText;
+
+                    if ($(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find("option:contains('" + optionText + "')").length > 0) return;
+
                     var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(optionText, data.StepID);
                     agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).addOption(newOp);
                 }
             });
+
+            $(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find('option:last').prop("selected", true);
         },
         failure: function (action) {
             YZSoft.alert(action.result.errorMessage);
