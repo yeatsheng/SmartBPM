@@ -268,6 +268,9 @@ TOPCO = {
         $('button').attr('disabled', true);
         $('div.yz-xform-field-trigger-date').remove();
 
+        $('label').removeAttr('for');
+        $('label').removeAttr('id');
+
         var $extraButtons = $('div.Btns');
         $extraButtons.find('input').removeAttr('disabled');
         $extraButtons.find('select').removeAttr('disabled');
@@ -281,6 +284,7 @@ TOPCO = {
         $('div[id*="divRemind"]').find('input').removeAttr('disabled');
 
         $('div.FBtn button').removeAttr('disabled');
+
 
     },//鎖住表單上所有控件
     clearEmptyItem: function (data, tableName, mustHasValColNames) {
