@@ -71,11 +71,13 @@ public class FRM036Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"SELECT BPChainID FROM FRM036_R1 WHERE Status = 'Y' AND CoCode = @CoCode AND SystemId=@SystemId");
-            var sqlParams = new { CoCode = cocode, SystemId = systemid };
+            dynamic sqlParams = new System.Dynamic.ExpandoObject();
+            sqlParams.CoCode = cocode;
+            sqlParams.SystemId = systemid;
             var result = ee.ExecuteScalar(sql, sqlParams);
             if (result == null)
             {
-                sql = string.Format(@"SELECT BPChainID FROM FRM036_R1 WHERE Status = 'Y' AND CoCode = '*' AND SystemId=@SystemId");
+                sqlParams.CoCode = "*";
                 result = ee.ExecuteScalar(sql, sqlParams);
             }
             return result != null ? result.ToString() : string.Empty;
@@ -291,7 +293,7 @@ public class FRM036Service
             {
                 forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
                 sql = string.Format(@"with BPM as (
-                      SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio
+                      SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), t.TaskID) as FormUrl
                       FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
                       inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
                       WHERE t.State = N'Approved' and e.Cocode = @CoCode and e.SUser = @SUser
@@ -299,7 +301,7 @@ public class FRM036Service
 		              and Convert(nvarchar(10), e.ApplyDate, 111) >= @StartDate
 		              and Convert(nvarchar(10), e.ApplyDate, 111) <= @EndDate
 		              {0}),K2 as (
-                      select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio
+                      select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as FormUrl
                       from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY
                       where eFormAction = N'START' and eFormStatus = N'FILED' 
 		              and Cocode = @CoCode and SUser = @SUser and DocID = @FormId
@@ -320,7 +322,7 @@ public class FRM036Service
                 sqlParams.EndDate = end.ToString("yyyyMMdd");
                 sqlParams.FormInstID = "%" + forminstid + "%";
                 forminstidstr = !forminstid.Equals("0") ? " and eFormInstID like :FormInstID " : "";
-                sql = string.Format(@"select A.cocode OriCocode, A.cocode, A.eforminstid as FormInstID, A.id, A.eforminstfolio as Folio, 
+                sql = string.Format(@"select A.cocode OriCocode, A.cocode, A.eforminstid as FormInstID, A.id, A.eforminstfolio as Folio, A.ItemClient||'?FormStatus='||A.EFORMSTATUS||'&'||'FormAction='||A.EFORMACTION||'&'||'FormInstSN='||A.EFORMINSTID||'&'||'ProcInstID='||A.PROCINSTID||'&'||'doc_type='||A.DOC_TYPE||'&'||'cocode='||A.COCODE as FormUrl,
                       A.suser, A.susername, to_char(A.sdatetime,'yyyyMMdd') as sdatetime, A.xuser, A.xusername,to_char(A.xdatetime,'yyyyMMdd') as xdatetime, 
                       A.eformaction, A.procinstid, A.actinstid, A.itemclient, A.eformstatus, 
                       A.priority, A.doc_type, A.nextuser, A.nextusername

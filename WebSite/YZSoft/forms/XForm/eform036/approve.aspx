@@ -106,7 +106,7 @@
                                 <tr class="table-warning">
                                     <td class="d-none"></td>
                                     <td>
-                                        <div class="row">
+                                        <div class="row TitleTleft">
                                             <div class="col-12">
                                                 <span class="font-red">*</span>
                                                 <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>
@@ -121,7 +121,7 @@
                                     <td class="d-none">
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                     <td>
-                                        <div id="divChangeInfo" class="row bg-yellow">
+                                        <div id="divChangeInfo" class="row bg-yellow TitleTleft fw-bolder">
                                             <div class="col-12">
                                                 <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
                                                 <aspxform:XLabel ID="lblPlatFormName" runat="server"></aspxform:XLabel>
