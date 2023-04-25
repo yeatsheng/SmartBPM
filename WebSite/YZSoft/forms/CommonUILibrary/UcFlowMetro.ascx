@@ -59,7 +59,7 @@
 
             if ($actionCell.html() === '送件') {
                 $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Send", "送件")%>');
-                if (i > 0 && $($trHistory[i - 1]).find('td.ActionCell').hasClass('reject') === false) {
+                if (i > 0 && hisInfo[i].stepName.indexOf('開始') < 0) {
                     $actionCell.html('<%=PageLangs.Get("EForm_Action_AGREE", "同意")%>');
                 }
             }
