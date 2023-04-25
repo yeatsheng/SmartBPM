@@ -385,13 +385,6 @@
         TOPCO.FnsReady.push(function () {
             TOPCO.lockRejectForm();
             GetCostCentre();
-            var now = new Date(); //當前日期
-            var today = formatInputDate(now);
-            var nowDay = now.getDate(); //當前日
-            var nowMonth = now.getMonth(); //當前月
-            var nowYear = now.getFullYear(); //當前年
-            var date = nowYear + nowMonth + nowDay;
-            $('#dtpEndDate input').val(today);
         });
             validateMsg = {
                 FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',

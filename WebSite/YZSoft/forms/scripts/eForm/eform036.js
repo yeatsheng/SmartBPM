@@ -59,8 +59,18 @@ function SystemValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
     $('#divD1 select').val('');
-    $('#dtpStartDate input').val('');
-    $('#dtpEndDate input').val('');
+    var now = new Date(); //當前日期
+    var today = formatInputDate(now);
+    var nowDay = now.getDate(); //當前日
+    var nowMonth = now.getMonth(); //當前月
+    var nowYear = now.getFullYear(); //當前年
+    if (nowMonth == 0) {
+        nowYear = nowYear - 1;
+        nowMonth = 12;
+    }
+    var prevdate = nowYear + '/' + nowMonth + '/' + nowDay;
+    $('#dtpEndDate input').val(today);
+    $('#dtpStartDate input').val(prevdate);
     if (val !== '') {
         $('#divStep3').removeClass('d-none');
         $('#divData').removeClass('d-none');
@@ -326,4 +336,12 @@ function GetCostCentre() {
             alert(queryFormError);
         }
     });
+}
+//格式化日期字串為yyyy/MM/dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
