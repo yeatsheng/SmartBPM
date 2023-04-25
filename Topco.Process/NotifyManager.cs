@@ -2,10 +2,7 @@
 using BPM.Server;
 using BPM.Server.OAL;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Topco.Utility.Services;
 
 namespace Topco.Process
@@ -26,17 +23,16 @@ namespace Topco.Process
             try
             {
                 var allSteps = BPMTask.GetAllHumanSteps(taskId);
-                var applyAccount = allSteps.FirstOrDefault(x => x.NodeName == "開始")?.OwnerAccount;
+                var applyAccount = allSteps.FirstOrDefault(x => x.NodeName == "開始")?.HandlerAccount;
+                var handlerAccounts = allSteps.Where(x => !string.IsNullOrEmpty(x.HandlerAccount)).Select(x => x.HandlerAccount).Distinct().ToList();
 
-                foreach (BPMProcStep step in allSteps)
+                foreach (var handlerAccount in handlerAccounts)
                 {
-                    var account = step.OwnerAccount;
+                    if (handlerAccount == applyAccount) continue;
 
-                    if (account == applyAccount) continue;
+                    if (receivers.Any(x => x.Account == handlerAccount)) continue;
 
-                    if (receivers.Any(x => x.Account == account)) continue;
-
-                    receivers.Add(User.FromAccount(step.OwnerAccount));
+                    receivers.Add(User.FromAccount(handlerAccount));
                 }
 
                 if (receivers.Any())
