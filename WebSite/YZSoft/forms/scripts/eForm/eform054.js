@@ -1,12 +1,13 @@
 ﻿var formId = "FRM054";
 
 $(document).ready(function () {
-
+    
     TOPCO.FnBeforeDraft = function (data) {
+        debugger;
         //暫存前事件
         return applyDoTransaction(data);
     }
-
+    
     TOPCO.FnBeforeSubmit = function (data) {
         //送件前事件
         //return approveDoTransaction(data);
