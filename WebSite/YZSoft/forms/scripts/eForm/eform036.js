@@ -116,6 +116,10 @@ function SystemValueChange(val, e, target) {
     }
     return true;
 }
+function FormInstIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').attr('url'));
+    return true;
+}
 function PlatValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
@@ -187,13 +191,14 @@ function GetFormData() {
     if ($('#txtFormInstID input').val() !== '')
         forminstid = $('#txtFormInstID input').val();
     var formdata = '';
-    $('#ddlEFormInstID select').empty();
-    $('#ddlEFormInstID select').append($('<option>').val('').text('請選擇...'));
+    $('#ddlFormInstID select').empty();
+    $('#ddlFormInstID select').append($('<option>').val('').text('請選擇...'));
     if (cocode == "" && empno == "" && formid == "" && start == "" && end == "" && forminstid == "") return;
 
     var resultcocode = "";
     var resultforminstid = "";
     var resultfolio = "";
+    var resulturl = "";
 
     TOPCO.showLoading();
     $.ajax({
@@ -206,13 +211,15 @@ function GetFormData() {
                 resultcocode = v.CoCode;
                 resultforminstid = v.FormInstID;
                 resultfolio = v.Folio;
+                resulturl = v.FormUrl;
                 if (type === '1') {
                     resultcocode = v.COCODE;
                     resultforminstid = v.FORMINSTID;
                     resultfolio = v.FOLIO;
+                    resulturl = v.FORMURL;
                 }
                 formdata = '(' + resultcocode + ') ' + resultforminstid + ' ' + resultfolio;
-                $('#ddlEFormInstID select').append($('<option>').val(resultforminstid).text(formdata));
+                $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url',resulturl));
             });
             TOPCO.showLoading(false);
         },
@@ -262,13 +269,13 @@ function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
     for (var i = 0; i < length; i++) {
-        if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlEFormInstID').find('select option:selected').text()) {
+        if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
             return;
         }
     }
     grid.appendBlock(0);//增加一行明細
-    $("div[id=lblChangeInfo]").eq(length).find('span').text($('#ddlEFormInstID').find('select option:selected').text());
+    $("div[id=lblChangeInfo]").eq(length).find('span').text($('#ddlFormInstID').find('select option:selected').text());
     $('[id=tableD2]').each(function () {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
