@@ -45,8 +45,9 @@
         //各關卡是否開放同意及瞭解鈕
         var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var chairman=_procSrv.GetBPRoleUser("A", "Chairman");
-        var authoritydirector=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "AuthorityDirector");
-        authoritydirector = !string.IsNullOrEmpty(authoritydirector) ? authoritydirector : "";
+        var authoritydirector = "";
+        if (new List<string> { "H", "H01", "P" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))
+            authoritydirector = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "AuthorityDirector");
         var allowDept = new List<string> { "00G00", "000D0", "00G50" }.Exists(x => x == formData.APP_EFORM_COMMON.ApplyDeptNO);
         var allowCocode = new List<string> { "J07", "J10", "J17", "J18" }.Exists(x => x == formData.APP_EFORM_COMMON.Cocode);
         var bpStation = GetBPstation();
