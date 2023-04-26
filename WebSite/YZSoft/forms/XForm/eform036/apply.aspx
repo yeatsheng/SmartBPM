@@ -36,11 +36,10 @@
         atcDocType.DataSource = new System.Data.DataTable();
         atcDocType.DataBind();
 
-        atcChangeData1.DataSource = srv.GetCostCentre(LoginUser.CoCode);
-        atcChangeData1.DataBind();
-
-        UcAtcDocType.CoCode = LoginUser.CoCode;
-        UcAtcDocType.DataBind();
+        UcAtcSourceData1.CoCode = LoginUser.CoCode;
+        UcAtcSourceData1.DataBind();
+        UcAtcChangeData1.CoCode = LoginUser.CoCode;
+        UcAtcChangeData1.DataBind();
 
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
@@ -317,19 +316,16 @@
                                                                 <aspxform:XTextBox ID="txtSourceData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblSourceData1" runat="server" Text="123"></aspxform:XLabel>
                                                                 <div id="divAtcSourceData">
-                                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcDocType" />
+                                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcSourceData1" />
                                                                 </div>
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChangeData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                                <cc1:AutoComplete ID="atcChangeData1" runat="server" CssClass="d-none" ValueField="DEPTNO" TextField="DEPTNO_DEPTABBV" SearchField="DEPTNO,DEPTABBV">
-                                                                    <Columns>
-                                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" Title="部門代碼" Width="70px" />
-                                                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" Title="部門簡稱" Width="70px" />
-                                                                    </Columns>
-                                                                </cc1:AutoComplete>
+                                                                <div id="divAtcChangeData">
+                                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcChangeData1" />
+                                                                </div>
                                                                 <aspxform:XDateTimePicker ID="dtpChangeData1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                                                 <aspxform:XDropDownList ID="ddlChangeData1" runat="server" CssClass="w-25"></aspxform:XDropDownList>
                                                             </td>
