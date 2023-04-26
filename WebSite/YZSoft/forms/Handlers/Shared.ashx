@@ -235,4 +235,23 @@ public class Shared : YZServiceHandler
         }
         return null;
     }
+    /// <summary>
+    /// 送LOG資訊給GrayLog
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public void SendLog(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<LogModel>();
+
+            _logSrv.Log(data.Level, data.Message);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }        
+    }
 }

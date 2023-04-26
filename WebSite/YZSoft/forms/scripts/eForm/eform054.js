@@ -1,22 +1,23 @@
 ﻿var formId = "FRM054";
 
 $(document).ready(function () {
-
+    
     TOPCO.FnBeforeDraft = function (data) {
+        debugger;
         //暫存前事件
-        return doTransaction(data);
+        return applyDoTransaction(data);
     }
-
+    
     TOPCO.FnBeforeSubmit = function (data) {
         //送件前事件
-        return doTransaction(data);
+        //return approveDoTransaction(data);
     }
 });
 TOPCO.FnsReady.push(function () {
     TOPCO.lockRejectForm();
 });
 
-function doTransaction(data) {
+function applyDoTransaction(data) {
     TOPCO.tempData = data;
     
     if (!validation(data)) return false;
@@ -50,6 +51,8 @@ function doTransaction(data) {
     });
     return true;
 }
+
+
 
 function validation(data) {
 
