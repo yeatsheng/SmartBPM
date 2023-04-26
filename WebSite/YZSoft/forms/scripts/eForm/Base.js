@@ -364,7 +364,7 @@ TOPCO = {
 
                 if (cLength < 0) continue;
 
-                
+
 
                 var cValue = fValue[cName];
 
@@ -403,13 +403,52 @@ TOPCO = {
         var bi = -1;
         if (g)
             bi = YZSoft.forms.field.GridBase.hitTestBlock(g, vp.y);
-        if (typeof (e) == "undefined") {            
+        if (typeof (e) == "undefined") {
             if (agent.findGridFromTableName('', tableName))
                 agent.findGridFromTableName('', tableName).deleteBlocks(bi, 1);
         } else {
             agent.findGridFromTableName(Ext.getDom(e), tableName).deleteBlocks(index - 1, 1);
         }
-    }//刪除當前明細行
+    },//刪除當前明細行
+    resetAutoComplete: function ($table, rowNum) {
+
+        var matchParams = window[$table.attr('id') + '_txt_Text_parameter'];
+
+        if ($table.length === 0) return '';
+
+        var id = $table.attr('id');
+
+        if (matchParams === undefined) return id;
+
+        var cloneParams = Object.assign({}, matchParams);
+        var $input = $table.find('#' + cloneParams.InputID);
+        var $hidden = $table.find('#' + cloneParams.hiddenInputID);
+        var $bpmInput = $table.find('#' + id + '_xtxt_Text');
+        var $bpmHidden = $table.find('#' + id + '_xtxt_Value');
+        var $span = $table.find('#span_' + cloneParams.InputID);
+        var newID = rowNum != undefined ? rowNum + '_' + id : TOPCO.generateGUID();
+
+        cloneParams.InputID = cloneParams.InputID.replaceAll(id, newID);
+        cloneParams.hiddenInputID = cloneParams.hiddenInputID.replaceAll(id, newID);
+
+        $table.attr('id', newID);
+        $input.attr('id', cloneParams.InputID);
+        $hidden.attr('id', cloneParams.hiddenInputID);
+        $bpmInput.attr('id', $bpmInput.attr('id').replaceAll(id, newID));
+        $bpmHidden.attr('id', $bpmHidden.attr('id').replaceAll(id, newID));
+        $span.attr('id', $span.attr('id').replaceAll(id, newID));
+
+        AutoComplete_Init('AutoComplete_GetDataSource.aspx', cloneParams);
+
+        return newID;
+    },//明細自動初始設定
+    generateGUID: function () {
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+            const r = Math.random() * 16 | 0;
+            const v = c == 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+        });
+    }//取得GUID
 };
 
 try {

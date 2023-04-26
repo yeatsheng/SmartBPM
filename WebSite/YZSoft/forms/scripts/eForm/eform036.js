@@ -121,7 +121,7 @@ function PlatValueChange(val, e, target) {
     return true;
 }
 function ChangeColumnTypeValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());   
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
 function ControlTypeValueChange(val, e, target) {
@@ -136,15 +136,17 @@ function SourceControlTypeValueChange(val, type, e, target) {
         return false;
     }
     else if (source === 'AutoComplete') {
-        $(target).parent().parent().find('table').attr('id', _uuid());
-        $(target).parent().parent().find('#hidOldCDeptNo input').val($(target).parent().parent().find('table').find('input[type=hidden]').val());
-        $(target).parent().parent().find('#hidOldCDeptAbbv input').val($(target).parent().parent().find('table').find('input[type=text]').val());
-        $(target).parent().parent().find('table').removeClass('d-none');
+
+        //TODO 比照原始資料調整
+        //$(target).parent().parent().find('table').attr('id', _uuid());
+        //$(target).parent().parent().find('#hidOldCDeptNo input').val($(target).parent().parent().find('table').find('input[type=hidden]').val());
+        //$(target).parent().parent().find('#hidOldCDeptAbbv input').val($(target).parent().parent().find('table').find('input[type=text]').val());
+        //$(target).parent().parent().find('table').removeClass('d-none');
     }
     else {
         $(target).parent().parent().find('table').addClass('d-none');
     }
-    return true;    
+    return true;
 }
 function ChangeControlTypeValueChange(val, type, e, target) {
     var change = $(target).parent().parent().find('select option:selected').attr('change');
@@ -152,8 +154,13 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         return false;
     }
     else if (change === 'AutoComplete') {
-        $(target).parent().parent().find('table').attr('id', _uuid());
-        $(target).parent().parent().find('table').removeClass('d-none');
+
+        //TODO Sample
+        var $tr = $(target).parent().parent();
+        var $table = $tr.find('div#divAtcSourceData table');
+        var rowNum = $tr.find('#gnoD2 span').html();
+        var realId = TOPCO.resetAutoComplete($table, rowNum);
+        if (realId != '') $('#' + realId).removeClass('d-none');
     }
     else {
         $(target).parent().parent().find('table').addClass('d-none');
@@ -219,7 +226,7 @@ function GetFormData() {
                     resulturl = v.FORMURL;
                 }
                 formdata = '(' + resultcocode + ') ' + resultforminstid + ' ' + resultfolio;
-                $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url',resulturl));
+                $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl));
             });
             TOPCO.showLoading(false);
         },
@@ -252,7 +259,7 @@ function GetControl(obj) {
 
             $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').empty();
             $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text('請選擇...'));
-                
+
             $.each(data, function (k, v) {
                 $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
             });
@@ -307,7 +314,7 @@ function GetDocType(val, str, el) {
     var doctype = val;
     var cacheName = atcDocType_txt_Text_parameter.extraParams.cacheName;
     TOPCO.ajax('../../Handlers/eForm036.ashx?method=GetDocType', { CacheName: cacheName, CoCode: cocode, Empno: empno, DocType: doctype });
-    return false;   
+    return false;
 }
 function GetCostCentre() {
     var cocode = YZSoft.LoginUser.CoCode;
