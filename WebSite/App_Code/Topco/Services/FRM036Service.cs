@@ -351,7 +351,7 @@ public class FRM036Service
                       FROM (
 	                  SELECT DISTINCT replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak.resak015 else resda.resda065 END,1,3),'XX','') as CoCode,
 		              resdd.resdd001 as FormID, resca.resca003 as FormName, resdd.resdd002 as FormInstID,	
-		              resda.resda031 as Folio, 
+		              resda.resda031 as Folio, '/EFNET/src/FRM/'+resdd.resdd001+'/'+resdd.resdd001+'.aspx?formStatus=Display&sheetNo='+resdd.resdd002+'&FormType=Sent' as FormUrl,
 		              Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) as SDateTime, Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) as XDateTime,  
 		              resak.resak002 as SUserName, resak.resak001 as SUser
 	                  FROM resdd

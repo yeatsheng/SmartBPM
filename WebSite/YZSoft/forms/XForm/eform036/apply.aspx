@@ -53,7 +53,6 @@
         ddlPlatFormId.XDataBind = ddlPlatFormId.GetBPMBindingString(masterTable);
         hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
 
-
         ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
         hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
@@ -66,7 +65,6 @@
         ucSelectCoSign.DialogSource = srv.GetCoSign(LoginUser.CoCode);
 
         tableD1.SetGridAttr(d1Table);
-        ddlFormInstID.XDataBind = ddlFormInstID.GetBPMBindingString(d1Table);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(d1Table);
         lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
         tableD2.SetGridAttr(d2Table);
@@ -82,7 +80,6 @@
         dtpChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
         ddlChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
-        hidFormUrl.HiddenExpress = string.Format("javascript('FormInstIDValueChange',{0})", ddlFormInstID.XDataBind);
 
 
         hidOldCDeptNo.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
@@ -260,7 +257,6 @@
                                         <tr>
                                             <td>
                                                 <aspxform:XDropDownList ID="ddlFormInstID" runat="server" CssClass="w-75"></aspxform:XDropDownList>
-                                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "選擇")%></button>
                                             </td>
                                         </tr>
@@ -290,6 +286,7 @@
                                                     </div>
                                                     <div class="col-11">
                                                         <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
+                                                        <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </div>
                                                 </div>
                                                 <table class="table table-bordered mt-3" id="tableD2" runat="server">

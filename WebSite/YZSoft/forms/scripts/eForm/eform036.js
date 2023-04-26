@@ -116,10 +116,6 @@ function SystemValueChange(val, e, target) {
     }
     return true;
 }
-function FormInstIDValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').attr('url'));
-    return true;
-}
 function PlatValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
@@ -280,6 +276,7 @@ function addD1Row() {
     }
     grid.appendBlock(0);//增加一行明細
     $("div[id=lblChangeInfo]").eq(length).find('span').text($('#ddlFormInstID').find('select option:selected').text());
+    $("div[id=hidFormUrl]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('url'));
     $('[id=tableD2]').each(function () {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
