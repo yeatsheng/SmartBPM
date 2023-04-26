@@ -33,9 +33,6 @@ public partial class YZSoft_forms_CommonUILibrary_eform036_UcAtcCostCentre : Bas
 
     private void initControlData()
     {
-        var masterTable = "FRM036";
-        atcCostCentre.XDataBindText = atcCostCentre.GetBPMBindingString(tableName: masterTable, colName: "DEPTABBV");
-        atcCostCentre.XDataBindValue = atcCostCentre.GetBPMBindingString(tableName: masterTable, colName: "DEPTNO");
         atcCostCentre.DataSource = _srv.GetCostCentre(CoCode);
         atcCostCentre.DataBind();
     }

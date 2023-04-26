@@ -140,10 +140,13 @@ function SourceControlTypeValueChange(val, type, e, target) {
         return false;
     }
     else if (source === 'AutoComplete') {
-        $(target).parent().parent().find('#atcSourceData1').removeClass('d-none');
+        $(target).parent().parent().find('table').attr('id', _uuid());
+        $(target).parent().parent().find('#hidOldCDeptNo input').val($(target).parent().parent().find('table').find('input[type=hidden]').val());
+        $(target).parent().parent().find('#hidOldCDeptAbbv input').val($(target).parent().parent().find('table').find('input[type=text]').val());
+        $(target).parent().parent().find('table').removeClass('d-none');
     }
     else {
-        $(target).parent().parent().find('#atcSourceData1').addClass('d-none');
+        $(target).parent().parent().find('table').addClass('d-none');
     }
     return true;    
 }
@@ -153,10 +156,11 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         return false;
     }
     else if (change === 'AutoComplete') {
-        $(target).parent().parent().find('#atcChangeData1').removeClass('d-none');
+        $(target).parent().parent().find('table').attr('id', _uuid());
+        $(target).parent().parent().find('table').removeClass('d-none');
     }
     else {
-        $(target).parent().parent().find('#atcChangeData1').addClass('d-none');
+        $(target).parent().parent().find('table').addClass('d-none');
     }
     return true;
 }
@@ -352,4 +356,15 @@ function formatInputDate(date) {
     var day = date.getDate();
 
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+function _uuid() {
+    var d = Date.now();
+    if (typeof performance !== 'undefined' && typeof performance.now === 'function') {
+        d += performance.now(); //use high-precision timer if available
+    }
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        var r = (d + Math.random() * 16) % 16 | 0;
+        d = Math.floor(d / 16);
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+    });
 }
