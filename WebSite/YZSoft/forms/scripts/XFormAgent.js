@@ -2352,6 +2352,10 @@ Ext.define('YZSoft.XForm.Agent', {
             catch (err) {
                 var errorMessage = Ext.isString(err) ? err : err.msg || err.message;
 
+                TOPCO.log(TOPCO.LogLevel.Warning, (errorMessage + '\n' + err.stack));
+
+                //TODO 輸出錯誤訊息調整
+                errorMessage = '執行期間出錯，請再試一次';
                 Ext.log({
                     msg: errorMessage,
                     level: 'error',
@@ -2366,6 +2370,8 @@ Ext.define('YZSoft.XForm.Agent', {
                         errorMessage: errorMessage
                     }
                 }), '*');
+
+                TOPCO.showLoading(false);
             }
         }
         else if (params.method == 'fire') {
