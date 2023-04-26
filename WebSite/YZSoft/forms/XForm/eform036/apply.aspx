@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
@@ -38,10 +39,13 @@
         atcChangeData1.DataSource = srv.GetCostCentre(LoginUser.CoCode);
         atcChangeData1.DataBind();
 
+        UcAtcDocType.CoCode = LoginUser.CoCode;
+        UcAtcDocType.DataBind();
+
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
         {
-            rblReportClass.Items.Add(new ListItem("建越工程日誌","3"));
+            rblReportClass.Items.Add(new ListItem("建越工程日誌", "3"));
         }
 
         ddlSystemId.XDataBind = ddlSystemId.GetBPMBindingString(masterTable);
@@ -97,8 +101,8 @@
         lblSystemTitle.Text = PageLangs.Get("EForm036_SystemId", "系統類別");
         lblGistTitle.Text = PageLangs.Get("EForm036_Gist", "主旨");
         lblRemarkTitle.Text = PageLangs.Get("EForm036_Remark", "原因說明");
-        lblDateTitle.Text= PageLangs.Get("EForm036_ReportDate", "欲調整日期");
-        lblWeekTitle.Text= PageLangs.Get("EForm036_ReportWeek", "欲調整週數");
+        lblDateTitle.Text = PageLangs.Get("EForm036_ReportDate", "欲調整日期");
+        lblWeekTitle.Text = PageLangs.Get("EForm036_ReportWeek", "欲調整週數");
         ucSelectCoSign.DialogBtnText = PageLangs.Get("EForm005_staff unit", "會簽幕僚單位");
         btnAddD2.Text = PageLangs.Get("EForm036_AddApply", "加入異動資料");
         foreach (ListItem listItem in ddlSystemId.Items)
@@ -152,12 +156,12 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                           <%=PageLangs.Get("EForm036_FinishDate", "需求完成日")%>
+                            <%=PageLangs.Get("EForm036_FinishDate", "需求完成日")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dtpFinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                         </div>
-                    </div>                   
+                    </div>
                     <div class="row TBborder mt-4">
                         <div class="col-12 ContentB bg-gray fw-bolder">
                             <%=PageLangs.Get("EForm036_Step2", "Step 2. 填寫異動主旨與說明")%>
@@ -208,7 +212,7 @@
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm036_Step2", "表單發起日")%>
-                            </div>                          
+                            </div>
                             <div class="col-6 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <div class="symbol">&nbsp;~&nbsp;</div>
@@ -229,9 +233,9 @@
                             </div>
                         </div>
                         <div class="row TBborder Report d-none">
-                            <div class="col-2 Title bg-gray">                               
+                            <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblDateTitle" runat="server"></aspxform:XLabel>
-                                <aspxform:XLabel ID="lblWeekTitle" runat="server"></aspxform:XLabel>                               
+                                <aspxform:XLabel ID="lblWeekTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpReportDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -251,22 +255,22 @@
                         </div>
                         <div id="divData" class="row TBborder TitleTleft d-none">
                             <div id="divD1" class="col-12 d-none">
-                                <table id="tableData" class="table table-bordered" >
+                                <table id="tableData" class="table table-bordered">
                                     <tr class="table-secondary">
-                                            <td>
-                                                <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原資料(請依查詢結果選擇異動表單)")%></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <aspxform:XDropDownList ID="ddlFormInstID" runat="server" CssClass="w-75"></aspxform:XDropDownList>
-                                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "選擇")%></button>
-                                            </td>
-                                        </tr>
+                                        <td>
+                                            <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原資料(請依查詢結果選擇異動表單)")%></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <aspxform:XDropDownList ID="ddlFormInstID" runat="server" CssClass="w-75"></aspxform:XDropDownList>
+                                            <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "選擇")%></button>
+                                        </td>
+                                    </tr>
                                 </table>
                                 <table class="table table-bordered" id="tableD1" runat="server">
-                                    <thead class="table-secondary">                                        
+                                    <thead class="table-secondary">
                                         <tr class="table-warning">
                                             <td class="d-none"></td>
                                             <td>
@@ -276,17 +280,18 @@
                                                         <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>
                                                         <span id="weberpexp" class="d-none"><%=PageLangs.Get("EForm036_WebERPExp", "(成本中心異動, 將提報原始及異動後之單位主管簽核)")%></span>
                                                     </div>
-                                                </div>                         
+                                                </div>
                                             </td>
-                                        </tr>                                        
+                                        </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td class="d-none"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                            <td class="d-none">
+                                                <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                             <td>
                                                 <div id="divChangeInfo" class="row bg-yellow">
                                                     <div class="col-1">
-                                                        <button class="btn btn-danger" style="height:38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
+                                                        <button class="btn btn-danger" style="height: 38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
                                                     </div>
                                                     <div class="col-11">
                                                         <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
@@ -315,7 +320,7 @@
                                                                 <aspxform:XTextBox ID="txtSourceData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblSourceData1" runat="server" Text="123"></aspxform:XLabel>
                                                                 <div id="divAtcSourceData">
-                                                                    <uc3:UcAtcCostCentre runat="server" />
+                                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcDocType" />
                                                                 </div>
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -341,7 +346,7 @@
                                                     <tfoot>
                                                         <tr class="text-center">
                                                             <td colspan="5">
-                                                                <aspxform:XAddBlockButton id="btnAddD2" CssClass="btn btn-secondary" runat="server" TableName="FRM036_D2" DataSource="Topco_BPM"></aspxform:XAddBlockButton>
+                                                                <aspxform:XAddBlockButton ID="btnAddD2" CssClass="btn btn-secondary" runat="server" TableName="FRM036_D2" DataSource="Topco_BPM"></aspxform:XAddBlockButton>
                                                                 <%--<button class="btn btn-secondary" type="button" onclick="addD2Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button>--%>
                                                             </td>
                                                         </tr>
@@ -355,7 +360,7 @@
                                 </table>
                             </div>
                         </div>
-                    </div>                    
+                    </div>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -377,7 +382,7 @@
                         </div>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
-                    </div>                  
+                    </div>
                 </div>
             </section>
             <footer>
@@ -386,20 +391,20 @@
                 <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
-        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
-		TOPCO.FnBeforeDraft = function (data) {
-            return applyDoTransaction(data);
-		}
+            TOPCO.FnBeforeDraft = function (data) {
+                return applyDoTransaction(data);
+            }
 
-		TOPCO.FnBeforeSubmit = function (data) {
-            return applyDoTransaction(data);
-		}
-		
-        TOPCO.FnsReady.push(function () {
-            TOPCO.lockRejectForm();
-            GetCostCentre();
-        });
+            TOPCO.FnBeforeSubmit = function (data) {
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnsReady.push(function () {
+                TOPCO.lockRejectForm();
+                GetCostCentre();
+            });
             validateMsg = {
                 FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',
                 ddlSystemValue: '<%= PageLangs.Get("eform036_validate_System","系統類別為必填！") %>',
