@@ -426,7 +426,7 @@ TOPCO = {
         var $bpmInput = $table.find('#' + id + '_xtxt_Text');
         var $bpmHidden = $table.find('#' + id + '_xtxt_Value');
         var $span = $table.find('#span_' + cloneParams.InputID);
-        var newID = rowNum != undefined ? rowNum + '_' + id : TOPCO.generateGUID();
+        var newID = rowNum != undefined ? 'RowNum' + rowNum + id : TOPCO.generateGUID();
 
         cloneParams.InputID = cloneParams.InputID.replaceAll(id, newID);
         cloneParams.hiddenInputID = cloneParams.hiddenInputID.replaceAll(id, newID);
