@@ -140,7 +140,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
         var $table = $tr.find('div#divAtcSourceData table');
         var rowNum = $tr.find('#gnoD2 span').html();
         var realId = TOPCO.resetAutoComplete($table, rowNum);
-        if (realId != '') $('#' + realId).removeClass('d-none');
+        if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
         //TODO 比照原始資料調整
         //$(target).parent().parent().find('table').attr('id', _uuid());
         //$(target).parent().parent().find('#hidOldCDeptNo input').val($(target).parent().parent().find('table').find('input[type=hidden]').val());
@@ -164,7 +164,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         var $table = $tr.find('div#divAtcChangeData table');
         var rowNum = $tr.find('#gnoD2 span').html();
         var realId = TOPCO.resetAutoComplete($table, rowNum);
-        if (realId != '') $('#' + realId).removeClass('d-none');
+        if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
     }
     else {
         $(target).parent().parent().find('table').addClass('d-none');
@@ -320,43 +320,43 @@ function GetDocType(val, str, el) {
     TOPCO.ajax('../../Handlers/eForm036.ashx?method=GetDocType', { CacheName: cacheName, CoCode: cocode, Empno: empno, DocType: doctype });
     return false;
 }
-function GetCostCentre() {
-    var cocode = YZSoft.LoginUser.CoCode;
-    if (cocode == "") return;
+//function GetCostCentre() {
+//    var cocode = YZSoft.LoginUser.CoCode;
+//    if (cocode == "") return;
 
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm036.ashx?DateFormat=text&method=GetCostCentre&CoCode=' + cocode,
-        success: function (result) {
-            try {
-                if (result.indexOf('errorMessage') < 0) {
-                    var $divAtcSourceData = $('#divAtcSourceData');
-                    $divAtcSourceData.html(TOPCO.convertToHTML(result));
-                    TOPCO.showLoading(false);
-                    return;
-                }
+//    TOPCO.showLoading();
+//    $.ajax({
+//        type: 'Get',
+//        url: '../../Handlers/eForm036.ashx?DateFormat=text&method=GetCostCentre&CoCode=' + cocode,
+//        success: function (result) {
+//            try {
+//                if (result.indexOf('errorMessage') < 0) {
+//                    var $divAtcSourceData = $('#divAtcSourceData');
+//                    $divAtcSourceData.html(TOPCO.convertToHTML(result));
+//                    TOPCO.showLoading(false);
+//                    return;
+//                }
 
-                //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
-                var data = JSON.parse(result);
-                if (typeof (JSON.parse(result)) == 'object') {
-                    alert(data.errorMessage);
-                    TOPCO.showLoading(false);
-                    return;
-                }
+//                //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
+//                var data = JSON.parse(result);
+//                if (typeof (JSON.parse(result)) == 'object') {
+//                    alert(data.errorMessage);
+//                    TOPCO.showLoading(false);
+//                    return;
+//                }
 
-            } catch (e) {
-                console.log(result);
-            }
+//            } catch (e) {
+//                console.log(result);
+//            }
 
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
-}
+//            TOPCO.showLoading(false);
+//        },
+//        error: function (jqXHR, textStatus, errorThrown) {
+//            TOPCO.showLoading(false);
+//            alert(queryFormError);
+//        }
+//    });
+//}
 //格式化日期字串為yyyy/MM/dd
 function formatInputDate(date) {
     var year = date.getFullYear();

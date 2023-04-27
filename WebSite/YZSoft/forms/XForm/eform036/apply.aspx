@@ -396,7 +396,6 @@
 
             TOPCO.FnsReady.push(function () {
                 TOPCO.lockRejectForm();
-                GetCostCentre();
             });
             validateMsg = {
                 FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',
