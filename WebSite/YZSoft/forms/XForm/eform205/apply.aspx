@@ -32,12 +32,20 @@
         }
         else
         {
+            ddlNewCocode.XDataBind = ddlNewCocode.GetBPMBindingString(masterTable);
+            hidNewCoName.XDataBind = hidNewCoName.GetBPMBindingString(masterTable);
+            ddlDeptNo.XDataBind = ddlDeptNo.GetBPMBindingString(masterTable);
+            hidDeptName.XDataBind = hidDeptName.GetBPMBindingString(masterTable);
             txtEmpNameC.XDataBind = txtEmpNameC.GetBPMBindingString(masterTable);
             txtEmpNameE.XDataBind = txtEmpNameE.GetBPMBindingString(masterTable);
             txtEmpNo.XDataBind = txtEmpNo.GetBPMBindingString(masterTable);
             txtDutyScript.XDataBind = txtDutyScript.GetBPMBindingString(masterTable);
             txtLocation.XDataBind = txtLocation.GetBPMBindingString(masterTable);
             txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);
+            rblGender.XDataBind = rblGender.GetBPMBindingString(masterTable);
+            hidGenderText.XDataBind = hidGenderText.GetBPMBindingString(masterTable);
+            rblMailRequire.XDataBind = rblMailRequire.GetBPMBindingString(masterTable);
+            hidMailRequireText.XDataBind = hidMailRequireText.GetBPMBindingString(masterTable);
 
             atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
             atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
@@ -65,6 +73,15 @@
             txtSUser.XDataBind = txtSUser.GetBPMBindingString(d1Table);
             txtXUser.XDataBind = txtXUser.GetBPMBindingString(d1Table);
 
+            hidNewCoName.Express = string.Format("javascript('CocodeValueChange',{0})", ddlNewCocode.XDataBind);
+            hidNewCoName.HiddenExpress = string.Format("javascript('CocodeValueChange',{0})", ddlNewCocode.XDataBind);
+            hidDeptName.Express = string.Format("javascript('DeptValueChange',{0})", ddlDeptNo.XDataBind);
+            hidDeptName.HiddenExpress = string.Format("javascript('DeptValueChange',{0})", ddlDeptNo.XDataBind);
+            hidGenderText.Express = string.Format("javascript('GenderValueChange',{0})", rblGender.XDataBind);
+            hidGenderText.HiddenExpress = string.Format("javascript('GenderValueChange',{0})", rblGender.XDataBind);
+            hidMailRequireText.Express = string.Format("javascript('MailRequireValueChange',{0})", rblMailRequire.XDataBind);
+            hidMailRequireText.HiddenExpress = string.Format("javascript('MailRequireValueChange',{0})", rblMailRequire.XDataBind);
+
             PageInit(srv);
         }
     }
@@ -72,11 +89,10 @@
     protected void PageInit(FRM205Service srv)
     {
         var cocodes = srv.GetFRM205_R3(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID);
-        System.Data.DataTable dtCocode = srv.GetCorporation(cocodes);
-        ddlCocode.DataSource = dtCocode;
-        ddlCocode.DataBind();
+        ddlNewCocode.DataSource = srv.GetCorporation(cocodes);
+        ddlNewCocode.DataBind();
         ListItem listItem = new ListItem { Value = "", Text = "" };
-        ddlCocode.Items.Insert(0, listItem);
+        ddlNewCocode.Items.Insert(0, listItem);
 
         System.Data.DataTable dtCom = srv.GetComputers(LoginUser.CoCode);
         ddlComputer.DataSource = dtCom;
@@ -179,7 +195,8 @@
                             <span><%=PageLangs.Get("eform205_CoCode", "公司別")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <asp:DropDownList ID="ddlCocode" runat="server" CssClass="form-select w-25" DataValueField="cocode" DataTextField="coabbv" onchange="getDeptListByCocode();getLeaderAndAssistByCocode();" />
+                            <aspxform:XDropDownList ID="ddlNewCocode" DataValueField="cocode" DataTextField="coabbv" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidNewCoName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -215,16 +232,11 @@
                             <span><%=PageLangs.Get("eform205_Gender", "性別")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <div class="col-12 tr-box">
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="gender" id="rbtMale" value="M">
-                                    <label class="form-check-label" for="rbtMale"><%=PageLangs.Get("eform205_Gender_Male", "男")%></label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="gender" id="rbtFemale" value="F">
-                                    <label class="form-check-label" for="rbtFemale"><%=PageLangs.Get("eform205_Gender_Female", "女")%></label>
-                                </div>
-                            </div>
+                            <aspxform:XRadioButtonList ID="rblGender" runat="server" RepeatDirection="Horizontal">
+                                <asp:ListItem Value="M" Text="男"></asp:ListItem>
+                                <asp:ListItem Value="F" Text="女"></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                            <aspxform:XTextBox ID="hidGenderText" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -242,7 +254,8 @@
                             <span><%=PageLangs.Get("eform205_Dept", "所屬部門")%></span>
                         </div>
                         <div class="col-4 ContentB">
-                            <asp:DropDownList ID="ddlDept" runat="server" CssClass="form-select" DataValueField="deptno" DataTextField="deptname" />
+                            <aspxform:XDropDownList ID="ddlDeptNo" DataValueField="deptno" DataTextField="deptname" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <div class="form-check form-check-inline">
@@ -345,16 +358,11 @@
                             <span><%=PageLangs.Get("eform205_MailRequire", "Mail需求")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <div class="col-12 tr-box">
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="needMail" id="rbYes" value="Y">
-                                    <label class="form-check-label" for="rbYes"><%=PageLangs.Get("eform205_MoreAccounts_YES", "需要")%></label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="needMail" id="rbNo" value="N">
-                                    <label class="form-check-label" for="rbNo"><%=PageLangs.Get("eform205_MoreAccounts_NO", "不需要")%></label>
-                                </div>
-                            </div>
+                            <aspxform:XRadioButtonList ID="rblMailRequire" runat="server" RepeatDirection="Horizontal">
+                                <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
+                                <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                            <aspxform:XTextBox ID="hidMailRequireText" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <%--報到前置作業--%>
