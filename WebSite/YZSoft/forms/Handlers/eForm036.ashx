@@ -85,18 +85,42 @@ public class eForm036 : YZServiceHandler
         return dt;
     }
 
-    public void GetDocType(HttpContext context)
+    public object GetDocType(HttpContext context)
     {
-        var yzReq = new YZRequest(context);
-        var json = yzReq.GetPostData();
-        var data = JsonConvert.DeserializeObject<PostData>(json);
-        var cacheName = data.CacheName;
-        var cocode = data.CoCode;
-        var empno = data.Empno;
-        var doctype = data.DocType;
-        var dt = new System.Data.DataTable();
-        dt = _frmSrv.GetDocType(cocode, empno, doctype);
-        HttpContext.Current.Session[cacheName] = dt;
+        //var yzReq = new YZRequest(context);
+        //var json = yzReq.GetPostData();
+        //var data = JsonConvert.DeserializeObject<PostData>(json);
+        //var cacheName = data.CacheName;
+        //var cocode = data.CoCode;
+        //var empno = data.Empno;
+        //var doctype = data.DocType;
+        //var dt = new System.Data.DataTable();
+        //dt = _frmSrv.GetDocType(cocode, empno, doctype);
+        //HttpContext.Current.Session[cacheName] = dt;
+
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("CoCode");
+        var empno = yz.GetString("Empno");
+        var doctype = yz.GetString("DocType");
+
+        var uc = new UserControl();
+        var ucAtcDocType = uc.LoadControl("~/YZSoft/forms/CommonUILibrary/eform036/UcAtcDocType.ascx");//載入對應的控件
+        var ucType = ucAtcDocType.GetType();//取得對應控件的型態
+        var html = string.Empty;
+
+        ucType.GetProperty("CoCode").SetValue(ucAtcDocType, cocode, null);//設定控件的屬性
+        ucType.GetProperty("Empno").SetValue(ucAtcDocType, empno, null);//設定控件的屬性
+        ucType.GetProperty("DocType").SetValue(ucAtcDocType, doctype, null);//設定控件的屬性
+        ucAtcDocType.DataBind();//控件綁定
+
+        using (var myTextWriter = new StringWriter(new StringBuilder()))
+        using (var myWriter = new HtmlTextWriter(myTextWriter))
+        {
+            ucAtcDocType.RenderControl(myWriter);//輸出控件html格式
+            html = myTextWriter.ToString();
+        }
+
+        return html;
     }
     public object GetCostCentre(HttpContext context)
     {

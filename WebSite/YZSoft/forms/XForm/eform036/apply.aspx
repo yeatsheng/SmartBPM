@@ -13,6 +13,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform036/UcAtcCostCentre.ascx" TagPrefix="uc3" TagName="UcAtcCostCentre" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform036/UcAtcDocType.ascx" TagPrefix="uc3" TagName="UcAtcDocType" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -32,9 +33,6 @@
         ddlPlatFormId.DataSource = srv.GetPlatForm(LoginUser.CoCode);
         ddlPlatFormId.DataBind();
         ddlPlatFormId.Items.Insert(0, "請選擇...");
-
-        atcDocType.DataSource = new System.Data.DataTable();
-        atcDocType.DataBind();
 
         UcAtcSourceData1.CoCode = LoginUser.CoCode;
         UcAtcSourceData1.DataBind();
@@ -191,12 +189,8 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm036_EFormClass", "表單類別")%>
                             </div>
-                            <div class="col-10 ContentB">
-                                <cc1:AutoComplete ID="atcDocType" runat="server" ValueField="doc_type" TextField="doc_type_desc" SearchField="doc_type,doc_type_desc">
-                                    <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="doc_type_desc" Title="表單類別" Width="500px" />
-                                    </Columns>
-                                </cc1:AutoComplete>
+                            <div class="col-10 ContentB" id="divAtcDocType">
+                                <uc3:UcAtcDocType runat="server" ID="UcAtcDocType" />
                             </div>
                         </div>
                         <div class="row TBborder EForm d-none">
