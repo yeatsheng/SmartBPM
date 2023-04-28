@@ -272,7 +272,7 @@
                             <aspxform:XTextBox ID="hidDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <aspxform:XCheckBox ID="chkOtherDept" runat="server" Value="Oteher" Text="其他" />
+                            <aspxform:XCheckBox ID="chkOtherDept" runat="server" Value="Other" Text="其他" />
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtDeptName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="true"></aspxform:XTextBox>
@@ -307,7 +307,7 @@
                             </div>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <aspxform:XCheckBox ID="chkOtherLeader" runat="server" Value="Oteher" Text="其他" />
+                            <aspxform:XCheckBox ID="chkOtherLeader" runat="server" Value="Other" Text="其他" />
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtLeaderName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="true"></aspxform:XTextBox>
@@ -333,7 +333,7 @@
                             </div>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <aspxform:XCheckBox ID="chkOtherAssist" runat="server" Value="Oteher" Text="其他" />
+                            <aspxform:XCheckBox ID="chkOtherAssist" runat="server" Value="Other" Text="其他" />
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtAssistName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="true"></aspxform:XTextBox>
