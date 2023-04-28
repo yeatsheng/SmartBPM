@@ -293,6 +293,7 @@ function addD1Row() {
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
     })
     $('#atcDocType_txt_Text').attr('disabled', true);
+    $('#atcDocType').css('background-color', '#e9ecef');
     $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
 
     var table = $('#tableD1').find('tr #tableD2:eq(' + length + ')');
@@ -309,6 +310,7 @@ function delD1Row(obj) {
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
     if (length === 1) {
         $('#atcDocType_txt_Text').attr('disabled', false);
+        $('#atcDocType').css('background-color', '#fff');
     }
     grid.deleteBlocks(index - 1, 1);
 }
