@@ -519,10 +519,13 @@
                 }
             }
 
-            fillCosignUsers();          
+      
 
 
             var frm205 = agent.FormTablesByName.FRM205.Rows[0];
+            if (frm205['DestinationUserB'] == '' || frm205['DestinationUserB'] == undefined) {
+                fillCosignUsers();    
+            }
             var now = new Date();
             var formatedDate = formatInputDate(now);
             $('#dtpDate input').val(formatedDate);
