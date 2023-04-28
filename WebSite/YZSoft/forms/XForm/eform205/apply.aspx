@@ -32,7 +32,7 @@
         }
         else
         {
-            dtpHireDate.XDataBind = dtpHireDate.GetBPMBindingString(masterTable);
+            dtpDate.XDataBind = dtpDate.GetBPMBindingString(masterTable);
             ddlNewCocode.XDataBind = ddlNewCocode.GetBPMBindingString(masterTable);
             hidNewCoName.XDataBind = hidNewCoName.GetBPMBindingString(masterTable);
             ddlDeptNo.XDataBind = ddlDeptNo.GetBPMBindingString(masterTable);
@@ -85,6 +85,8 @@
             txtDeptName.HiddenExpress = string.Format("javascript('OtherValueChange',{0},\"DropDownList\")", chkOtherDept.XDataBind);
             txtLeaderName.HiddenExpress = string.Format("javascript('OtherValueChange',{0},\"AutoComplete\")", chkOtherLeader.XDataBind);
             txtAssistName.HiddenExpress = string.Format("javascript('OtherValueChange',{0},\"AutoComplete\")", chkOtherAssist.XDataBind);
+            hidHireDate.Express = string.Format("javascript('DateValueChange',{0})", dtpDate.XDataBind);
+            hidHireDate.HiddenExpress = string.Format("javascript('DateValueChange',{0})", dtpDate.XDataBind);
             hidNewCoName.Express = string.Format("javascript('CocodeValueChange',{0})", ddlNewCocode.XDataBind);
             hidNewCoName.HiddenExpress = string.Format("javascript('CocodeValueChange',{0})", ddlNewCocode.XDataBind);
             hidDeptName.Express = string.Format("javascript('SelectValueChange',{0})", ddlDeptNo.XDataBind);
@@ -95,6 +97,8 @@
             hidGenderText.HiddenExpress = string.Format("javascript('GenderValueChange',{0})", rblGender.XDataBind);
             hidMailRequireText.Express = string.Format("javascript('MailRequireValueChange',{0})", rblMailRequire.XDataBind);
             hidMailRequireText.HiddenExpress = string.Format("javascript('MailRequireValueChange',{0})", rblMailRequire.XDataBind);
+
+            hidHireDate.XDataBind = hidHireDate.GetBPMBindingString(masterTable);
 
             PageInit(srv);
         }
@@ -195,7 +199,8 @@
                             <span><%=PageLangs.Get("eform205_HireDate", "報到日期")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpHireDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XDateTimePicker ID="dtpDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XTextBox ID="hidHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -502,16 +507,17 @@
                 }
             }
 
-            var now = new Date();
-
-            var formatedDate = formatInputDate(now);
-
-            $("#dtpHireDate input").val(formatedDate);
-
             fillCosignUsers();          
 
 
             var frm205 = agent.FormTablesByName.FRM205.Rows[0];
+            var now = new Date();
+            var formatedDate = formatInputDate(now);
+            $('#dtpDate input').val(formatedDate);
+            if (frm205['HireDate'] != '' && frm205['HireDate'] != undefined) {
+                $('#dtpDate input').val(frm205['HireDate']);
+                $('#hidHireDate input').val(frm205['HireDate']);
+            }
             if (frm205['DeptNo'] == '') {
                 $('input[name=chkOtherDept]').attr('checked', true);
                 $('#txtDeptName input').attr('disabled', false);

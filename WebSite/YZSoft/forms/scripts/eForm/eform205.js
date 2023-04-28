@@ -155,6 +155,11 @@ function SelectValueChange(val, e, target) {
 
     return true;
 }
+function DateValueChange(val, e, target) {
+    $(target).find('input').val($('#dtpDate input').val());
+
+    return true;
+}
 function GenderValueChange(val, e, target) {
     if (val == 'M')
         $(target).find('input').val(valueText["MaleText"]);
