@@ -2,7 +2,6 @@
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
-    fillMasterFormData();
     fillD1Table(data);
 
     if (!validation(data)) return false;
@@ -18,45 +17,6 @@ function approveDoTransaction(data) {
     TOPCO.tempData = data;
 
     return true;
-}
-function fillMasterFormData() {
-    let gender;
-    let genderInputs = $('input[name=gender]');
-    for (var i = 0; i < genderInputs.length; i++) {
-        if (genderInputs[i].checked) {
-            gender = genderInputs[i].value;
-        }
-    }
-    let mailReq;
-    let mailReqInputs = $('input[name=needMail]');
-    for (var i = 0; i < mailReqInputs.length; i++) {
-        if (mailReqInputs[i].checked) {
-            mailReq = mailReqInputs[i].value;
-        }
-    }
-
-    if ($('#cbOtherDept').is(':checked')) {
-        TOPCO.setFormValue(formId, 'DeptNo', '');
-        TOPCO.setFormValue(formId, 'DeptName', $('#tbOtherDept').val());
-    }
-    //else {
-    //    TOPCO.setFormValue(formId, 'DeptNo', $('#ddlDept :selected').val());
-    //    TOPCO.setFormValue(formId, 'DeptName', $('#ddlDept :selected').text());
-    //}
-
-    if ($('#cbOtherLeader').is(':checked')) {
-        TOPCO.setFormValue(formId, 'Leader', '');
-        TOPCO.setFormValue(formId, 'LeaderName', $('#tbOtherLeader').val());
-    }
-
-    if ($('#cbOtherAssist').is(':checked')) {
-        TOPCO.setFormValue(formId, 'Assist', '');
-        TOPCO.setFormValue(formId, 'AssistName', $('#tbOtherAssist').val());
-    }
-
-    TOPCO.setFormValue(formId, 'Computer', $('#ddlComputer :selected').val());
-    TOPCO.setFormValue(formId, 'ComputerText', $('#ddlComputer :selected').text());
-    TOPCO.setFormValue(formId, 'HireDate', $('#cpHireDate').val().replaceAll("-", "/"));
 }
 function fillD1Table(data) {
     let jobs = document.getElementsByName("jobtype");
@@ -118,7 +78,18 @@ function fillCosignUsers() {
 
 function validation(data) {
     var msg = '';
-
+    if (data.FormData.FRM205.DeptNo == '')
+        data.FormData.FRM205.DeptName = $('#txtDeptName input').val();
+    else
+        data.FormData.FRM205.DeptName = $('#hidDeptName input').val();
+    if (data.FormData.FRM205.Leader == '')
+        data.FormData.FRM205.LeaderName = $('#txtLeaderName input').val();
+    else
+        data.FormData.FRM205.LeaderName = $('#atcLeaderList_txt_Text').val();
+    if (data.FormData.FRM205.Assist == '')
+        data.FormData.FRM205.AssistName = $('#txtAssistName input').val();
+    else
+        data.FormData.FRM205.AssistName = $('#atcAssistList_txt_Text').val();
     if (data.FormData.FRM205.NewCocode == undefined || data.FormData.FRM205.NewCocode.length == 0) msg += validateMsg["txtCocodeValue"] + '\r\n';
     if (data.FormData.FRM205.EmpNameC == undefined || data.FormData.FRM205.EmpNameC.length == 0) msg += validateMsg["txtEmpNameCValue"] + '\r\n';
     if (data.FormData.FRM205.EmpNameE == undefined || data.FormData.FRM205.EmpNameE.length == 0) msg += validateMsg["txtEmpNameEValue"] + '\r\n';
@@ -151,27 +122,18 @@ function validation(data) {
 
     return msg == '';
 }
-//格式化日期字串為yyyy-MM-dd
+//格式化日期字串為yyyy/MM/dd
 function formatInputDate(date) {
     var year = date.getFullYear();
     var mon = date.getMonth() + 1;
     var day = date.getDate();
 
-    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
-}
-function getLeaderAndAssistByCocode(obj, cols, val) {
-    let cocode = $('#ddlCocode :selected').val();
-
-    var leaderCacheName = atcLeaderList_txt_Text_parameter.extraParams.cacheName;
-    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&newcocode=' + cocode);
-
-    var assistCacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
-    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 function CocodeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
 
-    let cocode = $('#ddlNewCocode select').val();
+    let cocode = val;
     if (cocode == '') return;
     let optionsHTML = '';
     let options = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDeptList&&newcocode=' + cocode);
@@ -180,9 +142,15 @@ function CocodeValueChange(val, e, target) {
         $('#ddlDeptNo select').append($('<option>').val(options[i].DEPTNO).text(options[i].DEPTABBV));
     }
 
+    var leaderCacheName = atcLeaderList_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&newcocode=' + cocode);
+
+    var assistCacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
+
     return true;
 }
-function DeptValueChange(val, e, target) {
+function SelectValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
 
     return true;
@@ -200,4 +168,34 @@ function MailRequireValueChange(val, e, target) {
     else
         $(target).find('input').val(valueText["NotNeedText"]);
     return true;
+}
+function OtherValueChange(val,type, e, target) {
+    if (val == '1') {
+        $(target).find('input').attr('disabled', false);
+        $(target).css('background-color', '#fff');
+        if (type == 'DropDownList') {
+            $(target).parent().parent().find('select').parent().parent().parent().parent().css('background-color', '#e9ecef');
+            $(target).parent().parent().find('select').attr('disabled', true);
+            $(target).parent().parent().find('select').val('');
+        }
+        else {
+            $(target).parent().parent().find('table input').parent().parent().parent().parent().css('background-color', '#e9ecef');
+            $(target).parent().parent().find('table input').attr('disabled', true);
+            $(target).parent().parent().find('table input').val('');
+        }
+    }
+    else {
+        $(target).find('input').attr('disabled', true);
+        $(target).find('input').val('');
+        $(target).css('background-color', '#e9ecef');
+        if (type == 'DropDownList') {
+            $(target).parent().parent().find('select').parent().parent().parent().parent().css('background-color', '#fff');
+            $(target).parent().parent().find('select').attr('disabled', false);
+        }
+        else {
+            $(target).parent().parent().find('table input').parent().parent().parent().parent().css('background-color', '#fff');
+            $(target).parent().parent().find('table input').attr('disabled', false);
+        }
+    }
+    return false;
 }
