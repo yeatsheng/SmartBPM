@@ -519,15 +519,14 @@
                 }
             }
 
-      
-
-
             var frm205 = agent.FormTablesByName.FRM205.Rows[0];
+            //暫存後再開啟會一直帶入會簽人員，這邊進行排除，避免太多會簽人員無法暫存或送件
             if (frm205['DestinationUserB'] == '' || frm205['DestinationUserB'] == undefined) {
                 fillCosignUsers();    
             }
             var now = new Date();
             var formatedDate = formatInputDate(now);
+            //暫存帶入主表的值及欄位狀態啟用不啟用的顯示設定
             $('#dtpDate input').val(formatedDate);
             if (frm205['HireDate'] != '' && frm205['HireDate'] != undefined) {
                 $('#dtpDate input').val(frm205['HireDate']);
@@ -564,6 +563,14 @@
             }
             else {
                 $('#txtAssistName input').val('');
+            }
+
+            //暫存帶入明細Repeater已存入的勾選值
+            var d1length = agent.FormTablesByName.FRM205_D1.Rows.length;
+            for (var i = 0; i < d1length; i++) {
+                var row = agent.FormTablesByName.FRM205_D1.Rows[i];
+                $('div[name=jobtype]').eq(i).find('table input[value=' + row['Result']+']').attr("checked", true);
+
             }
         });
         validateMsg = {
