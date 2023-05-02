@@ -34,10 +34,10 @@
         ddlPlatFormId.DataBind();
         ddlPlatFormId.Items.Insert(0, "請選擇...");
 
-        UcAtcSourceData1.CoCode = LoginUser.CoCode;
-        UcAtcSourceData1.DataBind();
-        UcAtcChangeData1.CoCode = LoginUser.CoCode;
-        UcAtcChangeData1.DataBind();
+        UcAtcSource.CoCode = LoginUser.CoCode;
+        UcAtcSource.DataBind();
+        UcAtcChange.CoCode = LoginUser.CoCode;
+        UcAtcChange.DataBind();
 
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
@@ -71,20 +71,24 @@
         tableD2.SetGridAttr(d2Table);
         ddlChangeColumnType.XDataBind = ddlChangeColumnType.GetBPMBindingString(d2Table);
         hidChangeColumnName.XDataBind = hidChangeColumnName.GetBPMBindingString(d2Table);
-        hidOldCDeptNo.XDataBind = hidOldCDeptNo.GetBPMBindingString(d2Table);
-        hidOldCDeptAbbv.XDataBind = hidOldCDeptAbbv.GetBPMBindingString(d2Table);
+
+        txtSource.XDataBind = txtSource.GetBPMBindingString(d2Table);
+
+        hidSourceData1.Express = string.Format("javascript('TextSourceValueChange',{0})", txtSource.XDataBind);
+        hidSourceData1.HiddenExpress = string.Format("javascript('TextSourceValueChange',{0})", txtSource.XDataBind);
+
+
+        hidSourceData1.XDataBind = hidSourceData1.GetBPMBindingString(d2Table);
+        hidChangeData1.XDataBind = hidChangeData1.GetBPMBindingString(d2Table);
+
 
         txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
-        txtSourceData1.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
-        lblSourceData1.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
-        txtChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
-        dtpChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
-        ddlChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
+        txtSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
+        lblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
+        txtChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
+        dtpChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
+        ddlChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
-
-
-        hidOldCDeptNo.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
-        hidOldCDeptAbbv.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
     }
     /// <summary>
     /// 初始化多語系
@@ -307,21 +311,21 @@
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="table-light">
-                                                                <aspxform:XTextBox ID="txtSourceData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                                <aspxform:XLabel ID="lblSourceData1" runat="server" Text="123"></aspxform:XLabel>
+                                                                <aspxform:XTextBox ID="txtSource" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <aspxform:XLabel ID="lblSource" runat="server" Text="123"></aspxform:XLabel>
                                                                 <div id="divAtcSourceData">
-                                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcSourceData1" />
+                                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcSource" />
                                                                 </div>
-                                                                <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                                <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidSourceData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
-                                                                <aspxform:XTextBox ID="txtChangeData1" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <div id="divAtcChangeData">
-                                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcChangeData1" />
+                                                                    <uc3:UcAtcCostCentre runat="server" ID="UcAtcChange" />
                                                                 </div>
-                                                                <aspxform:XDateTimePicker ID="dtpChangeData1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                                <aspxform:XDropDownList ID="ddlChangeData1" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                                                <aspxform:XDateTimePicker ID="dtpChange" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                                <aspxform:XDropDownList ID="ddlChange" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                                                                <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="align-middle">
                                                                 <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
