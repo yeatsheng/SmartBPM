@@ -137,6 +137,7 @@ function CocodeValueChange(val, e, target) {
     if (cocode == '') return;
     let optionsHTML = '';
     let options = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDeptList&&newcocode=' + cocode);
+    $('#ddlDeptNo select').empty();
     $('#ddlDeptNo select').append($('<option>').val('').text(''));
     for (var i = 0; i < options.length; i++) {
         $('#ddlDeptNo select').append($('<option>').val(options[i].DEPTNO).text(options[i].DEPTABBV));
