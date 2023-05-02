@@ -375,3 +375,15 @@ function TextSourceValueChange(val, e, target) {
 
     return true;
 }
+function atcCostCentreOnChange(e, row, text) {
+    if (e.target.id.indexOf('Source') != -1) {
+        $('#hidSourceData1 input').val(text);
+        $('#hidOldCDeptNo input').val(row.DEPTNO);
+        $('#hidOldCDeptAbbv input').val(row.DEPTABBV);
+    }
+    else if (e.target.id.indexOf('Change') != -1) {
+        $('#hidChangeData1 input').val(text);
+        $('#hidNewCDeptNo input').val(row.DEPTNO);
+        $('#hidNewCDeptAbbv input').val(row.DEPTABBV);
+    }
+}

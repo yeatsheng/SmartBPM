@@ -71,6 +71,10 @@
         tableD2.SetGridAttr(d2Table);
         ddlChangeColumnType.XDataBind = ddlChangeColumnType.GetBPMBindingString(d2Table);
         hidChangeColumnName.XDataBind = hidChangeColumnName.GetBPMBindingString(d2Table);
+        hidOldCDeptNo.XDataBind = hidOldCDeptNo.GetBPMBindingString(d2Table);
+        hidOldCDeptAbbv.XDataBind = hidOldCDeptAbbv.GetBPMBindingString(d2Table);
+        hidNewCDeptNo.XDataBind = hidNewCDeptNo.GetBPMBindingString(d2Table);
+        hidNewCDeptAbbv.XDataBind = hidNewCDeptAbbv.GetBPMBindingString(d2Table);
 
         txtSource.XDataBind = txtSource.GetBPMBindingString(d2Table);
 
@@ -317,6 +321,8 @@
                                                                     <uc3:UcAtcCostCentre runat="server" ID="UcAtcSource" />
                                                                 </div>
                                                                 <aspxform:XTextBox ID="hidSourceData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -326,6 +332,8 @@
                                                                 <aspxform:XDateTimePicker ID="dtpChange" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                                                 <aspxform:XDropDownList ID="ddlChange" runat="server" CssClass="w-25"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidNewCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidNewCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="align-middle">
                                                                 <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
