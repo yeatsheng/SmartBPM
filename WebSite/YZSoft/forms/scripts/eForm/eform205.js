@@ -143,9 +143,11 @@ function CocodeValueChange(val, e, target) {
     }
 
     var leaderCacheName = atcLeaderList_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.clearAutoComplete($('#atcLeaderList'));
     TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&newcocode=' + cocode);
 
     var assistCacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.clearAutoComplete($('#atcAssistList'));
     TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
 
     return true;

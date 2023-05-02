@@ -410,7 +410,15 @@ TOPCO = {
                 console.log(errorThrown);
             }
         });
-    }//傳送LOG紀錄
+    },//傳送LOG紀錄
+    clearAutoComplete(acTableObj) {
+        var id = $(acTableObj).attr('id');
+        var $result = $('div#' + id + '.ac_results');
+        if ($result.length === 0) return;
+
+        $result.remove();
+        AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
+    }//清空自動完成舊資料來源選項(配合CacheName)
 };
 
 try {
