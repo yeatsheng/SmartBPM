@@ -198,7 +198,7 @@ function GetFormData() {
     var type = $('#ddlSystemId select').val();
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
-    var formid = $('#atcDocType_txt_Value').val();
+    var formid = $('input[id*=atcDocType_txt_Value]').val();
     var start = $('#dtpStartDate input').val();
     var end = $('#dtpEndDate input').val();
     var forminstid = "0";
@@ -244,7 +244,7 @@ function GetFormData() {
     });
 }
 
-function GetControl(obj) {
+function GetControl(obj, ChangeColumnType) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -268,8 +268,24 @@ function GetControl(obj) {
             $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text('請選擇...'));
 
             $.each(data, function (k, v) {
-                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
+                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));                
             });
+
+            if (ChangeColumnType != undefined) {
+                $('[id=tableD2]').each(function () {
+                    $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
+                    $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
+                })
+                for (var i = 0; i < ChangeColumnType.length; i++) {
+                    $(table).find('tr #ddlChangeColumnType:eq(' + i + ') select').empty();
+                    $(table).find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val('').text('請選擇...'));
+                    $.each(data, function (k, v) {
+                        $(table).find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
+                    });
+                    $(table).find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
+                }
+            }
+
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {

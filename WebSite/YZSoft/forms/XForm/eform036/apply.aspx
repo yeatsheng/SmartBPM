@@ -414,6 +414,20 @@
 
             TOPCO.FnsReady.push(function () {
                 TOPCO.lockRejectForm();
+
+                var d1length = agent.FormTablesByName.FRM036_D1.Rows.length;
+                var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
+                var changecolumn = [];
+                $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
+                if (d1length > 0)
+                    $('#divD1').removeClass('d-none');
+                if (d2length > 0) {
+                    for (var i = 0; i < d2length; i++) {
+                        var row = agent.FormTablesByName.FRM036_D2.Rows[i];
+                        changecolumn.push(row['ChangeColumnType']);
+                    }
+                    GetControl($('#tableD2'), changecolumn);
+                }
             });
             validateMsg = {
                 FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',
