@@ -528,6 +528,7 @@
             var formatedDate = formatInputDate(now);
             //暫存帶入主表的值及欄位狀態啟用不啟用的顯示設定
             $('#dtpDate input').val(formatedDate);
+            $('#hidHireDate input').val(formatedDate);
             if (frm205['HireDate'] != '' && frm205['HireDate'] != undefined) {
                 $('#dtpDate input').val(frm205['HireDate']);
                 $('#hidHireDate input').val(frm205['HireDate']);
