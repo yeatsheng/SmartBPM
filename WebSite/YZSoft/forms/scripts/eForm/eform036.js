@@ -277,12 +277,12 @@ function GetControl(obj, ChangeColumnType) {
                     $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
                 })
                 for (var i = 0; i < ChangeColumnType.length; i++) {
-                    $(table).find('tr #ddlChangeColumnType:eq(' + i + ') select').empty();
-                    $(table).find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val('').text('請選擇...'));
+                    $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').empty();
+                    $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val('').text('請選擇...'));
                     $.each(data, function (k, v) {
-                        $(table).find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
+                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
                     });
-                    $(table).find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
+                    $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
                 }
             }
 
