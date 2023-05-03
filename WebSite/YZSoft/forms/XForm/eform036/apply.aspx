@@ -47,6 +47,7 @@
 
         ddlSystemId.XDataBind = ddlSystemId.GetBPMBindingString(masterTable);
         hidSystemName.XDataBind = hidSystemName.GetBPMBindingString(masterTable);
+        dtpFinishDate.XDataBind = dtpFinishDate.GetBPMBindingString(masterTable);
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
         rblReportClass.XDataBind = rblReportClass.GetBPMBindingString(masterTable);
@@ -54,7 +55,18 @@
         ddlPlatFormId.XDataBind = ddlPlatFormId.GetBPMBindingString(masterTable);
         hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
 
-        ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
+        var formData = GetFormData<Form036Data>();
+        if (formData != null)
+        {
+            UcAtcDocType.CoCode = formData.APP_EFORM_COMMON.Cocode;
+            UcAtcDocType.Empno = formData.APP_EFORM_COMMON.ApplyEmpNo;
+            UcAtcDocType.DocType = formData.FRM036.SystemId;
+        }
+        else
+        {
+            ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
+        }
+
         hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidReportClassName.Express = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);

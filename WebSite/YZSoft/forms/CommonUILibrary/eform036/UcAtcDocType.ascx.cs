@@ -36,8 +36,8 @@ public partial class YZSoft_forms_CommonUILibrary_eform036_UcAtcDocType : BaseUs
     private void initControlData()
     {
         var masterTable = "FRM036";
-        atcDocType.XDataBindText = atcDocType.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpName");
-        atcDocType.XDataBindValue = atcDocType.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpno");
+        atcDocType.XDataBindText = atcDocType.GetBPMBindingString(tableName: masterTable, colName: "DocTypeName");
+        atcDocType.XDataBindValue = atcDocType.GetBPMBindingString(tableName: masterTable, colName: "DocType");
         atcDocType.DataSource = _srv.GetDocType(CoCode,Empno,DocType);
         atcDocType.DataBind();
     }
