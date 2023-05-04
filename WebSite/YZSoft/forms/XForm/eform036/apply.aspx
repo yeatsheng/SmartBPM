@@ -90,8 +90,12 @@
 
         txtSource.XDataBind = txtSource.GetBPMBindingString(d2Table);
 
-        hidSourceData1.Express = string.Format("javascript('TextSourceValueChange',{0})", txtSource.XDataBind);
-        hidSourceData1.HiddenExpress = string.Format("javascript('TextSourceValueChange',{0})", txtSource.XDataBind);
+        if (!string.IsNullOrEmpty(txtSource.Text))
+        {
+            hidSourceData1.Express = string.Format("javascript('TextSourceValueChange',{0})", txtSource.XDataBind);
+            hidSourceData1.HiddenExpress = string.Format("javascript('TextSourceValueChange',{0})", txtSource.XDataBind);
+        }
+
 
 
         hidSourceData1.XDataBind = hidSourceData1.GetBPMBindingString(d2Table);
@@ -420,7 +424,7 @@
                 var changecolumn = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
                 if (d1length > 0)
-                    $('#divD1').removeClass('d-none');
+                    GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
                 if (d2length > 0) {
                     for (var i = 0; i < d2length; i++) {
                         var row = agent.FormTablesByName.FRM036_D2.Rows[i];

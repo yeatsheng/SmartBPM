@@ -72,9 +72,9 @@ function SystemValueChange(val, e, target) {
         nowYear = nowYear - 1;
         nowMonth = 12;
     }
-    var prevdate = nowYear + '/' + nowMonth + '/' + nowDay;
+    var prevdate = new Date(nowYear + '/' + nowMonth + '/' + nowDay);
     $('#dtpEndDate input').val(today);
-    $('#dtpStartDate input').val(prevdate);
+    $('#dtpStartDate input').val(formatInputDate(prevdate));
     if (val !== '') {
         $('#divStep3').removeClass('d-none');
         $('#divData').removeClass('d-none');
@@ -190,14 +190,15 @@ function ReportClassValueChange(val, e, target) {
     return true;
 }
 
-function GetFormData() {
+function GetFormData(doctype) {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
-    grid.clearBlocks();
+    if (doctype === undefined)
+        grid.clearBlocks();
     $('#divD1').removeClass('d-none');
     var type = $('#ddlSystemId select').val();
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
-    var formid = $('input[id*=atcDocType_txt_Value]').val();
+    var formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val();
     var start = $('#dtpStartDate input').val();
     var end = $('#dtpEndDate input').val();
     var forminstid = "0";
@@ -297,7 +298,21 @@ function GetControl(obj, ChangeColumnType) {
                         if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
 
                         $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') div[id *= _xtxt_Value] input').val($('#tableD1').find('tr #hidOldCDeptNo:eq(' + i + ') input').val());
-                        $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val($('#tableD1').find('tr #hidOldCDeptAbbv:eq(' + i + ') input').val());
+                        $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val($('#tableD1').find('tr #hidSourceData1:eq(' + i + ') input').val());
+                    }
+                    if (change === 'TextBox')
+                        $('#tableD1').find('tr #txtChange:eq(' + i + ')').show();
+                    else if (change === 'AutoComplete') {
+                        var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
+                        var $table = $tr.find('div#divAtcChangeData table');
+                        var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
+                        var rowd2Num = $tr.find('#gnoD2 span').html();
+                        var rowNum = rowd1Num + '_' + rowd2Num;
+                        var realId = TOPCO.resetAutoComplete($table, rowNum);
+                        if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
+
+                        $('#tableD1').find('tr #divAtcChangeData:eq(' + i + ') div[id *= _xtxt_Value] input').val($('#tableD1').find('tr #hidNewCDeptNo:eq(' + i + ') input').val());
+                        $('#tableD1').find('tr #divAtcChangeData:eq(' + i + ') input[id *= _txt_Text]').val($('#tableD1').find('tr #hidChangeData1:eq(' + i + ') input').val());
                     }
                 }
             }
@@ -404,13 +419,13 @@ function TextSourceValueChange(val, e, target) {
 }
 function atcCostCentreOnChange(e, row, text) {
     if (e.target.id.indexOf('Source') != -1) {
-        $('#hidSourceData1 input').val(text);
-        $('#hidOldCDeptNo input').val(row.DEPTNO);
-        $('#hidOldCDeptAbbv input').val(row.DEPTABBV);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidSourceData1 input').val(text);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidOldCDeptNo input').val(row.DEPTNO);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidOldCDeptAbbv input').val(row.DEPTABBV);
     }
     else if (e.target.id.indexOf('Change') != -1) {
-        $('#hidChangeData1 input').val(text);
-        $('#hidNewCDeptNo input').val(row.DEPTNO);
-        $('#hidNewCDeptAbbv input').val(row.DEPTABBV);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeData1 input').val(text);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidNewCDeptNo input').val(row.DEPTNO);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
 }
