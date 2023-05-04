@@ -6,12 +6,6 @@
     ]
   },
   {
-    "outputFileName": "YZSoft/forms/scripts/eForm/eform006.min.js",
-    "inputFiles": [
-      "YZSoft/forms/scripts/eForm/eform006.js"
-    ]
-  },
-  {
     "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/SelectCoSign.min.js",
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/CommonUILibrary/SelectCoSign.js"

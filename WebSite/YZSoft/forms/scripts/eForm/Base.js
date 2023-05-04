@@ -5,6 +5,7 @@ var hintInputSizeText = '上限字數';
 
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
+    LogLevel: { Trace: 'Trace', Debug: 'Debug', Information: 'Information', Warning: 'Warning', Error: 'Error', Critical: 'Critical' },
     FnsReady: [],
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
@@ -319,7 +320,6 @@ TOPCO = {
         });
     },//跳出提示訊息
     confirm: function (msg, func, icon) {
-        debugger;
         TOPCO.initSwal();
         Swal.fire({
             icon: icon,
@@ -449,6 +449,33 @@ TOPCO = {
             return v.toString(16);
         });
     }//取得GUID
+    log: function (level, msg) {
+        var postData = {
+            Level: level,
+            Message: msg,
+        };
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/Shared.ashx?method=SendLog',
+            data: JSON.stringify(postData),
+            success: function () {
+               
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                console.log(errorThrown);
+            }
+        });
+    },//傳送LOG紀錄
+    clearAutoComplete($acTableObj) {
+
+        var id = $acTableObj.attr('id');
+        var $result = $('div#' + id + '.ac_results');
+        if ($result.length === 0) return;
+
+        $acTableObj.find('input').val('');
+        $result.remove();
+        AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
+    }//清空自動完成舊資料來源選項(配合CacheName)
 };
 
 try {
@@ -465,6 +492,7 @@ try {
 
 agent.on({
     ready: function () {
+
         try {
             TOPCO.isExecDatePickerOnChange = true;
             //表單送件時轉址位置設定
@@ -593,6 +621,7 @@ agent.on({
         if (!(TOPCO.isFromPostSave === true)) return result;
 
         TOPCO.isFromPostSave = undefined;
+
         if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
 
         TOPCO.showLoading(false);
@@ -631,5 +660,4 @@ $(window).bind('beforeunload', function (e) {
     var eipPrint = window.parent.parent.document.getElementById('panelicon');
     if (eipPrint === null || eipPrint === undefined) return;
     eipPrint.style.removeProperty('display');
-    debugger;
 });
