@@ -448,7 +448,7 @@ TOPCO = {
             const v = c == 'x' ? r : (r & 0x3 | 0x8);
             return v.toString(16);
         });
-    }//取得GUID
+    },//取得GUID
     log: function (level, msg) {
         var postData = {
             Level: level,

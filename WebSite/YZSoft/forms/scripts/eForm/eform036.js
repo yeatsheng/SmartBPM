@@ -139,16 +139,14 @@ function SourceControlTypeValueChange(val, type, e, target) {
         return false;
     }
     else if (source === 'AutoComplete') {
+        //明細內自動完成特殊寫法
         var $tr = $(target).parent().parent();
         var $table = $tr.find('div#divAtcSourceData table');
-        var rowNum = $tr.find('#gnoD2 span').html();
+        var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
+        var rowd2Num = $tr.find('#gnoD2 span').html();
+        var rowNum = rowd1Num + '_' + rowd2Num;
         var realId = TOPCO.resetAutoComplete($table, rowNum);
         if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
-        //TODO 比照原始資料調整
-        //$(target).parent().parent().find('table').attr('id', _uuid());
-        //$(target).parent().parent().find('#hidOldCDeptNo input').val($(target).parent().parent().find('table').find('input[type=hidden]').val());
-        //$(target).parent().parent().find('#hidOldCDeptAbbv input').val($(target).parent().parent().find('table').find('input[type=text]').val());
-        //$(target).parent().parent().find('table').removeClass('d-none');
     }
     else {
         $(target).parent().parent().find('table').addClass('d-none');
@@ -161,11 +159,12 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         return false;
     }
     else if (change === 'AutoComplete') {
-
-        //TODO Sample
+        //明細內自動完成特殊寫法
         var $tr = $(target).parent().parent();
         var $table = $tr.find('div#divAtcChangeData table');
-        var rowNum = $tr.find('#gnoD2 span').html();
+        var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
+        var rowd2Num = $tr.find('#gnoD2 span').html();
+        var rowNum = rowd1Num + '_' + rowd2Num;
         var realId = TOPCO.resetAutoComplete($table, rowNum);
         if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
     }
@@ -283,6 +282,23 @@ function GetControl(obj, ChangeColumnType) {
                         $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
                     });
                     $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
+
+                    var source = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('source');
+                    var change = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('change');
+                    if (source === 'TextBox')
+                        $('#tableD1').find('tr #txtSource:eq(' + i + ')').show();
+                    else if (source === 'AutoComplete') {
+                        var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
+                        var $table = $tr.find('div#divAtcSourceData table');
+                        var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
+                        var rowd2Num = $tr.find('#gnoD2 span').html();
+                        var rowNum = rowd1Num + '_' + rowd2Num;
+                        var realId = TOPCO.resetAutoComplete($table, rowNum);
+                        if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
+
+                        $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') div[id *= _xtxt_Value] input').val($('#tableD1').find('tr #hidOldCDeptNo:eq(' + i + ') input').val());
+                        $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val($('#tableD1').find('tr #hidOldCDeptAbbv:eq(' + i + ') input').val());
+                    }
                 }
             }
 
@@ -333,14 +349,6 @@ function delD1Row(obj) {
     }
     grid.deleteBlocks(index - 1, 1);
 }
-//function GetDocType(val, str, el) {
-//    var cocode = YZSoft.LoginUser.CoCode;
-//    var empno = YZSoft.LoginUser.Account;
-//    var doctype = val;
-//    var cacheName = atcDocType_txt_Text_parameter.extraParams.cacheName;
-//    TOPCO.ajax('../../Handlers/eForm036.ashx?method=GetDocType', { CacheName: cacheName, CoCode: cocode, Empno: empno, DocType: doctype });
-//    return false;
-//}
 function GetDocType(val, str, el) {
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;

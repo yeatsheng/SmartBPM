@@ -1048,16 +1048,16 @@ body {
     border-radius: 0.25em;
 }
 
-input#ext-28 {
+/*input#ext-28 {
     border-radius: 6px;
     -webkit-box-shadow: none;
     box-shadow: none;
     border: 1px solid #ddd;
     padding: 6px;
     width: 16%;
-    font-size: 14px;
+    font-size: 14px;*/
     /*background: #e2e2e2;*/
-}
+/*}
 
     input#ext-28:hover {
         opacity: 0.8;
@@ -1076,7 +1076,7 @@ input#ext-28 {
         background-color: #000;
         left: 4px;
         font-size: 24px;
-    }
+    }*/
 
 .yz-xform-field-content-wrap2 {
     font-size: 16px;
