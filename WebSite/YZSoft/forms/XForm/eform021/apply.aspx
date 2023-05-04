@@ -34,6 +34,7 @@
             hidIsShowApproveType.Value = "false";
         }
         uctApproveType.BindTable = masterTable;
+        chkNeedSeal.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
@@ -112,6 +113,11 @@
             {
                 tfootadd.Visible = true;
             }
+
+            if (item.IsShowSeal.Equals("Y"))
+            {
+                thShowSeal.Visible = true;
+            }
         }
         foreach (ListItem listItem in rblDocClass.Items)
         {
@@ -171,14 +177,22 @@
                             <tr>
                                 <th class="TBborder" style="width:100px;" id="thGno" runat="server">
                                 </th>
-                                <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
-                                    <div class="row TBborder">
+                                <th class="pt-0 pl-0 pb-0 pr-0">
+                                    <div class="row TBborder" id="thContent" runat="server">
                                         <div class="col-2 Title bg-gray">
                                             <span class="font-red">*</span>
                                             <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                                         </div>
                                         <div class="col-10 ContentB">
                                             <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="false" />
+                                        </div>
+                                    </div>
+                                    <div class="row TBborder" id="thShowSeal" runat="server">
+                                        <div class="col-2 Title bg-gray">
+                                            <%=PageLangs.Get("EForm021_NeedSeal", "用印需求")%>
+                                        </div>
+                                        <div class="col-10 ContentB">
+                                            <aspxform:XCheckBox ID="chkNeedSeal" runat="server" ReadOnly="false" />
                                         </div>
                                     </div>
                                 </th>

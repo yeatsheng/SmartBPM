@@ -85,6 +85,7 @@ public class FRM021Service
         var bpChainId = "supers-6";
         var appendUserId = "";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var overseasGroupForm = new List<string>() { "T*", "Z*" };
         if(!string.IsNullOrEmpty(formData.FRM021.ProjNo))
         {
             bpChainId = "supers-3";
@@ -94,10 +95,12 @@ public class FRM021Service
             if (!string.IsNullOrEmpty(formData.FRM021.DocType) && formData.FRM021.DocType.Equals("E"))
             {
                 bpChainId = "supers-1";
-                if (!string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
+                if (!string.IsNullOrEmpty(formData.FRM021.GroupForm)
+                    && overseasGroupForm.Contains(formData.FRM021.GroupForm))
                     appendUserId = chairman;
             }
-            else if (GetIsSbu(formData) && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
+            else if (GetIsSbu(formData) && !string.IsNullOrEmpty(formData.FRM021.GroupForm) 
+                && overseasGroupForm.Contains(formData.FRM021.GroupForm))
             {
                 bpChainId = "supers-3";
             }
