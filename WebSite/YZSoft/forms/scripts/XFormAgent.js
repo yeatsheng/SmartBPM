@@ -3317,11 +3317,15 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
                     var appendText = '加簽';
 
                     //進行關卡選項內容多語化置換
-                    if (langData !== undefined && langData[data.NodeName] !== undefined) {
-                        data.NodeName = langData[data.NodeName];
-                        procStep = langData[procStep];
-                        returnToApplicant = langData[returnToApplicant];
-                        appendText = langData[appendText];
+                    try {
+                        if (langData !== null && langData !== undefined && langData[data.NodeName] !== undefined) {
+                            data.NodeName = langData[data.NodeName];
+                            procStep = langData[procStep];
+                            returnToApplicant = langData[returnToApplicant];
+                            appendText = langData[appendText];
+                        }
+                    } catch (e) {
+                        TOPCO.log(TOPCO.LogLevel.Information, e.stack);
                     }
 
                     if (data.NodeName.indexOf('開始') >= 0) {

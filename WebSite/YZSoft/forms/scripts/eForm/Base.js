@@ -476,9 +476,10 @@ TOPCO = {
         $.ajax({
             type: 'Post',
             url: '../../Handlers/Shared.ashx?method=SendLog',
+            async: true,
             data: JSON.stringify(postData),
             success: function () {
-               
+
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 console.log(errorThrown);
