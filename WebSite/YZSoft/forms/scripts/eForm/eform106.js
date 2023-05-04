@@ -1,7 +1,10 @@
 ﻿var formId = "FRM106";
+debugger;
+
+alert("js2");
 
 $(document).ready(function () {
-    
+    setValue();
     TOPCO.FnBeforeDraft = function (data) {
         debugger;
         //暫存前事件
@@ -11,6 +14,9 @@ $(document).ready(function () {
     TOPCO.FnBeforeSubmit = function (data) {
         //送件前事件
         //return approveDoTransaction(data);
+
+        debugger;
+        setValue();
     }
 });
 TOPCO.FnsReady.push(function () {
@@ -23,7 +29,7 @@ function applyDoTransaction(data) {
     if (!validation(data)) return false;
     
     TOPCO.showLoading();
-
+    
     
     $.ajax({
         type: 'Post',
@@ -38,6 +44,8 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM106', 'DestinationUserD', data.DestinationUserD);
                 TOPCO.setFormValue('FRM106', 'DestinationUserB', data.DestinationUserB);
 
+
+                
             } catch (e) {
                 return false;
             }
@@ -210,4 +218,13 @@ function formatInputDate(date) {
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
+}
+
+//儲存發起表單欄位值
+function setValue() {
+
+    //TOPCO.setFormValue(formId, 'UseYN', $("[name = 'rblUseYN']:checked").val());
+    
+    TOPCO.setFormValue(formId, 'QualityBasis2A', $("[name = 'chkQualityBasis2AId']:checked").val());//品質依據2a
+
 }
