@@ -55,17 +55,7 @@
         ddlPlatFormId.XDataBind = ddlPlatFormId.GetBPMBindingString(masterTable);
         hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
 
-        var formData = GetFormData<Form036Data>();
-        if (formData != null)
-        {
-            UcAtcDocType.CoCode = formData.APP_EFORM_COMMON.Cocode;
-            UcAtcDocType.Empno = formData.APP_EFORM_COMMON.ApplyEmpNo;
-            UcAtcDocType.DocType = formData.FRM036.SystemId;
-        }
-        else
-        {
-            ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
-        }
+        ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
 
         hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
@@ -424,8 +414,9 @@
                 var sourcedata1 = [];
                 var changedata1 = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
-                if (d1length > 0)
+                if (d1length > 0) {
                     GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
+                }
                 if (d2length > 0) {
                     for (var i = 0; i < d2length; i++) {
                         var row = agent.FormTablesByName.FRM036_D2.Rows[i];

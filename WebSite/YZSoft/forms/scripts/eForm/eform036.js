@@ -371,13 +371,13 @@ function delD1Row(obj) {
 function GetDocType(val, str, el) {
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
-    var doctype = val;
-    if (cocode == "" || empno == "" || doctype == "") return;
+    var systemid = val;
+    if (cocode == "" || empno == "" || systemid == "") return;
 
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetDocType&CoCode=' + cocode + '&Empno=' + empno + '&DocType=' + doctype,
+        url: '../../Handlers/eForm036.ashx?method=GetDocType&CoCode=' + cocode + '&Empno=' + empno + '&SystemId=' + systemid,
         success: function (result) {
             try {
                 if (result.indexOf('errorMessage') < 0) {

@@ -101,7 +101,7 @@ public class eForm036 : YZServiceHandler
         var yz = new YZRequest(context);
         var cocode = yz.GetString("CoCode");
         var empno = yz.GetString("Empno");
-        var doctype = yz.GetString("DocType");
+        var systemid = yz.GetString("SystemId");
 
         var uc = new UserControl();
         var ucAtcDocType = uc.LoadControl("~/YZSoft/forms/CommonUILibrary/eform036/UcAtcDocType.ascx");//載入對應的控件
@@ -110,7 +110,7 @@ public class eForm036 : YZServiceHandler
 
         ucType.GetProperty("CoCode").SetValue(ucAtcDocType, cocode, null);//設定控件的屬性
         ucType.GetProperty("Empno").SetValue(ucAtcDocType, empno, null);//設定控件的屬性
-        ucType.GetProperty("DocType").SetValue(ucAtcDocType, doctype, null);//設定控件的屬性
+        ucType.GetProperty("SystemId").SetValue(ucAtcDocType, systemid, null);//設定控件的屬性
         ucAtcDocType.DataBind();//控件綁定
 
         using (var myTextWriter = new StringWriter(new StringBuilder()))

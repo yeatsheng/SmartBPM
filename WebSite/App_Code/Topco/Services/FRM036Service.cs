@@ -194,13 +194,13 @@ public class FRM036Service
     /// <param name="cocode"></param>
     /// <param name="suser"></param>
     /// <returns></returns>
-    public DataTable GetDocType(string cocode,string suser,string doctype)
+    public DataTable GetDocType(string cocode,string suser,string systemid)
     {
         var sql = "";
         var sqlParams = new { Cocode = cocode, SUser = suser };
         var dt = new DataTable();
-        doctype = !string.IsNullOrEmpty(doctype) ? doctype : "";
-        if (doctype.Equals("2"))
+        systemid = !string.IsNullOrEmpty(systemid) ? systemid : "";
+        if (systemid.Equals("2"))
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
@@ -231,7 +231,7 @@ public class FRM036Service
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
-        else if (doctype.Equals("1"))
+        else if (systemid.Equals("1"))
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
             {
@@ -242,7 +242,7 @@ public class FRM036Service
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
-        else if (doctype.Equals("4"))
+        else if (systemid.Equals("4"))
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
             {

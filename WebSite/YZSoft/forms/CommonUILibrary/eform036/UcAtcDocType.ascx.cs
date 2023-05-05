@@ -15,7 +15,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform036_UcAtcDocType : BaseUs
 
     public string CoCode { get; set; }
     public string Empno { get; set; }
-    public string DocType { get; set; }
+    public string SystemId { get; set; }
 
     public override void DataBind()
     {
@@ -38,7 +38,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform036_UcAtcDocType : BaseUs
         var masterTable = "FRM036";
         atcDocType.XDataBindText = atcDocType.GetBPMBindingString(tableName: masterTable, colName: "DocTypeName");
         atcDocType.XDataBindValue = atcDocType.GetBPMBindingString(tableName: masterTable, colName: "DocType");
-        atcDocType.DataSource = _srv.GetDocType(CoCode,Empno,DocType);
+        atcDocType.DataSource = _srv.GetDocType(CoCode,Empno, SystemId);
         atcDocType.DataBind();
     }
 }
