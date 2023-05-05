@@ -23,11 +23,13 @@
         var srv = new FRM021Service(_dbSrv);
         var _procSrv = new ProcessService();
         var formData = GetFormData<Form021Data>();
-        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
         lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
         lblLendDateTitle.Text = PageLangs.Get("EForm021_LendDate", "借出日期");
         lblRealReturnDateTitle.Text = PageLangs.Get("EForm021_RealReturnDate", "歸還日期");
+        chkNeedSeal.XDataBind = chkNeedSeal.GetBPMBindingString(masterTable);
+        chkNeedSeal.Text = PageLangs.Get("EForm021_IsNeedSeal", "需要用印");
 
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
@@ -98,6 +100,16 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
         }
+
+        if (!formData.FRM021.NeedSeal.Equals("1"))
+        {
+            thShowSeal.Visible = false;
+        }
+
+        if (!thContent.Visible && !thShowSeal.Visible)
+        {
+            thGno.Visible = false;
+        }
     }
 
 </script>
@@ -136,13 +148,21 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="TBborder d-none" style="width:100px;" id="thGno" runat="server"></th>
-                                <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
-                                    <div class="row TBborder">
+                                <th class="pt-0 pl-0 pb-0 pr-0">
+                                    <div class="row TBborder" id="thContent" runat="server">
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                                         </div>
                                         <div class="col-10 ContentB">
                                             <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true" />
+                                        </div>
+                                    </div>
+                                    <div class="row TBborder" id="thShowSeal" runat="server">
+                                        <div class="col-2 Title bg-gray">
+                                            <%=PageLangs.Get("EForm021_NeedSeal", "用印需求")%>
+                                        </div>
+                                        <div class="col-10 ContentB tr-box AlignL pl-3">
+                                            <aspxform:XCheckBox ID="chkNeedSeal" runat="server" Enabled="false" />
                                         </div>
                                     </div>
                                 </th>

@@ -28,13 +28,12 @@
         uctApproveType.EmpNo = LoginUser.UserID;
         if (!uctApproveType.HasApproveType())
         {
-            thGno.Visible = false;
             thContent.Visible = false;
-            thDelete.Visible = false;
             hidIsShowApproveType.Value = "false";
         }
         uctApproveType.BindTable = masterTable;
-        chkNeedSeal.GetBPMBindingString(masterTable);
+        chkNeedSeal.XDataBind = chkNeedSeal.GetBPMBindingString(masterTable);
+        chkNeedSeal.Text = PageLangs.Get("EForm021_IsNeedSeal", "需要用印");
 
         tableD1.SetGridAttr(d1Table);
         rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
@@ -59,6 +58,8 @@
         hidIsPersonal.HiddenExpress = string.Format("javascript('IsPersonalValueChange',{0})", ddlDocNo.XDataBind);
         hidFormatName.Express = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
         hidFormatName.HiddenExpress = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
+        hidNeedSeal.Express = string.Format("javascript('NeedSealValueChange',{0})", chkNeedSeal.XDataBind);
+        hidNeedSeal.HiddenExpress = string.Format("javascript('NeedSealValueChange',{0})", chkNeedSeal.XDataBind);
 
         var doc = srv.GetDoc(LoginUser.CoCode);
         ddlDocNo.Items.Add(new ListItem("",""));
@@ -76,6 +77,7 @@
             hidGroupForm.Text = item.GroupForm;
             hidIsShowDocClass.Text = item.IsShowDocClass;
             hidDocClassOptions.Text = item.DocClassOptions;
+            hidIsShowSeal.Text = item.IsShowSeal;
             var formattype = item.FormatOptions.Split(';');
             foreach (var type in formattype)
             {
@@ -114,9 +116,15 @@
                 tfootadd.Visible = true;
             }
 
-            if (item.IsShowSeal.Equals("Y"))
+            if (!item.IsShowSeal.Equals("Y"))
             {
-                thShowSeal.Visible = true;
+                thShowSeal.Visible = false;
+            }
+
+            if (!thContent.Visible && !thShowSeal.Visible)
+            {
+                thDelete.Visible = false;
+                thGno.Visible = false;
             }
         }
         foreach (ListItem listItem in rblDocClass.Items)
@@ -135,6 +143,7 @@
         hidGroupForm.XDataBind = hidGroupForm.GetBPMBindingString(masterTable);
         hidIsShowDocClass.XDataBind = hidIsShowDocClass.GetBPMBindingString(masterTable);
         hidDocClassOptions.XDataBind = hidDocClassOptions.GetBPMBindingString(masterTable);
+        hidIsShowSeal.XDataBind = hidIsShowSeal.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -171,6 +180,7 @@
                         <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="hidIsShowDocClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="hidDocClassOptions" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidIsShowSeal" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
                      <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
@@ -191,8 +201,9 @@
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_NeedSeal", "用印需求")%>
                                         </div>
-                                        <div class="col-10 ContentB">
-                                            <aspxform:XCheckBox ID="chkNeedSeal" runat="server" ReadOnly="false" />
+                                        <div class="col-10 ContentB tr-box AlignL pl-3">
+                                            <aspxform:XCheckBox ID="chkNeedSeal" runat="server" Enabled="false" />
+                                            <aspxform:XTextBox ID="hidNeedSeal" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                 </th>
@@ -308,28 +319,24 @@
 		}
 		
         TOPCO.FnsReady.push(function () {
-            //無專案簽核時的設定
+            //初始化設定
             $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
             $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
             var rows = agent.FormTablesByName['FRM021_D1'].Rows;
+
+            //明細數量大於1個時
             if (rows.length > 1) {
-                $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
-                /*$('#tableD1 tr:eq(1) div button').addClass('d-none');*/
-                $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+                $('#thDelete').removeClass('d-none');
+                $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
+                /*$('#tableD1 tr:eq(2) div button').addClass('d-none');*/
+                $('#thGno').removeClass('d-none');
+                $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
             }
-            //有專案簽核時的設定
-            if ($('#hidIsShowApproveType').val() == '') {
+            else {
                 $('#thDelete').addClass('d-none');
                 $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
                 $('#thGno').addClass('d-none');
                 $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
-                if (rows.length > 1) {
-                    $('#thDelete').removeClass('d-none');
-                    $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
-                    /*$('#tableD1 tr:eq(2) div button').addClass('d-none');*/
-                    $('#thGno').removeClass('d-none');
-                    $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
-                }
             }
             TOPCO.lockRejectForm();
         });
