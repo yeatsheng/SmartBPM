@@ -1,7 +1,7 @@
 ﻿var formId = "FRM106";
 debugger;
 
-alert("js2");
+alert("js4");
 
 $(document).ready(function () {
     setValue();
@@ -105,6 +105,23 @@ function validation(data) {
     return msg == '';
 }
 
+
+//031範例
+//function SystemValueChange(val, e, target) {
+//    $(target).find('input').val($(target).parent().find('select option:selected').text()); //找radio
+//    return true;
+//}
+
+function QualityBasis2AIdValueChange(val, e, target) {//2A品質依據 儲存text中文
+    //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html()); // 找後面的label
+    //return true;
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', ')); // 將選中的值以逗號分隔的形式合併
+    return true;
+}
 
 function ddlAppTypechangeapply(val, e, target) {
 
@@ -219,6 +236,8 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
+
+
 
 //儲存發起表單欄位值
 function setValue() {
