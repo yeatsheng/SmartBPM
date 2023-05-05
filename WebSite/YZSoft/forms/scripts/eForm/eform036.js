@@ -244,7 +244,7 @@ function GetFormData(doctype) {
     });
 }
 
-function GetControl(obj, ChangeColumnType) {
+function GetControl(obj, ChangeColumnType,SourceData1,ChangeData1) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -286,8 +286,10 @@ function GetControl(obj, ChangeColumnType) {
 
                     var source = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('source');
                     var change = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('change');
-                    if (source === 'TextBox')
+                    if (source === 'TextBox') {
                         $('#tableD1').find('tr #txtSource:eq(' + i + ')').show();
+                        $('#tableD1').find('tr #txtSource:eq(' + i + ') textarea').val(SourceData1[i]);
+                    }
                     else if (source === 'AutoComplete') {
                         var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
                         var $table = $tr.find('div#divAtcSourceData table');
@@ -297,11 +299,13 @@ function GetControl(obj, ChangeColumnType) {
                         var realId = TOPCO.resetAutoComplete($table, rowNum);
                         if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
 
-                        $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') div[id *= _xtxt_Value] input').val($('#tableD1').find('tr #hidOldCDeptNo:eq(' + i + ') input').val());
-                        $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val($('#tableD1').find('tr #hidSourceData1:eq(' + i + ') input').val());
+                        $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val(SourceData1[i]);
                     }
-                    if (change === 'TextBox')
+                    $('#tableD1').find('tr #hidSourceData1:eq(' + i + ') input').val(SourceData1[i]);
+                    if (change === 'TextBox') {
                         $('#tableD1').find('tr #txtChange:eq(' + i + ')').show();
+                        $('#tableD1').find('tr #txtChange:eq(' + i + ') textarea').val(ChangeData1[i]);
+                    }
                     else if (change === 'AutoComplete') {
                         var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
                         var $table = $tr.find('div#divAtcChangeData table');
@@ -311,9 +315,9 @@ function GetControl(obj, ChangeColumnType) {
                         var realId = TOPCO.resetAutoComplete($table, rowNum);
                         if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
 
-                        $('#tableD1').find('tr #divAtcChangeData:eq(' + i + ') div[id *= _xtxt_Value] input').val($('#tableD1').find('tr #hidNewCDeptNo:eq(' + i + ') input').val());
-                        $('#tableD1').find('tr #divAtcChangeData:eq(' + i + ') input[id *= _txt_Text]').val($('#tableD1').find('tr #hidChangeData1:eq(' + i + ') input').val());
+                        $('#tableD1').find('tr #divAtcChangeData:eq(' + i + ') input[id *= _txt_Text]').val(ChangeData1[i]);
                     }
+                    $('#tableD1').find('tr #hidChangeData1:eq(' + i + ') input').val(ChangeData1[i]);
                 }
             }
 
@@ -412,7 +416,7 @@ function formatInputDate(date) {
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 
-function TextSourceValueChange(val, e, target) {
+function TextValueChange(val, e, target) {
     $(target).find('input').val(val);
 
     return true;

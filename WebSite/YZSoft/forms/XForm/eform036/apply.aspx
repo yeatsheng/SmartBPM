@@ -89,13 +89,12 @@
         hidNewCDeptAbbv.XDataBind = hidNewCDeptAbbv.GetBPMBindingString(d2Table);
 
         txtSource.XDataBind = txtSource.GetBPMBindingString(d2Table);
+        txtChange.XDataBind = txtChange.GetBPMBindingString(d2Table);
 
-        if (!string.IsNullOrEmpty(txtSource.Text))
-        {
-            hidSourceData1.Express = string.Format("javascript('TextSourceValueChange',{0})", txtSource.XDataBind);
-            hidSourceData1.HiddenExpress = string.Format("javascript('TextSourceValueChange',{0})", txtSource.XDataBind);
-        }
-
+        hidSourceData1.Express = string.Format("javascript('TextValueChange',{0})", txtSource.XDataBind);
+        hidSourceData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtSource.XDataBind);
+        hidChangeData1.Express = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
+        hidChangeData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
 
 
         hidSourceData1.XDataBind = hidSourceData1.GetBPMBindingString(d2Table);
@@ -422,6 +421,8 @@
                 var d1length = agent.FormTablesByName.FRM036_D1.Rows.length;
                 var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
                 var changecolumn = [];
+                var sourcedata1 = [];
+                var changedata1 = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
                 if (d1length > 0)
                     GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
@@ -429,8 +430,10 @@
                     for (var i = 0; i < d2length; i++) {
                         var row = agent.FormTablesByName.FRM036_D2.Rows[i];
                         changecolumn.push(row['ChangeColumnType']);
+                        sourcedata1.push(row['SourceData1']);
+                        changedata1.push(row['ChangeData1']);
                     }
-                    GetControl($('#tableD2'), changecolumn);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1, changedata1);
                 }
             });
             validateMsg = {
