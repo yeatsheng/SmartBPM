@@ -57,12 +57,12 @@
 
         ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
 
-        hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
+        //hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
-        hidReportClassName.Express = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
+        //hidReportClassName.Express = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
         hidReportClassName.HiddenExpress = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
         txtPlatFormName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlPlatFormId.XDataBind);
-        hidPlatFormName.Express = string.Format("javascript('PlatValueChange',{0})", ddlPlatFormId.XDataBind);
+        //hidPlatFormName.Express = string.Format("javascript('PlatValueChange',{0})", ddlPlatFormId.XDataBind);
         hidPlatFormName.HiddenExpress = string.Format("javascript('PlatValueChange',{0})", ddlPlatFormId.XDataBind);
 
         ucSelectCoSign.DialogSource = srv.GetCoSign(LoginUser.CoCode);
