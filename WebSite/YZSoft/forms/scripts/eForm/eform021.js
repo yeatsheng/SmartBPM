@@ -41,6 +41,7 @@
                     TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
                     TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
+                    TOPCO.setFormValue('FRM021', 'CFO', data.CFO);
                 }
                 //action為送件則略過集董簽核
                 if ($('#hidIsReportToChairman').val() == 'NO') {
@@ -378,13 +379,22 @@ function FormatTypeValueChange(val, e, target) {
     return true;
 }
 function NeedSealValueChange(val, e, target) {
-    if (val = "1") {
+    if (val == "1") {
         $(target).find('input').val("Y");
     }
     else {
         $(target).find('input').val("N");
     }
     return true;
+}
+function NeedSealLoad(val, e, target) {
+    if (val == "Y") {
+        $("input[name = 'chkNeedSeal']").prop("checked", true);
+    }
+    else {
+        $("input[name = 'chkNeedSeal']").prop("checked", false);
+    }
+    return false;
 }
 
 //格式化日期字串為yyyy-MM-dd

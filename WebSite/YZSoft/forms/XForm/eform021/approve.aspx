@@ -28,7 +28,6 @@
         lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
         lblLendDateTitle.Text = PageLangs.Get("EForm021_LendDate", "借出日期");
         lblRealReturnDateTitle.Text = PageLangs.Get("EForm021_RealReturnDate", "歸還日期");
-        chkNeedSeal.XDataBind = chkNeedSeal.GetBPMBindingString(masterTable);
         chkNeedSeal.Text = PageLangs.Get("EForm021_IsNeedSeal", "需要用印");
 
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
@@ -82,6 +81,9 @@
         lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
         hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
         lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
+        hidNeedSeal.XDataBind = hidNeedSeal.GetBPMBindingString(masterTable);
+        chkNeedSeal.HiddenExpress = string.Format("javascript('NeedSealLoad',{0})", hidNeedSeal.XDataBind);
+
 
         if (Request["tid"] != null)
         {
@@ -101,7 +103,7 @@
             listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
         }
 
-        if (!formData.FRM021.NeedSeal.Equals("1"))
+        if (!formData.FRM021.IsShowSeal.Equals("Y"))
         {
             thShowSeal.Visible = false;
         }
@@ -163,6 +165,7 @@
                                         </div>
                                         <div class="col-10 ContentB tr-box AlignL pl-3">
                                             <aspxform:XCheckBox ID="chkNeedSeal" runat="server" Enabled="false" />
+                                            <aspxform:XTextBox ID="hidNeedSeal" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                 </th>
@@ -287,6 +290,7 @@
             }
 
             TOPCO.FnsReady.push(function () {
+                var frm021 = agent.FormTablesByName.FRM021.Rows[0];
                 var rows = agent.FormTablesByName['FRM021_D1'].Rows;
                 var count = rows.length;
                 for (var i = 0; i < count; i++) {
@@ -308,7 +312,7 @@
                     for (var i = 0; i < count; i++) {
                         $("div[id=gnoD1]").eq(i).parent().parent().removeClass('d-none');
                     }
-                    if ($('#hidApproveType').val() != '') {
+                    if ($('#hidApproveType').val() != '' || frm021["IsShowSeal"] == "Y") {
                         $('#thGno').removeClass('d-none');
                     }
                 }

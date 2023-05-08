@@ -6,7 +6,11 @@ public class FRM021
     public string ApproveType { get; set; }
     public string ProjNo { get; set; }
     /// <summary>
-    /// �ݭn�ΦL�AY�G�O�FN�G�_
+    /// 是否顯示用印需求欄位，Y – 顯示；N – 不顯示，預設值為N
+    /// </summary>
+    public string IsShowSeal { get; set; }
+    /// <summary>
+    /// 需要用印，Y：是；N：否
     /// </summary>
     public string NeedSeal { get; set; }
     public string DocNo { get; set; }

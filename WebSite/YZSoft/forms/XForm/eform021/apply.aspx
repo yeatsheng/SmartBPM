@@ -32,8 +32,9 @@
             hidIsShowApproveType.Value = "false";
         }
         uctApproveType.BindTable = masterTable;
-        chkNeedSeal.XDataBind = chkNeedSeal.GetBPMBindingString(masterTable);
-        chkNeedSeal.Text = PageLangs.Get("EForm021_IsNeedSeal", "需要用印");
+        chkIsNeed.XDataBind = chkIsNeed.GetBPMBindingString(masterTable);
+        hidNeedSeal.XDataBind = hidNeedSeal.GetBPMBindingString(masterTable);
+        chkIsNeed.Text = PageLangs.Get("EForm021_IsNeedSeal", "需要用印");
 
         tableD1.SetGridAttr(d1Table);
         rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
@@ -58,8 +59,7 @@
         hidIsPersonal.HiddenExpress = string.Format("javascript('IsPersonalValueChange',{0})", ddlDocNo.XDataBind);
         hidFormatName.Express = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
         hidFormatName.HiddenExpress = string.Format("javascript('FormatTypeValueChange',{0})", ddlFormatType.XDataBind);
-        hidNeedSeal.Express = string.Format("javascript('NeedSealValueChange',{0})", chkNeedSeal.XDataBind);
-        hidNeedSeal.HiddenExpress = string.Format("javascript('NeedSealValueChange',{0})", chkNeedSeal.XDataBind);
+        hidNeedSeal.HiddenExpress = string.Format("javascript('NeedSealValueChange',{0})", chkIsNeed.XDataBind);
 
         var doc = srv.GetDoc(LoginUser.CoCode);
         ddlDocNo.Items.Add(new ListItem("",""));
@@ -202,7 +202,7 @@
                                             <%=PageLangs.Get("EForm021_NeedSeal", "用印需求")%>
                                         </div>
                                         <div class="col-10 ContentB tr-box AlignL pl-3">
-                                            <aspxform:XCheckBox ID="chkNeedSeal" runat="server" Enabled="false" />
+                                            <aspxform:XCheckBox ID="chkIsNeed" runat="server" ReadOnly="false" />
                                             <aspxform:XTextBox ID="hidNeedSeal" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
@@ -320,12 +320,23 @@
 		
         TOPCO.FnsReady.push(function () {
             //初始化設定
-            $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
-            $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
+            var frm021 = agent.FormTablesByName.FRM021.Rows[0];
+
+            if (frm021["NeedSeal"] == "Y") {
+                $("input[name = 'chkIsNeed']").prop("checked", true);
+            }
+            else {
+                $("input[name = 'chkIsNeed']").prop("checked", false);
+            }
+
+            
             var rows = agent.FormTablesByName['FRM021_D1'].Rows;
 
             //明細數量大於1個時
             if (rows.length > 1) {
+                $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
+                $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+
                 $('#thDelete').removeClass('d-none');
                 $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
                 /*$('#tableD1 tr:eq(2) div button').addClass('d-none');*/
@@ -333,6 +344,9 @@
                 $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
             }
             else {
+                $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
+                $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
+
                 $('#thDelete').addClass('d-none');
                 $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
                 $('#thGno').addClass('d-none');
