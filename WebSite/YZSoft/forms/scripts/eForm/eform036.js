@@ -369,7 +369,7 @@ function delD1Row(obj) {
     grid.deleteBlocks(index - 1, 1);
 }
 function GetDocType(val, str, el) {
-    var cocode = YZSoft.LoginUser.CoCode;
+    var cocode = $('#hidCoCode').val();
     var empno = YZSoft.LoginUser.Account;
     var systemid = val;
     if (cocode == "" || empno == "" || systemid == "") return;
@@ -383,6 +383,8 @@ function GetDocType(val, str, el) {
                 if (result.indexOf('errorMessage') < 0) {
                     var $divAtcDocType = $('#divAtcDocType');
                     $divAtcDocType.html(TOPCO.convertToHTML(result));
+                    $divAtcDocType.find('table input[id *= _txt_Text]').val(agent.FormTablesByName.FRM036.Rows[0]['DocTypeName']);
+                    $divAtcDocType.find('table input[id *= _txt_Value]').val(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
                     TOPCO.showLoading(false);
                     return;
                 }

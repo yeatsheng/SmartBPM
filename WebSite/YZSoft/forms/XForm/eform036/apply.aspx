@@ -26,6 +26,8 @@
         // 多國語處理
         InitializeLang();
 
+        hidCoCode.Value = LoginUser.CoCode;
+
         ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
         ddlSystemId.DataBind();
         ddlSystemId.Items.Insert(0, "");
@@ -393,6 +395,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidCoCode" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
