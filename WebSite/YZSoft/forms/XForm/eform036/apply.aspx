@@ -36,6 +36,11 @@
         ddlPlatFormId.DataBind();
         ddlPlatFormId.Items.Insert(0, "請選擇...");
 
+        ddlWeek.DataSource = srv.GetWeekNo(LoginUser.CoCode, LoginUser.UserID);
+        ddlWeek.DataTextField = "ORIDATA";
+        ddlWeek.DataValueField = "WEEKLY_NO";
+        ddlWeek.DataBind();
+
         UcAtcSource.CoCode = LoginUser.CoCode;
         UcAtcSource.DataBind();
         UcAtcChange.CoCode = LoginUser.CoCode;
@@ -245,7 +250,7 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpReportDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-25"></aspxform:XDropDownList>
-                                <button class="btn btn-secondary" type="button" onclick="SelectD1Row();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
+                                <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
                             </div>
                         </div>
                         <div class="row TBborder ERPTT d-none">

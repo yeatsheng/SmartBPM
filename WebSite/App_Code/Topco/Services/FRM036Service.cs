@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Web;
+using System.Web.UI.Design.WebControls;
 using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
@@ -275,7 +276,7 @@ public class FRM036Service
     /// <param name="end"></param>
     /// <param name="forminstid"></param>
     /// <returns></returns>
-    public DataTable GetFormData(string type, string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid)
+    public DataTable GetFormData(string type, string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid ,DateTime date)
     {
         var sql = "";
         dynamic sqlParams = new System.Dynamic.ExpandoObject();
@@ -369,6 +370,10 @@ public class FRM036Service
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
+        else if (type.Equals("3"))
+        {
+            dt = GetDailyNo(cocode, empno, date.ToString("yyyyMMdd"));
+        }
         return dt;
     }
     public DataTable GetCostCentre(string cocode)
@@ -378,6 +383,25 @@ public class FRM036Service
             var sql = string.Format(@"select deptno,deptabbv,deptno||' '||deptabbv deptno_deptabbv,deptnamec,deptnamee
                       from dcd002 where cocode=:cocode and status='1' order by deptno");
             var sqlParams = new { cocode = cocode };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+
+    public DataTable GetWeekNo(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            var sql = string.Format(@"select WEEKLY_NO, YY, WEEK_NO, SDATE, EDATE,(YY || N' 年 第' || WEEK_NO || N'週(' || SDATE || N'~' || EDATE || N')') as ORIDATA from tdr_weekly_master where Status = 'N' and yy=:year and cocode=:cocode and empno=:empno order by WEEK_NO desc");
+            var sqlParams = new { year = DateTime.Now.ToString("yyyy"), cocode = cocode, empno = empno };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+    public DataTable GetDailyNo(string cocode, string empno,string date)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            var sql = string.Format(@"select DAILY_NO, SOP_DESC_C, (SOP_DESC_C || ' ' || DOC_DATE) as ORIDATA from tdr_master where cocode=:cocode and empno=:empno and  doc_date =:docdate and Status = 'N' and leave_hr is null and serino is null order by DAILY_NO asc");
+            var sqlParams = new { docdate = date, cocode = cocode, empno = empno };
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }

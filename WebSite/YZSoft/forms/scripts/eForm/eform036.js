@@ -89,6 +89,7 @@ function SystemValueChange(val, e, target) {
     }
     var prevdate = new Date(nowYear + '/' + nowMonth + '/' + nowDay);
     $('#dtpEndDate input').val(today);
+    $('#dtpReportDate input').val(today);
     $('#dtpStartDate input').val(formatInputDate(prevdate));
     if (val !== '') {
         $('#divStep3').removeClass('d-none');
@@ -213,9 +214,12 @@ function GetFormData(doctype) {
     var type = $('#ddlSystemId select').val();
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
-    var formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val();
+    var formid = "0";
+    if (type !== '3')
+        formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val();
     var start = $('#dtpStartDate input').val();
     var end = $('#dtpEndDate input').val();
+    var date = $('#dtpReportDate input').val();
     var forminstid = "0";
     if ($('#txtFormInstID input').val() !== '')
         forminstid = $('#txtFormInstID input').val();
@@ -232,7 +236,7 @@ function GetFormData(doctype) {
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid,
+        url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date,
         success: function (result) {
             var data = JSON.parse(result);
 
@@ -248,6 +252,10 @@ function GetFormData(doctype) {
                     resulturl = v.FORMURL;
                 }
                 formdata = '(' + resultcocode + ') ' + resultforminstid + ' ' + resultfolio;
+                if (type === '3') {
+                    resultforminstid = v.DAILY_NO;
+                    formdata = v.ORIDATA;
+                }
                 $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl));
             });
             TOPCO.showLoading(false);
