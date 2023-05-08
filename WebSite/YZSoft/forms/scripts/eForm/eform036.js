@@ -25,6 +25,8 @@
 function validation(data) {
     var msg = '';
     var frm036 = data['FormData']['FRM036'];
+    var frm036_d1 = data['FormData']['FRM036_D1'];
+    var frm036_d2 = data['FormData']['FRM036_D2'];
 
     $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
     $("div[id=lblGistTitle]").find('span').removeClass('font-red');
@@ -51,6 +53,19 @@ function validation(data) {
             $("div[id=lblRemarkTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
             return false;
+        }
+        for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
+            var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
+            var $source = $tr.find('#hidSourceData1 input');
+            var $change = $tr.find('#hidChangeData1 input');
+            var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
+            var rowd2Num = $tr.find('#gnoD2 span').html();
+            if ($source.val() == '' || $change.val() == '') {
+                msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
         }
     }
 
@@ -175,13 +190,13 @@ function ChangeControlTypeValueChange(val, type, e, target) {
 }
 function ReportClassValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-    if (val === '1' || val === '3') {
+    if (val === 1 || val === 3) {
         $('#dtpReportDate').removeClass('d-none');
         $('#ddlWeek').addClass('d-none');
         $('#lblDateTitle').removeClass('d-none');
         $('#lblWeekTitle').addClass('d-none');
     }
-    else if (val === '2') {
+    else if (val === 2) {
         $('#dtpReportDate').addClass('d-none');
         $('#ddlWeek').removeClass('d-none');
         $('#lblDateTitle').addClass('d-none');
