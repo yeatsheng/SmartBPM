@@ -363,6 +363,8 @@ function addD1Row() {
     for (var i = 0; i < length; i++) {
         if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
+            if ($('#ddlSystemId select').val() === '3')
+                alert(validateMsg['ReportSameValue']);
             return;
         }
     }

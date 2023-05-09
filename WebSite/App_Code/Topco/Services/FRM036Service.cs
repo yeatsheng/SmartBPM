@@ -395,12 +395,12 @@ public class FRM036Service
         {
             if (systemsubid.Equals("1") || systemsubid.Equals("3"))
             {
-                sql = string.Format(@"select DAILY_NO as REPORT_NO, SOP_DESC_C, (SOP_DESC_C || ' ' || DOC_DATE) as ORIDATA from tdr_master where cocode=:cocode and empno=:empno and  doc_date =:docdate and Status = 'N' and leave_hr is null and serino is null order by DAILY_NO asc");
+                sql = string.Format(@"select DAILY_NO as REPORT_NO, SOP_DESC_C, (SOP_DESC_C || ' ' || TO_CHAR(TO_DATE(DOC_DATE,'yyyyMMdd'),'YYYY/MM/DD')) as ORIDATA from tdr_master where cocode=:cocode and empno=:empno and  doc_date =:docdate and Status = 'N' and leave_hr is null and serino is null order by DAILY_NO asc");
                 sqlParams = new { docdate = date, cocode = cocode, empno = empno };
             }
             else
             {
-                sql = string.Format(@"select WEEKLY_NO as REPORT_NO, YY, WEEK_NO, SDATE, EDATE,(YY || N' 年 第' || WEEK_NO || N'週(' || SDATE || N'~' || EDATE || N')') as ORIDATA from tdr_weekly_master where Status = 'N' and yy=:year and cocode=:cocode and empno=:empno order by WEEK_NO desc");
+                sql = string.Format(@"select WEEKLY_NO as REPORT_NO, YY, WEEK_NO, SDATE, EDATE,(YY || N' 年 第' || WEEK_NO || N'週(' || TO_CHAR(TO_DATE(SDATE,'yyyyMMdd'),'YYYY/MM/DD') || N'~' || TO_CHAR(TO_DATE(EDATE,'yyyyMMdd'),'YYYY/MM/DD') || N')') as ORIDATA from tdr_weekly_master where Status = 'N' and yy=:year and cocode=:cocode and empno=:empno order by WEEK_NO desc");
                 sqlParams = new { year = DateTime.Now.ToString("yyyy"), cocode = cocode, empno = empno };
             }
             return ee.ExecuteDataTable(sql, sqlParams);

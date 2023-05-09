@@ -34,10 +34,10 @@
         ddlPlatFormId.DataBind();
         ddlPlatFormId.Items.Insert(0, "請選擇...");
 
-        ddlWeek.DataSource = srv.GetReportNo(LoginUser.CoCode, LoginUser.UserID, "", "2");
-        ddlWeek.DataTextField = "ORIDATA";
-        ddlWeek.DataValueField = "REPORT_NO";
-        ddlWeek.DataBind();
+        //ddlWeek.DataSource = srv.GetReportNo(LoginUser.CoCode, LoginUser.UserID, "", "2");
+        //ddlWeek.DataTextField = "ORIDATA";
+        //ddlWeek.DataValueField = "REPORT_NO";
+        //ddlWeek.DataBind();
 
         UcAtcSource.CoCode = LoginUser.CoCode;
         UcAtcSource.DataBind();
@@ -295,17 +295,15 @@
                                         <tr>
                                             <td class="d-none">
                                                 <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                            <td>
-                                                <div id="divChangeInfo" class="row bg-yellow">
-                                                    <div class="col-1 pl-5">
+                                            <td style="padding:0px 0px 0px 0px;">
+                                                <div id="divChangeInfo" class="row bg-yellow" style="margin-left:2px;margin-right:2px;">
+                                                    <div class="col-12 pt-2 pb-2">
                                                         <button class="btn btn-danger" style="height: 38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
-                                                    </div>
-                                                    <div class="col-11">
                                                         <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
                                                         <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </div>
                                                 </div>
-                                                <table class="table table-bordered mt-3" id="tableD2" runat="server">
+                                                <table class="table table-bordered" id="tableD2" runat="server">
                                                     <thead class="table-secondary">
                                                         <tr>
                                                             <td class="table-warning"></td>
@@ -434,6 +432,7 @@
             });
             validateMsg = {
                 FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',
+                ReportSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該日報已經選擇過！") %>',
                 ddlSystemValue: '<%= PageLangs.Get("eform036_validate_System","系統類別為必填！") %>',
                 txtGistValue: '<%= PageLangs.Get("eform036_validate_Gist","主旨為必填！") %>',
                 txtRemarkValue: '<%= PageLangs.Get("eform036_validate_Remark","原因說明為必填！") %>',
