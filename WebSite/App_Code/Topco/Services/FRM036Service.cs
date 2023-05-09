@@ -276,7 +276,7 @@ public class FRM036Service
     /// <param name="end"></param>
     /// <param name="forminstid"></param>
     /// <returns></returns>
-    public DataTable GetFormData(string type, string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid ,DateTime date)
+    public DataTable GetFormData(string type, string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid ,DateTime date,string systemsubid)
     {
         var sql = "";
         dynamic sqlParams = new System.Dynamic.ExpandoObject();
@@ -372,7 +372,14 @@ public class FRM036Service
         }
         else if (type.Equals("3"))
         {
-            dt = GetDailyNo(cocode, empno, date.ToString("yyyyMMdd"));
+            if (systemsubid.Equals("1"))
+            {
+                dt = GetDailyNo(cocode, empno, date.ToString("yyyyMMdd"));
+            }
+            else if (systemsubid.Equals("2"))
+            {
+                dt = GetWeekNo(cocode, empno);
+            }
         }
         return dt;
     }
@@ -391,7 +398,7 @@ public class FRM036Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
-            var sql = string.Format(@"select WEEKLY_NO, YY, WEEK_NO, SDATE, EDATE,(YY || N' 年 第' || WEEK_NO || N'週(' || SDATE || N'~' || EDATE || N')') as ORIDATA from tdr_weekly_master where Status = 'N' and yy=:year and cocode=:cocode and empno=:empno order by WEEK_NO desc");
+            var sql = string.Format(@"select WEEKLY_NO as REPORT_NO, YY, WEEK_NO, SDATE, EDATE,(YY || N' 年 第' || WEEK_NO || N'週(' || SDATE || N'~' || EDATE || N')') as ORIDATA from tdr_weekly_master where Status = 'N' and yy=:year and cocode=:cocode and empno=:empno order by WEEK_NO desc");
             var sqlParams = new { year = DateTime.Now.ToString("yyyy"), cocode = cocode, empno = empno };
             return ee.ExecuteDataTable(sql, sqlParams);
         }
@@ -400,7 +407,7 @@ public class FRM036Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
-            var sql = string.Format(@"select DAILY_NO, SOP_DESC_C, (SOP_DESC_C || ' ' || DOC_DATE) as ORIDATA from tdr_master where cocode=:cocode and empno=:empno and  doc_date =:docdate and Status = 'N' and leave_hr is null and serino is null order by DAILY_NO asc");
+            var sql = string.Format(@"select DAILY_NO as REPORT_NO, SOP_DESC_C, (SOP_DESC_C || ' ' || DOC_DATE) as ORIDATA from tdr_master where cocode=:cocode and empno=:empno and  doc_date =:docdate and Status = 'N' and leave_hr is null and serino is null order by DAILY_NO asc");
             var sqlParams = new { docdate = date, cocode = cocode, empno = empno };
             return ee.ExecuteDataTable(sql, sqlParams);
         }

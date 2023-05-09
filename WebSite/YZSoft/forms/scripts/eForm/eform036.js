@@ -215,8 +215,11 @@ function GetFormData(doctype) {
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
     var formid = "0";
-    if (type !== '3')
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    if (type !== '3') {
         formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val();
+        systemsubid = '0';
+    }
     var start = $('#dtpStartDate input').val();
     var end = $('#dtpEndDate input').val();
     var date = $('#dtpReportDate input').val();
@@ -236,7 +239,7 @@ function GetFormData(doctype) {
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date,
+        url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date + '&Systemsubid=' + systemsubid,
         success: function (result) {
             var data = JSON.parse(result);
 
@@ -253,10 +256,12 @@ function GetFormData(doctype) {
                 }
                 formdata = '(' + resultcocode + ') ' + resultforminstid + ' ' + resultfolio;
                 if (type === '3') {
-                    resultforminstid = v.DAILY_NO;
+                    resultforminstid = v.REPORT_NO;
                     formdata = v.ORIDATA;
                 }
                 $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl));
+                if (systemsubid === '2')
+                    $('#ddlFormInstID select').val($('#ddlWeek select').val());
             });
             TOPCO.showLoading(false);
         },
