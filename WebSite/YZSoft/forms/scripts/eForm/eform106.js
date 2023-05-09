@@ -112,6 +112,114 @@ function validation(data) {
 //    return true;
 //}
 
+//chk範例
+//function QualityBasis2AIdValueChange(val, e, target) {
+//    var selectedValues = [];
+//    $(target).parent().find(':checked').each(function () {
+//        selectedValues.push($(this).next('label:first').html());
+//    });
+//    $(target).find('input').val(selectedValues.join(', '));
+//    return true;
+//}
+
+//1A
+function TransPatternId1AValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function DeliveryDatePriceIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function QualityBasisId1AValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+function OurResponsibilitiesId1AValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', ')); 
+    return true;
+}
+//1b
+function OurResponsibilitiesId1BValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+function PricingModelIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function PerfBondIdValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+function PerfBondProjectPeriodIdValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+function PerfBondWarrantyIdValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+//1c
+function OurWorkContentIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+
+//2A  
+function TransPatternId2AValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function ContractRequirementIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function OurSideItemIdValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', ')); // 將選中的值以逗號分隔的形式合併
+    return true;
+}
+function OurSideIdentityIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text()); //找radio
+    return true;
+}
+function ContractTypeIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text()); //找radio
+    return true;
+}
+function ContractTargetIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+}
+
+
 function QualityBasis2AIdValueChange(val, e, target) {//2A品質依據 儲存text中文
     //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html()); // 找後面的label
     //return true;
@@ -120,6 +228,112 @@ function QualityBasis2AIdValueChange(val, e, target) {//2A品質依據 儲存tex
         selectedValues.push($(this).next('label:first').html());
     });
     $(target).find('input').val(selectedValues.join(', ')); // 將選中的值以逗號分隔的形式合併
+    return true;
+}
+
+function SpotDistributionAuthAreaIdValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+
+
+function CommAgencyAuthorizedAreaIdValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+function CommAgencyExclusiveItemIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function SpotDistributionExclusiveItemIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function CommAgencyPaymentTermId2AValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function CommAgencyTaxCommIdValueChange(val, e, target) {
+    debugger;
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function ProcurementOrOEMDeliveryDateIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function ProcurementOrOEMPriceItemIdValueChange(val, e, target) { //無值
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function OtherSideResponsibilitiesIdValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+
+//2c
+function TypeId2CValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function Non_OrderTypeIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function IndustryUnivCoopIPRIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+//3d
+function LeaseSubjectMatterIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function LeasePurposeIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+//4e
+function TypeId4EValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function CreditBankGuarIdValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+//5a
+function TransPatternId5AValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+
+function AccessTypeIdValueChange(val, e, target) {
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join(', '));
+    return true;
+}
+function OurInvoiceObjectIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
 
