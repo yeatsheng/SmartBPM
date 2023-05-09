@@ -191,17 +191,18 @@ function ChangeControlTypeValueChange(val, type, e, target) {
 }
 function ReportClassValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
     if (val === 1 || val === 3) {
         $('#dtpReportDate').removeClass('d-none');
         $('#ddlWeek').addClass('d-none');
         $('#lblDateTitle').removeClass('d-none');
         $('#lblWeekTitle').addClass('d-none');
+        $('#divWeekNoShow').removeClass('d-none');
+        $('#divD1').addClass('d-none');
     }
     else if (val === 2) {
-        $('#dtpReportDate').addClass('d-none');
-        $('#ddlWeek').removeClass('d-none');
-        $('#lblDateTitle').addClass('d-none');
-        $('#lblWeekTitle').removeClass('d-none');
+        $('#divWeekNoShow').addClass('d-none');
+        GetFormData();
     }
     return true;
 }
@@ -260,8 +261,6 @@ function GetFormData(doctype) {
                     formdata = v.ORIDATA;
                 }
                 $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl));
-                if (systemsubid === '2')
-                    $('#ddlFormInstID select').val($('#ddlWeek select').val());
             });
             TOPCO.showLoading(false);
         },
@@ -396,8 +395,8 @@ function delD1Row(obj) {
     }
     grid.deleteBlocks(index - 1, 1);
 }
-function GetDocType(val, str, el) {
-    var cocode = $('#hidCoCode').val();
+function GetDocType(val, CoCode, str, el) {
+    var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : CoCode;
     var empno = YZSoft.LoginUser.Account;
     var systemid = val;
     if (cocode == "" || empno == "" || systemid == "") return;

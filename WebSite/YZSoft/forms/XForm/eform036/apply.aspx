@@ -26,8 +26,6 @@
         // 多國語處理
         InitializeLang();
 
-        hidCoCode.Value = LoginUser.CoCode;
-
         ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
         ddlSystemId.DataBind();
         ddlSystemId.Items.Insert(0, "");
@@ -36,7 +34,7 @@
         ddlPlatFormId.DataBind();
         ddlPlatFormId.Items.Insert(0, "請選擇...");
 
-        ddlWeek.DataSource = srv.GetWeekNo(LoginUser.CoCode, LoginUser.UserID);
+        ddlWeek.DataSource = srv.GetReportNo(LoginUser.CoCode, LoginUser.UserID, "", "2");
         ddlWeek.DataTextField = "ORIDATA";
         ddlWeek.DataValueField = "REPORT_NO";
         ddlWeek.DataBind();
@@ -242,7 +240,7 @@
                                 <aspxform:XTextBox ID="hidReportClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                        <div class="row TBborder Report d-none">
+                        <div id="divWeekNoShow" class="row TBborder Report d-none">
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblDateTitle" runat="server"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblWeekTitle" runat="server"></aspxform:XLabel>
@@ -299,7 +297,7 @@
                                                 <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                             <td>
                                                 <div id="divChangeInfo" class="row bg-yellow">
-                                                    <div class="col-1">
+                                                    <div class="col-1 pl-5">
                                                         <button class="btn btn-danger" style="height: 38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
                                                     </div>
                                                     <div class="col-11">
@@ -400,7 +398,6 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
-                <input type="hidden" id="hidCoCode" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -415,7 +412,6 @@
 
             TOPCO.FnsReady.push(function () {
                 TOPCO.lockRejectForm();
-
                 var d1length = agent.FormTablesByName.FRM036_D1.Rows.length;
                 var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
                 var changecolumn = [];
@@ -423,6 +419,7 @@
                 var changedata1 = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
                 if (d1length > 0) {
+                    GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode);
                     GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
                 }
                 if (d2length > 0) {
