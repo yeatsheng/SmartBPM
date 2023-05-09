@@ -103,7 +103,7 @@
             listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
         }
 
-        if (!formData.FRM021.IsShowSeal.Equals("Y"))
+        if (string.IsNullOrEmpty(formData.FRM021.IsShowSeal) || !formData.FRM021.IsShowSeal.Equals("Y"))
         {
             thShowSeal.Visible = false;
         }
