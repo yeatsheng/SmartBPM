@@ -107,6 +107,7 @@ function SystemValueChange(val, e, target) {
     }
     else {
         $('.EForm').addClass('d-none');
+        $('#weberpexp').addClass('d-none');
     }
     if (val === '3') {
         $('.Report').removeClass('d-none');
@@ -271,7 +272,7 @@ function GetFormData(doctype) {
     });
 }
 
-function GetControl(obj, ChangeColumnType,SourceData1,ChangeData1) {
+function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -347,6 +348,8 @@ function GetControl(obj, ChangeColumnType,SourceData1,ChangeData1) {
                     $('#tableD1').find('tr #hidChangeData1:eq(' + i + ') input').val(ChangeData1[i]);
                 }
             }
+
+            $(table).find('div:not(#gnoD2) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
 
             TOPCO.showLoading(false);
         },
