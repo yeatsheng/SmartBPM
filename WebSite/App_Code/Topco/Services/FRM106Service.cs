@@ -21,8 +21,8 @@ public class FRM106Service
         _procSrv = new ProcessService();
     }
 
-    //綁定委託人員資料
-    public DataTable GetDelegate()
+    //綁定法務承辦人員資料
+    public DataTable GetLegal()
     {
         var sql = @"
             select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno　
@@ -42,8 +42,8 @@ public class FRM106Service
         }
     }
 
-    //綁定值星主管資料
-    public DataTable GetOD(string empno)
+//綁定值負責業務
+    public DataTable GetSalesmanEmpNo(string empno)
     {
         var sql = string.Format(@"
                         select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno  

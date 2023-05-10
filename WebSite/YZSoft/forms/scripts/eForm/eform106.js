@@ -1,12 +1,10 @@
 ﻿var formId = "FRM106";
-debugger;
 
 alert("js4");
 
 $(document).ready(function () {
     setValue();
     TOPCO.FnBeforeDraft = function (data) {
-        debugger;
         //暫存前事件
         return applyDoTransaction(data);
     }
@@ -15,7 +13,6 @@ $(document).ready(function () {
         //送件前事件
         //return approveDoTransaction(data);
 
-        debugger;
         setValue();
     }
 });
@@ -124,11 +121,11 @@ function validation(data) {
 
 //1A
 function TransPatternId1AValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function DeliveryDatePriceIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function QualityBasisId1AValueChange(val, e, target) {
@@ -157,7 +154,7 @@ function OurResponsibilitiesId1BValueChange(val, e, target) {
     return true;
 }
 function PricingModelIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function PerfBondIdValueChange(val, e, target) {
@@ -186,17 +183,20 @@ function PerfBondWarrantyIdValueChange(val, e, target) {
 }
 //1c
 function OurWorkContentIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 
 //2A  
 function TransPatternId2AValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    debugger;
+    //$(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+
     return true;
 }
 function ContractRequirementIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function OurSideItemIdValueChange(val, e, target) {
@@ -208,15 +208,15 @@ function OurSideItemIdValueChange(val, e, target) {
     return true;
 }
 function OurSideIdentityIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text()); //找radio
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function ContractTypeIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text()); //找radio
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function ContractTargetIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 }
 
 
@@ -250,28 +250,29 @@ function CommAgencyAuthorizedAreaIdValueChange(val, e, target) {
     return true;
 }
 function CommAgencyExclusiveItemIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function SpotDistributionExclusiveItemIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    debugger;
+    //$(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html()); // 找後面的label
     return true;
 }
 function CommAgencyPaymentTermId2AValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function CommAgencyTaxCommIdValueChange(val, e, target) {
-    debugger;
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function ProcurementOrOEMDeliveryDateIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function ProcurementOrOEMPriceItemIdValueChange(val, e, target) { //無值
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function OtherSideResponsibilitiesIdValueChange(val, e, target) {
@@ -285,29 +286,29 @@ function OtherSideResponsibilitiesIdValueChange(val, e, target) {
 
 //2c
 function TypeId2CValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function Non_OrderTypeIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function IndustryUnivCoopIPRIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 //3d
 function LeaseSubjectMatterIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function LeasePurposeIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 //4e
 function TypeId4EValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function CreditBankGuarIdValueChange(val, e, target) {
@@ -320,7 +321,7 @@ function CreditBankGuarIdValueChange(val, e, target) {
 }
 //5a
 function TransPatternId5AValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 
@@ -333,7 +334,7 @@ function AccessTypeIdValueChange(val, e, target) {
     return true;
 }
 function OurInvoiceObjectIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 
