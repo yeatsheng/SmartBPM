@@ -71,8 +71,7 @@ public class BPMService
 
                     if (isShowPracticeDept && !string.IsNullOrEmpty(item.Practice_Deptno))
                     {
-                        key = item.Practice_Deptno;
-                        value = item.Practice_Deptabbv;
+                        value = string.Format("{0} / {1}", item.UserDeptName, item.Practice_Deptabbv);
 
                         //不同公司別的服務部門才要特別顯示公司名稱
                         if (item.CoCode != item.Practice_Cocode) value += string.Format("({0})", item.Practice_Coabbv);
@@ -382,7 +381,7 @@ public class BPMService
     /// <returns></returns>
     public string GetProcessName(int taskId)
     {
-        if(taskId < 0) return string.Empty;
+        if (taskId < 0) return string.Empty;
 
         try
         {
