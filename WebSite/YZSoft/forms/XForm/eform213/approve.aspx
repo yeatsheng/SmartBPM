@@ -14,16 +14,15 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
-        var BindDB = "BPMFORMDBConnString";
         var BindTable = "FRM213";
         var srv = new FRM213Service(_dbSrv);
 
         uceFormHeader.FormName = PageLangs.Get("eform213_FormName", "DBA 密碼變更申請單");
-        chkTargetDB.XDataBind = chkTargetDB.GetBPMBindingString(BindDB, BindTable);
-        txtDBUserID.XDataBind = txtDBUserID.GetBPMBindingString(BindDB, BindTable);
-        dtpValidityDateS.XDataBind = dtpValidityDateS.GetBPMBindingString(BindDB, BindTable);
-        dtpValidityDateE.XDataBind = dtpValidityDateE.GetBPMBindingString(BindDB, BindTable);
-        lblComment.XDataBind = lblComment.GetBPMBindingString(BindDB, BindTable);
+        chkTargetDB.XDataBind = chkTargetDB.GetBPMBindingString(BindTable);
+        txtDBUserID.XDataBind = txtDBUserID.GetBPMBindingString(BindTable);
+        dtpValidityDateS.XDataBind = dtpValidityDateS.GetBPMBindingString(BindTable);
+        dtpValidityDateE.XDataBind = dtpValidityDateE.GetBPMBindingString(BindTable);
+        lblComment.XDataBind = lblComment.GetBPMBindingString(BindTable);
 
         chkTargetDB.DataSource = srv.GetTargetDB();
         chkTargetDB.DataBind();
