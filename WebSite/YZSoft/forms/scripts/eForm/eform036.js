@@ -151,8 +151,14 @@ function ControlTypeValueChange(val, e, target) {
     return true;
 }
 function SourceControlTypeValueChange(val, type, e, target) {
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var source = $(target).parent().parent().find('select option:selected').attr('source');
     if (source === type) {
+        if (source === 'Label') {
+            var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
+            var result = systemsubid == '1' ? $div.split(' ')[1] : $div; //日報或週報的值
+            $(target).find('span').text(result);
+        }
         return false;
     }
     else if (source === 'AutoComplete') {
@@ -166,7 +172,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
         if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
     }
     else {
-        $(target).parent().parent().find('table').addClass('d-none');
+        $(target).parent().parent().find('div#divAtcSourceData table').addClass('d-none');
     }
     return true;
 }
@@ -186,7 +192,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
     }
     else {
-        $(target).parent().parent().find('table').addClass('d-none');
+        $(target).parent().parent().find('div#divAtcChangeData table').addClass('d-none');
     }
     return true;
 }
@@ -282,7 +288,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
 
     var cocode = '*';
     var systemid = $('#ddlSystemId select').val();
-    var systemsubid = '*';
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     if (cocode == "" && systemid == "" && systemsubid == "") return;
 
     TOPCO.showLoading();
@@ -349,7 +355,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
                 }
             }
 
-            $(table).find('div:not(#gnoD2) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
+            $(table).find('div:not(#gnoD2,#lblSource) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
 
             TOPCO.showLoading(false);
         },
