@@ -31,28 +31,31 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
             var _configSrv = new ConfigService();
             var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjects");
             object postdata = new { CoCode = CoCode, EmpNo = EmpNo, QueryDate = DateTime.Now.ToString("yyyyMMdd") };
-            if (_commonSrv.PostAPI(EmpNo, LoginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
+            if (!string.IsNullOrEmpty(EmpNo))
             {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
+                if (_commonSrv.PostAPI(EmpNo, LoginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
                 {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseData"] != null)
+                    JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                    jsonTextReader.SupportMultipleContent = true;
+                    if (jsonTextReader.Read())
                     {
-                        var responsedata = data["ResponseData"].ToString();
-                        var ProjectsData = JsonConvert.DeserializeObject<ProjectsObj[]>(responsedata);
-                        foreach (var item in ProjectsData)
+                        var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                        if (data["ResponseData"] != null)
                         {
-                            ddlProjNo.Items.Add(new ListItem
+                            var responsedata = data["ResponseData"].ToString();
+                            var ProjectsData = JsonConvert.DeserializeObject<ProjectsObj[]>(responsedata);
+                            foreach (var item in ProjectsData)
                             {
-                                Text = item.PROJNO + " " + item.DSC,
-                                Value = item.PROJNO
-                            });
+                                ddlProjNo.Items.Add(new ListItem
+                                {
+                                    Text = item.PROJNO + " " + item.DSC,
+                                    Value = item.PROJNO
+                                });
+                            }
                         }
                     }
                 }
-            }
+            }            
         }
         rblApproveType.XDataBind = rblApproveType.GetBPMBindingString(BindTable);
         ddlProjNo.PromptText = PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…");

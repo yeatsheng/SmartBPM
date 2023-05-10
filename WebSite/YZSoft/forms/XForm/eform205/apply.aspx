@@ -32,12 +32,29 @@
         }
         else
         {
+            dtpDate.XDataBind = dtpDate.GetBPMBindingString(masterTable);
+            ddlNewCocode.XDataBind = ddlNewCocode.GetBPMBindingString(masterTable);
+            hidNewCoName.XDataBind = hidNewCoName.GetBPMBindingString(masterTable);
+            ddlDeptNo.XDataBind = ddlDeptNo.GetBPMBindingString(masterTable);
+            hidDeptName.XDataBind = hidDeptName.GetBPMBindingString(masterTable);
             txtEmpNameC.XDataBind = txtEmpNameC.GetBPMBindingString(masterTable);
             txtEmpNameE.XDataBind = txtEmpNameE.GetBPMBindingString(masterTable);
             txtEmpNo.XDataBind = txtEmpNo.GetBPMBindingString(masterTable);
             txtDutyScript.XDataBind = txtDutyScript.GetBPMBindingString(masterTable);
             txtLocation.XDataBind = txtLocation.GetBPMBindingString(masterTable);
+            ddlComputer.XDataBind = ddlComputer.GetBPMBindingString(masterTable);
+            hidComputerText.XDataBind = hidComputerText.GetBPMBindingString(masterTable);
             txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);
+            rblGender.XDataBind = rblGender.GetBPMBindingString(masterTable);
+            hidGenderText.XDataBind = hidGenderText.GetBPMBindingString(masterTable);
+            rblMailRequire.XDataBind = rblMailRequire.GetBPMBindingString(masterTable);
+            hidMailRequireText.XDataBind = hidMailRequireText.GetBPMBindingString(masterTable);
+            chkOtherDept.XDataBind = chkOtherDept.GetBPMBindingString(masterTable);
+            chkOtherLeader.XDataBind = chkOtherLeader.GetBPMBindingString(masterTable);
+            chkOtherAssist.XDataBind = chkOtherAssist.GetBPMBindingString(masterTable);
+            txtDeptName.XDataBind = txtDeptName.GetBPMBindingString(masterTable);
+            txtLeaderName.XDataBind = txtLeaderName.GetBPMBindingString(masterTable);
+            txtAssistName.XDataBind = txtAssistName.GetBPMBindingString(masterTable);
 
             atcLeaderList.XDataBindValue = atcLeaderList.GetBPMBindingString(masterTable, colName: "Leader");
             atcLeaderList.XDataBindText = atcLeaderList.GetBPMBindingString(masterTable, colName: "LeaderName");
@@ -65,18 +82,47 @@
             txtSUser.XDataBind = txtSUser.GetBPMBindingString(d1Table);
             txtXUser.XDataBind = txtXUser.GetBPMBindingString(d1Table);
 
+            txtDeptName.HiddenExpress = string.Format("javascript('OtherValueChange',{0},\"DropDownList\")", chkOtherDept.XDataBind);
+            txtLeaderName.HiddenExpress = string.Format("javascript('OtherValueChange',{0},\"AutoComplete\")", chkOtherLeader.XDataBind);
+            txtAssistName.HiddenExpress = string.Format("javascript('OtherValueChange',{0},\"AutoComplete\")", chkOtherAssist.XDataBind);
+            hidHireDate.Express = string.Format("javascript('DateValueChange',{0})", dtpDate.XDataBind);
+            hidHireDate.HiddenExpress = string.Format("javascript('DateValueChange',{0})", dtpDate.XDataBind);
+            hidNewCoName.Express = string.Format("javascript('CocodeValueChange',{0})", ddlNewCocode.XDataBind);
+            hidNewCoName.HiddenExpress = string.Format("javascript('CocodeValueChange',{0})", ddlNewCocode.XDataBind);
+            hidDeptName.Express = string.Format("javascript('SelectValueChange',{0})", ddlDeptNo.XDataBind);
+            hidDeptName.HiddenExpress = string.Format("javascript('SelectValueChange',{0})", ddlDeptNo.XDataBind);
+            hidComputerText.Express = string.Format("javascript('SelectValueChange',{0})", ddlComputer.XDataBind);
+            hidComputerText.HiddenExpress = string.Format("javascript('SelectValueChange',{0})", ddlComputer.XDataBind);
+            hidGenderText.Express = string.Format("javascript('GenderValueChange',{0})", rblGender.XDataBind);
+            hidGenderText.HiddenExpress = string.Format("javascript('GenderValueChange',{0})", rblGender.XDataBind);
+            hidMailRequireText.Express = string.Format("javascript('MailRequireValueChange',{0})", rblMailRequire.XDataBind);
+            hidMailRequireText.HiddenExpress = string.Format("javascript('MailRequireValueChange',{0})", rblMailRequire.XDataBind);
+
+            hidHireDate.XDataBind = hidHireDate.GetBPMBindingString(masterTable);
+
             PageInit(srv);
+        }
+
+        chkOtherDept.Text = PageLangs.Get("eform205_Other", "其他");
+        chkOtherLeader.Text = PageLangs.Get("eform205_Other", "其他");
+        chkOtherAssist.Text = PageLangs.Get("eform205_Other", "其他");
+        foreach (ListItem listItem in rblGender.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm205_Gender_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblMailRequire.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm205_MailRequire_{0}", listItem.Value), listItem.Text);
         }
     }
 
     protected void PageInit(FRM205Service srv)
     {
         var cocodes = srv.GetFRM205_R3(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID);
-        System.Data.DataTable dtCocode = srv.GetCorporation(cocodes);
-        ddlCocode.DataSource = dtCocode;
-        ddlCocode.DataBind();
+        ddlNewCocode.DataSource = srv.GetCorporation(cocodes);
+        ddlNewCocode.DataBind();
         ListItem listItem = new ListItem { Value = "", Text = "" };
-        ddlCocode.Items.Insert(0, listItem);
+        ddlNewCocode.Items.Insert(0, listItem);
 
         System.Data.DataTable dtCom = srv.GetComputers(LoginUser.CoCode);
         ddlComputer.DataSource = dtCom;
@@ -165,12 +211,8 @@
                             <span><%=PageLangs.Get("eform205_HireDate", "報到日期")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <div class="DateElement">
-                                <span class="datepicker-toggle">
-                                    <span class="datepicker-toggle-button"></span>
-                                    <input class="datepicker-input" type="date" id="cpHireDate" value="" defaultvalue="" />
-                                </span>
-                            </div>
+                            <aspxform:XDateTimePicker ID="dtpDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XTextBox ID="hidHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -179,7 +221,8 @@
                             <span><%=PageLangs.Get("eform205_CoCode", "公司別")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <asp:DropDownList ID="ddlCocode" runat="server" CssClass="form-select w-25" DataValueField="cocode" DataTextField="coabbv" onchange="getDeptListByCocode();getLeaderAndAssistByCocode();" />
+                            <aspxform:XDropDownList ID="ddlNewCocode" DataValueField="cocode" DataTextField="coabbv" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidNewCoName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -215,16 +258,11 @@
                             <span><%=PageLangs.Get("eform205_Gender", "性別")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <div class="col-12 tr-box">
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="gender" id="rbtMale" value="M">
-                                    <label class="form-check-label" for="rbtMale"><%=PageLangs.Get("eform205_Gender_Male", "男")%></label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="gender" id="rbtFemale" value="F">
-                                    <label class="form-check-label" for="rbtFemale"><%=PageLangs.Get("eform205_Gender_Female", "女")%></label>
-                                </div>
-                            </div>
+                            <aspxform:XRadioButtonList ID="rblGender" runat="server" RepeatDirection="Horizontal">
+                                <asp:ListItem Value="M" Text="男"></asp:ListItem>
+                                <asp:ListItem Value="F" Text="女"></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                            <aspxform:XTextBox ID="hidGenderText" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -242,16 +280,14 @@
                             <span><%=PageLangs.Get("eform205_Dept", "所屬部門")%></span>
                         </div>
                         <div class="col-4 ContentB">
-                            <asp:DropDownList ID="ddlDept" runat="server" CssClass="form-select" DataValueField="deptno" DataTextField="deptname" />
+                            <aspxform:XDropDownList ID="ddlDeptNo" DataValueField="deptno" DataTextField="deptname" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" name="otherDept" id="cbOtherDept" value="Other">
-                                <label class="form-check-label" for="cbOtherDept"><%=PageLangs.Get("eform205_Other", "其他")%></label>
-                            </div>
+                            <aspxform:XCheckBox ID="chkOtherDept" runat="server" Value="Other" />
                         </div>
                         <div class="col-4 ContentB">
-                            <input class="form-control w-100" type="text" id="tbOtherDept" disabled />
+                            <aspxform:XTextBox ID="txtDeptName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -283,13 +319,10 @@
                             </div>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" name="otherLeader" id="cbOtherLeader" value="Other">
-                                <label class="form-check-label" for="cbOtherLeader"><%=PageLangs.Get("eform205_Other", "其他")%></label>
-                            </div>
+                            <aspxform:XCheckBox ID="chkOtherLeader" runat="server" Value="Other" />
                         </div>
                         <div class="col-4 ContentB">
-                            <input class="form-control w-100" type="text" id="tbOtherLeader" disabled />
+                            <aspxform:XTextBox ID="txtLeaderName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -312,13 +345,10 @@
                             </div>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" name="otherAssist" id="cbOtherAssist" value="Other">
-                                <label class="form-check-label" for="cbOtherAssist"><%=PageLangs.Get("eform205_Other", "其他")%></label>
-                            </div>
+                            <aspxform:XCheckBox ID="chkOtherAssist" runat="server" Value="Other" />
                         </div>
                         <div class="col-4 ContentB">
-                            <input class="form-control w-100" type="text" id="tbOtherAssist" disabled />
+                            <aspxform:XTextBox ID="txtAssistName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -327,7 +357,8 @@
                             <span><%=PageLangs.Get("eform205_ComputerType", "電腦類型")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <asp:DropDownList ID="ddlComputer" runat="server" CssClass="form-select w-25" DataValueField="value" DataTextField="text" />
+                            <aspxform:XDropDownList ID="ddlComputer" DataValueField="value" DataTextField="text" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidComputerText" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -345,16 +376,11 @@
                             <span><%=PageLangs.Get("eform205_MailRequire", "Mail需求")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <div class="col-12 tr-box">
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="needMail" id="rbYes" value="Y">
-                                    <label class="form-check-label" for="rbYes"><%=PageLangs.Get("eform205_MoreAccounts_YES", "需要")%></label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="needMail" id="rbNo" value="N">
-                                    <label class="form-check-label" for="rbNo"><%=PageLangs.Get("eform205_MoreAccounts_NO", "不需要")%></label>
-                                </div>
-                            </div>
+                            <aspxform:XRadioButtonList ID="rblMailRequire" runat="server" RepeatDirection="Horizontal">
+                                <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
+                                <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                            <aspxform:XTextBox ID="hidMailRequireText" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <%--報到前置作業--%>
@@ -493,53 +519,60 @@
                 }
             }
 
+            var frm205 = agent.FormTablesByName.FRM205.Rows[0];
+            //暫存後再開啟會一直帶入會簽人員，這邊進行排除，避免太多會簽人員無法暫存或送件
+            if (frm205['DestinationUserB'] == '' || frm205['DestinationUserB'] == undefined) {
+                fillCosignUsers();    
+            }
             var now = new Date();
-
             var formatedDate = formatInputDate(now);
+            //暫存帶入主表的值及欄位狀態啟用不啟用的顯示設定
+            $('#dtpDate input').val(formatedDate);
+            $('#hidHireDate input').val(formatedDate);
+            if (frm205['HireDate'] != '' && frm205['HireDate'] != undefined) {
+                $('#dtpDate input').val(frm205['HireDate']);
+                $('#hidHireDate input').val(frm205['HireDate']);
+            }
+            if (frm205['DeptNo'] == '') {
+                $('input[name=chkOtherDept]').attr('checked', true);
+                $('#txtDeptName input').attr('disabled', false);
+                $('#txtDeptName').css('background-color', '#fff');
+                $('#ddlDeptNo select').attr('disabled', true);
+                $('#ddlDeptNo').css('background-color', '#e9ecef');
+            }
+            else {
+                $('#txtDeptName input').val('');
+            }
+            if (frm205['Leader'] == '') {
+                $('input[name=chkOtherLeader]').attr('checked', true);
+                $('#txtLeaderName input').attr('disabled', false);
+                $('#txtLeaderName').css('background-color', '#fff');
+                $('#atcLeaderList input').attr('disabled', true);
+                $('#atcLeaderList').css('background-color', '#e9ecef');
+                $('#atcLeaderList input').val('');
+            }
+            else {
+                $('#txtLeaderName input').val('');
+            }
+            if (frm205['Assist'] == '') {
+                $('input[name=chkOtherAssist]').attr('checked', true);
+                $('#txtAssistName input').attr('disabled', false);
+                $('#txtAssistName').css('background-color', '#fff');
+                $('#atcAssistList input').attr('disabled', true);
+                $('#atcAssistList').css('background-color', '#e9ecef');
+                $('#atcAssistList input').val('');
+            }
+            else {
+                $('#txtAssistName input').val('');
+            }
 
-            $("#cpHireDate").val(formatedDate);
+            //暫存帶入明細Repeater已存入的勾選值
+            var d1length = agent.FormTablesByName.FRM205_D1.Rows.length;
+            for (var i = 0; i < d1length; i++) {
+                var row = agent.FormTablesByName.FRM205_D1.Rows[i];
+                $('div[name=jobtype]').eq(i).find('table input[value=' + row['Result']+']').attr("checked", true);
 
-            fillCosignUsers();
-
-            $('#cbOtherDept').on('click', function () {
-                if ($(this).is(':checked')) {
-                    $('#ddlDept').prop('disabled', true);
-                    $('#tbOtherDept').prop('disabled', false);
-
-                    $('#ddlDept').val('');
-                } else {
-                    $('#ddlDept').prop('disabled', false);
-                    $('#tbOtherDept').prop('disabled', true);
-
-                    $('#tbOtherDept').val('');
-                }
-            });
-            $('#cbOtherLeader').on('change', function () {
-                if ($(this).is(':checked')) {
-                    $('#atcLeaderList_txt_Text').prop('disabled', true);
-                    $('#tbOtherLeader').prop('disabled', false);
-
-                    $('#atcLeaderList_txt_Text').val('');
-                } else {
-                    $('#atcLeaderList_txt_Text').prop('disabled', false);
-                    $('#tbOtherLeader').prop('disabled', true);
-
-                    $('#tbOtherLeader').val('');
-                }
-            });
-            $('#cbOtherAssist').on('change', function () {
-                if ($(this).is(':checked')) {
-                    $('#atcAssistList_txt_Text').prop('disabled', true);
-                    $('#tbOtherAssist').prop('disabled', false);
-
-                    $('#atcAssistList_txt_Text').val('');
-                } else {
-                    $('#atcAssistList_txt_Text').prop('disabled', false);
-                    $('#tbOtherAssist').prop('disabled', true);
-
-                    $('#tbOtherAssist').val('');
-                }
-            });
+            }
         });
         validateMsg = {
             txtTopicValue: '<%= PageLangs.Get("eform205_validate_txtTopic","請填寫主旨") %>',

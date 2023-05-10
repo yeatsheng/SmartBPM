@@ -5,8 +5,8 @@ function handleContractForm() {
     if (tid === undefined) return;
 
     var applyempno = ''; //發起人
-    var owner = []; //階層主管
-    var cosign = [];//加簽
+    var owner = []; //原本簽核人
+    var cosign = [];//加簽的人
     var agent = [];//代理人
     var allowcopy = YZSoft.TOPCO.AllowCopy;
     var allowprint = YZSoft.TOPCO.AllowPrint;
@@ -52,7 +52,7 @@ function handleContractForm() {
                             cosign.push(v.OwnerAccount);
                     }
 
-                    //發起人、階層主管
+                    //以上的工號是登入者開放權限
                     if ((applyempno === YZSoft.LoginUser.Account) || (owner.indexOf(YZSoft.LoginUser.Account) !== -1) || (cosign.indexOf(YZSoft.LoginUser.Account) !== -1) || (agent.indexOf(YZSoft.LoginUser.Account) !== -1)) {
                         //權限開放
                         allowcopy = 'Y';

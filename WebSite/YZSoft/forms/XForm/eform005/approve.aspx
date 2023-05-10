@@ -25,19 +25,14 @@
         var formData = GetFormData<Form005Data>();
         uceFormHeader.FormName = PageLangs.Get("eform005_FormName", "簽呈");
 
-
+        uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
+        uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
         if (!uctApproveType.HasApproveType())
         {
             divApproveType.Visible = false;
         }
-        else
-        {
-            uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
-            uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-            uctApproveType.EmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-            uctApproveType.BindTable = masterTable;
-        }
 
+        uctApproveType.BindTable = masterTable;
         lblApplyTypeName.XDataBind = lblApplyTypeName.GetBPMBindingString(masterTable);
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
@@ -50,13 +45,15 @@
         //各關卡是否開放同意及瞭解鈕
         var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var chairman=_procSrv.GetBPRoleUser("A", "Chairman");
-        var authoritydirector=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "AuthorityDirector");
-        authoritydirector = !string.IsNullOrEmpty(authoritydirector) ? authoritydirector : "";
+        var authoritydirector = "";
+        if (new List<string> { "H", "H01", "P" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))
+            authoritydirector = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "AuthorityDirector");
+        var allowDept = new List<string> { "00G00", "000D0", "00G50" }.Exists(x => x == formData.APP_EFORM_COMMON.ApplyDeptNO);
+        var allowCocode = new List<string> { "J07", "J10", "J17", "J18" }.Exists(x => x == formData.APP_EFORM_COMMON.Cocode);
         var bpStation = GetBPstation();
         if (Request["pid"] != null)
         {
-            if (LoginUser.UserID.Equals(groupChairman) && (!formData.APP_EFORM_COMMON.Cocode.Equals("A") && (!formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G00") || !formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("000D0") || !formData.APP_EFORM_COMMON.ApplyDeptNO.Equals("00G50")))
-            && (!formData.APP_EFORM_COMMON.Cocode.Equals("J07") || !formData.APP_EFORM_COMMON.Cocode.Equals("J10") || !formData.APP_EFORM_COMMON.Cocode.Equals("J17") || !formData.APP_EFORM_COMMON.Cocode.Equals("J18")))
+            if (LoginUser.UserID.Equals(groupChairman) && (!formData.APP_EFORM_COMMON.Cocode.Equals("A") || !allowDept) && !allowCocode)
             {
                 uceFormApply.HasUnderstand = true;
                 uceFormApply.HasApprove = false;
@@ -68,7 +65,7 @@
                 if (bpStation.Equals("B"))
                     uceFormApply.HasRemind = true;
             }
-            if ((formData.APP_EFORM_COMMON.Cocode.Equals("H") || formData.APP_EFORM_COMMON.Cocode.Equals("H01") || formData.APP_EFORM_COMMON.Cocode.Equals("P")) && bpStation.Equals("A") && (LoginUser.UserID.Equals(chairman) || LoginUser.UserID.Equals(authoritydirector)))
+            if (new List<string> { "H", "H01", "P" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && bpStation.Equals("A") && (LoginUser.UserID.Equals(chairman) || LoginUser.UserID.Equals(authoritydirector)))
             {
                 uceFormApply.HasUnderstand = true;
             }

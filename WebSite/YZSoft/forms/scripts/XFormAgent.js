@@ -2352,6 +2352,10 @@ Ext.define('YZSoft.XForm.Agent', {
             catch (err) {
                 var errorMessage = Ext.isString(err) ? err : err.msg || err.message;
 
+                TOPCO.log(TOPCO.LogLevel.Warning, (errorMessage + '\n' + err.stack));
+
+                //TODO 輸出錯誤訊息調整
+                errorMessage = '執行期間出錯，請再試一次';
                 Ext.log({
                     msg: errorMessage,
                     level: 'error',
@@ -2366,6 +2370,8 @@ Ext.define('YZSoft.XForm.Agent', {
                         errorMessage: errorMessage
                     }
                 }), '*');
+
+                TOPCO.showLoading(false);
             }
         }
         else if (params.method == 'fire') {
@@ -3295,30 +3301,78 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
                 langData = TOPCO.ajax(apiUrl);
             }
 
+            try {
+                //針對退件狀況進行指定退件人來源資料整理
+                var latestRecedeBackIndex = -1;
+                for (var i = action.result.children.length - 1; i >= 0; i--) {
+                    if (action.result.children[i].SelAction != 'sysRecedeBack') continue;
+                    latestRecedeBackIndex = i + 1;
+                    break;
+                }
+                
+                if (latestRecedeBackIndex == action.result.children.length) {
+                    //剛退件給相關人員
+                    var prevVersionStep = action.result.children.filter(function (f) { return f.NodeName == agent.StepName && (f.AgentAccount == YZSoft.LoginUser.Account || f.RecipientAccount == YZSoft.LoginUser.Account) });
+                    action.result.children = action.result.children.filter(function (f) { return prevVersionStep[0].StepID > f.StepID });
+                } else if (latestRecedeBackIndex >= 0) {
+                    //退件表單已經送出
+                    var backToStep = action.result.children[latestRecedeBackIndex];
+                    var prevVersionStep = action.result.children
+                        .filter(function (f) { return f.NodeName == backToStep.NodeName && backToStep.OwnerAccount == f.OwnerAccount && backToStep.RecipientAccount == f.RecipientAccount && backToStep.StepID != f.StepID })
+                        .sort(function (a, b) { return new Date(b.FinishAt) - new Date(a.FinishAt); });
+                    var matchSteps = action.result.children.filter(function (f) { return prevVersionStep[0].StepID > f.StepID });
+                    action.result.children = matchSteps.concat(action.result.children.filter(function (f) { return backToStep.StepID <= f.StepID }));
+                }
+            } catch (e) {
+                TOPCO.log(TOPCO.LogLevel.Information, e.stack);
+            }
+
+            action.result.children.sort(function (a, b) { return new Date(b.FinishAt) - new Date(a.FinishAt); });
+
+            isBreak = false;
+
             Ext.each(action.result.children, function (data, index, countriesItSelf) {
                 if (data) {
 
                     //批次發單申請人同收件人，不顯示第一關選項
                     if (index === 0 && data.AgentAccount == 'sa' && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
 
-                    //進行關卡選項內容多語化置換
-                    if (langData !== undefined && langData[data.NodeName] !== undefined) {
-                        data.NodeName = langData[data.NodeName];
-                    }                    
-                    var optionText = data.NodeName + ' - ' + data.OwnerDisplayName;
+                    if (isBreak === true) return;
 
-                    if (data.IsConsignStep === true) {
-                        var appendText = '加簽';
-                        if (langData !== undefined && langData[appendText] !== undefined) {
+                    var procStep = '關卡';
+                    var returnToApplicant = '退回發起人';
+                    var appendText = '加簽';
+
+                    //進行關卡選項內容多語化置換
+                    try {
+                        if (langData !== null && langData !== undefined && langData[data.NodeName] !== undefined) {
+                            data.NodeName = langData[data.NodeName];
+                            procStep = langData[procStep];
+                            returnToApplicant = langData[returnToApplicant];
                             appendText = langData[appendText];
-                        }  
-                        optionText = data.NodeName + ' - ' + data.RecipientDisplayName + '(' + appendText+')';
+                        }
+                    } catch (e) {
+                        TOPCO.log(TOPCO.LogLevel.Information, e.stack);
                     }
-                    
+
+                    if (data.NodeName.indexOf('開始') >= 0) {
+                        data.NodeName = returnToApplicant;
+                        isBreak = true;
+                    }
+
+                    var procInfo = procStep + '：' + data.NodeName;
+                    var optionText = data.OwnerDisplayName + '(' + procInfo + ')';
+
+                    if (data.IsConsignStep === true) optionText = data.RecipientDisplayName + '(' + procInfo + ') - ' + appendText;
+
+                    if ($(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find("option:contains('" + optionText + "')").length > 0) return;
+
                     var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(optionText, data.StepID);
                     agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).addOption(newOp);
                 }
             });
+
+            $(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find('option:last').prop("selected", true);
         },
         failure: function (action) {
             YZSoft.alert(action.result.errorMessage);

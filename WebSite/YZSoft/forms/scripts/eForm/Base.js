@@ -5,6 +5,7 @@ var hintInputSizeText = '上限字數';
 
 TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
+    LogLevel: { Trace: 'Trace', Debug: 'Debug', Information: 'Information', Warning: 'Warning', Error: 'Error', Critical: 'Critical' },
     FnsReady: [],
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
@@ -268,6 +269,9 @@ TOPCO = {
         $('button').attr('disabled', true);
         $('div.yz-xform-field-trigger-date').remove();
 
+        $('label').removeAttr('for');
+        $('label').removeAttr('id');
+
         var $extraButtons = $('div.Btns');
         $extraButtons.find('input').removeAttr('disabled');
         $extraButtons.find('select').removeAttr('disabled');
@@ -281,6 +285,7 @@ TOPCO = {
         $('div[id*="divRemind"]').find('input').removeAttr('disabled');
 
         $('div.FBtn button').removeAttr('disabled');
+
 
     },//鎖住表單上所有控件
     clearEmptyItem: function (data, tableName, mustHasValColNames) {
@@ -462,7 +467,35 @@ TOPCO = {
         text = text.replaceAll('\n\r', '<br/>');
         text = text.replaceAll('\r', '<br/>');
         return text;
-    }//轉換字串格式為html
+    },//轉換字串格式為html
+    log: function (level, msg) {
+        var postData = {
+            Level: level,
+            Message: msg,
+        };
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/Shared.ashx?method=SendLog',
+            async: true,
+            data: JSON.stringify(postData),
+            success: function () {
+
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                console.log(errorThrown);
+            }
+        });
+    },//傳送LOG紀錄
+    clearAutoComplete($acTableObj) {
+
+        var id = $acTableObj.attr('id');
+        var $result = $('div#' + id + '.ac_results');
+        if ($result.length === 0) return;
+
+        $acTableObj.find('input').val('');
+        $result.remove();
+        AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
+    }//清空自動完成舊資料來源選項(配合CacheName)
 };
 
 try {
@@ -479,6 +512,7 @@ try {
 
 agent.on({
     ready: function () {
+
         try {
             TOPCO.isExecDatePickerOnChange = true;
             //表單送件時轉址位置設定
@@ -621,6 +655,7 @@ agent.on({
         if (!(TOPCO.isFromPostSave === true)) return result;
 
         TOPCO.isFromPostSave = undefined;
+
         if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
 
         TOPCO.showLoading(false);

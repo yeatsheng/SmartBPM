@@ -204,7 +204,7 @@ public class FRM005Service
         var hradmin1 = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin1"); //人事部主管
         var hradmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Admin"); //人事處主管
         var nextUsersList = new List<string>();
-        if (formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G") || formData.APP_EFORM_COMMON.Cocode.Equals("P") || formData.APP_EFORM_COMMON.Cocode.Equals("H"))
+        if (new List<string> { "X", "T", "Z", "G", "H" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))
         {
             nextUsersList.Add(hradmin);
         }

@@ -171,6 +171,7 @@ namespace YZSoft.Services.REST.BPM
                 if (steps.Any())
                 {
                     steps = BPMTask.GetAllSteps(cn, steps.FirstOrDefault().TaskID).Where(x => x.IsHumanStep && x.Finished);
+                    steps = steps.Where(x => !x.IsConsignStep);//排除被加簽的人，不然退件會有問題
                 }
               
                 //將資料轉化為Json集合
