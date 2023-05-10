@@ -151,12 +151,26 @@ function ControlTypeValueChange(val, e, target) {
     return true;
 }
 function SourceControlTypeValueChange(val, type, e, target) {
+    var result = '';
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var source = $(target).parent().parent().find('select option:selected').attr('source');
     if (source === type) {
         if (source === 'Label') {
             var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
-            var result = systemsubid == '1' ? $div.split(' ')[1] : $div; //日報或週報的值
+            if (systemsubid == '1')
+                result = $div.split(' ')[$div.split(' ').length - 1];
+            else if (systemsubid == '3') {
+                switch (val) {
+                    case '1':
+                        result = $div.split(' ')[$div.split(' ').length - 1];
+                        break;
+                    case '2':
+                        result = $div.replace($div.split(' ')[$div.split(' ').length - 1], '');
+                        break;
+                }
+            }
+            else
+                result = $div;
             $(target).find('span').text(result);
         }
         return false;
@@ -216,10 +230,10 @@ function ReportClassValueChange(val, e, target) {
 
 function GetFormData(doctype) {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
-    if (doctype === undefined)
+    var type = $('#ddlSystemId select').val();
+    if (doctype === undefined && type === '2')
         grid.clearBlocks();
     $('#divD1').removeClass('d-none');
-    var type = $('#ddlSystemId select').val();
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
     var formid = "0";
@@ -288,7 +302,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
 
     var cocode = '*';
     var systemid = $('#ddlSystemId select').val();
-    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    var systemsubid = $('#ddlSystemId select').val() == '3' ? $("input:radio[name='rblReportClass']:checked").val() : '*';
     if (cocode == "" && systemid == "" && systemsubid == "") return;
 
     TOPCO.showLoading();
@@ -473,3 +487,46 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
 }
+//function getDate() {
+//    var now = new Date(); //當前日期
+//    var nowYear = now.getFullYear(); //當前年
+//    var yearStartDate = new Date(nowYear, 0, 1);//年度第一天
+//    var nextyearStartDate = new Date(nowYear + 1, 0, 1);
+//    var weekday = yearStartDate.getDay();
+//    var nextyearweekday = nextyearStartDate.getDay();
+
+//    var monday = new Date(1000 * 60 * 60 * 24 * (1 - weekday) + yearStartDate.getTime());
+//    var friday = new Date(1000 * 60 * 60 * 24 * (5 - weekday) + yearStartDate.getTime());
+  
+//    var weekNum = getNumOfWeeks(nowYear);
+//    if (weekday == '6') {
+//        monday = new Date(1000 * 60 * 60 * 24 * (1 - weekday + 7) + yearStartDate.getTime());
+//        friday = new Date(1000 * 60 * 60 * 24 * (5 - weekday + 7) + yearStartDate.getTime());
+//        weekNum = weekNum - 1;
+//    }
+//    if (nextyearweekday != '6' && nextyearweekday != '0')
+//        weekNum = weekNum - 1;
+//    var weekHtml = '';
+//    for (var i = 1; i <= weekNum; i++) {
+//        if (i == 1) {
+//            weekHtml += '第' + i + '週(' + formatInputDate(monday) + '~' + formatInputDate(friday) + ')';
+//        }
+//        else {
+//            weekHtml += '第' + i + '週' + getDateRange(friday);
+//        }
+//    }
+//    console.log(weekHtml);    
+//}
+//function getDateRange(lastFriday) {
+//    var beginDate = new Date(lastFriday.setDate(lastFriday.getDate() + 3));
+//    var endDate = new Date(lastFriday.setDate(lastFriday.getDate() + 4));
+//    return '(' + formatInputDate(beginDate) + '~' + formatInputDate(endDate) + ')';
+//}
+//function getNumOfWeeks(year) {
+//    var d = new Date(year, 0, 1);
+//    var yt = ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) ? 366 : 365;
+//    var weekNum = 53;
+//    if (d.getDay() == 0 && yt == 366)
+//        weekNum = 54;
+//    return weekNum;
+//}
