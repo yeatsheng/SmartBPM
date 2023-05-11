@@ -149,6 +149,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
             lbPriority.Visible = false;
 
+            /* 暫時先將申請部門切換處理關閉，後續待其他狀況時再做調整跟處理
             var deptDic = new Dictionary<string, string>();
             if (_bpmSrv.HasMultipleDept(userInfo.CoCode, userInfo.UserID, out deptDic, IsShowPracticeDept))
             {
@@ -171,6 +172,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
                     MultipleDeptInfos = YZJsonHelper.JsonSerializer(userInfos);
                 }
             }
+            */
         }
 
         switch (DisplayStyle)
