@@ -149,6 +149,13 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/eForm/eform036.js"></script>
+
+    <style>
+        .btnStyle{
+            width:122px;
+            height:38px;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
@@ -372,7 +379,7 @@
                                                     <tfoot>
                                                         <tr class="text-center">
                                                             <td colspan="5">
-                                                                <aspxform:XAddBlockButton ID="btnAddD2" CssClass="btn btn-secondary" runat="server" TableName="FRM036_D2" DataSource="Topco_BPM"></aspxform:XAddBlockButton>
+                                                                <aspxform:XAddBlockButton ID="btnAddD2" CssClass="btn btn-secondary btnStyle" runat="server" TableName="FRM036_D2" DataSource="Topco_BPM"></aspxform:XAddBlockButton>
                                                                 <%--<button class="btn btn-secondary" type="button" onclick="addD2Row();"><%=PageLangs.Get("EForm036_AddApply", "加入異動資料")%></button>--%>
                                                             </td>
                                                         </tr>
