@@ -3327,7 +3327,11 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
                 TOPCO.log(TOPCO.LogLevel.Information, e.stack);
             }
 
-            action.result.children.sort(function (a, b) { return new Date(b.FinishAt) - new Date(a.FinishAt); });
+            action.result.children.sort(function (a, b) {
+                if (a.FinishAt < b.FinishAt) return 1;
+                if (a.FinishAt > b.FinishAt) return -1;
+                return b.StepID - a.StepID;
+            });
 
             isBreak = false;
 
