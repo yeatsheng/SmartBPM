@@ -78,6 +78,7 @@ function SystemValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
     $('#divD1 select').val('');
+    $('input[name=rblReportClass]')[0].checked = true;
     var now = new Date(); //當前日期
     var today = formatInputDate(now);
     var nowDay = now.getDate(); //當前日
@@ -152,20 +153,34 @@ function ControlTypeValueChange(val, e, target) {
 }
 function SourceControlTypeValueChange(val, type, e, target) {
     var result = '';
+    var worktype = '';
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var source = $(target).parent().parent().find('select option:selected').attr('source');
+    var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
+    var cocode = YZSoft.LoginUser.CoCode;
+    var empno = YZSoft.LoginUser.Account;
+    var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+    var workdata = GetWorkData(cocode, empno, date);
     if (source === type) {
         if (source === 'Label') {
-            var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
             if (systemsubid == '1')
                 result = $div.split(' ')[$div.split(' ').length - 1];
             else if (systemsubid == '3') {
                 switch (val) {
                     case '1':
                         result = $div.split(' ')[$div.split(' ').length - 1];
+                        $(target).parent().find('#lblWorkType').addClass('d-none');
                         break;
                     case '2':
                         result = $div.replace($div.split(' ')[$div.split(' ').length - 1], '');
+                        $(target).parent().find('#lblWorkType').addClass('d-none');
+                        break;
+                    case '3':
+                    case '4':
+                        result = '工作項目：' + workdata.split(' ')[0];
+                        worktype = '工作類別：' + workdata.split(' ')[1];
+                        $(target).parent().find('#lblWorkType').removeClass('d-none');
+                        $(target).parent().find('#lblWorkType span').text(worktype);
                         break;
                 }
             }
@@ -191,6 +206,13 @@ function SourceControlTypeValueChange(val, type, e, target) {
     return true;
 }
 function ChangeControlTypeValueChange(val, type, e, target) {
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    if (systemsubid == '3' && (val == '3' || val == '4')) {
+        $(target).parent().find('#ddlWorkType').removeClass('d-none');
+    }
+    else {
+        $(target).parent().find('#ddlWorkType').addClass('d-none');
+    }
     var change = $(target).parent().parent().find('select option:selected').attr('change');
     if (change === type) {
         return false;
@@ -369,7 +391,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
                 }
             }
 
-            $(table).find('div:not(#gnoD2,#lblSource) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
+            $(table).find('div:not(#gnoD2,#lblSource,#lblWorkType) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
 
             TOPCO.showLoading(false);
         },
@@ -486,6 +508,25 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidNewCDeptNo input').val(row.DEPTNO);
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
+}
+function GetWorkData(cocode, empno, date) {
+    var workdata = '';
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm036.ashx?method=GetWorkData&CoCode=' + cocode + '&EmpNo=' + empno + '&DocDate=' + date,
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+            if (data.success != true) {
+                return;
+            }
+            workdata = data.jobtype + ' '  + data.worktype;
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            alert(queryFormError);
+        }
+    });
+    return workdata;
 }
 //function getDate() {
 //    var now = new Date(); //當前日期

@@ -89,17 +89,6 @@ public class eForm036 : YZServiceHandler
 
     public object GetDocType(HttpContext context)
     {
-        //var yzReq = new YZRequest(context);
-        //var json = yzReq.GetPostData();
-        //var data = JsonConvert.DeserializeObject<PostData>(json);
-        //var cacheName = data.CacheName;
-        //var cocode = data.CoCode;
-        //var empno = data.Empno;
-        //var doctype = data.DocType;
-        //var dt = new System.Data.DataTable();
-        //dt = _frmSrv.GetDocType(cocode, empno, doctype);
-        //HttpContext.Current.Session[cacheName] = dt;
-
         var yz = new YZRequest(context);
         var cocode = yz.GetString("CoCode");
         var empno = yz.GetString("Empno");
@@ -146,15 +135,32 @@ public class eForm036 : YZServiceHandler
 
         return html;
     }
+    public object GetWorkData(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Cocode = yz.GetString("CoCode");
+        var Empno = yz.GetString("EmpNo");
+        var Docdate = yz.GetString("DocDate");
+        var WorkData = new WorkData();
+
+        var dt = _frmSrv.GetWorkData(Cocode,Empno,Docdate);
+        return new WorkData
+        {
+            success = true,
+            jobtype = dt.Rows[0]["JOB_TYPE"].ToString(),
+            worktype = dt.Rows[0]["WK_TYPE"].ToString()
+        };
+    }
 }
 
-public class PostData
+class WorkData
 {
-    public string CacheName { get; set; }
-
-    public string CoCode { get; set; }
-
-    public string Empno { get; set; }
-
-    public string DocType { get; set; }
+    public bool success { get; set; }
+    public string docdate { get; set; }
+    public string serino { get; set; }
+    public string seq { get; set; }
+    public string jobtype { get; set; }
+    public string worktype { get; set; }
+    public string workhour { get; set; }
+    public string memojob { get; set; }
 }
