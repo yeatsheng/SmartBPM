@@ -113,7 +113,7 @@
 
 <script>
     TOPCO.FnsReady.push(function () {
-        TOPCO.IsHintByPracticeCoCode = '<%= FormSetting.IsHintByPracticeCoCode %>'.toLowerCase() == true.toString();
+        var isHintByPracticeCoCode = isHintByPracticeCoCode();
         TOPCO.LANGS = {
             HintByPracticeCoCode: '<%= HintByPracticeCoCodeMsg %>'
         };
@@ -134,8 +134,18 @@
             multipleDeptInfos = undefined;
         }
 
-        if (TOPCO.IsHintByPracticeCoCode === true && YZSoft.LoginUser.CoCode != YZSoft.LoginUser.Practice_Cocode) {
+        if (isHintByPracticeCoCode === true && YZSoft.LoginUser.Practice_Cocode != "" && YZSoft.LoginUser.CoCode != YZSoft.LoginUser.Practice_Cocode) {
             TOPCO.alert(TOPCO.LANGS.HintByPracticeCoCode, function () { scrollTo(0, 0); }, 'info');
+        }
+
+        function isHintByPracticeCoCode() {
+            var result = '<%= FormSetting.IsHintByPracticeCoCode %>'.toLowerCase() == true.toString();
+
+            if (result === false) return false;
+
+            if (agent.StepName.indexOf('開始') >= 0) return true;
+
+            return false;
         }
     });
 
@@ -197,7 +207,7 @@
                         $('#uceFormApplyInfoHR_lblDclass span').html(data.DclassName);
                         $('#uceFormApplyInfoHR_lblEStatusName span').html(data.EstatusName);
                         $('#uceFormApplyInfoHR_hidEStatus input').html(data.Estatus);
-                        
+
                     } catch (e) {
                         TOPCO.log(TOPCO.LogLevel.Information, (errorMessage + '\n' + err.stack));
                         return;
