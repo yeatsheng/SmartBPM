@@ -80,6 +80,50 @@ namespace YZSoft.Services.REST.BPM
             return rv;
         }
 
+        public virtual JObject GetCustomRecedeBackSteps(HttpContext context)
+        {
+            YZRequest request = new YZRequest(context);
+            int stepid = request.GetInt32("StepID");
+            JObject rv = new JObject();
+
+            //讀取資料
+            using (BPMConnection cn = new BPMConnection())
+            {
+                cn.WebOpen();
+                var steps = BPMProcStep.GetRecedableToSteps(cn, stepid).AsEnumerable();
+
+                if (steps.Any())
+                {
+                    steps = BPMTask.GetAllSteps(cn, steps.FirstOrDefault().TaskID).Where(x => x.IsHumanStep);
+
+                    var recedeStep = steps.Where(x => x.RecedeFromStep > 0).OrderByDescending(x => x.StepID).FirstOrDefault();
+                    if (recedeStep != null)
+                    {
+                        var prevVersionStep = steps.Where(x => x.NodeName == recedeStep.NodeName && x.OwnerAccount == recedeStep.OwnerAccount 
+                            && x.AgentAccount == recedeStep.AgentAccount && x.ConsignOwnerAccount == recedeStep.ConsignOwnerAccount).FirstOrDefault();
+
+                        var matchSteps = steps.Where(x => prevVersionStep.StepID > x.StepID);
+                        steps = matchSteps.Concat(steps.Where(x => recedeStep.StepID <= x.StepID));
+                    }
+
+                    steps = steps.Where(x => x.IsConsignStep == false && x.Finished == true).OrderByDescending(x=>x.FinishAt).ThenBy(x=>x.StepID);
+                }
+
+                //將資料轉化為Json集合
+                rv[YZJsonProperty.total] = steps.Count();
+
+                JArray children = new JArray();
+                rv[YZJsonProperty.children] = children;
+
+                foreach (BPMProcStep step in steps)
+                    children.Add(Serialize(cn, step));
+            }
+
+            //輸出資料
+            rv[YZJsonProperty.success] = true;
+            return rv;
+        }
+
         public virtual JObject GetTimellineSteps(HttpContext context)
         {
             YZRequest request = new YZRequest(context);
@@ -173,7 +217,7 @@ namespace YZSoft.Services.REST.BPM
                     steps = BPMTask.GetAllSteps(cn, steps.FirstOrDefault().TaskID).Where(x => x.IsHumanStep && x.Finished);
                     steps = steps.Where(x => !x.IsConsignStep);//排除被加簽的人，不然退件會有問題
                 }
-              
+
                 //將資料轉化為Json集合
                 rv[YZJsonProperty.total] = steps.Count();
 
@@ -232,7 +276,7 @@ namespace YZSoft.Services.REST.BPM
             YZRequest request = new YZRequest(context);
             string processName = request.GetString("processName");
             Version version = request.GetVersion("version");
-            string owner = request.GetString("owner",null);
+            string owner = request.GetString("owner", null);
             string xmlData = request.GetString("xmlData", null);
 
             if (!String.IsNullOrEmpty(xmlData))

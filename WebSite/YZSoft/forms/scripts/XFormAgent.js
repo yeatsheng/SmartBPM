@@ -3291,7 +3291,7 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
         async: false,
         params: {
             stepid: YZSoft.TOPCO.params.pid,
-            method: 'GetRecedeBackSteps'
+            method: 'GetCustomRecedeBackSteps'
         },
         success: function (action) {
 
@@ -3300,38 +3300,6 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
                 var apiUrl = TOPCO.API_URL + '/Lang?ProjName=BPM&PageName=ProcNodeName&Lang=' + YZSoft.LoginUser.Lang + '&OutType=keyByCht';
                 langData = TOPCO.ajax(apiUrl);
             }
-
-            try {
-                //針對退件狀況進行指定退件人來源資料整理
-                var latestRecedeBackIndex = -1;
-                for (var i = action.result.children.length - 1; i >= 0; i--) {
-                    if (action.result.children[i].SelAction != 'sysRecedeBack') continue;
-                    latestRecedeBackIndex = i + 1;
-                    break;
-                }
-                
-                if (latestRecedeBackIndex == action.result.children.length) {
-                    //剛退件給相關人員
-                    var prevVersionStep = action.result.children.filter(function (f) { return f.NodeName == agent.StepName && (f.AgentAccount == YZSoft.LoginUser.Account || f.RecipientAccount == YZSoft.LoginUser.Account) });
-                    action.result.children = action.result.children.filter(function (f) { return prevVersionStep[0].StepID > f.StepID });
-                } else if (latestRecedeBackIndex >= 0) {
-                    //退件表單已經送出
-                    var backToStep = action.result.children[latestRecedeBackIndex];
-                    var prevVersionStep = action.result.children
-                        .filter(function (f) { return f.NodeName == backToStep.NodeName && backToStep.OwnerAccount == f.OwnerAccount && backToStep.RecipientAccount == f.RecipientAccount && backToStep.StepID != f.StepID })
-                        .sort(function (a, b) { return new Date(b.FinishAt) - new Date(a.FinishAt); });
-                    var matchSteps = action.result.children.filter(function (f) { return prevVersionStep[0].StepID > f.StepID });
-                    action.result.children = matchSteps.concat(action.result.children.filter(function (f) { return backToStep.StepID <= f.StepID }));
-                }
-            } catch (e) {
-                TOPCO.log(TOPCO.LogLevel.Information, e.stack);
-            }
-
-            action.result.children.sort(function (a, b) {
-                if (a.FinishAt < b.FinishAt) return 1;
-                if (a.FinishAt > b.FinishAt) return -1;
-                return b.StepID - a.StepID;
-            });
 
             isBreak = false;
 
