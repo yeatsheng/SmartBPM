@@ -576,44 +576,7 @@
                     </div>
                     
                   
-                    <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray" >
-                            <%=PageLangs.Get("EForm012_DutyArea", "簽約人121212")%>
-                        </div>
-                        <div class="col-10 ContentB BrText " >
-                            <div class="col-12 ContentB " >
-                                <div class="col-2 ContentB ">
-                                <%=PageLangs.Get("EForm012_DutyArea", "我方")%>
-                               
-                                </div>
-                                <div class="col-2 ContentB ">
-                                    <%=PageLangs.Get("EForm012_DutyArea", "(系統依表單別自動帶入)")%>
-                                    </div>
-                            <div class="col-12 ContentB " >
-                                123
-                             </div>
-                           </div>
 
-                            <div class="col-12 ContentB " >
-                                <div class="col-2 ContentB ">
-                                對方
-                                </div>
-                            <div class="col-10 ContentB " >
-                                123
-                             </div>
-                           </div>
-                            
-                            <div class="w100-btn">
-                                <select class="form-select w-50" aria-label="Default select example">
-                                    <option selected="">附加表單</option>
-                                    <option value="附加表單1">附加表單1 </option>
-                                    <option value="附加表單2">附加表單2</option>
-                                  </select>
-                                <button class="btn btn-secondary" type="button" data-bs-toggle="modal" data-bs-target="#exampleModal">選擇</button> 
-                            </div>
-  
-                       </div>
-                    </div>
 
 
                     <h2></h2>
