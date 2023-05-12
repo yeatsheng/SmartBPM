@@ -181,7 +181,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
         }
         if (source === 'DropDownList' && systemsubid == '3' && val == '3') {
             $(target).parent().find('#ddlWorkTypeS').removeClass('d-none');
-            GetWorkData(cocode, empno, date, target, $(target).parent().find('#ddlWorkTypeS'));
+            GetWorkData(cocode, empno, date, target, $(target).parent().find('#ddlWorkTypeS'), $div.split('-')[0] + '-' + $div.split('-')[1]);
         }
         else {
             $(target).parent().find('#ddlWorkTypeS').addClass('d-none');
@@ -507,28 +507,34 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
 }
-function GetWorkData(cocode, empno, date, target, worktype) {
-    console.log(target);
-    var workdata = '';
+function GetWorkData(cocode, empno, date, target, worktype,projno) {
+    var resultjobtype = new Set();
+    var resultworktype = new Set();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetWorkData&CoCode=' + cocode + '&EmpNo=' + empno + '&DocDate=' + date,
+        url: '../../Handlers/eForm036.ashx?method=GetWorkData&CoCode=' + cocode + '&EmpNo=' + empno + '&DocDate=' + date + '&ProjNo=' + projno,
         async: false,
         success: function (result) {
             var data = JSON.parse(result);
 
-            $(target).empty();
-            $(target).find('select').append($('<option>').val('').text('請選擇...'));
+            $(target).find('select').empty();
+            $(worktype).find('select').empty();
 
             $.each(data, function (k, v) {
-                $(target).find('select').append($('<option>').val(v.JOBTYPE).text(v.JOBTYPE));
+                resultjobtype.add(v.JOB_TYPE);
+                resultworktype.add(v.WK_TYPE);
             });
+            resultjobtype.forEach(function (value) {
+                $(target).find('select').append($('<option>').val(value).text(value));
+            });
+            resultworktype.forEach(function (value) {
+                $(worktype).find('select').append($('<option>').val(value).text(value));
+            });           
         },
         error: function (jqXHR, textStatus, errorThrown) {
             alert(queryFormError);
         }
     });
-    return workdata;
 }
 //function getDate() {
 //    var now = new Date(); //當前日期

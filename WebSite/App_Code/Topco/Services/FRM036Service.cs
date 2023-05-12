@@ -406,15 +406,15 @@ public class FRM036Service
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
-    public DataTable GetWorkData(string cocode,string empno,string date)
+    public DataTable GetWorkData(string cocode,string empno,string date,string projno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
             var sql = string.Format(@"select DPJ245.DOC_DATE, DPJ245.SERINO, DPJ245.SEQ, DPJ245.JOB_TYPE, DPJ245.WK_TYPE, DPJ245.WK_HOUR, DPJ240.MEMO_JOB, DPJ240.MEMO_MATE from DPJ245 
                       inner join DPJ240 on DPJ245.COCODE = DPJ240.COCODE and DPJ245.SERINO = DPJ240.SERINO and DPJ245.DOC_DATE = DPJ240.DOC_DATE 
-		              where DPJ245.COCODE = :cocode and DPJ240.EMPNO = :empno and DPJ245.DOC_DATE = :docdate 
+		              where DPJ245.COCODE = :cocode and DPJ240.EMPNO = :empno and DPJ245.DOC_DATE = :docdate and DPJ245.PROJNO= :projno
                       and DPJ240.STATUS not in ('T', 'D') order by DPJ245.SERINO, DPJ245.SEQ asc");
-            var sqlParams = new { cocode = cocode, empno = empno, docdate = date };
+            var sqlParams = new { cocode = cocode, empno = empno, docdate = date, projno = projno };
             var result = ee.ExecuteDataTable(sql, sqlParams);
             return result;
         }
