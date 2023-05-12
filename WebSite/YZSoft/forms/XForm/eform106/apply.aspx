@@ -11,7 +11,6 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -21,36 +20,42 @@
         var formName = PageLangs.Get("eform106_FormName", "合約撰擬及審閱單");
         Title = formName;
         uceFormHeader.FormName = formName;
+        //divContractTypeId.Enabled = false;//起始標的不可選
 
 
-
-        chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
-        hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
+        //chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
+        //hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
         //txtOurSideItemDesc.XDataBind = txtOurSideItemDesc.GetBPMBindingString(masterTable);//企業共簽說明
 
-        txtOtherSideCompilation.XDataBind = txtOtherSideCompilation.GetBPMBindingString(masterTable);//統編/統一社會信用代碼/身分證d1表
-        txtOtherSideFullName.XDataBind = txtOtherSideFullName.GetBPMBindingString(masterTable);//全名d1表
+        //txtOtherSideCompilation.XDataBind = txtOtherSideCompilation.GetBPMBindingString(masterTable);//統編/統一社會信用代碼/身分證d1表
+        //txtOtherSideFullName.XDataBind = txtOtherSideFullName.GetBPMBindingString(masterTable);//全名d1表
         //ddlSalesmanEmpNo.XDataBind = ddlSalesmanEmpNo.GetBPMBindingString(masterTable);//負責業務
         rblContractRequirementId.XDataBind = rblContractRequirementId.GetBPMBindingString(masterTable);//需求
         hidContractRequirement.XDataBind = hidContractRequirement.GetBPMBindingString(masterTable);
 
-        rblOurSideIdentityId.XDataBind = rblOurSideIdentityId.GetBPMBindingString(masterTable);//對方身分
-        hidOurSideIdentity.XDataBind = hidOurSideIdentity.GetBPMBindingString(masterTable);
+        //rblOurSideIdentityId.XDataBind = rblOurSideIdentityId.GetBPMBindingString(masterTable);//對方身分
+        //hidOurSideIdentity.XDataBind = hidOurSideIdentity.GetBPMBindingString(masterTable);
         rblContractTypeId.XDataBind = rblContractTypeId.GetBPMBindingString(masterTable);//文件
         hidContractType.XDataBind = hidContractType.GetBPMBindingString(masterTable);
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
+        txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
+        //HiddenExpress=>顯示不顯示
+        disContractType.DisableExpress = string.Format("javascript('ChooseContractTypeId',{0})", rblContractTypeId.XDataBind);//文件選擇
+        disContractTargetId.DisableExpress = string.Format("javascript('ChooseContractTargetId',{0})", rblContractTargetId.XDataBind);
 
         hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
         hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);
-        hidOurSideItem.Express = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);//我方選項
-        hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
-        hidOurSideIdentity.Express = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);//對方身分
-        hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
+        //hidOurSideItem.Express = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);//我方選項
+        //hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
+        //hidOurSideIdentity.Express = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);//對方身分
+        //hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
         hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);
         hidContractTarget.Express = string.Format("javascript('ContractTargetIdValueChange',{0})", rblContractTargetId.XDataBind);//標的
         hidContractTarget.HiddenExpress = string.Format("javascript('ContractTargetIdValueChange',{0})", rblContractTargetId.XDataBind);
+
+
 
         //負責業務
         atcSalesmanEmpNo.XDataBindText = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "ODEmpName");
@@ -508,41 +513,43 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
+                                        <div class="row TBborder" rowspan="3">
+                        <div class="col-2 Title bg-gray" >
                             <%=PageLangs.Get("EForm012_DutyArea", "簽約人")%>
                         </div>
-                        <div class="col-10 ContentB " >           
-                 
-                            <table class="table table-bordered">
-                                <tr>
-                                    <th style="width: 10%; background-color: #DCDCDC"><%=PageLangs.Get("EForm012_DutyArea", "我方")%></th>
-                                    <th><%=PageLangs.Get("EForm012_DutyArea", "(系統依表單別自動帶入)")%></th>
+                        <div class="col-10 ContentB " >
 
-                                    <th colspan="4">
-                                        <%--<aspxform:XCheckBoxList ID="chkOurSideItem_2" runat="server"></aspxform:XCheckBoxList>關企共簽</th>--%>
+                                <table class="table table-bordered">
+                                 <tr>
+                                    <th style="width: 10%; background-color: #DCDCDC"><%=PageLangs.Get("EForm012_DutyArea", "我方")%></th>
+                                    <th colspan="2"><%=PageLangs.Get("EForm012_DutyArea", "(系統依表單別自動帶入)")%></th>
+
+                                    <th colspan="10">
                                         <aspxform:XTextBox ID="hidOurSideItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                        <aspxform:XCheckBoxList ID="chkOurSideItemId" runat="server" RepeatDirection="Horizontal">
+                                        <aspxform:XCheckBoxList ID="chkOurSideItemId" runat="server" RepeatDirection="Horizontal" >
                                             <asp:ListItem Text="正確" Value="1" />
                                             <asp:ListItem Text="關企共簽" Value="2" />
                                         </aspxform:XCheckBoxList>
-                                        <%-- <aspxform:XTextBox ID="txtOurSideItemDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>--%>
+                                        <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server"  BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                                 </tr>
-
 
                                 <tr>
                                     <td rowspan="3" style="background-color: #DCDCDC">對方</td>
+                              <td >編號</td>
                                     <td>統編/統一社會信用代碼/身分證</td>
                                     <td>全名</td>
                                     <td>對方身分</td>
                                 </tr>
                                 <tr>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtOtherSideCompilation" runat="server" Rows="5" cols="20" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtOtherSideFullName" runat="server" Rows="5" cols="20" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </td>
+                                    <td >
+                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%' ></aspxform:XGridLineNo></td>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtOtherSideCompilation" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtOtherSideFullName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                    
                                     <td>
                                         <aspxform:XTextBox ID="hidOurSideIdentity" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XRadioButtonList ID="rblOurSideIdentityId" runat="server" BorderColor="#DCDCDC" BorderWidth="1">
@@ -557,24 +564,69 @@
 
                                 </tr>
                                 <tr>
-                                    <td colspan="3">(對方多人時，自增欄位)</td>
+                                    <td colspan="4">(對方多人時，自增欄位)
+                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增") %></button>
+                                    
+                                    </td>                                
                                 </tr>
-
                             </table>
-           
+  
                        </div>
                     </div>
+                    
                   
+                    <div class="row TBborder" >
+                        <div class="col-2 Title bg-gray" >
+                            <%=PageLangs.Get("EForm012_DutyArea", "簽約人121212")%>
+                        </div>
+                        <div class="col-10 ContentB BrText " >
+                            <div class="col-12 ContentB " >
+                                <div class="col-2 ContentB ">
+                                <%=PageLangs.Get("EForm012_DutyArea", "我方")%>
+                               
+                                </div>
+                                <div class="col-2 ContentB ">
+                                    <%=PageLangs.Get("EForm012_DutyArea", "(系統依表單別自動帶入)")%>
+                                    </div>
+                            <div class="col-12 ContentB " >
+                                123
+                             </div>
+                           </div>
+
+                            <div class="col-12 ContentB " >
+                                <div class="col-2 ContentB ">
+                                對方
+                                </div>
+                            <div class="col-10 ContentB " >
+                                123
+                             </div>
+                           </div>
+                            
+                            <div class="w100-btn">
+                                <select class="form-select w-50" aria-label="Default select example">
+                                    <option selected="">附加表單</option>
+                                    <option value="附加表單1">附加表單1 </option>
+                                    <option value="附加表單2">附加表單2</option>
+                                  </select>
+                                <button class="btn btn-secondary" type="button" data-bs-toggle="modal" data-bs-target="#exampleModal">選擇</button> 
+                            </div>
+  
+                       </div>
+                    </div>
+
+
                     <h2></h2>
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm054_CarClass", "文件")%>
                         </div>
                         <div class="col-10 ContentB" id="divContractTypeId">
+                            <aspxform:XTextBox ID="disContractType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidContractType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XRadioButtonList ID="rblContractTypeId" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblContractTypeId_1" type="radio" name="ContractTypeIdOptions" Text="保密合約" Selected="True"></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblContractTypeId_2" type="radio" name="ContractTypeIdOptions" Text="非保密合約，請填寫完整正確合約名稱"></asp:ListItem>
+                                <asp:ListItem Value="K" id="rblContractTypeId_1" type="radio" name="ContractTypeIdOptions" Text="保密合約" Selected="True"></asp:ListItem>
+                                <asp:ListItem Value="NOTK" id="rblContractTypeId_2" type="radio" name="ContractTypeIdOptions" Text="非保密合約，請填寫完整正確合約名稱"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
 
                             <aspxform:XTextBox ID="txtContractName" runat="server"  BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
@@ -588,14 +640,16 @@
                             <%=PageLangs.Get("EForm054_CarClass", "標的")%>
                         </div>
                         <div class="col-10 ContenC">
-                            <aspxform:XRadioButtonList ID="rblContractTargetId" runat="server" RepeatDirection="Vertical" >                              
-                                <asp:ListItem Value="A" id="rblContractTargetId_1" type="radio" name="ContractTargetOptions" Text="產品、材料、設備" Selected="True"></asp:ListItem>
-                                <asp:ListItem Value="B" id="rblContractTargetId_2" type="radio" name="ContractTargetOptions" Text="工程（包括拆分的材料包）"></asp:ListItem>
+                            <aspxform:XTextBox ID="disContractTargetId" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XRadioButtonList ID="rblContractTargetId" runat="server" RepeatDirection="Vertical">                       
+                                <asp:ListItem Value="A" id="rblContractTargetId_1" type="radio" name="ContractTargetOptions" Text="產品、材料、設備" ></asp:ListItem>
+                                <asp:ListItem Value="B" id="rblContractTargetId_2" type="radio" name="ContractTargetOptions" Text="工程（包括拆分的材料包）" ></asp:ListItem>
                                 <asp:ListItem Value="C" id="rblContractTargetId_3" type="radio" name="ContractTargetOptions" Text="顧問、勞務（例如環評環測、物流倉儲、廢棄物清除、維護保養、產學合作等）" ></asp:ListItem>
                                 <asp:ListItem Value="D" id="rblContractTargetId_4" type="radio" name="ContractTargetOptions" Text="租賃建物、土地、設備等"></asp:ListItem>
                                 <asp:ListItem Value="E" id="rblContractTargetId_5" type="radio" name="ContractTargetOptions" Text="銀行、投資相關" ></asp:ListItem>
                                 <asp:ListItem Value="F" id="rblContractTargetId_6" type="radio" name="ContractTargetOptions" Text="其他" ></asp:ListItem>
                             </aspxform:XRadioButtonList>
+                            <aspxform:XTextBox ID="txtContractTarget_OtherDesc" runat="server"  BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                             <div style="display:none">
                             <aspxform:XTextBox ID="hidContractTarget" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
@@ -2243,6 +2297,6 @@
 
         });
         </script>
-    <script src="../../scripts/eForm/eform106.js?20230429002"></script>
+    <script src="../../scripts/eForm/eform106.js?20230429003"></script>
 </body>
 </html>

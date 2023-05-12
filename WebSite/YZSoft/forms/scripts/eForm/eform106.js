@@ -1,6 +1,5 @@
 ﻿var formId = "FRM106";
 
-alert("js4");
 
 $(document).ready(function () {
     setValue();
@@ -63,7 +62,6 @@ function validation(data) {
 
     if (validateMsg === undefined) return true;
 
-    debugger;
     var msg = '';
     var frm106 = data['FormData']['FRM106'];
 
@@ -189,7 +187,6 @@ function OurWorkContentIdValueChange(val, e, target) {
 
 //2A  
 function TransPatternId2AValueChange(val, e, target) {
-    debugger;
     //$(target).find('input').val($(target).parent().find('select option:selected').text());
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 
@@ -254,7 +251,6 @@ function CommAgencyExclusiveItemIdValueChange(val, e, target) {
     return true;
 }
 function SpotDistributionExclusiveItemIdValueChange(val, e, target) {
-    debugger;
     //$(target).find('input').val($(target).parent().find('select option:selected').text());
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html()); // 找後面的label
     return true;
@@ -461,4 +457,56 @@ function setValue() {
     
     TOPCO.setFormValue(formId, 'QualityBasis2A', $("[name = 'chkQualityBasis2AId']:checked").val());//品質依據2a
 
+}
+
+function ChooseContractTypeId(val) {
+    debugger;
+    //var contractTargetList = document.querySelector('.ContractTargetOptions');
+    if (val == "NOTK") {//非保密合約開起標的
+        //alert("NOTK");
+        $('#rblContractTargetId_1 input').attr('disabled', false);
+        $('#rblContractTargetId_2 input').attr('disabled', false);
+        $('#rblContractTargetId_3 input').attr('disabled', false);
+        $('#rblContractTargetId_4 input').attr('disabled', false);
+        $('#rblContractTargetId_5 input').attr('disabled', false);
+        $('#rblContractTargetId_6 input').attr('disabled', false);
+        $('#txtContractName input').attr('disabled', false);
+        // 禁用字段
+        //contractTargetList.disabled = true;
+
+        // 启用字段
+       // contractTargetList.disabled = false;
+    }
+    else {
+        $('#rblContractTargetId_1 input').attr('disabled', true);
+        $('#rblContractTargetId_2 input').attr('disabled', true);
+        $('#rblContractTargetId_3 input').attr('disabled', true);
+        $('#rblContractTargetId_4 input').attr('disabled', true);
+        $('#rblContractTargetId_5 input').attr('disabled', true);
+        $('#rblContractTargetId_6 input').attr('disabled', true);
+        $('#txtContractName input').attr('disabled', true);//禁用
+        $('#txtContractName input').val('');//清空
+        //一併清空標的text
+        $('#txtContractTarget_OtherDesc input').attr('disabled', true);
+        $('#txtContractTarget_OtherDesc input').val('');//清空
+
+        $('#rblContractTargetId_1 input').prop('checked', false);
+        $('#rblContractTargetId_2 input').prop('checked', false);
+        $('#rblContractTargetId_3 input').prop('checked', false);
+        $('#rblContractTargetId_4 input').prop('checked', false);
+        $('#rblContractTargetId_5 input').prop('checked', false);
+        $('#rblContractTargetId_6 input').prop('checked', false);
+
+    }
+}
+
+function ChooseContractTargetId(val) {//標的選擇控制細項區塊開合
+    if (val == "F") {
+        debugger;
+        $('#txtContractTarget_OtherDesc input').attr('disabled', false);
+    }
+    else {
+        $('#txtContractTarget_OtherDesc input').attr('disabled', true);
+        $('#txtContractTarget_OtherDesc input').val('');//清空
+    }
 }
