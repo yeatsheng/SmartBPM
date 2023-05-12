@@ -160,7 +160,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-    var workdata = GetWorkData(cocode, empno, date);
+
     if (source === type) {
         if (source === 'Label') {
             if (systemsubid == '1')
@@ -169,24 +169,22 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 switch (val) {
                     case '1':
                         result = $div.split(' ')[$div.split(' ').length - 1];
-                        $(target).parent().find('#lblWorkType').addClass('d-none');
                         break;
                     case '2':
                         result = $div.replace($div.split(' ')[$div.split(' ').length - 1], '');
-                        $(target).parent().find('#lblWorkType').addClass('d-none');
-                        break;
-                    case '3':
-                    case '4':
-                        result = '工作項目：' + workdata.split(' ')[0];
-                        worktype = '工作類別：' + workdata.split(' ')[1];
-                        $(target).parent().find('#lblWorkType').removeClass('d-none');
-                        $(target).parent().find('#lblWorkType span').text(worktype);
                         break;
                 }
             }
             else
                 result = $div;
             $(target).find('span').text(result);
+        }
+        if (source === 'DropDownList' && systemsubid == '3' && val == '3') {
+            $(target).parent().find('#ddlWorkTypeS').removeClass('d-none');
+            GetWorkData(cocode, empno, date, target, $(target).parent().find('#ddlWorkTypeS'));
+        }
+        else {
+            $(target).parent().find('#ddlWorkTypeS').addClass('d-none');
         }
         return false;
     }
@@ -208,10 +206,10 @@ function SourceControlTypeValueChange(val, type, e, target) {
 function ChangeControlTypeValueChange(val, type, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     if (systemsubid == '3' && (val == '3' || val == '4')) {
-        $(target).parent().find('#ddlWorkType').removeClass('d-none');
+        $(target).parent().find('#ddlWorkTypeC').removeClass('d-none');
     }
     else {
-        $(target).parent().find('#ddlWorkType').addClass('d-none');
+        $(target).parent().find('#ddlWorkTypeC').addClass('d-none');
     }
     var change = $(target).parent().parent().find('select option:selected').attr('change');
     if (change === type) {
@@ -391,7 +389,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
                 }
             }
 
-            $(table).find('div:not(#gnoD2,#lblSource,#lblWorkType) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
+            $(table).find('div:not(#gnoD2,#lblSource) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
 
             TOPCO.showLoading(false);
         },
@@ -509,7 +507,8 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
 }
-function GetWorkData(cocode, empno, date) {
+function GetWorkData(cocode, empno, date, target, worktype) {
+    console.log(target);
     var workdata = '';
     $.ajax({
         type: 'Get',
@@ -517,10 +516,13 @@ function GetWorkData(cocode, empno, date) {
         async: false,
         success: function (result) {
             var data = JSON.parse(result);
-            if (data.success != true) {
-                return;
-            }
-            workdata = data.jobtype + ' '  + data.worktype;
+
+            $(target).empty();
+            $(target).find('select').append($('<option>').val('').text('請選擇...'));
+
+            $.each(data, function (k, v) {
+                $(target).find('select').append($('<option>').val(v.JOBTYPE).text(v.JOBTYPE));
+            });
         },
         error: function (jqXHR, textStatus, errorThrown) {
             alert(queryFormError);

@@ -141,26 +141,20 @@ public class eForm036 : YZServiceHandler
         var Cocode = yz.GetString("CoCode");
         var Empno = yz.GetString("EmpNo");
         var Docdate = yz.GetString("DocDate");
-        var WorkData = new WorkData();
 
         var dt = _frmSrv.GetWorkData(Cocode,Empno,Docdate);
-        return new WorkData
-        {
-            success = true,
-            jobtype = dt.Rows[0]["JOB_TYPE"].ToString(),
-            worktype = dt.Rows[0]["WK_TYPE"].ToString()
-        };
+        return dt;
     }
 }
 
-class WorkData
-{
-    public bool success { get; set; }
-    public string docdate { get; set; }
-    public string serino { get; set; }
-    public string seq { get; set; }
-    public string jobtype { get; set; }
-    public string worktype { get; set; }
-    public string workhour { get; set; }
-    public string memojob { get; set; }
-}
+//class WorkData
+//{
+//    public bool success { get; set; }
+//    public string docdate { get; set; }
+//    public string serino { get; set; }
+//    public string seq { get; set; }
+//    public string jobtype { get; set; }
+//    public string worktype { get; set; }
+//    public string workhour { get; set; }
+//    public string memojob { get; set; }
+//}

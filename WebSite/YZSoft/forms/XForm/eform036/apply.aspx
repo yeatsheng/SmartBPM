@@ -340,6 +340,7 @@
                                                             <td class="table-light">
                                                                 <aspxform:XTextBox ID="txtSource" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblSource" runat="server" Text=""></aspxform:XLabel>
+                                                                <aspxform:XDropDownList ID="ddlSource" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblSource" runat="server" RepeatDirection="Horizontal">
                                                                 </aspxform:XRadioButtonList>
                                                                 <aspxform:XCheckBox ID="chkSource" runat="server" Value="" Text="" />
@@ -347,8 +348,8 @@
                                                                     <uc3:UcAtcCostCentre runat="server" ID="UcAtcSource" />
                                                                 </div>
                                                                 <aspxform:XDateTimePicker ID="dtpSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                                <aspxform:XDropDownList ID="ddlSource" runat="server" CssClass="w-100"></aspxform:XDropDownList>
-                                                                <br /><aspxform:XLabel ID="lblWorkType" runat="server" Text="" CssClass="d-none"></aspxform:XLabel>
+
+                                                                <br /><aspxform:XDropDownList ID="ddlWorkTypeS" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidSourceData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -364,7 +365,7 @@
                                                                     <uc3:UcAtcCostCentre runat="server" ID="UcAtcChange" />
                                                                 </div>
                                                                 <aspxform:XDateTimePicker ID="dtpChange" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                                <br /><aspxform:XDropDownList ID="ddlWorkType" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
+                                                                <br /><aspxform:XDropDownList ID="ddlWorkTypeC" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
