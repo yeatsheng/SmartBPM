@@ -179,9 +179,12 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 result = $div;
             $(target).find('span').text(result);
         }
-        if (source === 'DropDownList' && systemsubid == '3' && val == '3') {
-            $(target).parent().find('#ddlWorkTypeS').removeClass('d-none');
-            GetWorkData(cocode, empno, date, target, $(target).parent().find('#ddlWorkTypeS'), $div.split('-')[0] + '-' + $div.split('-')[1]);
+        if (source === 'DropDownList' && systemsubid == '3') {
+            if (val == '3')
+                $(target).parent().find('#ddlWorkTypeS').removeClass('d-none');
+            else
+                $(target).parent().find('#ddlWorkTypeS').addClass('d-none');
+            GetWorkData(val,cocode, empno, date, target, $(target).parent().find('#ddlWorkTypeS'), $div.split('-')[0] + '-' + $div.split('-')[1]);
         }
         else {
             $(target).parent().find('#ddlWorkTypeS').addClass('d-none');
@@ -507,7 +510,7 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
 }
-function GetWorkData(cocode, empno, date, target, worktype,projno) {
+function GetWorkData(val,cocode, empno, date, target, worktype,projno) {
     var resultjobtype = new Set();
     var resultworktype = new Set();
     $.ajax({
@@ -525,10 +528,14 @@ function GetWorkData(cocode, empno, date, target, worktype,projno) {
                 resultworktype.add(v.WK_TYPE);
             });
             resultjobtype.forEach(function (value) {
-                $(target).find('select').append($('<option>').val(value).text(value));
+                if (val == '3')
+                    $(target).find('select').append($('<option>').val(value).text(value));
             });
             resultworktype.forEach(function (value) {
-                $(worktype).find('select').append($('<option>').val(value).text(value));
+                if (val == '3')
+                    $(worktype).find('select').append($('<option>').val(value).text(value));
+                if (val == '4')
+                    $(target).find('select').append($('<option>').val(value).text(value));
             });           
         },
         error: function (jqXHR, textStatus, errorThrown) {
