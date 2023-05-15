@@ -145,9 +145,12 @@ Ext.define('YZSoft.bpm.process.admin.DesignerPanel', {
             text: RS.$('All_Flow_Export_flo'),
             handler: function () {
                 var process = me.drawContainer.saveProcess();
+                var fileName = (me.fileinfo.processName || me.getTitle());
+                if (me.fileinfo.version != '1.0') fileName += ('$ver' + me.fileinfo.version);
+               
                 YZSoft.src.ux.File.download(YZSoft.$url('YZSoft.Services.REST/Attachment/Download.ashx'), {
                     method: 'SaveProcessAsFile',
-                    fileName: (me.fileinfo.processName || me.getTitle()) + '.flo',
+                    fileName: fileName + '.flo',
                     process: Ext.util.Base64.encode(Ext.encode(process))
                 });
             }
