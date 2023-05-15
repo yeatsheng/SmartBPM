@@ -45,6 +45,7 @@ public class eForm021 : YZServiceHandler
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.AccountingLeader = _frmSrv.GetAccountingLeader();
+                result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
                 break;
         }
 
