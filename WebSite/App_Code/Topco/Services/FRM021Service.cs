@@ -35,32 +35,33 @@ public class FRM021Service
     /// <returns></returns>
     public string GetAllUsersInStationP(Form021Data formData, UserInfoModel loginUser)
     {
-        var nextUser = "";
-        List<string> applylist = new List<string>();
-        List<string> projempnolist = new List<string>();
-        applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if(GetProjectData(formData, loginUser).Contains("_"))
+        var nextUser = string.Empty;
+
+        if (!string.IsNullOrEmpty(formData.FRM021.ProjNo))
         {
-            if (!string.IsNullOrEmpty(GetProjectData(formData, loginUser).Split('_')[1]))
+            List<string> applylist = new List<string>();
+            List<string> projempnolist = new List<string>();
+            applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
+            var projectData = GetProjectData(formData, loginUser);
+            if (projectData.Contains("_"))
             {
-                return "API_" + GetProjectData(formData, loginUser).Split('_')[1];
+                var projectInfo = projectData.Split('_');
+                if (!string.IsNullOrEmpty(projectInfo[1]))
+                {
+                    return "API_" + projectInfo[1];
+                }
             }
             else
             {
-                projempnolist = GetProjectData(formData, loginUser).Split('_')[0].Split(';').ToList(); //專案簽核人員資料
+                projempnolist = projectData.Split(';').ToList(); //專案簽核人員資料
             }
-        }
-        projempnolist = GetProjectData(formData, loginUser).Split(';').ToList(); //專案簽核人員資料
 
-        List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
-        var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
-        projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
-        var projempno = string.Join(";", projlist);
-        if (!string.IsNullOrEmpty(formData.FRM021.ProjNo))
-        {
-            nextUser = projempno;
+            List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
+            var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
+            projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
+            nextUser = string.Join(";", projlist);
         }
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
         return nextUser;
     }
     /// <summary>
@@ -85,22 +86,25 @@ public class FRM021Service
         var bpChainId = "supers-6";
         var appendUserId = "";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-        if(!string.IsNullOrEmpty(formData.FRM021.ProjNo))
+        var overseasGroupForm = new List<string>() { "T*", "Z*" };
+        
+        if (!string.IsNullOrEmpty(formData.FRM021.DocType) && formData.FRM021.DocType.Equals("E"))
+        {
+            bpChainId = "supers-1";
+            if (!string.IsNullOrEmpty(formData.FRM021.GroupForm)
+                && overseasGroupForm.Contains(formData.FRM021.GroupForm))
+                appendUserId = chairman;
+        }
+        else if(!string.IsNullOrEmpty(formData.FRM021.NeedSeal) && formData.FRM021.NeedSeal.Equals("Y") 
+                && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
+        {
+            bpChainId = "supers-2";
+        }
+        else if (!string.IsNullOrEmpty(formData.FRM021.ProjNo)
+            || (GetIsSbu(formData) && !string.IsNullOrEmpty(formData.FRM021.GroupForm)
+                && overseasGroupForm.Contains(formData.FRM021.GroupForm)))
         {
             bpChainId = "supers-3";
-        }
-        else
-        {
-            if (!string.IsNullOrEmpty(formData.FRM021.DocType) && formData.FRM021.DocType.Equals("E"))
-            {
-                bpChainId = "supers-1";
-                if (!string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
-                    appendUserId = chairman;
-            }
-            else if (GetIsSbu(formData) && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
-            {
-                bpChainId = "supers-3";
-            }
         }
 
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
@@ -115,6 +119,15 @@ public class FRM021Service
     {
         var nextUser = _procSrv.GetLeader("A", "00220");
         return nextUser;
+    }
+    /// <summary>
+    /// 取得財務長工號
+    /// </summary>
+    /// <param name="coCode">表單公司別</param>
+    /// <returns>財務長工號</returns>
+    public string GetCFO(string coCode)
+    {
+        return _procSrv.GetBPRoleUser(coCode, "CFO");
     }
     /// <summary>
     /// 取得專案簽核人員資料
