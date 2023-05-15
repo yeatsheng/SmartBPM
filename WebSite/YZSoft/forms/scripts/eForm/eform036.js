@@ -524,12 +524,14 @@ function GetWorkData(val,cocode, empno, date, target, worktype,projno) {
             $(worktype).find('select').empty();
 
             $.each(data, function (k, v) {
-                resultjobtype.add(v.JOB_TYPE);
+                var workitemdata = v.JOB_TYPE + '_' + v.LAYER_DESC1;
+                resultjobtype.add(workitemdata);
                 resultworktype.add(v.WK_TYPE);
             });
             resultjobtype.forEach(function (value) {
+                var resultworkitemdata = value.split('_');
                 if (val == '3')
-                    $(target).find('select').append($('<option>').val(value).text(value));
+                    $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(resultworkitemdata[1]));
             });
             resultworktype.forEach(function (value) {
                 if (val == '3')

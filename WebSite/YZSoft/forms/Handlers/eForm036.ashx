@@ -143,7 +143,7 @@ public class eForm036 : YZServiceHandler
         var Docdate = yz.GetString("DocDate");
         var Projno = yz.GetString("ProjNo");
 
-        var dt = _frmSrv.GetWorkData(Cocode,Empno,Docdate,Projno);
+        var dt = _frmSrv.GetWorkData(Cocode,Empno,Docdate,Projno, LoginUser);
         return dt;
     }
 }
