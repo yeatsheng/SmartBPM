@@ -56,6 +56,20 @@ function applyDoTransaction(data) {
     return true;
 }
 
+function addD1Row() {
+
+    var grid = agent.findGridFromTableName('', 'FRM106_D1');//取得BPM明細物件
+    grid.appendBlock(0);//增加一行明細
+
+}
+
+function delD1Row(obj) {
+
+    var grid = agent.findGridFromTableName('', 'FRM106_D1');//取得BPM明細物件
+    var $btn = $(obj);//取得所按下的刪除按鈕物件
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
+    grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+}
 
 
 function validation(data) {
@@ -90,9 +104,54 @@ function validation(data) {
     //if (frm054['ApplicationType'] == '2') { //車位種類選擇"停車位申請單"
     //    TOPCO.setFormValue('FRM054', 'CarType', $('#ddlCarType select').val());
     //}
-    
-    
 
+    debugger;
+    var frm106d1row = '';
+    for (var i = 0; i < 1000; i++) {
+
+        var frm106D1b = data['FormData']['FRM106_D1'][i];
+        if (frm106D1b != undefined) {
+            frm106d1row = frm106D1b['RelationRowGuid'];
+        }
+    }
+
+    for (var i = 0; i < frm106d1row; i++) {
+
+        var frm106D1 = data['FormData']['FRM106_D1'][i];
+
+
+
+        if (frm106D1['OtherSideCompilation'] == '') { //統編/統一社會信用代碼/身分證
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtOtherSideCompilationValue'] + '\n');
+            result = false;
+        }
+
+        if (frm106D1['OtherSideFullName'] == '') {//全名
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtOtherSideFullNameValue'] + '\n');
+            result = false;
+        }
+    }
+
+    //for (var i = 0; i < frm194d1row; i++) {
+    //    debugger;
+    //    var frm194D1 = data['FormData']['FRM194_D1'][i];
+
+    //    if (frm194D1['MailNumber'] == '') {//郵件號碼
+    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailNumberValue'] + '\n');
+    //        result = false;
+    //    }
+    //    if (frm194D1['SendDate'] == '') {//寄件日期
+    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['SendDateValue'] + '\n');
+    //        result = false;
+    //    }
+    //    if (frm194D1['MailMoney'] != "0") { //金額
+    //        if (frm194D1['MailMoney'] == "") {
+    //            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailMoneyValue'] + '\n');
+    //            result = false;
+    //        }
+
+    //    }
+    //}
 
 
     if (msg != '') alert(msg);
@@ -205,10 +264,8 @@ function OurSideItemIdValueChange(val, e, target) {
     return true;
 }
 function OurSideIdentityIdValueChange(val, e, target) {//對方身分
-    debugger;
-    var $hidContractTargetValue = $('#hidContractTarget input').val();//A產品、材料、設備、B工程（包括拆分的材料包）
 
-    if ($hidContractTargetValue == "") return;
+    var $hidContractTargetValue = $('#hidContractTarget input').val();//A產品、材料、設備、B工程（包括拆分的材料包）
 
     if ($hidContractTargetValue == "產品、材料、設備") {//A
         if (val == "1") {
@@ -418,7 +475,7 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
         }
     }
 
-    if ($hidContractTargetValue == "銀行、投資相關") {//F
+    if ($hidContractTargetValue == "其他") {//F
         document.getElementById("div_all").style.display = "block";
         document.getElementById("div_1A").style.display = "none";
         document.getElementById("div_1B").style.display = "none";
@@ -432,8 +489,6 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
         document.getElementById("div_16k").style.display = "none";
     }
     
-
-    debugger;
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
@@ -441,7 +496,245 @@ function ContractTypeIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
-function ContractTargetIdValueChange(val, e, target) {
+function ContractTargetIdValueChange(val, e, target) { //標的
+
+    var $hidOurSideIdentityValue = $('#hidOurSideIdentity input').val(); //存了中文(1.客戶、業主、總包)
+    var $rblOurSideIdentityIdValue = $('#rblOurSideIdentityId input').val();//無值
+    var $rblOurSideIdentityIdValue1 = $('#rblOurSideIdentityId_0 input').val();//無值
+    //$(el).parent().append($hidOurSideIdentityValue);
+
+    if ($hidOurSideIdentityValue == "客戶、業主、總包") {//1
+        if (val == "A") {
+            document.getElementById("div_all").style.display = "none";
+            document.getElementById("div_1A").style.display = "block";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else if (val == "B") {
+            document.getElementById("div_all").style.display = "none";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "block";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else if (val == "C") {
+            document.getElementById("div_all").style.display = "none";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "block";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else if (val == "D" || val == "E" || val == "F") {
+            document.getElementById("div_all").style.display = "block";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else {
+            alert("1a else");
+        }
+    }
+
+    if ($hidOurSideIdentityValue == "供應商、原廠、下包") {//2
+        if (val == "A") {
+            document.getElementById("div_all").style.display = "none";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "block";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else if (val == "B") {
+            document.getElementById("div_all").style.display = "none";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "block";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else if (val == "C") {
+            document.getElementById("div_all").style.display = "none";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "block";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else if (val == "D" || val == "E" || val == "F") {
+            document.getElementById("div_all").style.display = "block";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else {
+            alert("2a else");
+        }
+
+    }
+
+    if ($hidOurSideIdentityValue == "租賃權利人（房東、設備所有權人）") {//3
+        if (val == "D") {
+            document.getElementById("div_all").style.display = "none";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "block";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else if (val == "A" || val == "B" || val == "C" || val == "E" || val == "F") {
+            document.getElementById("div_all").style.display = "block";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else {
+            alert("3D else");
+        }
+
+    }
+
+    if ($hidOurSideIdentityValue == "銀行、投資相關") {//4
+        if (val == "E") {
+            document.getElementById("div_all").style.display = "none";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "block";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else if (val == "A" || val == "B" || val == "C" || val == "D" || val == "F") {
+            document.getElementById("div_all").style.display = "block";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else {
+            alert("4E else");
+        }
+
+    }
+
+    if ($hidOurSideIdentityValue == "通路商") {//5
+        if (val == "A") {
+            document.getElementById("div_all").style.display = "none";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "block";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else if (val == "B" || val == "C" || val == "D" || val == "E" || val == "F") {
+            document.getElementById("div_all").style.display = "block";
+            document.getElementById("div_1A").style.display = "none";
+            document.getElementById("div_1B").style.display = "none";
+            document.getElementById("div_1C").style.display = "none";
+            document.getElementById("div_2A").style.display = "none";
+            document.getElementById("div_2B").style.display = "none";
+            document.getElementById("div_2C").style.display = "none";
+            document.getElementById("div_3D").style.display = "none";
+            document.getElementById("div_4E").style.display = "none";
+            document.getElementById("div_5A").style.display = "none";
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else {
+            alert("5A else");
+        }
+
+    }
+
+    if ($hidOurSideIdentityValue == "其他") {//6
+        document.getElementById("div_all").style.display = "block";
+
+
+    }
+
+    if (val == "F") {
+        debugger;
+        $('#txtContractTarget_OtherDesc input').attr('disabled', false);
+    }
+    else {
+        $('#txtContractTarget_OtherDesc input').attr('disabled', true);
+        $('#txtContractTarget_OtherDesc input').val('');//清空
+    }
+
+
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 }
 
@@ -488,11 +781,50 @@ function CommAgencyPaymentTermId2AValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
-function CommAgencyTaxCommIdValueChange(val, e, target) {
+function CommAgencyTaxCommIdValueChange(val, e, target) {//2a佣金代理，未稅」佣金=客戶
+    debugger;
+    //Ex 未稅
+    //var $hidCommAgencyTaxComm = $('#hidCommAgencyTaxComm input').val(); //含稅未稅
+    if (val == "2") {//未稅
+        document.getElementById("txtCommAgencyEx_taxOrderAmount").style.display = "block";
+        document.getElementById("txtCommAgencyTaxOrderAmount").style.display = "none";
+    } else {
+        document.getElementById("txtCommAgencyEx_taxOrderAmount").style.display = "none";
+        document.getElementById("txtCommAgencyTaxOrderAmount").style.display = "block";
+    }
+    if (val == "1") {//含稅
+        document.getElementById("txtCommAgencyEx_taxOrderAmount").style.display = "none";
+        document.getElementById("txtCommAgencyTaxOrderAmount").style.display = "block";
+    } else {
+        document.getElementById("txtCommAgencyEx_taxOrderAmount").style.display = "block";
+        document.getElementById("txtCommAgencyTaxOrderAmount").style.display = "none";
+    }
+
+
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function ProcurementOrOEMDeliveryDateIdValueChange(val, e, target) {
+    debugger;
+    if (val == "1") {
+        $('#txtProcurementOrOEMDeliveryDate_OtherDesc input').attr('disabled', true);//禁用
+        document.getElementById("txtProcurementOrOEMDeliveryDate_OtherDesc").style.display = "block";
+        document.getElementById("dtpProcurementOrOEMDeliveryDate").style.display = "none";
+        $('#txtProcurementOrOEMDeliveryDate_OtherDesc input').val('');//清空
+        $('#dtpProcurementOrOEMDeliveryDate input').val('');//清空
+    }
+    if (val == "2") {
+        document.getElementById("txtProcurementOrOEMDeliveryDate_OtherDesc").style.display = "none";
+        document.getElementById("dtpProcurementOrOEMDeliveryDate").style.display = "block";
+        $('#txtProcurementOrOEMDeliveryDate_OtherDesc input').val('');//清空
+    }
+    if (val == "3") {
+        document.getElementById("dtpProcurementOrOEMDeliveryDate").style.display = "none";
+        $('#txtProcurementOrOEMDeliveryDate_OtherDesc input').attr('disabled', false);
+        document.getElementById("txtProcurementOrOEMDeliveryDate_OtherDesc").style.display = "block";
+        $('#dtpProcurementOrOEMDeliveryDate input').val('');//清空
+    }
+
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
@@ -689,7 +1021,7 @@ function setValue() {
 }
 
 function ChooseContractTypeId(val) {
-    debugger;
+
     //var contractTargetList = document.querySelector('.ContractTargetOptions');
     if (val == "NOTK") {//非保密合約開起標的
         //alert("NOTK");
@@ -700,13 +1032,16 @@ function ChooseContractTypeId(val) {
         $('#rblContractTargetId_5 input').attr('disabled', false);
         $('#rblContractTargetId_6 input').attr('disabled', false);
         $('#txtContractName input').attr('disabled', false);
+        //非保密合約把16 + K隱藏
+        document.getElementById("div_16k").style.display = "none";
+
         // 禁用字段
         //contractTargetList.disabled = true;
 
         // 启用字段
-       // contractTargetList.disabled = false;
+        // contractTargetList.disabled = false;
     }
-    else {
+    else if (val == "K") {
         $('#rblContractTargetId_1 input').attr('disabled', true);
         $('#rblContractTargetId_2 input').attr('disabled', true);
         $('#rblContractTargetId_3 input').attr('disabled', true);
@@ -738,248 +1073,37 @@ function ChooseContractTypeId(val) {
         document.getElementById("div_all").style.display = "none";
         document.getElementById("div_16k").style.display = "block";
     }
-}
-
-function ChooseContractTargetId(val) {//標的選擇控制細項區塊開合
-    debugger;
-    //var bValue = OurSideIdentityIdValueChange(); 
-    //alert(bValue);
-
-    //var $sDate = $('#hidSignDate input').val().substring(0, 10).replace(/-/g, '/');
-    //$(el).parent().append($sDate);
-    var $hidOurSideIdentityValue = $('#hidOurSideIdentity input').val(); //存了中文(1.客戶、業主、總包)
-    var $rblOurSideIdentityIdValue = $('#rblOurSideIdentityId input').val();//無值
-    var $rblOurSideIdentityIdValue1 = $('#rblOurSideIdentityId_0 input').val();//無值
-    //$(el).parent().append($hidOurSideIdentityValue);
-
-    if ($hidOurSideIdentityValue == "客戶、業主、總包") {//1
-        if (val == "A") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "block";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "B") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "block";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "C") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "block";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "D" || val == "E" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            alert("1a else");
-        }
-    }
-
-    if ($hidOurSideIdentityValue == "供應商、原廠、下包") {//2
-        if (val == "A") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "block";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "B") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "block";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "C") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "block";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "D" || val == "E" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            alert("2a else");
-        }
-
-    }
-    
-    if ($hidOurSideIdentityValue == "租賃權利人（房東、設備所有權人）") {//3
-        if (val == "D") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "block";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "A" || val == "B" || val == "C" || val == "E" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            alert("3D else");
-        }
-
-    }
-
-    if ($hidOurSideIdentityValue == "銀行、投資相關") {//4
-        if (val == "E") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "block";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "A" || val == "B" || val == "C" || val == "D" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            alert("4E else");
-        }
-
-    }
-
-    if ($hidOurSideIdentityValue == "通路商") {//5
-        if (val == "A") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "block";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "B" || val == "C" || val == "D" || val == "E" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            alert("5A else");
-        }
-
-    }
-
-    if ($hidOurSideIdentityValue == "其他") {//6
-        document.getElementById("div_all").style.display = "block";
-        
-
-    }
-
-    if (val == "F") {
-        debugger;
-        $('#txtContractTarget_OtherDesc input').attr('disabled', false);
-    }
     else {
+        $('#rblContractTargetId_1 input').attr('disabled', true);
+        $('#rblContractTargetId_2 input').attr('disabled', true);
+        $('#rblContractTargetId_3 input').attr('disabled', true);
+        $('#rblContractTargetId_4 input').attr('disabled', true);
+        $('#rblContractTargetId_5 input').attr('disabled', true);
+        $('#rblContractTargetId_6 input').attr('disabled', true);
+        $('#txtContractName input').attr('disabled', true);//禁用
+        $('#txtContractName input').val('');//清空
+        //一併清空標的text
         $('#txtContractTarget_OtherDesc input').attr('disabled', true);
         $('#txtContractTarget_OtherDesc input').val('');//清空
+        $('#rblContractTargetId_1 input').prop('checked', false);
+        $('#rblContractTargetId_2 input').prop('checked', false);
+        $('#rblContractTargetId_3 input').prop('checked', false);
+        $('#rblContractTargetId_4 input').prop('checked', false);
+        $('#rblContractTargetId_5 input').prop('checked', false);
+        $('#rblContractTargetId_6 input').prop('checked', false);
+
+        //選擇保密合約關閉所有細項，開啟div_16k
+        document.getElementById("div_1A").style.display = "none";
+        document.getElementById("div_1B").style.display = "none";
+        document.getElementById("div_1C").style.display = "none";
+        document.getElementById("div_2A").style.display = "none";
+        document.getElementById("div_2B").style.display = "none";
+        document.getElementById("div_2C").style.display = "none";
+        document.getElementById("div_3D").style.display = "none";
+        document.getElementById("div_4E").style.display = "none";
+        document.getElementById("div_5A").style.display = "none";
+        document.getElementById("div_all").style.display = "none";
+        document.getElementById("div_16k").style.display = "none";
+
     }
 }
