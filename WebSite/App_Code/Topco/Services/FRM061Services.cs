@@ -151,7 +151,12 @@ public class FRM061Service
         {
             cert_date = Convert.ToDateTime(cert_date).AddDays(-10).ToString("yyyyMMdd");
         }
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        //根據對應公司調整DB連線目標
+        var dbConn = ConnStringEnum.TPDBConnString;
+        if (cocode == "T") dbConn = ConnStringEnum.SHDBConnString;
+        if (cocode == "Z") dbConn = ConnStringEnum.SJDBConnString;
+
+        using (var ee = _dbSrv.CreateExecutionEngine(dbConn))
         {
             var sql = "update dcd003 set pass = :pass ";
             if (cert_date.Length > 0)

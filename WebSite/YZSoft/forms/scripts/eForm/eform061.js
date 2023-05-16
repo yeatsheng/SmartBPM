@@ -8,16 +8,24 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data) {
-
     var bpStation = $("#hidBpStation").val();
-    if (bpStation == 'B' || bpStation == 'E') {
-        fillMasterFormData(bpStation, data);
-        fillD1Table(data);
+    //直屬主管
+    if (bpStation == 'B') {
+        SetResult(data);
+        SetScoreItems(data);
+    }
+    //人事主管
+    if (bpStation == 'E') {
+        SetHRResult(data);
     }
 
     if (!validation(bpStation, data)) return false;
 
     TOPCO.tempData = data;
+
+    if (bpStation == 'FINISH') {
+        TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);
+    }
 
     return true;
 }
@@ -26,42 +34,42 @@ function validation(bpStation, data) {
 
     TOPCO.tempData = data;
 
-    if (bpStation == 'B' || bpStation == 'D') {
+    if (bpStation == 'B') {
         for (var i = 0; i < data['FormData']['FRM061_D1'].length; i++) {
             if (data['FormData']['FRM061_D1'][i].Score == '' || data['FormData']['FRM061_D1'][i].Score == undefined) {
-                alertMsg += data['FormData']['FRM061_D1'][i].ItemName + '未輸入分數 \r\n';
+                alertMsg += data['FormData']['FRM061_D1'][i].ItemName + validateMsg["txtScore"] + '\r\n';
             }
         }
 
         if (data['FormData']['FRM061'].Comment == '' || data['FormData']['FRM061'].Comment == undefined) {
-            alertMsg += '請輸入單位主管評語 \r\n';
+            alertMsg += validateMsg["txtLeaderComment"] + '\r\n';
         }
         if (data['FormData']['FRM061'].Result == '' || data['FormData']['FRM061'].Result == undefined) {
-            alertMsg += '請選擇單位主管評語考核結果 \r\n';
+            alertMsg += validateMsg["txtLeaderResult"] + '\r\n';
         }
         else if (data['FormData']['FRM061'].Result == '1') {
             if (data['FormData']['FRM061'].ModifySalary == '' || data['FormData']['FRM061'].ModifySalary == undefined) {
-                alertMsg += '請選擇是否調薪 \r\n';
+                alertMsg += validateMsg["txtModifySalary"] + '\r\n';
             }
         }
         else if (data['FormData']['FRM061'].Result == '3') {
             if (data['FormData']['FRM061'].ExtendDate == '' || data['FormData']['FRM061'].ExtendDate == undefined) {
-                alertMsg += '請輸入延長試用期 \r\n';
+                alertMsg += validateMsg["txtExtendTrial"] + '\r\n';
             }
         }
     }
     if (bpStation == 'E') {
         if (data['FormData']['FRM061'].HR_Result == '' || data['FormData']['FRM061'].HR_Result == undefined) {
-            alertMsg += '請確認最終考核結果 \r\n';
+            alertMsg += validateMsg["txtHRAdminResult"] + '\r\n';
         }
         else if (data['FormData']['FRM061'].Result == '3') {
             if (data['FormData']['FRM061'].HR_ExtendDate == '' || data['FormData']['FRM061'].HR_ExtendDate == undefined) {
-                alertMsg += '請輸入延長試用期 \r\n';
+                alertMsg += validateMsg["txtExtendDate"] + '\r\n';
             }
         }
         else if (data['FormData']['FRM061'].Result == '4') {
             if (data['FormData']['FRM061'].HR_ExtendComment == '' || data['FormData']['FRM061'].HR_ExtendComment == undefined) {
-                alertMsg += '請輸入員工不同意延長之原因 \r\n';
+                alertMsg += validateMsg["txtExtendReason"] + '\r\n';
             }
         }
     }
@@ -72,65 +80,62 @@ function validation(bpStation, data) {
     }
     return true;
 }
-function fillMasterFormData(bpStation, data) {
+function SetResult(data) {
     //單位主管核定結果 BPStation = B or D
     let leaderResult;
     let leaderResultInputs = $('input[name=leaderResult]');
-    if (bpStation == 'B') {
-        for (var i = 0; i < leaderResultInputs.length; i++) {
-            if (leaderResultInputs[i].checked) {
-                leaderResult = leaderResultInputs[i].value;
-            }
+    for (var i = 0; i < leaderResultInputs.length; i++) {
+        if (leaderResultInputs[i].checked) {
+            leaderResult = leaderResultInputs[i].value;
         }
-        if (leaderResult == '1') {
-            let modifySalary;
-            let modifySalaryInputs = $('input[name=modifySalary]');
-            for (var i = 0; i < modifySalaryInputs.length; i++) {
-                if (modifySalaryInputs[i].checked) {
-                    modifySalary = modifySalaryInputs[i].value;
-                }
-            }
-            TOPCO.setFormValue(formId, 'ModifySalary', modifySalary);
-            data['FormData']['FRM061'].ModifySalary = modifySalary;
-        }
-        else if (leaderResult == '3') {
-            TOPCO.setFormValue(formId, 'ExtendDate', $('#cpExtend').val());
-            data['FormData']['FRM061'].ExtendDate = $('#cpExtend').val();
-        }
-        TOPCO.setFormValue(formId, 'Result', leaderResult);
-        data['FormData']['FRM061'].Result = leaderResult;
-
-        let BScore = numeral($('#divBpartTotal').html())._value;
-        TOPCO.setFormValue(formId, 'BScore', BScore);
-        data['FormData']['FRM061'].BScore = BScore;
-
-        let Total = numeral($('#divTotal').html())._value;
-        TOPCO.setFormValue(formId, 'Total', Total);
-        data['FormData']['FRM061'].Total = Total;
     }
+    if (leaderResult == '1') {
+        let modifySalary;
+        let modifySalaryInputs = $('input[name=modifySalary]');
+        for (var i = 0; i < modifySalaryInputs.length; i++) {
+            if (modifySalaryInputs[i].checked) {
+                modifySalary = modifySalaryInputs[i].value;
+            }
+        }
+        TOPCO.setFormValue(formId, 'ModifySalary', modifySalary);
+        data['FormData']['FRM061'].ModifySalary = modifySalary;
+    }
+    else if (leaderResult == '3') {
+        TOPCO.setFormValue(formId, 'ExtendDate', $('#cpExtend').val());
+        data['FormData']['FRM061'].ExtendDate = $('#cpExtend').val();
+    }
+    TOPCO.setFormValue(formId, 'Result', leaderResult);
+    data['FormData']['FRM061'].Result = leaderResult;
 
+    let BScore = numeral($('#divBpartTotal').html())._value;
+    TOPCO.setFormValue(formId, 'BScore', BScore);
+    data['FormData']['FRM061'].BScore = BScore;
+
+    let Total = numeral($('#divTotal').html())._value;
+    TOPCO.setFormValue(formId, 'Total', Total);
+    data['FormData']['FRM061'].Total = Total;
+}
+function SetHRResult(data) {
     //人事主管確認核定結果 BPStation = E
     let HRResult;
     let HRResultInputs = $('input[name=HRResult]');
-    if (bpStation == 'E') {
-        for (var i = 0; i < HRResultInputs.length; i++) {
-            if (HRResultInputs[i].checked) {
-                HRResult = HRResultInputs[i].value;
-            }
+    for (var i = 0; i < HRResultInputs.length; i++) {
+        if (HRResultInputs[i].checked) {
+            HRResult = HRResultInputs[i].value;
         }
-        if (HRResult == '3') {
-            TOPCO.setFormValue(formId, 'HR_ExtendDate', $('#cpHRExtend').val());
-            data['FormData']['FRM061'].HR_ExtendDate = $('#cpHRExtend').val();
-        }
-        else if (HRResult == '4') {
-            TOPCO.setFormValue(formId, 'HR_ExtendComment', $('#').val());
-            data['FormData']['FRM061'].HR_ExtendComment = $('#').val();
-        }
-        TOPCO.setFormValue(formId, 'HR_Result', HRResult);
-        data['FormData']['FRM061'].HR_Result = HRResult;
     }
+    if (HRResult == '3') {
+        TOPCO.setFormValue(formId, 'HR_ExtendDate', $('#cpHRExtend').val());
+        data['FormData']['FRM061'].HR_ExtendDate = $('#cpHRExtend').val();
+    }
+    else if (HRResult == '4') {
+        TOPCO.setFormValue(formId, 'HR_ExtendComment', $('#').val());
+        data['FormData']['FRM061'].HR_ExtendComment = $('#').val();
+    }
+    TOPCO.setFormValue(formId, 'HR_Result', HRResult);
+    data['FormData']['FRM061'].HR_Result = HRResult;
 }
-function fillD1Table(data) {
+function SetScoreItems(data) {
     let scoreItems = document.getElementsByName("scoreItem");
     for (let i = 0; i < scoreItems.length; i++) {
         let item = scoreItems[i].querySelector('div:nth-child(1)').title
@@ -193,4 +198,14 @@ function leaderResultChange(trigger) {
     else {
         $('input[name=modifySalary]').prop('disabled', true);
     }
+}
+function checkDecimal(trigger) {
+    // Define a regular expression pattern for decimal numbers
+    var value = trigger.value;
+
+    if (value != null) {
+        value = value.replace(/[^\d.]/g, "").replace(/^\./g, "").replace(/\.{2,}/g, ".").replace(".", "$#$").replace(/\./g, "").replace("$#$", ".");
+    }
+
+    document.getElementById(trigger.id).value = value;z
 }

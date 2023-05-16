@@ -19,6 +19,7 @@
     {
         var masterTable = "FRM061";
         var d1Table = "FRM061_D1";
+        bpStation = GetBPstation();
 
         var srv = new FRM061Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform061_FormName", "新人試用考核表");
@@ -31,22 +32,10 @@
         lblNewDegreeName.XDataBind = lblNewDegreeName.GetBPMBindingString(masterTable);
         lblAtt_Start.XDataBind = lblAtt_Start.GetBPMBindingString(masterTable);
         lblAtt_End.XDataBind = lblAtt_End.GetBPMBindingString(masterTable);
-        lblLate_Times.XDataBind = lblLate_Times.GetBPMBindingString(masterTable);
-        lblLate_Score.XDataBind = lblLate_Score.GetBPMBindingString(masterTable);
-        lblSick_Times.XDataBind = lblSick_Times.GetBPMBindingString(masterTable);
-        lblSick_Score.XDataBind = lblSick_Score.GetBPMBindingString(masterTable);
-        lblPersonal_Times.XDataBind = lblPersonal_Times.GetBPMBindingString(masterTable);
-        lblPersonal_Score.XDataBind = lblPersonal_Score.GetBPMBindingString(masterTable);
-        lblAbsence_Times.XDataBind = lblAbsence_Times.GetBPMBindingString(masterTable);
-        lblAbsence_Score.XDataBind = lblAbsence_Score.GetBPMBindingString(masterTable);
         lblAScore.XDataBind = lblAScore.GetBPMBindingString(masterTable);
-
-        //tableD1.SetGridAttr(d1Table);
-        //txtItem.XDataBind = txtItem.GetBPMBindingString(d1Table);
-        //txtScore.XDataBind = txtScore.GetBPMBindingString(d1Table);
-        //txtXUser.XDataBind = txtXUser.GetBPMBindingString(d1Table);
-
-        bpStation = GetBPstation();
+        lblNewCocode.XDataBind = lblNewCocode.GetBPMBindingString(masterTable);
+                
+        hfJsonFormData.Value = GetJsonFormData<Form061Data>();
 
         PageInit(srv);
     }
@@ -171,15 +160,15 @@
                         <HeaderTemplate>
                             <div class="row TBborder">
                                 <div class="col-1 Title bg-light-gray">
-                                    <span>項目</span>
+                                    <span><%=PageLangs.Get("eform061_Item", "項目")%></span>
                                 </div>
                                 <div class="col-10 bg-light-gray Border-left">
                                     <div class="row">
-                                        <div class="col-10 Title">考核項目說明</div>
-                                        <div class="col-2 Title Border-left">評分參考</div>
+                                        <div class="col-10 Title"><%=PageLangs.Get("eform061_ItemDesc", "考核項目說明")%></div>
+                                        <div class="col-2 Title Border-left"><%=PageLangs.Get("eform061_ScoreDesc", "評分參考")%></div>
                                     </div>
                                 </div>
-                                <div class="col-1 Title bg-light-gray Border-left">評分</div>
+                                <div class="col-1 Title bg-light-gray Border-left"><%=PageLangs.Get("eform061_Score", "評分")%></div>
                             </div>
                         </HeaderTemplate>
                         <ItemTemplate>
@@ -205,43 +194,43 @@
                         </ItemTemplate>
                     </asp:Repeater>
                     <div class="row TBborder">
-                        <div class="col-1 Title bg-light-gray" style="z-index: 100;">出勤狀況</div>
+                        <div class="col-1 Title bg-light-gray" style="z-index: 100;"><%=PageLangs.Get("", "出勤狀況")%></div>
                         <div class="col-10 bg-light-gray Border-left">
                             <div class="row">
                                 <div class="col-10">
                                     <div class="row Border-bottom">
-                                        <div class="col-12 Title">統計日期 （<aspxform:XLabel ID="lblAtt_Start" runat="server"></aspxform:XLabel>～<aspxform:XLabel ID="lblAtt_End" runat="server"></aspxform:XLabel>）</div>
+                                        <div class="col-12 Title"><%=PageLangs.Get("eform061_statistic_date", "統計日期")%> （<aspxform:XLabel ID="lblAtt_Start" runat="server"></aspxform:XLabel>～<aspxform:XLabel ID="lblAtt_End" runat="server"></aspxform:XLabel>）</div>
                                     </div>
                                     <div class="row Border-bottom">
-                                        <div class="col Title">遲到</div>
-                                        <div class="col Title Border-left">病假</div>
-                                        <div class="col Title Border-left">事假</div>
-                                        <div class="col Title Border-left">曠職</div>
-                                        <div class="col Title Border-left">總扣分(A)</div>
+                                        <div class="col Title"><%=PageLangs.Get("eform061_late", "遲到")%></div>
+                                        <div class="col Title Border-left"><%=PageLangs.Get("eform061_sick_leave", "病假")%></div>
+                                        <div class="col Title Border-left"><%=PageLangs.Get("eform061_personal_leave", "事假")%></div>
+                                        <div class="col Title Border-left"><%=PageLangs.Get("eform061_absence", "曠職")%></div>
+                                        <div class="col Title Border-left"><%=PageLangs.Get("eform061_tota_a", "總扣分")%>(A)</div>
                                     </div>
                                     <div class="row">
-                                        <div class="col Title">
-                                            <aspxform:XLabel ID="lblLate_Times" runat="server"></aspxform:XLabel>次
-                                    扣<aspxform:XLabel ID="lblLate_Score" runat="server"></aspxform:XLabel>
+                                        <div class="col Title BrText">
+                                            <label id="lblLate_Times"></label><br/>
+                                            <label id="lblLate_Score"></label>
                                         </div>
-                                        <div class="col Title Border-left">
-                                            <aspxform:XLabel ID="lblSick_Times" runat="server"></aspxform:XLabel>時
-                                    扣<aspxform:XLabel ID="lblSick_Score" runat="server"></aspxform:XLabel>
+                                        <div class="col Title Border-left BrText">
+                                            <label id="lblSick_Times"></label><br />
+                                            <label id="lblSick_Score"></label>
                                         </div>
-                                        <div class="col Title Border-left">
-                                            <aspxform:XLabel ID="lblPersonal_Times" runat="server"></aspxform:XLabel>時
-                                    扣<aspxform:XLabel ID="lblPersonal_Score" runat="server"></aspxform:XLabel>
+                                        <div class="col Title Border-left BrText">
+                                            <label id="lblPersonal_Times"></label><br />
+                                            <label id="lblPersonal_Score"></label>
                                         </div>
-                                        <div class="col Title Border-left">
-                                            <aspxform:XLabel ID="lblAbsence_Times" runat="server"></aspxform:XLabel>時
-                                    扣<aspxform:XLabel ID="lblAbsence_Score" runat="server"></aspxform:XLabel>
+                                        <div class="col Title Border-left BrText">
+                                            <label id="lblAbsence_Times"></label><br />
+                                            <label id="lblAbsence_Score"></label>
                                         </div>
                                         <div class="col Title Border-left" id="divApartTotal">
                                             <aspxform:XLabel ID="lblAScore" runat="server"></aspxform:XLabel>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-2 Title Border-left">合計 (B)</div>
+                                <div class="col-2 Title Border-left"><%=PageLangs.Get("eform061_total", "合計")%> (B)</div>
                             </div>
                         </div>
                         <div class="col-1 Title bg-gray" id="divBpartTotal"></div>
@@ -251,56 +240,22 @@
                         <div class="col-10 bg-light-gray">
                             <div class="row">
                                 <div class="col-10"></div>
-                                <div class="col-2 Title bg-light-gray Border-left">總分 (B-A)</div>
+                                <div class="col-2 Title bg-light-gray Border-left"><%=PageLangs.Get("eform061_total_score", "總分")%> (B-A)</div>
                             </div>
                         </div>
                         <div class="col-1 bg-gray"></div>
                     </div>
                     <br />
-                    <%--<div>
-                        <div class="row TBborder">
-                            <div class="col Title">單位主管評語：</div>
-                        </div>
-                        <div class="row TBborder">
-                            <textarea></textarea>
-                            <input type="radio" /><span>正式任用</span>，是否調薪<input type="radio" />是(請會計部提供『薪資核定表』)<input type="radio" />否
-                            <input type="radio" /><span>不予任用</span>
-                            <input type="radio" /><span>延長試用期</span>，至
-                        </div>
-                    </div>--%>
                     <div class="mt-4">
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                         <uc3:uceFormApply ID="uceFormApply" runat="server" />
                     </div>
-                    <%--<div style="display: block;">
-                        <input id="listCount" runat="server" />
-                        <table id="tableD1" runat="server" class="w-100">
-                            <tbody>
-                                <tr>
-                                    <th style="background: #f6f6f6;">#</th>
-                                    <th style="background: #f6f6f6;">Item</th>
-                                    <th style="background: #f6f6f6;">Score</th>
-                                    <th style="background: #f6f6f6;">XUser</th>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtItem" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtScore" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtXUser" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>--%>
+                    <div style="display: none;">
+                        <input type="hidden" id="hfJsonFormData" runat="server">
+                        <aspxform:XLabel ID="lblNewCocode" runat="server"></aspxform:XLabel>
+                    </div>
                 </div>
             </section>
             <footer>
@@ -321,47 +276,32 @@
         }
 
         TOPCO.FnsReady.push(function () {
-            ////表單載入後事件
-            //var grid = agent.findGridFromTableName('', 'FRM061_D1');
-            //var $count = $('#listCount').val();
-            //var domCount = grid.getBlockCountDom();
+            //表單載入後事件
+            var tempData = $("#hfJsonFormData").val();
+            var loadedData = Ext.decode(tempData);
 
-            //if ($count != domCount) {
-            //    for (var i = 0; i < parseInt($count) - 1; i++) {
-            //        grid.appendBlock(0);
-            //    }
-            //}
-            //fillD1Table();
-
+            $("#lblLate_Times").text(loadedData.FRM061.Late_Times + '次');
+            $("#lblLate_Score").text('扣' + loadedData.FRM061.Late_Score);
+            $("#lblSick_Times").text(loadedData.FRM061.Sick_Times + '時');
+            $("#lblSick_Score").text('扣' + loadedData.FRM061.Sick_Score);
+            $("#lblPersonal_Times").text(loadedData.FRM061.Personal_Times + '時');
+            $("#lblPersonal_Score").text('扣' + loadedData.FRM061.Personal_Score);
+            $("#lblAbsence_Times").text(loadedData.FRM061.Absence_Times + '時');
+            $("#lblAbsence_Score").text('扣' + loadedData.FRM061.Absence_Score);
         });
         validateMsg = {
-            txtTopicValue: '<%= PageLangs.Get("eform061_validate_txtTopic","請填寫主旨") %>',
-            txtDescContentValue: '<%= PageLangs.Get("eform061_validate_txtDescContent","請填寫意見") %>',
-            CosignUserValue: '<%= PageLangs.Get("eform061_validate_CosignUser","請填寫會簽人員") %>',
-            txtCocodeValue: '<%= PageLangs.Get("eform061_validate_txtCocode","公司別為必填欄位!")%>',
-            txtEmpNameCValue: '<%= PageLangs.Get("eform061_validate_txtEmpNameC","中文姓名為必填欄位!")%>',
-            txtEmpNameEValue: '<%= PageLangs.Get("eform061_validate_txtEmpNameE","英文姓名為必填欄位!")%>',
-            txtEmpNoValue: '<%= PageLangs.Get("eform061_validate_txtEmpNo","工號為必填欄位!")%>',
-            txtGenderValue: '<%= PageLangs.Get("eform061_validate_txtGender","性別為必填欄位!")%>',
-            txtDutyScriptValue: '<%= PageLangs.Get("eform061_validate_txtDutyScript","職位為必填欄位!")%>',
-            txtDeptValue: '<%= PageLangs.Get("eform061_validate_txtDept","所屬部門為必填欄位!")%>',
-            txtLocationValue: '<%= PageLangs.Get("eform061_validate_txtLocation","報到地點為必填欄位!")%>',
-            txtLeaderValue: '<%= PageLangs.Get("eform061_validate_txtLeader","直屬主管為必填欄位!")%>',
-            txtAssistValue: '<%= PageLangs.Get("eform061_validate_txtAssist","輔導員為必填欄位!")%>',
-            txtMobileValue: '<%= PageLangs.Get("eform061_validate_txtMobile","手機為必填欄位!")%>',
-            txtMailRequireValue: '<%= PageLangs.Get("eform061_validate_txtMailRequire","是否需要Mail為必填欄位!")%>',
-            txtCardVersionValue: '<%= PageLangs.Get("eform061_validate_txtCardVersion","名片印製版本為必填欄位!")%>',
-            txtCardEmpNameValue: '<%= PageLangs.Get("eform061_validate_txtCardEmpName","名片印製中英文姓名為必填欄位!")%>',
-            txtCardDeptValue: '<%= PageLangs.Get("eform061_validate_txtCardDept","名片印製部門中英文名為必填欄位!")%>',
-            txtCardDutyScriptValue: '<%= PageLangs.Get("eform061_validate_txtCardDutyScript","名片印製中英文職稱為必填欄位!")%>',
-            txtCardExtNumberValue: '<%= PageLangs.Get("eform061_validate_txtCardExtNumber","名片印製分機為必填欄位!")%>',
-            txtMobileValue: '<%= PageLangs.Get("eform061_validate_txtMobile","名片印製行動電話為必填欄位!")%>',
+            txtScore:'<%= PageLangs.Get("eform061_validate_txtScore","未輸入分數") %>',
+            txtLeaderComment:'<%= PageLangs.Get("eform061_validate_txtLeaderComment","請輸入單位主管評語") %>',
+            txtLeaderResult:'<%= PageLangs.Get("eform061_validate_txtLeaderResult","請選擇單位主管評語考核結果") %>',
+            txtModifySalary:'<%= PageLangs.Get("eform061_validate_txtModifySalary","請選擇是否調薪") %>',
+            txtExtendTrial:'<%= PageLangs.Get("eform061_validate_txtExtendTrial","請輸入延長試用期") %>',
+            txtHRAdminResult:'<%= PageLangs.Get("eform061_validate_txtHRAdminResult","請確認最終考核結果") %>',
+            txtExtendDate:'<%= PageLangs.Get("eform061_validate_txtExtendDate","請輸入延長試用期") %>',
+            txtExtendReason: '<%= PageLangs.Get("eform061_validate_txtExtendReason","請輸入員工不同意延長之原因") %>',
         };
         valueText = {
-            MaleText: '<%= PageLangs.Get("eform061_Gender_Male", "男")%>',
-            FemaleText: '<%= PageLangs.Get("eform061_Gender_Female", "女")%>',
-            NeedText: '<%= PageLangs.Get("eform061_MoreAccounts_YES", "需要")%>',
-            NotNeedText: '<%= PageLangs.Get("eform061_MoreAccounts_NO", "不需要")%>',
+            ModifySalaryTaiwan: '<%= PageLangs.Get("eform061_ModifySalary_TW", "請會計部提供『薪資核定表』")%>',
+            ModifySalaryChina: '<%= PageLangs.Get("eform061_ModifySalary_CN", "需調整職務加給者，請至行政部索取『薪資核定表』")%>',
         };
     </script>
 </body>
