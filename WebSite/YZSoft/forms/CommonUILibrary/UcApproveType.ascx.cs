@@ -55,6 +55,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
                         }
                     }
                 }
+                hidProjName.XDataBind = hidProjName.GetBPMBindingString(BindTable);
             }            
         }
         rblApproveType.XDataBind = rblApproveType.GetBPMBindingString(BindTable);
@@ -70,6 +71,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         lblExp.Text = PageLangs.Get("EForm_SelectApproveType", "(請務必選取簽核流程路徑)");
         lblProjName.XDataBind = lblProjName.GetBPMBindingString(BindTable);
         lblProjName.HiddenExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
+        hidProjName.Express = string.Format("javascript('ProjNoChange',{0})", ddlProjNo.XDataBind);
+        hidProjName.HiddenExpress = string.Format("javascript('ProjNoChange',{0})", ddlProjNo.XDataBind);
 
         rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_Projects_false", "非專案"), "HR"));
         rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_Projects_true", "專案"), "PRJ"));

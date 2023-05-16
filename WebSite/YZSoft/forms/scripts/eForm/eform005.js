@@ -1,12 +1,6 @@
 ﻿function applyDoTransaction(data, action) {
-    var approvetype = null;
     var frm005 = data['FormData']['FRM005'];
-    if (frm005 != null) {
-        frm005['ProjNo'] = $('#uctApproveType_ddlProjNo select').val();
-        frm005['ProjName'] = $('#uctApproveType_ddlProjNo select :selected').text();
-        if (frm005['ApproveType'] == 'PRJ')
-            approvetype = $('#uctApproveType_ddlProjNo select :selected').text();
-    }
+
     TOPCO.tempData = data;
 
     //取得會簽人員
@@ -48,8 +42,6 @@
     }
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
-        TOPCO.setFormValue('FRM005', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
-        TOPCO.setFormValue('FRM005', 'ProjName', approvetype);
         TOPCO.setFormValue('FRM005', 'DestinationUserB', resultData.DestinationUserB);
         TOPCO.setFormValue('FRM005', 'DestinationUserP', resultData.DestinationUserP);
         TOPCO.setFormValue('FRM005', 'DestinationUserF', resultData.DestinationUserF);
