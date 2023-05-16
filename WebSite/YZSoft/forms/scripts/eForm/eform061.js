@@ -207,5 +207,5 @@ function checkDecimal(trigger) {
         value = value.replace(/[^\d.]/g, "").replace(/^\./g, "").replace(/\.{2,}/g, ".").replace(".", "$#$").replace(/\./g, "").replace("$#$", ".");
     }
 
-    document.getElementById(trigger.id).value = value;z
+    document.getElementById(trigger.id).value = value;
 }
