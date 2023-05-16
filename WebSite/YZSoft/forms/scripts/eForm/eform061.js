@@ -44,6 +44,7 @@ function validation(bpStation, data) {
         if (data['FormData']['FRM061'].Comment == '' || data['FormData']['FRM061'].Comment == undefined) {
             alertMsg += validateMsg["txtLeaderComment"] + '\r\n';
         }
+
         if (data['FormData']['FRM061'].Result == '' || data['FormData']['FRM061'].Result == undefined) {
             alertMsg += validateMsg["txtLeaderResult"] + '\r\n';
         }
@@ -56,6 +57,11 @@ function validation(bpStation, data) {
             if (data['FormData']['FRM061'].ExtendDate == '' || data['FormData']['FRM061'].ExtendDate == undefined) {
                 alertMsg += validateMsg["txtExtendTrial"] + '\r\n';
             }
+        }
+
+        let BScore = numeral(data['FormData']['FRM061'].BScore)._value;
+        if (BScore > 100) {
+            alertMsg += validateMsg["txtScoreMax"] + '\r\n';
         }
     }
     if (bpStation == 'E') {

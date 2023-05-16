@@ -130,7 +130,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform061.js?20230516002"></script>
+    <script src="../../scripts/eForm/eform061.js?20230516003"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style>
         .rowSpanItem input, .rowSpanItem span {
@@ -510,14 +510,14 @@
             $('#cpHRExtend').val(formatedDate);
 
             //A部分分數
-            $("#lblLate_Times").text(loadedData.FRM061.Late_Times + '次');
-            $("#lblLate_Score").text('扣' + loadedData.FRM061.Late_Score);
-            $("#lblSick_Times").text(loadedData.FRM061.Sick_Times + '時');
-            $("#lblSick_Score").text('扣' + loadedData.FRM061.Sick_Score);
-            $("#lblPersonal_Times").text(loadedData.FRM061.Personal_Times + '時');
-            $("#lblPersonal_Score").text('扣' + loadedData.FRM061.Personal_Score);
-            $("#lblAbsence_Times").text(loadedData.FRM061.Absence_Times + '時');
-            $("#lblAbsence_Score").text('扣' + loadedData.FRM061.Absence_Score);
+            $("#lblLate_Times").text(loadedData.FRM061.Late_Times + '<%= PageLangs.Get("eform061_validate_times","次") %>');
+            $("#lblLate_Score").text('<%= PageLangs.Get("eform061_validate_deduct","扣") %>' + loadedData.FRM061.Late_Score);
+            $("#lblSick_Times").text(loadedData.FRM061.Sick_Times + '<%= PageLangs.Get("eform061_validate_hours","時") %>');
+            $("#lblSick_Score").text('<%= PageLangs.Get("eform061_validate_deduct","扣") %>' + loadedData.FRM061.Sick_Score);
+            $("#lblPersonal_Times").text(loadedData.FRM061.Personal_Times + '<%= PageLangs.Get("eform061_validate_hours","時") %>');
+            $("#lblPersonal_Score").text('<%= PageLangs.Get("eform061_validate_deduct","扣") %>' + loadedData.FRM061.Personal_Score);
+            $("#lblAbsence_Times").text(loadedData.FRM061.Absence_Times + '<%= PageLangs.Get("eform061_validate_hours","時") %>');
+            $("#lblAbsence_Score").text('<%= PageLangs.Get("eform061_validate_deduct","扣") %>' + loadedData.FRM061.Absence_Score);
 
             computeScores();
 
@@ -580,6 +580,7 @@
             txtHRAdminResult:'<%= PageLangs.Get("eform061_validate_txtHRAdminResult","請確認最終考核結果") %>',
             txtExtendDate:'<%= PageLangs.Get("eform061_validate_txtExtendDate","請輸入延長試用期") %>',
             txtExtendReason: '<%= PageLangs.Get("eform061_validate_txtExtendReason","請輸入員工不同意延長之原因") %>',
+            txtScoreMax: '<%= PageLangs.Get("eform061_validate_txtScoreMax","總分不可大於100") %>',
         };
         valueText = {
             ModifySalaryTaiwan: '<%= PageLangs.Get("eform061_ModifySalary_TW", "請會計部提供『薪資核定表』")%>',

@@ -298,6 +298,7 @@
             txtHRAdminResult:'<%= PageLangs.Get("eform061_validate_txtHRAdminResult","請確認最終考核結果") %>',
             txtExtendDate:'<%= PageLangs.Get("eform061_validate_txtExtendDate","請輸入延長試用期") %>',
             txtExtendReason: '<%= PageLangs.Get("eform061_validate_txtExtendReason","請輸入員工不同意延長之原因") %>',
+            txtScoreMax: '<%= PageLangs.Get("eform061_validate_txtScoreMax","總分不可大於100") %>',
         };
         valueText = {
             ModifySalaryTaiwan: '<%= PageLangs.Get("eform061_ModifySalary_TW", "請會計部提供『薪資核定表』")%>',
