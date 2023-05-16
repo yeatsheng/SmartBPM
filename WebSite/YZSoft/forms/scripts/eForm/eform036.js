@@ -181,13 +181,13 @@ function SourceControlTypeValueChange(val, type, e, target) {
         }
         if (source === 'DropDownList' && systemsubid == '3') {
             if (val == '3')
-                $(target).parent().find('#ddlWorkTypeS').removeClass('d-none');
+                $(target).parent().find('#ddlOldWorkType').removeClass('d-none');
             else
-                $(target).parent().find('#ddlWorkTypeS').addClass('d-none');
-            GetWorkData(val,cocode, empno, date, target, $(target).parent().find('#ddlWorkTypeS'), $div.split('-')[0] + '-' + $div.split('-')[1]);
+                $(target).parent().find('#ddlOldWorkType').addClass('d-none');
+            GetWorkData(val,cocode, empno, date, target, $(target).parent().find('#ddlOldWorkType'), $div.split('-')[0] + '-' + $div.split('-')[1]);
         }
         else {
-            $(target).parent().find('#ddlWorkTypeS').addClass('d-none');
+            $(target).parent().find('#ddlOldWorkType').addClass('d-none');
         }
         return false;
     }
@@ -209,10 +209,10 @@ function SourceControlTypeValueChange(val, type, e, target) {
 function ChangeControlTypeValueChange(val, type, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     if (systemsubid == '3' && (val == '3' || val == '4')) {
-        $(target).parent().find('#ddlWorkTypeC').removeClass('d-none');
+        $(target).parent().find('#ddlNewWorkType').removeClass('d-none');
     }
     else {
-        $(target).parent().find('#ddlWorkTypeC').addClass('d-none');
+        $(target).parent().find('#ddlNewWorkType').addClass('d-none');
     }
     var change = $(target).parent().parent().find('select option:selected').attr('change');
     if (change === type) {
@@ -513,6 +513,7 @@ function atcCostCentreOnChange(e, row, text) {
 function GetWorkData(val,cocode, empno, date, target, worktype,projno) {
     var resultjobtype = new Set();
     var resultworktype = new Set();
+    var resultmemojob = new Set();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetWorkData&CoCode=' + cocode + '&EmpNo=' + empno + '&DocDate=' + date + '&ProjNo=' + projno,
@@ -527,6 +528,7 @@ function GetWorkData(val,cocode, empno, date, target, worktype,projno) {
                 var workitemdata = v.JOB_TYPE + '_' + v.LAYER_DESC1;
                 resultjobtype.add(workitemdata);
                 resultworktype.add(v.WK_TYPE);
+                resultmemojob.add(v.MEMO_JOB);
             });
             resultjobtype.forEach(function (value) {
                 var resultworkitemdata = value.split('_');
@@ -538,7 +540,8 @@ function GetWorkData(val,cocode, empno, date, target, worktype,projno) {
                     $(worktype).find('select').append($('<option>').val(value).text(value));
                 if (val == '4')
                     $(target).find('select').append($('<option>').val(value).text(value));
-            });           
+            });
+            console.log(resultmemojob);
         },
         error: function (jqXHR, textStatus, errorThrown) {
             alert(queryFormError);

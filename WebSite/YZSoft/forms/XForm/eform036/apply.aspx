@@ -62,12 +62,9 @@
 
         ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
 
-        //hidSystemName.Express = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
-        //hidReportClassName.Express = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
         hidReportClassName.HiddenExpress = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
         txtPlatFormName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlPlatFormId.XDataBind);
-        //hidPlatFormName.Express = string.Format("javascript('PlatValueChange',{0})",txtSource ddlPlatFormId.XDataBind);
         hidPlatFormName.HiddenExpress = string.Format("javascript('PlatValueChange',{0})", ddlPlatFormId.XDataBind);
 
         ucSelectCoSign.DialogSource = srv.GetCoSign(LoginUser.CoCode);
@@ -349,7 +346,8 @@
                                                                 </div>
                                                                 <aspxform:XDateTimePicker ID="dtpSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
 
-                                                                <br /><aspxform:XDropDownList ID="ddlWorkTypeS" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
+                                                                <br /><aspxform:XDropDownList ID="ddlOldWorkType" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
+                                                                <br /><aspxform:XDropDownList ID="ddlSourceData3" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidSourceData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -365,7 +363,8 @@
                                                                     <uc3:UcAtcCostCentre runat="server" ID="UcAtcChange" />
                                                                 </div>
                                                                 <aspxform:XDateTimePicker ID="dtpChange" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                                <br /><aspxform:XDropDownList ID="ddlWorkTypeC" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
+                                                                <br /><aspxform:XDropDownList ID="ddlNewWorkType" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
+                                                                <br /><aspxform:XDropDownList ID="ddlChangeData3" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
