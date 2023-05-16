@@ -180,11 +180,11 @@ function SourceControlTypeValueChange(val, type, e, target) {
             $(target).find('span').text(result);
         }
         if (source === 'DropDownList' && systemsubid == '3') {
-            if (val == '3')
+            if (val == '3' || val=='4')
                 $(target).parent().find('#ddlOldWorkType').removeClass('d-none');
             else
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
-            GetWorkData(val,cocode, empno, date, target, $(target).parent().find('#ddlOldWorkType'), $div.split('-')[0] + '-' + $div.split('-')[1]);
+            GetWorkData(val, cocode, empno, date, target, $(target).parent().find('#ddlOldWorkType'), $(target).parent().find('#lblSource'), $div.split('-')[0] + '-' + $div.split('-')[1]);
         }
         else {
             $(target).parent().find('#ddlOldWorkType').addClass('d-none');
@@ -510,10 +510,11 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
 }
-function GetWorkData(val,cocode, empno, date, target, worktype,projno) {
+function GetWorkData(val,cocode, empno, date, target, ddlworktype,labelsource,projno) {
     var resultjobtype = new Set();
     var resultworktype = new Set();
     var resultmemojob = new Set();
+    var resultmemomate = new Set();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetWorkData&CoCode=' + cocode + '&EmpNo=' + empno + '&DocDate=' + date + '&ProjNo=' + projno,
@@ -522,7 +523,7 @@ function GetWorkData(val,cocode, empno, date, target, worktype,projno) {
             var data = JSON.parse(result);
 
             $(target).find('select').empty();
-            $(worktype).find('select').empty();
+            $(ddlworktype).find('select').empty();
 
             $.each(data, function (k, v) {
                 var workitemdata = v.JOB_TYPE + '_' + v.LAYER_DESC1;
@@ -530,18 +531,45 @@ function GetWorkData(val,cocode, empno, date, target, worktype,projno) {
                 resultworktype.add(v.WK_TYPE);
                 resultmemojob.add(v.MEMO_JOB);
             });
-            resultjobtype.forEach(function (value) {
-                var resultworkitemdata = value.split('_');
-                if (val == '3')
+            if (val == '3' || val=='4') {
+                resultjobtype.forEach(function (value) {
+                    var resultworkitemdata = value.split('_');
                     $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(resultworkitemdata[1]));
-            });
-            resultworktype.forEach(function (value) {
-                if (val == '3')
-                    $(worktype).find('select').append($('<option>').val(value).text(value));
-                if (val == '4')
-                    $(target).find('select').append($('<option>').val(value).text(value));
-            });
-            console.log(resultmemojob);
+                });
+                resultworktype.forEach(function (value) {
+                    $(ddlworktype).find('select').append($('<option>').val(value).text(value));
+                });
+            }
+                       
+            if (val == '6') {
+                if (resultmemojob.size > 1) {
+                    $(target).removeClass('d-none');
+                    $(labelsource).hide();
+                    resultmemojob.forEach(function (value) {
+                        $(target).find('select').append($('<option>').val(value).text(value));
+                    });
+                }
+                else {
+                    $(target).addClass('d-none');
+                    $(labelsource).show();
+                    $(labelsource).find('span').text(resultmemojob.values().next().value);
+                }
+            }
+
+            if (val == '7') {
+                if (resultmemomate.size > 1) {
+                    $(target).removeClass('d-none');
+                    $(labelsource).hide();
+                    resultmemomate.forEach(function (value) {
+                        $(target).find('select').append($('<option>').val(value).text(value));
+                    });
+                }
+                else {
+                    $(target).addClass('d-none');
+                    $(labelsource).show();
+                    $(labelsource).find('span').text(resultmemomate.values().next().value);
+                }
+            }
         },
         error: function (jqXHR, textStatus, errorThrown) {
             alert(queryFormError);
