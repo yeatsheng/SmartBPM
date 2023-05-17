@@ -42,11 +42,10 @@
 
     protected void PageInit(FRM061Service srv)
     {
-        System.Data.DataTable dtItems = srv.GetScoreItemsByCocode("A");
+        var formData = GetFormData<Form061Data>();
+        System.Data.DataTable dtItems = srv.GetScoreItemsByCocode(formData.FRM061.NewCocode);
         rptScoreItems.DataSource = dtItems;
         rptScoreItems.DataBind();
-
-        //listCount.Value = dtItems.Rows.Count.ToString();
     }
 
     protected void rptScoreItems_ItemDataBound(object sender, RepeaterItemEventArgs e)

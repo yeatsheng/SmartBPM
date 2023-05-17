@@ -63,7 +63,7 @@
     protected void PageInit(FRM061Service srv)
     {
         var formData = GetFormData<Form061Data>();
-        System.Data.DataTable dtItems = srv.GetScoreItemsByCocode("A");
+        System.Data.DataTable dtItems = srv.GetScoreItemsByCocode(formData.FRM061.NewCocode);
         rptScoreItems.DataSource = dtItems;
         rptScoreItems.DataBind();
 
