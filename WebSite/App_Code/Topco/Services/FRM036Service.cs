@@ -422,12 +422,16 @@ public class FRM036Service
             var sqlParams = new { cocode = cocode, empno = empno, docdate = date, projno = projno };
             var result = ee.ExecuteDataTable(sql, sqlParams);
             DataColumn dc = new DataColumn();
+            DataColumn dd = new DataColumn();
             dc.ColumnName = "LAYER_DESC1";
+            dd.ColumnName = "LAYER_DESC2";
             foreach(DataRow row in result.Rows)
             {
                 dc.DefaultValue = GetWorkItemName(cocode, empno, row["JOB_TYPE"].ToString(), loginUser.UserPwd);
+                dd.DefaultValue = GetWorkTypeName(cocode, empno, row["WK_TYPE"].ToString(), loginUser.UserPwd);
             }
             result.Columns.Add(dc);
+            result.Columns.Add(dd);
             return result;
         }
     }
@@ -472,9 +476,107 @@ public class FRM036Service
 
         return result;
     }
+    private string GetWorkTypeName(string cocode, string empno, string worktypeno, string pwd)
+    {
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkTypeName");
+        object postdata = new { CoCode = cocode, WorkTypeNo = worktypeno };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseData"] != null)
+                    {
+                        var responsedata = data["ResponseData"].ToString();
+                        var resultData = JsonConvert.DeserializeObject<WorkType[]>(responsedata);
+                        foreach (var item in resultData)
+                        {
+                            result = item.LAYER_DESC2;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return result;
+    }
+    public DataTable GetWorkItems(UserInfoModel loginUser)
+    {
+        var result = string.Empty;
+        var dt = new DataTable();
+        dt.Clear();
+        dt.Columns.Add("LAYER_NO1");
+        dt.Columns.Add("LAYER_DESC1");
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItems");
+        object postdata = new { CoCode = loginUser.CoCode };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseData"] != null)
+                    {
+                        var responsedata = data["ResponseData"].ToString();
+                        var resultData = JsonConvert.DeserializeObject<WorkItems[]>(responsedata);
+                        foreach (var item in resultData)
+                        {
+                            DataRow row = dt.NewRow();
+                            row["LAYER_NO1"] = item.LAYER_NO1;
+                            row["LAYER_DESC1"] = item.LAYER_DESC1;
+                            dt.Rows.Add(row);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return dt;
+    }
     #endregion
 }
 class WorkItem
 {
+    public string LAYER_DESC1 { get; set; }
+}
+class WorkType
+{
+    public string LAYER_DESC2 { get; set; }
+}
+class WorkItems
+{
+    public string LAYER_NO1 { get; set; }
     public string LAYER_DESC1 { get; set; }
 }

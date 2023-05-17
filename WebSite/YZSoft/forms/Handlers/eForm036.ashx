@@ -146,6 +146,10 @@ public class eForm036 : YZServiceHandler
         var dt = _frmSrv.GetWorkData(Cocode,Empno,Docdate,Projno, LoginUser);
         return dt;
     }
+    public object GetWorkItems(HttpContext context)
+    {
+        return _frmSrv.GetWorkItems(LoginUser);
+    }
 }
 
 //class WorkData
