@@ -134,10 +134,6 @@ function SetHRResult(data) {
         TOPCO.setFormValue(formId, 'HR_ExtendDate', $('#cpHRExtend').val());
         data['FormData']['FRM061'].HR_ExtendDate = $('#cpHRExtend').val();
     }
-    else if (HRResult == '4') {
-        TOPCO.setFormValue(formId, 'HR_ExtendComment', $('#').val());
-        data['FormData']['FRM061'].HR_ExtendComment = $('#').val();
-    }
     TOPCO.setFormValue(formId, 'HR_Result', HRResult);
     data['FormData']['FRM061'].HR_Result = HRResult;
 }
