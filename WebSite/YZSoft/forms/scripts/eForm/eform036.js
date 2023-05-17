@@ -180,7 +180,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
             $(target).find('span').text(result);
         }
         if (source === 'DropDownList' && systemsubid == '3') {
-            if (val == '3' || val=='4')
+            if (val == '3')
                 $(target).parent().find('#ddlOldWorkType').removeClass('d-none');
             else
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
@@ -210,12 +210,10 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var change = $(target).parent().parent().find('select option:selected').attr('change');
     if (change === type) {
-        if (change === 'DropDownList' && systemsubid == '3' && (val == '3' || val == '4')) {
-            GetWorkItems();
-/*            $(target).parent().find('#ddlNewWorkType').removeClass('d-none');*/
-        }
-        else {
-/*            $(target).parent().find('#ddlNewWorkType').addClass('d-none');*/
+        if (change === 'DropDownList' && systemsubid == '3') {
+            $(target).find('select').empty();
+            if (val == '3' || val == '4')
+                GetWorkItems($(target));
         }
         return false;
     }
@@ -533,7 +531,7 @@ function GetWorkData(val,cocode, empno, date, target, ddlworktype,labelsource,pr
                 resultworktype.add(worktypedata);
                 resultmemojob.add(v.MEMO_JOB);
             });
-            if (val == '3' || val=='4') {
+            if (val == '3') {
                 resultjobtype.forEach(function (value) {
                     var resultworkitemdata = value.split('_');
                     $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(resultworkitemdata[1]));
@@ -543,7 +541,12 @@ function GetWorkData(val,cocode, empno, date, target, ddlworktype,labelsource,pr
                     $(ddlworktype).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
                 });
             }
-                       
+            if (val == '4') {
+                resultworktype.forEach(function (value) {
+                    var resultworktypedata = value.split('_');
+                    $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
+                });
+            }           
             if (val == '6') {
                 if (resultmemojob.size > 1) {
                     $(target).removeClass('d-none');
@@ -580,9 +583,9 @@ function GetWorkData(val,cocode, empno, date, target, ddlworktype,labelsource,pr
     });
 }
 
-function GetWorkItems() {
-    $('#ddlChangeData select').empty();
-    $('#ddlChangeData select').append($('<option>').val('0').text('請選擇...'));
+function GetWorkItems(target) {
+    $(target).find('select').empty();
+    $(target).find('select').append($('<option>').val('0').text('請選擇...'));
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -591,7 +594,7 @@ function GetWorkItems() {
             var data = JSON.parse(result);
 
             $.each(data, function (k, v) {
-                $('#ddlChangeData select').append($('<option>').val(v.LAYER_NO1).text(v.LAYER_NO1 + '-' + v.LAYER_DESC1));
+                $(target).find('select').append($('<option>').val(v.LAYER_NO1).text(v.LAYER_NO1 + '-' + v.LAYER_DESC1));
             });
             TOPCO.showLoading(false);
         },
