@@ -34,10 +34,10 @@
         ddlPlatFormId.DataBind();
         ddlPlatFormId.Items.Insert(0, "請選擇...");
 
-        ddlChange.DataSource = srv.GetReportNo(LoginUser.CoCode, LoginUser.UserID, "", "2");
-        ddlChange.DataTextField = "ORIDATA";
-        ddlChange.DataValueField = "REPORT_NO";
-        ddlChange.DataBind();
+        //ddlChange.DataSource = srv.GetReportNo(LoginUser.CoCode, LoginUser.UserID, "", "2");
+        //ddlChange.DataTextField = "ORIDATA";
+        //ddlChange.DataValueField = "REPORT_NO";
+        //ddlChange.DataBind();
 
         UcAtcSource.CoCode = LoginUser.CoCode;
         UcAtcSource.DataBind();
@@ -105,8 +105,11 @@
         rblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
         dtpChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
-        ddlChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
+        ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
+
+        ddlChangeData.XDataBind = ddlChangeData.GetBPMBindingString(d2Table);
+        ddlNewWorkType.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
 
     }
     /// <summary>
@@ -355,7 +358,7 @@
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblChange" runat="server" Text=""></aspxform:XLabel>
-                                                                <aspxform:XDropDownList ID="ddlChange" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                                                <aspxform:XDropDownList ID="ddlChangeData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblChange" runat="server" RepeatDirection="Horizontal">
                                                                 </aspxform:XRadioButtonList>
                                                                 <aspxform:XCheckBox ID="chkChange" runat="server" Value="" Text="" />
@@ -363,7 +366,7 @@
                                                                     <uc3:UcAtcCostCentre runat="server" ID="UcAtcChange" />
                                                                 </div>
                                                                 <aspxform:XDateTimePicker ID="dtpChange" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                                <br /><aspxform:XDropDownList ID="ddlNewWorkType" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
+                                                                <br /><aspxform:XDropDownList ID="ddlNewWorkType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <br /><aspxform:XDropDownList ID="ddlChangeData3" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>

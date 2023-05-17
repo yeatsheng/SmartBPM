@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI.Design.WebControls;
+using System.Web.Util;
 using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
@@ -565,6 +566,54 @@ public class FRM036Service
 
         return dt;
     }
+    public DataTable GetWorkTypes(UserInfoModel loginUser,string workitemno)
+    {
+        var result = string.Empty;
+        var dt = new DataTable();
+        dt.Clear();
+        dt.Columns.Add("LAYER_NO2");
+        dt.Columns.Add("LAYER_DESC2");
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkTypes");
+        object postdata = new { CoCode = loginUser.CoCode, WorkItemNo = workitemno };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseData"] != null)
+                    {
+                        var responsedata = data["ResponseData"].ToString();
+                        var resultData = JsonConvert.DeserializeObject<WorkTypes[]>(responsedata);
+                        foreach (var item in resultData)
+                        {
+                            DataRow row = dt.NewRow();
+                            row["LAYER_NO2"] = item.LAYER_NO2;
+                            row["LAYER_DESC2"] = item.LAYER_DESC2;
+                            dt.Rows.Add(row);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return dt;
+    }
     #endregion
 }
 class WorkItem
@@ -579,4 +628,9 @@ class WorkItems
 {
     public string LAYER_NO1 { get; set; }
     public string LAYER_DESC1 { get; set; }
+}
+class WorkTypes
+{
+    public string LAYER_NO2 { get; set; }
+    public string LAYER_DESC2 { get; set; }
 }

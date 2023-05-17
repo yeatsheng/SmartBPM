@@ -150,6 +150,12 @@ public class eForm036 : YZServiceHandler
     {
         return _frmSrv.GetWorkItems(LoginUser);
     }
+    public object GetWorkTypes(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var WorkItemNo = yz.GetString("WorkItemNo");
+        return _frmSrv.GetWorkTypes(LoginUser,WorkItemNo);
+    }
 }
 
 //class WorkData

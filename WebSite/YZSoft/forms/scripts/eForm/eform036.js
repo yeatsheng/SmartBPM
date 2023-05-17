@@ -212,10 +212,10 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     if (change === type) {
         if (change === 'DropDownList' && systemsubid == '3' && (val == '3' || val == '4')) {
             GetWorkItems();
-            $(target).parent().find('#ddlNewWorkType').removeClass('d-none');
+/*            $(target).parent().find('#ddlNewWorkType').removeClass('d-none');*/
         }
         else {
-            $(target).parent().find('#ddlNewWorkType').addClass('d-none');
+/*            $(target).parent().find('#ddlNewWorkType').addClass('d-none');*/
         }
         return false;
     }
@@ -581,7 +581,8 @@ function GetWorkData(val,cocode, empno, date, target, ddlworktype,labelsource,pr
 }
 
 function GetWorkItems() {
-    $('#ddlChange select').empty();
+    $('#ddlChangeData select').empty();
+    $('#ddlChangeData select').append($('<option>').val('0').text('請選擇...'));
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -590,7 +591,7 @@ function GetWorkItems() {
             var data = JSON.parse(result);
 
             $.each(data, function (k, v) {
-                $('#ddlChange select').append($('<option>').val(v.LAYER_NO1).text(v.LAYER_NO1 + '-' + v.LAYER_DESC1));
+                $('#ddlChangeData select').append($('<option>').val(v.LAYER_NO1).text(v.LAYER_NO1 + '-' + v.LAYER_DESC1));
             });
             TOPCO.showLoading(false);
         },
@@ -599,6 +600,30 @@ function GetWorkItems() {
             alert(queryFormError);
         }
     });
+}
+function ChangeValueChange(val, e, target) {
+    $(target).find('select').empty();
+    $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + val,
+        success: function (result) {
+            var data = JSON.parse(result);
+
+            $.each(data, function (k, v) {
+                $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2));
+            });
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+    if (val != '' && val != '0')
+        return false;
+    return true;
 }
 //function getDate() {
 //    var now = new Date(); //當前日期
@@ -610,7 +635,7 @@ function GetWorkItems() {
 
 //    var monday = new Date(1000 * 60 * 60 * 24 * (1 - weekday) + yearStartDate.getTime());
 //    var friday = new Date(1000 * 60 * 60 * 24 * (5 - weekday) + yearStartDate.getTime());
-  
+
 //    var weekNum = getNumOfWeeks(nowYear);
 //    if (weekday == '6') {
 //        monday = new Date(1000 * 60 * 60 * 24 * (1 - weekday + 7) + yearStartDate.getTime());
@@ -628,7 +653,7 @@ function GetWorkItems() {
 //            weekHtml += '第' + i + '週' + getDateRange(friday);
 //        }
 //    }
-//    console.log(weekHtml);    
+//    console.log(weekHtml);
 //}
 //function getDateRange(lastFriday) {
 //    var beginDate = new Date(lastFriday.setDate(lastFriday.getDate() + 3));
@@ -643,3 +668,4 @@ function GetWorkItems() {
 //        weekNum = 54;
 //    return weekNum;
 //}
+
