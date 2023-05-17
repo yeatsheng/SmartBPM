@@ -68,12 +68,12 @@ function validation(bpStation, data) {
         if (data['FormData']['FRM061'].HR_Result == '' || data['FormData']['FRM061'].HR_Result == undefined) {
             alertMsg += validateMsg["txtHRAdminResult"] + '\r\n';
         }
-        else if (data['FormData']['FRM061'].Result == '3') {
+        else if (data['FormData']['FRM061'].HR_Result == '3') {
             if (data['FormData']['FRM061'].HR_ExtendDate == '' || data['FormData']['FRM061'].HR_ExtendDate == undefined) {
                 alertMsg += validateMsg["txtExtendDate"] + '\r\n';
             }
         }
-        else if (data['FormData']['FRM061'].Result == '4') {
+        else if (data['FormData']['FRM061'].HR_Result == '4') {
             if (data['FormData']['FRM061'].HR_ExtendComment == '' || data['FormData']['FRM061'].HR_ExtendComment == undefined) {
                 alertMsg += validateMsg["txtExtendReason"] + '\r\n';
             }
