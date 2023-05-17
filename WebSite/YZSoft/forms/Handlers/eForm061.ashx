@@ -97,8 +97,8 @@ public class eForm061 : YZServiceHandler
                     Category = "eForm061Reminder",
                     ExecDate = DateTime.Now,
                     Receiver = _processSrv.GetBPRoleUser(cocode, "HR_Assist_MBO"),
-                    Subject = string.Format("(測試)【通知】{0} {1}({2})新人試用考核結果", deptname, empname, empno),
-                    Body = string.Format("(測試){0} {1}({2})新人試用考核結果為 {3}", deptname, empname, empno, passResult)
+                    Subject = string.Format("【通知】{0} {1}({2})新人試用考核結果", deptname, empname, empno),
+                    Body = string.Format("{0} {1}({2})新人試用考核結果為 {3}", deptname, empname, empno, passResult)
                 });
                 _logSrv.Log(LogLevel.Information, string.Format("FRM061 send mail to MBO undertaker: {0}, formId= {1}, cocode= {2}, empno= {3}",
                     _processSrv.GetBPRoleUser(cocode, "HR_Assist_MBO"), formData.APP_EFORM_COMMON.FormInstID, cocode, empno));
