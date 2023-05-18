@@ -99,7 +99,7 @@
         rblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
         dtpSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
-        ddlSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
+        ddlSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         txtChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
         lblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
@@ -340,7 +340,7 @@
                                                             <td class="table-light">
                                                                 <aspxform:XTextBox ID="txtSource" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblSource" runat="server" Text=""></aspxform:XLabel>
-                                                                <aspxform:XDropDownList ID="ddlSource" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                                                <aspxform:XDropDownList ID="ddlSourceData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblSource" runat="server" RepeatDirection="Horizontal">
                                                                 </aspxform:XRadioButtonList>
                                                                 <aspxform:XCheckBox ID="chkSource" runat="server" Value="" Text="" />

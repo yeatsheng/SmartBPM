@@ -426,13 +426,13 @@ public class FRM036Service
             DataColumn dd = new DataColumn();
             dc.ColumnName = "LAYER_DESC1";
             dd.ColumnName = "LAYER_DESC2";
-            foreach(DataRow row in result.Rows)
-            {
-                dc.DefaultValue = GetWorkItemName(cocode, empno, row["JOB_TYPE"].ToString(), loginUser.UserPwd);
-                dd.DefaultValue = GetWorkTypeName(cocode, empno, row["WK_TYPE"].ToString(), loginUser.UserPwd);
-            }
             result.Columns.Add(dc);
             result.Columns.Add(dd);
+            foreach (DataRow row in result.Rows)
+            {
+                row["LAYER_DESC1"] = GetWorkItemName(cocode, empno, row["JOB_TYPE"].ToString(), loginUser.UserPwd);
+                row["LAYER_DESC2"] = GetWorkTypeName(cocode, empno, row["WK_TYPE"].ToString(), loginUser.UserPwd);
+            }
             return result;
         }
     }

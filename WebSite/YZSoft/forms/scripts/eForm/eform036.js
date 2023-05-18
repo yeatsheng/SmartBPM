@@ -180,10 +180,12 @@ function SourceControlTypeValueChange(val, type, e, target) {
             $(target).find('span').text(result);
         }
         if (source === 'DropDownList' && systemsubid == '3') {
-            if (val == '3' || val == '5') {
+            if (val == '3' || val == '4' || val == '5') {
                 $(target).parent().find('#ddlOldWorkType').removeClass('d-none');
                 if (val == '5')
                     $(target).parent().find('#ddlSourceData3').removeClass('d-none');
+                else
+                    $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }                
             else {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
@@ -229,11 +231,11 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         if (change === 'DropDownList' && systemsubid == '3') {
             $(target).find('select').empty();
             if (val == '2')
-                GetProjects($(target), date);
+                GetProjects(target, date);
             if (val == '3' || val == '4')
-                GetWorkItems($(target));
+                GetWorkItems(target);
             if (val == '5')
-                GetWorkHour($(target));
+                GetWorkHour(target);
         }
         return false;
     }
@@ -554,7 +556,8 @@ function GetWorkData(val, cocode, empno, date, target, ddlworktype, ddlsourcedat
                 resultworkhour.add(v.WK_HOUR);
                 resultmemojob.add(v.MEMO_JOB);
             });
-            if (val == '3' || val == '5') {
+            if (val == '3' || val == '4' || val == '5') {
+                $(target).removeClass('d-none');
                 resultjobtype.forEach(function (value) {
                     var resultworkitemdata = value.split('_');
                     $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(resultworkitemdata[1]));
@@ -569,12 +572,13 @@ function GetWorkData(val, cocode, empno, date, target, ddlworktype, ddlsourcedat
                     });
                 }
             }
-            if (val == '4') {
-                resultworktype.forEach(function (value) {
-                    var resultworktypedata = value.split('_');
-                    $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
-                });
-            }           
+            //if (val == '4') {
+            //    $(target).removeClass('d-none');
+            //    resultworktype.forEach(function (value) {
+            //        var resultworktypedata = value.split('_');
+            //        $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
+            //    });
+            //}           
             if (val == '6') {
                 if (resultmemojob.size > 1) {
                     $(target).removeClass('d-none');
@@ -600,6 +604,7 @@ function GetWorkData(val, cocode, empno, date, target, ddlworktype, ddlsourcedat
                 }
                 else {
                     $(target).addClass('d-none');
+                    $(labelsource).find('span').text('');
                     $(labelsource).show();
                     $(labelsource).find('span').text(resultmemomate.values().next().value);
                 }
@@ -634,6 +639,7 @@ function GetProjects(target,querydate) {
 function GetWorkItems(target) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -651,12 +657,20 @@ function GetWorkItems(target) {
             alert(queryFormError);
         }
     });
+    //if (changecolumntype == '4')
+    //    GetWorkTypes('C',target);
 }
 function ChangeValueChange(val, e, target) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     TOPCO.showLoading();
+    GetWorkTypes(val,target);
+    if (val != '' && val != '0' && changecolumntype == '3')
+        return false;
+    return true;
+}
+function GetWorkTypes(val,target) {
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + val,
@@ -673,9 +687,6 @@ function ChangeValueChange(val, e, target) {
             alert(queryFormError);
         }
     });
-    if (val != '' && val != '0' && changecolumntype == '3')
-        return false;
-    return true;
 }
 function GetWorkHour(target) {
     $(target).find('select').empty();
