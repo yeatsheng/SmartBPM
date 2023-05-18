@@ -350,7 +350,7 @@
                                                                 <aspxform:XDateTimePicker ID="dtpSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
 
                                                                 <br /><aspxform:XDropDownList ID="ddlOldWorkType" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
-                                                                <br /><aspxform:XDropDownList ID="ddlSourceData3" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
+                                                                <br /><br /><aspxform:XDropDownList ID="ddlSourceData3" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidSourceData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -367,7 +367,6 @@
                                                                 </div>
                                                                 <aspxform:XDateTimePicker ID="dtpChange" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                                                 <br /><aspxform:XDropDownList ID="ddlNewWorkType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
-                                                                <br /><aspxform:XDropDownList ID="ddlChangeData3" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>

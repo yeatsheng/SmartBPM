@@ -518,6 +518,54 @@ public class FRM036Service
 
         return result;
     }
+    public DataTable GetProjects(UserInfoModel loginUser,string querydate)
+    {
+        var result = string.Empty;
+        var dt = new DataTable();
+        dt.Clear();
+        dt.Columns.Add("PROJNO");
+        dt.Columns.Add("DSC");
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjects");
+        object postdata = new { CoCode = loginUser.CoCode, EmpNo = loginUser.UserID, QueryDate = querydate };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseData"] != null)
+                    {
+                        var responsedata = data["ResponseData"].ToString();
+                        var resultData = JsonConvert.DeserializeObject<Projects[]>(responsedata);
+                        foreach (var item in resultData)
+                        {
+                            DataRow row = dt.NewRow();
+                            row["PROJNO"] = item.PROJNO;
+                            row["DSC"] = item.DSC;
+                            dt.Rows.Add(row);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return dt;
+    }
     public DataTable GetWorkItems(UserInfoModel loginUser)
     {
         var result = string.Empty;
@@ -623,6 +671,11 @@ class WorkItem
 class WorkType
 {
     public string LAYER_DESC2 { get; set; }
+}
+class Projects
+{
+    public string PROJNO { get; set; }
+    public string DSC { get; set; }
 }
 class WorkItems
 {
