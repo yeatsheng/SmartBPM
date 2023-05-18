@@ -7,7 +7,7 @@ function applyDoTransaction(data) {
 
     return true;
 }
-function approveDoTransaction(data) {
+function approveDoTransaction(data, action) {
     var bpStation = $("#hidBpStation").val();
     //直屬主管
     if (bpStation == 'B') {
@@ -23,6 +23,23 @@ function approveDoTransaction(data) {
 
     TOPCO.tempData = data;
 
+    if (bpStation == 'B' || bpStation == 'D') {
+        //action為送件則略過集董簽核
+        if ($('#hidIsReportToChairman').val() == 'NO') {
+            var resultData = TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);
+            var groupChairman = $('#hidGroupChairman').val();
+            var destinationuserD = resultData.DestinationUserD;
+            if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0) {
+                if (bpStation == 'B') {
+                    destinationuserD = destinationuserD.replace(groupChairman, '');
+                }
+                if (bpStation == 'D') {
+                    destinationuserD = destinationuserD.replace(';' + groupChairman, '');
+                }
+            }
+            TOPCO.setFormValue('FRM061', 'DestinationUserD', destinationuserD);
+        }
+    }
     if (bpStation == 'FINISH') {
         TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);
     }

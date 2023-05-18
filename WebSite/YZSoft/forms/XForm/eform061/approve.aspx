@@ -21,6 +21,9 @@
         var bpStation = GetBPstation();
 
         var srv = new FRM061Service(_dbSrv);
+        var _procSrv = new ProcessService();
+        var formData = GetFormData<Form061Data>();
+        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         uceFormHeader.FormName = PageLangs.Get("eform061_FormName", "新人試用考核表");
 
         lblNewEmpName.XDataBind = lblNewEmpName.GetBPMBindingString(masterTable);
@@ -55,6 +58,16 @@
         if (bpStation != "B")
         {
             txtComment.ReadOnly = true;
+        }
+
+        hidGroupChairman.Value = groupChairman;
+        var destinationUserDs = formData.FRM061.DestinationUserD != null ? formData.FRM061.DestinationUserD.Split(';') : new string[] { "" };
+        //在集團董事長的前一個簽核者關卡顯示上呈按鈕
+        if ((bpStation.Equals("B") && formData.FRM061.DestinationUserD.Split(';').FirstOrDefault() == groupChairman)
+            || (bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData))))
+        {
+            uceFormApply.HasReportTo = true;
+            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
         }
 
         PageInit(srv);
@@ -130,7 +143,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform061.js?20230517002"></script>
+    <script src="../../scripts/eForm/eform061.js?20230518003"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style>
         .rowSpanItem input, .rowSpanItem span {
@@ -426,6 +439,8 @@
                         <aspxform:XLabel ID="lblNewCocode" runat="server"></aspxform:XLabel>
                         <input id="listCount" runat="server" />
                         <input type="hidden" id="hfJsonFormData" runat="server">
+                        <input type="hidden" id="hidGroupChairman" runat="server">
+                        <input type="hidden" id="hidIsReportToChairman" runat="server">
                         <table id="tableD1" runat="server" class="w-100">
                             <tbody>
                                 <tr>
@@ -470,8 +485,8 @@
             return approveDoTransaction(data);
         }
 
-        TOPCO.FnBeforeSubmit = function (data) {
-            return approveDoTransaction(data);
+        TOPCO.FnBeforeSubmit = function (data, action) {
+            return approveDoTransaction(data, action);
         }
 
         TOPCO.FnsReady.push(function () {

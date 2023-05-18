@@ -170,4 +170,16 @@ public class FRM061Service
             ee.Execute(sql, sqlParams);
         }
     }
+    public string ReportToPreSigner(Form061Data formData)
+    {
+        var reporttopresigner = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        List<string> stationDSigners = GetAllUsersInStationD(formData).Split(';').ToList(); //階層主管簽核人員資料
+        for (var i = 0; i < stationDSigners.Count; i++)
+        {
+            if (stationDSigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationDSigners[i - 1];
+        }
+        return reporttopresigner;
+    }
 }
