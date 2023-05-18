@@ -24,7 +24,18 @@
         Title = formName;
         uceFormHeader.FormName = formName;
 
+        uctApproveType.CoCode = LoginUser.CoCode;
+        uctApproveType.DeptNo = LoginUser.UserDeptNo;
+        uctApproveType.EmpNo = LoginUser.UserID;
+        if (!uctApproveType.HasApproveType())
+        {
+            divApproveType.Visible = false;
+          //  hidIsShowApproveType.Value = "false";
+        }
+
         #region BPM綁定主表資料欄位
+
+        uctApproveType.BindTable = masterTable;
         chkIsGroupProject.XDataBind = chkIsGroupProject.GetBPMBindingString(masterTable);
         ddlSealTypeId.XDataBind = ddlSealTypeId.GetBPMBindingString(masterTable);
         hidSealType.XDataBind = hidSealType.GetBPMBindingString(masterTable);
@@ -46,7 +57,7 @@
     /// </summary>
     private void Bind(FRM010Service srv)
     {
-        
+             
         ddlSealTypeId.DataSource = srv.GetSealType(LoginUser.CoCode);
         ddlSealTypeId.DataBind();
         ddlSealTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
@@ -83,16 +94,17 @@
                     <br />
                     
                     <!-- 各表單內容 -->
-                    <%--<div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm010_ApproveType", "簽核類別")%>
-                        </div>
-                         <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-12 tr-box AlignL">                                
-                             <uc3:ucApproveType ID="ucApproveType" runat="server" ReadOnly="false" />
+
+                   <div id="divApproveType" class="row TBborder" runat="server">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm010_ApproveType", "簽核類別")%>
                             </div>
-                        </div>                                     
-                    </div>--%>
+                            <div class="col-10 ContentB">
+                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="false" />
+                            </div>
+                        </div>
+
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">

@@ -81,10 +81,12 @@ function SealTypeChange(val, e, target) {
 
         GetDocumentTypeID = DocumentTypelist.split("§");
 
-        var select = document.getElementById("ext-element-19");
-      
+       
+        var DocumentTypeSelect = document.querySelector("#ddlDocumentTypeId select");
+
+        var option = document.createElement("option");
         // 清空現有的選項
-        select.innerHTML = "";
+        DocumentTypeSelect.innerHTML = "";
         $('#hidDocumentType input').val('');
 
         for (var i = 0; i < GetDocumentTypeID.length; i++) {
@@ -92,7 +94,8 @@ function SealTypeChange(val, e, target) {
             var GetDocdetail = '';
             GetDocdetail = GetDocumentTypeID[i].split("Φ");
 
-            select.add(new Option(GetDocdetail[1], GetDocdetail[0]));
+            var option = new Option(GetDocdetail[1], GetDocdetail[0]);
+            DocumentTypeSelect.appendChild(option);
 
             if ($('#hidDocumentType input').val() == '') {
 
