@@ -30,7 +30,7 @@
         if (!uctApproveType.HasApproveType())
         {
             divApproveType.Visible = false;
-          //  hidIsShowApproveType.Value = "false";
+            hidIsShowApproveType.Value = "false";
         }
 
         #region BPM綁定主表資料欄位
@@ -173,22 +173,29 @@
             <FOOTER>
             </FOOTER>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidIsShowApproveType" runat="server" />
+            </div>
+            <div>
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return DoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return DoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            return DoTransaction(data);
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>

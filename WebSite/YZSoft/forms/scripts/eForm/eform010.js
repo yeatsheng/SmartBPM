@@ -45,12 +45,56 @@ function DoTransaction(data) {
 function validation(data) {
 
    
-   // if (validateMsg === undefined) return true;
-
     var msg = '';
-    
+    var result = true;
+    var frm010 = data['FormData']['FRM010'];
+    $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
+    //有專案簽核時先檢核簽核類別再依序檢核各欄位
+    if ($('#hidIsShowApproveType').val() == '') {
+        debugger
+        //沒選擇簽核類別
+        if (frm010['ApproveType'] == '') {
+            msg += (validateMsg['uctApproveTypeValue'] + '\n');
+            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
+            if (msg != '') {
+                result = false;
+                debugger
+                alert(msg);
+            }
+            return result;
+        }
+        //選擇專案但沒選專案編號
+        else if (frm010['ApproveType'] == 'PRJ' && frm010['ProjNo'] == '') {
+            msg += (validateMsg['uctProjValue'] + '\n');
+            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
+            if (msg != '') {
+                result = false;
+                alert(msg);
+            }
+            return result;
+        }
+        //簽核類別後欄位依序檢核
+        else {
+            debugger
+            //if (validationD1(data) != '') {
+            //    result = false;
+            //    alert(validationD1(data));
+            //}
+            return result;
+        }
+    }
+    //無專案簽核時依序檢核各欄位
+    else {
+        //if (validationD1(data) != '') {
+        //    result = false;
+        //    alert(validationD1(data));
+        //}
+        return result;
+    }
 
-    return msg == '';
+    if (msg != '') alert(msg);
+
+    return result;
 }
 
 
@@ -58,7 +102,7 @@ function validation(data) {
 function SealTypeChange(val, e, target) {
     
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    debugger
+    
     var coCode = YZSoft.LoginUser.CoCode;
       
     var DocumentTypelist = '';
@@ -112,7 +156,7 @@ function SealTypeChange(val, e, target) {
 function DocumentTypeChange(val, e, target) {
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    debugger
+    
     return true;
 }
 
