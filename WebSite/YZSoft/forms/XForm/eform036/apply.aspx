@@ -108,8 +108,12 @@
         ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
 
+        ddlSourceData.XDataBind = ddlSourceData.GetBPMBindingString(d2Table);
         ddlChangeData.XDataBind = ddlChangeData.GetBPMBindingString(d2Table);
+        ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0})", ddlSourceData.XDataBind);
+        ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
         ddlNewWorkType.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
+        ddlNewWorkType.HiddenExpress = string.Format("javascript('ChangeValueChange1',{0})", ddlSourceData.XDataBind);
 
     }
     /// <summary>
@@ -349,8 +353,8 @@
                                                                 </div>
                                                                 <aspxform:XDateTimePicker ID="dtpSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
 
-                                                                <br /><aspxform:XDropDownList ID="ddlOldWorkType" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
-                                                                <br /><br /><aspxform:XDropDownList ID="ddlSourceData3" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
+                                                                <br /><aspxform:XDropDownList ID="ddlOldWorkType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                                                <br /><br /><aspxform:XDropDownList ID="ddlSourceData3" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidSourceData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>

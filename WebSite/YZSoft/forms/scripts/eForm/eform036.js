@@ -191,7 +191,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkData(val, cocode, empno, date, target, $(target).parent().find('#ddlOldWorkType'), $(target).parent().find('#ddlSourceData3'), $(target).parent().find('#lblSource'), $div.split('-')[0] + '-' + $div.split('-')[1]);
+            GetWorkItemData(val, cocode, empno, date, target, $(target).parent().find('#lblSource'), $div.split('-')[0] + '-' + $div.split('-')[1]);
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -232,8 +232,11 @@ function ChangeControlTypeValueChange(val, type, e, target) {
             $(target).find('select').empty();
             if (val == '2')
                 GetProjects(target, date);
-            if (val == '3' || val == '4')
+            if (val == '3')
                 GetWorkItems(target);
+            if (val == '4') {
+                return true;
+            }
             if (val == '5')
                 GetWorkHour(target);
         }
@@ -531,89 +534,71 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
 }
-function GetWorkData(val, cocode, empno, date, target, ddlworktype, ddlsourcedata,labelsource,projno) {
+function GetWorkItemData(val, cocode, empno, date, target,labelsource,projno) {
     var resultjobtype = new Set();
-    var resultworktype = new Set();
-    var resultworkhour = new Set();
     var resultmemojob = new Set();
     var resultmemomate = new Set();
+
+    $(target).find('select').empty();
+
+    var data = GetWorkData(cocode, empno, date, projno);
+
+    $.each(data, function (k, v) {
+        var workitemdata = v.JOB_TYPE + '_' + v.LAYER_DESC1;
+        resultjobtype.add(workitemdata);
+        resultmemojob.add(v.MEMO_JOB);
+    });
+    if (val == '3' || val == '4' || val == '5') {
+        $(target).removeClass('d-none');
+        resultjobtype.forEach(function (value) {
+            var resultworkitemdata = value.split('_');
+            $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(resultworkitemdata[1]));
+        });
+    }         
+    if (val == '6') {
+        if (resultmemojob.size > 1) {
+            $(target).removeClass('d-none');
+            $(labelsource).hide();
+            resultmemojob.forEach(function (value) {
+                $(target).find('select').append($('<option>').val(value).text(value));
+            });
+        }
+        else {
+            $(target).addClass('d-none');
+            $(labelsource).show();
+            $(labelsource).find('span').text(resultmemojob.values().next().value);
+        }
+    }
+    if (val == '7') {
+        if (resultmemomate.size > 1) {
+            $(target).removeClass('d-none');
+            $(labelsource).hide();
+            resultmemomate.forEach(function (value) {
+                $(target).find('select').append($('<option>').val(value).text(value));
+            });
+        }
+        else {
+            $(target).addClass('d-none');
+            $(labelsource).find('span').text('');
+            $(labelsource).show();
+            $(labelsource).find('span').text(resultmemomate.values().next().value);
+        }
+    }   
+}
+function GetWorkData(cocode, empno, date, projno) {
+    var data;
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetWorkData&CoCode=' + cocode + '&EmpNo=' + empno + '&DocDate=' + date + '&ProjNo=' + projno,
         async: false,
         success: function (result) {
-            var data = JSON.parse(result);
-
-            $(target).find('select').empty();
-            $(ddlworktype).find('select').empty();
-            $(ddlsourcedata).find('select').empty();
-
-            $.each(data, function (k, v) {
-                var workitemdata = v.JOB_TYPE + '_' + v.LAYER_DESC1;
-                var worktypedata = v.WK_TYPE + '_' + v.LAYER_DESC2;
-                resultjobtype.add(workitemdata);
-                resultworktype.add(worktypedata);
-                resultworkhour.add(v.WK_HOUR);
-                resultmemojob.add(v.MEMO_JOB);
-            });
-            if (val == '3' || val == '4' || val == '5') {
-                $(target).removeClass('d-none');
-                resultjobtype.forEach(function (value) {
-                    var resultworkitemdata = value.split('_');
-                    $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(resultworkitemdata[1]));
-                });
-                resultworktype.forEach(function (value) {
-                    var resultworktypedata = value.split('_');
-                    $(ddlworktype).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
-                });
-                if (val == '5') {
-                    resultworkhour.forEach(function (value) {
-                        $(ddlsourcedata).find('select').append($('<option>').val(value).text(value));
-                    });
-                }
-            }
-            //if (val == '4') {
-            //    $(target).removeClass('d-none');
-            //    resultworktype.forEach(function (value) {
-            //        var resultworktypedata = value.split('_');
-            //        $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
-            //    });
-            //}           
-            if (val == '6') {
-                if (resultmemojob.size > 1) {
-                    $(target).removeClass('d-none');
-                    $(labelsource).hide();
-                    resultmemojob.forEach(function (value) {
-                        $(target).find('select').append($('<option>').val(value).text(value));
-                    });
-                }
-                else {
-                    $(target).addClass('d-none');
-                    $(labelsource).show();
-                    $(labelsource).find('span').text(resultmemojob.values().next().value);
-                }
-            }
-
-            if (val == '7') {
-                if (resultmemomate.size > 1) {
-                    $(target).removeClass('d-none');
-                    $(labelsource).hide();
-                    resultmemomate.forEach(function (value) {
-                        $(target).find('select').append($('<option>').val(value).text(value));
-                    });
-                }
-                else {
-                    $(target).addClass('d-none');
-                    $(labelsource).find('span').text('');
-                    $(labelsource).show();
-                    $(labelsource).find('span').text(resultmemomate.values().next().value);
-                }
-            }
+            data = JSON.parse(result);
         },
         error: function (jqXHR, textStatus, errorThrown) {
             alert(queryFormError);
         }
     });
+    return data;
 }
 function GetProjects(target,querydate) {
     $(target).find('select').empty();
@@ -657,8 +642,52 @@ function GetWorkItems(target) {
             alert(queryFormError);
         }
     });
-    //if (changecolumntype == '4')
-    //    GetWorkTypes('C',target);
+}
+function SourceValueChange(val, e, target) {
+    var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
+    var cocode = YZSoft.LoginUser.CoCode;
+    var empno = YZSoft.LoginUser.Account;
+    var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+    var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+    var data = GetWorkData(cocode, empno, date, projno);
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    var resultworktype = new Set();
+    $(target).find('select').empty();
+    $.each(data, function (k, v) {
+        if (v.JOB_TYPE == val && val != '')
+            var worktypedata = v.WK_TYPE + '_' + v.LAYER_DESC2;
+        resultworktype.add(worktypedata);
+        if (resultworktype.has(undefined)) resultworktype.delete(undefined);
+    });
+    resultworktype.forEach(function (value) {
+        var resultworktypedata = value.split('_');
+        $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
+    });
+    if (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')
+        return false;
+    return true;
+}
+function SourceValueChange1(val, e, target) {
+    var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
+    var cocode = YZSoft.LoginUser.CoCode;
+    var empno = YZSoft.LoginUser.Account;
+    var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+    var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+    var data = GetWorkData(cocode, empno, date, projno);
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    var resultworkhour = new Set();
+    $(target).find('select').empty();
+    $.each(data, function (k, v) {
+        if (v.JOB_TYPE == val && val != '')
+            resultworkhour.add(v.WK_HOUR);
+        if (resultworkhour.has(undefined)) resultworkhour.delete(undefined);
+    });
+    resultworkhour.forEach(function (value) {
+        $(target).find('select').append($('<option>').val(value).text(value));
+    });
+    if (changecolumntype == '5')
+        return false;
+    return true;
 }
 function ChangeValueChange(val, e, target) {
     $(target).find('select').empty();
@@ -667,6 +696,16 @@ function ChangeValueChange(val, e, target) {
     TOPCO.showLoading();
     GetWorkTypes(val,target);
     if (val != '' && val != '0' && changecolumntype == '3')
+        return false;
+    return true;
+}
+function ChangeValueChange1(val, e, target) {
+    $(target).find('select').empty();
+    $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    TOPCO.showLoading();
+    GetWorkTypes(val, target);
+    if (val != '' && val != '0' && changecolumntype == '4')
         return false;
     return true;
 }
