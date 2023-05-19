@@ -91,7 +91,7 @@ public class FRM061Service
             bpChainId = "supers-0";
         }
 
-        var dleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", formData.FRM061.NewDeptNo, formData.FRM061.NewEmpNo);
+        var dleader = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.FRM061.NewDeptNo, formData.FRM061.NewEmpNo);
 
         // 移除直屬主管
