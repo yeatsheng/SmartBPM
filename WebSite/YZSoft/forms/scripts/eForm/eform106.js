@@ -1,58 +1,57 @@
 ﻿var formId = "FRM106";
-
-
 $(document).ready(function () {
-    setValue();
     TOPCO.FnBeforeDraft = function (data) {
-        //暫存前事件
         return applyDoTransaction(data);
     }
-    
-    TOPCO.FnBeforeSubmit = function (data) {
-        //送件前事件
-        //return approveDoTransaction(data);
 
-        setValue();
+    TOPCO.FnBeforeSubmit = function (data) {
+        return applyDoTransaction(data);
     }
 });
 TOPCO.FnsReady.push(function () {
     TOPCO.lockRejectForm();
 });
 
+//$(document).ready(function () {
+
+    
+//});
+
+
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
-    
+
     if (!validation(data)) return false;
     
     TOPCO.showLoading();
     
     
-    $.ajax({
-        type: 'Post',
-        url: '../../Handlers/eForm106.ashx?DateFormat=text&method=DoTransaction',
-        async: false,
-        data: JSON.stringify(data['FormData']),
-        success: function (result) {
+    //$.ajax({
+    //    type: 'Post',
+    //    url: '../../Handlers/eForm106.ashx?DateFormat=text&method=DoTransaction',
+    //    async: false,
+    //    data: JSON.stringify(data['FormData']),
+    //    success: function (result) {
 
-            try {
-                var data = JSON.parse(result);
-                //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM106', 'DestinationUserD', data.DestinationUserD);
-                TOPCO.setFormValue('FRM106', 'DestinationUserB', data.DestinationUserB);
+    //        try {
+    //            var data = JSON.parse(result);
+    //            //將要寫入的資料補充進去
+    //            TOPCO.setFormValue('FRM106', 'DestinationUserD', data.DestinationUserD);
+    //            TOPCO.setFormValue('FRM106', 'DestinationUserB', data.DestinationUserB);
 
 
                 
-            } catch (e) {
-                return false;
-            }
+    //        } catch (e) {
+    //            return false;
+    //        }
 
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            return false;
-        }
-    });
+    //        TOPCO.showLoading(false);
+    //    },
+    //    error: function (jqXHR, textStatus, errorThrown) {
+    //        TOPCO.showLoading(false);
+    //        return false;
+    //    }
+    //});
     return true;
 }
 
@@ -60,11 +59,9 @@ function addD1Row() {
 
     var grid = agent.findGridFromTableName('', 'FRM106_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加一行明細
-
 }
 
 function delD1Row(obj) {
-
     var grid = agent.findGridFromTableName('', 'FRM106_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所按下的刪除按鈕物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
@@ -79,33 +76,179 @@ function validation(data) {
     var msg = '';
     var frm106 = data['FormData']['FRM106'];
 
-    if (frm106['ApplicationType'] == '0') {
-        msg += (validateMsg['ddlAnnounceRangeValue'] + '\n');
-        result = false;
+    //1A
+    if (frm106['OurSideIdentityId'] == '1' || frm106['ContractTargetId'] == 'A') {
+        if (frm106['TransPatternId1A'] == '') {
+            msg += (validateMsg['rblTransPatternId1AValue'] + '\n');
+            result = false;
+        }
+        if (frm106['ProductName1A'] == '') {
+            msg += (validateMsg['txtProductName1AValue'] + '\n');
+            result = false;
+        }
+        if (frm106['Supplier'] == '') {
+            msg += (validateMsg['txtSupplierValue'] + '\n');
+            result = false;
+        }
+        if (frm106['DeliveryDatePriceId'] == '') {
+            msg += (validateMsg['rblDeliveryDatePriceIdValue'] + '\n');
+            result = false;
+        }
+        if (frm106['DeliveryDatePriceId'] == '2') {//單次交易合約
+            if (frm106['DeliveryDateAndPriceDeliveryDate'] == '') {//交貨日
+                msg += (validateMsg['dtpDeliveryDateAndPriceDeliveryDateValue'] + '\n');
+                result = false;
+            }
+            if (frm106['DeliveryDateAndPriceEx_taxPrice'] == '') {//未稅金額
+                msg += (validateMsg['txtDeliveryDateAndPriceEx_taxPriceValue'] + '\n');
+                result = false;
+            }
+        }
+        if (frm106['DeliveryDatePriceId'] == '3') {//其他必填text
+            if (frm106['DeliveryDateAndPrice_OtherDesc'] == '') {
+                msg += (validateMsg['txtDeliveryDateAndPrice_OtherDescValue'] + '\n');
+                result = false;
+            }
+        }
+
+        if (frm106['OurResponsibilitiesId1A'] == '') {
+            msg += (validateMsg['chkOurResponsibilitiesId1AValue'] + '\n');
+            result = false;
+        }
+
+
+        if (frm106['OurResponsibilitiesId1A'] == '3') {
+            if (frm106['OurResponsibilitiesStartDate1A'] == '') {//開始
+                msg += (validateMsg['dtpOurResponsibilitiesStartDate1AValue'] + '\n');
+                result = false;
+            }
+        }
+        if (frm106['OurResponsibilitiesId1A'] == '3') {
+            if (frm106['OurResponsibilitiesEndDate1A'] == '') {//結束
+                msg += (validateMsg['dtpOurResponsibilitiesStartDate1AValue'] + '\n');
+                result = false;
+            }
+        }
+        if (frm106['QualityBasisId1A'] == '') {
+            msg += (validateMsg['chkQualityBasisId1AValue'] + '\n');
+            result = false;
+        }
+        if (frm106['IsHasCustomerUsePeriod'] == '') {
+            msg += (validateMsg['rblIsHasCustomerUsePeriodValue'] + '\n');
+            result = false;
+        }
+
+        if (frm106['IsSetLimitofOurTotalLiability1A'] == '') {
+            msg += (validateMsg['rblIsSetLimitofOurTotalLiability1AValue'] + '\n');
+            result = false;
+        }
     }
 
-    
+    //1B
+    if (frm106['OurSideIdentityId'] == '1' || frm106['ContractTargetId'] == 'B') {
+        if (frm106['ProjectName'] == '') {
+            msg += (validateMsg['txtProjectNameValue'] + '\n');
+            result = false;
+        }
+        if (frm106['IsJointBiddingOrContracting'] == '') {
+            msg += (validateMsg['rblIsJointBiddingOrContractingValue'] + '\n');
+            result = false;
+        }
+        if (frm106['OurResponsibilitiesId1B'] == '') {
+            msg += (validateMsg['chkOurResponsibilitiesId1BValue'] + '\n');
+            result = false;
+        }
+        if (frm106['OurResponsibilitiesId1B'] == '5') {
+            if (frm106['OurResponsibilitiesStartDate1B'] == '' | frm106['OurResponsibilitiesEndDate1B'] == '') {
+                msg += (validateMsg['dtpOurResponsibilitiesStartDate1BValue'] + '\n');
+                result = false;
+            }
+        }
+        if (frm106['StartDate1B'] == '' | frm106['EndDate1B'] == '' | frm106['TrialPeriodStartDate'] == '' | frm106['TrialPeriodEndDate'] == '' | frm106['EstimatedAccDate'] == '') {
+            msg += (validateMsg['StartDate1BValue'] + '\n');
+            result = false;
+        }
+        if (frm106['CurrentProjectProgress'] == '') {
+            msg += (validateMsg['txtCurrentProjectProgressValue'] + '\n');
+            result = false;
+        }
+        if (frm106['ExtaxTotalPrice1B'] == '') {
+            msg += (validateMsg['txtExtaxTotalPrice1BValue'] + '\n');
+            result = false;
+        }
+        if (frm106['PricingModelId'] == '') {
+            msg += (validateMsg['rblPricingModelIdValue'] + '\n');
+            result = false;
+        }
+        if (frm106['PricingModelId'] == '4') {
+            if (frm106['PricingModel_OtherDesc'] == '') {
+                msg += (validateMsg['txtPricingModel_OtherDesc'] + '\n');
+                result = false;
+            }         
+        }
+        if (frm106['PaymentTerms1B'] == '') {
+            msg += (validateMsg['txtPaymentTerms1AValue'] + '\n'); //請填寫付款條件
+            result = false;
+        }
+        if (frm106['IsHasOwnerPaymentItem'] == '') {
+            msg += (validateMsg['IsHasOwnerPaymentItemValue'] + '\n');
+            result = false;
+        }
+        if (frm106['SSSSSS'] == '') {
+            msg += (validateMsg['txtSSSSSS Value'] + '\n');
+            result = false;
+        }
+        if (frm106['SSSSSS'] == '') {
+            msg += (validateMsg['txtSSSSSS Value'] + '\n');
+            result = false;
+        }
+        if (frm106['SSSSSS'] == '') {
+            msg += (validateMsg['txtSSSSSS Value'] + '\n');
+            result = false;
+        }
+    }
 
-    
+    //3d
+    if (frm106['OurSideIdentityId'] == '3' || frm106['ContractTargetId'] == 'D') {
+        
+        if (frm106['LeaseSubjectMatterId'] == '') {
+            msg += (validateMsg['rblLeaseSubjectMatterIdValue'] + '\n');
+            result = false;
+        }
+        if (frm106['LeaseSubjectMatterId'] == '1') {//如選不動產，承租目的
+            if (frm106['LeasePurposeId'] == '') {
+                msg += (validateMsg['rblLeasePurposeIdValue'] + '\n');
+                result = false;
+            }
+        }
+        if (frm106['MonthlyRent'] == '') {//月租金
+            msg += (validateMsg['txtMonthlyRentValue'] + '\n');
+            result = false;
+        }
+        if (frm106['MonthlyRentTotalRent'] == '') {
+            msg += (validateMsg['txtMonthlyRentTotalRentValue'] + '\n');
+            result = false;
+        }
+        if (frm106['Deposit'] == '') {
+            msg += (validateMsg['txtDepositValue'] + '\n');
+            result = false;
+        }
+        if (frm106['OtherFee'] == '') {
+            msg += (validateMsg['txtOtherFeeValue'] + '\n');
+            result = false;
+        }
+        if (frm106['LeaseStartDate'] == '') {
+            msg += (validateMsg['dtpLeaseStartDateValue'] + '\n');
+            result = false;
+        }
+        if (frm106['LeaseEndDate'] == '') {
+            msg += (validateMsg['dtpLeaseEndDateValue'] + '\n');
+            result = false;
+        }
 
+            
+    }
 
-    //if (frm054['ApplicationType'] == '1') { //車位種類選擇"停車位申請單"
-    //    if (frm054['CarType'] == '') {//填寫車輛型式
-    //        msg += (validateMsg['txtCarTypeValue'] + '\n');
-    //        result = false;
-    //    }
-    //    if (frm054['CarCC'] == '') {//排氣量
-    //        msg += (validateMsg['txtCarCCValue'] + '\n');
-    //        result = false;
-    //    }
-
-    //}
-
-    //if (frm054['ApplicationType'] == '2') { //車位種類選擇"停車位申請單"
-    //    TOPCO.setFormValue('FRM054', 'CarType', $('#ddlCarType select').val());
-    //}
-
-    debugger;
     var frm106d1row = '';
     for (var i = 0; i < 1000; i++) {
 
@@ -119,8 +262,6 @@ function validation(data) {
 
         var frm106D1 = data['FormData']['FRM106_D1'][i];
 
-
-
         if (frm106D1['OtherSideCompilation'] == '') { //統編/統一社會信用代碼/身分證
             msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtOtherSideCompilationValue'] + '\n');
             result = false;
@@ -132,31 +273,11 @@ function validation(data) {
         }
     }
 
-    //for (var i = 0; i < frm194d1row; i++) {
-    //    debugger;
-    //    var frm194D1 = data['FormData']['FRM194_D1'][i];
-
-    //    if (frm194D1['MailNumber'] == '') {//郵件號碼
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailNumberValue'] + '\n');
-    //        result = false;
-    //    }
-    //    if (frm194D1['SendDate'] == '') {//寄件日期
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['SendDateValue'] + '\n');
-    //        result = false;
-    //    }
-    //    if (frm194D1['MailMoney'] != "0") { //金額
-    //        if (frm194D1['MailMoney'] == "") {
-    //            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailMoneyValue'] + '\n');
-    //            result = false;
-    //        }
-
-    //    }
-    //}
-
-
+;
     if (msg != '') alert(msg);
 
-    return msg == '';
+    //return msg == '';
+    return false;
 }
 
 
@@ -214,6 +335,19 @@ function PricingModelIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+function IsHasOwnerPaymentItemValueChange(val, e, target) {
+    debugger;
+    //if (val == "YES") {//disabled = true;
+    //    document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation").style.display = "block";
+    //}
+    //else {
+    //    document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation").style.display = "none";
+    //}
+
+
+    //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    //return true;
+}
 function PerfBondIdValueChange(val, e, target) {
     var selectedValues = [];
     $(target).parent().find(':checked').each(function () {
@@ -264,7 +398,6 @@ function OurSideItemIdValueChange(val, e, target) {
     return true;
 }
 function OurSideIdentityIdValueChange(val, e, target) {//對方身分
-
     var $hidContractTargetValue = $('#hidContractTarget input').val();//A產品、材料、設備、B工程（包括拆分的材料包）
 
     if ($hidContractTargetValue == "產品、材料、設備") {//A
@@ -726,7 +859,6 @@ function ContractTargetIdValueChange(val, e, target) { //標的
     }
 
     if (val == "F") {
-        debugger;
         $('#txtContractTarget_OtherDesc input').attr('disabled', false);
     }
     else {
@@ -782,7 +914,7 @@ function CommAgencyPaymentTermId2AValueChange(val, e, target) {
     return true;
 }
 function CommAgencyTaxCommIdValueChange(val, e, target) {//2a佣金代理，未稅」佣金=客戶
-    debugger;
+
     //Ex 未稅
     //var $hidCommAgencyTaxComm = $('#hidCommAgencyTaxComm input').val(); //含稅未稅
     if (val == "2") {//未稅
@@ -805,7 +937,7 @@ function CommAgencyTaxCommIdValueChange(val, e, target) {//2a佣金代理，未�
     return true;
 }
 function ProcurementOrOEMDeliveryDateIdValueChange(val, e, target) {
-    debugger;
+
     if (val == "1") {
         $('#txtProcurementOrOEMDeliveryDate_OtherDesc input').attr('disabled', true);//禁用
         document.getElementById("txtProcurementOrOEMDeliveryDate_OtherDesc").style.display = "block";
