@@ -234,9 +234,8 @@ function ChangeControlTypeValueChange(val, type, e, target) {
                 GetProjects(target, date);
             if (val == '3')
                 GetWorkItems(target);
-            if (val == '4') {
+            if (val == '4')
                 return true;
-            }
             if (val == '5')
                 GetWorkHour(target);
         }
