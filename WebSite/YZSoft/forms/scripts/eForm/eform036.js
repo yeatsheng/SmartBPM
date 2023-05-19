@@ -549,6 +549,7 @@ function GetWorkItemData(val, cocode, empno, date, target,labelsource,projno) {
     });
     if (val == '3' || val == '4' || val == '5') {
         $(target).removeClass('d-none');
+        $(target).find('select').append($('<option>').val('0').text('請選擇...'));
         resultjobtype.forEach(function (value) {
             var resultworkitemdata = value.split('_');
             $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(resultworkitemdata[1]));
@@ -586,14 +587,17 @@ function GetWorkItemData(val, cocode, empno, date, target,labelsource,projno) {
 }
 function GetWorkData(cocode, empno, date, projno) {
     var data;
+    TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetWorkData&CoCode=' + cocode + '&EmpNo=' + empno + '&DocDate=' + date + '&ProjNo=' + projno,
         async: false,
         success: function (result) {
             data = JSON.parse(result);
+            TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
             alert(queryFormError);
         }
     });
@@ -648,22 +652,23 @@ function SourceValueChange(val, e, target) {
     var empno = YZSoft.LoginUser.Account;
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
     var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
-    var data = GetWorkData(cocode, empno, date, projno);
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    var resultworktype = new Set();
-    $(target).find('select').empty();
-    $.each(data, function (k, v) {
-        if (v.JOB_TYPE == val && val != '')
-            var worktypedata = v.WK_TYPE + '_' + v.LAYER_DESC2;
-        resultworktype.add(worktypedata);
-        if (resultworktype.has(undefined)) resultworktype.delete(undefined);
-    });
-    resultworktype.forEach(function (value) {
-        var resultworktypedata = value.split('_');
-        $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
-    });
-    if (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')
+    if (val != '0' && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
+        var data = GetWorkData(cocode, empno, date, projno);
+        var resultworktype = new Set();
+        $(target).find('select').empty();
+        $.each(data, function (k, v) {
+            if (v.JOB_TYPE == val && val != '')
+                var worktypedata = v.WK_TYPE + '_' + v.LAYER_DESC2;
+            resultworktype.add(worktypedata);
+            if (resultworktype.has(undefined)) resultworktype.delete(undefined);
+        });
+        resultworktype.forEach(function (value) {
+            var resultworktypedata = value.split('_');
+            $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
+        });
         return false;
+    }        
     return true;
 }
 function SourceValueChange1(val, e, target) {
@@ -672,40 +677,43 @@ function SourceValueChange1(val, e, target) {
     var empno = YZSoft.LoginUser.Account;
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
     var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
-    var data = GetWorkData(cocode, empno, date, projno);
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    var resultworkhour = new Set();
-    $(target).find('select').empty();
-    $.each(data, function (k, v) {
-        if (v.JOB_TYPE == val && val != '')
-            resultworkhour.add(v.WK_HOUR);
-        if (resultworkhour.has(undefined)) resultworkhour.delete(undefined);
-    });
-    resultworkhour.forEach(function (value) {
-        $(target).find('select').append($('<option>').val(value).text(value));
-    });
-    if (changecolumntype == '5')
+    if (val != '0' && changecolumntype == '5') {
+        var data = GetWorkData(cocode, empno, date, projno);
+        var resultworkhour = new Set();
+        $(target).find('select').empty();
+        $.each(data, function (k, v) {
+            if (v.JOB_TYPE == val && val != '')
+                resultworkhour.add(v.WK_HOUR);
+            if (resultworkhour.has(undefined)) resultworkhour.delete(undefined);
+        });
+        resultworkhour.forEach(function (value) {
+            $(target).find('select').append($('<option>').val(value).text(value));
+        });
         return false;
+    }
     return true;
 }
 function ChangeValueChange(val, e, target) {
-    $(target).find('select').empty();
-    $(target).find('select').append($('<option>').val('0').text('請選擇...'));
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    TOPCO.showLoading();
-    GetWorkTypes(val,target);
-    if (val != '' && val != '0' && changecolumntype == '3')
+    if (val != '' && val != '0' && changecolumntype == '3') {
+        $(target).find('select').empty();
+        $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+        TOPCO.showLoading();
+        GetWorkTypes(val, target);
         return false;
+    }
     return true;
 }
 function ChangeValueChange1(val, e, target) {
-    $(target).find('select').empty();
-    $(target).find('select').append($('<option>').val('0').text('請選擇...'));
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    TOPCO.showLoading();
-    GetWorkTypes(val, target);
-    if (val != '' && val != '0' && changecolumntype == '4')
+    if (val != '' && val != '0' && changecolumntype == '4') {
+        $(target).find('select').empty();
+        $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+        TOPCO.showLoading();
+        GetWorkTypes(val, target);
         return false;
+    }
     return true;
 }
 function GetWorkTypes(val,target) {
