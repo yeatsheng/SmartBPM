@@ -612,19 +612,31 @@ public class eForm029 : YZServiceHandler
                                 if (isEdit)
                                 {
                                     content += string.Format("<select name='{0}' {1} {2}>", control.KeyName, tabTimeStyleCss, disabledAttr);
-                                    foreach (ApplyTypeContentListItem listItem in control.ListItem)
+                                    if (control.ListItem != null)
                                     {
-                                        content += string.Format("<option name='{0}_{1}' value='{0}' {2}>{3}</option>",
-                                            control.KeyName, listItem.OptionValue,
-                                            control.KeyName.Equals(value) ? "selected" : string.Empty,
-                                            PageLangs.Get(listItem.TitleKey, listItem.OptionName));
+                                        foreach (ApplyTypeContentListItem listItem in control.ListItem)
+                                        {
+                                            content += string.Format("<option name='{0}_{1}' value='{1}' {2}>{3}</option>",
+                                                control.KeyName, listItem.OptionValue,
+                                                listItem.OptionValue.Equals(value) ? "selected" : string.Empty,
+                                                PageLangs.Get(listItem.TitleKey, listItem.OptionName));
+                                        }
                                     }
                                     content += "</select>";
                                 }
                                 else
                                 {
-                                    content += string.Format("<label id='{0}' name='{0}'>{1}</label>",
-                                        control.KeyName, value);
+                                    if (control.ListItem != null)
+                                    {
+                                        foreach (ApplyTypeContentListItem listItem in control.ListItem)
+                                        {
+                                            if (listItem.OptionValue.Equals(value))
+                                            {
+                                                content += string.Format("<label id='{0}' name='{0}'>{1}</label>",
+                                                    control.KeyName, listItem.OptionName);
+                                            }
+                                        }
+                                    }
                                 }
                                 content += "</div>";
                                 break;
