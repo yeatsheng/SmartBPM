@@ -24,34 +24,40 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
     public string BindTable { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjects");
-        object postdata = new { CoCode = CoCode, EmpNo = EmpNo, QueryDate = DateTime.Now.ToString("yyyyMMdd") };
-        if (_commonSrv.PostAPI(EmpNo, LoginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
+        if (HasApproveType())
         {
-            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-            jsonTextReader.SupportMultipleContent = true;
-            if (jsonTextReader.Read())
+            var result = string.Empty;
+            var _commonSrv = new CommonService();
+            var _configSrv = new ConfigService();
+            var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjects");
+            object postdata = new { CoCode = CoCode, EmpNo = EmpNo, QueryDate = DateTime.Now.ToString("yyyyMMdd") };
+            if (!string.IsNullOrEmpty(EmpNo))
             {
-                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                if (data["ResponseData"] != null)
+                if (_commonSrv.PostAPI(EmpNo, LoginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
                 {
-                    var responsedata = data["ResponseData"].ToString();
-                    var ProjectsData = JsonConvert.DeserializeObject<ProjectsObj[]>(responsedata);
-                    foreach (var item in ProjectsData)
+                    JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                    jsonTextReader.SupportMultipleContent = true;
+                    if (jsonTextReader.Read())
                     {
-                        ddlProjNo.Items.Add(new ListItem
+                        var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                        if (data["ResponseData"] != null)
                         {
-                            Text = item.PROJNO + " " + item.DSC,
-                            Value = item.PROJNO
-                        });
+                            var responsedata = data["ResponseData"].ToString();
+                            var ProjectsData = JsonConvert.DeserializeObject<ProjectsObj[]>(responsedata);
+                            foreach (var item in ProjectsData)
+                            {
+                                ddlProjNo.Items.Add(new ListItem
+                                {
+                                    Text = item.PROJNO + " " + item.DSC,
+                                    Value = item.PROJNO
+                                });
+                            }
+                        }
                     }
-                }               
-            }
+                }
+                hidProjName.XDataBind = hidProjName.GetBPMBindingString(BindTable);
+            }            
         }
-
         rblApproveType.XDataBind = rblApproveType.GetBPMBindingString(BindTable);
         ddlProjNo.PromptText = PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…");
         ddlProjNo.XDataBind = ddlProjNo.GetBPMBindingString(BindTable);
@@ -65,6 +71,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         lblExp.Text = PageLangs.Get("EForm_SelectApproveType", "(請務必選取簽核流程路徑)");
         lblProjName.XDataBind = lblProjName.GetBPMBindingString(BindTable);
         lblProjName.HiddenExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
+        hidProjName.Express = string.Format("javascript('ProjNoChange',{0})", ddlProjNo.XDataBind);
+        hidProjName.HiddenExpress = string.Format("javascript('ProjNoChange',{0})", ddlProjNo.XDataBind);
 
         rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_Projects_false", "非專案"), "HR"));
         rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_Projects_true", "專案"), "PRJ"));

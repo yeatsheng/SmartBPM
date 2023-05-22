@@ -1,13 +1,4 @@
 ﻿function applyDoTransaction(data, action) {
-    var approvetype = null;
-    var frm021 = data['FormData']['FRM021'];
-    if (frm021 != null) {
-        frm021['ProjNo'] = $('#uctApproveType_ddlProjNo select').val();
-        frm021['ProjName'] = $('#uctApproveType_ddlProjNo select :selected').text();
-        if (frm021['ApproveType'] == 'PRJ')
-            approvetype = $('#uctApproveType_ddlProjNo select :selected').text();
-    }
-
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -35,8 +26,6 @@
 
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
-                    TOPCO.setFormValue('FRM021', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
-                    TOPCO.setFormValue('FRM021', 'ProjName', approvetype);
                     TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
                     TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);

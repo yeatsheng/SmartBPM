@@ -18,6 +18,8 @@ public class BaseUserControl : System.Web.UI.UserControl
     public readonly IDbService _dbSrv;
     public readonly IConfigService _config;
     public readonly ILogService _logSrv;
+    public readonly SettingService _settingSrv;
+    public readonly BPMService _bpmSrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
 
@@ -57,6 +59,14 @@ public class BaseUserControl : System.Web.UI.UserControl
         }
         set { _pageLangs = value; }
     }
+    /// <summary>
+    /// 流程名稱
+    /// </summary>
+    public string ProcessName { get; set; }
+    /// <summary>
+    /// 表單共用設定檔
+    /// </summary>
+    public FormSettingModel FormSetting { get; set; }
 
     public BaseUserControl(HttpContext context = null)
     {
@@ -65,10 +75,17 @@ public class BaseUserControl : System.Web.UI.UserControl
         _commSrv = new CommonService();
         _config = new ConfigService();
         _logSrv = new LogService();
+        _settingSrv = new SettingService(context ?? Context);
+        _bpmSrv = new BPMService(_dbSrv);
 
         var request = new YZRequest(Context);
         tid = request.GetInt32("tid", -1);
         CoCode = request.GetString("cocode", string.Empty);
+        ProcessName = _bpmSrv.GetProcessName(tid);
+
+        if (string.IsNullOrEmpty(ProcessName)) ProcessName = request.GetString("pn", string.Empty);
+
+        FormSetting = _settingSrv.GetFormSetting(ProcessName);
     }
 
     private void SetLoginUser()
@@ -84,6 +101,9 @@ public class BaseUserControl : System.Web.UI.UserControl
             }
 
             _loginUserVM = _tamSrv.GetUserProfile(ee, CoCode, _tamSrv.LoginUser.UserID);
+
+            if (_loginUserVM.CoCode != CoCode) _loginUserVM.CoCode = CoCode;
+
             return;
         }
     }
