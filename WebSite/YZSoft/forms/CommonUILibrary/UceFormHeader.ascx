@@ -38,6 +38,11 @@
         YZSoft.LoginUser.UserDutyScriptE = '<%= LoginUser.UserDutyScriptE %>';
         YZSoft.LoginUser.Mail = '<%= LoginUser.Mail %>';
 
+        YZSoft.LoginUser.Practice_Cocode = '<%= LoginUser.Practice_Cocode %>';
+        YZSoft.LoginUser.Practice_Coabbv = '<%= LoginUser.Practice_Coabbv %>';
+        YZSoft.LoginUser.Practice_Deptno = '<%= LoginUser.Practice_Deptno %>';
+        YZSoft.LoginUser.Practice_Deptabbv = '<%= LoginUser.Practice_Deptabbv %>';
+
         if (TOPCO.getUrlParams().tid != undefined
             && location.href.indexOf('/apply.aspx') >= 0
             && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Folio != pureFormName) {

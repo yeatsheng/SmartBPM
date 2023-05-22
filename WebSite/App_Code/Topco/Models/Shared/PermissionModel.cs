@@ -15,6 +15,10 @@ public class PermissionModel
     /// 是否可以下載表單附件
     /// </summary>
     public string AllowReadFiles { get; set; }
+    /// <summary>
+    /// 是否可以開啟附加表單
+    /// </summary>
+    public string AllowReadForm { get; set; }
 }
 
 public class PermissionQueryModel
