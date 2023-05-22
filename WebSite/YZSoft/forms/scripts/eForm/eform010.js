@@ -1,6 +1,28 @@
-﻿
+﻿////$('#ucUsereFormHistory_atcAttachForm_txt_Text').on('change', function () {
+
+////    var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+
+////    alert(atcAttachForm);
+////});
+alert('test');
+document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').addEventListener('change', function () {
+    debugger
+    var newValue = this.value;
+    if (newValue !== 'A.054.23.0133') {
+        alert('欄位的值已經變成 ' + newValue + ' 了！');
+    }
+});
+debugger
 function DoTransaction(data) {
-   
+    alert('test');
+    document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').addEventListener('change', function () {
+        debugger
+        var newValue = this.value;
+        if (newValue !== 'A.054.23.0133') {
+            alert('欄位的值已經變成 ' + newValue + ' 了！');
+        }
+    });
+    debugger
     TOPCO.tempData = data;
     
     if (!validation(data)) return false;
@@ -48,6 +70,7 @@ function validation(data) {
     var msg = '';
     var result = true;
     var frm010 = data['FormData']['FRM010'];
+   
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     //有專案簽核時先檢核簽核類別再依序檢核各欄位
     if ($('#hidIsShowApproveType').val() == '') {
@@ -124,8 +147,7 @@ function SealTypeChange(val, e, target) {
         });
 
         GetDocumentTypeID = DocumentTypelist.split("§");
-
-       
+     
         var DocumentTypeSelect = document.querySelector("#ddlDocumentTypeId select");
 
         var option = document.createElement("option");
@@ -156,7 +178,14 @@ function SealTypeChange(val, e, target) {
 function DocumentTypeChange(val, e, target) {
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    
+    if (val == '14') {
+
+        $('#divOtherDesc').show();
+    }
+    else {
+
+        $('#divOtherDesc').hide();
+    }
     return true;
 }
 
@@ -179,6 +208,21 @@ function lblIsGroupProjecttran(val, e, target) {
         $('#lblIsGroupProject').text(IsGroupProjectValueY)
     }
     
+}
+
+function onTextFieldChanged() {
+    var txtHiddenValue = document.getElementById('txtHiddenValue');
+    var textFieldValue = document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').value;
+
+    // 更新隐藏字段的值
+    txtHiddenValue.value = textFieldValue;
+
+    // 检查字段值是否为"A.112.23.0030"，如果是则发送通知
+    if (textFieldValue === "A.112.23.0030") {
+        alert('字段值已变为 A.112.23.0030');
+
+        // 或者您可以通过其他方式发送通知，例如使用SignalR进行实时通信
+    }
 }
 
 

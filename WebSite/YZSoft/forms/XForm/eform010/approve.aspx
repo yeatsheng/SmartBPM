@@ -28,8 +28,8 @@
         chkIsAddInvoiceSeal.XDataBind = chkIsAddInvoiceSeal.GetBPMBindingString(masterTable);
         chkIsAddOtherSeal.XDataBind = chkIsAddOtherSeal.GetBPMBindingString(masterTable);
         lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
+        lblDocumentType_OtherDesc.XDataBind = lblDocumentType_OtherDesc.GetBPMBindingString(masterTable);
         
-
         #endregion
         
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
@@ -114,6 +114,17 @@
                             <div class="col-4 ContentA AlignL" >               
                                 <aspxform:XLabel ID="lblDocumentType" runat="server"></aspxform:XLabel>
                         </div>
+                        </div>                                     
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_DocumentType_OtherDesc", "其他文件性質說明")%>
+                        </div>
+                         <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-10 tr-box AlignL">                               
+                                <aspxform:XLabel ID="lblDocumentType_OtherDesc" runat="server"></aspxform:XLabel>
+                             </div>                     
                         </div>                                     
                     </div>
 

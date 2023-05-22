@@ -43,6 +43,7 @@
         chkIsAddOtherSeal.XDataBind = chkIsAddOtherSeal.GetBPMBindingString(masterTable);
         ddlDocumentTypeId.XDataBind = ddlDocumentTypeId.GetBPMBindingString(masterTable);
         hidDocumentType.XDataBind = hidDocumentType.GetBPMBindingString(masterTable);
+        txtDocumentType_OtherDesc.XDataBind = txtDocumentType_OtherDesc.GetBPMBindingString(masterTable);
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -80,7 +81,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305153"></script>
+    <script src="../../scripts/eForm/eform010.js?202305155"></script>
 </head>
 <body>
     <form runat="server">
@@ -156,7 +157,37 @@
                             <div class="col-4 ContentA AlignL" >
                             <aspxform:XDropDownList ID="ddlDocumentTypeId" runat="server" Width="100%" DataTextField="DocumentType" DataValueField="DocumentTypeId" SearchField="DocumentType" onchange="" ></aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidDocumentType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            
                         </div>
+                             <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_caption_0", "請慎選文件性質，避免誤選重送致延誤用印時程。")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_caption_1", "1.當合約簽訂，流程會給法務主管，且自動帶出合約案號。")%>
+                        </p>
+                             <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_caption_2", "2.當銀行往來，流程會給財務主管。")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_caption_3", "3.背書保證：用印種類請選擇登錄印鑑，文件性質請選擇背書保證合約。")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_caption_4", "4.客戶訂單：請附加「用印的訂單」與「ERP簽核完成的訂單」。")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_caption_5", "5.產品物質保證，包括: 化學物質成份確認、REACH/ROHS調查、化學品管理符合性、環保要求確認等。")%>
+                        </p>
+                        </div>                                     
+                    </div>
+
+                    <div class="row TBborder" id="divOtherDesc">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_DocumentType_OtherDesc", "其他文件性質說明")%>
+                        </div>
+                         <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-10 tr-box AlignL">
+                               <aspxform:XTextBox ID="txtDocumentType_OtherDesc" style="height:30px" runat="server" CssClass="w-100" TextMode="SingleLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                             </div>                     
                         </div>                                     
                     </div>
 
@@ -195,6 +226,18 @@
 			//表單載入後事件
             return DoTransaction(data);
         });
+
+            validateMsg = {
+                uctApproveTypeValue: '<%= PageLangs.Get("eform010_validate_uctApproveType","請選擇簽核類別！") %>',
+                 uctProjValue: '<%= PageLangs.Get("eform010_validate_uctProj","請選擇專案案號！") %>',
+                 ddlApplyTypeValue: '<%= PageLangs.Get("eform010_validate_ddlApplyType","類別為必填！") %>',
+                <%-- txtTopicValue: '<%= PageLangs.Get("eform005_validate_txtTopic","主旨為必填！") %>',
+                 txtContextValue: '<%= PageLangs.Get("eform005_validate_txtContext","說明為必填！") %>',
+                rblIsReportToChairmanValue: '<%= PageLangs.Get("eform005_validate_rblIsReportToChairman","上呈集團董事長為必填！") %>',
+                CosignUserIndexOfValue: '<%= PageLangs.Get("eform005_validate_CosignUserIndexOf","會簽人員請勿填寫階層主管,以免重複簽核!") %>',
+                ApplyType_3: '<%= PageLangs.Get("eform005_validate_applytype_3","類別為\"組織異動\"，請上傳相關附加檔案，謝謝!") %>',
+                 ApplyType_4: '<%= PageLangs.Get("eform005_validate_applytype_4","類別為\"職務授權及代理人辦法\"，請上傳相關附加檔案，謝謝!") %>',--%>
+             };
         </script>
     </form>
 </body>
