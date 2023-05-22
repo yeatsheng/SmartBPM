@@ -153,13 +153,9 @@ function ControlTypeValueChange(val, e, target) {
 }
 function SourceControlTypeValueChange(val, type, e, target) {
     var result = '';
-    var worktype = '';
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var source = $(target).parent().parent().find('select option:selected').attr('source');
     var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
-    var cocode = YZSoft.LoginUser.CoCode;
-    var empno = YZSoft.LoginUser.Account;
-    var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
 
     if (source === type) {
         if (source === 'Label') {
@@ -191,7 +187,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkItemData(val, cocode, empno, date, target, $(target).parent().find('#lblSource'), $div.split('-')[0] + '-' + $div.split('-')[1]);
+            GetWorkItemData(val, target, $(target).parent().find('#lblSource'));
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -429,6 +425,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     for (var i = 0; i < length; i++) {
         if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
@@ -450,6 +447,16 @@ function addD1Row() {
 
     var table = $('#tableD1').find('tr #tableD2:eq(' + length + ')');
     GetControl(table);
+
+
+    if ($('#ddlSystemId select').val() === '3' && systemsubid === '3') {
+        var projcocode = YZSoft.LoginUser.CoCode;
+        var projempno = YZSoft.LoginUser.Account;
+        var $div = $('#ddlFormInstID').find('select option:selected').text();
+        var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+        var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+        GetWorkData(projcocode, projempno, projdate, projno);
+    }
 }
 function addD2Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D2');//取得BPM明細物件
@@ -533,14 +540,14 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
 }
-function GetWorkItemData(val, cocode, empno, date, target,labelsource,projno) {
+function GetWorkItemData(val, target,labelsource) {
     var resultjobtype = new Set();
     var resultmemojob = new Set();
     var resultmemomate = new Set();
 
     $(target).find('select').empty();
 
-    var data = GetWorkData(cocode, empno, date, projno);
+    var data = JSON.parse($('#divdata').text());
 
     $.each(data, function (k, v) {
         var workitemdata = v.JOB_TYPE + '_' + v.LAYER_DESC1;
@@ -586,14 +593,13 @@ function GetWorkItemData(val, cocode, empno, date, target,labelsource,projno) {
     }   
 }
 function GetWorkData(cocode, empno, date, projno) {
-    var data;
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetWorkData&CoCode=' + cocode + '&EmpNo=' + empno + '&DocDate=' + date + '&ProjNo=' + projno,
         async: false,
         success: function (result) {
-            data = JSON.parse(result);
+            $('#divdata').text(result);
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -601,7 +607,6 @@ function GetWorkData(cocode, empno, date, projno) {
             alert(queryFormError);
         }
     });
-    return data;
 }
 function GetProjects(target,querydate) {
     $(target).find('select').empty();
@@ -647,14 +652,10 @@ function GetWorkItems(target) {
     });
 }
 function SourceValueChange(val, e, target) {
-    var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
-    var cocode = YZSoft.LoginUser.CoCode;
-    var empno = YZSoft.LoginUser.Account;
-    var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-    var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '0' && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
-        var data = GetWorkData(cocode, empno, date, projno);
+        if ($('#divdata').text() != '')
+            var data = JSON.parse($('#divdata').text());
         var resultworktype = new Set();
         $(target).find('select').empty();
         $.each(data, function (k, v) {
@@ -672,14 +673,10 @@ function SourceValueChange(val, e, target) {
     return true;
 }
 function SourceValueChange1(val, e, target) {
-    var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
-    var cocode = YZSoft.LoginUser.CoCode;
-    var empno = YZSoft.LoginUser.Account;
-    var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-    var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '0' && changecolumntype == '5') {
-        var data = GetWorkData(cocode, empno, date, projno);
+        if ($('#divdata').text() != '')
+            var data = JSON.parse($('#divdata').text());
         var resultworkhour = new Set();
         $(target).find('select').empty();
         $.each(data, function (k, v) {

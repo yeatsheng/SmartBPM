@@ -429,6 +429,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <div id="divdata" class="d-none"></div>
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
