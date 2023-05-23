@@ -223,7 +223,18 @@
 		}
 		
 		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
+            //表單載入後事件
+          
+
+            document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').addEventListener('change', function () {
+                debugger
+                var newValue = this.value;
+               // var oldValue = this.oldValue;
+                alert(newValue);
+               // alert(oldValue);
+            });
+
+            alert('test');
             return DoTransaction(data);
         });
 
