@@ -11,7 +11,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
     private const int MaxFileSize = 15;//單筆檔案限制15MB
     private string _bindTable = string.Empty;
     private string _bindColumn = string.Empty;
-    private string _lableName = string.Empty;
+    private string _labelName = string.Empty;
     private string _fileTypes = "*.*";
     /// <summary>
     /// 上傳控件資料綁定的資料表
@@ -43,16 +43,16 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
     /// <summary>
     /// 控件敘述文字
     /// </summary>
-    public string LableName
+    public string LabelName
     {
         get
         {
-            if (string.IsNullOrEmpty(_lableName)) return PageLangs.Get("EForm_AttachFile", "附加檔案");
-            return _lableName;
+            if (string.IsNullOrEmpty(_labelName)) return PageLangs.Get("EForm_AttachFile", "附加檔案");
+            return _labelName;
         }
         set
         {
-            _lableName = value;
+            _labelName = value;
         }
     }
 
