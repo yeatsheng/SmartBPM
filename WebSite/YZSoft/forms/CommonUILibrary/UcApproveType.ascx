@@ -9,6 +9,7 @@
     <div class="col-auto">
         <aspxform:XDropDownList ID="ddlProjNo" DataValueField="Value" DataTextField="Text" runat="server" CssClass="d-none"></aspxform:XDropDownList>
          <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none"></aspxform:XLabel>
+         <aspxform:XTextBox ID="hidProjName" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-12 TableText font-red">
         <aspxform:XLabel ID="lblExp" runat="server" CssClass="d-none"></aspxform:XLabel>
@@ -22,5 +23,12 @@
         if (val != 'PRJ') {
             return true;
         }
+    }
+    function ProjNoChange(val, e, target) {
+        if (val == '')
+            $(target).find('input').val('');
+        else
+            $(target).find('input').val($(target).parent().find('select option:selected').text());
+        return true;
     }
 </script>
