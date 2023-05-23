@@ -48,6 +48,24 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
     /// 指定申請部門名稱
     /// </summary>
     public string ApplyDeptName { get; set; }
+    /// <summary>
+    /// 服務公司別相關提示訊息
+    /// </summary>
+    public string HintByPracticeCoCodeMsg { get; set; }
+    /// <summary>
+    /// 是否依照服務部門顯示相關資訊
+    /// </summary>
+    public bool IsShowPracticeDept
+    {
+        get
+        {
+            if (!FormSetting.IsShowPracticeDept) return false;
+
+            if (string.IsNullOrEmpty(LoginUser.UserSOPRole) || string.IsNullOrEmpty(LoginUser.Practice_Coabbv)) return false;
+
+            return true;
+        }
+    }
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -82,6 +100,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
         lblEStatusName.XDataBind = lblEStatusName.GetBPMBindingString(BindTable);
         hidEStatus.XDataBind = hidEStatus.GetBPMBindingString(BindTable);
+        hidCoAbbv.XDataBind = hidCoAbbv.GetBPMBindingString(BindTable);
 
         hidHireDate.HiddenExpress = string.Format("javascript('setHireDate',{0})", hidHireDate.XDataBind);
         hidApplyDate.HiddenExpress = string.Format("javascript('setApplyDate',{0})", hidApplyDate.XDataBind);
@@ -104,8 +123,12 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             lblApplyDate.Text = applyDate.FormatString();
             hidApplyEmpNo.Text = userInfo.UserID;
             hidApplyDate.Text = applyDate.ToString();
-            hidApplyDeptNO.Text = userInfo.UserDeptNo;
-            lblApplyDeptName.Text = hidApplyDeptName.Text = ApplyDeptName ?? userInfo.UserDeptName;
+            hidApplyDeptNO.Text =  userInfo.UserDeptNo;
+            lblApplyDeptName.Text = ApplyDeptName ?? (IsShowPracticeDept ? userInfo.Practice_Deptabbv : userInfo.UserDeptName);
+
+            if (!string.IsNullOrEmpty(userInfo.Practice_Coabbv)) lblApplyDeptName.Text = string.Format("{0}({1})", lblApplyDeptName.Text, userInfo.Practice_Coabbv);
+
+            hidApplyDeptName.Text = lblApplyDeptName.Text;
             lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
             hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
             lblTitle.Text = userInfo.UserDutyScript;
@@ -122,11 +145,13 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             hidSUserName.Text = userInfo.UserName;
             hidXUser.Text = userInfo.UserID;
             hidXUserName.Text = userInfo.UserName;
+            hidCoAbbv.Text = userInfo.CoAbbv;
 
             lbPriority.Visible = false;
 
+            /* 暫時先將申請部門切換處理關閉，後續待其他狀況時再做調整跟處理
             var deptDic = new Dictionary<string, string>();
-            if (_bpmSrv.HasMultipleDept(userInfo.CoCode, userInfo.UserID, out deptDic))
+            if (_bpmSrv.HasMultipleDept(userInfo.CoCode, userInfo.UserID, out deptDic, IsShowPracticeDept))
             {
                 divSignleDept.Visible = false;
                 divMutipleDept.Visible = true;
@@ -147,6 +172,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
                     MultipleDeptInfos = YZJsonHelper.JsonSerializer(userInfos);
                 }
             }
+            */
         }
 
         switch (DisplayStyle)
@@ -187,5 +213,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             hidSUser.Visible = hidSUserName.Visible = false;
         }
 
+        HintByPracticeCoCodeMsg = string.Format(PageLangs.Get("EForm005_Msg_ConfirmServiceCoCode", "表單公司別和您的服務公司別({0})不相同，請確認您要發起的表單公司別，謝謝！"), LoginUser.Practice_Coabbv);
     }
 }

@@ -17,7 +17,6 @@
         $tableSign.find('td.StepNameCell').hide();
         $tableSign.find('td.NoColumn').hide();
         $tableSign.find('td.StepNameColumn').hide();
-        /*$tableSign.addClass('w-100');*/
 
         if ($tableSign.find('.DataRow').length === 0) {
             $('#divSignHistory').hide();

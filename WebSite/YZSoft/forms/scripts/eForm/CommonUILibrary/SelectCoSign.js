@@ -86,6 +86,10 @@ function chooseCosign() {
     }
 
     $lbSelected.find('option').remove();
+    var $options = $lbSource.find('option');
+    $options.show();
+    $options.prop('selected', false);
+
     if (empnos.length == 0) return;
 
     var options = $lbSource.find('option');
@@ -104,14 +108,14 @@ function filter(obj) {
 
     var matchOptions = $lbSource.find('option');
     if ($target.val().trim() != "") {
-         matchOptions = $lbSource.find('option').filter(function (index, option) { return option.text.indexOf($target.val()) >= 0 || option.value.indexOf($target.val()) >= 0 });
+        matchOptions = $lbSource.find('option').filter(function (index, option) { return option.text.indexOf($target.val()) >= 0 || option.value.indexOf($target.val()) >= 0 });
     }
     var selectOptions = $('#ucSelectCoSign_lbSelected option');
     for (var i = 0; i < selectOptions.length; i++) {
         var $selectOptions = $(selectOptions[i]);
         matchOptions = matchOptions.filter(function (index, option) { return option.value != $selectOptions.val() });
     }
-    
+
     $(matchOptions).show();
 }
 
@@ -137,7 +141,7 @@ function removeCoSign(obj) {
     for (var i = 0; i < options.length; i++) {
         var $option = $(options[i]);
         $option.remove();
-        $('#ucSelectCoSign_lbSource option[value="' + $option.val() +'"]').show();
+        $('#ucSelectCoSign_lbSource option[value="' + $option.val() + '"]').show();
     }
 }
 
@@ -147,26 +151,39 @@ function chkSelect() {
     var $macCoSign = $('#ucSelectCoSign_macCoSign');
     var selectedOptions = $lbSelected.find('option');
     var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
+    var $lbSource = $('#ucSelectCoSign_lbSource');
     var macCosignValue = '';
 
     if (grid === undefined) return;
 
-    grid.clearBlocks();
-    $macCoSign.val(macCosignValue);
-
+    //將這次新增的人員加入
     for (var i = 0; i < selectedOptions.length; i++) {
         var $option = $(selectedOptions[i]);
         var empno = $option.val();
         var matchData = coSignDialogData.filter(function (f) { return f.EmpNo == empno; });
-        var empname = '';
-
+        var empname = '';        
         if (matchData.length > 0) empname = matchData[0].EmpName;
 
-        grid.appendBlock(0);
-        grid.Blocks[i].Eles[0].setValue(i + 1);
-        grid.Blocks[i].Eles[1].setValue(empno);
-        grid.Blocks[i].Eles[2].setValue(empname);
+        if ($macCoSign.val().indexOf(empno) >= 0) continue;
 
+        grid.appendBlock(0);
+        grid.Blocks[grid.Blocks.length - 1].Eles[0].setValue(i + 1);
+        grid.Blocks[grid.Blocks.length - 1].Eles[1].setValue(empno);
+        grid.Blocks[grid.Blocks.length - 1].Eles[2].setValue(empname);
+    }
+
+    //移除未加入的人員
+    for (var i = 0; i < grid.Blocks.length; i++) {
+        var empno = grid.Blocks[i].Eles[1].getValue();
+        var $option = $lbSource.find('option[value="' + empno + '"]');
+
+        if ($option.length === 0 || $option.is(':visible') === false) continue;
+        grid.deleteBlocks(i, 1);
+    }
+
+    for (var i = 0; i < grid.Blocks.length; i++) {
+        var empno = grid.Blocks[i].Eles[1].getValue();
+        var empname = grid.Blocks[i].Eles[2].getValue();
         macCosignValue += '"' + empname + '"(' + empno + ');';
     }
 
@@ -218,7 +235,7 @@ TOPCO.FnsReady.push(function () {
 $(document).ready(function () {
 
     $('#ucSelectCoSign_macCoSign').keyup(function (event) {
-       
+
         if (typeof (IsCoSignTextSelectAll) !== 'undefined' && IsCoSignTextSelectAll === true) {
             IsCoSignTextSelectAll = false;
             TOPCO.clearCosignUsers();

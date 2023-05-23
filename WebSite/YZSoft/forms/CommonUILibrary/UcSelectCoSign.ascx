@@ -7,21 +7,23 @@
         <%= TitleName %>
     </div>
     <div class="col-10 ContentB BrText">
-        <div class="row w-100" id="divCoSign">
-            <div class="col-<%= ColSize %>">
-                <!--控件對應-->
-                <cc1:MultiAutoComplete ID="macCoSign" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee"
-                    runat="server" Height="60px" TextMode="MultiLine" Style="word-break: break-all"
-                    Separator=";">
-                    <Columns>
-                        <cc1:MultiAutoCompleteColumn BaseFieldName="empno" Title="編號" Width="70px" />
-                        <cc1:MultiAutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="150px" />
-                        <cc1:MultiAutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="150px" />
-                    </Columns>
-                </cc1:MultiAutoComplete>
-            </div>
-            <div class="col-2 text-left pl-0" id="divBtn" runat="server" visible="false">
-                <button class="btn btn-secondary mt-3" id="btnShowModal" runat="server" type="button" data-bs-toggle="modal" data-bs-target="#coSignModal" onclick="chooseCosign();"><%= DialogBtnText %></button>
+        <div id="divCoSign" class="w-100">
+            <div class="w-100 d-flex flex-column align-items-end flex-md-row align-items-md-center">
+                <div class="w-100">
+                    <!--控件對應-->
+                    <cc1:MultiAutoComplete ID="macCoSign" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee"
+                        runat="server" Height="60px" TextMode="MultiLine" Style="word-break: break-all"
+                        Separator=";">
+                        <Columns>
+                            <cc1:MultiAutoCompleteColumn BaseFieldName="empno" Title="編號" Width="70px" />
+                            <cc1:MultiAutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="150px" />
+                            <cc1:MultiAutoCompleteColumn BaseFieldName="empnamee" Title="英文姓名" Width="150px" />
+                        </Columns>
+                    </cc1:MultiAutoComplete>
+                </div>
+                <div class="text-left pl-0" id="divBtn" runat="server" visible="false">
+                    <button class="btn btn-secondary" id="btnShowModal" runat="server" type="button" data-bs-toggle="modal" data-bs-target="#coSignModal" onclick="chooseCosign();"><%= DialogBtnText %></button>
+                </div>
             </div>
             <div class="col-12" id="divChooseOption" runat="server" visible="false">
                 <aspxform:XCheckBox ID="chkIsCosignByAdd" runat="server" />
