@@ -47,6 +47,18 @@ public class FRM036Service
     public string GetAllUsersInStationF(Form036Data formData)
     {
         var nextUsers = "";
+        if (formData.FRM036.SystemId.Equals("2"))
+        {
+
+        }
+        if (formData.FRM036.SystemId.Equals("1"))
+        {
+
+        }
+        if (formData.FRM036.SystemId.Equals("4"))
+        {
+
+        }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -65,24 +77,27 @@ public class FRM036Service
         var nextUsers = "";
         List<string> stationASigners = new List<string>();
 
+        //非原表單簽核流程
         if (new List<string> { "3", "5", "6" }.Any(x => formData.FRM036.SystemId == x))
         {
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
             stationASigners = nextUsers.Split(';').ToList(); //階層主管簽核人員資料
             var laststationASigners = stationASigners.Last(); //階層主管最後一個簽核人員
             var applyempnoleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo); //部級主管
-            
-            //若系統類別 = 3 (日週報系統) 且 最後一位簽核人與申請人部級主管相同 且 申請人部級主管非母公司董事長
+
+            //若系統類別 = 3 (日週報系統) 且 最後一位簽核人與申請人部級主管相同 且 申請人部級主管非母公司董事長，則階層主管人員集合加上最後一位簽核人的直屬主管(即向上二階主管簽核)
             if (formData.FRM036.SystemId.Equals("3") && applyempnoleader.Equals(laststationASigners) && !applyempnoleader.Equals(chairman))
             {
                 var laststationASignersleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", GetDeptNo(formData.APP_EFORM_COMMON.Cocode, laststationASigners), laststationASigners);
                 stationASigners.Add(laststationASignersleader);
             }
         }
+        //原表單簽核流程
         else
         {
-            bpChainId = "supers-3";
-            List<string> orisigeusers= formData.FRM036.OriSigeUsers.Split(';').ToList();
+            bpChainId = "supers-3"; //預設簽核層級為總經理(supers-3)
+            List<string> orisigeusers= formData.FRM036.OriSigeUsers.Split(';').ToList(); //原表單簽核人員工號
+            //若原表單簽核人員工號(OriSigeUsers)欄位有執行長、董事長或集團董事長或系統類別 = WEB-ERP，則簽核層級改為執行長(supers-1)
             if (new List<string> { ceo, chairman, groupChairman }.Any(x => formData.FRM036.OriSigeUsers == x) || formData.FRM036.SystemId.Equals("1"))
             {
                 bpChainId = "supers-1";
@@ -90,12 +105,16 @@ public class FRM036Service
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
             stationASigners = nextUsers.Split(';').ToList(); //階層主管簽核人員資料
 
+            //若原表單簽核人員工號(OriSigeUsers)欄位有執行長且階層主管人員集合沒有，則階層主管人員集合加入執行長工號
             if (orisigeusers.Contains(ceo) && !stationASigners.Contains(ceo))
                 stationASigners.Add(ceo);
+            //若原表單簽核人員工號(OriSigeUsers)欄位有董事長且階層主管人員集合沒有，則階層主管人員集合加入董事長工號
             if (orisigeusers.Contains(chairman) && !stationASigners.Contains(chairman))
                 stationASigners.Add(chairman);
+            //若原表單簽核人員工號(OriSigeUsers)欄位有母公司(A)董事長且階層主管人員集合沒有，則階層主管人員集合加入母公司(A)董事長工號
             if (orisigeusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
                 stationASigners.Add(masterChairman);
+            //若原表單簽核人員工號(OriSigeUsers)欄位有集團董事長且階層主管人員集合沒有，則階層主管人員集合加入集團董事長工號
             if (orisigeusers.Contains(groupChairman) && !stationASigners.Contains(groupChairman))
                 stationASigners.Add(groupChairman);
         }

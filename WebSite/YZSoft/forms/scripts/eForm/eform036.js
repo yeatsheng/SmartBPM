@@ -195,8 +195,8 @@ function SourceControlTypeValueChange(val, type, e, target) {
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
-                if (content.length > 20) {
-                    var text = content.substring(0, 20) + '...';
+                if (content.length > 30) {
+                    var text = content.substring(0, 30) + '...';
                     $(target).find('select option').eq(i).html(text);
                     $(target).find('select option').eq(i).attr('title', content);
                 }
