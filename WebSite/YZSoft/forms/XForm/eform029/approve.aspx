@@ -21,7 +21,7 @@
 
         uceFormFileUpload2.BindTable = "FRM029";
         uceFormFileUpload2.BindColumn = "ReceiverAttachFiles";
-        uceFormFileUpload2.LableName = PageLangs.Get("EForm029_ReceiveEmployeeUpload", "接案人附加檔案");
+        uceFormFileUpload2.LabelName = PageLangs.Get("EForm029_ReceiveEmployeeUpload", "接案人附加檔案");
 
         Title = formName;
         uceFormHeader.FormName = formName;
