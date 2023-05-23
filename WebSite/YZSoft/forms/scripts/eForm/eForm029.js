@@ -396,14 +396,14 @@ function loadApproveData() {
 
     //007: 資訊安全策略
     if (data.FRM029.SystemId == "007") {
-        changeSystemId();
+        changeSystemId(true);
 
         $("#lblApplyType").text(data.FRM029.ApplyTypeName);
 
         loadApplyTypeContent(tempData);
     }
     else {
-        changeSystemId();
+        changeSystemId(true);
 
         $("#lblUserNo").text(data.FRM029.UserNo);
 
@@ -493,14 +493,14 @@ function loadTempData() {
 
     //007: 資訊安全策略
     if (data.FRM029.SystemId == "007") {
-        changeSystemId();
+        changeSystemId(true);
 
         $("#ddlApplyType").val(data.FRM029.ApplyType);
 
         loadApplyTypeContent(tempData);
     }
     else {
-        changeSystemId();
+        changeSystemId(true);
 
         $("#txtUserNo").val(data.FRM029.UserNo);
         if (data.APP_EFORM_COMMON.Cocode.indexOf("T") == 0) {
@@ -780,7 +780,7 @@ function appendSetupUsager(amsDeptNo, amsDeptName, amsSystemId, amsSystemName, u
 }
 
 //切換系統名稱
-function changeSystemId() {
+function changeSystemId(isLoad) {
     var systemId = $("#ddlSystemId").val();
 
     //系統名稱 - 資訊安全策略
@@ -794,11 +794,14 @@ function changeSystemId() {
         $("#ddlApplyType").val("");
         $("#divApplyTypeContent").empty();
         $("#divApplyTypeRemark").empty();
-        if (isReject == "N") {
-            $("#divUsereFormHistory input").val("");
+
+        if (!isLoad) {
+            if (isReject == "N") {
+                $("#divUsereFormHistory input").val("");
+            }
+            TOPCO.clearUploadFiles();
+            TOPCO.clearCosignUsers();
         }
-        TOPCO.clearUploadFiles();
-        TOPCO.clearCosignUsers();
     }
     else {
         $("#divApplyTypeContent").html();
@@ -980,7 +983,7 @@ function showApplyTypeContent() {
 //初始化資訊安全策略切換申請類別相關設定
 function setApplyTypeColumns(data) {
     $("#divApplyTypeContent").html(data.content.replaceAll("\\\\", "\\"));
-    $("#divApplyTypeRemark").html("<BR />" + data.remark);
+    $("#divApplyTypeRemark").html(data.remark.replaceAll("\n", "<BR />"));
 
     if (data.coSignuservisible == "Y") {
         $("#divSelectCoSign").show();
@@ -1110,6 +1113,7 @@ function setValue() {
             TOPCO.setFormValue(formId, "AttackListVisible", result.attacklistvisible);
             TOPCO.setFormValue(formId, "CoSignUserVisible", result.coSignuservisible);
             TOPCO.setFormValue(formId, "FileUploadVisible", result.fileuploadvisible);
+            TOPCO.setFormValue(formId, "Note", result.note);
             TOPCO.setFormValue(formId, "NoteTitleKey", result.notetitlekey);
         }
     }

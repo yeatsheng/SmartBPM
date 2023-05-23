@@ -146,7 +146,7 @@
                         </div>
                         <div class="col-10 ContentB BrText">
                             <asp:DropDownList CssClass="form-select" ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
-                                onchange="changeSystemId();">
+                                onchange="changeSystemId(false);">
                             </asp:DropDownList>
                             <p class="TableText font-red" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
                         </div>
@@ -365,7 +365,7 @@
                 <input type="hidden" id="hfTempData" runat="server">
                 <input type="hidden" id="hfDataPid" runat="server">
                 <input type="hidden" id="hfDataTid" runat="server">
-                <input type="hidden" id="hfIsReject" runat="server">
+                <input type="hidden" id="hfIsReject" runat="server" value = "N">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -394,6 +394,6 @@
             };
         });
     </script>
-    <script src="../../scripts/eForm/eForm029.js"></script>
+    <script src="../../scripts/eForm/eForm029.js?20230523"></script>
 </body>
 </html>

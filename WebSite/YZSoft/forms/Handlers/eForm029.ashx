@@ -99,6 +99,7 @@ public class eForm029 : YZServiceHandler
                 frm029.AttackListVisible = dataTable.Rows[0]["AttackListVisible"].ToString();
                 frm029.CoSignUserVisible = dataTable.Rows[0]["CoSignUserVisible"].ToString();
                 frm029.FileUploadVisible = dataTable.Rows[0]["FileUploadVisible"].ToString();
+                frm029.Note = dataTable.Rows[0]["Note"].ToString();
                 frm029.NoteTitleKey = dataTable.Rows[0]["NoteTitleKey"].ToString();
                 frm029.Content = dataTable.Rows[0]["content"].ToString();
 
@@ -131,6 +132,7 @@ public class eForm029 : YZServiceHandler
         var bpRoleId = "System_Integration_Admin";
         var bpChainId = "supers-6";
         var content = string.Empty;
+        var note = string.Empty;
         var noteTitleKey = string.Empty;
         var applyTypeValues = new List<ApplyTypeValue>();
 
@@ -146,6 +148,7 @@ public class eForm029 : YZServiceHandler
                 bpRoleId = dataTable.Rows[0]["BPRoleID"].ToString();
                 bpChainId = dataTable.Rows[0]["BPChainID"].ToString();
                 content = dataTable.Rows[0]["content"].ToString().Replace("\\", "\\\\");
+                note = dataTable.Rows[0]["Note"].ToString();
                 noteTitleKey = dataTable.Rows[0]["NoteTitleKey"].ToString();
 
                 var jsonContent = content.Replace("\\", "\\\\");
@@ -205,6 +208,7 @@ public class eForm029 : YZServiceHandler
             bproleid = bpRoleId,
             bpchainid = bpChainId,
             content = content,
+            note = note,
             notetitlekey = noteTitleKey,
             applytypevalues = applyTypeValues
         };
@@ -389,8 +393,8 @@ public class eForm029 : YZServiceHandler
 
         if (!string.IsNullOrEmpty(frm029.Content))
         {
-            remark = string.IsNullOrEmpty(frm029.NoteTitleKey) ? string.Empty : string.Format("<p class='ListText font-red'>{0}</p>",
-                        PageLangs.Get(frm029.NoteTitleKey, "注意事項：填具本申請表執行放行作業前，請務必依據資訊安全作業確認或提供無資安病毒依據。")).Replace("\\", "\\\\").Replace("\'", "\"");
+            remark = string.IsNullOrEmpty(frm029.NoteTitleKey) ? string.Empty : string.Format("<h2 class='SubTitle'>{0}</h2><p class='font-red' style='text-align: left; margin-left: 1px'>{1}</p>",
+                        PageLangs.Get("EForm029_Remark_1", "注意事項："), PageLangs.Get(frm029.NoteTitleKey, frm029.Note)).Replace("\\", "\\\\").Replace("\'", "\"");
 
             var jsonContent = frm029.Content.Replace("\\", "\\\\");
             List<ApplyTypeContent> data = JsonConvert.DeserializeObject<List<ApplyTypeContent>>(jsonContent);
@@ -416,9 +420,14 @@ public class eForm029 : YZServiceHandler
 
                 foreach (ApplyTypeContentCell cell in applyTypeContent.Cell)
                 {
-                    var colSizeCss = cell.HasSpan.Equals("Y") ? "col-12" : cell.IsHeader.Equals("Y") ? "col-2" : "col-10";
+                    var colSizeCss = cell.HasSpan.Equals("Y") ? "col-12" : cell.IsHeader.Equals("Y") ? "col-2" : cell.Control.Count <= 1 ? "col-10" : string.Empty;
                     var outSideCssClass = string.Format("{0} {1}", colSizeCss, cell.IsHeader.Equals("Y") ? "Title bg-gray" : isEdit ? "ContentB" : "ContentA BrText AlignL");
                     var outSideHtml = "<div class='{0}' {1}>";
+
+                    if (cell.IsHeader.Equals("N") && cell.Control.Count > 1)
+                    {
+                        content += "<div class='col-10 ContentB'><div class='col-12 tr-box'>";
+                    }
 
                     for (int i = 0; i < cell.Control.Count; i++)
                     {
@@ -432,21 +441,24 @@ public class eForm029 : YZServiceHandler
                         switch (control.TagName)
                         {
                             case "Label":
+                                if (cell.IsHeader.Equals("N") && cell.Control.Count > 1) colSizeCss = string.Empty;
+                                var lableCssClass = string.Format("{0} {1}", colSizeCss, cell.IsHeader.Equals("Y") ? "Title bg-gray" : "ContentA BrText AlignL");
+
                                 if (cell.IsHeader.Equals("Y") && control.Idx > 1)
                                 {
                                     content += PageLangs.Get(control.TitleKey, control.Text);
                                 }
                                 else
                                 {
-                                    content += string.Format(outSideHtml, outSideCssClass, tabTimeStyleCss);
-                                    if (applyTypeContent.IsRequired() && isEdit)
+                                    content += string.Format(outSideHtml, lableCssClass, tabTimeStyleCss);
+                                    if (applyTypeContent.IsRequired() && isEdit && control.Idx == 1)
                                     {
                                         content += "<span class='TableText font-red'>*</span>";
                                     }
                                     content += PageLangs.Get(control.TitleKey, control.Text);
                                 }
 
-                                if (i + 1 < cell.Control.Count)
+                                if (cell.IsHeader.Equals("Y") && i + 1 < cell.Control.Count)
                                 {
                                     ApplyTypeContentControl nextControl = cell.Control[i + 1];
                                     if (!nextControl.TagName.Equals(control.TagName))
@@ -476,6 +488,11 @@ public class eForm029 : YZServiceHandler
 
                                 if (isEdit)
                                 {
+                                    if (hasTip && !string.IsNullOrEmpty(control.IsTopTip) && control.IsTopTip.Equals("Y"))
+                                    {
+                                        content += string.Format("<p class='TableText font-red' {0}>{1}</p>", tabTimeStyleCss, PageLangs.Get(control.TitleKey, control.Tip));
+                                    }
+
                                     bool isTextArea = control.Rows > 1;
                                     if (isTextArea)
                                     {
@@ -487,6 +504,11 @@ public class eForm029 : YZServiceHandler
                                         content += string.Format("<input type='text' id='{0}' name='{0}' class='form-control' style='width: 100%; {1}' {2} value='{3}' />",
                                             control.KeyName, tabTimeCss, disabledAttr, value);
                                     }
+
+                                    if (hasTip && (string.IsNullOrEmpty(control.IsTopTip) || control.IsTopTip.Equals("N")))
+                                    {
+                                        content += string.Format("<p class='TableText font-red' {0}>{1}</p>", tabTimeStyleCss, PageLangs.Get(control.TitleKey, control.Tip));
+                                    }
                                 }
                                 else
                                 {
@@ -494,10 +516,6 @@ public class eForm029 : YZServiceHandler
                                         control.KeyName, value.Replace("\n", "<br>"));
                                 }
 
-                                if (hasTip && isEdit)
-                                {
-                                    content += string.Format("<p class='TableText font-red' {0}>{1}</p>", tabTimeStyleCss, PageLangs.Get(control.TitleKey, control.Tip));
-                                }
                                 content += "</div>";
                                 break;
                             case "CalendarPicker":
@@ -539,7 +557,6 @@ public class eForm029 : YZServiceHandler
                             case "CheckBox":
                             case "RadioButton":
                                 var inputType = control.TagName.Equals("RadioButton") ? "radio" : "checkbox";
-                                bool isRow = control.ListItem.Count == 1;
 
                                 if (!lasTagName.Equals(control.TagName))
                                 {
@@ -561,28 +578,31 @@ public class eForm029 : YZServiceHandler
                                     }
                                 }
 
-                                content += "<div class='col-12 tr-box'>";
-                                for (int j = 0; j < control.ListItem.Count; j++)
+                                if (control.ListItem != null)
                                 {
-                                    ApplyTypeContentListItem listItem = control.ListItem[j];
-
-                                    if (control.KeyName.Equals("ScanResult"))
+                                    content += "<div class='col-12 tr-box'>";
+                                    for (int j = 0; j < control.ListItem.Count; j++)
                                     {
-                                        if (!string.IsNullOrEmpty(value) || hasScanValue.Equals("2"))
-                                        {
-                                            disabledAttr = string.Empty;
-                                        }
-                                    }
+                                        ApplyTypeContentListItem listItem = control.ListItem[j];
 
-                                    content += "<div class='form-check form-check-inline' style='text-align: left;'>";
-                                    content += string.Format("<input class='form-check-input' type='{0}' name='{1}' value='{2}' {3} {4} {5}>{6}</input>",
-                                        inputType,
-                                        control.KeyName, listItem.OptionValue, j == 0 ? tabTimeStyleCss : string.Empty,
-                                        disabledAttr, listItem.OptionValue.Equals(value) ? "checked" : string.Empty,
-                                        PageLangs.Get(listItem.TitleKey, listItem.OptionName));
+                                        if (control.KeyName.Equals("ScanResult"))
+                                        {
+                                            if (!string.IsNullOrEmpty(value) || hasScanValue.Equals("2"))
+                                            {
+                                                disabledAttr = string.Empty;
+                                            }
+                                        }
+
+                                        content += "<div class='form-check form-check-inline' style='text-align: left;'>";
+                                        content += string.Format("<input class='form-check-input' type='{0}' name='{1}' value='{2}' {3} {4} {5}>{6}</input>",
+                                            inputType,
+                                            control.KeyName, listItem.OptionValue, j == 0 ? tabTimeStyleCss : string.Empty,
+                                            disabledAttr, listItem.OptionValue.Equals(value) ? "checked" : string.Empty,
+                                            PageLangs.Get(listItem.TitleKey, listItem.OptionName));
+                                        content += "</div>";
+                                    }
                                     content += "</div>";
                                 }
-                                content += "</div>";
 
                                 if (i + 1 < cell.Control.Count)
                                 {
@@ -643,7 +663,13 @@ public class eForm029 : YZServiceHandler
                         }
                         lasTagName = control.TagName;
                     }
+
+                    if (cell.IsHeader.Equals("N") && cell.Control.Count > 1)
+                    {
+                        content += "</div></div>";
+                    }
                 }
+
                 content += "</div>";
             }
 
@@ -691,6 +717,7 @@ class ApplyTypeValueResult : Result
     public string bproleid { get; set; }
     public string bpchainid { get; set; }
     public string content { get; set; }
+    public string note { get; set; }
     public string notetitlekey { get; set; }
     public List<ApplyTypeValue> applytypevalues { get; set; }
 }
@@ -755,6 +782,7 @@ public class ApplyTypeContentControl
 
     //TextBox Properties
     public int Rows { get; set; }
+    public string IsTopTip { get; set; }
     public string HasTip { get; set; }
     public string Tip { get; set; }
 

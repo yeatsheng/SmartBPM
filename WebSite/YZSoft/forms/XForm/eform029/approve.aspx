@@ -71,16 +71,27 @@
             }
 
             //顯示AMS編輯區塊
-            if (bpStation.Equals("F") && !formData.FRM029.SystemId.Equals("007"))
+            if (bpStation.Equals("F"))
             {
-                amsTitleRow.Visible = true;
-                amsEditRow.Visible = true;
+                if (formData.FRM029.SystemId.Equals("007"))
+                {
+                    divReceiverUpload.Visible = true;
+                    if (!string.IsNullOrEmpty(hfDataPid.Value))
+                    {
+                        divEditReceiverUpload.Visible = true;
+                    }
+                }
+                else
+                {
+                    amsTitleRow.Visible = true;
+                    amsEditRow.Visible = true;
 
-                acDept.DataSource = srv.GetAmsDeptData();
-                acDept.DataBind();
+                    acDept.DataSource = srv.GetAmsDeptData();
+                    acDept.DataBind();
 
-                acEmp.DataSource = srv.GetUsagerData();
-                acEmp.DataBind();
+                    acEmp.DataSource = srv.GetUsagerData();
+                    acEmp.DataBind();
+                }
             }
 
             //顯示AMS已設定的資訊
@@ -394,6 +405,19 @@
                         </div>
                     </div>
 
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload2" runat="server" IsShowUploader ="true" />
+
+                    <div class="row TBborder" id="divReceiverUpload" runat="server" visible="false">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm029_ReceiveEmployeeUpload", "接案人附加檔案")%>
+                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="mt-3" id="divEditReceiverUpload" runat="server" visible="false">
+                                <uc3:uceFormFileUpload ID="uceFormFileUpload1" runat="server" />
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="not007" id="divReason">
                         <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>
                         <div class="row TBborder ContentA BrText AlignL" style="text-align: left;">
@@ -432,7 +456,7 @@
                     <div class="row TBborder" id="amsEditRow" runat="server" visible="false">
                         <div class="col-3 ContentB BrText LineR">
                             <cc1:AutoComplete ID="acDept" runat="server" TextField="Dept_Name" ValueField="DeptNo"
-                                SearchField="DeptNo,Dept_Name" Height="25px" 
+                                SearchField="DeptNo,Dept_Name" Height="25px"
                                 OnClientSelectedValueChanged="acDeptClientSelectedValueChanged" OnClientTextDelValue="acDeptClientTextDelValue">
                                 <Columns>
                                     <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />

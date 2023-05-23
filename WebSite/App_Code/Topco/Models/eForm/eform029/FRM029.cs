@@ -65,6 +65,10 @@ public class FRM029
     /// </summary>
     public string FileUploadVisible { get; set; }
     /// <summary>
+    /// 表單的註解
+    /// </summary>
+    public string Note { get; set; }
+    /// <summary>
     /// 表單的註解多語化代碼
     /// </summary>
     public string NoteTitleKey { get; set; }
