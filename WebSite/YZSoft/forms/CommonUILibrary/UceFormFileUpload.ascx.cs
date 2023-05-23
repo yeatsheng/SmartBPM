@@ -9,8 +9,52 @@ using XFormDesigner.Framework;
 public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserControl
 {
     private const int MaxFileSize = 15;//單筆檔案限制15MB
-    private const string BindTable = "APP_EFORM_COMMON";
+    private string _bindTable = string.Empty;
+    private string _bindColumn = string.Empty;
+    private string _lableName = string.Empty;
     private string _fileTypes = "*.*";
+    /// <summary>
+    /// 上傳控件資料綁定的資料表
+    /// </summary>
+    public string BindTable
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_bindTable)) return "APP_EFORM_COMMON";
+            return _bindTable;
+        }
+        set
+        {
+            _bindTable = value;
+        }
+    }
+    public string BindColumn
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_bindColumn)) return "AttachFiles";
+            return _bindColumn;
+        }
+        set
+        {
+            _bindColumn = value;
+        }
+    }
+    /// <summary>
+    /// 控件敘述文字
+    /// </summary>
+    public string LableName
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_lableName)) return PageLangs.Get("EForm_AttachFile", "附加檔案");
+            return _lableName;
+        }
+        set
+        {
+            _lableName = value;
+        }
+    }
 
     /// <summary>
     /// 是否顯示上傳者資訊
@@ -30,7 +74,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
     public bool ReadOnly { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
-        attAttachFiles.XDataBind = attAttachFiles.GetBPMBindingString(BindTable);
+        attAttachFiles.XDataBind = attAttachFiles.GetBPMBindingString(tableName: BindTable, colName: BindColumn);
         attAttachFiles.MaximumFileSize = new XFileSize(MaxFileSize, XFileSizeUnit.MB);
         attAttachFiles.Enabled = !ReadOnly;
         attAttachFiles.FileTypes = FileTypes;

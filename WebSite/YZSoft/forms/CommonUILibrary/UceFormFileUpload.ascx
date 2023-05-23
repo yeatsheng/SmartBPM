@@ -3,7 +3,7 @@
 
 <div class="row TBborder" id="divFormFileUpload">
     <div class="col-2 Title bg-gray">
-        <%= PageLangs.Get("EForm_AttachFile","附加檔案") %>
+        <%= LableName %>
     </div>
     <div class="col-10 ContentB BrText">
         <aspxform:XAttachments ID="attAttachFiles" runat="server" Width="100%"></aspxform:XAttachments>
