@@ -73,7 +73,7 @@ function validation(data) {
 
     return msg == '';
 }
-
+//系統類別切換事件
 function SystemValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
@@ -99,6 +99,7 @@ function SystemValueChange(val, e, target) {
     else {
         $('#divStep3').addClass('d-none');
     }
+    //電子表單、WEBEEP、EF
     if (val === '2' || val === '1' || val === '4') {
         $('.EForm').removeClass('d-none');
         if (val === '1')
@@ -110,12 +111,14 @@ function SystemValueChange(val, e, target) {
         $('.EForm').addClass('d-none');
         $('#weberpexp').addClass('d-none');
     }
+    //日週報
     if (val === '3') {
         $('.Report').removeClass('d-none');
     }
     else {
         $('.Report').addClass('d-none');
     }
+    //ERP、TT、POS系統
     if (val === '0' || val === '6') {
         $('.ERPTT').removeClass('d-none');
         $('#divD1').removeClass('d-none');
@@ -151,6 +154,7 @@ function ControlTypeValueChange(val, e, target) {
     }
     return true;
 }
+//異動欄位切換帶出原始資料控件
 function SourceControlTypeValueChange(val, type, e, target) {
     var result = '';
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
@@ -218,6 +222,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
     }
     return true;
 }
+//異動欄位切換帶出異動資料控件
 function ChangeControlTypeValueChange(val, type, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var change = $(target).parent().parent().find('select option:selected').attr('change');
@@ -252,6 +257,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     }
     return true;
 }
+//日週報切換radiobutton選項事件
 function ReportClassValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
@@ -269,7 +275,7 @@ function ReportClassValueChange(val, e, target) {
     }
     return true;
 }
-
+//取得原資料(查詢鈕事件觸發)
 function GetFormData(doctype) {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     var type = $('#ddlSystemId select').val();
@@ -333,7 +339,7 @@ function GetFormData(doctype) {
         }
     });
 }
-
+//取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
 function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
     var count = 0;
     var table = obj;
@@ -421,7 +427,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
         }
     });
 }
-
+//選擇鈕事件增加外層明細
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
@@ -459,10 +465,7 @@ function addD1Row() {
     var table = $('#tableD1').find('tr #tableD2:eq(' + length + ')');
     GetControl(table);
 }
-function addD2Row() {
-    var grid = agent.findGridFromTableName('', 'FRM036_D2');//取得BPM明細物件
-    grid.appendBlock(0);//增加一行明細
-}
+//外層明細移除鈕事件
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
@@ -474,6 +477,7 @@ function delD1Row(obj) {
     }
     grid.deleteBlocks(index - 1, 1);
 }
+//電子表單、WEBERP-表單類別資料
 function GetDocType(val, CoCode, str, el) {
     var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : CoCode;
     var empno = YZSoft.LoginUser.Account;
@@ -523,12 +527,13 @@ function formatInputDate(date) {
 
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
-
+//明細內輸入框事件
 function TextValueChange(val, e, target) {
     $(target).find('input').val(val);
 
     return true;
 }
+//明細內自動完成事件
 function atcCostCentreOnChange(e, row, text) {
     if (e.target.id.indexOf('Source') != -1) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidSourceData1 input').val(text);
@@ -541,6 +546,7 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
 }
+//建越工程日誌取得資料
 function GetWorkItemData(val, target,labelsource) {
     var resultjobtype = new Set();
     var resultmemojob = new Set();
@@ -593,6 +599,7 @@ function GetWorkItemData(val, target,labelsource) {
         }
     }   
 }
+//取得工作資料
 function GetWorkData(cocode, empno, date, projno) {
     TOPCO.showLoading();
     var params = { CoCode: cocode, EmpNo: empno, DocDate: date, ProjNo: projno };
@@ -610,6 +617,7 @@ function GetWorkData(cocode, empno, date, projno) {
         }
     });
 }
+//取得專案名稱
 function GetProjects(target,querydate) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
@@ -631,10 +639,10 @@ function GetProjects(target,querydate) {
         }
     });
 }
+//取得異動資料工作項目
 function GetWorkItems(target) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
-    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -653,6 +661,7 @@ function GetWorkItems(target) {
         }
     });
 }
+//原始資料工作類別連動
 function SourceValueChange(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '0' && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
@@ -674,6 +683,7 @@ function SourceValueChange(val, e, target) {
     }        
     return true;
 }
+//原始資料工時連動
 function SourceValueChange1(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '0' && changecolumntype == '5') {
@@ -693,6 +703,7 @@ function SourceValueChange1(val, e, target) {
     }
     return true;
 }
+//異動資料工作類別連動(異動資料工作項目控制)
 function ChangeValueChange(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '' && val != '0' && changecolumntype == '3') {
@@ -704,6 +715,7 @@ function ChangeValueChange(val, e, target) {
     }
     return true;
 }
+//異動資料工作類別連動(原始資料工作項目控制)
 function ChangeValueChange1(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '' && val != '0' && changecolumntype == '4') {
@@ -715,6 +727,7 @@ function ChangeValueChange1(val, e, target) {
     }
     return true;
 }
+//取得異動資料工作類別
 function GetWorkTypes(val,target) {
     $.ajax({
         type: 'Get',
@@ -733,6 +746,7 @@ function GetWorkTypes(val,target) {
         }
     });
 }
+//取得異動資料工時
 function GetWorkHour(target) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
