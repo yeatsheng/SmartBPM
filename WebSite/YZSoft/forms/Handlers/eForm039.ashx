@@ -31,30 +31,23 @@ public class eForm039 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form039Data>();
         var result = new FRM039DestinationUser();
-        //var result = "";//測試
         var bpStation = GetBPstation();
+        result.BpStation = bpStation;
         switch (bpStation)
         {
             case "H":
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "A":
-                //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
-                //result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
-                //result.MailReceiver = _frmSrv.GetMailReceiver();
-                break;
-            case "F":
-                //result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "Finish":
                 break;
             default:
-                //result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                //result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
-                //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
-                //result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
-                //result.MailReceiver = _frmSrv.GetMailReceiver();
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+
                 break;
         }
 

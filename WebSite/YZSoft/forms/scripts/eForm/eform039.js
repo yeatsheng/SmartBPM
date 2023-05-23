@@ -10,6 +10,12 @@
 
     //setD1ToValue(data);//比對明細資料是否重複
 
+    if (frm039['UseAddress'].trim().length == 0) {
+        //TOPCO.setFormValue('FRM039', 'UseAddress', $('#ddlOffArea select').val());
+        TOPCO.setFormValue('FRM039', 'UseAddress', frm039['OffAreaName']);
+    }
+
+
     TOPCO.showLoading();
     $.ajax({
         type: 'Post',
@@ -20,30 +26,20 @@
 
             try {
                 var data = JSON.parse(result);
-
-                if (data.DestinationUserP != null && data.DestinationUserP.indexOf('API') != -1) {
-                    alert(data.DestinationUserP);
-                    doTransactionresult = false;
-                    return;
-                }
-
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
-                    TOPCO.setFormValue('FRM021', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
-                    TOPCO.setFormValue('FRM021', 'ProjName', approvetype);
-                    TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
-                    TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
-                    TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
-                    TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
+                    TOPCO.setFormValue('FRM039', 'DestinationUserH', data.DestinationUserH);
+                    TOPCO.setFormValue('FRM039', 'DestinationUserA', data.DestinationUserA);
                 }
                 //action為送件則略過集董簽核
-                if ($('#hidIsReportToChairman').val() == 'NO') {
-                    var groupChairman = $('#hidGroupChairman').val();
-                    var destinationuserA = $("#hidDestinationUserA").val();
-                    if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
-                        destinationuserA = destinationuserA.replace(';' + groupChairman, '');
-                    TOPCO.setFormValue('FRM021', 'DestinationUserA', destinationuserA);
-                }
+                //if ($('#hidIsReportToChairman').val() == 'NO') {
+                //    var groupChairman = $('#hidGroupChairman').val();
+                //    var destinationuserA = $("#hidDestinationUserA").val();
+                //    if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
+                //        destinationuserA = destinationuserA.replace(';' + groupChairman, '');
+                //    TOPCO.setFormValue('FRM021', 'DestinationUserA', destinationuserA);
+                //}
+                //doTransactionresult = false;//測試模式yic
 
             } catch (e) {
                 doTransactionresult = false;
@@ -92,10 +88,20 @@ function validation(data) {
 function validationD1(data) {
     var msg = '';
     var frm039_D1 = data['FormData']['FRM039_D1'];
+    if (frm039_D1.length == 0) {
+        msg += validateMsg['ApplyItemNullValue'] + '\n';
+    }
     for (var i = 0; i < frm039_D1.length; i++) {
         if (frm039_D1[i].ItemType == '-1') {
-            msg += validateMsg['ddlOffAreaValue'] + '\n';
+            msg += validateMsg['ddlItemTypeValue'] + '\n';
         }
+
+        if (frm039_D1[i].ddlItemType == '5') {
+            TOPCO.setFormValue('FRM039', 'HasEmailApply', "Y");
+        } else {
+            TOPCO.setFormValue('FRM039', 'HasEmailApply', "N");
+        }
+
     }
     return msg;
 }
@@ -120,7 +126,18 @@ function OffAreaValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+//格式化日期字串為yyyy/MM/dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
 
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+function GetFormatDate(val, stre, el) {
+    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+    return false;
+}
 //取得目前使用中的電腦相關設備清單
 function getPCList(empno, coCode) {
     $.ajax({
