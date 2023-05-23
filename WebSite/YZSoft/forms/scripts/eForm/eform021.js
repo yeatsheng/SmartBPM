@@ -1,13 +1,4 @@
 ﻿function applyDoTransaction(data, action) {
-    var approvetype = null;
-    var frm021 = data['FormData']['FRM021'];
-    if (frm021 != null) {
-        frm021['ProjNo'] = $('#uctApproveType_ddlProjNo select').val();
-        frm021['ProjName'] = $('#uctApproveType_ddlProjNo select :selected').text();
-        if (frm021['ApproveType'] == 'PRJ')
-            approvetype = $('#uctApproveType_ddlProjNo select :selected').text();
-    }
-
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -35,12 +26,11 @@
 
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
-                    TOPCO.setFormValue('FRM021', 'ProjNo', $('#uctApproveType_ddlProjNo select').val());
-                    TOPCO.setFormValue('FRM021', 'ProjName', approvetype);
                     TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
                     TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
                     TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
+                    TOPCO.setFormValue('FRM021', 'CFO', data.CFO);
                 }
                 //action為送件則略過集董簽核
                 if ($('#hidIsReportToChairman').val() == 'NO') {
@@ -278,18 +268,24 @@ function setD1ToValue(data) {
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM021_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加一行明細
-    //無專案簽核時的設定
+    //初始化設定
     $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
     /*$('#tableD1 tr:eq(1) div button').addClass('d-none');*/
     $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
-    //有專案簽核時的設定
-    if ($('#hidIsShowApproveType').val() == '') {
+    //明細數量大於1個時
+    if (grid.Blocks.length > 1) {
         $('#thDelete').removeClass('d-none');
         $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
         /*$('#tableD1 tr:eq(2) div button').addClass('d-none');*/
         $('#thGno').removeClass('d-none');
         $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
-    }        
+    }    
+    else {
+        $('#thDelete').addClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
+        $('#thGno').addClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
+    }
 }
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().parent().find('td span').first().html());
@@ -305,11 +301,14 @@ function delD1Row(obj) {
 
 //預設明細第一筆資料刪除欄位不顯示
 function showdelBtn() {
-    //無專案簽核時的設定
+    var grid = agent.findGridFromTableName('', 'FRM021_D1');//取得BPM明細物件
+
+    //初始化設定
     $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
     $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
-    //有專案簽核時的設定
-    if ($('#hidIsShowApproveType').val() == '') {
+
+    //明細數量只有一個時
+    if (grid.Blocks.length < 2) {
         $('#thDelete').addClass('d-none'); 
         $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none'); 
         $('#thGno').addClass('d-none');
@@ -367,6 +366,24 @@ function IsPersonalValueChange(val, e, target) {
 function FormatTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
+}
+function NeedSealValueChange(val, e, target) {
+    if (val == "1") {
+        $(target).find('input').val("Y");
+    }
+    else {
+        $(target).find('input').val("N");
+    }
+    return true;
+}
+function NeedSealLoad(val, e, target) {
+    if (val == "Y") {
+        $("input[name = 'chkNeedSeal']").prop("checked", true);
+    }
+    else {
+        $("input[name = 'chkNeedSeal']").prop("checked", false);
+    }
+    return false;
 }
 
 //格式化日期字串為yyyy-MM-dd

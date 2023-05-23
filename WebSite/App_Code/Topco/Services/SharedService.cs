@@ -138,7 +138,7 @@ public class SharedService
         var result = false;
         var sql = @"
             WITH t AS (
-	            SELECT CoCode,eFormID,CheckCopy,CheckPrint,CheckReadFiles 
+	            SELECT CoCode,eFormID,CheckCopy,CheckPrint,CheckReadFiles,CheckReadForm
 	            FROM TOPCO_EFORM.dbo.APP_EFORMSNID 
 	            WHERE CoCode=@CoCode and eFormID=@FormID
             )
@@ -147,6 +147,8 @@ public class SharedService
             SELECT 1 FROM t WHERE ISNULL(t.CheckPrint,'') = 'Y'
             UNION
             SELECT 1 FROM t WHERE ISNULL(t.CheckReadFiles,'') = 'Y'
+            UNION
+            SELECT 1 FROM t WHERE ISNULL(t.CheckReadForm,'') = 'Y'
         ";
         var sqlParams = new
         {
@@ -191,11 +193,11 @@ public class SharedService
         f as (
 	        SELECT * FROM t WHERE CoCode = @Cocode AND Empno = @Empno AND ISNULL(eFormCoCode, '') = @eFormCoCode AND  ISNULL(eFormInstID, '') = @eFormInstID 
         )
-        SELECT AllowCopy,AllowPrint,AllowReadFiles FROM d
+        SELECT AllowCopy,AllowPrint,AllowReadFiles,AllowReadForm FROM d
         UNION
-        SELECT AllowCopy,AllowPrint,AllowReadFiles FROM e
+        SELECT AllowCopy,AllowPrint,AllowReadFiles,AllowReadForm FROM e
         UNION
-        SELECT AllowCopy,AllowPrint,AllowReadFiles FROM f
+        SELECT AllowCopy,AllowPrint,AllowReadFiles,AllowReadForm FROM f
         ";
         var sqlParams = new
         {
@@ -217,7 +219,8 @@ public class SharedService
             {
                 AllowPrint = permissions.Any(x => !string.IsNullOrEmpty(x.AllowPrint) && x.AllowPrint == "Y") ? "Y" : "N",
                 AllowCopy = permissions.Any(x => !string.IsNullOrEmpty(x.AllowCopy) && x.AllowCopy == "Y") ? "Y" : "N",
-                AllowReadFiles = permissions.Any(x => !string.IsNullOrEmpty(x.AllowReadFiles) && x.AllowReadFiles == "Y") ? "Y" : "N"
+                AllowReadFiles = permissions.Any(x => !string.IsNullOrEmpty(x.AllowReadFiles) && x.AllowReadFiles == "Y") ? "Y" : "N",
+                AllowReadForm = permissions.Any(x => !string.IsNullOrEmpty(x.AllowReadForm) && x.AllowReadForm == "Y") ? "Y" : "N"
             };
         }
         catch (Exception ex)
@@ -293,14 +296,15 @@ public class SharedService
             with a as (
 	            select s.StepID,s.NodeName,s.RisedConsignID,s.BelongConsignID,u.DisplayName,s.FinishAt
 	            ,ROW_NUMBER() OVER(PARTITION BY u.DisplayName,s.RisedConsignID,s.NodeName ORDER BY s.StepID) AS RowNumber
+	            ,ISNULL(s.ConsignOwnerAccount,s.OwnerAccount) as 'OwnerAccount',case when s.ConsignOwnerAccount is null then s.AgentAccount else '' end as 'AgentAccount',HandlerAccount
 	            from BPMDB.dbo.BPMInstProcSteps s
 	            inner join BPMDB.dbo.BPMSysUsers u on u.Account = ISNULL(s.HandlerAccount,s.ExtRecipient)
 	            where s.taskid = @taskid and HumanStep = 1
             ), t as (
-	            select a.StepID,a.NodeName,a.DisplayName,a.FinishAt,case when RowNumber = 1 then a.RisedConsignID else null end as 'RisedConsignID',a.BelongConsignID
+	            select a.StepID,a.NodeName,a.DisplayName,a.FinishAt,case when RowNumber = 1 then a.RisedConsignID else null end as 'RisedConsignID',a.BelongConsignID,a.OwnerAccount,a.AgentAccount,a.HandlerAccount
 	            from a
             )
-            select t.NodeName,t.DisplayName,t1.DisplayName as 'ConSignBy',CONVERT(varchar(16),t.FinishAt,120) as 'FinishAt',case when t.RisedConsignID is null then 0 else 1 end as 'IsRisedConsign'
+            select t.NodeName,t.DisplayName,t1.DisplayName as 'ConSignBy',CONVERT(varchar(16),t.FinishAt,120) as 'FinishAt',case when t.RisedConsignID is null then 0 else 1 end as 'IsRisedConsign',t.StepID,t.OwnerAccount,t.AgentAccount,t.HandlerAccount
             from t
             left join t as t1 on t.BelongConsignID = t1.RisedConsignID
             order by t.StepID

@@ -104,6 +104,10 @@ public class BaseForm : System.Web.UI.Page
         }
         set { _loginUserVM = value; }
     }
+    /// <summary>
+    /// 是否為合約類表單
+    /// </summary>
+    public bool IsContractForm { get; set; }
     public Dictionary<string, string> PageLangs
     {
         get
@@ -185,6 +189,8 @@ public class BaseForm : System.Web.UI.Page
                 ", CostInfo));
         }
 
+        ClientScript.RegisterStartupScript(this.GetType(), "IsContractForm", string.Format(@"<script>TOPCO.IsContractForm=('{0}'.toLowerCase() === 'true');</script>", IsContractForm));
+
         try
         {
             foreach (var item in Header.Controls)
@@ -262,7 +268,7 @@ public class BaseForm : System.Web.UI.Page
             }
 
             var request = new YZRequest(Context);
-            var reqCoCode = request.GetString("cocode", string.Empty);
+            var reqCoCode = request.GetString("cocode", string.Empty);            
 
             if (string.IsNullOrEmpty(reqCoCode) || reqCoCode == _tamSrv.LoginUser.CoCode)
             {
@@ -271,6 +277,9 @@ public class BaseForm : System.Web.UI.Page
             }
 
             _loginUserVM = _tamSrv.GetUserProfile(ee, reqCoCode, _tamSrv.LoginUser.UserID);
+
+            if (_loginUserVM.CoCode != reqCoCode) _loginUserVM.CoCode = reqCoCode;
+
             return;
         }
     }

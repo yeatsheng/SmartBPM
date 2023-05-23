@@ -30,10 +30,7 @@
         dtpValidityDateS.XDataBind = dtpValidityDateS.GetBPMBindingString(BindTable);
         dtpValidityDateE.XDataBind = dtpValidityDateE.GetBPMBindingString(BindTable);
         txtComment.XDataBind = txtComment.GetBPMBindingString(BindTable);
-
-        dtpValidityDateS.Text = today.ToString("yyyy-MM-dd");
-        dtpValidityDateE.Text = today.AddDays(30).ToString("yyyy-MM-dd");
-
+        
         chkTargetDB.DataSource = srv.GetTargetDB();
         chkTargetDB.DataBind();
 
