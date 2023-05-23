@@ -138,12 +138,13 @@ public class eForm036 : YZServiceHandler
     public object GetWorkData(HttpContext context)
     {
         var yz = new YZRequest(context);
-        var Cocode = yz.GetString("CoCode");
-        var Empno = yz.GetString("EmpNo");
-        var Docdate = yz.GetString("DocDate");
-        var Projno = yz.GetString("ProjNo");
-
-        var dt = _frmSrv.GetWorkData(Cocode,Empno,Docdate,Projno, LoginUser);
+        var json = yz.GetPostData();
+        var data = JsonConvert.DeserializeObject<PostData>(json);
+        var cocode = data.CoCode;
+        var empno = data.EmpNo;
+        var docdate = data.DocDate;
+        var projno = data.ProjNo;
+        var dt = _frmSrv.GetWorkData(cocode, empno, docdate, projno, LoginUser);
         return dt;
     }
     public object GetProjects(HttpContext context)
@@ -164,14 +165,13 @@ public class eForm036 : YZServiceHandler
     }
 }
 
-//class WorkData
-//{
-//    public bool success { get; set; }
-//    public string docdate { get; set; }
-//    public string serino { get; set; }
-//    public string seq { get; set; }
-//    public string jobtype { get; set; }
-//    public string worktype { get; set; }
-//    public string workhour { get; set; }
-//    public string memojob { get; set; }
-//}
+public class PostData
+{
+    public string CoCode { get; set; }
+
+    public string EmpNo { get; set; }
+
+    public string DocDate { get; set; }
+
+    public string ProjNo { get; set; }
+}

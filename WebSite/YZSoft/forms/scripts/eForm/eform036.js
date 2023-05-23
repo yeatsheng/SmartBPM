@@ -425,7 +425,18 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
+
+    //取得建越工程日誌選項資料，在這邊做只會取一次資料
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    if ($('#ddlSystemId select').val() === '3' && systemsubid === '3') {
+        var projcocode = YZSoft.LoginUser.CoCode;
+        var projempno = YZSoft.LoginUser.Account;
+        var $div = $('#ddlFormInstID').find('select option:selected').text();
+        var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+        var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+        GetWorkData(projcocode, projempno, projdate, projno);
+    }
+
     for (var i = 0; i < length; i++) {
         if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
@@ -447,16 +458,6 @@ function addD1Row() {
 
     var table = $('#tableD1').find('tr #tableD2:eq(' + length + ')');
     GetControl(table);
-
-
-    if ($('#ddlSystemId select').val() === '3' && systemsubid === '3') {
-        var projcocode = YZSoft.LoginUser.CoCode;
-        var projempno = YZSoft.LoginUser.Account;
-        var $div = $('#ddlFormInstID').find('select option:selected').text();
-        var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-        var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
-        GetWorkData(projcocode, projempno, projdate, projno);
-    }
 }
 function addD2Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D2');//取得BPM明細物件
@@ -594,10 +595,11 @@ function GetWorkItemData(val, target,labelsource) {
 }
 function GetWorkData(cocode, empno, date, projno) {
     TOPCO.showLoading();
+    var params = { CoCode: cocode, EmpNo: empno, DocDate: date, ProjNo: projno };
     $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetWorkData&CoCode=' + cocode + '&EmpNo=' + empno + '&DocDate=' + date + '&ProjNo=' + projno,
-        async: false,
+        type: 'POST',
+        url: '../../Handlers/eForm036.ashx?method=GetWorkData',
+        data: JSON.stringify(params),
         success: function (result) {
             $('#divdata').text(result);
             TOPCO.showLoading(false);
