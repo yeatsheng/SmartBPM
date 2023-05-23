@@ -1,28 +1,6 @@
-﻿////$('#ucUsereFormHistory_atcAttachForm_txt_Text').on('change', function () {
-
-////    var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-
-////    alert(atcAttachForm);
-////});
-alert('test');
-document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').addEventListener('change', function () {
-    debugger
-    var newValue = this.value;
-    if (newValue !== 'A.054.23.0133') {
-        alert('欄位的值已經變成 ' + newValue + ' 了！');
-    }
-});
-debugger
+﻿
 function DoTransaction(data) {
-    alert('test');
-    document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').addEventListener('change', function () {
-        debugger
-        var newValue = this.value;
-        if (newValue !== 'A.054.23.0133') {
-            alert('欄位的值已經變成 ' + newValue + ' 了！');
-        }
-    });
-    debugger
+   
     TOPCO.tempData = data;
     
     if (!validation(data)) return false;

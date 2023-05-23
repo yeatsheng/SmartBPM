@@ -44,6 +44,9 @@
         ddlDocumentTypeId.XDataBind = ddlDocumentTypeId.GetBPMBindingString(masterTable);
         hidDocumentType.XDataBind = hidDocumentType.GetBPMBindingString(masterTable);
         txtDocumentType_OtherDesc.XDataBind = txtDocumentType_OtherDesc.GetBPMBindingString(masterTable);
+        hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
+
+
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -51,14 +54,15 @@
         hidDocumentType.Express = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
         hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
 
+        linkContractCode.Text = "測試";
         Bind(srv);
     }
-     /// <summary>
+    /// <summary>
     /// 資料繫結
     /// </summary>
     private void Bind(FRM010Service srv)
     {
-             
+
         ddlSealTypeId.DataSource = srv.GetSealType(LoginUser.CoCode);
         ddlSealTypeId.DataBind();
         ddlSealTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
@@ -81,7 +85,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305155"></script>
+    <script src="../../scripts/eForm/eform010.js?202305160"></script>
 </head>
 <body>
     <form runat="server">
@@ -191,6 +195,18 @@
                         </div>                                     
                     </div>
 
+                    <div class="row TBborder" id="divContractCode">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_ContractCode", "合約案號")%>
+                        </div>
+                         <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-10 tr-box AlignL">                                                                                                                      
+                               <aspxform:XHyperLink ID="linkContractCode" runat="server" Target="_blank"></aspxform:XHyperLink>
+                                <aspxform:XTextBox ID="hidContractCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                             </div>                     
+                        </div>                                     
+                    </div>
+
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -226,15 +242,33 @@
             //表單載入後事件
           
 
-            document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').addEventListener('change', function () {
-                debugger
-                var newValue = this.value;
-               // var oldValue = this.oldValue;
-                alert(newValue);
-               // alert(oldValue);
-            });
+            //document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').addEventListener('change', function () {
+            //    debugger
+            //    var newValue = this.value;
+            //   // var oldValue = this.oldValue;
+            //    alert(newValue);
+            //   // alert(oldValue);
+            //});
+//            $('#span_ucUsereFormHistory_atcAttachForm_txt_Text').on('change', function () {
 
-            alert('test');
+//                var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+//                var atcAttachFormtext = $('#ucUsereFormHistory_atcAttachForm_txt_Text').val();
+//                var atcAttachFormtext = $('#span_ucUsereFormHistory_atcAttachForm_txt_Text').val();
+                
+
+//                alert(atcAttachForm);
+//                alert(atcAttachFormtext);
+//                alert(atcAttachFormtext);
+//});
+            
+            //alert('test');
+
+            //$('#ucUsereFormHistory_atcAttachForm_txt_Text').on('change', function () {
+
+            //    var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+
+            //    alert(atcAttachForm);
+            //});
             return DoTransaction(data);
         });
 
@@ -248,7 +282,33 @@
                 CosignUserIndexOfValue: '<%= PageLangs.Get("eform005_validate_CosignUserIndexOf","會簽人員請勿填寫階層主管,以免重複簽核!") %>',
                 ApplyType_3: '<%= PageLangs.Get("eform005_validate_applytype_3","類別為\"組織異動\"，請上傳相關附加檔案，謝謝!") %>',
                  ApplyType_4: '<%= PageLangs.Get("eform005_validate_applytype_4","類別為\"職務授權及代理人辦法\"，請上傳相關附加檔案，謝謝!") %>',--%>
-             };
+            };
+
+         
+
+            document.addEventListener('DOMContentLoaded', function () {
+                var target = document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Value');
+
+                if (target) {
+                    
+                    var observer = new MutationObserver(function (mutations) {
+                        mutations.forEach(function (mutation) {
+                          
+                            var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+                            //alert(atcAttachForm);
+                            //$('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+                            //linkContractCode
+                            document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = atcAttachForm;
+                        });
+                    });
+                   
+                    observer.observe(target, { attributes: true, childList: true, characterData: true });
+                } else {
+                    console.error('Cannot find the target element.');
+                }
+            });
+
+           
         </script>
     </form>
 </body>
