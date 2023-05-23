@@ -409,7 +409,7 @@
                         </div>
                     </div>
 
-                     <uc3:uceFormFileUpload ID="uceFormFileUpload2" runat="server" IsShowUploader="true" />
+                     <uc3:uceFormFileUpload ID="uceFormFileUpload2" runat="server" IsShowUploader="true"/>
 
                     <div class="not007" id="divReason">
                         <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>
@@ -488,7 +488,7 @@
                     <br>
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"/>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                     <uc3:uceFormComment ID="uceFormComment" runat="server" />

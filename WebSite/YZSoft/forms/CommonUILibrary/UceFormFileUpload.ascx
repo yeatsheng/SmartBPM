@@ -11,10 +11,11 @@
     </div>
 </div>
 <script>
+    if (TOPCO.ShowUploaderInfo === undefined) TOPCO.ShowUploaderInfo = {};
 
-    TOPCO.ShowUploaderInfo = function (files) {
+    TOPCO.ShowUploaderInfo["<%= this.ID %>"] = function (files, target) {
         var isShowUploader = "<%= IsShowUploader %>".toLowerCase() == true.toString();
-
+        XAttachments = target;
         if (isShowUploader === false || files === undefined || files.length === 0) return;
 
         var tid = TOPCO.getUrlParams().tid;
@@ -30,14 +31,15 @@
             success: function (result) {
                 try {
                     var data = TOPCO.jsonStringToObj(result);
+                    var $targetCrl = $(XAttachments);
+
                     if (data.success !== undefined && !data.success) {
                         alert(data.errorMessage);
                         return;
                     }
-                   
                     for (var i = 0; i < data.length; i++) {
                         var info = data[i];
-                        $('div[fileid="' + info.FileID + '"] a span.size').before(' <span class="uploader"><i class="fa fa-user"></i> ' + info.OwnerName + '</span>');
+                        $targetCrl.find('div[fileid="' + info.FileID + '"] a span.size').before(' <span class="uploader"><i class="fa fa-user"></i> ' + info.OwnerName + '</span>');
                     }
                 } catch (e) {
                     return;
