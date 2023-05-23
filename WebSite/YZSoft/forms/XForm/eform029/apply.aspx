@@ -390,7 +390,9 @@
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
                 virustotalAlert1: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert1", "請選取Virustotal初步判定結果。") %>',
                 virustotalAlert2: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert2", "請附件提供Virustotal初步判定結果圖檔。") %>',
-                scanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>'
+                scanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>',
+                overCopyEndDate: '<%=PageLangs.Get("EForm029_Msg_OverCopyEndDate", "起始日期不可大於結束日期！") %>',
+                overCopyRange: '<%=PageLangs.Get("EForm029_Msg_OverCopyRange", "資料複製作業期間最多開放一年！") %>'
             };
         });
     </script>
