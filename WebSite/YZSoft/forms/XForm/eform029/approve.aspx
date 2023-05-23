@@ -19,6 +19,10 @@
         var processSrv = new ProcessService();
         var formName = PageLangs.Get("EFormName_029", "應用系統使用申請表");
 
+        uceFormFileUpload2.BindTable = "FRM029";
+        uceFormFileUpload2.BindColumn = "ReceiverAttachFiles";
+        uceFormFileUpload2.LableName = PageLangs.Get("EForm029_ReceiveEmployeeUpload", "接案人附加檔案");
+
         Title = formName;
         uceFormHeader.FormName = formName;
 
@@ -75,11 +79,11 @@
             {
                 if (formData.FRM029.SystemId.Equals("007"))
                 {
-                    divReceiverUpload.Visible = true;
-                    if (!string.IsNullOrEmpty(hfDataPid.Value))
-                    {
-                        divEditReceiverUpload.Visible = true;
-                    }
+                    //divReceiverUpload.Visible = true;
+                    //if (!string.IsNullOrEmpty(hfDataPid.Value))
+                    //{
+                    //    divEditReceiverUpload.Visible = true;
+                    //}
                 }
                 else
                 {
@@ -405,18 +409,7 @@
                         </div>
                     </div>
 
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload2" runat="server" IsShowUploader ="true" />
-
-                    <div class="row TBborder" id="divReceiverUpload" runat="server" visible="false">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm029_ReceiveEmployeeUpload", "接案人附加檔案")%>
-                        </div>
-                        <div class="col-10 ContentB BrText AlignL">
-                            <div class="mt-3" id="divEditReceiverUpload" runat="server" visible="false">
-                                <uc3:uceFormFileUpload ID="uceFormFileUpload1" runat="server" />
-                            </div>
-                        </div>
-                    </div>
+                     <uc3:uceFormFileUpload ID="uceFormFileUpload2" runat="server" IsShowUploader="true"/>
 
                     <div class="not007" id="divReason">
                         <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>
@@ -495,7 +488,7 @@
                     <br>
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"/>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                     <uc3:uceFormComment ID="uceFormComment" runat="server" />
