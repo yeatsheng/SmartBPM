@@ -57,9 +57,49 @@ public class FRM036Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form036Data formData)
     {
-        var bpChainId = "supers-3";
-        //var bpChainId = GetBPChainID(formData.APP_EFORM_COMMON.Cocode, formData.FRM036.SystemId);
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var bpChainId = GetBPChainID(formData.APP_EFORM_COMMON.Cocode, formData.FRM036.SystemId);       
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
+        var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var nextUsers = "";
+        List<string> stationASigners = new List<string>();
+
+        if (new List<string> { "3", "5", "6" }.Any(x => formData.FRM036.SystemId == x))
+        {
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            stationASigners = nextUsers.Split(';').ToList(); //階層主管簽核人員資料
+            var laststationASigners = stationASigners.Last(); //階層主管最後一個簽核人員
+            var applyempnoleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo); //部級主管
+            
+            //若系統類別 = 3 (日週報系統) 且 最後一位簽核人與申請人部級主管相同 且 申請人部級主管非母公司董事長
+            if (formData.FRM036.SystemId.Equals("3") && applyempnoleader.Equals(laststationASigners) && !applyempnoleader.Equals(chairman))
+            {
+                var laststationASignersleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", GetDeptNo(formData.APP_EFORM_COMMON.Cocode, laststationASigners), laststationASigners);
+                stationASigners.Add(laststationASignersleader);
+            }
+        }
+        else
+        {
+            bpChainId = "supers-3";
+            List<string> orisigeusers= formData.FRM036.OriSigeUsers.Split(';').ToList();
+            if (new List<string> { ceo, chairman, groupChairman }.Any(x => formData.FRM036.OriSigeUsers == x) || formData.FRM036.SystemId.Equals("1"))
+            {
+                bpChainId = "supers-1";
+            }
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            stationASigners = nextUsers.Split(';').ToList(); //階層主管簽核人員資料
+
+            if (orisigeusers.Contains(ceo) && !stationASigners.Contains(ceo))
+                stationASigners.Add(ceo);
+            if (orisigeusers.Contains(chairman) && !stationASigners.Contains(chairman))
+                stationASigners.Add(chairman);
+            if (orisigeusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
+                stationASigners.Add(masterChairman);
+            if (orisigeusers.Contains(groupChairman) && !stationASigners.Contains(groupChairman))
+                stationASigners.Add(groupChairman);
+        }
+        nextUsers = string.Join(";", stationASigners.ToArray());
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -113,7 +153,16 @@ public class FRM036Service
             return result != null ? result.ToString() : string.Empty;
         }
     }
-
+    public string GetDeptNo(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select deptno from dcd003$master where cocode=:cocode and empno=:empno");
+            var sqlParams = new { cocode = cocode, empno = empno };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
     #region UI Data
     /// <summary>
     /// 取得系統類別資料
