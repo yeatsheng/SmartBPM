@@ -85,39 +85,48 @@
 
         txtSource.XDataBind = txtSource.GetBPMBindingString(d2Table);
         txtChange.XDataBind = txtChange.GetBPMBindingString(d2Table);
-
-        hidSourceData1.Express = string.Format("javascript('TextValueChange',{0})", txtSource.XDataBind);
-        hidSourceData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtSource.XDataBind);
-        hidChangeData1.Express = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
-        hidChangeData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
+        ddlSourceData.XDataBind = ddlSourceData.GetBPMBindingString(d2Table);
+        ddlChangeData.XDataBind = ddlChangeData.GetBPMBindingString(d2Table);
 
 
-        hidSourceData1.XDataBind = hidSourceData1.GetBPMBindingString(d2Table);
-        hidChangeData1.XDataBind = hidChangeData1.GetBPMBindingString(d2Table);
+
+
+
+
+
 
 
         txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
         txtSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
-        lblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
+        lblSourceData2.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
         dtpSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
         ddlSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         txtChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
-        lblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
+        lblChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
         dtpChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
         ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
 
-        ddlSourceData.XDataBind = ddlSourceData.GetBPMBindingString(d2Table);
-        ddlChangeData.XDataBind = ddlChangeData.GetBPMBindingString(d2Table);
+
         ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0})", ddlSourceData.XDataBind);
         ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
         ddlNewWorkType.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
         ddlNewWorkType1.HiddenExpress = string.Format("javascript('ChangeValueChange1',{0})", ddlSourceData.XDataBind);
 
+        hidSourceData1.Express = string.Format("javascript('TextValueChange',{0})", txtSource.XDataBind);
+        hidSourceData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtSource.XDataBind);
+        hidChangeData1.Express = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
+        hidChangeData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
+        hidChangeData1.Express = string.Format("javascript('TextValueChange',{0})", ddlChangeData.XDataBind);
+        hidChangeData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", ddlChangeData.XDataBind);
+
+        hidSourceData1.XDataBind = hidSourceData1.GetBPMBindingString(d2Table);
+        hidChangeData1.XDataBind = hidChangeData1.GetBPMBindingString(d2Table);
+        lblSourceData2.XDataBind = lblSourceData2.GetBPMBindingString(d2Table);
     }
     /// <summary>
     /// 初始化多語系
@@ -265,11 +274,11 @@
                         <div id="divWeekNoShow" class="row TBborder Report d-none">
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblDateTitle" runat="server"></aspxform:XLabel>
-                                <aspxform:XLabel ID="lblWeekTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblWeekTitle" runat="server" CssClass="d-none"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpReportDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-50"></aspxform:XDropDownList>
+                                <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-50 d-none"></aspxform:XDropDownList>
                                 <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
                             </div>
                         </div>
@@ -349,7 +358,7 @@
                                                             </td>
                                                             <td class="table-light">
                                                                 <aspxform:XTextBox ID="txtSource" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                                <aspxform:XLabel ID="lblSource" runat="server" Text=""></aspxform:XLabel>
+                                                                <aspxform:XLabel ID="lblSourceData2" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlSourceData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblSource" runat="server" RepeatDirection="Horizontal">
                                                                 </aspxform:XRadioButtonList>
@@ -367,7 +376,7 @@
                                                             </td>
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                                <aspxform:XLabel ID="lblChange" runat="server" Text=""></aspxform:XLabel>
+                                                                <aspxform:XLabel ID="lblChangeData1" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlChangeData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XDropDownList ID="ddlNewWorkType1" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblChange" runat="server" RepeatDirection="Horizontal">

@@ -57,10 +57,11 @@ function validation(data) {
         for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
             var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
             var $source = $tr.find('#hidSourceData1 input');
+            var $label = $tr.find('#lblSourceData2 span');
             var $change = $tr.find('#hidChangeData1 input');
             var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
             var rowd2Num = $tr.find('#gnoD2 span').html();
-            if ($source.val() == '' || $change.val() == '') {
+            if (($source.val() == '' && $label.text() == '') || $change.val() == '') {
                 msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
                 result = false;
                 if (msg != '') alert(msg);
@@ -191,7 +192,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkItemData(val, target, $(target).parent().find('#lblSource'));
+            GetWorkItemData(val, target, $(target).parent().find('#lblSourceData2'));
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -261,7 +262,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
 function ReportClassValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
-    if ($('ddlSyStemId select').val() === '3') {
+    if ($('#ddlSystemId select').val() === '3') {
         if (val === 1 || val === 3) {
             $('#dtpReportDate').removeClass('d-none');
             $('#ddlWeek').addClass('d-none');
@@ -420,7 +421,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
                 }
             }
 
-            $(table).find('div:not(#gnoD2,#lblSource) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
+            $(table).find('div:not(#gnoD2,#lblSourceData2) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
 
             TOPCO.showLoading(false);
         },
@@ -457,10 +458,13 @@ function addD1Row() {
     grid.appendBlock(0);//增加一行明細
     $("div[id=lblChangeInfo]").eq(length).find('span').text($('#ddlFormInstID').find('select option:selected').text());
     var str = $('#ddlFormInstID').find('select option:selected').text().split(' ');
-    $("div[id=hidFormCoCode]").eq(length).find('input').val(str[0].replace('(', '').replace(')', ''));
-    $("div[id=hidFormDocNo]").eq(length).find('input').val(str[1]);
-    $("div[id=hidFormFolio]").eq(length).find('input').val(str[2]);
-    $("div[id=hidFormUrl]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('url'));
+    if ($('#ddlSystemId select').val() === '2' || $('#ddlSystemId select').val() === '1' || $('#ddlSystemId select').val() === '4') {
+        $("div[id=hidFormCoCode]").eq(length).find('input').val(str[0].replace('(', '').replace(')', ''));
+        $("div[id=hidFormDocNo]").eq(length).find('input').val(str[1]);
+        $("div[id=hidFormFolio]").eq(length).find('input').val(str[2]);
+        $("div[id=hidFormUrl]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('url'));
+    }
+
     $('[id=tableD2]').each(function () {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
