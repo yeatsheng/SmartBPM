@@ -56,7 +56,7 @@ public class FRM039Service
         }
         else if (formData.APP_EFORM_COMMON.Cocode == "Z")
         {
-            bpChainId = "supers-4";//副總經理
+            bpChainId = "supers-4";//副總經理   
         }
 
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);

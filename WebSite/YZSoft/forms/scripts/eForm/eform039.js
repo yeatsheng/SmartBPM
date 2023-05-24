@@ -10,10 +10,10 @@
 
     //setD1ToValue(data);//比對明細資料是否重複
 
-    if (frm039['UseAddress'].trim().length == 0) {
-        //TOPCO.setFormValue('FRM039', 'UseAddress', $('#ddlOffArea select').val());
-        TOPCO.setFormValue('FRM039', 'UseAddress', frm039['OffAreaName']);
-    }
+    //if (frm039['UseAddress'].trim().length == 0) {
+    //    //TOPCO.setFormValue('FRM039', 'UseAddress', $('#ddlOffArea select').val());
+    //    TOPCO.setFormValue('FRM039', 'UseAddress', frm039['OffAreaName']);
+    //}
 
 
     TOPCO.showLoading();
@@ -23,9 +23,11 @@
         async: false,
         data: JSON.stringify(data['FormData']),
         success: function (result) {
-
+            console.log(result);
             try {
                 var data = JSON.parse(result);
+                console.log(data.BpStation);
+                alert(data.BpStation);
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
                     TOPCO.setFormValue('FRM039', 'DestinationUserH', data.DestinationUserH);

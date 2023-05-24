@@ -110,7 +110,7 @@
                                     <br>
                                     <%=PageLangs.Get("eform039_AfterAssetNoMemo", "(總務填)")%>
                                 </td>
-                                <td class="tg-0pky table-secondary align-middle"><%=PageLangs.Get("eform039_D1DelItem", "刪除")%>
+                                <td class="tg-0pky table-secondary align-middle">
                                 </td>
                             </tr>
                         </thead>
@@ -133,18 +133,18 @@
                                     <aspxform:XTextBox ID="hidItemName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky">
-                                    <aspxform:XTextBox ID="txtBeforeAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1">txb更換前財產編號</aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtBeforeAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky">
-                                    <aspxform:XLabel ID="lblType" runat="server">lbl機器型號(Email)</aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblSeq" runat="server">lbl序號</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblType" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblSeq" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="tg-0pky">
-                                    <aspxform:XLabel ID="lblRentNo" runat="server">lbl租賃代碼</aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblAmount" runat="server">lbl未稅金額</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblRentNo" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="tg-0pky">
-                                    <aspxform:XLabel ID="lblAfterAssetNo" runat="server">lbl更換後財產編號</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblAfterAssetNo" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="tg-0pky">
                                     <button id="btnDel" type="button" class="btn btn-link" onclick="delD1Row(this);"><%=PageLangs.Get("eform039_D1DelItem", "刪除")%></button>
@@ -160,8 +160,6 @@
                             </tr>
                         </tfoot>
                     </table>
-
-                    <br />
                     <h2 class="SubTitle"><%=PageLangs.Get("eform039_ApplySubTitle", "申請內容")%></h2>
                     <%--申請內容--%>
                     <table id="tableFRM039" class="table table-bordered ">
@@ -169,7 +167,7 @@
                         </thead>--%>
                         <tbody>
                             <tr class="bg-white text-center">
-                                <td class="tg-0pky table-secondary col-2">
+                                <td class="tg-0pky table-secondary col-2 align-middle">
                                     <span class="TableText font-red">*</span>
                                     <%=PageLangs.Get("eform039_OffArea", "辦公區域")%>
                                 </td>
@@ -187,7 +185,7 @@
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
-                                <td class="tg-0pky table-secondary col-2"><%=PageLangs.Get("eform039_UseAddress", "使用地點")%>
+                                <td class="tg-0pky table-secondary col-2 align-middle"><%=PageLangs.Get("eform039_UseAddress", "使用地點")%>
                                 </td>
                                 <td class="tg-0pky col-10 text-left">
                                     <aspxform:XTextBox ID="txtUseAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25 "></aspxform:XTextBox>
@@ -195,14 +193,14 @@
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
-                                <td class="tg-0pky table-secondary col-2"><%=PageLangs.Get("eform039_UseDate", "需求完成日")%>
+                                <td class="tg-0pky table-secondary col-2 align-middle"><%=PageLangs.Get("eform039_UseDate", "需求完成日")%>
                                 </td>
                                 <td class="tg-0pky text-left">
                                     <aspxform:XDateTimePicker ID="dtpUseDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25" />
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
-                                <td class="tg-0pky table-secondary col-2">
+                                <td class="tg-0pky table-secondary col-2 align-middle">
                                     <span class="TableText font-red">*</span>
                                     <%=PageLangs.Get("eform039_Remark", "申請說明")%>
                                 </td>
