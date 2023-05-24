@@ -24,6 +24,7 @@
         uceEditReceiverUpload.BindTable = "FRM029";
         uceEditReceiverUpload.BindColumn = "ReceiverAttachFiles";
         uceEditReceiverUpload.LabelName = PageLangs.Get("EForm029_ReceiveEmployeeUpload", "接案人附加檔案");
+        uceEditReceiverUpload.IsShowUploader = true;
 
         if (Request["tid"] != null)
         {
@@ -542,6 +543,6 @@
             };
         });
     </script>
-    <script src="../../scripts/eForm/eForm029.js"></script>
+    <script src="../../scripts/eForm/eForm029.js?20230524"></script>
 </body>
 </html>

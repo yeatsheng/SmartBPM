@@ -50,6 +50,7 @@ $(document).ready(function () {
             var loadedData = Ext.decode(tempData);
             loadedData.FRM029.HasReceiver = "N";
             loadedData.FRM029.AssignReceivers = "";
+            loadedData.FRM029.ReceiverAttachFiles = data.FormData.FRM029.ReceiverAttachFiles;
 
             if (bpStation == "B" || bpStation == "G") {
                 var assignReceivers = [];
