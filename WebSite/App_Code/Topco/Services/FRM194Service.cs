@@ -95,7 +95,7 @@ ORDER BY SORTNO
 
         string sql = string.Format(@"select cocode,deptno,deptabbv
                                      from dcd002$master
-                                     where cocode='{0}' and status='1' 
+                                     where cocode='{0}' and status='1' and deptno = c_deptno
                                      order by g_deptno ", coCode);
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
