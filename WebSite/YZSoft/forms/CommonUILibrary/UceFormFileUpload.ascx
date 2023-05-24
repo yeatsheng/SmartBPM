@@ -15,7 +15,6 @@
 
     TOPCO.ShowUploaderInfo["<%= this.ID %>"] = function (files, target) {
         var isShowUploader = "<%= IsShowUploader %>".toLowerCase() == true.toString();
-        debugger;
         if (isShowUploader === false || files === undefined || files.length === 0) return;
 
         var tid = TOPCO.getUrlParams().tid;
@@ -35,7 +34,6 @@
             success: function (result) {
                 try {
                     var data = TOPCO.jsonStringToObj(result);
-                    debugger;
                     if (data.success !== undefined && !data.success) {
                         alert(data.errorMessage);
                         return;
