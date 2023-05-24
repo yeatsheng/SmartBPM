@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.UI.Design.WebControls;
 using System.Web.Util;
@@ -12,6 +13,7 @@ using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
+using XFormDesigner.Framework;
 
 /// <summary>
 /// FRM036Service 的摘要描述
@@ -96,7 +98,9 @@ public class FRM036Service
         else
         {
             bpChainId = "supers-3"; //預設簽核層級為總經理(supers-3)
-            List<string> orisigeusers= formData.FRM036.OriSigeUsers.Split(';').ToList(); //原表單簽核人員工號
+            List<string> orisigeusers = new List<string>(); 
+            if (!string.IsNullOrEmpty(formData.FRM036.OriSigeUsers))
+                orisigeusers = formData.FRM036.OriSigeUsers.Split(';').ToList(); //原表單簽核人員工號
             //若原表單簽核人員工號(OriSigeUsers)欄位有執行長、董事長或集團董事長或系統類別 = WEB-ERP，則簽核層級改為執行長(supers-1)
             if (new List<string> { ceo, chairman, groupChairman }.Any(x => formData.FRM036.OriSigeUsers == x) || formData.FRM036.SystemId.Equals("1"))
             {
@@ -182,13 +186,146 @@ public class FRM036Service
             return result != null ? result.ToString() : string.Empty;
         }
     }
-    #region UI Data
-    /// <summary>
-    /// 取得系統類別資料
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <returns></returns>
-    public IEnumerable<FRM036_R1> GetSystem(string cocode)
+    //EFORM原表單簽核人員
+    public List<string> GeteFormHistoryUsers(string cocode, string[] OriCocodes, string[] eFormInstIDs)
+    {
+        List<string> userList = new List<string>();
+        if (eFormInstIDs == null || eFormInstIDs.Length == 0)
+            return userList;
+
+        StringBuilder sql = new StringBuilder();
+        sql.Append("SELECT distinct xuser");
+        sql.Append(" FROM APP_EFORM_HISTORY a");
+        sql.AppendFormat(" WHERE 1=1 and ( ");
+        for (int i = 0; i < eFormInstIDs.Length; i++)
+        {
+            if (i > 0)
+                sql.Append(" or ");
+
+            if (string.IsNullOrEmpty(OriCocodes[i]))
+                sql.AppendFormat(" ( cocode='{0}' ", cocode);
+            else
+                sql.AppendFormat(" ( cocode='{0}' ", OriCocodes[i]);
+
+            sql.AppendFormat(" and eFormInstID='{0}' ) ", eFormInstIDs[i]);
+        }
+        sql.Append(")");
+        sql.Append(" and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=a.cocode and eFormInstID=a.eFormInstID and eFormAction in('START','RESTART'))");
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var dt = ee.ExecuteDataTable(sql.ToString());
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    userList.Add(dt.Rows[i]["xuser"].ToString());
+                }
+            }
+        }
+        return userList;
+    }
+    //WEB-ERP原表單簽核人員
+    public List<string> GetERPHistoryUsers(string cocode, string[] OriCocodes, string[] docTypes, string[] docNos)
+    {
+        List<string> userList = new List<string>();
+        if (docNos == null || docNos.Length == 0)
+            return userList;
+
+        StringBuilder sql = new StringBuilder();
+        sql.Append("SELECT distinct xuser");
+        sql.Append(" FROM APP_EFORM_HISTORY a");
+        sql.AppendFormat(" WHERE 1=1 and ( ");
+        for (int i = 0; i < docNos.Length; i++)
+        {
+            if (i > 0)
+                sql.Append(" or ");
+
+            if (string.IsNullOrEmpty(OriCocodes[i]))
+                sql.AppendFormat(" ( cocode='{0}' ", cocode);
+            else
+                sql.AppendFormat(" ( cocode='{0}' ", OriCocodes[i]);
+
+            sql.AppendFormat(" and doc_type='{0}' and eFormInstID='{1}' ) ", docTypes[i], docNos[i]);
+        }
+        sql.Append(")");
+        sql.Append(" and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=a.cocode and doc_type=a.doc_type and eFormInstID=a.eFormInstID and eFormAction in('START','RESTART'))");
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            var dt = ee.ExecuteDataTable(sql.ToString());
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    userList.Add(dt.Rows[i]["xuser"].ToString());
+                }
+            }
+        }           
+        return userList;
+    }
+    //EF原表單簽核人員
+    public List<string> GeteEasyFlowHistoryUsers(string EFDocType, string EFDocNo, string empno)
+    {
+        List<string> userList = new List<string>();
+        var sql = string.Format(@"SELECT distinct resdd.resdd007 FROM resdd JOIN resak ON resdd.resdd007 = resak.resak001
+                  WHERE resdd001 = @DocType and resdd002 = @DocNo AND resdd015 in (2,3,4)  AND ( resak.resak898 is null
+                  or resak.resak898 = '' or (resak.resak898 > CONVERT(nvarchar(8), GETDATE(), 112)) )
+                  AND resdd.resdd007 <> @EmpNo");
+        var sqlParams = new { DocType = EFDocType, DocNo = EFDocNo, EmpNo = empno };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var dt = ee.ExecuteDataTable(sql, sqlParams);
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    userList.Add(dt.Rows[i]["resdd007"].ToString());
+                }
+            }
+        }
+        return userList;
+    }
+    //取得目前表單所有簽核人員
+    public List<string> GeteFormHistoryUsers(string cocode, string[] eFormInstIDs)
+    {
+        List<string> userList = new List<string>();
+        if (eFormInstIDs == null || eFormInstIDs.Length == 0)
+            return userList;
+
+        StringBuilder sql = new StringBuilder();
+        sql.Append("SELECT distinct xuser");
+        sql.Append(" FROM APP_EFORM_HISTORY a");
+        sql.AppendFormat(" WHERE cocode='{0}' and (", cocode);
+        for (int i = 0; i < eFormInstIDs.Length; i++)
+        {
+            if (i > 0)
+                sql.Append(" or ");
+            sql.AppendFormat(" eFormInstID='{0}'", eFormInstIDs[i]);
+        }
+        sql.Append(")");
+        sql.Append(" and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=a.cocode and eFormInstID=a.eFormInstID and eFormAction in('START','RESTART'))");
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var dt = ee.ExecuteDataTable(sql.ToString());
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    userList.Add(dt.Rows[i]["xuser"].ToString());
+                }
+            }
+        }
+        return userList;
+    }
+        #region UI Data
+        /// <summary>
+        /// 取得系統類別資料
+        /// </summary>
+        /// <param name="cocode"></param>
+        /// <returns></returns>
+        public IEnumerable<FRM036_R1> GetSystem(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {

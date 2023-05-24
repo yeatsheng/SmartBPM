@@ -99,7 +99,7 @@ function SystemValueChange(val, e, target) {
     else {
         $('#divStep3').addClass('d-none');
     }
-    //電子表單、WEBEEP、EF
+    //電子表單、WEB-EEP、EF
     if (val === '2' || val === '1' || val === '4') {
         $('.EForm').removeClass('d-none');
         if (val === '1')
@@ -261,18 +261,21 @@ function ChangeControlTypeValueChange(val, type, e, target) {
 function ReportClassValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
-    if (val === 1 || val === 3) {
-        $('#dtpReportDate').removeClass('d-none');
-        $('#ddlWeek').addClass('d-none');
-        $('#lblDateTitle').removeClass('d-none');
-        $('#lblWeekTitle').addClass('d-none');
-        $('#divWeekNoShow').removeClass('d-none');
-        $('#divD1').addClass('d-none');
+    if ($('ddlSyStemId select').val() === '3') {
+        if (val === 1 || val === 3) {
+            $('#dtpReportDate').removeClass('d-none');
+            $('#ddlWeek').addClass('d-none');
+            $('#lblDateTitle').removeClass('d-none');
+            $('#lblWeekTitle').addClass('d-none');
+            $('#divWeekNoShow').removeClass('d-none');
+            $('#divD1').addClass('d-none');
+        }
+        else if (val === 2) {
+            $('#divWeekNoShow').addClass('d-none');
+            GetFormData();
+        }
     }
-    else if (val === 2) {
-        $('#divWeekNoShow').addClass('d-none');
-        GetFormData();
-    }
+
     return true;
 }
 //取得原資料(查詢鈕事件觸發)
@@ -453,6 +456,10 @@ function addD1Row() {
     }
     grid.appendBlock(0);//增加一行明細
     $("div[id=lblChangeInfo]").eq(length).find('span').text($('#ddlFormInstID').find('select option:selected').text());
+    var str = $('#ddlFormInstID').find('select option:selected').text().split(' ');
+    $("div[id=hidFormCoCode]").eq(length).find('input').val(str[0].replace('(', '').replace(')', ''));
+    $("div[id=hidFormDocNo]").eq(length).find('input').val(str[1]);
+    $("div[id=hidFormFolio]").eq(length).find('input').val(str[2]);
     $("div[id=hidFormUrl]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('url'));
     $('[id=tableD2]').each(function () {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
@@ -477,7 +484,7 @@ function delD1Row(obj) {
     }
     grid.deleteBlocks(index - 1, 1);
 }
-//電子表單、WEBERP-表單類別資料
+//電子表單、WEB-ERP-表單類別資料
 function GetDocType(val, CoCode, str, el) {
     var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : CoCode;
     var empno = YZSoft.LoginUser.Account;
