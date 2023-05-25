@@ -229,10 +229,11 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var change = $(target).parent().parent().find('select option:selected').attr('change');
     var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
+    var weekval = $(target).parent().parent().parent().parent().parent().find('#hidReportNo input').val();
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
     if (change === type) {
         if (change === 'DropDownList') {
-            GetReportNo(target);
+            GetReportNo(target, weekval);
             if (systemsubid == '3') {
                 $(target).find('select').empty();
                 if (val == '2')
@@ -486,7 +487,10 @@ function addD1Row() {
         $("div[id=hidFormFolio]").eq(length).find('input').val(str[2]);
         $("div[id=hidFormUrl]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('url'));
     }
-
+    if ($('#ddlSystemId select').val() === '3') {
+        $("div[id=hidReportNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').val());
+        $("div[id=hidReportDesc]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').text());
+    }
     $('[id=tableD2]').each(function () {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
