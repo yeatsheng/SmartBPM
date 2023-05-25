@@ -208,7 +208,7 @@ public class Shared : YZServiceHandler
 
             if (data == null || !data.taskid.HasValue) return null;
 
-            return _sharedSrv.GetAttachFileInfo(data.taskid.Value);
+            return _sharedSrv.GetAttachFileInfo(data.taskid.Value, data.BindTable, data.BindColumn);
         }
         catch (Exception ex)
         {
