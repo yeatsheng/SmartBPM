@@ -5,21 +5,21 @@ $(document).ready(function () {
     TOPCO.FnBeforeDraft = function (data) {
         debugger;
         //暫存前事件
-        return applyDoTransaction(data);
+        return DoTransaction(data);
     }
     
     TOPCO.FnBeforeSubmit = function (data) {
         //送件前事件
-        //return approveDoTransaction(data);
+        return DoTransaction(data);
     }
 });
 TOPCO.FnsReady.push(function () {
     TOPCO.lockRejectForm();
 });
 
-function applyDoTransaction(data) {
+function DoTransaction(data) {
     TOPCO.tempData = data;
-    
+
     if (!validation(data)) return false;
     
     TOPCO.showLoading();
@@ -53,9 +53,10 @@ function applyDoTransaction(data) {
 }
 
 
-
 function validation(data) {
 
+    var bpStation = $("#hfBpStation").val();
+   
     if (validateMsg === undefined) return true;
 
     debugger;
@@ -81,41 +82,44 @@ function validation(data) {
         result = false;
     }
 
+    if (bpStation == "") {
+        var time = new Date();
+        var today = new Date();
+        var theTime = time.getTime();
 
-    var time = new Date();
-    var today = new Date();
-    var theTime = time.getTime();
-    
-    var timeDetails = {
-        year: time.getFullYear(),
-        month: time.getMonth() + 1,
-        date: time.getDate(),
-    };
+        var timeDetails = {
+            year: time.getFullYear(),
+            month: time.getMonth() + 1,
+            date: time.getDate(),
+        };
 
-    var date1 = new Date(frm054['UseDate']);
+        var date1 = new Date(frm054['UseDate']);
 
-    debugger;
-    var date1Details = {
-        year: date1.getFullYear(),
-        month: date1.getMonth() + 1,
-        date: date1.getDate(),
-    };
+        debugger;
+        var date1Details = {
+            year: date1.getFullYear(),
+            month: date1.getMonth() + 1,
+            date: date1.getDate(),
+        };
 
-    
-    if (date1.getFullYear() < today.getFullYear()) {
-        alert("您必須選擇今天或以後的日期");
-        return false;
-    }
-    if (date1.getMonth() < today.getMonth()) { // 4<3
-        alert("您必須選擇今天或以後的日期");
-        return false;
-    }
-    if (date1.getMonth() == today.getMonth()) { //月份相等
-        if (date1.getDate() < today.getDate()) { //比較日期
+
+        if (date1.getFullYear() < today.getFullYear()) {
             alert("您必須選擇今天或以後的日期");
             return false;
         }
+        if (date1.getMonth() < today.getMonth()) { // 4<3
+            alert("您必須選擇今天或以後的日期");
+            return false;
+        }
+        if (date1.getMonth() == today.getMonth()) { //月份相等
+            if (date1.getDate() < today.getDate()) { //比較日期
+                alert("您必須選擇今天或以後的日期");
+                return false;
+            }
+        }
     }
+
+    
 
 
     if (frm054['ApplicationType'] == '1') { //車位種類選擇"停車位申請單"
