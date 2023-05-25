@@ -188,20 +188,7 @@ function lblIsGroupProjecttran(val, e, target) {
     
 }
 
-function onTextFieldChanged() {
-    var txtHiddenValue = document.getElementById('txtHiddenValue');
-    var textFieldValue = document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').value;
 
-    // 更新隐藏字段的值
-    txtHiddenValue.value = textFieldValue;
-
-    // 检查字段值是否为"A.112.23.0030"，如果是则发送通知
-    if (textFieldValue === "A.112.23.0030") {
-        alert('字段值已变为 A.112.23.0030');
-
-        // 或者您可以通过其他方式发送通知，例如使用SignalR进行实时通信
-    }
-}
 
 
 

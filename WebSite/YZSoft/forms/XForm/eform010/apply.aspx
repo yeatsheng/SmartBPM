@@ -54,7 +54,10 @@
         hidDocumentType.Express = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
         hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
 
-        linkContractCode.Text = "測試";
+        //string fileLink = string.Format("<a href=https://www.google.com/ target=blank>{1}</a>", "", "tttt");
+        //linkContractCode.Text = "測試";
+        //linkContractCode.
+        
         Bind(srv);
     }
     /// <summary>
@@ -283,26 +286,67 @@
                 ApplyType_3: '<%= PageLangs.Get("eform005_validate_applytype_3","類別為\"組織異動\"，請上傳相關附加檔案，謝謝!") %>',
                  ApplyType_4: '<%= PageLangs.Get("eform005_validate_applytype_4","類別為\"職務授權及代理人辦法\"，請上傳相關附加檔案，謝謝!") %>',--%>
             };
-
          
 
             document.addEventListener('DOMContentLoaded', function () {
                 var target = document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Value');
-
+                
                 if (target) {
-                    
-                    var observer = new MutationObserver(function (mutations) {
-                        mutations.forEach(function (mutation) {
-                          
-                            var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-                            //alert(atcAttachForm);
-                            //$('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-                            //linkContractCode
-                            document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = atcAttachForm;
+                                                       
+                        var observer = new MutationObserver(function (mutations) {
+                            mutations.forEach(function (mutation) {
+
+                                var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+                                document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = atcAttachForm;
+
+                               // target = 'A.106.23.1234';
+                                if (atcAttachForm != '') {
+                                    var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
+
+                                    var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
+
+                                    var targetresult = '';
+                                    if (isEnglishLetter) {
+                                        targetresult = atcAttachForm.substring(2, 3); // 如果第一碼是英文，則取第三個字元以後的3個字元
+                                        //console.log("第一碼為英文");
+                                    } else {
+                                        targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
+                                        //console.log("第一碼不是英文");
+                                    }
+                                    debugger
+                                    if (targetresult == '106') {
+                                    }
+                                }
+
+                            });
                         });
-                    });
-                   
-                    observer.observe(target, { attributes: true, childList: true, characterData: true });
+
+                        var coCode = YZSoft.LoginUser.CoCode;
+                        var FormInstIDJS = '';
+
+                        if (coCode != "" && coCode != undefined) {
+
+                            $.ajax({
+                                type: 'Get',
+                                url: '../../Handlers/eForm010.ashx?method=GetContractCode&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
+                                async: false,
+                                success: function (result) {
+                                    var data = JSON.parse(result);
+                                    FormInstIDJS = data;
+                                    return data.success;
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                }
+                            });
+                        }
+
+                        var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
+                        link.removeAttribute('disabled');
+                        link.href = 'http://portal.topco-global.com/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=J10&qsCode=2023020901';//測試
+                        //link.href = 'http://portal.topco-global.com/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + FormInstIDJS;
+
+                        observer.observe(target, { attributes: true, childList: true, characterData: true });
+                    
                 } else {
                     console.error('Cannot find the target element.');
                 }

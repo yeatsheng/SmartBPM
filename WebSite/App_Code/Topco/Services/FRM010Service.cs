@@ -81,4 +81,37 @@ public class FRM010Service
 
     }
 
+    public DataTable GetBPMContractCode(string cocode, string FormInstID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select FormInstID from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
+                                     ", cocode, FormInstID);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetK2ContractCode(string cocode, string FormInstID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select FormInstID from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
+                                     ", cocode, FormInstID);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetEFContractCode(string cocode, string FormInstID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var sql = string.Format(@"
+                        select odmga106002 from odmga106 where (cocode ='HXX' or cocode ='H01') and  odmga106002 ='{1}' 
+                                     ", cocode, FormInstID);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
 }

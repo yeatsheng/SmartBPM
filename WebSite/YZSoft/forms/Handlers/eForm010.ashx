@@ -55,7 +55,7 @@ public class eForm010 : YZServiceHandler
     /// <returns></returns>
     public string GetDocumentType(HttpContext context)
     {
-        
+
         var coCode = context.Request.QueryString["cocode"];
         var sealTypeId = context.Request.QueryString["SealTypeid"];
 
@@ -67,16 +67,60 @@ public class eForm010 : YZServiceHandler
         {
             for (int i = 0; i < DocumentTypeDT.Rows.Count; i++)
             {
-               
+
                 if (i != DocumentTypeDT.Rows.Count - 1)
-                tResult += DocumentTypeDT.Rows[i]["DocumentTypeId"].ToString().Trim() + "Φ" + DocumentTypeDT.Rows[i]["DocumentType"].ToString().Trim() + "§";
+                    tResult += DocumentTypeDT.Rows[i]["DocumentTypeId"].ToString().Trim() + "Φ" + DocumentTypeDT.Rows[i]["DocumentType"].ToString().Trim() + "§";
                 else
-                tResult += DocumentTypeDT.Rows[i]["DocumentTypeId"].ToString().Trim() + "Φ" + DocumentTypeDT.Rows[i]["DocumentType"].ToString().Trim();
-               
+                    tResult += DocumentTypeDT.Rows[i]["DocumentTypeId"].ToString().Trim() + "Φ" + DocumentTypeDT.Rows[i]["DocumentType"].ToString().Trim();
+
             }
-            
+
         }
-      
+
+        return tResult;
+    }
+
+    /// <summary>
+    /// 取得合約案號
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string GetContractCode(HttpContext context)
+    {
+
+        var coCode = context.Request.QueryString["cocode"];
+        var FormInstID = context.Request.QueryString["FormInstID"];
+
+        DataTable BPMContractCodeDT =_frmSrv.GetBPMContractCode(coCode,FormInstID);
+
+        DataTable K2ContractCodeDT =_frmSrv.GetK2ContractCode(coCode,FormInstID);
+
+        DataTable EFContractCodeDT =_frmSrv.GetEFContractCode(coCode,FormInstID);
+
+        string tResult = "";
+
+        if (BPMContractCodeDT.Rows.Count > 0)
+        {
+            tResult = BPMContractCodeDT.Rows[0]["ContractCode"].ToString().Trim();
+        }
+
+        if(BPMContractCodeDT.Rows.Count ==0)
+        {
+            if (K2ContractCodeDT.Rows.Count > 0)
+            {
+                tResult = K2ContractCodeDT.Rows[0]["ContractCode"].ToString().Trim();
+            }
+        }
+
+        if(BPMContractCodeDT.Rows.Count==0 && K2ContractCodeDT.Rows.Count==0)
+        {
+            if (EFContractCodeDT.Rows.Count > 0)
+            {
+                tResult = EFContractCodeDT.Rows[0]["ContractCode"].ToString().Trim();
+            }
+        }
+
+
         return tResult;
     }
 }
