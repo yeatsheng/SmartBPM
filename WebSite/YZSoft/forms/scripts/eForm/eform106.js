@@ -73,7 +73,6 @@ function delD1Row(obj) {
 function validation(data) {
 
     if (validateMsg === undefined) return true;
-    debugger;
     var msg = '';
     var frm106 = data['FormData']['FRM106'];
 
@@ -501,7 +500,6 @@ function validation(data) {
                 result = false;
             }
         }
-        debugger;
         if (frm106['NonOrderTypeId'] == '2C') {
             if (frm106['NonOrder_OtherDesc'] == '') {
                 msg += (validateMsg['allOtherDescValue'] + '\n');
@@ -879,7 +877,6 @@ function OurResponsibilitiesId1BValueChange(val, e, target) {
     return true;
 }
 function PricingModelIdValueChange(val, e, target) {
-    debugger;
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 
     if (val == "4") {
@@ -896,19 +893,19 @@ function PricingModelIdValueChange(val, e, target) {
 debugger;
 function IsHasOwnerPaymentItemValueChange(val, e, target) {//1B業主付款項目
     if (val == "YES") {
-        //$('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').attr('disabled', false);
-        //$('#rblIsOwnerPaymentItemNotedInTheQuotation_N input').attr('disabled', false);
-        //document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_Y").style.display = "block";
-        //document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_N").style.display = "block";
-        //document.getElementById("txtOwnerPaymentItemDesc").style.display = "block";
+        $('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').attr('disabled', false);
+        $('#rblIsOwnerPaymentItemNotedInTheQuotation_N input').attr('disabled', false);
+        document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_Y").style.display = "block";
+        document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_N").style.display = "block";
+        document.getElementById("txtOwnerPaymentItemDesc").style.display = "block";
     }
     else {
-        //$('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').attr('disabled', true);
-        //$('#rblIsOwnerPaymentItemNotedInTheQuotation_N input').attr('disabled', true);
-        //$('#txtOwnerPaymentItemDesc input').attr('disabled', true);
-        //document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_Y").style.display = "none";
-        //document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_N").style.display = "none";
-        //document.getElementById("txtOwnerPaymentItemDesc").style.display = "none";
+        $('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').attr('disabled', true);
+        $('#rblIsOwnerPaymentItemNotedInTheQuotation_N input').attr('disabled', true);
+        $('#txtOwnerPaymentItemDesc input').attr('disabled', true);
+        document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_Y").style.display = "none";
+        document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_N").style.display = "none";
+        document.getElementById("txtOwnerPaymentItemDesc").style.display = "none";
         
     }
 
@@ -1972,7 +1969,6 @@ function LeasePurposeIdValueChange(val, e, target) {
 }
 //4e
 function TypeId4EValueChange(val, e, target) {
-    debugger;
     if (val == "1") {
         $('#txtCreditBankLineofCredit input').attr('disabled', false);
         $('#dtpCreditBankStartDate input').attr('disabled', false);
