@@ -286,13 +286,12 @@
                 ApplyType_3: '<%= PageLangs.Get("eform005_validate_applytype_3","類別為\"組織異動\"，請上傳相關附加檔案，謝謝!") %>',
                  ApplyType_4: '<%= PageLangs.Get("eform005_validate_applytype_4","類別為\"職務授權及代理人辦法\"，請上傳相關附加檔案，謝謝!") %>',--%>
             };
-         
-
+           
             document.addEventListener('DOMContentLoaded', function () {
                 var target = document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Value');
                 
                 if (target) {
-                                                       
+                        var targetresult = '';
                         var observer = new MutationObserver(function (mutations) {
                             mutations.forEach(function (mutation) {
 
@@ -304,22 +303,21 @@
                                     var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
 
                                     var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
-
-                                    var targetresult = '';
+                                   
                                     if (isEnglishLetter) {
-                                        targetresult = atcAttachForm.substring(2, 3); // 如果第一碼是英文，則取第三個字元以後的3個字元
-                                        //console.log("第一碼為英文");
+                                        var result = atcAttachForm.replace(/^[^.]*\./, '');
+                                        targetresult = result.substring(0, 3);
+                                                                              
                                     } else {
                                         targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
-                                        //console.log("第一碼不是英文");
-                                    }
-                                    debugger
-                                    if (targetresult == '106') {
-                                    }
+                                        
+                                    }                                    
                                 }
-
                             });
                         });
+                    if (targetresult == '194') {
+                        debugger
+                        $('#divContractCode').show();
 
                         var coCode = YZSoft.LoginUser.CoCode;
                         var FormInstIDJS = '';
@@ -344,7 +342,11 @@
                         link.removeAttribute('disabled');
                         link.href = 'http://portal.topco-global.com/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=J10&qsCode=2023020901';//測試
                         //link.href = 'http://portal.topco-global.com/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + FormInstIDJS;
-
+                    }
+                    else {
+                        debugger
+                        $('#divContractCode').hide();
+                    }
                         observer.observe(target, { attributes: true, childList: true, characterData: true });
                     
                 } else {
