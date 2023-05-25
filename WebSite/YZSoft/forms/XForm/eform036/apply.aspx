@@ -34,10 +34,6 @@
         ddlPlatFormId.DataBind();
         ddlPlatFormId.Items.Insert(0, "請選擇...");
 
-        //ddlChange.DataSource = srv.GetReportNo(LoginUser.CoCode, LoginUser.UserID, "", "2");
-        //ddlChange.DataTextField = "ORIDATA";
-        //ddlChange.DataValueField = "REPORT_NO";
-        //ddlChange.DataBind();
 
         UcAtcSource.CoCode = LoginUser.CoCode;
         UcAtcSource.DataBind();

@@ -135,6 +135,10 @@ public class eForm036 : YZServiceHandler
 
         return html;
     }
+    public object GetReportNo(HttpContext context)
+    {
+        return _frmSrv.GetReportNo(LoginUser.CoCode, LoginUser.UserID, "", "2");
+    }
     public object GetWorkData(HttpContext context)
     {
         var yz = new YZRequest(context);

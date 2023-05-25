@@ -231,16 +231,19 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
     if (change === type) {
-        if (change === 'DropDownList' && systemsubid == '3') {
-            $(target).find('select').empty();
-            if (val == '2')
-                GetProjects(target, date);
-            if (val == '3')
-                GetWorkItems(target);
-            if (val == '4')
-                return true;
-            if (val == '5')
-                GetWorkHour(target);
+        if (change === 'DropDownList') {
+            GetReportNo(target);
+            if (systemsubid == '3') {
+                $(target).find('select').empty();
+                if (val == '2')
+                    GetProjects(target, date,'0');
+                if (val == '3')
+                    GetWorkItems(target);
+                if (val == '4')
+                    return true;
+                if (val == '5')
+                    GetWorkHour(target);
+            }
         }
         return false;
     }
@@ -264,7 +267,7 @@ function ReportClassValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
     if ($('#ddlSystemId select').val() === '3') {
-        if (val === 1 || val === 3) {
+        if (val === '1' || val === '3') {
             $('#dtpReportDate').removeClass('d-none');
             $('#ddlWeek').addClass('d-none');
             $('#lblDateTitle').removeClass('d-none');
@@ -272,7 +275,7 @@ function ReportClassValueChange(val, e, target) {
             $('#divWeekNoShow').removeClass('d-none');
             $('#divD1').addClass('d-none');
         }
-        else if (val === 2) {
+        else if (val === '2') {
             $('#divWeekNoShow').addClass('d-none');
             GetFormData();
         }
@@ -411,11 +414,15 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, SystemId, S
                     }
                     else if (change === 'DropDownList') {
                         $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').show();
-                        if (SystemId === '3' && SystemsubId === '3') {
-                            if (ChangeColumnType[i] === '2') {
-                                GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), "20230323", ChangeData1[i]);
+                        if (SystemId === '3') {
+                            GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
+                            if (SystemsubId === '3') {
+                                var $div = $('#tableD1').find('tr #lblChangeInfo:eq(' + i + ')').text();
+                                var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+                                if (ChangeColumnType[i] === '2') {
+                                    GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, ChangeData1[i]);
+                                }
                             }
-
                         }
                     }
                     else if (change == 'CalendarPicker')
@@ -625,6 +632,28 @@ function GetWorkItemData(val, target,labelsource) {
         }
     }   
 }
+//取得異動資料週數
+function GetReportNo(target,val) {
+    $(target).find('select').empty();
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm036.ashx?method=GetReportNo',
+        success: function (result) {
+            var data = JSON.parse(result);
+
+            $.each(data, function (k, v) {
+                $(target).find('select').append($('<option>').val(v.REPORT_NO).text(v.ORIDATA));
+            });
+            TOPCO.showLoading(false);
+            $(target).find('select').val(val);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+}
 //取得工作資料
 function GetWorkData(cocode, empno, date, projno) {
     TOPCO.showLoading();
@@ -645,7 +674,6 @@ function GetWorkData(cocode, empno, date, projno) {
 }
 //取得專案名稱
 function GetProjects(target, querydate, val) {
-    if (val === '' || val === undefined) val === 0;
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
     TOPCO.showLoading();
