@@ -47,27 +47,32 @@ public class FRM029Service
     public string GetAllUsersInStationA(Form029Data formData)
     {
         var bpChainId = GetFRM029R1_BPChainID(formData);
-        var deptNoT = new List<string>() { "S3000", "S3020", "S3010" };
-        var deptNoOther = new List<string>() { "00180", "00220", "00221", "00222", "Z0001" };
         if (formData.FRM029.SystemId.Equals("700") || formData.FRM029.SystemId.Equals("701"))
         {
-            if ((formData.APP_EFORM_COMMON.Cocode.StartsWith("T") && !deptNoT.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO))
-                || (!formData.APP_EFORM_COMMON.Cocode.StartsWith("T") && !deptNoOther.Contains(formData.APP_EFORM_COMMON.ApplyDeptNO)))
+            if (!IsAccountingDept(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo))
             {
                 bpChainId = "supers-1";
             }
         }
-        else if (formData.FRM029.SystemId.Equals("007"))
+        else if (formData.FRM029.SystemId.Equals("007"))    //資訊安全策略
         {
             bpChainId = GetFRM029R2_BPChainID(formData);
+
+            //機密檔案複製申請
+            if (formData.FRM029.ApplyType.Equals("3")
+                && IsStaff(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo))
+            {
+                bpChainId = "supers-1";
+            }
         }
 
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-
+        var directLeader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
-        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x)
-            && nextUsers.Contains(groupChairman))
+
+        //直屬主管非集董但簽核歷程有集董，則移除集董
+        if (!directLeader.Contains(groupChairman) && nextUsers.Contains(groupChairman))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
@@ -297,6 +302,52 @@ public class FRM029Service
     }
 
     /// <summary>
+    /// 是否為財會部門
+    /// </summary>
+    /// <param name="coCode">公司別</param>
+    /// <param name="deptNo">部門代碼</param>
+    /// <param name="empNo">工號</param>
+    /// <returns>true：是；false：否</returns>
+    public bool IsAccountingDept(string coCode, string deptNo, string empNo)
+    {
+        bool isAccountingDept = false;
+        var sql = @"
+                    SELECT * FROM FRM029_R3 
+                    WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                      OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                      OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                      OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                      AND CoCode = @CoCode AND (AccountingDeptno = @DeptNo OR AccountingEmpno = @EmpNo)";
+        object sqlParams = new
+        {
+            CoCode = coCode,
+            DeptNo = deptNo,
+            EmpNo = empNo
+        };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            if (ee.ExecuteDataTable(sql, sqlParams).Rows.Count.Equals(0))
+            {
+                sqlParams = new
+                {
+                    CoCode = "*",
+                    DeptNo = deptNo,
+                    EmpNo = empNo
+                };
+
+                isAccountingDept = ee.ExecuteDataTable(sql, sqlParams).Rows.Count > 0;
+            }
+            else
+            {
+                isAccountingDept = true;
+            }
+        }
+
+        return isAccountingDept;
+    }
+
+    /// <summary>
     /// 取得一般系統名稱的簽核層級
     /// </summary>
     /// <param name="formData">表單資料</param>
@@ -422,5 +473,37 @@ public class FRM029Service
         }
 
         return result != null ? result.ToString() : string.Empty;
+    }
+
+    /// <summary>
+    /// 是否為幕僚
+    /// </summary>
+    /// <param name="coCode">公司別</param>
+    /// <param name="empNo">工號</param>
+    /// <returns>true：是；false：否</returns>
+    private bool IsStaff(string coCode, string empNo)
+    {
+        bool isStaff = false;
+
+        if (!string.IsNullOrEmpty(coCode) && !string.IsNullOrEmpty(empNo)) {
+            var sql = @"
+                        select sbu from dcd002$master a
+                        inner join dcd003$master b on a.cocode = b.cocode and a.deptno = b.deptno
+                        where a.cocode = :CoCode and b.empno = :EmpNo";
+            object sqlParams = new
+            {
+                COCODE = coCode,
+                EmpNo = empNo
+            };
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                string sbu = ee.ExecuteScalar<string>(sql, sqlParams);
+
+                if(sbu.Equals("2")) { isStaff = true; }
+            }
+        }
+
+        return isStaff;
     }
 }

@@ -24,7 +24,6 @@
         uceEditReceiverUpload.BindTable = "FRM029";
         uceEditReceiverUpload.BindColumn = "ReceiverAttachFiles";
         uceEditReceiverUpload.LabelName = PageLangs.Get("EForm029_ReceiveEmployeeUpload", "接案人附加檔案");
-        uceEditReceiverUpload.IsShowUploader = true;
 
         if (Request["tid"] != null)
         {
@@ -58,6 +57,15 @@
                 }
             }
 
+            //顯示接案人上傳檔案欄位
+            if (bpStation.Equals("B") || bpStation.Equals("G") || bpStation.Equals("Finish"))
+            {
+                if (formData.FRM029.SystemId.Equals("007") && formData.FRM029.ApplyType.Equals("3"))
+                {
+                    divEditReceiverUpload.Visible = true;
+                }
+            }
+
             //顯示已處理過的接案人名字
             if (!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpDetail))
             {
@@ -79,6 +87,7 @@
             {
                 if (formData.FRM029.SystemId.Equals("007"))
                 {
+                    divEditReceiverUpload.Visible = true;
                     uceEditReceiverUpload.ReadOnly = false;
                 }
                 else
@@ -405,7 +414,9 @@
                         </div>
                     </div>
 
-                    <uc3:uceFormFileUpload ID="uceEditReceiverUpload" runat="server" IsShowUploader="true" ReadOnly="true" />
+                    <div class="row TBborder" id="divEditReceiverUpload" runat="server" visible="false">
+                        <uc3:uceFormFileUpload ID="uceEditReceiverUpload" runat="server" IsShowUploader="true" ReadOnly="true" />
+                    </div>
 
                     <div class="not007" id="divReason">
                         <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>

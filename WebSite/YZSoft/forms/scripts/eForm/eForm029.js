@@ -50,7 +50,6 @@ $(document).ready(function () {
             var loadedData = Ext.decode(tempData);
             loadedData.FRM029.HasReceiver = "N";
             loadedData.FRM029.AssignReceivers = "";
-            loadedData.FRM029.ReceiverAttachFiles = data.FormData.FRM029.ReceiverAttachFiles;
 
             if (bpStation == "B" || bpStation == "G") {
                 var assignReceivers = [];
@@ -89,6 +88,10 @@ $(document).ready(function () {
                     var applyTypeValues = JSON.parse(loadedData.FRM029.ContentValue);
                     var contentValue = getContentValue(bpStation, applyTypeValues);
                     loadedData.FRM029.ContentValue = JSON.stringify(contentValue);
+
+                    if (loadedData.FRM029.ApplyType == "3") {
+                        loadedData.FRM029.ReceiverAttachFiles = data.FormData.FRM029.ReceiverAttachFiles;
+                    }
                 }
                 else {
                     var setupUsagers = [];
@@ -204,6 +207,10 @@ $(document).ready(function () {
             var hasScanValue = "";
             var scanExceptionDirValue = "";
             var scanExceptionFileValue = "";
+            var copyStartDate = "";
+            var copyStartTime = "";
+            var copyEndDate = "";
+            var copyEndTime = "";
             $(result.applytypevalues).each(function () {
                 var headerName = this["HeaderName"];
                 var rowIndex = this["Row_Idx"];
@@ -224,6 +231,23 @@ $(document).ready(function () {
 
                             if (this.KeyName == "HasScan") {
                                 hasScanValue = this.Value;
+                            }
+                        }
+                        else if (applyType == "3") {
+                            if (this.KeyName == "StartDate") {
+                                copyStartDate = this.Value;
+                            }
+
+                            if (this.KeyName == "StartTime") {
+                                copyStartTime = this.Value;
+                            }
+
+                            if (this.KeyName == "EndDate") {
+                                copyEndDate = this.Value;
+                            }
+
+                            if (this.KeyName == "EndTime") {
+                                copyEndTime = this.Value;
                             }
                         }
 
@@ -272,6 +296,21 @@ $(document).ready(function () {
             if (msg == "") {
                 if (applyType == "0" && scanExceptionDirValue == "" && scanExceptionFileValue == "") {
                     msg = validateMsg["scanAlert"];
+                }
+                else if (applyType == "3") {
+                    const [startYear, startMonth, startDay] = copyStartDate.split('/');
+                    const [endYear, endMonth, endDay] = copyEndDate.split('/');
+                    var copyStartDateTime = new Date(+startYear, +startMonth - 1, +startDay, copyStartTime);
+                    var copyEndDateTime = new Date(+endYear, +endMonth - 1, +endDay, copyEndTime);
+
+                    if (copyStartDateTime > copyEndDateTime) {
+                        msg = validateMsg["overCopyEndDate"];
+                    }
+
+                    var maxDateTime = copyStartDateTime.setMonth(copyStartDateTime.getMonth() + 12);
+                    if (copyEndDateTime > maxDateTime) {
+                        msg = validateMsg["overMaxCopyDate"];
+                    }
                 }
             }
 
@@ -1116,6 +1155,8 @@ function setValue() {
             TOPCO.setFormValue(formId, "FileUploadVisible", result.fileuploadvisible);
             TOPCO.setFormValue(formId, "Note", result.note);
             TOPCO.setFormValue(formId, "NoteTitleKey", result.notetitlekey);
+            TOPCO.setFormValue(formId, "ApproveNote", result.approvenote);
+            TOPCO.setFormValue(formId, "ApproveNoteTitleKey", result.approvenotetitlekey);
         }
     }
     else {
@@ -1151,10 +1192,7 @@ function setValue() {
             TOPCO.setFormValue(formId, 'ExpEndDate', $('#cpExpEndDate').val().replaceAll("-", "/"));
         }
 
-        const deptNoT = ["S3000", "S3020", "S3010"];
-        const deptNoOther = ["00180", "00220", "00221", "00222", "Z0001"];
-        if ((YZSoft.LoginUser.CoCode.indexOf("T") == 0 && deptNoT.includes(YZSoft.LoginUser.DeptNo) == false)
-            || (YZSoft.LoginUser.CoCode.indexOf("T") != 0 && deptNoOther.includes(YZSoft.LoginUser.DeptNo) == false)) {
+        if ($("#hfIsAccounttingDept").val() == "N") {
             if (systemId == "700") {
                 var accountAdmin = TOPCO.getBPRoleUser("Account_Admin", YZSoft.LoginUser.CoCode);
                 if (accountAdmin.length != 0) {

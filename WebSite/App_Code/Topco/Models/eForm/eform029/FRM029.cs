@@ -65,13 +65,21 @@ public class FRM029
     /// </summary>
     public string FileUploadVisible { get; set; }
     /// <summary>
-    /// 表單的註解
+    /// 表單發起頁的註解
     /// </summary>
     public string Note { get; set; }
     /// <summary>
-    /// 表單的註解多語化代碼
+    /// 表單發起頁的註解多語化代碼
     /// </summary>
     public string NoteTitleKey { get; set; }
+    /// <summary>
+    /// 表單簽核頁的註解
+    /// </summary>
+    public string ApproveNote { get; set; }
+    /// <summary>
+    /// 表單簽核頁的註解多語化代碼
+    /// </summary>
+    public string ApproveNoteTitleKey { get; set; }
     /// <summary>
     /// 使用期限開始日期
     /// </summary>
@@ -142,4 +150,8 @@ public class FRM029
     /// 指派的接案人工號，工號以分號間隔開，ex:02042;xxxx
     /// </summary>
     public string AssignReceivers { get; set; }
+    /// <summary>
+    /// 接案人的附加檔案
+    /// </summary>
+    public string ReceiverAttachFiles { get; set; }
 }

@@ -101,6 +101,8 @@ public class eForm029 : YZServiceHandler
                 frm029.FileUploadVisible = dataTable.Rows[0]["FileUploadVisible"].ToString();
                 frm029.Note = dataTable.Rows[0]["Note"].ToString();
                 frm029.NoteTitleKey = dataTable.Rows[0]["NoteTitleKey"].ToString();
+                frm029.ApproveNote = dataTable.Rows[0]["ApproveNote"].ToString();
+                frm029.ApproveNoteTitleKey = dataTable.Rows[0]["ApproveNoteTitleKey"].ToString();
                 frm029.Content = dataTable.Rows[0]["content"].ToString();
 
                 applyTypeContentResult = GetApplyContentResult(frm029, "Apply");
@@ -134,6 +136,8 @@ public class eForm029 : YZServiceHandler
         var content = string.Empty;
         var note = string.Empty;
         var noteTitleKey = string.Empty;
+        var approveNote = string.Empty;
+        var approveNoteTitleKey = string.Empty;
         var applyTypeValues = new List<ApplyTypeValue>();
 
         if (!string.IsNullOrEmpty(applyType))
@@ -150,6 +154,8 @@ public class eForm029 : YZServiceHandler
                 content = dataTable.Rows[0]["content"].ToString().Replace("\\", "\\\\");
                 note = dataTable.Rows[0]["Note"].ToString();
                 noteTitleKey = dataTable.Rows[0]["NoteTitleKey"].ToString();
+                approveNote = dataTable.Rows[0]["ApproveNote"].ToString();
+                approveNoteTitleKey = dataTable.Rows[0]["ApproveNoteTitleKey"].ToString();
 
                 var jsonContent = content.Replace("\\", "\\\\");
                 List<ApplyTypeContent> data = JsonConvert.DeserializeObject<List<ApplyTypeContent>>(jsonContent);
@@ -210,6 +216,8 @@ public class eForm029 : YZServiceHandler
             content = content,
             note = note,
             notetitlekey = noteTitleKey,
+            approvenote = approveNote,
+            approvenotetitlekey = approveNoteTitleKey,
             applytypevalues = applyTypeValues
         };
     }
@@ -387,14 +395,24 @@ public class eForm029 : YZServiceHandler
     {
         var content = string.Empty;
         var remark = string.Empty;
+        var note = frm029.Note;
+        var noteTitleKey = frm029.NoteTitleKey;
 
         if (string.IsNullOrEmpty(bpStation))
+        {
             bpStation = "Apply";
+        }
+
+        if(bpStation != "Apply")
+        {
+            note = frm029.ApproveNote;
+            noteTitleKey = frm029.ApproveNoteTitleKey;
+        }
 
         if (!string.IsNullOrEmpty(frm029.Content))
         {
-            remark = string.IsNullOrEmpty(frm029.NoteTitleKey) ? string.Empty : string.Format("<h2 class='SubTitle'>{0}</h2><p class='font-red' style='text-align: left; margin-left: 1px'>{1}</p>",
-                        PageLangs.Get("EForm029_Remark_1", "注意事項："), PageLangs.Get(frm029.NoteTitleKey, frm029.Note)).Replace("\\", "\\\\").Replace("\'", "\"");
+            remark = string.IsNullOrEmpty(noteTitleKey) ? string.Empty : string.Format("<h2 class='SubTitle'>{0}</h2><p class='font-red' style='text-align: left; margin-left: 1px'>{1}</p>",
+                        PageLangs.Get("EForm029_Remark_1", "注意事項："), PageLangs.Get(noteTitleKey, note)).Replace("\\", "\\\\").Replace("\'", "\"");
 
             var jsonContent = frm029.Content.Replace("\\", "\\\\");
             List<ApplyTypeContent> data = JsonConvert.DeserializeObject<List<ApplyTypeContent>>(jsonContent);
@@ -719,6 +737,8 @@ class ApplyTypeValueResult : Result
     public string content { get; set; }
     public string note { get; set; }
     public string notetitlekey { get; set; }
+    public string approvenote { get; set; }
+    public string approvenotetitlekey { get; set; }
     public List<ApplyTypeValue> applytypevalues { get; set; }
 }
 
