@@ -90,16 +90,18 @@
         hidQualityBasis1A.XDataBind = hidQualityBasis1A.GetBPMBindingString(masterTable);
         txtQualityBasis1A_OtherDesc.XDataBind = txtQualityBasis1A_OtherDesc.GetBPMBindingString(masterTable);
         rblIsHasCustomerUsePeriod.XDataBind = rblIsHasCustomerUsePeriod.GetBPMBindingString(masterTable);
+        hidIsHasCustomerUsePeriod.XDataBind = hidIsHasCustomerUsePeriod.GetBPMBindingString(masterTable);
         txtCustomerUsePeriodAfterDeliveryDesc.XDataBind = txtCustomerUsePeriodAfterDeliveryDesc.GetBPMBindingString(masterTable);
         chkOurResponsibilitiesId1A.XDataBind = chkOurResponsibilitiesId1A.GetBPMBindingString(masterTable);//我方責任事項
         hidOurResponsibilities1A.XDataBind = hidOurResponsibilities1A.GetBPMBindingString(masterTable);
         dtpOurResponsibilitiesStartDate1A.XDataBind = dtpOurResponsibilitiesStartDate1A.GetBPMBindingString(masterTable);
         dtpOurResponsibilitiesEndDate1A.XDataBind = dtpOurResponsibilitiesEndDate1A.GetBPMBindingString(masterTable);
+        txtOurResponsibilities1A_OtherDesc.XDataBind = txtOurResponsibilities1A_OtherDesc.GetBPMBindingString(masterTable);
 
         //txtQualityBasis1A_OtherDesc.XDataBind = txtQualityBasis1A_OtherDesc.GetBPMBindingString(masterTable);//品質依據其他說名
         rblIsSetLimitofOurTotalLiability1A.XDataBind = rblIsSetLimitofOurTotalLiability1A.GetBPMBindingString(masterTable);//是否設定我方總賠償責任上限
         txtLimitofOurTotalLiabilityDesc1A.XDataBind = txtLimitofOurTotalLiabilityDesc1A.GetBPMBindingString(masterTable);
-        hidIsSetLimitofOurTotalLiability1A.XDataBind = hidIsSetLimitofOurTotalLiability1A.GetBPMBindingString(masterTable);
+        //hidIsSetLimitofOurTotalLiability1A.XDataBind = hidIsSetLimitofOurTotalLiability1A.GetBPMBindingString(masterTable);
         txtOtherDesc1A.XDataBind = txtOtherDesc1A.GetBPMBindingString(masterTable);//其他說明事項
 
         hidTransPattern1A.Express = string.Format("javascript('TransPatternId1AValueChange',{0})", rblTransPatternId1A.XDataBind);//交易態樣
@@ -109,10 +111,13 @@
 
         hidQualityBasis1A.Express = string.Format("javascript('QualityBasisId1AValueChange',{0})", chkQualityBasisId1A.XDataBind);
         hidQualityBasis1A.HiddenExpress = string.Format("javascript('QualityBasisId1AValueChange',{0})", chkQualityBasisId1A.XDataBind);
+
+        hidIsHasCustomerUsePeriod.Express = string.Format("javascript('IsHasCustomerUsePeriodValueChange',{0})", rblIsHasCustomerUsePeriod.XDataBind);
+        hidIsHasCustomerUsePeriod.HiddenExpress = string.Format("javascript('IsHasCustomerUsePeriodValueChange',{0})", rblIsHasCustomerUsePeriod.XDataBind);
         hidOurResponsibilities1A.Express = string.Format("javascript('OurResponsibilitiesId1AValueChange',{0})", chkOurResponsibilitiesId1A.XDataBind);
         hidOurResponsibilities1A.HiddenExpress = string.Format("javascript('OurResponsibilitiesId1AValueChange',{0})", chkOurResponsibilitiesId1A.XDataBind);
-        hidIsSetLimitofOurTotalLiability1A.Express = string.Format("javascript('IsSetLimitofOurTotalLiability1AValueChange',{0})", rblIsSetLimitofOurTotalLiability1A.XDataBind);
-        hidIsSetLimitofOurTotalLiability1A.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1AValueChange',{0})", rblIsSetLimitofOurTotalLiability1A.XDataBind);
+        rblIsSetLimitofOurTotalLiability1A.Express = string.Format("javascript('IsSetLimitofOurTotalLiability1AValueChange',{0})", rblIsSetLimitofOurTotalLiability1A.XDataBind);
+        rblIsSetLimitofOurTotalLiability1A.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1AValueChange',{0})", rblIsSetLimitofOurTotalLiability1A.XDataBind);
 
 
         //（1 + B）區塊
@@ -135,7 +140,7 @@
         txtPricingModel_OtherDesc.XDataBind = txtPricingModel_OtherDesc.GetBPMBindingString(masterTable);//計價模式說明
         txtPaymentTerms1B.XDataBind = txtPaymentTerms1B.GetBPMBindingString(masterTable);//付款條件
         rblIsHasOwnerPaymentItem.XDataBind = rblIsHasOwnerPaymentItem.GetBPMBindingString(masterTable);//業主付款項目(無/有)
-        hidIsHasOwnerPaymentItem.XDataBind = hidIsHasOwnerPaymentItem.GetBPMBindingString(masterTable);//業主付款項目(無/有)
+        //hidIsHasOwnerPaymentItem.XDataBind = hidIsHasOwnerPaymentItem.GetBPMBindingString(masterTable);//業主付款項目(無/有)
         rblIsOwnerPaymentItemNotedInTheQuotation.XDataBind = rblIsOwnerPaymentItemNotedInTheQuotation.GetBPMBindingString(masterTable);//業主付款項目(是/否)
         chkPerfBondId.XDataBind = chkPerfBondId.GetBPMBindingString(masterTable);//履約擔保
         hidPerfBond.XDataBind = hidPerfBond.GetBPMBindingString(masterTable);
@@ -151,13 +156,13 @@
         //txtPerfBondWarranty_OtherDesc.XDataBind = txtPerfBondWarranty_OtherDesc.GetBPMBindingString(masterTable);//履約擔保保固其他
 
 
-        hidIsAgreeLiquidatedDamages.XDataBind = hidIsAgreeLiquidatedDamages.GetBPMBindingString(masterTable);//是否同意逾期違約金
+        //hidIsAgreeLiquidatedDamages.XDataBind = hidIsAgreeLiquidatedDamages.GetBPMBindingString(masterTable);//是否同意逾期違約金
         rblIsAgreeLiquidatedDamages.XDataBind = rblIsAgreeLiquidatedDamages.GetBPMBindingString(masterTable);//是否同意逾期違約金
         txtAgreeLiquidatedDamagesDays.XDataBind = txtAgreeLiquidatedDamagesDays.GetBPMBindingString(masterTable);//每日
         txtAgreeLiquidatedDamagesDaysPerth.XDataBind = txtAgreeLiquidatedDamagesDaysPerth.GetBPMBindingString(masterTable);//違約金：___‰
         txtAgreeLiquidatedDamagesCumUpperLimitPerth.XDataBind = txtAgreeLiquidatedDamagesCumUpperLimitPerth.GetBPMBindingString(masterTable);//累計上限___‰
         rblIsSetLimitofOurTotalLiability1B.XDataBind = rblIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);//設定我方總賠償責任上限
-        hidIsSetLimitofOurTotalLiability1B.XDataBind = hidIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);
+        //hidIsSetLimitofOurTotalLiability1B.XDataBind = hidIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);
         txtLimitofOurTotalLiabilityDesc1B.XDataBind = txtLimitofOurTotalLiabilityDesc1B.GetBPMBindingString(masterTable);//上限text
         txtOtherDesc1B.XDataBind = txtOtherDesc1B.GetBPMBindingString(masterTable);//其他說明事項
 
@@ -173,13 +178,10 @@
         //hidPerfBondWarranty.Express = string.Format("javascript('PerfBondWarrantyIdValueChange',{0})", chkPerfBondWarrantyId.XDataBind);
         //hidPerfBondWarranty.HiddenExpress = string.Format("javascript('PerfBondWarrantyIdValueChange',{0})", chkPerfBondWarrantyId.XDataBind);
 
-        //hidIsHasOwnerPaymentItem.Express = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);
-        //hidIsHasOwnerPaymentItem.HiddenExpress = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);
-
-        hidIsAgreeLiquidatedDamages.Express = string.Format("javascript('IsAgreeLiquidatedDamagesValueChange',{0})", rblIsAgreeLiquidatedDamages.XDataBind);
-        hidIsAgreeLiquidatedDamages.HiddenExpress = string.Format("javascript('IsAgreeLiquidatedDamagesValueChange',{0})", rblIsAgreeLiquidatedDamages.XDataBind);
-        hidIsSetLimitofOurTotalLiability1B.Express = string.Format("javascript('IsSetLimitofOurTotalLiability1BValueChange',{0})", rblIsSetLimitofOurTotalLiability1B.XDataBind);
-        hidIsSetLimitofOurTotalLiability1B.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1BValueChange',{0})", rblIsSetLimitofOurTotalLiability1B.XDataBind);
+        rblIsHasOwnerPaymentItem.Express = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);
+        //rblIsHasOwnerPaymentItem.HiddenExpress = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);
+        rblIsAgreeLiquidatedDamages.HiddenExpress = string.Format("javascript('IsAgreeLiquidatedDamagesValueChange',{0})", rblIsAgreeLiquidatedDamages.XDataBind);
+        rblIsSetLimitofOurTotalLiability1B.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1BValueChange',{0})", rblIsSetLimitofOurTotalLiability1B.XDataBind);
 
 
         //（1 + C）區塊
@@ -192,13 +194,13 @@
         txtPaymentTerms1C.XDataBind = txtPaymentTerms1C.GetBPMBindingString(masterTable);//付款條件
         txtExtaxTotalPrice1C.XDataBind = txtExtaxTotalPrice1C.GetBPMBindingString(masterTable);//總價（未稅）
         rblIsSetLimitofOurTotalLiability1C.XDataBind = rblIsSetLimitofOurTotalLiability1C.GetBPMBindingString(masterTable);//總賠償責任上限
-        hidIsSetLimitofOurTotalLiability1C.XDataBind = hidIsSetLimitofOurTotalLiability1C.GetBPMBindingString(masterTable);
+        //hidIsSetLimitofOurTotalLiability1C.XDataBind = hidIsSetLimitofOurTotalLiability1C.GetBPMBindingString(masterTable);
         txtOtherDesc1C.XDataBind = txtOtherDesc1C.GetBPMBindingString(masterTable);//其他說明事項
 
         hidOurWorkContent.Express = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
         hidOurWorkContent.HiddenExpress = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
-        hidIsSetLimitofOurTotalLiability1C.Express = string.Format("javascript('IsSetLimitofOurTotalLiability1CValueChange',{0})", rblIsSetLimitofOurTotalLiability1C.XDataBind);
-        hidIsSetLimitofOurTotalLiability1C.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1CValueChange',{0})", rblIsSetLimitofOurTotalLiability1C.XDataBind);
+        //hidIsSetLimitofOurTotalLiability1C.Express = string.Format("javascript('IsSetLimitofOurTotalLiability1CValueChange',{0})", rblIsSetLimitofOurTotalLiability1C.XDataBind);
+        rblIsSetLimitofOurTotalLiability1C.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1CValueChange',{0})", rblIsSetLimitofOurTotalLiability1C.XDataBind);
 
         #region BPM綁定主表資料欄位
         //（2 + A）區塊
@@ -257,7 +259,6 @@
         rblIsSetLiquidatedDamages.XDataBind = rblIsSetLiquidatedDamages.GetBPMBindingString(masterTable);//是否需設定逾期違約金
         txtLiquidatedDamagesDailyPercent.XDataBind = txtLiquidatedDamagesDailyPercent.GetBPMBindingString(masterTable);
         txtOtherDesc2A.XDataBind = txtOtherDesc2A.GetBPMBindingString(masterTable);
-        hidIsSetLiquidatedDamages.XDataBind = hidIsSetLiquidatedDamages.GetBPMBindingString(masterTable);
 
         //test123.XDataBind = test123.GetBPMBindingString(masterTable);
         //test123.XDataBind = test123.GetBPMBindingString(masterTable);
@@ -307,8 +308,8 @@
 
         hidOtherSideResponsibilities.Express = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);//佣金代理，交期
         hidOtherSideResponsibilities.HiddenExpress = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);
-        hidIsSetLiquidatedDamages.Express = string.Format("javascript('IsSetLiquidatedDamagesValueChange',{0})", rblIsSetLiquidatedDamages.XDataBind);
-        hidIsSetLiquidatedDamages.HiddenExpress = string.Format("javascript('IsSetLiquidatedDamagesValueChange',{0})", rblIsSetLiquidatedDamages.XDataBind);
+        //hidIsSetLiquidatedDamages.Express = string.Format("javascript('IsSetLiquidatedDamagesValueChange',{0})", rblIsSetLiquidatedDamages.XDataBind);
+        rblIsSetLiquidatedDamages.HiddenExpress = string.Format("javascript('IsSetLiquidatedDamagesValueChange',{0})", rblIsSetLiquidatedDamages.XDataBind);
 
         txtTransPattern2A_OtherDesc.XDataBind = txtTransPattern2A_OtherDesc.GetBPMBindingString(masterTable);
         txtProductName2A.XDataBind = txtProductName2A.GetBPMBindingString(masterTable);
@@ -422,8 +423,8 @@
 
         hidOurInvoiceObject.Express = string.Format("javascript('OurInvoiceObjectIdValueChange',{0})", rblOurInvoiceObjectId.XDataBind);//我方發票開立對象
         hidOurInvoiceObject.HiddenExpress = string.Format("javascript('OurInvoiceObjectIdValueChange',{0})", rblOurInvoiceObjectId.XDataBind);
-        hidrblIsSetLimitofOurTotalLiability5A.Express = string.Format("javascript('IsSetLimitofOurTotalLiability5AValueChange',{0})", rblIsSetLimitofOurTotalLiability5A.XDataBind);
-        hidrblIsSetLimitofOurTotalLiability5A.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability5AValueChange',{0})", rblIsSetLimitofOurTotalLiability5A.XDataBind);
+        //hidrblIsSetLimitofOurTotalLiability5A.Express = string.Format("javascript('IsSetLimitofOurTotalLiability5AValueChange',{0})", rblIsSetLimitofOurTotalLiability5A.XDataBind);
+        rblIsSetLimitofOurTotalLiability5A.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability5AValueChange',{0})", rblIsSetLimitofOurTotalLiability5A.XDataBind);
         //（1~6 + k）區塊
         txtExpectedCooperationContent.XDataBind = txtExpectedCooperationContent.GetBPMBindingString(masterTable);
         txtOurInfo.XDataBind = txtOurInfo.GetBPMBindingString(masterTable);
@@ -456,6 +457,7 @@
         lblTitl5_1B.Text= PageLangs.Get("EForm006_DescContent", "為上限");
         lblTitl6_1A.Text= PageLangs.Get("EForm006_DescContent", "以");
         lblTitl7_1A.Text= PageLangs.Get("EForm006_DescContent", "為上限");
+        lblUploadQuotation_1A.Text= PageLangs.Get("EForm006_DescContent", "[上傳報價單] [上傳訂單(OPTIONAL)]");
         lblTitl8_1C.Text= PageLangs.Get("EForm006_DescContent", "以");
         lblTitl9_1C.Text= PageLangs.Get("EForm006_DescContent", "為上限");
         lblTitl10_2A.Text= PageLangs.Get("EForm006_DescContent", "每日");
@@ -515,6 +517,16 @@
             padding: 1px; /*textbox的高度*/
             background-color: #fff0;
         }
+
+        /*交期、價格字體[上傳報價單] [上傳訂單(OPTIONAL)]*/
+        .yz-xform-field-ele { 
+             display: block;
+             width: 100%;
+             text-align: left;
+             vertical-align: middle;
+             font-size: 15px; /*只有變更這項*/
+             padding: 0 0;
+         }
         .txtOurSideIdentityStyle { /*對方身分使用text*/
             margin-left: 157px;
             margin-bottom: 33px;
@@ -551,7 +563,7 @@
         .txtPerfBondWarrantyQuotaStyle { /*1B履約擔保固，額度text*/
             /*padding: 0px 0px 0px 3px;*/
             margin-left: 120px;
-            margin-bottom: 13px;
+            margin-bottom: 15px;
             width: 3px;
         }
         .lblPerfBondWarrantyQuotaStyle { /*1B履約擔保保固，額度方式label*/
@@ -571,8 +583,10 @@
             margin-bottom: 30px;
         }
         .txtPerfBondProjectPeriod_OtherDescStyle { /*1B履約擔保工程期間方式其他text*/
-            margin-left: 430px;
-            margin-bottom: 593px;
+            margin-left: 70px;
+            margin-bottom: -4px;
+            padding: 0px;
+   
         }
         .txtOurWorkContentStyle { /*1C我方工作內容使用text*/
             margin-left: 120px;
@@ -886,11 +900,13 @@
                                 <asp:ListItem Value="1" id="rblDeliveryDatePriceId_1" type="radio" name="ContractRequirementIdOptions" Text="長期合約，依各訂單" ></asp:ListItem>
                                  <asp:ListItem Value="2" id="rblDeliveryDatePriceId_2" type="radio" name="ContractRequirementIdOptions" Text="單次交易合約，交貨日"></asp:ListItem>
                             <asp:ListItem Value="3" id="rblDeliveryDatePriceId_3" type="radio" name="DeliveryDatePriceIdOptions" Text="其他" ></asp:ListItem>
-                            </aspxform:XRadioButtonList>                           
+                            </aspxform:XRadioButtonList>      
+                             
                              <aspxform:XDateTimePicker ID="dtpDeliveryDateAndPriceDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" style="margin-top: 20px; height:25px"/>
                              <aspxform:XLabel ID="XLabel55" runat="server" Text="，未稅金額"></aspxform:XLabel>
                              <aspxform:XTextBox ID="txtDeliveryDateAndPriceExtaxPrice" BorderWidth="1" BorderColor="#DCDCDC" runat="server" style="margin-top: 20px; height:25px" CssClass="txteliveryDateAndPriceExStyle  bottom-0 start-0 translate-middle-x"/>
                              <aspxform:XTextBox ID="txtDeliveryDateAndPrice_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x"/>
+                         <aspxform:XLabel ID="lblUploadQuotation_1A" runat="server" Text="[上傳報價單] [上傳訂單(OPTIONAL)]" ></aspxform:XLabel>
                          </div>
                     </div>
                 
@@ -918,7 +934,7 @@
                                      </aspxform:XCheckBoxList>
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                
+                                <aspxform:XTextBox ID="txtOurResponsibilities1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -933,7 +949,7 @@
                                         <asp:ListItem Text="訂單" Value="2" />
                                         <asp:ListItem Text="其他" Value="3" />
                                      </aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtQualityBasis1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtQualityBasis1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -942,11 +958,12 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "如為寄庫交易，客戶領用期限")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XRadioButtonList ID="rblIsHasCustomerUsePeriod" runat="server" RepeatDirection="Vertical">
+                                <aspxform:XRadioButtonList ID="rblIsHasCustomerUsePeriod" runat="server" RepeatDirection="Horizontal" >
                                 <asp:ListItem Value="Y" id="rblIsHasCustomerUsePeriod_Y" type="radio" name="IsHasCustomerUsePeriodOptions" Text="有，交貨後" ></asp:ListItem>
                                 <asp:ListItem Value="N" id="rblIsHasCustomerUsePeriod_N" type="radio" name="IsHasCustomerUsePeriodOptions" Text="無"></asp:ListItem>
                             </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtCustomerUsePeriodAfterDeliveryDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtCustomerUsePeriodAfterDeliveryDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidIsHasCustomerUsePeriod" runat="server" HiddenInput="true" style="visibility: hidden;" ></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -963,7 +980,6 @@
                                 <aspxform:XLabel ID="lblTitl6_1A" runat="server"></aspxform:XLabel></br>
                                 <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl7_1A" runat="server"></aspxform:XLabel></br>
-                                <aspxform:XTextBox ID="hidIsSetLimitofOurTotalLiability1A" runat="server" HiddenInput="true" style="visibility: hidden;"></aspxform:XTextBox>
                         </div>
 
                         </div>
@@ -1042,17 +1058,24 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "工期")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="XLabel3" runat="server" Text="開工日"></aspxform:XLabel></br>
-                                <aspxform:XDateTimePicker ID="dtpStartDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XLabel ID="XLabel2" runat="server" Text="完工日"></aspxform:XLabel></br>
+
+                                <aspxform:XLabel ID="XLabel3" runat="server" Text="開工日"></aspxform:XLabel>
+                
+                                <aspxform:XDateTimePicker ID="dtpStartDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" class="datepicker-toggle-button"/>
+                           
+                                    <aspxform:XLabel ID="XLabel2" runat="server" Text="完工日"></aspxform:XLabel></br>
                                 <aspxform:XDateTimePicker ID="dtpEndDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                              
                                 <aspxform:XLabel ID="XLabel4" runat="server" Text="試車期"></aspxform:XLabel></br>
                                 <aspxform:XDateTimePicker ID="dtpTrialPeriodStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" /></br>
                                 <aspxform:XDateTimePicker ID="dtpTrialPeriodEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                             
                                 <aspxform:XLabel ID="XLabel5" runat="server" Text="預計驗收通過日"></aspxform:XLabel></br>
                                 <aspxform:XDateTimePicker ID="dtpEstimatedAccDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                    
+
+                               
                             </div>
+
                         </div>
 
 
@@ -1108,16 +1131,18 @@
                             <%=PageLangs.Get("EForm054_CarClass", "業主付款項目")%>
                         </div>
                         <div class="col-10 ContentB" >
-                            <aspxform:XTextBox ID="hidIsHasOwnerPaymentItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XRadioButtonList ID="rblIsHasOwnerPaymentItem" runat="server" RepeatDirection="Vertical">
                                 <asp:ListItem Value="NO" id="rblIsHasOwnerPaymentItem_N" type="radio" name="IsHasOwnerPaymentItemOptions" Text="無" ></asp:ListItem>
                                 <asp:ListItem Value="YES" id="rblIsHasOwnerPaymentItem_Y" type="radio" name="IsHasOwnerPaymentItemOptions" Text="有=>是否已註記在報價單中"></asp:ListItem>   
                             </aspxform:XRadioButtonList>
-                            <aspxform:XRadioButtonList ID="rblIsOwnerPaymentItemNotedInTheQuotation" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="NO" id="rblIsOwnerPaymentItemNotedInTheQuotation_Y" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="是" Selected="True"></asp:ListItem>
-                                <asp:ListItem Value="YES" id="rblIsOwnerPaymentItemNotedInTheQuotation_N" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="否，請說明業主付款項目"></asp:ListItem>   
+                     
+                                <aspxform:XRadioButtonList ID="rblIsOwnerPaymentItemNotedInTheQuotation" runat="server" RepeatDirection="Horizontal">
+                                <asp:ListItem Value="Y" id="rblIsOwnerPaymentItemNotedInTheQuotation_Y" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="是" ></asp:ListItem>
+                                <asp:ListItem Value="N" id="rblIsOwnerPaymentItemNotedInTheQuotation_N" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="否，請說明業主付款項目"></asp:ListItem>   
                             </aspxform:XRadioButtonList>
-                            <aspxform:XTextBox ID="txtOwnerPaymentItemDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtOwnerPaymentItemDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                             
+                            
                         </div>
                     </div>
                       <div class="row TBborder">
@@ -1135,8 +1160,8 @@
                                      </aspxform:XCheckBoxList>
                                             <aspxform:XLabel ID="XLabel56" runat="server" text="，方式" CssClass="lblPerfBondProjectPeriodQuotaStyle position-absolute bottom-0 start-0 translate-middle-y"></aspxform:XLabel>
                                             <aspxform:XLabel ID="XLabel57" runat=server text="，方式" CssClass="lblPerfBondWarrantyQuotaStyle position-absolute bottom-0 start-0 translate-middle-y"></aspxform:XLabel>
-                                    <aspxform:XTextBox ID="txtPerfBondProjectPeriodQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="25px" CssClass="txtPerfBondProjectPeriodQuotaStyle position-absolute bottom-0 start-0 translate-middle-y"></aspxform:XTextBox>
-                                    <aspxform:XTextBox ID="txtPerfBondWarrantyQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="25px" CssClass="txtPerfBondWarrantyQuotaStyle position-absolute bottom-0 start-0 translate-middle-y"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtPerfBondProjectPeriodQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondProjectPeriodQuotaStyle position-absolute bottom-0 start-0 translate-middle-y"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtPerfBondWarrantyQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondWarrantyQuotaStyle position-absolute bottom-0 start-0 translate-middle-y"></aspxform:XTextBox>
                                     <aspxform:XTextBox ID="txtPerfBond_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="25px" style="visibility: hidden;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                                             
                    
@@ -1147,7 +1172,7 @@
                                         <asp:ListItem Text="票據" Value="2" />
                                         <asp:ListItem Text="其他" Value="3" />
                                      </aspxform:XCheckBoxList>
-                                            <aspxform:XTextBox ID="txtPerfBondProjectPeriod_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="25px" CssClass="txtPerfBondProjectPeriod_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-y"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="txtPerfBondProjectPeriod_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="20px" CssClass="txtPerfBondProjectPeriod_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-y"></aspxform:XTextBox>
 
                             </div>
 
@@ -1172,7 +1197,6 @@
                             <aspxform:XLabel ID="lblTitl3_1B" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesCumUpperLimitPerth" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                             <aspxform:XLabel ID="XLabel7" runat=server text="‰"></aspxform:XLabel>
-                            <aspxform:XTextBox ID="hidIsAgreeLiquidatedDamages" runat="server" HiddenInput="true" style="visibility: hidden;"></aspxform:XTextBox>
                         </div>
                     </div>
 
@@ -1189,7 +1213,6 @@
                             <aspxform:XLabel ID="lblTitl4_1B" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                             <aspxform:XLabel ID="lblTitl5_1B" runat="server"></aspxform:XLabel></br>
-                            <aspxform:XTextBox ID="hidIsSetLimitofOurTotalLiability1B" runat="server" HiddenInput="true" style="visibility: hidden;"></aspxform:XTextBox>
                         </div>
                     </div>
                         <div class="row TBborder">
@@ -1284,7 +1307,6 @@
                                 <aspxform:XLabel ID="lblTitl8_1C" runat="server"></aspxform:XLabel></br>
                                 <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl9_1C" runat="server"></aspxform:XLabel></br>
-                                <aspxform:XTextBox ID="hidIsSetLimitofOurTotalLiability1C" runat="server" HiddenInput="true" style="visibility: hidden;"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" >
@@ -1641,7 +1663,6 @@
                                 <aspxform:XLabel ID="lblTitl10_2A" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtLiquidatedDamagesDailyPercent" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="XLabel8" runat="server">%</aspxform:XLabel></br>
-                      <aspxform:XTextBox ID="hidIsSetLiquidatedDamages" runat="server" HiddenInput="true" style="visibility: hidden;"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2272,7 +2293,6 @@
                             <aspxform:XLabel ID="lblTitl11_5A" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc5A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             <aspxform:XLabel ID="lblTitl12_5A" runat="server"></aspxform:XLabel></br>
-                                <aspxform:XTextBox ID="hidrblIsSetLimitofOurTotalLiability5A" runat="server" HiddenInput="true" style="visibility: hidden;"></aspxform:XTextBox>
                         </div>
                         </div>
                         <div class="row TBborder">
@@ -2449,8 +2469,9 @@
                     chkOurResponsibilitiesId1AValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesId1AValue","請選擇我方責任事項") %>',
                     dtpOurResponsibilitiesStartDate1AValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesStartDate1AValue","請填寫保固期間") %>',
                     chkQualityBasisId1AValue: '<%= PageLangs.Get("EForm106_QualityBasisId1AValue","請選擇品質依據") %>',
+                    txtQualityBasis1A_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
                     rblIsHasCustomerUsePeriodValue: '<%= PageLangs.Get("EForm106_IsHasCustomerUsePeriodValue","請選擇如為寄庫交易，客戶領用期限") %>',
-                    rblIsSetLimitofOurTotalLiability1AValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability1AValue","123請選擇是否設定我方總賠償責任上限") %>',
+                    rblIsSetLimitofOurTotalLiability1AValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability1AValue","請選擇是否設定我方總賠償責任上限") %>',
                     txtLimitofOurTotalLiabilityDesc1AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc1A","請填寫上限") %>',
                     //1B
                     txtProjectNameValue: '<%= PageLangs.Get("EForm106_ProjectNameValue","請填寫工程名稱") %>',
@@ -2464,9 +2485,9 @@
                     txtPricingModel_OtherDesc: '<%= PageLangs.Get("EForm106_PricingModel_OtherDesc","請填寫其他") %>',
                     rblIsHasOwnerPaymentItemValue: '<%= PageLangs.Get("EForm106_IsHasOwnerPaymentItemValue","請選擇業主付款項目") %>',
                     rblIsAgreeLiquidatedDamagesValue: '<%= PageLangs.Get("EForm106_IsAgreeLiquidatedDamagesValue","請選擇是否同意逾期違約金") %>',
-                    txtAgreeLiquidatedDamagesDaysValue: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesDaysValue","選擇是，請填寫天數") %>',
-                    txtAgreeLiquidatedDamagesDaysPerthValue: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesDaysPerthValue","選擇是，請填寫‰") %>',
-                    txtAgreeLiquidatedDamagesCumUpperLimitPerth: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesCumUpperLimitPerth","選擇是，請填寫累計上限‰") %>',
+                    txtAgreeLiquidatedDamagesDaysValue: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesDaysValue","同意逾期違約金，請填寫天數") %>',
+                    txtAgreeLiquidatedDamagesDaysPerthValue: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesDaysPerthValue","同意逾期違約金，請填寫‰") %>',
+                    txtAgreeLiquidatedDamagesCumUpperLimitPerth: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesCumUpperLimitPerth","同意逾期違約金，請填寫累計上限‰") %>',
                     rblIsSetLimitofOurTotalLiability1BValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability1BValue","請選擇是否設定我方總賠償責任上限") %>',
                     txtLimitofOurTotalLiabilityDesc1BValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc1BValue","請填寫上限") %>',
 
@@ -2565,6 +2586,6 @@
             });
         </script>
 
-    <script src="../../scripts/eForm/eform106.js?202304300008"></script>
+    <script src="../../scripts/eForm/eform106.js?202304300009"></script>
 </body>
 </html>
