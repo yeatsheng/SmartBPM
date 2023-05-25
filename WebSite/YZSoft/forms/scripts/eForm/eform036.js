@@ -57,11 +57,12 @@ function validation(data) {
         for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
             var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
             var $source = $tr.find('#hidSourceData1 input');
-            var $label = $tr.find('#lblSourceData2 span');
+            var $label = $tr.find('#lblSourceData4 span');
             var $change = $tr.find('#hidChangeData1 input');
+            var $dtp = $tr.find('#dtpChangeData4 input');
             var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
             var rowd2Num = $tr.find('#gnoD2 span').html();
-            if (($source.val() == '' && $label.text() == '') || $change.val() == '') {
+            if (($source.val() == '' && $label.text() == '') || ($change.val() == '' && $dtp.val() == '')) {
                 msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
                 result = false;
                 if (msg != '') alert(msg);
@@ -192,7 +193,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkItemData(val, target, $(target).parent().find('#lblSourceData2'));
+            GetWorkItemData(val, target, $(target).parent().find('#lblSourceData4'));
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -344,7 +345,7 @@ function GetFormData(doctype) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
+function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, SystemId, SystemsubId) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -390,6 +391,8 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
                         $('#tableD1').find('tr #txtSource:eq(' + i + ')').show();
                         $('#tableD1').find('tr #txtSource:eq(' + i + ') textarea').val(SourceData1[i]);
                     }
+                    else if (source === 'Label')
+                        $('#tableD1').find('tr #lblSourceData4:eq(' + i + ')').show();
                     else if (source === 'AutoComplete') {
                         var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
                         var $table = $tr.find('div#divAtcSourceData table');
@@ -406,6 +409,17 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
                         $('#tableD1').find('tr #txtChange:eq(' + i + ')').show();
                         $('#tableD1').find('tr #txtChange:eq(' + i + ') textarea').val(ChangeData1[i]);
                     }
+                    else if (change === 'DropDownList') {
+                        $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').show();
+                        if (SystemId === '3' && SystemsubId === '3') {
+                            if (ChangeColumnType[i] === '2') {
+                                GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), "20230323", ChangeData1[i]);
+                            }
+
+                        }
+                    }
+                    else if (change == 'CalendarPicker')
+                        $('#tableD1').find('tr #dtpChangeData4:eq(' + i + ')').show();
                     else if (change === 'AutoComplete') {
                         var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
                         var $table = $tr.find('div#divAtcChangeData table');
@@ -421,7 +435,8 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1) {
                 }
             }
 
-            $(table).find('div:not(#gnoD2,#lblSourceData2) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
+            $('#tableD1').find('div:not(#lblChangeInfo,#gnoD2,#lblSourceData4) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
+            $('#tableD1').find('#lblChangeInfo .yz-xform-field-wrap').removeClass('bg-white');
 
             TOPCO.showLoading(false);
         },
@@ -629,7 +644,8 @@ function GetWorkData(cocode, empno, date, projno) {
     });
 }
 //取得專案名稱
-function GetProjects(target,querydate) {
+function GetProjects(target, querydate, val) {
+    if (val === '' || val === undefined) val === 0;
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
     TOPCO.showLoading();
@@ -643,6 +659,7 @@ function GetProjects(target,querydate) {
                 $(target).find('select').append($('<option>').val(v.PROJNO).text(v.PROJNO + '-' + v.DSC));
             });
             TOPCO.showLoading(false);
+            $(target).find('select').val(val);
         },
         error: function (jqXHR, textStatus, errorThrown) {
             TOPCO.showLoading(false);

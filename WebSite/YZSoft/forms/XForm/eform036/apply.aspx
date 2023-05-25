@@ -85,6 +85,7 @@
 
         txtSource.XDataBind = txtSource.GetBPMBindingString(d2Table);
         txtChange.XDataBind = txtChange.GetBPMBindingString(d2Table);
+        dtpChangeData4.XDataBind = dtpChangeData4.GetBPMBindingString(d2Table);
         ddlSourceData.XDataBind = ddlSourceData.GetBPMBindingString(d2Table);
         ddlChangeData.XDataBind = ddlChangeData.GetBPMBindingString(d2Table);
 
@@ -98,7 +99,7 @@
 
         txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
         txtSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
-        lblSourceData2.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
+        lblSourceData4.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
         dtpSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
@@ -107,7 +108,7 @@
         lblChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
-        dtpChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
+        dtpChangeData4.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
         ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
 
@@ -126,7 +127,7 @@
 
         hidSourceData1.XDataBind = hidSourceData1.GetBPMBindingString(d2Table);
         hidChangeData1.XDataBind = hidChangeData1.GetBPMBindingString(d2Table);
-        lblSourceData2.XDataBind = lblSourceData2.GetBPMBindingString(d2Table);
+        lblSourceData4.XDataBind = lblSourceData4.GetBPMBindingString(d2Table);
     }
     /// <summary>
     /// 初始化多語系
@@ -358,7 +359,7 @@
                                                             </td>
                                                             <td class="table-light">
                                                                 <aspxform:XTextBox ID="txtSource" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                                <aspxform:XLabel ID="lblSourceData2" runat="server" Text=""></aspxform:XLabel>
+                                                                <aspxform:XLabel ID="lblSourceData4" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlSourceData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblSource" runat="server" RepeatDirection="Horizontal">
                                                                 </aspxform:XRadioButtonList>
@@ -385,7 +386,7 @@
                                                                 <div id="divAtcChangeData">
                                                                     <uc3:UcAtcCostCentre runat="server" ID="UcAtcChange" />
                                                                 </div>
-                                                                <aspxform:XDateTimePicker ID="dtpChange" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                                <aspxform:XDateTimePicker ID="dtpChangeData4" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                                                 <br /><aspxform:XDropDownList ID="ddlNewWorkType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -458,6 +459,9 @@
 
             TOPCO.FnsReady.push(function () {
                 TOPCO.lockRejectForm();
+                var master = agent.FormTablesByName.FRM036.Rows[0];
+                var systemid = master['SystemId'];
+                var systemsubid = master['ReportClass'];
                 var d1length = agent.FormTablesByName.FRM036_D1.Rows.length;
                 var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
                 var changecolumn = [];
@@ -475,7 +479,7 @@
                         sourcedata1.push(row['SourceData1']);
                         changedata1.push(row['ChangeData1']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1, changedata1);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1, changedata1, systemid, systemsubid);
                 }
             });
             validateMsg = {
