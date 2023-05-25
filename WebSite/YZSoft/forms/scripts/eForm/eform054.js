@@ -234,7 +234,7 @@ function rblCarportTypeapply(val, e, target) {
 
     //車位種類(rblCarportType)=收費停車位(value=2)開放時間
     if (val == '2') {
-        if (!(today >= "1201" && today <= "1220" || today >= "0601" && today <= "0620")) {      
+        if (!(today >= "1201" && today <= "1220" || today >= "0512" && today <= "0612")) {      
             msg1 += (validateMsg['errCarportType'] + '\n');
 
             if (msg1 != '') alert(msg1);
