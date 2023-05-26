@@ -58,7 +58,7 @@
             }
 
             //顯示接案人上傳檔案欄位
-            if (bpStation.Equals("B") || bpStation.Equals("G") || bpStation.Equals("Finish"))
+            if (bpStation.Equals("G") || bpStation.Equals("Finish"))
             {
                 if (formData.FRM029.SystemId.Equals("007") && formData.FRM029.ApplyType.Equals("3"))
                 {
@@ -129,6 +129,22 @@
             if (string.IsNullOrEmpty(hfDataPid.Value))
             {
                 uceFormComment.Visible = false;
+            }
+
+
+            if (bpStation.Equals("H")
+                && LoginUser.UserID.Equals(processSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "ERP_MIS")))
+            {
+                if (formData.FRM029.SystemId.Equals("700") || formData.FRM029.SystemId.Equals("701"))
+                {
+                    var isAccountingDept = srv.IsAccountingDept(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID);
+                    if (!isAccountingDept)
+                    {
+                        //會簽人員關卡 且 簽核人為 ERP主管 且 系統名稱 = (ERP會計系統(700) 或 ERP出納系統(701)) 且 申請人員部門非財會單位
+                        //顯示提示訊息
+                        lblNotAccoutingDeptTip.Visible = true;
+                    }
+                }
             }
         }
 
@@ -255,6 +271,7 @@
                         </div>
                         <div class="col-10 ContentA BrText AlignL">
                             <label id="lblSystemName"></label>
+                            <label class="font-red ml-2" id="lblNotAccoutingDeptTip" runat="server" visible="false"><%=PageLangs.Get("EForm029_NotAccoutingDeptTip", "(申請人員的部門非財會部門)")%></label>
                         </div>
                     </div>
 

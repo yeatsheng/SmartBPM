@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -89,6 +90,18 @@ public class FRM029Service
     {
         if (formData.FRM029.SystemId.Equals("007"))
         {
+            //公司機密檔案複製申請
+            if (formData.FRM029.ApplyType.Equals("3"))
+            {
+                var contentValue = JsonConvert.DeserializeObject<List<ApplyTypeValue>>(formData.FRM029.ContentValue);
+                ApplyTypeValue byMedia = contentValue.FirstOrDefault(x => x.KeyName == "ByMedia");
+
+                if (byMedia != null && byMedia.Value.Equals("5"))
+                {
+                    return "PRJ_MIS";
+                }
+            }
+
             return GetFRM029R2_BPRoleID(formData);
         }
         else
@@ -506,4 +519,19 @@ public class FRM029Service
 
         return isStaff;
     }
+}
+
+public class ApplyTypeValue
+{
+    public int Row_Idx { get; set; }
+    public int Cell_Idx { get; set; }
+    public int Idx { get; set; }
+    public string TagName { get; set; }
+    public string Required { get; set; }
+    public string KeyName { get; set; }
+    public string Value { get; set; }
+    public string HeaderName { get; set; }
+    public string EditStation { get; set; }
+    public string InvisibleStation { get; set; }
+
 }

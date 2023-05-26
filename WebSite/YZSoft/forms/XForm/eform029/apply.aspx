@@ -47,7 +47,6 @@
         {
             hfTempDataDid.Value = Request["did"].ToString();
             hfIsReject.Value = "N";
-            hfIsAccounttingDept.Value = srv.IsAccountingDept(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID) ? "Y" : "N";
         }
         else if (Request["tid"] != null)
         {
@@ -59,6 +58,7 @@
             hfIsReject.Value = "Y";
         }
         hfTempData.Value = GetJsonFormData<Form029Data>();
+        hfIsAccounttingDept.Value = srv.IsAccountingDept(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID) ? "Y" : "N";
 
         // 多國語處理
         InitializeLang();

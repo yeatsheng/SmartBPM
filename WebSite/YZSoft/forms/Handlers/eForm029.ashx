@@ -824,18 +824,3 @@ public class ApplyTypeContentListItem
     public string TitleKey { get; set; }
 }
 
-public class ApplyTypeValue
-{
-    public int Row_Idx { get; set; }
-    public int Cell_Idx { get; set; }
-    public int Idx { get; set; }
-    public string TagName { get; set; }
-    public string Required { get; set; }
-    public string KeyName { get; set; }
-    public string Value { get; set; }
-    public string HeaderName { get; set; }
-    public string EditStation { get; set; }
-    public string InvisibleStation { get; set; }
-
-}
-
