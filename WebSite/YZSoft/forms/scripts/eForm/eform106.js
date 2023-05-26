@@ -77,14 +77,13 @@ function validation(data) {
     var frm106 = data['FormData']['FRM106'];
 
     debugger;
-
     // 获取附件项的父元素
-    var attachmentsContainer = document.getElementById("ext-element-185");
+    //var attachmentsContainer = document.getElementById("ext-element-185");
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");    
     // 获取所有附件项
     var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
     // 计算附件数量
     var attachmentCount = attachmentItems.length;
-    //console.log("附件数量：" + attachmentCount);
 
     if (frm106['SalesmanEmpNo'] == '') {
         msg += (validateMsg['atcSalesmanEmpNoValue'] + '\n');
@@ -249,6 +248,15 @@ function validation(data) {
             msg += (validateMsg['rblIsHasOwnerPaymentItemValue'] + '\n');
             result = false;
         }
+        if (frm106['IsHasOwnerPaymentItem'] == 'YES') {
+            if (frm106['IsOwnerPaymentItemNotedInTheQuotation'] == 'N') {
+                if (frm106['txtOwnerPaymentItemDesc'] == '') {
+                    msg += (validateMsg['txtOwnerPaymentItemDescValue'] + '\n');
+                    result = false;
+                }
+            }
+            
+        }
         //履約擔保
 
         //是否同意逾期違約金
@@ -285,6 +293,7 @@ function validation(data) {
                 result = false;
             }
         }
+        debugger;
         if (attachmentCount < 2) {//附件數量
             msg += (validateMsg['AttachFilesValue_1B'] + '\n');
             result = false;
@@ -376,6 +385,7 @@ function validation(data) {
                 result = false;
             }
         }
+        debugger;
         if (frm106['IsSpotDistributionExclusive'] == '') {//獨家
             msg += (validateMsg['rblIsSpotDistributionExclusiveValue'] + '\n');
             result = false;
@@ -943,38 +953,38 @@ function PricingModelIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 
     if (val == "4") {
-        $('#txtLeasePurpose_OtherDesc input').attr('disabled', false);
+        $('#txtPricingModel_OtherDesc input').attr('disabled', false);
+        
     }
     else {
-        $('#txtLeasePurpose_OtherDesc input').attr('disabled', true);
-        $('#txtLeasePurpose_OtherDesc input').val('');//清空
+        $('#txtPricingModel_OtherDesc input').attr('disabled', true);
+        $('#txtPricingModel_OtherDesc input').val('');//清空
     }
 
     
     return true;
 }
-debugger;
+
 function IsHasOwnerPaymentItemValueChange(val, e, target) {//1B業主付款項目
-    if (val == "YES") {
-        $('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').attr('disabled', false);
-        $('#rblIsOwnerPaymentItemNotedInTheQuotation_N input').attr('disabled', false);
-        document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_Y").style.display = "block";
-        document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_N").style.display = "block";
-        document.getElementById("txtOwnerPaymentItemDesc").style.display = "block";
-    }
-    else {
+    debugger;
+    if (val == "NO") {
+        $('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').prop('checked', false);
+        $('#rblIsOwnerPaymentItemNotedInTheQuotation_N input').prop('checked', false);
         $('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').attr('disabled', true);
         $('#rblIsOwnerPaymentItemNotedInTheQuotation_N input').attr('disabled', true);
         $('#txtOwnerPaymentItemDesc input').attr('disabled', true);
-        document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_Y").style.display = "none";
-        document.getElementById("rblIsOwnerPaymentItemNotedInTheQuotation_N").style.display = "none";
-        document.getElementById("txtOwnerPaymentItemDesc").style.display = "none";
-        
+        $('#txtOwnerPaymentItemDesc input').val('');//清空
     }
-
-
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-    return true;
+    else if (val == "YES") {
+        $('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').attr('disabled', false);
+        $('#rblIsOwnerPaymentItemNotedInTheQuotation_N input').attr('disabled', false);
+        $('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').prop('checked', true);
+        $('#txtOwnerPaymentItemDesc input').attr('disabled', false);
+    }
+    else {
+        $('#txtOwnerPaymentItemDesc input').attr('disabled', true);
+        $('#txtOwnerPaymentItemDesc input').val('');
+    }
 }
 
 function IsAgreeLiquidatedDamagesValueChange(val, e, target) {//1B是否同意逾期違約金
@@ -1810,10 +1820,11 @@ function OtherSideResponsibilitiesIdValueChange(val, e, target) {
 }
 
 function IsSetLiquidatedDamagesValueChange(val, e, target) {//2a是否同意逾期違約金
+
     if (val == "N") {
         $('#txtLiquidatedDamagesDailyPercent input').attr('disabled', true);
         $('#txtLiquidatedDamagesDailyPercent input').val('');//清空
-        
+        document.getElementById("txtLiquidatedDamagesDailyPercent").style.display = "none";
         document.getElementById("lblTitl10_2A").style.display = "none";
         document.getElementById("XLabel8").style.display = "none";
     }
