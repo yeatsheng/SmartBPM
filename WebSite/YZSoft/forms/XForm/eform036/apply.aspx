@@ -81,11 +81,15 @@
         hidNewCDeptNo.XDataBind = hidNewCDeptNo.GetBPMBindingString(d2Table);
         hidNewCDeptAbbv.XDataBind = hidNewCDeptAbbv.GetBPMBindingString(d2Table);
 
-        txtSource.XDataBind = txtSource.GetBPMBindingString(d2Table);
-        txtChange.XDataBind = txtChange.GetBPMBindingString(d2Table);
+        txtSourceData5.XDataBind = txtSourceData5.GetBPMBindingString(d2Table);
+        txtChangeData5.XDataBind = txtChangeData5.GetBPMBindingString(d2Table);
         dtpChangeData4.XDataBind = dtpChangeData4.GetBPMBindingString(d2Table);
         ddlSourceData.XDataBind = ddlSourceData.GetBPMBindingString(d2Table);
         ddlChangeData.XDataBind = ddlChangeData.GetBPMBindingString(d2Table);
+        ddlOldWorkType.XDataBind = ddlOldWorkType.GetBPMBindingString(d2Table);
+        ddlNewWorkType.XDataBind = ddlNewWorkType.GetBPMBindingString(d2Table);
+        ddlSourceData3.XDataBind = ddlSourceData3.GetBPMBindingString(d2Table);
+        lblSourceData4.XDataBind = lblSourceData4.GetBPMBindingString(d2Table);
 
 
 
@@ -96,13 +100,13 @@
 
 
         txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
-        txtSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
+        txtSourceData5.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
         lblSourceData4.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
         dtpSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
         ddlSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
-        txtChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
+        txtChangeData5.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
         lblChangeData1.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
@@ -116,16 +120,15 @@
         ddlNewWorkType.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
         ddlNewWorkType1.HiddenExpress = string.Format("javascript('ChangeValueChange1',{0})", ddlSourceData.XDataBind);
 
-        hidSourceData1.Express = string.Format("javascript('TextValueChange',{0})", txtSource.XDataBind);
-        hidSourceData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtSource.XDataBind);
-        hidChangeData1.Express = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
-        hidChangeData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
+        hidSourceData1.Express = string.Format("javascript('TextValueChange',{0})", ddlSourceData.XDataBind);
+        hidSourceData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", ddlSourceData.XDataBind);
+        //hidChangeData1.Express = string.Format("javascript('TextValueChange',{0})", txtChangeData5.XDataBind);
+        //hidChangeData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtChangeData5.XDataBind);
         hidChangeData1.Express = string.Format("javascript('TextValueChange',{0})", ddlChangeData.XDataBind);
         hidChangeData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", ddlChangeData.XDataBind);
 
         hidSourceData1.XDataBind = hidSourceData1.GetBPMBindingString(d2Table);
         hidChangeData1.XDataBind = hidChangeData1.GetBPMBindingString(d2Table);
-        lblSourceData4.XDataBind = lblSourceData4.GetBPMBindingString(d2Table);
     }
     /// <summary>
     /// 初始化多語系
@@ -358,7 +361,7 @@
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="table-light">
-                                                                <aspxform:XTextBox ID="txtSource" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="txtSourceData5" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblSourceData4" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlSourceData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblSource" runat="server" RepeatDirection="Horizontal">
@@ -376,7 +379,7 @@
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
-                                                                <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="txtChangeData5" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblChangeData1" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlChangeData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XDropDownList ID="ddlNewWorkType1" runat="server" CssClass="w-100"></aspxform:XDropDownList>
@@ -467,6 +470,7 @@
                 var changecolumn = [];
                 var sourcedata1 = [];
                 var changedata1 = [];
+                var sourcedata4 = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
                 if (d1length > 0) {
                     GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode);
@@ -477,9 +481,10 @@
                         var row = agent.FormTablesByName.FRM036_D2.Rows[i];
                         changecolumn.push(row['ChangeColumnType']);
                         sourcedata1.push(row['SourceData1']);
+                        sourcedata4.push(row['SourceData4']);
                         changedata1.push(row['ChangeData1']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1, changedata1, systemid, systemsubid);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1, sourcedata4, changedata1, systemid, systemsubid);
                 }
             });
             validateMsg = {

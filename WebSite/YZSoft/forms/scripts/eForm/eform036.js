@@ -54,21 +54,22 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
-        for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
-            var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
-            var $source = $tr.find('#hidSourceData1 input');
-            var $label = $tr.find('#lblSourceData4 span');
-            var $change = $tr.find('#hidChangeData1 input');
-            var $dtp = $tr.find('#dtpChangeData4 input');
-            var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
-            var rowd2Num = $tr.find('#gnoD2 span').html();
-            if (($source.val() == '' && $label.text() == '') || ($change.val() == '' && $dtp.val() == '')) {
-                msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
-                result = false;
-                if (msg != '') alert(msg);
-                return false;
-            }
-        }
+        //for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
+        //    var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
+        //    var $source = $tr.find('#hidSourceData1 input');
+        //    var $label = $tr.find('#lblSourceData4 span');
+        //    var $change = $tr.find('#hidChangeData1 input');
+        //    var $dtp = $tr.find('#dtpChangeData4 input');
+        //    var $txt = $tr.find('#txtChangeData5 input');
+        //    var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
+        //    var rowd2Num = $tr.find('#gnoD2 span').html();
+        //    if (($source.val() == '' && $label.text() == '') || ($change.val() == '' && $dtp.val() == '' && $txt.val() == '')) {
+        //        msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
+        //        result = false;
+        //        if (msg != '') alert(msg);
+        //        return false;
+        //    }
+        //}
     }
 
     if (msg != '') alert(msg);
@@ -349,7 +350,7 @@ function GetFormData(doctype) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, SystemId, SystemsubId) {
+function GetControl(obj, ChangeColumnType, SourceData1 ,SourceData4, ChangeData1, SystemId, SystemsubId) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -392,11 +393,25 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, SystemId, S
                     var source = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('source');
                     var change = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('change');
                     if (source === 'TextBox') {
-                        $('#tableD1').find('tr #txtSource:eq(' + i + ')').show();
-                        $('#tableD1').find('tr #txtSource:eq(' + i + ') textarea').val(SourceData1[i]);
+                        $('#tableD1').find('tr #txtSourceData5:eq(' + i + ')').show();
+                        $('#tableD1').find('tr #txtSourceData5:eq(' + i + ') textarea').val(SourceData1[i]);
                     }
-                    else if (source === 'Label')
+                    else if (source === 'Label') {
                         $('#tableD1').find('tr #lblSourceData4:eq(' + i + ')').show();
+                        $('#tableD1').find('tr #lblSourceData4:eq(' + i + ') span').text(SourceData4[i]);
+                    }
+                    else if (source === 'DropDownList') {
+                        $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
+                        if (SystemId === '3') {
+                            var projcocode = YZSoft.LoginUser.CoCode;
+                            var projempno = YZSoft.LoginUser.Account;
+                            var $div = $.trim($('#tableD1').find('tr #lblChangeInfo:eq(' + i + ')').text());
+                            var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+                            var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+                            GetWorkData(projcocode, projempno, projdate, projno);
+                            GetWorkItemData(ChangeColumnType[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSourceData4:eq(' + i + ')'));
+                        }
+                    }
                     else if (source === 'AutoComplete') {
                         var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
                         var $table = $tr.find('div#divAtcSourceData table');
@@ -410,15 +425,15 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, SystemId, S
                     }
                     $('#tableD1').find('tr #hidSourceData1:eq(' + i + ') input').val(SourceData1[i]);
                     if (change === 'TextBox') {
-                        $('#tableD1').find('tr #txtChange:eq(' + i + ')').show();
-                        $('#tableD1').find('tr #txtChange:eq(' + i + ') textarea').val(ChangeData1[i]);
+                        $('#tableD1').find('tr #txtChangeData5:eq(' + i + ')').show();
+                        $('#tableD1').find('tr #txtChangeData5:eq(' + i + ') textarea').val(ChangeData1[i]);
                     }
                     else if (change === 'DropDownList') {
                         $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').show();
                         if (SystemId === '3') {
                             GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
                             if (SystemsubId === '3') {
-                                var $div = $('#tableD1').find('tr #lblChangeInfo:eq(' + i + ')').text();
+                                var $div = $.trim($('#tableD1').find('tr #lblChangeInfo:eq(' + i + ')').text());
                                 var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
                                 if (ChangeColumnType[i] === '2') {
                                     GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, ChangeData1[i]);
@@ -584,14 +599,15 @@ function atcCostCentreOnChange(e, row, text) {
     }
 }
 //建越工程日誌取得資料
-function GetWorkItemData(val, target,labelsource) {
+function GetWorkItemData(val, target, labelsource) {
     var resultjobtype = new Set();
     var resultmemojob = new Set();
     var resultmemomate = new Set();
 
     $(target).find('select').empty();
 
-    var data = JSON.parse($('#divdata').text());
+    if ($('#divdata').text() != '')
+        var data = JSON.parse($('#divdata').text());
 
     $.each(data, function (k, v) {
         var workitemdata = v.JOB_TYPE + '_' + v.LAYER_DESC1;
