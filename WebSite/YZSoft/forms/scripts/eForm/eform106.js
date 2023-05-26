@@ -82,7 +82,7 @@ function validation(data) {
     var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");    
     // 获取所有附件项
     var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-    // 计算附件数量
+    // 計算數量
     var attachmentCount = attachmentItems.length;
 
     if (frm106['SalesmanEmpNo'] == '') {
@@ -966,7 +966,6 @@ function PricingModelIdValueChange(val, e, target) {
 }
 
 function IsHasOwnerPaymentItemValueChange(val, e, target) {//1B業主付款項目
-    debugger;
     if (val == "NO") {
         $('#rblIsOwnerPaymentItemNotedInTheQuotation_Y input').prop('checked', false);
         $('#rblIsOwnerPaymentItemNotedInTheQuotation_N input').prop('checked', false);
@@ -1838,8 +1837,10 @@ function IsSetLiquidatedDamagesValueChange(val, e, target) {//2a是否同意逾�
 
 //2c
 function TypeId2CValueChange(val, e, target) {
+    debugger;
     var $hidContractTargetValue = $('#hidContractTarget input').val();
-    var $hidNonOrderTypeValue = $('#hidNonOrderType input').val();
+    var $hidNonOrderTypeValue = $('#hidNonOrderType input').val(); //內部顧問、
+    var $ddlNonOrderTypeValue = $('#ddlNonOrderType input').val();
     var $hidType2CValue = $('#hidType2C input').val();
     if (val == "1") {
         $('#txtOurOrderContent input').attr('disabled', false);
@@ -1855,12 +1856,19 @@ function TypeId2CValueChange(val, e, target) {
         $('#dtpIndustryUnivCoopStartDate input').prop('disabled', true);
         $('#dtpIndustryUnivCoopEndDate input').prop('disabled', true);
 
+        $('#rblNonOrderTypeId_1 input').prop('checked', false);
+        $('#rblNonOrderTypeId_2 input').prop('checked', false);
+        $('#rblNonOrderTypeId_3 input').prop('checked', false);
+        $('#rblNonOrderTypeId_1 input').attr('disabled', true);
+        $('#rblNonOrderTypeId_2 input').attr('disabled', true);
+        $('#rblNonOrderTypeId_3 input').attr('disabled', true);
+
         $('#rblIndustryUnivCoopIPRId_1 input').attr('disabled', true);
         $('#rblIndustryUnivCoopIPRId_2 input').attr('disabled', true);
         $('#rblIndustryUnivCoopIPRId_3 input').attr('disabled', true);
         $('#rblIndustryUnivCoopIPRId_4 input').attr('disabled', true);
         $('#txtNonOrder_OtherDesc input').attr('disabled', true);
-        
+
 
         $('#txtOtherContent input').attr('disabled', true);
         $('#rblNonOrderTypeId input').val('');//清空
@@ -1878,8 +1886,140 @@ function TypeId2CValueChange(val, e, target) {
         $('#txtNonOrder_OtherDesc input').val('');
         $('#txtOtherContent input').val('');
     }
-    else if (val == "2" && $hidNonOrderTypeValue == "內部顧問")
+    else if (val == "2") {
+        $('#rblNonOrderTypeId_1 input').attr('disabled', false);
+        $('#rblNonOrderTypeId_2 input').attr('disabled', false);
+        $('#rblNonOrderTypeId_3 input').attr('disabled', false);
+
+        if (val == "2" && $hidNonOrderTypeValue == "內部顧問") {
+            $('#txtOurOrderContent input').attr('disabled', true);
+            $('#rblNonOrderTypeId input').attr('disabled', false);
+            $('#txtInternalConsMatters input').attr('disabled', false);
+            $('#txtInternalConsFee input').attr('disabled', false);
+            $('#txtInternalConsPaymentTerms input').attr('disabled', false);
+            //$('#dtpInternalConsStartDate input').attr('disabled', false);
+            document.getElementById('dtpInternalConsStartDate').disabled = false;
+            $('#dtpInternalConsEndDate input').attr('disabled', false);
+            $('#txtIndustryUnivCoopProjectName input').attr('disabled', true);
+            $('#txtIndustryUnivCoopTotalCost input').attr('disabled', true);
+            $('#txtIndustryUnivCoopPaymentTerms input').attr('disabled', true);
+            $('#dtpIndustryUnivCoopStartDate input').attr('disabled', true);
+            $('#dtpIndustryUnivCoopEndDate input').attr('disabled', true);
+
+            $('#rblIndustryUnivCoopIPRId_1 input').attr('disabled', true);
+            $('#rblIndustryUnivCoopIPRId_2 input').attr('disabled', true);
+            $('#rblIndustryUnivCoopIPRId_3 input').attr('disabled', true);
+            $('#rblIndustryUnivCoopIPRId_4 input').attr('disabled', true);
+            $('#txtNonOrder_OtherDesc input').attr('disabled', true);
+
+            $('#txtOtherContent input').attr('disabled', true);
+
+            $('#txtOurOrderContent input').val('');;
+            $('#txtIndustryUnivCoopProjectName input').val('');
+            $('#txtIndustryUnivCoopTotalCost input').val('');
+            $('#txtIndustryUnivCoopPaymentTerms input').val('');
+            $('#dtpIndustryUnivCoopStartDate input').val('');
+            $('#dtpIndustryUnivCoopEndDate input').val('');
+            $('#rblIndustryUnivCoopIPRId input').val('');
+            $('#txtNonOrder_OtherDesc input').val('');
+            $('#txtOtherContent input').val('');
+        }
+        else if (val == "2" && $hidNonOrderTypeValue == "產學合作") {
+            $('#txtOurOrderContent input').attr('disabled', true);
+            $('#rblNonOrderTypeId input').attr('disabled', true);
+            $('#txtInternalConsMatters input').attr('disabled', true);
+            $('#txtInternalConsFee input').attr('disabled', true);
+            $('#txtInternalConsPaymentTerms input').attr('disabled', true);
+            $('#dtpInternalConsStartDate input').attr('disabled', true);
+            $('#dtpInternalConsEndDate input').attr('disabled', true);
+            $('#txtIndustryUnivCoopProjectName input').attr('disabled', false);
+            $('#txtIndustryUnivCoopTotalCost input').attr('disabled', false);
+            $('#txtIndustryUnivCoopPaymentTerms input').attr('disabled', false);
+            $('#dtpIndustryUnivCoopStartDate input').attr('disabled', false);
+            $('#dtpIndustryUnivCoopEndDate input').attr('disabled', false);
+
+            $('#rblIndustryUnivCoopIPRId_1 input').attr('disabled', false);
+            $('#rblIndustryUnivCoopIPRId_2 input').attr('disabled', false);
+            $('#rblIndustryUnivCoopIPRId_3 input').attr('disabled', false);
+            $('#rblIndustryUnivCoopIPRId_4 input').attr('disabled', false);
+            $('#txtNonOrder_OtherDesc input').attr('disabled', false);
+
+            $('#txtOtherContent input').attr('disabled', true);
+
+            $('#txtOurOrderContent input').val('');
+            $('#rblNonOrderTypeId input').val('');//清空
+            $('#txtInternalConsMatters input').val('');
+            $('#txtInternalConsFee input').val('');
+            $('#txtInternalConsPaymentTerms input').val('');
+            $('#dtpInternalConsStartDate input').val('');
+            $('#dtpInternalConsEndDate input').val('');
+            $('#txtOtherContent input').val('');
+        }
+        else if (val == "2" && $hidNonOrderTypeValue == "其他") {
+            $('#txtOurOrderContent input').attr('disabled', true);
+            $('#rblNonOrderTypeId input').attr('disabled', true);
+            $('#txtInternalConsMatters input').attr('disabled', true);
+            $('#txtInternalConsFee input').attr('disabled', true);
+            $('#txtInternalConsPaymentTerms input').attr('disabled', true);
+            $('#dtpInternalConsStartDate input').attr('disabled', true);
+            $('#dtpInternalConsEndDate input').attr('disabled', true);
+            $('#txtIndustryUnivCoopProjectName input').attr('disabled', true);
+            $('#txtIndustryUnivCoopTotalCost input').attr('disabled', true);
+            $('#txtIndustryUnivCoopPaymentTerms input').attr('disabled', true);
+            $('#dtpIndustryUnivCoopStartDate input').attr('disabled', true);
+            $('#dtpIndustryUnivCoopEndDate input').attr('disabled', true);
+
+            $('#rblIndustryUnivCoopIPRId_1 input').attr('disabled', true);
+            $('#rblIndustryUnivCoopIPRId_2 input').attr('disabled', true);
+            $('#rblIndustryUnivCoopIPRId_3 input').attr('disabled', true);
+            $('#rblIndustryUnivCoopIPRId_4 input').attr('disabled', true);
+            $('#txtNonOrder_OtherDesc input').attr('disabled', true);
+
+            $('#txtOtherContent input').attr('disabled', false);
+
+            $('#txtOurOrderContent input').val('');//清空
+            $('#rblNonOrderTypeId input').val('');
+            $('#txtInternalConsMatters input').val('');
+            $('#txtInternalConsFee input').val('');
+            $('#txtInternalConsPaymentTerms input').val('');
+            $('#dtpInternalConsStartDate input').val('');
+            $('#dtpInternalConsEndDate input').val('');
+            $('#txtIndustryUnivCoopProjectName input').val('');
+            $('#txtIndustryUnivCoopTotalCost input').val('');
+            $('#txtIndustryUnivCoopPaymentTerms input').val('');
+            $('#dtpIndustryUnivCoopStartDate input').val('');
+            $('#dtpIndustryUnivCoopEndDate input').val('');
+            $('#rblIndustryUnivCoopIPRId input').val('');
+            $('#txtNonOrder_OtherDesc input').val('');
+
+        }
+    }
+    
+    else
     {
+        $('#txtOurOrderContent input').val('');
+        $('#rblNonOrderTypeId input').val('');//清空
+        $('#txtInternalConsMatters input').val('');
+        $('#txtInternalConsFee input').val('');
+        $('#txtInternalConsPaymentTerms input').val('');
+        $('#dtpInternalConsStartDate input').val('');
+        $('#dtpInternalConsEndDate input').val('');
+        $('#txtIndustryUnivCoopProjectName input').val('');
+        $('#txtIndustryUnivCoopTotalCost input').val('');
+        $('#txtIndustryUnivCoopPaymentTerms input').val('');
+        $('#dtpIndustryUnivCoopStartDate input').val('');
+        $('#dtpIndustryUnivCoopEndDate input').val('');
+        $('#rblIndustryUnivCoopIPRId input').val('');
+        $('#txtNonOrder_OtherDesc input').val('');
+        $('#txtOtherContent input').val('');
+    }
+
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+function NonOrderTypeIdValueChange(val, e, target) {
+    debugger;
+    if (val == "2A") {
         $('#txtOurOrderContent input').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', false);
         $('#txtInternalConsMatters input').attr('disabled', false);
@@ -1912,7 +2052,7 @@ function TypeId2CValueChange(val, e, target) {
         $('#txtNonOrder_OtherDesc input').val('');
         $('#txtOtherContent input').val('');
     }
-    else if (val == "2" && $hidNonOrderTypeValue == "產學合作") {
+    else if (val == "2B") {
         $('#txtOurOrderContent input').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', true);
         $('#txtInternalConsMatters input').attr('disabled', true);
@@ -1943,7 +2083,7 @@ function TypeId2CValueChange(val, e, target) {
         $('#dtpInternalConsEndDate input').val('');
         $('#txtOtherContent input').val('');
     }
-    else if (val == "2" && $hidNonOrderTypeValue == "其他") {
+    else if (val == "2C") {
         $('#txtOurOrderContent input').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', true);
         $('#txtInternalConsMatters input').attr('disabled', true);
@@ -1981,32 +2121,9 @@ function TypeId2CValueChange(val, e, target) {
         $('#txtNonOrder_OtherDesc input').val('');
 
     }
-    else
-    {
-        $('#txtOurOrderContent input').val('');
-        $('#rblNonOrderTypeId input').val('');//清空
-        $('#txtInternalConsMatters input').val('');
-        $('#txtInternalConsFee input').val('');
-        $('#txtInternalConsPaymentTerms input').val('');
-        $('#dtpInternalConsStartDate input').val('');
-        $('#dtpInternalConsEndDate input').val('');
-        $('#txtIndustryUnivCoopProjectName input').val('');
-        $('#txtIndustryUnivCoopTotalCost input').val('');
-        $('#txtIndustryUnivCoopPaymentTerms input').val('');
-        $('#dtpIndustryUnivCoopStartDate input').val('');
-        $('#dtpIndustryUnivCoopEndDate input').val('');
-        $('#rblIndustryUnivCoopIPRId input').val('');
-        $('#txtNonOrder_OtherDesc input').val('');
-        $('#txtOtherContent input').val('');
+    else {
+
     }
-
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-    return true;
-}
-function NonOrderTypeIdValueChange(val, e, target) {
-    debugger;
-    
-
 
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());

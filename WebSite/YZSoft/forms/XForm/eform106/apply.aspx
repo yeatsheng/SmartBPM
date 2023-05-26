@@ -336,7 +336,7 @@
         rblTypeId2C.XDataBind = rblTypeId2C.GetBPMBindingString(masterTable);//類型
         hidType2C.XDataBind = hidType2C.GetBPMBindingString(masterTable);
         rblNonOrderTypeId.XDataBind = rblNonOrderTypeId.GetBPMBindingString(masterTable);//內部顧問 、產學合作、其他
-        hidNonOrderType.XDataBind = hidNonOrderType.GetBPMBindingString(masterTable);
+        //hidNonOrderType.XDataBind = hidNonOrderType.GetBPMBindingString(masterTable);
         txtNonOrder_OtherDesc.XDataBind = txtNonOrder_OtherDesc.GetBPMBindingString(masterTable);
         txtOurOrderContent.XDataBind = txtOurOrderContent.GetBPMBindingString(masterTable);
         txtInternalConsFee.XDataBind = txtInternalConsFee.GetBPMBindingString(masterTable);
@@ -1739,7 +1739,7 @@
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="txtNonOrder_OtherDesc" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
                                 <aspxform:XLabel ID="XLabel58" runat=server text=" )"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="hidNonOrderType" runat="server" HiddenInput="true" style="visibility: hidden;"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidNonOrderType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
 
