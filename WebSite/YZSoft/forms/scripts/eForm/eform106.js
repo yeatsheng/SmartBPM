@@ -76,6 +76,16 @@ function validation(data) {
     var msg = '';
     var frm106 = data['FormData']['FRM106'];
 
+    debugger;
+
+    // 获取附件项的父元素
+    var attachmentsContainer = document.getElementById("ext-element-185");
+    // 获取所有附件项
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    // 计算附件数量
+    var attachmentCount = attachmentItems.length;
+    //console.log("附件数量：" + attachmentCount);
+
     if (frm106['SalesmanEmpNo'] == '') {
         msg += (validateMsg['atcSalesmanEmpNoValue'] + '\n');
         result = false;
@@ -94,6 +104,12 @@ function validation(data) {
 
     //1A
     if (frm106['OurSideIdentityId'] == '1' && frm106['ContractTargetId'] == 'A') {
+        //計算附件數量attachmentCount
+        if (attachmentCount < 4) {
+            msg += (validateMsg['AttachFilesValue'] + '\n');
+            result = false;
+        }
+
         if (frm106['TransPatternId1A'] == '') {
             msg += (validateMsg['rblTransPatternId1AValue'] + '\n');
             result = false;
@@ -121,6 +137,10 @@ function validation(data) {
             }
             if (frm106['DeliveryDateAndPriceExtaxPrice'] == '') {//未稅金額
                 msg += (validateMsg['txtDeliveryDateAndPriceExtaxPriceValue'] + '\n');
+                result = false;
+            }
+            if (attachmentCount < 1) {//附件數量
+                msg += (validateMsg['AttachFilesValue_1A'] + '\n');
                 result = false;
             }
         }
@@ -265,6 +285,10 @@ function validation(data) {
                 result = false;
             }
         }
+        if (attachmentCount < 2) {//附件數量
+            msg += (validateMsg['AttachFilesValue_1B'] + '\n');
+            result = false;
+        }
     }
 
     //1C
@@ -304,6 +328,10 @@ function validation(data) {
                 msg += (validateMsg['txtLimitofOurTotalLiabilityDesc1CValue'] + '\n');
                 result = false;
             }
+        }
+        if (attachmentCount < 1) {//附件數量
+            msg += (validateMsg['AttachFilesValue_1C'] + '\n');
+            result = false;
         }
     }
 
@@ -357,6 +385,12 @@ function validation(data) {
                 msg += (validateMsg['rblSpotDistributionExclusiveItemIdValue'] + '\n');
                 result = false;
             }
+            if (frm106['SpotDistributionExclusiveItemId'] == '3') {
+                if (attachmentCount < 1) {//是約定客戶檢查附件數量
+                    msg += (validateMsg['AttachFilesValue_2A1'] + '\n');
+                    result = false;
+                }
+            }
         }
         if (frm106['IsSpotDistributionOperateCompetProd'] == '') {//可否經營競爭性商品
             msg += (validateMsg['rblIsSpotDistributionOperateCompetProdValue'] + '\n');
@@ -388,6 +422,12 @@ function validation(data) {
             if (frm106['CommAgencyExclusiveItemId'] == '') {
                 msg += (validateMsg['rblSpotDistributionExclusiveItemIdValue'] + '\n');
                 result = false;
+            }
+            if (frm106['CommAgencyExclusiveItemId'] == '3') {
+                if (attachmentCount < 1) {//附件數量
+                    msg += (validateMsg['AttachFilesValue_2A2'] + '\n');
+                    result = false;
+                }
             }
         }
         if (frm106['IsCommAgencyOperateCompetitiveProd'] == '') {//可否經營競爭性商品
@@ -480,6 +520,10 @@ function validation(data) {
             msg += (validateMsg['txtSupAgreedItemsValue'] + '\n');
             result = false;
         }
+        if (attachmentCount < 2) {//附件數量
+            msg += (validateMsg['AttachFilesValue_2B'] + '\n');
+            result = false;
+        }
 
     }
     //2C
@@ -497,6 +541,10 @@ function validation(data) {
         if (frm106['TypeId2C'] == '1') {//如選我方接單後的發包
             if (frm106['OurOrderContent'] == '') {
                 msg += (validateMsg['txtOurOrderContentValue'] + '\n');
+                result = false;
+            }
+            if (attachmentCount < 2) {//附件數量
+                msg += (validateMsg['AttachFilesValue_2C1'] + '\n');
                 result = false;
             }
         }
@@ -551,11 +599,18 @@ function validation(data) {
                     result = false;
                 }
             }
-
+            if (attachmentCount < 1) {//附件數量
+                msg += (validateMsg['AttachFilesValue_2C2'] + '\n');
+                result = false;
+            }
         }
         if (frm106['TypeId2C'] == '2' && frm106['NonOrderTypeId'] == '2C') {//非接單後的發包+其他
             if (frm106['OtherContent'] == '') {
                 msg += (validateMsg['txtOtherContentValue'] + '\n');
+                result = false;
+            }
+            if (attachmentCount < 1) {//附件數量
+                msg += (validateMsg['AttachFilesValue_2C3'] + '\n');
                 result = false;
             }
         }
@@ -571,6 +626,10 @@ function validation(data) {
         if (frm106['LeaseSubjectMatterId'] == '1') {//如選不動產，承租目的
             if (frm106['LeasePurposeId'] == '') {
                 msg += (validateMsg['rblLeasePurposeIdValue'] + '\n');
+                result = false;
+            }
+            if (attachmentCount < 2) {//附件數量
+                msg += (validateMsg['AttachFilesValue_3D'] + '\n');
                 result = false;
             }
         }
@@ -678,6 +737,10 @@ function validation(data) {
                 msg += (validateMsg['txtLimitofOurTotalLiabilityDesc5AValue'] + '\n');
                 result = false;
             }
+        }
+        if (attachmentCount < 1) {//附件數量
+            msg += (validateMsg['AttachFilesValue_5A'] + '\n');
+            result = false;
         }
     }
 
@@ -1731,6 +1794,13 @@ function ProcurementOrOEMPriceItemIdValueChange(val, e, target) { //無值
     return true;
 }
 function OtherSideResponsibilitiesIdValueChange(val, e, target) {
+    if (val.includes("5")) {
+        $('#txtOtherSideResponsibilities_OtherDesc input').attr('disabled', false);
+    }
+    else {
+        $('#txtOtherSideResponsibilities_OtherDesc input').attr('disabled', true);
+        $('#txtOtherSideResponsibilities_OtherDesc input').val('');
+    }
     var selectedValues = [];
     $(target).parent().find(':checked').each(function () {
         selectedValues.push($(this).next('label:first').html());

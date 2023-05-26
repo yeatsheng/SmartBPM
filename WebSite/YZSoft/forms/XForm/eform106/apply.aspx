@@ -24,14 +24,14 @@
         uceFormHeader.FormName = formName;
         //divContractTypeId.Enabled = false;//起始標的不可選
 
-
+        
         chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
         hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
         txtOurSideItemDesc.XDataBind = txtOurSideItemDesc.GetBPMBindingString(masterTable);//企業共簽說明
 
         txtOtherSideCompilation.XDataBind = txtOtherSideCompilation.GetBPMBindingString(masterTable);//統編/統一社會信用代碼/身分證d1表
         txtOtherSideFullName.XDataBind = txtOtherSideFullName.GetBPMBindingString(masterTable);//全名d1表
-                                                                                               //ddlSalesmanEmpNo.XDataBind = ddlSalesmanEmpNo.GetBPMBindingString(masterTable);//負責業務
+        //ddlSalesmanEmpNo.XDataBind = ddlSalesmanEmpNo.GetBPMBindingString(masterTable);//負責業務
         rblContractRequirementId.XDataBind = rblContractRequirementId.GetBPMBindingString(masterTable);//需求
         hidContractRequirement.XDataBind = hidContractRequirement.GetBPMBindingString(masterTable);
 
@@ -142,6 +142,7 @@
         rblIsHasOwnerPaymentItem.XDataBind = rblIsHasOwnerPaymentItem.GetBPMBindingString(masterTable);//業主付款項目(無/有)
         //hidIsHasOwnerPaymentItem.XDataBind = hidIsHasOwnerPaymentItem.GetBPMBindingString(masterTable);//業主付款項目(無/有)
         rblIsOwnerPaymentItemNotedInTheQuotation.XDataBind = rblIsOwnerPaymentItemNotedInTheQuotation.GetBPMBindingString(masterTable);//業主付款項目(是/否)
+        
         chkPerfBondId.XDataBind = chkPerfBondId.GetBPMBindingString(masterTable);//履約擔保
         hidPerfBond.XDataBind = hidPerfBond.GetBPMBindingString(masterTable);
         txtPerfBondProjectPeriodQuota.XDataBind = txtPerfBondProjectPeriodQuota.GetBPMBindingString(masterTable);//履約擔保工程期間額度
@@ -423,7 +424,7 @@
 
         hidOurInvoiceObject.Express = string.Format("javascript('OurInvoiceObjectIdValueChange',{0})", rblOurInvoiceObjectId.XDataBind);//我方發票開立對象
         hidOurInvoiceObject.HiddenExpress = string.Format("javascript('OurInvoiceObjectIdValueChange',{0})", rblOurInvoiceObjectId.XDataBind);
-        //hidrblIsSetLimitofOurTotalLiability5A.Express = string.Format("javascript('IsSetLimitofOurTotalLiability5AValueChange',{0})", rblIsSetLimitofOurTotalLiability5A.XDataBind);
+        rblIsSetLimitofOurTotalLiability5A.Express = string.Format("javascript('IsSetLimitofOurTotalLiability5AValueChange',{0})", rblIsSetLimitofOurTotalLiability5A.XDataBind);
         rblIsSetLimitofOurTotalLiability5A.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability5AValueChange',{0})", rblIsSetLimitofOurTotalLiability5A.XDataBind);
         //（1~6 + k）區塊
         txtExpectedCooperationContent.XDataBind = txtExpectedCooperationContent.GetBPMBindingString(masterTable);
@@ -1131,7 +1132,7 @@
                             <%=PageLangs.Get("EForm054_CarClass", "業主付款項目")%>
                         </div>
                         <div class="col-10 ContentB" >
-                            <aspxform:XRadioButtonList ID="rblIsHasOwnerPaymentItem" runat="server" RepeatDirection="Vertical">
+                            <aspxform:XRadioButtonList ID="rblIsHasOwnerPaymentItem" runat="server" RepeatDirection="Horizontal">
                                 <asp:ListItem Value="NO" id="rblIsHasOwnerPaymentItem_N" type="radio" name="IsHasOwnerPaymentItemOptions" Text="無" ></asp:ListItem>
                                 <asp:ListItem Value="YES" id="rblIsHasOwnerPaymentItem_Y" type="radio" name="IsHasOwnerPaymentItemOptions" Text="有=>是否已註記在報價單中"></asp:ListItem>   
                             </aspxform:XRadioButtonList>
@@ -2454,7 +2455,21 @@
             $(document).ready(function () {
                 //必填欄位
                 validateMsg = {
-                    
+                    AttachFilesValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","測試附件數量") %>',
+                    AttachFilesValue_1A: '<%= PageLangs.Get("EForm106_AttachFilesValue_1A","「交期、價格」選擇單次交易合約：請上傳報價單和訂單!」") %>',
+                    AttachFilesValue_1B: '<%= PageLangs.Get("EForm106_AttachFilesValue_1B","「請上傳 業主訂單、得標通知 和報價單!」") %>',
+                    AttachFilesValue_1C: '<%= PageLangs.Get("EForm106_AttachFilesValue_1B","「有選擇「我方工作內容」：請上傳報價單和訂單!」") %>',
+                    AttachFilesValue_2A1: '<%= PageLangs.Get("EForm106_AttachFilesValue_2A1","「現品經銷」選擇約定客戶：請上傳客戶名單!」") %>',
+                    AttachFilesValue_2A2: '<%= PageLangs.Get("EForm106_AttachFilesValue_2A2","「佣金代理」選擇約定客戶：請上傳客戶名單!」") %>',
+                    AttachFilesValue_2B: '<%= PageLangs.Get("EForm106_AttachFilesValue_2B","「有填寫「發包內容」：請上傳報採購單和報價單!」") %>',
+                    AttachFilesValue_2C1: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C1","「有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!」") %>',
+                    AttachFilesValue_2C2: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C2","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
+                    AttachFilesValue_2C3: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C3","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
+                    AttachFilesValue_3D: '<%= PageLangs.Get("EForm106_AttachFilesValue_3D","「租賃標的物」選擇不動產：請上傳謄本、產權證明!」") %>',
+                    AttachFilesValue_5A: '<%= PageLangs.Get("EForm106_AttachFilesValue_5A","「請上傳 報價單/商品提報單!」") %>',
+
+
+
                     atcSalesmanEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇負責業務") %>',
                     chkOurSideItemIdAValue: '<%= PageLangs.Get("EForm106_OurSideItemIdAValue","正確未勾選") %>',
                     txtContractNameValue: '<%= PageLangs.Get("EForm106_ContractNameValue","非保密合約，請填寫完整正確合約名稱") %>',
@@ -2586,6 +2601,6 @@
             });
         </script>
 
-    <script src="../../scripts/eForm/eform106.js?2023043000010"></script>
+    <script src="../../scripts/eForm/eform106.js?2023043000014"></script>
 </body>
 </html>
