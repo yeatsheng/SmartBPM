@@ -54,22 +54,19 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
-        //for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
-        //    var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
-        //    var $source = $tr.find('#hidSourceData1 input');
-        //    var $label = $tr.find('#lblSourceData4 span');
-        //    var $change = $tr.find('#hidChangeData1 input');
-        //    var $dtp = $tr.find('#dtpChangeData4 input');
-        //    var $txt = $tr.find('#txtChange input');
-        //    var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
-        //    var rowd2Num = $tr.find('#gnoD2 span').html();
-        //    if (($source.val() == '' && $label.text() == '') || ($change.val() == '' && $dtp.val() == '' && $txt.val() == '')) {
-        //        msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
-        //        result = false;
-        //        if (msg != '') alert(msg);
-        //        return false;
-        //    }
-        //}
+        for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
+            var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
+            var $source = $tr.find('#hidSourceData1 input');
+            var $change = $tr.find('#hidChangeData1 input');
+            var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
+            var rowd2Num = $tr.find('#gnoD2 span').html();
+            if ($source.val() == '' || $change.val() == '') {
+                msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
+        }
     }
 
     if (msg != '') alert(msg);
@@ -436,10 +433,11 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData4, ChangeData1
                         if (SystemId === '3') {
                             GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
                             if (SystemsubId === '3') {
-                                var $div = $.trim($('#tableD1').find('tr #lblChangeInfo:eq(' + i + ')').text());
-                                var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-                                if (ChangeColumnType[i] === '2')
+                                if (ChangeColumnType[i] === '2') {
+                                    var $div = $.trim($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text());
+                                    var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
                                     GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, ChangeData1[i]);
+                                }
                                 if (ChangeColumnType[i] === '3') {
                                     GetWorkItems($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
