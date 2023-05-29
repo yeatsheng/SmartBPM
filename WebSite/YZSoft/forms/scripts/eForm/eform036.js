@@ -60,7 +60,7 @@ function validation(data) {
         //    var $label = $tr.find('#lblSourceData4 span');
         //    var $change = $tr.find('#hidChangeData1 input');
         //    var $dtp = $tr.find('#dtpChangeData4 input');
-        //    var $txt = $tr.find('#txtChangeData5 input');
+        //    var $txt = $tr.find('#txtChange input');
         //    var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
         //    var rowd2Num = $tr.find('#gnoD2 span').html();
         //    if (($source.val() == '' && $label.text() == '') || ($change.val() == '' && $dtp.val() == '' && $txt.val() == '')) {
@@ -419,8 +419,8 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData4, ChangeData1
                     }
                     $('#tableD1').find('tr #hidSourceData1:eq(' + i + ') input').val(SourceData1[i]);
                     if (change === 'TextBox') {
-                        $('#tableD1').find('tr #txtChangeData5:eq(' + i + ')').show();
-                        $('#tableD1').find('tr #txtChangeData5:eq(' + i + ') textarea').val(ChangeData1[i]);
+                        $('#tableD1').find('tr #txtChange:eq(' + i + ')').show();
+                        $('#tableD1').find('tr #txtChange:eq(' + i + ') textarea').val(ChangeData1[i]);
                     }
                     else if (change === 'DropDownList') {
                         $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').show();
@@ -436,7 +436,13 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData4, ChangeData1
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
                                     GetWorkTypes(ChangeData1[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i]);
                                 }
-
+                                if (ChangeColumnType[i] === '4') {
+                                    $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').hide();
+                                    $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')').show();
+                                    GetWorkTypes(SourceData1[i], $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')'), NewWorkType[i]);
+                                }
+                                if (ChangeColumnType[i] === '5')
+                                    GetWorkHour($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
                             }
                         }
                     }
@@ -841,12 +847,16 @@ function GetWorkTypes(workitem,target,val) {
     });
 }
 //取得異動資料工時
-function GetWorkHour(target) {
+function GetWorkHour(target,val) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
     for (var i = 0.5; i <= 8.0; i = i + 0.5) {
-        $(target).find('select').append($('<option>').val(i.toFixed(1)).text(i.toFixed(1)));
+        $(target).find('select').append($('<option>').val(i).text(i.toFixed(1)));
     }
+    if (val === undefined || val === '')
+        $(target).find('select').val('0');
+    else
+        $(target).find('select').val(val);
 }
 //function getDate() {
 //    var now = new Date(); //當前日期
@@ -896,3 +906,6 @@ function SetNewWTValue(target) {
     $(target).parent().find('#hidNewWorkType input').val($(target).find('select option:selected').val());
 }
 
+function SetChangeData(target) {
+    $(target).parent().find('#hidChangeData1 input').val($(target).find('textarea').val());
+}
