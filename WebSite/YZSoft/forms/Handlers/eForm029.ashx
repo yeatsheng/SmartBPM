@@ -671,7 +671,7 @@ public class eForm029 : YZServiceHandler
                                             if (listItem.OptionValue.Equals(value))
                                             {
                                                 content += string.Format("<label id='{0}' name='{0}'>{1}</label>",
-                                                    control.KeyName, listItem.OptionName);
+                                                    control.KeyName, PageLangs.Get(listItem.TitleKey, listItem.OptionName));
                                             }
                                         }
                                     }

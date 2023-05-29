@@ -58,7 +58,7 @@
             }
 
             //顯示接案人上傳檔案欄位
-            if (bpStation.Equals("G") || bpStation.Equals("Finish"))
+            if (bpStation.Equals("G") || bpStation.Equals("Finish") || string.IsNullOrEmpty(hfDataPid.Value))
             {
                 if (formData.FRM029.SystemId.Equals("007") && formData.FRM029.ApplyType.Equals("3"))
                 {
@@ -87,8 +87,11 @@
             {
                 if (formData.FRM029.SystemId.Equals("007"))
                 {
-                    divEditReceiverUpload.Visible = true;
-                    uceEditReceiverUpload.ReadOnly = false;
+                    if (formData.FRM029.ApplyType.Equals("3"))
+                    {
+                        divEditReceiverUpload.Visible = true;
+                        uceEditReceiverUpload.ReadOnly = false;
+                    }
                 }
                 else
                 {
@@ -132,12 +135,11 @@
             }
 
 
-            if (bpStation.Equals("H")
-                && LoginUser.UserID.Equals(processSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "ERP_MIS")))
+            if (LoginUser.UserID.Equals(processSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "ERP_MIS")))
             {
                 if (formData.FRM029.SystemId.Equals("700") || formData.FRM029.SystemId.Equals("701"))
                 {
-                    var isAccountingDept = srv.IsAccountingDept(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID);
+                    var isAccountingDept = srv.IsAccountingDept(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
                     if (!isAccountingDept)
                     {
                         //會簽人員關卡 且 簽核人為 ERP主管 且 系統名稱 = (ERP會計系統(700) 或 ERP出納系統(701)) 且 申請人員部門非財會單位
