@@ -87,7 +87,7 @@
         ddlSourceData.XDataBind = ddlSourceData.GetBPMBindingString(d2Table);
         ddlChangeData.XDataBind = ddlChangeData.GetBPMBindingString(d2Table);
         ddlOldWorkType.XDataBind = ddlOldWorkType.GetBPMBindingString(d2Table);
-        ddlNewWorkType.XDataBind = ddlNewWorkType.GetBPMBindingString(d2Table);
+        hidNewWorkType.XDataBind = hidNewWorkType.GetBPMBindingString(d2Table);
         ddlSourceData3.XDataBind = ddlSourceData3.GetBPMBindingString(d2Table);
         lblSourceData4.XDataBind = lblSourceData4.GetBPMBindingString(d2Table);
 
@@ -117,7 +117,7 @@
 
         ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0})", ddlSourceData.XDataBind);
         ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
-        ddlNewWorkType.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
+        ddlNewWorkType0.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
         ddlNewWorkType1.HiddenExpress = string.Format("javascript('ChangeValueChange1',{0})", ddlSourceData.XDataBind);
 
         hidSourceData1.Express = string.Format("javascript('TextValueChange',{0})", ddlSourceData.XDataBind);
@@ -390,8 +390,9 @@
                                                                     <uc3:UcAtcCostCentre runat="server" ID="UcAtcChange" />
                                                                 </div>
                                                                 <aspxform:XDateTimePicker ID="dtpChangeData4" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                                <br /><aspxform:XDropDownList ID="ddlNewWorkType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                                                <br /><aspxform:XDropDownList ID="ddlNewWorkType0" runat="server" CssClass="w-100" onchange="SetNewWTValue(this)"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidNewWorkType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
@@ -470,11 +471,28 @@
                 var changecolumn = [];
                 var sourcedata1 = [];
                 var changedata1 = [];
+                var newworktype = [];
                 var sourcedata4 = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
                 if (d1length > 0) {
                     GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode);
                     GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
+
+
+
+                    if (systemid === '3') {
+                        if (systemsubid == '3') {
+                            var projcocode = YZSoft.LoginUser.CoCode;
+                            var projempno = YZSoft.LoginUser.Account;
+                            for (var i = 0; i < d1length; i++) {
+                                var row = agent.FormTablesByName.FRM036_D1.Rows[i];
+                                var $div = row['ChangeInfo'];
+                                var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+                                var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+                                GetWorkData(projcocode, projempno, projdate, projno);
+                            }           
+                        }       
+                    }
                 }
                 if (d2length > 0) {
                     for (var i = 0; i < d2length; i++) {
@@ -483,8 +501,9 @@
                         sourcedata1.push(row['SourceData1']);
                         sourcedata4.push(row['SourceData4']);
                         changedata1.push(row['ChangeData1']);
+                        newworktype.push(row['NewWorkType']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1, sourcedata4, changedata1, systemid, systemsubid);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1, sourcedata4, changedata1, newworktype, systemid, systemsubid);
                 }
             });
             validateMsg = {

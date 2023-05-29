@@ -194,7 +194,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkItemData(val, target, $(target).parent().find('#lblSourceData4'));
+            GetWorkItemData(val,'', target, $(target).parent().find('#lblSourceData4'));
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -350,7 +350,7 @@ function GetFormData(doctype) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, SourceData1 ,SourceData4, ChangeData1, SystemId, SystemsubId) {
+function GetControl(obj, ChangeColumnType, SourceData1, SourceData4, ChangeData1, NewWorkType, SystemId, SystemsubId) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -403,13 +403,7 @@ function GetControl(obj, ChangeColumnType, SourceData1 ,SourceData4, ChangeData1
                     else if (source === 'DropDownList') {
                         $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
                         if (SystemId === '3') {
-                            var projcocode = YZSoft.LoginUser.CoCode;
-                            var projempno = YZSoft.LoginUser.Account;
-                            var $div = $.trim($('#tableD1').find('tr #lblChangeInfo:eq(' + i + ')').text());
-                            var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-                            var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
-                            GetWorkData(projcocode, projempno, projdate, projno);
-                            GetWorkItemData(ChangeColumnType[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSourceData4:eq(' + i + ')'));
+                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSourceData4:eq(' + i + ')'));
                         }
                     }
                     else if (source === 'AutoComplete') {
@@ -435,9 +429,14 @@ function GetControl(obj, ChangeColumnType, SourceData1 ,SourceData4, ChangeData1
                             if (SystemsubId === '3') {
                                 var $div = $.trim($('#tableD1').find('tr #lblChangeInfo:eq(' + i + ')').text());
                                 var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-                                if (ChangeColumnType[i] === '2') {
+                                if (ChangeColumnType[i] === '2')
                                     GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, ChangeData1[i]);
+                                if (ChangeColumnType[i] === '3') {
+                                    GetWorkItems($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
+                                    $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
+                                    GetWorkTypes(ChangeData1[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i]);
                                 }
+
                             }
                         }
                     }
@@ -599,7 +598,7 @@ function atcCostCentreOnChange(e, row, text) {
     }
 }
 //建越工程日誌取得資料
-function GetWorkItemData(val, target, labelsource) {
+function GetWorkItemData(val,sourcedata, target, labelsource) {
     var resultjobtype = new Set();
     var resultmemojob = new Set();
     var resultmemomate = new Set();
@@ -621,6 +620,10 @@ function GetWorkItemData(val, target, labelsource) {
             var resultworkitemdata = value.split('_');
             $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(resultworkitemdata[1]));
         });
+        if (sourcedata === undefined || sourcedata === '')
+            $(target).find('select').val('0');
+        else
+            $(target).find('select').val(sourcedata);
     }         
     if (val == '6') {
         if (resultmemojob.size > 1) {
@@ -683,7 +686,11 @@ function GetWorkData(cocode, empno, date, projno) {
         url: '../../Handlers/eForm036.ashx?method=GetWorkData',
         data: JSON.stringify(params),
         success: function (result) {
-            $('#divdata').text(result);
+            var div = $("#divdata");
+            jQuery.data(div, {
+                resultdata: result
+            });
+            $("#divdata").text(jQuery.data(div).resultdata);
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -707,7 +714,10 @@ function GetProjects(target, querydate, val) {
                 $(target).find('select').append($('<option>').val(v.PROJNO).text(v.PROJNO + '-' + v.DSC));
             });
             TOPCO.showLoading(false);
-            $(target).find('select').val(val);
+            if (val === undefined || val === '')
+                $(target).find('select').val('0');
+            else
+                $(target).find('select').val(val);
         },
         error: function (jqXHR, textStatus, errorThrown) {
             TOPCO.showLoading(false);
@@ -716,7 +726,7 @@ function GetProjects(target, querydate, val) {
     });
 }
 //取得異動資料工作項目
-function GetWorkItems(target) {
+function GetWorkItems(target,val) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
     TOPCO.showLoading();
@@ -730,6 +740,10 @@ function GetWorkItems(target) {
                 $(target).find('select').append($('<option>').val(v.LAYER_NO1).text(v.LAYER_NO1 + '-' + v.LAYER_DESC1));
             });
             TOPCO.showLoading(false);
+            if (val === undefined || val === '')
+                $(target).find('select').val('0');
+            else
+                $(target).find('select').val(val);
         },
         error: function (jqXHR, textStatus, errorThrown) {
             TOPCO.showLoading(false);
@@ -804,10 +818,10 @@ function ChangeValueChange1(val, e, target) {
     return true;
 }
 //取得異動資料工作類別
-function GetWorkTypes(val,target) {
+function GetWorkTypes(workitem,target,val) {
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + val,
+        url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + workitem,
         success: function (result) {
             var data = JSON.parse(result);
 
@@ -815,6 +829,10 @@ function GetWorkTypes(val,target) {
                 $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2));
             });
             TOPCO.showLoading(false);
+            if (val === undefined || val === '')
+                $(target).find('select').val('0');
+            else
+                $(target).find('select').val(val);
         },
         error: function (jqXHR, textStatus, errorThrown) {
             TOPCO.showLoading(false);
@@ -873,4 +891,8 @@ function GetWorkHour(target) {
 //        weekNum = 54;
 //    return weekNum;
 //}
+
+function SetNewWTValue(target) {
+    $(target).parent().find('#hidNewWorkType input').val($(target).find('select option:selected').val());
+}
 
