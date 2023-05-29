@@ -194,7 +194,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkItemData(val,'', target, $(target).parent().find('#lblSourceData4'));
+            GetWorkItemData(val,'', target, $(target).parent().find('#lblSource'));
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -246,6 +246,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
                 if (val == '5')
                     GetWorkHour(target);
             }
+            $(target).parent().find('.DateElement').addClass('d-none');
         }
         return false;
     }
@@ -258,9 +259,17 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         var rowNum = rowd1Num + '_' + rowd2Num;
         var realId = TOPCO.resetAutoComplete($table, rowNum);
         if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
+        $(target).parent().find('.DateElement').addClass('d-none');
+    }
+    else if (change === 'CalendarPicker') {
+        var now = new Date(); //當前日期
+        var today = formatInputDate(now,'Y');
+        $(target).parent().find('#dtpChange').val(today);
+        $(target).parent().find('.DateElement').removeClass('d-none');
     }
     else {
         $(target).parent().parent().find('div#divAtcChangeData table').addClass('d-none');
+        $(target).parent().find('.DateElement').addClass('d-none');
     }
     return true;
 }
@@ -393,17 +402,17 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData4, ChangeData1
                     var source = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('source');
                     var change = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('change');
                     if (source === 'TextBox') {
-                        $('#tableD1').find('tr #txtSourceData5:eq(' + i + ')').show();
-                        $('#tableD1').find('tr #txtSourceData5:eq(' + i + ') textarea').val(SourceData1[i]);
+                        $('#tableD1').find('tr #txtSource:eq(' + i + ')').show();
+                        $('#tableD1').find('tr #txtSource:eq(' + i + ') textarea').val(SourceData1[i]);
                     }
                     else if (source === 'Label') {
-                        $('#tableD1').find('tr #lblSourceData4:eq(' + i + ')').show();
-                        $('#tableD1').find('tr #lblSourceData4:eq(' + i + ') span').text(SourceData4[i]);
+                        $('#tableD1').find('tr #lblSource:eq(' + i + ')').show();
+                        $('#tableD1').find('tr #lblSource:eq(' + i + ') span').text(SourceData1[i]);
                     }
                     else if (source === 'DropDownList') {
                         $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
                         if (SystemId === '3') {
-                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSourceData4:eq(' + i + ')'));
+                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
                         }
                     }
                     else if (source === 'AutoComplete') {
@@ -446,8 +455,10 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData4, ChangeData1
                             }
                         }
                     }
-                    else if (change == 'CalendarPicker')
-                        $('#tableD1').find('tr #dtpChangeData4:eq(' + i + ')').show();
+                    else if (change == 'CalendarPicker') {
+                        $('#tableD1').find('tr .DateElement:eq(' + i + ')').removeClass('d-none');
+                        $('#tableD1').find('tr #dtpChange:eq(' + i + ')').val(formatInputDate(new Date(ChangeData1[i]),'Y'));
+                    }
                     else if (change === 'AutoComplete') {
                         var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
                         var $table = $tr.find('div#divAtcChangeData table');
@@ -463,7 +474,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData4, ChangeData1
                 }
             }
 
-            $('#tableD1').find('div:not(#lblChangeInfo,#gnoD2,#lblSourceData4) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
+            $('#tableD1').find('div:not(#lblChangeInfo,#gnoD2,#lblSource) .yz-xform-field-wrap').addClass('bg-white'); //控件底色處理
             $('#tableD1').find('#lblChangeInfo .yz-xform-field-wrap').removeClass('bg-white');
 
             TOPCO.showLoading(false);
@@ -577,16 +588,31 @@ function GetDocType(val, CoCode, str, el) {
     });
 }
 //格式化日期字串為yyyy/MM/dd
-function formatInputDate(date) {
+function formatInputDate(date,type) {
     var year = date.getFullYear();
     var mon = date.getMonth() + 1;
     var day = date.getDate();
-
-    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+    if (type === 'Y')
+        return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+    else
+        return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
-//明細內輸入框事件
-function TextValueChange(val, e, target) {
-    $(target).find('input').val(val);
+//明細內事件
+function SourceTextValueChange(val, e, target) {
+    var source = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').attr('source');
+    if (source === 'Label')
+        $(target).find('input').val($(target).parent().find('#lblSource span').text());
+    else
+        $(target).find('input').val(val);
+
+    return true;
+}
+function ChangeTextValueChange(val, e, target) {
+    var change = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').attr('change');
+    if (change ==='CalendarPicker')
+        SetNewDate($(target).parent().find('#dtpChange'));
+    else
+        $(target).find('input').val(val);
 
     return true;
 }
@@ -905,7 +931,19 @@ function GetWorkHour(target,val) {
 function SetNewWTValue(target) {
     $(target).parent().find('#hidNewWorkType input').val($(target).find('select option:selected').val());
 }
-
+function SetSourceData(target) {
+    $(target).parent().find('#hidSourceData1 input').val($(target).find('textarea').val());
+}
 function SetChangeData(target) {
     $(target).parent().find('#hidChangeData1 input').val($(target).find('textarea').val());
+}
+
+function SetNewDate(target) {
+    var val = $(target).val();
+    var now = new Date(); //當前日期
+    if (val === '' || val === undefined)
+        val = formatInputDate(now);
+    else
+        val = formatInputDate(new Date($(target).val()));
+    $(target).parent().parent().parent().find('#hidChangeData1 input').val(val);
 }
