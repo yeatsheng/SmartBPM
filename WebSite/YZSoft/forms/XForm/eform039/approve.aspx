@@ -16,10 +16,11 @@
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
-    { 
+    {
         var masterTable = "FRM039";
         var d1Table = "FRM039_D1";
         var srv = new FRM039Service(_dbSrv);
+        var formData = GetFormData<Form039Data>();
         uceFormHeader.FormName = PageLangs.Get("eform039_FormName", "電腦設備申請單");
         //FRM039_D1 加入項目
         tableD1.SetGridAttr(d1Table);
@@ -28,10 +29,7 @@
         lblBeforeAssetNo.XDataBind = lblBeforeAssetNo.GetBPMBindingString(d1Table);
 
 
-        txbBpStation.XDataBind = txbBpStation.GetBPMBindingString(GetBPstation());
-        //txbEmpNo.XDataBind = txbBpStation.GetBPMBindingString();
-        //txbcoCode.XDataBind = txbBpStation.GetBPMBindingString(GetBPstation());
-
+        txtBpStation.XDataBind = txtBpStation.GetBPMBindingString(GetBPstation());
 
         if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
         {
@@ -45,47 +43,27 @@
 
             divStationTypeSeq.Visible = false;
             div_StationRentNoAmount.Visible = false;
-
-            //txbType.Visible = true;
-            //txbSeq.Visible = true;
-            //txbRentNo.Visible = true;
-            //txbAmount.Visible = true;
-
-            //lblType.Visible = false;
-            //lblSeq.Visible = false;
-            //lblRentNo.Visible = false;
-            //lblAmount.Visible = false;
-
         }
         else
         {
             lblType.XDataBind = lblType.GetBPMBindingString(d1Table);
             lblSeq.XDataBind = lblSeq.GetBPMBindingString(d1Table);
             lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
-            lblAmount.XDataBind = lblAmount.GetBPMBindingString(d1Table);
+
             hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
+            lblAmount.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidAmount.XDataBind);
 
             divC_GStationTypeSeq.Visible = false;
             divC_GStationRentNoAmount.Visible = false;
 
             divStationTypeSeq.Visible = true;
             div_StationRentNoAmount.Visible = true;
-            //txbType.Visible = false;
-            //txbSeq.Visible = false;
-            //txbRentNo.Visible = false;
-            //txbAmount.Visible = false;
-
-            //lblType.Visible = true;
-            //lblSeq.Visible = true;
-            //lblRentNo.Visible = true;
-            //lblAmount.Visible = true;
         }
 
         if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1)
         {
+            spaAfterAssetNo.Visible = true;
             txbAfterAssetNo.XDataBind = txbAfterAssetNo.GetBPMBindingString(d1Table);
-            //txbAfterAssetNo.Visible = true;
-            //lblAfterAssetNo.Visible = false;
             divFStationAfterAssetNo.Visible = true;
             divStationAfterAssetNo.Visible = false;
         }
@@ -93,8 +71,6 @@
         {
             divFStationAfterAssetNo.Visible = false;
             divStationAfterAssetNo.Visible = true;
-            //txbAfterAssetNo.Visible = false;
-            //lblAfterAssetNo.Visible = true;
             lblAfterAssetNo.XDataBind = lblAfterAssetNo.GetBPMBindingString(d1Table);
         }
         //FRM039_D1 加入項目 End
@@ -104,21 +80,24 @@
         if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
         {
             txbSupply.XDataBind = txbSupply.GetBPMBindingString(masterTable);
-            //txbSupply.Visible = true;
-            //lblSupply.Visible = false;
+            spaSupply.Visible = true;
+            txbSupply.Visible = true;
+            lblSupply.Visible = false;
+            spaSupplyMSG.Visible = true;
         }
         else
         {
-            labSupply2.XDataBind = labSupply2.GetBPMBindingString(masterTable);
-            lblSupply1.XDataBind = lblSupply1.GetBPMBindingString(masterTable);
-            //txbSupply.Visible = false;
-            //lblSupply.Visible = true;
+            lblSupply.XDataBind = lblSupply.GetBPMBindingString(masterTable);
+            spaSupply.Visible = false;
+            txbSupply.Visible = false;
+            lblSupply.Visible = true;
+            spaSupplyMSG.Visible = false;
         }
 
         //申請內容
         lblOffAreaName.XDataBind = lblOffAreaName.GetBPMBindingString(masterTable);
         lblUseAddress.XDataBind = lblUseAddress.GetBPMBindingString(masterTable);
-        hidUseDate.XDataBind = lblUseDate.GetBPMBindingString(masterTable);
+        hidUseDate.XDataBind = hidUseDate.GetBPMBindingString(masterTable);
         lblUseDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidUseDate.XDataBind);
 
         lblRemark.XDataBind = lblRemark.GetBPMBindingString(masterTable);
@@ -141,7 +120,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform039.js?202103"></script>
+    <script src="../../scripts/eForm/eform039.js?202105"></script>
 </head>
 <body>
     <form runat="server">
@@ -156,129 +135,136 @@
                     <!-- 各表單內容 -->
                     <%--申請加入--%>
                     <div>
-                        [
-                    <aspxform:XTextBox ID="txbBpStation" runat="server"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txbEmpNo" runat="server"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txbcoCode" runat="server"></aspxform:XTextBox>
-                        ]
+                        <aspxform:XTextBox ID="txtBpStation" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <%--<aspxform:XTextBox ID="txtBpStation" runat="server"></aspxform:XTextBox>--%>
                     </div>
                     <br />
-                    <table id="tableD1" runat="server" class="table table-bordered">
-                        <thead class="table-secondary">
-                            <tr class="text-center ">
-                                <%--<td>序號</td>--%>
-                                <td class="d-none" style="width: 100px;" id="thGno" runat="server"></td>
-                                <td class="tg-0pky table-secondary align-middle">
-                                    <div>
-                                        <div>
-                                            <span class="TableText font-red">*</span>
-                                            <%=PageLangs.Get("eform039_ItemType", "項目")%>
+                    <div class="mt=4">
+                        <table id="tableD1" runat="server" class="table table-bordered">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <%--<td>序號</td>--%>
+                                    <td class="d-none" style="width: 100px;" id="thGno" runat="server"></td>
+                                    <td class="table-secondary align-middle col-2">
+                                        <div class="mt-2 mb-2">
+                                            <div class="mt-2">
+                                                <%=PageLangs.Get("eform039_ItemType", "項目")%>
+                                            </div>
+                                            <div class="mt-2">
+                                                <%=PageLangs.Get("eform039_ItemTypeEmail", "(新增:公用Email帳號)")%>
+                                            </div>
                                         </div>
-                                        <div><%=PageLangs.Get("eform039_ItemTypeEmail", "(新增:公用Email帳號)")%></div>
-                                    </div>
-                                </td>
-                                <td class="tg-0pky table-secondary align-middle"><%=PageLangs.Get("eform039_BeforeAssetNo", "更換前財產編號")%></td>
-                                <td class="tg-0pky table-secondary align-middle"><%=PageLangs.Get("eform039_Type", "機器型號(Email)/序號")%>
-                                    <br>
-                                    <%=PageLangs.Get("eform039_Seq", "(資訊填)")%>
-                                </td>
-                                <td class="tg-0pky table-secondary align-middle"><%=PageLangs.Get("eform039_RentNo", "租賃代碼/未稅金額")%>
+                                    </td>
+                                    <td class="table-secondary align-middle row-2 col-2"><%=PageLangs.Get("eform039_BeforeAssetNo", "更換前財產編號")%></td>
+                                    <td class="table-secondary align-middle row-2 col-2">
+                                        <div class="col text-left pl-3 pr-0">
+                                            <div><%=PageLangs.Get("eform039_Type", "機器型號(Email)/序號")%></div>
+                                            <div><%=PageLangs.Get("eform039_Seq", "(資訊填)")%></div>
+                                        </div>
+                                    </td>
+                                    <td class="table-secondary align-middle row-2 col-2">
+                                        <div class="col text-left pl-3 pr-0">
+                                            <div><%=PageLangs.Get("eform039_RentNo", "租賃代碼/未稅金額")%></div>
+                                            <div><%=PageLangs.Get("eform039_RentNoMemo", "(資訊填)")%></div>
+                                        </div>
+                                    </td>
+                                    <td class="table-secondary align-middle row-2 col-2">
+                                        <div class="col text-left pl-3 pr-0">
+                                            <div><span id="spaAfterAssetNo" class="font-red" runat="server" visible="false">*</span> <%=PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號")%></div>
+                                            <div><%=PageLangs.Get("eform039_AfterAssetNoMemo", "(總務填)")%></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="rowD1" class="bg-white text-center">
+                                    <td class="d-none" style="width: 100px;">
+                                        <div class="Title RowStyle">
+                                            <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                        </div>
+                                    </td>
+                                    <td class="align-middle col-2">
+                                        <aspxform:XLabel ID="lblItemName" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td class="align-middle col-2">
+                                        <aspxform:XLabel ID="lblBeforeAssetNo" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td class="col-2">
+                                        <div id="divC_GStationTypeSeq" runat="server">
+                                            <div class="col text-left">
+                                                <aspxform:XTextBox ID="txbType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txbSeq" runat="server" CssClass="w-100 mt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                            </div>
+                                        </div>
+                                        <div id="divStationTypeSeq" runat="server">
+                                            <div class="col text-left">
+                                                <aspxform:XLabel ID="lblType" CssClass="w-100" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblSeq" CssClass="w-100 mt-3" runat="server"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="col-2">
+                                        <div id="divC_GStationRentNoAmount" runat="server">
+                                            <div class="col text-left">
+                                                <aspxform:XTextBox ID="txbRentNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txbAmount" runat="server" CssClass="w-100 mt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                            </div>
+                                        </div>
+                                        <div id="div_StationRentNoAmount" runat="server">
+                                            <div class="col text-left">
+                                                <aspxform:XLabel ID="lblRentNo" CssClass="w-100" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblAmount" CssClass="w-100 mt-3" runat="server"></aspxform:XLabel>
+                                                <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="col-2 align-middle">
+                                        <div id="divFStationAfterAssetNo" runat="server">
+                                            <aspxform:XTextBox ID="txbAfterAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        </div>
+                                        <div id="divStationAfterAssetNo" runat="server">
+                                            <aspxform:XLabel ID="lblAfterAssetNo" runat="server"></aspxform:XLabel>
+                                        </div>
+                                    </td>
+                                </tr>
 
-                                    <br>
-                                    <%=PageLangs.Get("eform039_RentNoMemo", "(資訊填)")%>
-                                </td>
-                                <td class="tg-0pky table-secondary align-middle"><%=PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號")%>
-                                    <br>
-                                    <%=PageLangs.Get("eform039_AfterAssetNoMemo", "(總務填)")%>
-                                </td>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr id="rowD1" class="bg-white text-center">
-                                <td class="d-none" style="width: 100px;">
-                                    <div class="Title RowStyle">
-                                        <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
-                                    </div>
-                                </td>
-                                <td class="tg-0pky">
-                                    <aspxform:XLabel ID="lblItemName" runat="server">lblItemName</aspxform:XLabel>
-                                </td>
-                                <td class="tg-0pky">
-                                    <aspxform:XLabel ID="lblBeforeAssetNo" runat="server"></aspxform:XLabel>
-                                </td>
-                                <td class="tg-0pky">
-                                    <div id="divC_GStationTypeSeq" runat="server">
-                                        <aspxform:XTextBox ID="txbType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1">txb機器型號(Email)</aspxform:XTextBox>
-                                        <br />
-                                        <aspxform:XTextBox ID="txbSeq" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1">txb序號</aspxform:XTextBox>
-                                    </div>
-                                    <div id="divStationTypeSeq" runat="server">
-                                        <aspxform:XLabel ID="lblType" runat="server">lbl機器型號(Email)</aspxform:XLabel>
-                                        <br />
-                                        <aspxform:XLabel ID="lblSeq" runat="server">lbl序號</aspxform:XLabel>
-                                    </div>
-                                </td>
-                                <td class="tg-0pky">
-                                    <div id="divC_GStationRentNoAmount" runat="server">
-                                        <aspxform:XTextBox ID="txbRentNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1">txb租賃代碼</aspxform:XTextBox>
-                                        <br />
-                                        <aspxform:XTextBox ID="txbAmount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1">txb未稅金額</aspxform:XTextBox>
-                                    </div>
-                                    <div id="div_StationRentNoAmount" runat="server">
-                                        <aspxform:XLabel ID="lblRentNo" runat="server">lbl租賃代碼</aspxform:XLabel>
-                                        <br />
-                                        <aspxform:XLabel ID="lblAmount" runat="server">lbl未稅金額</aspxform:XLabel>
-                                        <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                </td>
-                                <td class="tg-0pky">
-                                    <div id="divFStationAfterAssetNo" runat="server">
-                                        <aspxform:XTextBox ID="txbAfterAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1">txb更換後財產編號</aspxform:XTextBox>
-                                    </div>
-                                    <div id="divStationAfterAssetNo" runat="server">
-                                        <aspxform:XLabel ID="lblAfterAssetNo" runat="server">lbl更換後財產編號</aspxform:XLabel>
-                                    </div>
-                                </td>
-
-                            </tr>
-
-                        </tbody>
-                        <tfoot>
-                        </tfoot>
-                    </table>
-
-                    <br />
+                            </tbody>
+                            <tfoot>
+                            </tfoot>
+                        </table>
+                    </div>
                     <%--供應商--%>
-                    <table id="tbSupply" runat="server" class="table table-bordered">
-                        <thead class="table-secondary">
-                            <%-- <tr class="text-center ">
+                    <br />
+                    <div class="mt=4">
+                        <table id="tbSupply" runat="server" class="table table-bordered">
+                            <thead class="table-secondary">
+                                <%-- <tr class="text-center ">
                                 <td>序號</td>
                             </tr>--%>
-                        </thead>
-                        <tbody>
-                            <tr class="bg-white text-center">
-                                <td class="tg-0pky table-secondary align-middle col-2">
-                                    <div>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white text-center">
+                                    <td class="table-secondary align-middle col-2">
                                         <div>
-                                            <span class="TableText font-red">*</span>
-                                            <%=PageLangs.Get("eform039_Supply", "供應商")%>
+                                            <div>
+                                                <span id="spaSupply" class="font-red" runat="server">*</span>
+                                                <%=PageLangs.Get("eform039_Supply", "供應商")%>
+                                            </div>
                                         </div>
-                                    </div>
-                                </td>
-                                <td class="tg-0pky text-left">
-                                    <aspxform:XLabel ID="labSupply2" runat="server">lbl供應商</aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblSupply1" runat="server">lbl供應商1</aspxform:XLabel>
-                                    <aspxform:XTextBox ID="txbSupply" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1">txb供應商</aspxform:XTextBox>
-                                    <span class="TableText font-red">* <%=PageLangs.Get("eform039_SupplyMemo", "無供應商請輸入\"*\"")%></span>
-                                </td>
-                            </tr>
+                                    </td>
+                                    <td class="text-left">
+                                        <aspxform:XLabel ID="lblSupply" runat="server"></aspxform:XLabel>
+                                        <aspxform:XTextBox ID="txbSupply" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        <br />
+                                        <span id="spaSupplyMSG" class="font-red" runat="server">* <%=PageLangs.Get("eform039_SupplyMemo", "無供應商請輸入\"*\"")%></span>
+                                    </td>
+                                </tr>
 
-                        </tbody>
-                        <tfoot>
-                        </tfoot>
-                    </table>
-
-                    <br />
+                            </tbody>
+                            <tfoot>
+                            </tfoot>
+                        </table>
+                    </div>
 
                     <h2 class="SubTitle"><%=PageLangs.Get("eform039_ApplySubTitle", "申請內容")%></h2>
                     <%--申請內容--%>
@@ -287,35 +273,33 @@
                         </thead>--%>
                         <tbody>
                             <tr class="bg-white text-center">
-                                <td class="tg-0pky table-secondary col-2">
-                                    <span class="TableText font-red">*</span>
+                                <td class="table-secondary col-2">
                                     <%=PageLangs.Get("eform039_OffArea", "辦公區域")%>
                                 </td>
-                                <td class="tg-0pky text-left">
+                                <td class="text-left">
                                     <aspxform:XLabel ID="lblOffAreaName" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
-                                <td class="tg-0pky table-secondary col-2"><%=PageLangs.Get("eform039_UseAddress", "使用地點")%>
+                                <td class="table-secondary col-2"><%=PageLangs.Get("eform039_UseAddress", "使用地點")%>
                                 </td>
-                                <td class="tg-0pky col-10 text-left">
+                                <td class="col-10 text-left">
                                     <aspxform:XLabel ID="lblUseAddress" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
-                                <td class="tg-0pky table-secondary col-2"><%=PageLangs.Get("eform039_UseDate", "需求完成日")%>
+                                <td class="table-secondary col-2"><%=PageLangs.Get("eform039_UseDate", "需求完成日")%>
                                 </td>
-                                <td class="tg-0pky text-left">
+                                <td class="text-left">
                                     <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
-                                <td class="tg-0pky table-secondary col-2">
-                                    <span class="TableText font-red">*</span>
+                                <td class="table-secondary col-2">
                                     <%=PageLangs.Get("eform039_Remark", "申請說明")%>
                                 </td>
-                                <td class="tg-0pky text-left">
+                                <td class="text-left">
                                     <uc3:ucHtmlText ID="lblRemark" runat="server" />
                                 </td>
                             </tr>
@@ -327,22 +311,12 @@
                     <table id="tbPCList" class="table table-bordered">
                         <thead class="table-secondary">
                             <tr>
-                                <th class="co1-1"><%=PageLangs.Get("eform039_ASNO", "資產編號")%></th>
-                                <th class="co1-9"><%=PageLangs.Get("eform039_ASDESC", "說明")%></th>
-                                <th class="co1-3"><%=PageLangs.Get("eform039_ASDATE", "取得日期")%></th>
+                                <td class="co1-1"><%=PageLangs.Get("eform039_ASNO", "資產編號")%></td>
+                                <td class="co1-9"><%=PageLangs.Get("eform039_ASDESC", "說明")%></td>
+                                <td class="co1-3"><%=PageLangs.Get("eform039_ASDATE", "取得日期")%></td>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="bg-white">
-                                <td class="co1-1">00000</td>
-                                <td class="co1-9">王小明</td>
-                                <td class="co1-3">00000</td>
-                            </tr>
-                            <tr class="bg-white">
-                                <td class="co1-1">00000</td>
-                                <td class="co1-9">王小明</td>
-                                <td class="co1-3">00000</td>
-                            </tr>
                         </tbody>
                     </table>
                     <br />
@@ -371,15 +345,20 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
+        <style>
+            .table-bordered td {
+                border: 1px solid #b6b6b6;
+            }
+        </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
-                //return applyDoTransaction(data);
+                return applyDoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
-                //return applyDoTransaction(data);
+                return applyDoTransaction(data);
             }
 
             TOPCO.FnsReady.push(function () {
@@ -390,10 +369,12 @@
                     ddlOffAreaValue: '<%= PageLangs.Get("eform039_validate_ddlOffArea","辦公區域為必填！") %>',
                     txtRemarkValue: '<%= PageLangs.Get("eform039_validate_txtRemark","申請說明為必填！") %>',
                     NoDataValue: '<%= PageLangs.Get("eform039_validate_NoData","無資料") %>',
+                    AfterAssetNoValue: '<%= PageLangs.Get("eform039_validate_AfterAssetNo","更換後財產編號為必填！") %>',
+                    SupplyValue: '<%= PageLangs.Get("eform039_validate_Supply","供應商為必填！") %>',
                 };
-                getPCList(YZSoft.LoginUser.Account, YZSoft.LoginUser.CoCode);
-                ////getPCList('02619', 'A');
-                ////getPCList('01561', 'T');
+                var EmpNo = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].ApplyEmpNo;
+                var coCode = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].Cocode;
+                getPCList(EmpNo, coCode);
             });
         </script>
     </form>

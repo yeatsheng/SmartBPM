@@ -4,16 +4,14 @@
 
     TOPCO.tempData = data;
 
+    if (!validationD1(data)) return false;
     if (!validation(data)) return false;
 
     doTransactionresult = false;
 
-    //setD1ToValue(data);//比對明細資料是否重複
-
-    //if (frm039['UseAddress'].trim().length == 0) {
-    //    //TOPCO.setFormValue('FRM039', 'UseAddress', $('#ddlOffArea select').val());
-    //    TOPCO.setFormValue('FRM039', 'UseAddress', frm039['OffAreaName']);
-    //}
+    if (frm039['UseAddress'].trim().length == 0) {
+        TOPCO.setFormValue('FRM039', 'UseAddress', frm039['OffAreaName']);
+    }
 
 
     TOPCO.showLoading();
@@ -26,8 +24,6 @@
             console.log(result);
             try {
                 var data = JSON.parse(result);
-                console.log(data.BpStation);
-                alert(data.BpStation);
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
                     TOPCO.setFormValue('FRM039', 'DestinationUserH', data.DestinationUserH);
@@ -70,16 +66,23 @@ function validation(data) {
         result = false;
         msg += validateMsg['ddlOffAreaValue'] + '\n';
         $('#ddlOffArea').focus();
+        if (msg != '') alert(msg);
+        return false;
     }
     if (frm039['Remark'] == '' || frm039['Remark'].trim().length == 0) {
         result = false;
         msg += validateMsg['txtRemarkValue'] + '\n';
         $('#txtRemark').focus();
+        if (msg != '') alert(msg);
+        return false;
     }
-    var D1msg = validationD1(data);
-    if (D1msg != '') {
+
+    if (Array('C', 'G').indexOf($('#txtBpStation').val()) != -1 && frm039['Supply'].trim().length() == 0) {
         result = false;
-        msg += D1msg;
+        msg += validateMsg['txtRemarkValue'] + '\n';
+        $('#txtSupply').focus();
+        if (msg != '') alert(msg);
+        return false;
     }
 
     if (msg != '') alert(msg);
@@ -88,24 +91,41 @@ function validation(data) {
 }
 //檢核功能D1
 function validationD1(data) {
+    var result = true;
     var msg = '';
+    var hasEmailApply = 0;
     var frm039_D1 = data['FormData']['FRM039_D1'];
     if (frm039_D1.length == 0) {
+        result = false;
         msg += validateMsg['ApplyItemNullValue'] + '\n';
+        if (msg != '') alert(msg);
+        return false;
     }
     for (var i = 0; i < frm039_D1.length; i++) {
         if (frm039_D1[i].ItemType == '-1') {
+            result = false;
             msg += validateMsg['ddlItemTypeValue'] + '\n';
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if ($('#txtBpStation').val() == 'F' && frm039_D1[i].AfterAssetNo.trim().length == 0) {
+            result = false;
+            msg += validateMsg['AfterAssetNoValue'] + '\n';
+            if (msg != '') alert(msg);
+            return false;
         }
 
-        if (frm039_D1[i].ddlItemType == '5') {
-            TOPCO.setFormValue('FRM039', 'HasEmailApply', "Y");
-        } else {
-            TOPCO.setFormValue('FRM039', 'HasEmailApply', "N");
+        if (frm039_D1[i].ItemType == '5') {
+            hasEmailApply += 1;
         }
-
     }
-    return msg;
+    if (hasEmailApply > 0) {
+        TOPCO.setFormValue('FRM039', 'HasEmailApply', "Y");
+    } else {
+        TOPCO.setFormValue('FRM039', 'HasEmailApply', "N");
+    }
+
+    return result;
 }
 //申請內容
 function addD1Row() {
@@ -118,14 +138,18 @@ function delD1Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM039_D1');
     grid.deleteBlocks(index - 1, 1);
 }
+var itemtypeitemtype
 function ItemTypeValueChange(val, e, target) {
-
+    itemtype = target
     $(target).find('input').val($(target).parent().find('select option:selected').text());
+    console.log($(target).find('input').val($(target).parent().find('select option:selected').text()))
     return true;
 }
+var off
 function OffAreaValueChange(val, e, target) {
-
+    off = target
     $(target).find('input').val($(target).parent().find('select option:selected').text());
+    console.log($(target).find('input').val($(target).parent().find('select option:selected').text()))
     return true;
 }
 //格式化日期字串為yyyy/MM/dd
@@ -136,6 +160,24 @@ function formatInputDate(date) {
 
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
+
+
+//千分位(含小數點)
+function GetThousands(val, stre, el) {
+    $(el).find('span').append(Thousands(val));
+    return false;
+}
+function Thousands(value) {
+    if (value) {
+        value += "";
+        var arr = value.split(".");
+        var re = /(\d{1,3})(?=(\d{3})+$)/g;
+
+        return arr[0].replace(re, "$1,") + (arr.length == 2 ? "." + arr[1] : "");
+    } else {
+        return ''
+    }
+}
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
@@ -145,7 +187,7 @@ function getPCList(empno, coCode) {
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm039.ashx?method=getPCList' + '&Empno=' + empno + '&coCode=' + coCode,
-        async: false,
+        async: true,
         success: function (result) {
             //if (result.indexOf('errorMessage') != -1) {
             //    TOPCO.showLoading(false);
