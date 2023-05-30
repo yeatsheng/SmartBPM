@@ -279,6 +279,9 @@
             var tempData = $("#hfJsonFormData").val();
             var loadedData = Ext.decode(tempData);
 
+            $('#Custom_Approve_XButton').removeClass('d-none');
+            $('#Custom_Agree_XButton').hide();
+
             $("#lblLate_Times").text(loadedData.FRM061.Late_Times + '次');
             $("#lblLate_Score").text('扣' + loadedData.FRM061.Late_Score);
             $("#lblSick_Times").text(loadedData.FRM061.Sick_Times + '時');
