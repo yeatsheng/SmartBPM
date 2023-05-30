@@ -58,9 +58,10 @@ function validation(data) {
             var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
             var $source = $tr.find('#hidSourceData1 input');
             var $change = $tr.find('#hidChangeData1 input');
+            var $worktype = $tr.find('#hidNewWorkType input');
             var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
             var rowd2Num = $tr.find('#gnoD2 span').html();
-            if ($source.val() == '' || $change.val() == '') {
+            if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '')) {
                 msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
                 result = false;
                 if (msg != '') alert(msg);
@@ -488,17 +489,6 @@ function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
 
-    //取得建越工程日誌選項資料，在這邊做只會取一次資料
-    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
-    if ($('#ddlSystemId select').val() === '3' && systemsubid === '3') {
-        var projcocode = YZSoft.LoginUser.CoCode;
-        var projempno = YZSoft.LoginUser.Account;
-        var $div = $('#ddlFormInstID').find('select option:selected').text();
-        var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-        var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
-        GetWorkData(projcocode, projempno, projdate, projno);
-    }
-
     for (var i = 0; i < length; i++) {
         if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
@@ -509,6 +499,16 @@ function addD1Row() {
     }
     grid.appendBlock(0);//增加一行明細
     $("div[id=lblChangeInfo]").eq(length).find('span').text($('#ddlFormInstID').find('select option:selected').text());
+
+    //取得建越工程日誌選項資料，在這邊做只會取一次資料
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    if ($('#ddlSystemId select').val() === '3' && systemsubid === '3') {
+        var $div = $("div[id=lblChangeInfo]").eq(length).find('span').text();
+        var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+        var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+        GetWorkData(projdate, projno, $("div[id=divdata]").eq(length));
+    }
+
     var str = $('#ddlFormInstID').find('select option:selected').text().split(' ');
     if ($('#ddlSystemId select').val() === '2' || $('#ddlSystemId select').val() === '1' || $('#ddlSystemId select').val() === '4') {
         $("div[id=hidFormCoCode]").eq(length).find('input').val(str[0].replace('(', '').replace(')', ''));
@@ -637,8 +637,9 @@ function GetWorkItemData(val,sourcedata,memojobsize, target, labelsource) {
 
     $(target).find('select').empty();
 
-    if ($('#divdata').text() != '')
-        var data = JSON.parse($('#divdata').text());
+    var workdata = $(target).parent().parent().parent().parent().parent().find('#divdata').text();
+    if (workdata != '')
+        var data = JSON.parse(workdata);
 
     $.each(data, function (k, v) {
         var workitemdata = v.JOB_TYPE + '_' + v.LAYER_DESC1;
@@ -722,19 +723,22 @@ function GetReportNo(target,val) {
     });
 }
 //取得工作資料
-function GetWorkData(cocode, empno, date, projno) {
+function GetWorkData(date, projno, target) {
+    var cocode = YZSoft.LoginUser.CoCode;
+    var empno = YZSoft.LoginUser.Account;
     TOPCO.showLoading();
     var params = { CoCode: cocode, EmpNo: empno, DocDate: date, ProjNo: projno };
     $.ajax({
         type: 'POST',
         url: '../../Handlers/eForm036.ashx?method=GetWorkData',
         data: JSON.stringify(params),
+        async: false,
         success: function (result) {
-            var div = $("#divdata");
+            var div = $(target);
             jQuery.data(div, {
                 resultdata: result
             });
-            $("#divdata").text(jQuery.data(div).resultdata);
+            $(target).text(jQuery.data(div).resultdata);
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -799,8 +803,9 @@ function GetWorkItems(target,val) {
 function SourceValueChange(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '0' && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
-        if ($('#divdata').text() != '')
-            var data = JSON.parse($('#divdata').text());
+        var workdata = $(target).parent().parent().parent().parent().parent().find('#divdata').text();
+        if (workdata != '')
+            var data = JSON.parse(workdata);
         var resultworktype = new Set();
         $(target).find('select').empty();
         $.each(data, function (k, v) {
@@ -821,8 +826,9 @@ function SourceValueChange(val, e, target) {
 function SourceValueChange1(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '0' && changecolumntype == '5') {
-        if ($('#divdata').text() != '')
-            var data = JSON.parse($('#divdata').text());
+        var workdata = $(target).parent().parent().parent().parent().parent().find('#divdata').text();
+        if (workdata != '')
+            var data = JSON.parse(workdata);
         var resultworkhour = new Set();
         $(target).find('select').empty();
         $.each(data, function (k, v) {

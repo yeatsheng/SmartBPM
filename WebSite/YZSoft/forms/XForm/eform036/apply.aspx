@@ -336,6 +336,7 @@
                                                         <aspxform:XTextBox ID="hidFormDocNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidFormFolio" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <div id="divdata" class="d-none"></div>
                                                     </div>
                                                 </div>
                                                 <table class="table table-bordered" id="tableD2" runat="server">
@@ -454,7 +455,6 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
-                <div id="divdata" class="d-none"></div>
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -488,14 +488,12 @@
 
                     if (systemid === '3') {
                         if (systemsubid == '3') {
-                            var projcocode = YZSoft.LoginUser.CoCode;
-                            var projempno = YZSoft.LoginUser.Account;
                             for (var i = 0; i < d1length; i++) {
                                 var row = agent.FormTablesByName.FRM036_D1.Rows[i];
                                 var $div = row['ChangeInfo'];
                                 var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
                                 var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
-                                GetWorkData(projcocode, projempno, projdate, projno);
+                                GetWorkData(projdate, projno, $("div[id=divdata]").eq(i));
                             }           
                         }       
                     }
