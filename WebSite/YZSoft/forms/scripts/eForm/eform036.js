@@ -642,7 +642,7 @@ function GetWorkItemData(val,sourcedata,memojobsize, target, labelsource) {
         var data = JSON.parse(workdata);
 
     $.each(data, function (k, v) {
-        var workitemdata = v.JOB_TYPE + '_' + v.LAYER_DESC1;
+        var workitemdata = v.JOB_TYPE + '-' + v.LAYER_DESC1;
         var workmemojobdata = v.JOB_TYPE + '_' + v.MEMO_JOB;
         resultjobtype.add(workitemdata);
         resultmemojob.add(workmemojobdata);
@@ -651,8 +651,8 @@ function GetWorkItemData(val,sourcedata,memojobsize, target, labelsource) {
         $(target).removeClass('d-none');
         $(target).find('select').append($('<option>').val('0').text('請選擇...'));
         resultjobtype.forEach(function (value) {
-            var resultworkitemdata = value.split('_');
-            $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(resultworkitemdata[1]));
+            var resultworkitemdata = value.split('-');
+            $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(value));
         });
         if (sourcedata === undefined || sourcedata === '')
             $(target).find('select').val('0');
@@ -810,13 +810,13 @@ function SourceValueChange(val, e, target) {
         $(target).find('select').empty();
         $.each(data, function (k, v) {
             if (v.JOB_TYPE == val && val != '')
-                var worktypedata = v.WK_TYPE + '_' + v.LAYER_DESC2;
+                var worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
             resultworktype.add(worktypedata);
             if (resultworktype.has(undefined)) resultworktype.delete(undefined);
         });
         resultworktype.forEach(function (value) {
-            var resultworktypedata = value.split('_');
-            $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(resultworktypedata[1]));
+            var resultworktypedata = value.split('-');
+            $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(value));
         });
         return false;
     }        
