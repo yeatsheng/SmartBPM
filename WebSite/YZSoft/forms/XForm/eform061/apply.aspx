@@ -26,6 +26,7 @@
 
         lblNewEmpName.XDataBind = lblNewEmpName.GetBPMBindingString(masterTable);
         lblNewHireDate.XDataBind = lblNewHireDate.GetBPMBindingString(masterTable);
+        lblNewDeptNo.XDataBind = lblNewDeptNo.GetBPMBindingString(masterTable);
         lblNewDeptName.XDataBind = lblNewDeptName.GetBPMBindingString(masterTable);
         lblNewDutyScript.XDataBind = lblNewDutyScript.GetBPMBindingString(masterTable);
         lblNewEmpNo.XDataBind = lblNewEmpNo.GetBPMBindingString(masterTable);
@@ -34,7 +35,7 @@
         lblAtt_End.XDataBind = lblAtt_End.GetBPMBindingString(masterTable);
         lblAScore.XDataBind = lblAScore.GetBPMBindingString(masterTable);
         lblNewCocode.XDataBind = lblNewCocode.GetBPMBindingString(masterTable);
-                
+
         hfJsonFormData.Value = GetJsonFormData<Form061Data>();
 
         PageInit(srv);
@@ -209,19 +210,23 @@
                                     </div>
                                     <div class="row">
                                         <div class="col Title BrText">
-                                            <label id="lblLate_Times"></label><br/>
+                                            <label id="lblLate_Times"></label>
+                                            <br />
                                             <label id="lblLate_Score"></label>
                                         </div>
                                         <div class="col Title Border-left BrText">
-                                            <label id="lblSick_Times"></label><br />
+                                            <label id="lblSick_Times"></label>
+                                            <br />
                                             <label id="lblSick_Score"></label>
                                         </div>
                                         <div class="col Title Border-left BrText">
-                                            <label id="lblPersonal_Times"></label><br />
+                                            <label id="lblPersonal_Times"></label>
+                                            <br />
                                             <label id="lblPersonal_Score"></label>
                                         </div>
                                         <div class="col Title Border-left BrText">
-                                            <label id="lblAbsence_Times"></label><br />
+                                            <label id="lblAbsence_Times"></label>
+                                            <br />
                                             <label id="lblAbsence_Score"></label>
                                         </div>
                                         <div class="col Title Border-left" id="divApartTotal">
@@ -254,6 +259,7 @@
                     <div style="display: none;">
                         <input type="hidden" id="hfJsonFormData" runat="server">
                         <aspxform:XLabel ID="lblNewCocode" runat="server"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lblNewDeptNo" runat="server"></aspxform:XLabel>
                     </div>
                 </div>
             </section>
