@@ -438,6 +438,8 @@ function GetControl(obj, ChangeColumnType, SourceData1, MemoJobSize, ChangeData1
                         $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val(SourceData1[i]);
                     }
                     $('#tableD1').find('tr #hidSourceData1:eq(' + i + ') input').val(SourceData1[i]);
+                    $('#tableD1').find('tr #hidOldJobType:eq(' + i + ') input').val(OldJobType[i]);
+
                     if (change === 'TextBox') {
                         $('#tableD1').find('tr #txtChange:eq(' + i + ')').show();
                         $('#tableD1').find('tr #txtChange:eq(' + i + ') textarea').val(ChangeData1[i]);
@@ -486,6 +488,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, MemoJobSize, ChangeData1
                         $('#tableD1').find('tr #divAtcChangeData:eq(' + i + ') input[id *= _txt_Text]').val(ChangeData1[i]);
                     }
                     $('#tableD1').find('tr #hidChangeData1:eq(' + i + ') input').val(ChangeData1[i]);
+                    $('#tableD1').find('tr #hidNewJobType:eq(' + i + ') input').val(NewJobType[i]);
                 }
             }
 
