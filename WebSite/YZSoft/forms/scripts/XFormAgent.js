@@ -2354,7 +2354,6 @@ Ext.define('YZSoft.XForm.Agent', {
 
                 TOPCO.log(TOPCO.LogLevel.Warning, (errorMessage + '\n' + err.stack));
 
-                //TODO 輸出錯誤訊息調整
                 errorMessage = '執行期間出錯，請再試一次';
                 Ext.log({
                     msg: errorMessage,
@@ -3306,6 +3305,8 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
             Ext.each(action.result.children, function (data, index, countriesItSelf) {
                 if (data) {
 
+                    if (data.OwnerAccount === undefined || countriesItSelf === undefined || countriesItSelf[index + 1] === undefined) return;
+
                     //批次發單申請人同收件人，不顯示第一關選項
                     if (index === 0 && data.AgentAccount == 'sa' && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
 
@@ -3347,7 +3348,9 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
             $(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find('option:last').prop("selected", true);
         },
         failure: function (action) {
-            YZSoft.alert(action.result.errorMessage);
+            TOPCO.log(TOPCO.LogLevel.Warning, action.result.errorMessage);
+            errorMessage = '執行期間出錯，請再試一次';
+            YZSoft.alert(errorMessage);
         }
     });
 

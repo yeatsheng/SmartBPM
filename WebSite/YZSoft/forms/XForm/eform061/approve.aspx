@@ -175,13 +175,13 @@
                     <br />
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "新進人員")%></span>
+                            <span><%=PageLangs.Get("eform061_Newemp", "新進人員")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewEmpName" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "到職日期")%></span>
+                            <span><%=PageLangs.Get("eform061_Hiredate", "到職日期")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewHireDate" runat="server"></aspxform:XLabel>
@@ -189,13 +189,13 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "部門")%></span>
+                            <span><%=PageLangs.Get("eform061_Dept", "部門")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewDeptName" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "職稱")%></span>
+                            <span><%=PageLangs.Get("eform061_Dutyscript", "職稱")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
@@ -203,13 +203,13 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "員工編號")%></span>
+                            <span><%=PageLangs.Get("eform061_NewEmpno", "員工編號")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewEmpNo" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "學歷")%></span>
+                            <span><%=PageLangs.Get("eform061_Degree", "學歷")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewDegreeName" runat="server"></aspxform:XLabel>
