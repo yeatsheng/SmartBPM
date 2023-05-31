@@ -892,7 +892,11 @@ function ChangeValueChange1(val, e, target) {
     return true;
 }
 function JobTypeValueChange(val, e, target) {
-    $(target).find('input').val(val);
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    if (changecolumntype === '3' || changecolumntype === '4' || changecolumntype === '5')
+        $(target).find('input').val(val);
+    else
+        $(target).find('input').val('');
     return true;
 }
 function OldWorkTypeValueChange(val, e, target) {
