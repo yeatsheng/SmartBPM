@@ -59,9 +59,10 @@ function validation(data) {
             var $source = $tr.find('#hidSourceData1 input');
             var $change = $tr.find('#hidChangeData1 input');
             var $worktype = $tr.find('#hidNewWorkType input');
+            var $changedata3 = $tr.find('#ddlChangeData3 select');
             var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
             var rowd2Num = $tr.find('#gnoD2 span').html();
-            if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '')) {
+            if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && $changedata3.val() == '')) {
                 msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
                 result = false;
                 if (msg != '') alert(msg);
@@ -235,14 +236,23 @@ function ChangeControlTypeValueChange(val, type, e, target) {
             GetReportNo(target, weekval);
             if (systemsubid == '3') {
                 $(target).find('select').empty();
-                if (val == '2')
-                    GetProjects(target, date,'0');
-                if (val == '3')
+                if (val == '2') {
+                    GetProjects(target, date, '0');
+                    $(target).parent().find('#ddlChangeData3').addClass('d-none');
+                }
+                if (val == '3') {
                     GetWorkItems(target);
-                if (val == '4')
+                    $(target).parent().find('#ddlChangeData3').addClass('d-none');
+                }
+                if (val == '4') {
+                    $(target).parent().find('#ddlChangeData3').addClass('d-none');
                     return true;
-                if (val == '5')
-                    GetWorkHour(target);
+                }
+                if (val == '5') {
+                    $(target).parent().find('#ddlChangeData3').removeClass('d-none');
+                    GetWorkHour($(target).parent().find('#ddlChangeData3'));
+                    return true;
+                }
             }
             $(target).parent().find('.DateElement').addClass('d-none');
         }
@@ -257,12 +267,14 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         var rowNum = rowd1Num + '_' + rowd2Num;
         var realId = TOPCO.resetAutoComplete($table, rowNum);
         if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
+        $(target).parent().find('#ddlChangeData3').addClass('d-none');
         $(target).parent().find('.DateElement').addClass('d-none');
     }
     else if (change === 'CalendarPicker') {
         var now = new Date(); //當前日期
         var today = formatInputDate(now,'Y');
         $(target).parent().find('#dtpChange').val(today);
+        $(target).parent().find('#ddlChangeData3').addClass('d-none');
         $(target).parent().find('.DateElement').removeClass('d-none');
     }
     else {
@@ -357,7 +369,7 @@ function GetFormData(doctype) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, SourceData1, MemoJobSize, ChangeData1, OldJobType, NewJobType, OldWorkType, NewWorkType, SystemId, SystemsubId) {
+function GetControl(obj, ChangeColumnType, SourceData1, MemoJobSize, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType, SystemId, SystemsubId) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -450,8 +462,11 @@ function GetControl(obj, ChangeColumnType, SourceData1, MemoJobSize, ChangeData1
                                     $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')').show();
                                     GetWorkTypes(OldJobType[i], $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')'), NewWorkType[i]);
                                 }
-                                if (ChangeColumnType[i] === '5')
-                                    GetWorkHour($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
+                                if (ChangeColumnType[i] === '5') {
+                                    $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').hide();
+                                    $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
+                                    GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
+                                }
                             }
                         }
                     }
@@ -611,10 +626,13 @@ function SourceTextValueChange(val, e, target) {
 }
 function ChangeTextValueChange(val, e, target) {
     var change = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').attr('change');
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (change ==='CalendarPicker')
         SetNewDate($(target).parent().find('#dtpChange'));
-    else if (change === 'DropDownList')
+    else if (change === 'DropDownList' && changecolumntype !== '5')
         $(target).find('input').val($(target).parent().find('#ddlChangeData select option:selected').text());
+    else if (change === 'DropDownList' && changecolumntype === '5')
+        $(target).find('input').val('');
     else
         $(target).find('input').val(val);
 
@@ -903,7 +921,7 @@ function GetWorkTypes(workitem,target,val) {
     });
 }
 //取得異動資料工時
-function GetWorkHour(target,val) {
+function GetWorkHour(target, val) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text('請選擇...'));
     for (var i = 0.5; i <= 8.0; i = i + 0.5) {

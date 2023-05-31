@@ -113,7 +113,7 @@
         lblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
-        ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
+        ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);   
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
 
 
@@ -138,6 +138,7 @@
         ddlSourceData3.XDataBind = ddlSourceData3.GetBPMBindingString(d2Table);
         hidChangeData1.XDataBind = hidChangeData1.GetBPMBindingString(d2Table);
         hidChangeData2.XDataBind = hidChangeData2.GetBPMBindingString(d2Table);
+        ddlChangeData3.XDataBind = ddlChangeData3.GetBPMBindingString(d2Table);
     }
     /// <summary>
     /// 初始化多語系
@@ -395,6 +396,7 @@
                                                                 <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblChange" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlChangeData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                                                <aspxform:XDropDownList ID="ddlChangeData3" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>
                                                                 <aspxform:XDropDownList ID="ddlNewWorkType1" runat="server" CssClass="w-100" onchange="SetNewWTValue(this)"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblChange" runat="server" RepeatDirection="Horizontal">
                                                                 </aspxform:XRadioButtonList>
@@ -493,6 +495,7 @@
                 var changecolumn = [];
                 var sourcedata1 = [];
                 var changedata1 = [];
+                var changedata3 = [];
                 var oldjobtype = [];
                 var oldworktype = [];
                 var newjobtype = [];
@@ -524,12 +527,13 @@
                         sourcedata1.push(row['SourceData1']);
                         memojobsize.push(row['MemoJobSize']);
                         changedata1.push(row['ChangeData1']);
+                        changedata3.push(row['ChangeData3']);
                         oldjobtype.push(row['OldJobType']);
                         oldworktype.push(row['OldWorkType']);
                         newjobtype.push(row['NewJobType']);
                         newworktype.push(row['NewWorkType']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1, memojobsize, changedata1, oldjobtype, newjobtype, oldworktype, newworktype, systemid, systemsubid);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1, memojobsize, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, systemid, systemsubid);
                 }
             });
             validateMsg = {
