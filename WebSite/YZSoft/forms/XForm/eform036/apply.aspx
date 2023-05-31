@@ -85,9 +85,14 @@
         txtChange.XDataBind = txtChange.GetBPMBindingString(d2Table);
         ddlSourceData.XDataBind = ddlSourceData.GetBPMBindingString(d2Table);
         ddlChangeData.XDataBind = ddlChangeData.GetBPMBindingString(d2Table);
+
+        hidOldJobType.XDataBind = hidOldJobType.GetBPMBindingString(d2Table);
+        hidNewJobType.XDataBind = hidNewJobType.GetBPMBindingString(d2Table);
         ddlOldWorkType.XDataBind = ddlOldWorkType.GetBPMBindingString(d2Table);
         hidNewWorkType.XDataBind = hidNewWorkType.GetBPMBindingString(d2Table);
-        ddlSourceData3.XDataBind = ddlSourceData3.GetBPMBindingString(d2Table);
+
+
+
         hidMemoJobSize.XDataBind = hidMemoJobSize.GetBPMBindingString(d2Table);
 
 
@@ -112,20 +117,27 @@
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
 
 
-        ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0})", ddlSourceData.XDataBind);
+        ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0},'')", ddlSourceData.XDataBind);
         ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
         ddlNewWorkType0.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
         ddlNewWorkType1.HiddenExpress = string.Format("javascript('ChangeValueChange1',{0})", ddlSourceData.XDataBind);
 
+        hidOldJobType.Express = string.Format("javascript('JobTypeValueChange',{0})", ddlSourceData.XDataBind);
+        hidOldJobType.HiddenExpress = string.Format("javascript('JobTypeValueChange',{0})", ddlSourceData.XDataBind);
         hidSourceData1.Express = string.Format("javascript('SourceTextValueChange',{0})", ddlSourceData.XDataBind);
         hidSourceData1.HiddenExpress = string.Format("javascript('SourceTextValueChange',{0})", ddlSourceData.XDataBind);
-        //hidChangeData1.Express = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
-        //hidChangeData1.HiddenExpress = string.Format("javascript('TextValueChange',{0})", txtChange.XDataBind);
+        hidSourceData2.Express = string.Format("javascript('OldWorkTypeValueChange',{0})", ddlOldWorkType.XDataBind);
+        hidSourceData2.HiddenExpress = string.Format("javascript('OldWorkTypeValueChange',{0})", ddlOldWorkType.XDataBind);
+        hidNewJobType.Express = string.Format("javascript('JobTypeValueChange',{0})", ddlChangeData.XDataBind);
+        hidNewJobType.HiddenExpress = string.Format("javascript('JobTypeValueChange',{0})", ddlChangeData.XDataBind);
         hidChangeData1.Express = string.Format("javascript('ChangeTextValueChange',{0})", ddlChangeData.XDataBind);
         hidChangeData1.HiddenExpress = string.Format("javascript('ChangeTextValueChange',{0})", ddlChangeData.XDataBind);
 
         hidSourceData1.XDataBind = hidSourceData1.GetBPMBindingString(d2Table);
+        hidSourceData2.XDataBind = hidSourceData2.GetBPMBindingString(d2Table);
+        ddlSourceData3.XDataBind = ddlSourceData3.GetBPMBindingString(d2Table);
         hidChangeData1.XDataBind = hidChangeData1.GetBPMBindingString(d2Table);
+        hidChangeData2.XDataBind = hidChangeData2.GetBPMBindingString(d2Table);
     }
     /// <summary>
     /// 初始化多語系
@@ -373,9 +385,11 @@
                                                                 <br /><aspxform:XDropDownList ID="ddlOldWorkType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <br /><br /><aspxform:XDropDownList ID="ddlSourceData3" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidSourceData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidSourceData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidMemoJobSize" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidOldJobType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>
@@ -399,9 +413,11 @@
 
                                                                 <br /><aspxform:XDropDownList ID="ddlNewWorkType0" runat="server" CssClass="w-100" onchange="SetNewWTValue(this)"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                                <aspxform:XTextBox ID="hidNewWorkType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidChangeData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidNewJobType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidNewWorkType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="align-middle">
                                                                 <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
@@ -477,6 +493,9 @@
                 var changecolumn = [];
                 var sourcedata1 = [];
                 var changedata1 = [];
+                var oldjobtype = [];
+                var oldworktype = [];
+                var newjobtype = [];
                 var newworktype = [];
                 var memojobsize = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
@@ -505,9 +524,12 @@
                         sourcedata1.push(row['SourceData1']);
                         memojobsize.push(row['MemoJobSize']);
                         changedata1.push(row['ChangeData1']);
+                        oldjobtype.push(row['OldJobType']);
+                        oldworktype.push(row['OldWorkType']);
+                        newjobtype.push(row['NewJobType']);
                         newworktype.push(row['NewWorkType']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1, memojobsize, changedata1, newworktype, systemid, systemsubid);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1, memojobsize, changedata1, oldjobtype, newjobtype, oldworktype, newworktype, systemid, systemsubid);
                 }
             });
             validateMsg = {

@@ -192,7 +192,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkItemData(val,'','', target, $(target).parent().find('#lblSource'));
+            GetWorkItemData(val,'','','', target, $(target).parent().find('#lblSource'));
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -357,7 +357,7 @@ function GetFormData(doctype) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, SourceData1, MemoJobSize, ChangeData1, NewWorkType, SystemId, SystemsubId) {
+function GetControl(obj, ChangeColumnType, SourceData1, MemoJobSize, ChangeData1, OldJobType, NewJobType, OldWorkType, NewWorkType, SystemId, SystemsubId) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -409,8 +409,9 @@ function GetControl(obj, ChangeColumnType, SourceData1, MemoJobSize, ChangeData1
                     }
                     else if (source === 'DropDownList') {
                         $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
-                        if (SystemId === '3') {
-                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], MemoJobSize[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
+                        if (SystemId === '3' && SystemsubId === '3') {
+                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], MemoJobSize[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
+                            SourceValueChange(OldJobType[i], OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
                         }
                     }
                     else if (source === 'AutoComplete') {
@@ -440,14 +441,14 @@ function GetControl(obj, ChangeColumnType, SourceData1, MemoJobSize, ChangeData1
                                     GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, ChangeData1[i]);
                                 }
                                 if (ChangeColumnType[i] === '3') {
-                                    GetWorkItems($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
+                                    GetWorkItems($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewJobType[i]);
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
-                                    GetWorkTypes(ChangeData1[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i]);
+                                    GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i]);
                                 }
                                 if (ChangeColumnType[i] === '4') {
                                     $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').hide();
                                     $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')').show();
-                                    GetWorkTypes(SourceData1[i], $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')'), NewWorkType[i]);
+                                    GetWorkTypes(OldJobType[i], $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')'), NewWorkType[i]);
                                 }
                                 if (ChangeColumnType[i] === '5')
                                     GetWorkHour($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
@@ -598,10 +599,11 @@ function formatInputDate(date,type) {
 //明細內事件
 function SourceTextValueChange(val, e, target) {
     var source = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').attr('source');
-    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     var hasdnone = $(target).parent().find('#ddlSourceData').is('.d-none');
     if (source === 'Label' || hasdnone === true)
         $(target).find('input').val($(target).parent().find('#lblSource span').text());
+    else if (source === 'DropDownList') 
+        $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').text());    
     else
         $(target).find('input').val(val);
 
@@ -611,6 +613,8 @@ function ChangeTextValueChange(val, e, target) {
     var change = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').attr('change');
     if (change ==='CalendarPicker')
         SetNewDate($(target).parent().find('#dtpChange'));
+    else if (change === 'DropDownList')
+        $(target).find('input').val($(target).parent().find('#ddlChangeData select option:selected').text());
     else
         $(target).find('input').val(val);
 
@@ -630,7 +634,7 @@ function atcCostCentreOnChange(e, row, text) {
     }
 }
 //建越工程日誌取得資料
-function GetWorkItemData(val,sourcedata,memojobsize, target, labelsource) {
+function GetWorkItemData(val,sourcedata,oldjobtype,memojobsize, target, labelsource) {
     var resultjobtype = new Set();
     var resultmemojob = new Set();
     var resultmemomate = new Set();
@@ -654,10 +658,10 @@ function GetWorkItemData(val,sourcedata,memojobsize, target, labelsource) {
             var resultworkitemdata = value.split('-');
             $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(value));
         });
-        if (sourcedata === undefined || sourcedata === '')
+        if (oldjobtype === undefined || oldjobtype === '')
             $(target).find('select').val('0');
         else
-            $(target).find('select').val(sourcedata);
+            $(target).find('select').val(oldjobtype);
     }         
     if (val == '6') {
         var size = memojobsize === undefined || memojobsize === '' ? resultmemojob.size : memojobsize;
@@ -800,7 +804,7 @@ function GetWorkItems(target,val) {
     });
 }
 //原始資料工作類別連動
-function SourceValueChange(val, e, target) {
+function SourceValueChange(val,worktype, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '0' && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
         var workdata = $(target).parent().parent().parent().parent().parent().find('#divdata').text();
@@ -865,6 +869,14 @@ function ChangeValueChange1(val, e, target) {
         GetWorkTypes(val, target);
         return false;
     }
+    return true;
+}
+function JobTypeValueChange(val, e, target) {
+    $(target).find('input').val(val);
+    return true;
+}
+function OldWorkTypeValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('#ddlOldWorkType select option:selected').text());
     return true;
 }
 //取得異動資料工作類別
@@ -948,6 +960,7 @@ function GetWorkHour(target,val) {
 
 function SetNewWTValue(target) {
     $(target).parent().find('#hidNewWorkType input').val($(target).find('select option:selected').val());
+    $(target).parent().find('#hidChangeData2 input').val($(target).find('select option:selected').text());
 }
 function SetSourceData(target) {
     $(target).parent().find('#hidSourceData1 input').val($(target).find('textarea').val());
