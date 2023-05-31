@@ -1,6 +1,7 @@
 ﻿function applyDoTransaction(data, action) {
     var approvetype = null;
     var frm039 = data['FormData']['FRM039'];
+    //console.log($('#hidBpStation').val())
 
     TOPCO.tempData = data;
 
@@ -37,7 +38,6 @@
                 //        destinationuserA = destinationuserA.replace(';' + groupChairman, '');
                 //    TOPCO.setFormValue('FRM021', 'DestinationUserA', destinationuserA);
                 //}
-                //doTransactionresult = false;//測試模式yic
 
             } catch (e) {
                 doTransactionresult = false;
@@ -76,10 +76,9 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-
-    if (Array('C', 'G').indexOf($('#txtBpStation').val()) != -1 && frm039['Supply'].trim().length() == 0) {
+    if (Array("C", "G").indexOf($('#hidBpStation').val()) != -1 && frm039['Supply'].trim().length == 0) {
         result = false;
-        msg += validateMsg['txtRemarkValue'] + '\n';
+        msg += validateMsg['SupplyValue'] + '\n';
         $('#txtSupply').focus();
         if (msg != '') alert(msg);
         return false;
@@ -108,13 +107,12 @@ function validationD1(data) {
             if (msg != '') alert(msg);
             return false;
         }
-        if ($('#txtBpStation').val() == 'F' && frm039_D1[i].AfterAssetNo.trim().length == 0) {
+        if ($('#hidBpStation').val() == 'F' && frm039_D1[i].AfterAssetNo.trim().length == 0) {
             result = false;
             msg += validateMsg['AfterAssetNoValue'] + '\n';
             if (msg != '') alert(msg);
             return false;
         }
-
         if (frm039_D1[i].ItemType == '5') {
             hasEmailApply += 1;
         }
@@ -138,18 +136,12 @@ function delD1Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM039_D1');
     grid.deleteBlocks(index - 1, 1);
 }
-var itemtypeitemtype
 function ItemTypeValueChange(val, e, target) {
-    itemtype = target
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    console.log($(target).find('input').val($(target).parent().find('select option:selected').text()))
     return true;
 }
-var off
 function OffAreaValueChange(val, e, target) {
-    off = target
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    console.log($(target).find('input').val($(target).parent().find('select option:selected').text()))
     return true;
 }
 //格式化日期字串為yyyy/MM/dd
@@ -157,7 +149,6 @@ function formatInputDate(date) {
     var year = date.getFullYear();
     var mon = date.getMonth() + 1;
     var day = date.getDate();
-
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 

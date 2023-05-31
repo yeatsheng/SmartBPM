@@ -221,7 +221,6 @@
                         </tbody>
                     </table>
 
-                    <br />
                     <h2 class="SubTitle"><%=PageLangs.Get("eform039_PCPsSubTitle", "目前使用中的電腦週邊相關設備")%></h2>
                     <%--目前使用中的電腦週邊相關設備--%>
                     <table id="tbPCList" class="table table-bordered">
@@ -285,6 +284,7 @@
                     NoDataValue: '<%= PageLangs.Get("eform039_validate_NoData","無資料") %>',
                 };
                 getPCList(YZSoft.LoginUser.Account, YZSoft.LoginUser.CoCode);
+                TOPCO.lockRejectForm();
             });
         </script>
     </form>

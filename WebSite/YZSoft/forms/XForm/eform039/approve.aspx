@@ -26,17 +26,18 @@
         tableD1.SetGridAttr(d1Table);
 
         lblItemName.XDataBind = lblItemName.GetBPMBindingString(d1Table);
+        hidItemType.XDataBind = hidItemType.GetBPMBindingString(d1Table);
         lblBeforeAssetNo.XDataBind = lblBeforeAssetNo.GetBPMBindingString(d1Table);
 
 
-        txtBpStation.XDataBind = txtBpStation.GetBPMBindingString(GetBPstation());
+        hidBpStation.Value = GetBPstation();
 
         if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
         {
             txbType.XDataBind = txbType.GetBPMBindingString(d1Table);//機器型號
             txbSeq.XDataBind = txbSeq.GetBPMBindingString(d1Table);//序號
             txbRentNo.XDataBind = txbRentNo.GetBPMBindingString(d1Table);//租賃代碼
-            txbAmount.XDataBind = txbAmount.GetBPMBindingString(d1Table);//未稅金額 須千分位
+            txbAmount.XDataBind = txbAmount.GetBPMBindingString(d1Table);//未稅金額
 
             divC_GStationTypeSeq.Visible = true;
             divC_GStationRentNoAmount.Visible = true;
@@ -76,12 +77,20 @@
         //FRM039_D1 加入項目 End
 
         //供應商
-        //tbSupply.Visible = false;//預設隱藏
+        if (Array.IndexOf(new string[] { "C", "G", "D", "F", "E", "FINISH", "" }, GetBPstation()) != -1)
+        {
+            tbSupply.Visible = true;
+        }
+        else
+        {
+            tbSupply.Visible = false;//預設隱藏
+        }
         if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
         {
-            txbSupply.XDataBind = txbSupply.GetBPMBindingString(masterTable);
+            tbSupply.Visible = true;//預設隱藏
+            txtSupply.XDataBind = txtSupply.GetBPMBindingString(masterTable);
             spaSupply.Visible = true;
-            txbSupply.Visible = true;
+            txtSupply.Visible = true;
             lblSupply.Visible = false;
             spaSupplyMSG.Visible = true;
         }
@@ -89,7 +98,7 @@
         {
             lblSupply.XDataBind = lblSupply.GetBPMBindingString(masterTable);
             spaSupply.Visible = false;
-            txbSupply.Visible = false;
+            txtSupply.Visible = false;
             lblSupply.Visible = true;
             spaSupplyMSG.Visible = false;
         }
@@ -120,7 +129,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform039.js?202105"></script>
+    <script src="../../scripts/eForm/eform039.js?202107"></script>
 </head>
 <body>
     <form runat="server">
@@ -135,11 +144,10 @@
                     <!-- 各表單內容 -->
                     <%--申請加入--%>
                     <div>
-                        <aspxform:XTextBox ID="txtBpStation" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        <%--<aspxform:XTextBox ID="txtBpStation" runat="server"></aspxform:XTextBox>--%>
+                        <input type="hidden" id="hidBpStation" runat="server">
                     </div>
-                    <br />
-                    <div class="mt=4">
+                    <%--<br />--%>
+                    <div class="mt-4 mb-4">
                         <table id="tableD1" runat="server" class="table table-bordered">
                             <thead class="table-secondary">
                                 <tr class="text-center">
@@ -170,7 +178,10 @@
                                     </td>
                                     <td class="table-secondary align-middle row-2 col-2">
                                         <div class="col text-left pl-3 pr-0">
-                                            <div><span id="spaAfterAssetNo" class="font-red" runat="server" visible="false">*</span> <%=PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號")%></div>
+                                            <div>
+                                                <span id="spaAfterAssetNo" class="font-red" runat="server" visible="false">*</span>
+                                                <%=PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號")%>
+                                            </div>
                                             <div><%=PageLangs.Get("eform039_AfterAssetNoMemo", "(總務填)")%></div>
                                         </div>
                                     </td>
@@ -185,6 +196,7 @@
                                     </td>
                                     <td class="align-middle col-2">
                                         <aspxform:XLabel ID="lblItemName" runat="server"></aspxform:XLabel>
+                                        <aspxform:XTextBox ID="hidItemType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </td>
                                     <td class="align-middle col-2">
                                         <aspxform:XLabel ID="lblBeforeAssetNo" runat="server"></aspxform:XLabel>
@@ -234,8 +246,8 @@
                         </table>
                     </div>
                     <%--供應商--%>
-                    <br />
-                    <div class="mt=4">
+                    <%--<br />--%>
+                    <div class="">
                         <table id="tbSupply" runat="server" class="table table-bordered">
                             <thead class="table-secondary">
                                 <%-- <tr class="text-center ">
@@ -254,7 +266,7 @@
                                     </td>
                                     <td class="text-left">
                                         <aspxform:XLabel ID="lblSupply" runat="server"></aspxform:XLabel>
-                                        <aspxform:XTextBox ID="txbSupply" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtSupply" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                         <br />
                                         <span id="spaSupplyMSG" class="font-red" runat="server">* <%=PageLangs.Get("eform039_SupplyMemo", "無供應商請輸入\"*\"")%></span>
                                     </td>
