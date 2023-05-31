@@ -93,9 +93,6 @@
 
 
 
-        hidMemoJobSize.XDataBind = hidMemoJobSize.GetBPMBindingString(d2Table);
-
-
 
 
 
@@ -389,7 +386,6 @@
                                                                 <aspxform:XTextBox ID="hidSourceData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                                <aspxform:XTextBox ID="hidMemoJobSize" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldJobType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
@@ -500,7 +496,6 @@
                 var oldworktype = [];
                 var newjobtype = [];
                 var newworktype = [];
-                var memojobsize = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
                 if (d1length > 0) {
                     GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode);
@@ -525,7 +520,6 @@
                         var row = agent.FormTablesByName.FRM036_D2.Rows[i];
                         changecolumn.push(row['ChangeColumnType']);
                         sourcedata1.push(row['SourceData1']);
-                        memojobsize.push(row['MemoJobSize']);
                         changedata1.push(row['ChangeData1']);
                         changedata3.push(row['ChangeData3']);
                         oldjobtype.push(row['OldJobType']);
@@ -533,7 +527,7 @@
                         newjobtype.push(row['NewJobType']);
                         newworktype.push(row['NewWorkType']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1, memojobsize, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, systemid, systemsubid);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1,  changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, systemid, systemsubid);
                 }
             });
             validateMsg = {
