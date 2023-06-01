@@ -62,7 +62,8 @@ function validation(data) {
             var $changedata3 = $tr.find('#ddlChangeData3 select');
             var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
             var rowd2Num = $tr.find('#gnoD2 span').html();
-            if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && $changedata3.val() == '')) {
+
+            if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
                 msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
                 result = false;
                 if (msg != '') alert(msg);
@@ -629,8 +630,12 @@ function formatInputDate(date,type) {
 function SourceTextValueChange(val, e, target) {
     var source = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').attr('source');
     var hasdnone = $(target).parent().find('#ddlSourceData').is('.d-none');
-    if (source === 'Label' || hasdnone === true)
-        $(target).find('input').val($(target).parent().find('#lblSource span').text());
+    if (source === 'Label' || hasdnone === true) {
+        if ($(target).parent().find('#lblSource span').text() === '')
+            $(target).find('input').val('NO DATA!');
+        else
+            $(target).find('input').val($(target).parent().find('#lblSource span').text());
+    }
     else if (source === 'DropDownList') 
         $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').text());    
     else

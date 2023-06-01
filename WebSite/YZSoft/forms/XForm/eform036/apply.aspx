@@ -361,10 +361,10 @@
                                                 <table class="table table-bordered" id="tableD2" runat="server">
                                                     <thead class="table-secondary">
                                                         <tr>
-                                                            <td class="table-warning" style="width:10%;"></td>
+                                                            <td class="table-warning" style="width:4%;"></td>
                                                             <td class="table-warning fw-bolder text-center w-15"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                                            <td class="table-secondary fw-bolder text-center" style="width:35%;"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                                            <td class="table-danger fw-bolder text-center" style="width:35%;"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                            <td class="table-secondary fw-bolder text-center" style="width:38%;"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
+                                                            <td class="table-danger fw-bolder text-center" style="width:38%;"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
                                                             <td></td>
                                                         </tr>
                                                     </thead>
