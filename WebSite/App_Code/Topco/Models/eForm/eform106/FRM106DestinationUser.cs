@@ -7,7 +7,7 @@ public class FRM106DestinationUser
     /// 目前關卡
     /// </summary>
     public string BpStation { get; set; }
-    public string DestinationUserD { get; set; }
+    public string DestinationUserL { get; set; }
     public string DestinationUserA { get; set; }
     public string DestinationUserB { get; set; }
 

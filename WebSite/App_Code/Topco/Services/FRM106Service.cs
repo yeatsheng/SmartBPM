@@ -36,7 +36,6 @@ public class FRM106Service
 
         ";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             return ee.ExecuteDataTable(sql);
         }
@@ -64,7 +63,40 @@ from dcd003$master d003　
             return ee.ExecuteDataTable(sql);
         }
     }
+    //綁定立案人(撈取申請人所有下屬)
+    public DataTable GetFiler(string empno, string cocode)
+    {
+        //eq.Query = "select distinct empno || empnamec as name,empno from dcd003$master where leader='" + userid + "' and cocode='" + this.eFormRuntime.CoCode + "' and (quitdate is null or to_char(sysdate - interval '90' day,'yyyymmdd') <= quitdate) order by empno";
+        var sql = string.Format(@"
+                                select d003.empnamec,d003.empno
+                                from dcd003$master d003
+                                where leader='{0}' and cocode='{1}'
+                                and (quitdate is null or to_char(sysdate - interval '90' day,'yyyymmdd') <= quitdate)
 
+order by d003.empno
+        ", empno, cocode);
+
+        //union select d003.empnamec, d003.empno from dcd003$master d003 where d003.empno = '{0}' and cocode = '{1}'
+
+        //var sql = string.Format(@"
+        //                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno  
+        //from dcd003$master d003　
+        //            inner join dcd002$master d002 on d002.status ='1'　
+        //            and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+        //          where d003.cocode in ('A','E','H','K','M','J07','L','J10') 
+        //				 and estatus = '1'　
+        //                 and dclass in ('05','06','07','08') 
+        //				 and quitdate is null 
+        //				 and empno <> '{0}'
+        //               order by d003.cocode,d003.deptno,d003.empno
+        //", empno);
+
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
 
     /// <summary>
     /// 取得所有會簽人員資料
@@ -73,7 +105,7 @@ from dcd003$master d003　
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationH(Form012Data formData)
+    public string GetAllUsersInStationA(Form106Data formData)
     {
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
 
@@ -127,14 +159,77 @@ from dcd003$master d003　
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    //public string GetAllUsersInStationB(Form106Data formData)
-    //{
-    //    if (formData.FRM106.ApplicationType != "1") return string.Empty;
-    //    var bpChainId = "supers-6";//(部門主管)
-    //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+    public string GetAllUsersInStationL(Form106Data formData)
+    {
+        //if (formData.FRM106.ApplicationType != "1") return string.Empty;
+        var bpChainId = "supers-6";//(部門主管)
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-    //    return nextUsers;
+        return nextUsers;
 
-    //}
+    }
+
+
+    /// <summary>
+    /// 取得合約案號
+    /// </summary>
+    /// <returns>合約案號資料</returns>
+    public DataTable GetFrom()
+    {
+        var test333 = "BPMCONTRACTConnString";
+
+        var conn2 = "Data Source=(local);Initial Catalog=BPMDB;User ID=sa;Password=123";
+        var conn1 = "Data Source=10.129.8.155;Initial Catalog=TOPCO_CONTRACT;Connection Lifetime=180;uid=k2admin;Password=k2admin";
+        
+        using (var ee = _dbSrv.CreateExecutionEngine("BPMCONTRACTConnString"))
+        {
+            var sql = string.Format(@"
+                        SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+
+                                    
+");
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+    //WHERE CoCode = @CoCode AND(Code COLLATE Chinese_Taiwan_Stroke_CI_AS) IN
+    //(SELECT ContractCode FROM TOPCO_BPM.dbo.FRM106
+    //WHERE CoCode= @CoCode AND XUser = @XUser)
+
+    //AND SignetStatus<> '0' and SignetStatus <> '4' 
+    //ORDER BY CurrentVersion DESC
+
+
+    //計算合約使用次數
+    public DataTable GetCnt()
+    {
+        var sql = @"
+            select COUNT(*) AS CNT FROM FRM106
+            where CoCode=@CoCode AND ContractCode=@ContractCode
+
+        ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+
+
+    //由登入人員取得幕僚單位=>改成撈取的案號
+    public IEnumerable<CoSignDialogSelectModel> GetCoSign(string cocode)
+    {
+        var sql = string.Format(@"select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec DisplayText, A.empno, A.empnamec as EmpName from dcd003$master A,dcd002$master B where B.cocode='A' and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and B.deptno in ('00230','00210','00192','00220','00180')");
+        if (cocode.Equals("T"))
+            sql = string.Format(@"select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec DisplayText, A.empno, A.empnamec as EmpName from dcd003$master A,dcd002$master B where B.cocode='T' and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and B.deptno in ('S3000','S2000','S3020','S2010')");
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.Query<CoSignDialogSelectModel>(sql);
+        }
+    }
+
+    
 
 }

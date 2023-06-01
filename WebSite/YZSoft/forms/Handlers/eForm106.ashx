@@ -19,7 +19,7 @@ public class eForm106 : YZServiceHandler
     private readonly IBPMClientService _bpmClientSrv;
     private readonly ILogService _logSrv;
     private readonly IMsgService _msgSrv;
-    private readonly FRM194Service _frmSrv;
+    private readonly FRM106Service _frmSrv;
     private readonly ProcessService _processSrv;
 
     public eForm106()
@@ -31,7 +31,7 @@ public class eForm106 : YZServiceHandler
         _bpmClientSrv = new BPMClientService();
         _logSrv = new LogService();
         _msgSrv = new MsgService();
-        _frmSrv = new FRM194Service(_dbSrv);
+        _frmSrv = new FRM106Service(_dbSrv);
         _processSrv = new ProcessService();
     }
     //054
@@ -44,17 +44,28 @@ public class eForm106 : YZServiceHandler
         result.BpStation = bpStation;
         switch (bpStation)
         {
-            //case "A":
-            //     result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-            //         break;
-            // case "Finish":
-            //     break;
-            // default:             
-            //     //result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-            //     result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);             
-            //     break;
+            case "A":
+            case "L":
+                break;
+            default:
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);//會簽
+                result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);//階層主管
+                break;
         }
 
         return result;
     }
+
+    public void SetAssistListCache(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var cocode = yzReq.GetString("newcocode");
+
+        //TODO 依照傳遞過來的參數抓出對應的資料
+        var dt = _frmSrv.GetFrom();
+            
+        HttpContext.Current.Session[cacheName] = dt;
+    }
+
 }
