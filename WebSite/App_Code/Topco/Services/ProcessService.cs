@@ -474,7 +474,6 @@ public class ProcessService
                     foodchn = GetNextSpecies(cocode: cocode, initialDeptno: initialDeptno, initialUserId: initialUserId, currentUserId: currentUserId, foodChainArray: foodchnList);
                 }
 
-                var inFoodChain = false;
                 if (foodchn == null || foodchnList == null)
                 {
                     break;
@@ -494,59 +493,69 @@ public class ProcessService
                     break;
                 }
 
-                var currentUseridRank = string.Empty;
-                foreach (var bpfc in foodchnList)
+                #region 取得當前currentFoodchn
+                var currentFoodchn = foodchnList.FirstOrDefault(bpfc => currentUserId.Equals(_sharedSrv.ToCorrectUserId(bpfc.SUPERVISOR)));
+                if (currentFoodchn == null)
                 {
-                    //currentUser是initialUser的主管 (currentUser在initialUser的foodchain裡)
-                    inFoodChain = currentUserId.Equals(bpfc.SUPERVISOR.Replace('?', '0').Replace('$', '0'));
-                    if (inFoodChain)
-                    {
-                        currentUseridRank = bpfc.SURANK; // 取得目前使用者的行政階級
-                        break;
-                    }
+                    returnValue = string.Empty;
+                    break;
                 }
+                var currentUseridRank = currentFoodchn.SURANK; 
+                #endregion
 
-                if (inFoodChain && int.Parse(foodchn.SURANK) > int.Parse(bpchain.TargetRankType)     // 下一位使用者簽核層級未達
-                                && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType)  // 目前使用者亦未滿足條件
-                    )
+                #region 下一位使用者簽核層級未達，目前使用者亦未滿足條件
+                if (int.Parse(foodchn.SURANK) > int.Parse(bpchain.TargetRankType) 
+                    && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))
                 {
                     //回傳currentUser的主管
-                    returnValue = foodchn.SUPERVISOR.Replace('?', '0').Replace('$', '0');
+                    returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     break;
-
                 }
+                #endregion
 
-                if (inFoodChain && (int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType)
-                                 && int.Parse(foodchn.SURANK) >= int.Parse(bpchain.TargetRankType))
-                                 && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType)        // 目前使用者亦未滿足條件
-                    )
+                #region 目前使用者亦未滿足條件
+                if ((int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType) 
+                    && int.Parse(foodchn.SURANK) >= int.Parse(bpchain.TargetRankType)) 
+                    && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))
                 {
-
                     //回傳currentUser的主管
-                    returnValue = foodchn.SUPERVISOR.Replace('?', '0').Replace('$', '0');
+                    returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     break;
-
                 }
+                #endregion
 
-                if (inFoodChain && (int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType)
-                  && int.Parse(foodchn.SURANK) == int.Parse(bpchain.TargetRankType))                         // 下一個使用者等於條件
-                  && int.Parse(currentUseridRank) == int.Parse(bpchain.TargetRankType))                      // 目前使用者等於條件
+                #region 相鄰兩個層級相同, 且等於應簽層級
+                if ((int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType)
+                    && int.Parse(foodchn.SURANK) == int.Parse(bpchain.TargetRankType))
+                    && int.Parse(currentUseridRank) == int.Parse(bpchain.TargetRankType))                   
                 {
-                    //相鄰兩個層級相同, 且等於應簽層級
-                    returnValue = foodchn.SUPERVISOR.Replace('?', '0').Replace('$', '0');
+                    //回傳currentUser的主管
+                    returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     break;
                 }
+                #endregion
 
-                if (inFoodChain
-                  && int.Parse(foodchn.SURANK) < int.Parse(bpchain.TargetRankType)                          // 下一個使用者大於條件
-                  && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))                      // 目前使用者小於條件
+                #region 下一個使用者大於條件，目前使用者小於條件
+                if (int.Parse(foodchn.SURANK) < int.Parse(bpchain.TargetRankType)                         
+                    && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))              
                 {
                     ////回傳currentUser的主管
-                    returnValue = foodchn.SUPERVISOR.Replace('?', '0').Replace('$', '0');
+                    returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     break;
                 }
+                #endregion
 
-                returnValue = String.Empty;
+                #region 當前簽核人的階層與下一位簽核者同層級時
+                if (int.Parse(foodchn.SURANK) == int.Parse(currentUseridRank)
+                            && int.Parse(foodchn.ADM_RANK) == int.Parse(currentFoodchn.ADM_RANK))
+                {
+                    ////回傳currentUser的主管
+                    returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
+                    break;
+                } 
+                #endregion
+
+                returnValue = string.Empty;
                 break;
             #endregion
 
