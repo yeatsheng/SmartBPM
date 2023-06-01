@@ -361,10 +361,10 @@
                                                 <table class="table table-bordered" id="tableD2" runat="server">
                                                     <thead class="table-secondary">
                                                         <tr>
-                                                            <td class="table-warning"></td>
-                                                            <td class="table-warning fw-bolder text-center"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                                            <td class="table-secondary fw-bolder text-center"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                                            <td class="table-danger fw-bolder text-center"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                            <td class="table-warning" style="width:10%;"></td>
+                                                            <td class="table-warning fw-bolder text-center w-15"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
+                                                            <td class="table-secondary fw-bolder text-center" style="width:35%;"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
+                                                            <td class="table-danger fw-bolder text-center" style="width:35%;"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
                                                             <td></td>
                                                         </tr>
                                                     </thead>
@@ -372,7 +372,7 @@
                                                         <tr>
                                                             <td class="bg-yellow align-middle">
                                                                 <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                                            <td class="bg-yellow w-15">
+                                                            <td class="bg-yellow">
                                                                 <aspxform:XDropDownList ID="ddlChangeColumnType" runat="server" CssClass="pt-3"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="txtChangeColumnName" runat="server" CssClass="w-100 pt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>

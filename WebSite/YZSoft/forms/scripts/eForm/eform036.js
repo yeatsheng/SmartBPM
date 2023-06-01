@@ -903,23 +903,43 @@ function ChangeValueChange1(val, e, target) {
     return true;
 }
 function JobTypeValueChange(val, e, target) {
+    var systemid = $('#ddlSystemId select').val();
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (changecolumntype === '3' || changecolumntype === '4' || changecolumntype === '5')
+    if (systemid === '3' && systemsubid === '3' && (changecolumntype === '3' || changecolumntype === '4' || changecolumntype === '5' || changecolumntype === '6'))
         $(target).find('input').val(val);
     else
         $(target).find('input').val('');
     return true;
 }
 function OldWorkTypeValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('#ddlOldWorkType select option:selected').text());
+    var systemid = $('#ddlSystemId select').val();
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    if (systemid === '3' && systemsubid === '3' && changecolumntype === '3')
+        $(target).find('input').val($(target).parent().find('#ddlOldWorkType select option:selected').text());
+    else
+        $(target).find('input').val('');
     return true;
 }
 function NewWeekValueChange(val, e, target) {
-    $(target).find('input').val(val);
+    var systemid = $('#ddlSystemId select').val();
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    if (systemid === '3' && systemsubid === '2' && changecolumntype === '2')
+        $(target).find('input').val(val);
+    else
+        $(target).find('input').val('');
     return true;
 }
 function NewProjectValueChange(val, e, target) {
-    $(target).find('input').val(val);
+    var systemid = $('#ddlSystemId select').val();
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    if (systemid === '3' && systemsubid === '3' && changecolumntype === '2')
+        $(target).find('input').val(val);
+    else
+        $(target).find('input').val('');
     return true;
 }
 //取得異動資料工作類別
