@@ -90,7 +90,10 @@
         hidNewJobType.XDataBind = hidNewJobType.GetBPMBindingString(d2Table);
         ddlOldWorkType.XDataBind = ddlOldWorkType.GetBPMBindingString(d2Table);
         hidNewWorkType.XDataBind = hidNewWorkType.GetBPMBindingString(d2Table);
-
+        hidOldWeek.XDataBind = hidOldWeek.GetBPMBindingString(d2Table);
+        hidNewWeek.XDataBind = hidNewWeek.GetBPMBindingString(d2Table);
+        hidOldProjectNo.XDataBind = hidOldProjectNo.GetBPMBindingString(d2Table);
+        hidNewProjectNo.XDataBind = hidNewProjectNo.GetBPMBindingString(d2Table);
 
 
 
@@ -110,7 +113,7 @@
         lblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
-        ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);   
+        ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
 
 
@@ -129,6 +132,10 @@
         hidNewJobType.HiddenExpress = string.Format("javascript('JobTypeValueChange',{0})", ddlChangeData.XDataBind);
         hidChangeData1.Express = string.Format("javascript('ChangeTextValueChange',{0})", ddlChangeData.XDataBind);
         hidChangeData1.HiddenExpress = string.Format("javascript('ChangeTextValueChange',{0})", ddlChangeData.XDataBind);
+        hidNewWeek.Express = string.Format("javascript('NewWeekValueChange',{0})", ddlChangeData.XDataBind);
+        hidNewWeek.HiddenExpress = string.Format("javascript('NewWeekValueChange',{0})", ddlChangeData.XDataBind);
+        hidNewProjectNo.Express = string.Format("javascript('NewProjectValueChange',{0})", ddlChangeData.XDataBind);
+        hidNewProjectNo.HiddenExpress = string.Format("javascript('NewProjectValueChange',{0})", ddlChangeData.XDataBind);
 
         hidSourceData1.XDataBind = hidSourceData1.GetBPMBindingString(d2Table);
         hidSourceData2.XDataBind = hidSourceData2.GetBPMBindingString(d2Table);
@@ -346,6 +353,8 @@
                                                         <aspxform:XTextBox ID="hidFormDocNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidFormFolio" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidOldWeekNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidProjectNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <div id="divdata" class="d-none"></div>
                                                     </div>
                                                 </div>
@@ -387,6 +396,8 @@
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldJobType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidOldWeek" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidOldProjectNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>
@@ -416,6 +427,8 @@
                                                                 <aspxform:XTextBox ID="hidNewCDeptAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewJobType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewWorkType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidNewWeek" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidNewProjectNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="align-middle">
                                                                 <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
@@ -496,6 +509,8 @@
                 var oldworktype = [];
                 var newjobtype = [];
                 var newworktype = [];
+                var newweek = [];
+                var newproj = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
                 if (d1length > 0) {
                     GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode);
@@ -526,8 +541,10 @@
                         oldworktype.push(row['OldWorkType']);
                         newjobtype.push(row['NewJobType']);
                         newworktype.push(row['NewWorkType']);
+                        newweek.push(row['NewWeek']);
+                        newproj.push(row['NewProjectNo']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1,  changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, systemid, systemsubid);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid);
                 }
             });
             validateMsg = {

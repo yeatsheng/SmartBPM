@@ -162,6 +162,8 @@ function SourceControlTypeValueChange(val, type, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var source = $(target).parent().parent().find('select option:selected').attr('source');
     var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
+    var $oldweekno = $(target).parent().parent().parent().parent().parent().find('#hidOldWeekNo input').val();
+    var $oldprojectno = $(target).parent().parent().parent().parent().parent().find('#hidProjectNo input').val();
 
     if (source === type) {
         if (source === 'Label') {
@@ -174,11 +176,14 @@ function SourceControlTypeValueChange(val, type, e, target) {
                         break;
                     case '2':
                         result = $div.replace($div.split(' ')[$div.split(' ').length - 1], '');
+                        $(target).parent().find('#hidOldProjectNo input').val($oldprojectno);
                         break;
                 }
             }
-            else
+            else {
                 result = $div;
+                $(target).parent().find('#hidOldWeek input').val($oldweekno);
+            }
             $(target).find('span').text(result);
         }
         if (source === 'DropDownList' && systemsubid == '3') {
@@ -229,7 +234,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var change = $(target).parent().parent().find('select option:selected').attr('change');
     var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
-    var weekval = $(target).parent().parent().parent().parent().parent().find('#hidReportNo input').val();
+    var weekval = $(target).parent().parent().find('#hidOldWeek input').val();
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
     if (change === type) {
         if (change === 'DropDownList') {
@@ -237,7 +242,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
             if (systemsubid == '3') {
                 $(target).find('select').empty();
                 if (val == '2') {
-                    GetProjects(target, date, '0');
+                    GetProjects(target, date);
                     $(target).parent().find('#ddlChangeData3').addClass('d-none');
                 }
                 if (val == '3') {
@@ -334,6 +339,7 @@ function GetFormData(doctype) {
     var resultforminstid = "";
     var resultfolio = "";
     var resulturl = "";
+    var resultweekno = "";
 
     TOPCO.showLoading();
     $.ajax({
@@ -357,8 +363,10 @@ function GetFormData(doctype) {
                 if (type === '3') {
                     resultforminstid = v.REPORT_NO;
                     formdata = v.ORIDATA;
+                    if (systemsubid === '2')
+                        resultweekno = v.WEEK_NO;
                 }
-                $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl));
+                $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl).attr('weekno', resultweekno));
             });
             TOPCO.showLoading(false);
         },
@@ -369,7 +377,7 @@ function GetFormData(doctype) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType, SystemId, SystemsubId) {
+function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -447,12 +455,12 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, ChangeData3
                     else if (change === 'DropDownList') {
                         $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').show();
                         if (SystemId === '3') {
-                            GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), ChangeData1[i]);
+                            GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewWeek[i]);
                             if (SystemsubId === '3') {
                                 if (ChangeColumnType[i] === '2') {
                                     var $div = $.trim($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text());
                                     var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-                                    GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, ChangeData1[i]);
+                                    GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, NewProj[i]);
                                 }
                                 if (ChangeColumnType[i] === '3') {
                                     GetWorkItems($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewJobType[i]);
@@ -521,11 +529,18 @@ function addD1Row() {
 
     //取得建越工程日誌選項資料，在這邊做只會取一次資料
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
-    if ($('#ddlSystemId select').val() === '3' && systemsubid === '3') {
-        var $div = $("div[id=lblChangeInfo]").eq(length).find('span').text();
-        var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-        var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
-        GetWorkData(projdate, projno, $("div[id=divdata]").eq(length));
+    if ($('#ddlSystemId select').val() === '3') {
+        $("div[id=hidReportNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').val());
+        $("div[id=hidReportDesc]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').text());
+        if (systemsubid === '2')
+            $("div[id=hidOldWeekNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('weekno'));
+        else if (systemsubid === '3') {
+            var $div = $("div[id=lblChangeInfo]").eq(length).find('span').text();
+            var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+            var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+            $("div[id=hidProjectNo]").eq(length).find('input').val(projno);
+            GetWorkData(projdate, projno, $("div[id=divdata]").eq(length));
+        }
     }
 
     var str = $('#ddlFormInstID').find('select option:selected').text().split(' ');
@@ -534,10 +549,6 @@ function addD1Row() {
         $("div[id=hidFormDocNo]").eq(length).find('input').val(str[1]);
         $("div[id=hidFormFolio]").eq(length).find('input').val(str[2]);
         $("div[id=hidFormUrl]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('url'));
-    }
-    if ($('#ddlSystemId select').val() === '3') {
-        $("div[id=hidReportNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').val());
-        $("div[id=hidReportDesc]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').text());
     }
     $('[id=tableD2]').each(function () {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
@@ -735,7 +746,7 @@ function GetReportNo(target,val) {
             var data = JSON.parse(result);
 
             $.each(data, function (k, v) {
-                $(target).find('select').append($('<option>').val(v.REPORT_NO).text(v.ORIDATA));
+                $(target).find('select').append($('<option>').val(v.WEEK_NO).text(v.ORIDATA));
             });
             TOPCO.showLoading(false);
             $(target).find('select').val(val);
@@ -901,6 +912,14 @@ function JobTypeValueChange(val, e, target) {
 }
 function OldWorkTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('#ddlOldWorkType select option:selected').text());
+    return true;
+}
+function NewWeekValueChange(val, e, target) {
+    $(target).find('input').val(val);
+    return true;
+}
+function NewProjectValueChange(val, e, target) {
+    $(target).find('input').val(val);
     return true;
 }
 //取得異動資料工作類別
