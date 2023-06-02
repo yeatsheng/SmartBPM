@@ -68,6 +68,32 @@ function delD1Row(obj) {
     grid.deleteBlocks(no - 1, 1);//刪除該行資料列
 }
 
+function FilerNoValueChange(e, row, val) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    debugger;
+    //let cocode = val;
+    //if (cocode == '') return;
+    //let optionsHTML = '';
+    let options = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&&newcocode=' + cocode);
+    $('#ddlFilerNo select').empty();
+    $('#ddlFilerNo select').append($('<option>').val('').text(''));
+    for (var i = 0; i < options.length; i++) {
+        $('#ddlFilerNo select').append($('<option>').val(options[i].empno).text(options[i].empnamec));
+    }
+
+    var leaderCacheName = ddlFilerNo_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.clearAutoComplete($('#atcLeaderList'));
+    TOPCO.ajax('../../Handlers/eForm106.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&newcocode=' + cocode);
+
+    //var assistCacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
+    //TOPCO.clearAutoComplete($('#atcAssistList'));
+    //TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
+
+    return true;
+
+
+}
+
 
 function tempContractCode(e, row, val) {
     //debugger;

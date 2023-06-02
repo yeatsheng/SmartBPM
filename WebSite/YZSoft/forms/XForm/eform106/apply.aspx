@@ -11,7 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform106/UcSelectContract.ascx" TagName="ucSelectContract" TagPrefix="uc3" %>
+
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -26,7 +26,7 @@
         var url2 = atcContractCode.TextField;
         CaseNumber.HRef = url2;
 
-      
+
 
         //divContractTypeId.Enabled = false;//起始標的不可選
         //ucSelectContract.ContractBtnText = PageLangs.Get("EForm106_btnSelectContract", "選擇789");
@@ -41,6 +41,10 @@
         //ddlSalesmanEmpNo.XDataBind = ddlSalesmanEmpNo.GetBPMBindingString(masterTable);//負責業務
         rblContractRequirementId.XDataBind = rblContractRequirementId.GetBPMBindingString(masterTable);//需求
         hidContractRequirement.XDataBind = hidContractRequirement.GetBPMBindingString(masterTable);
+
+
+        //hidNewFilerNo.Express = string.Format("javascript('FilerNoValueChange',{0})", ddlFilerNo.XDataBind);
+        //hidNewFilerNo.HiddenExpress = string.Format("javascript('FilerNoValueChange',{0})", ddlFilerNo.XDataBind);
 
         rblOurSideIdentityId.XDataBind = rblOurSideIdentityId.GetBPMBindingString(masterTable);//對方身分
         hidOurSideIdentity.XDataBind = hidOurSideIdentity.GetBPMBindingString(masterTable);
@@ -88,7 +92,7 @@
         //立案人
         atcFilerNo.XDataBindText = atcFilerNo.GetBPMBindingString(tableName: masterTable, colName: "FilerName");
         atcFilerNo.XDataBindValue = atcFilerNo.GetBPMBindingString(tableName: masterTable, colName: "FilerNo");
-        atcFilerNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
+        atcFilerNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號") });
         atcFilerNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
 
@@ -513,13 +517,14 @@
         atcSalesmanEmpNo.DataBind();
 
         //合約案號
-        atcContractCode.DataSource = srv.GetFrom();//service裡面的sql
+        atcContractCode.DataSource = srv.GetFrom();
         atcContractCode.DataBind();
 
         //立案人
-        atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID,LoginUser.CoCode);
+        atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
         atcFilerNo.DataBind();
-
+        //ddlFilerNo.DataSource = srv.GetFiler(LoginUser.UserID,LoginUser.CoCode);
+        //ddlFilerNo.DataBind();
     }
 
 </script>
@@ -759,9 +764,10 @@
                                     <div class="col-3 Title" id="div_title1">
                                     <%=PageLangs.Get("EForm106_CarClass", "立案人:")%>
                                     </div>
-                                <div class="col-9">         
-                            <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">                              
+                                <div class="col-9">
+                                    <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">                              
                             </cc1:AutoComplete>
+                                    
                                         </div>
                                     </div>
                                 <div class="row Border-bottom">
@@ -2684,6 +2690,6 @@
             });
         </script>
 
-    <script src="../../scripts/eForm/eform106.js?2023043000029"></script>
+    <script src="../../scripts/eForm/eform106.js?2023043000030"></script>
 </body>
 </html>

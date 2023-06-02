@@ -176,11 +176,6 @@ order by d003.empno
     /// <returns>合約案號資料</returns>
     public DataTable GetFrom()
     {
-        var test333 = "BPMCONTRACTConnString";
-
-        var conn2 = "Data Source=(local);Initial Catalog=BPMDB;User ID=sa;Password=123";
-        var conn1 = "Data Source=10.129.8.155;Initial Catalog=TOPCO_CONTRACT;Connection Lifetime=180;uid=k2admin;Password=k2admin";
-        
         using (var ee = _dbSrv.CreateExecutionEngine("BPMCONTRACTConnString"))
         {
             var sql = string.Format(@"
@@ -188,7 +183,6 @@ order by d003.empno
 
                                     
 ");
-
             return ee.ExecuteDataTable(sql);
 
         }
