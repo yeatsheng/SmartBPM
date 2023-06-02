@@ -59,12 +59,32 @@ function validation(data) {
             var $source = $tr.find('#hidSourceData1 input');
             var $change = $tr.find('#hidChangeData1 input');
             var $worktype = $tr.find('#hidNewWorkType input');
+            var $oldworktype = $tr.find('#ddlOldWorkType select');
+            var $newworktype = $tr.find('#ddlNewWorkType0 select');
+            var $newworktype1 = $tr.find('#ddlNewWorkType1 select');
+            var $sourcedata3 = $tr.find('#ddlSourceData3 select');
             var $changedata3 = $tr.find('#ddlChangeData3 select');
             var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
             var rowd2Num = $tr.find('#gnoD2 span').html();
 
             if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
                 msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
+
+            if ($.trim($source.val()) === $.trim($change.val()) || $.trim($oldworktype.val()) === $.trim($newworktype1.val()) || $.trim($sourcedata3.val()) === $.trim($changedata3.val())) {
+                msg += '異動前與異動後資料不可相同!';
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
+
+            if ($.trim($change.val()).indexOf('請選擇') != -1 || $.trim($worktype.val()).indexOf('請選擇') != -1 || $.trim($worktype.val()) === ''
+                || $newworktype.val() === '0' || $newworktype1.val() === '0' || $changedata3.val() === '0')
+            {
+                msg += '請選擇異動資料!';
                 result = false;
                 if (msg != '') alert(msg);
                 return false;
@@ -144,7 +164,10 @@ function SystemValueChange(val, e, target) {
     return true;
 }
 function PlatValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    if ($('#ddlSystemId select').val() === '6')
+        $(target).find('input').val($(target).parent().find('select option:selected').text());
+    else
+        $(target).find('input').val('');
     return true;
 }
 function ChangeColumnTypeValueChange(val, e, target) {
@@ -291,9 +314,9 @@ function ChangeControlTypeValueChange(val, type, e, target) {
 }
 //日週報切換radiobutton選項事件
 function ReportClassValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
     if ($('#ddlSystemId select').val() === '3') {
+        $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
         if (val === '1' || val === '3') {
             $('#dtpReportDate').removeClass('d-none');
             $('#ddlWeek').addClass('d-none');
@@ -307,6 +330,8 @@ function ReportClassValueChange(val, e, target) {
             GetFormData();
         }
     }
+    else
+        $(target).find('input').val('');
 
     return true;
 }
@@ -498,6 +523,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, ChangeData3
                     }
                     $('#tableD1').find('tr #hidChangeData1:eq(' + i + ') input').val(ChangeData1[i]);
                     $('#tableD1').find('tr #hidNewJobType:eq(' + i + ') input').val(NewJobType[i]);
+                    $('#tableD1').find('tr #hidNewProjectNo:eq(' + i + ') input').val(NewProj[i]);
                 }
             }
 
@@ -877,7 +903,7 @@ function SourceValueChange1(val, e, target) {
             if (resultworkhour.has(undefined)) resultworkhour.delete(undefined);
         });
         resultworkhour.forEach(function (value) {
-            $(target).find('select').append($('<option>').val(value).text(value));
+            $(target).find('select').append($('<option>').val(value).text(value.toFixed(1)));
         });
         return false;
     }
