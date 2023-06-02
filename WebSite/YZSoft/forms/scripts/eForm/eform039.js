@@ -22,7 +22,6 @@
         async: false,
         data: JSON.stringify(data['FormData']),
         success: function (result) {
-            console.log(result);
             try {
                 var data = JSON.parse(result);
                 //將要寫入的資料補充進去
@@ -30,15 +29,7 @@
                     TOPCO.setFormValue('FRM039', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM039', 'DestinationUserA', data.DestinationUserA);
                 }
-                //action為送件則略過集董簽核
-                //if ($('#hidIsReportToChairman').val() == 'NO') {
-                //    var groupChairman = $('#hidGroupChairman').val();
-                //    var destinationuserA = $("#hidDestinationUserA").val();
-                //    if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
-                //        destinationuserA = destinationuserA.replace(';' + groupChairman, '');
-                //    TOPCO.setFormValue('FRM021', 'DestinationUserA', destinationuserA);
-                //}
-
+            
             } catch (e) {
                 doTransactionresult = false;
                 return;
@@ -56,7 +47,6 @@
 
     return doTransactionresult;
 }
-//檢核功能
 function validation(data) {
     var msg = '';
     var result = true;
@@ -88,7 +78,6 @@ function validation(data) {
 
     return result;
 }
-//檢核功能D1
 function validationD1(data) {
     var result = true;
     var msg = '';
@@ -125,7 +114,6 @@ function validationD1(data) {
 
     return result;
 }
-//申請內容
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM039_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加一行明細
@@ -173,18 +161,12 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
-//取得目前使用中的電腦相關設備清單
 function getPCList(empno, coCode) {
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm039.ashx?method=getPCList' + '&Empno=' + empno + '&coCode=' + coCode,
         async: true,
         success: function (result) {
-            //if (result.indexOf('errorMessage') != -1) {
-            //    TOPCO.showLoading(false);
-            //    alert(data.errorMessage);
-            //    return null;
-            //}
             var data = JSON.parse(result);
             var target = $('#tbPCList tbody');
             $(target).empty();//清除暫存

@@ -20,7 +20,22 @@
         var d1Table = "FRM039_D1";
         var srv = new FRM039Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform039_FormName", "電腦設備申請單");
-        //FRM039_D1 加入項目
+
+        ddlItemType.Items.Add(new ListItem("", "-1"));
+        ddlItemType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlItemType_{0}", "1"), "PC"), "1"));
+        ddlItemType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlItemType_{0}", "2"), "LCD Monitor"), "2"));
+        ddlItemType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlItemType_{0}", "3"), "NoteBook"), "3"));
+        ddlItemType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlItemType_{0}", "4"), "電腦加裝週邊設備"), "4"));
+        ddlItemType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlItemType_{0}", "5"), "公用 Email 帳號"), "5"));
+
+        ddlOffArea.Items.Add(new ListItem("", "-1"));
+        ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "1"), "台北"), "1"));
+        ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "2"), "新竹"), "2"));
+        ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "3"), "湖口"), "3"));
+        ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "4"), "其他(台灣地區)"), "4"));
+        ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "5"), "上海"), "5"));
+        ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "6"), "其他(大陸地區)"), "6"));
+
         tableD1.SetGridAttr(d1Table);
         ddlItemType.XDataBind = ddlItemType.GetBPMBindingString(d1Table);
         hidItemName.XDataBind = hidItemName.GetBPMBindingString(d1Table);
@@ -34,22 +49,16 @@
         lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
         lblAmount.XDataBind = lblAmount.GetBPMBindingString(d1Table);
         lblAfterAssetNo.XDataBind = lblAfterAssetNo.GetBPMBindingString(d1Table);
-        //FRM039_D1 加入項目 End
 
-        //申請內容
         ddlOffArea.XDataBind = ddlOffArea.GetBPMBindingString(masterTable);
         hidOffAreaName.XDataBind = hidOffAreaName.GetBPMBindingString(masterTable);
         hidOffAreaName.Express = string.Format("javascript('OffAreaValueChange',{0})", ddlOffArea.XDataBind);
         hidOffAreaName.HiddenExpress = string.Format("javascript('OffAreaValueChange',{0})", ddlOffArea.XDataBind);
 
-
-
         txtUseAddress.XDataBind = txtUseAddress.GetBPMBindingString(masterTable);
         dtpUseDate.XDataBind = dtpUseDate.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
-        //申請內容End
 
-        //短缺已申請的資料綁定
 
     }
 
@@ -80,7 +89,6 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
 
                     <!-- 各表單內容 -->
-                    <%--申請加入--%>
                     <br />
                     <div class="mt=4">
                         <table id="tableD1" runat="server" class="table table-bordered">
@@ -90,7 +98,7 @@
                                     <td class="table-secondary align-middle row-2">
                                         <div class="mt-2 mb-2">
                                             <div class="mt-2">
-                                                <span class="TableText font-red">*</span>
+                                                <span class="font-red">*</span>
                                                 <%=PageLangs.Get("eform039_ItemType", "項目")%>
                                             </div>
                                             <div class="mt-2">
@@ -129,12 +137,12 @@
                                     </td>
                                     <td class="tg-0pky">
                                         <aspxform:XDropDownList ID="ddlItemType" runat="server">
-                                            <asp:ListItem Value="-1" Text=""></asp:ListItem>
+                                            <%--  <asp:ListItem Value="-1" Text=""></asp:ListItem>
                                             <asp:ListItem Value="1" Text="PC"></asp:ListItem>
                                             <asp:ListItem Value="2" Text="LCD Monitor"></asp:ListItem>
                                             <asp:ListItem Value="3" Text="NoteBook"></asp:ListItem>
                                             <asp:ListItem Value="4" Text="電腦加裝週邊設備"></asp:ListItem>
-                                            <asp:ListItem Value="5" Text="公用 Email 帳號"></asp:ListItem>
+                                            <asp:ListItem Value="5" Text="公用 Email 帳號"></asp:ListItem>--%>
                                         </aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidItemName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </td>
@@ -169,10 +177,8 @@
                     </div>
 
                     <h2 class="SubTitle"><%=PageLangs.Get("eform039_ApplySubTitle", "申請內容")%></h2>
-                    <%--申請內容--%>
                     <table id="tableFRM039" class="table table-bordered ">
-                        <%--   <thead class="table-secondary">
-                        </thead>--%>
+                        <%--   <thead class="table-secondary"></thead>--%>
                         <tbody>
                             <tr class="bg-white">
                                 <td class="table-secondary  text-center align-middle col-3">
@@ -181,13 +187,13 @@
                                 </td>
                                 <td class="col-9 text-left">
                                     <aspxform:XDropDownList ID="ddlOffArea" runat="server" CssClass="w-25">
-                                        <asp:ListItem Value="-1" Text=""> </asp:ListItem>
+                                        <%-- <asp:ListItem Value="-1" Text=""> </asp:ListItem>
                                         <asp:ListItem Value="1" Text="台北"></asp:ListItem>
                                         <asp:ListItem Value="2" Text="新竹"></asp:ListItem>
                                         <asp:ListItem Value="3" Text="湖口"></asp:ListItem>
                                         <asp:ListItem Value="4" Text="其他(台灣地區)"></asp:ListItem>
                                         <asp:ListItem Value="5" Text="上海"></asp:ListItem>
-                                        <asp:ListItem Value="6" Text="其他(大陸地區)"></asp:ListItem>
+                                        <asp:ListItem Value="6" Text="其他(大陸地區)"></asp:ListItem>--%>
                                     </aspxform:XDropDownList>
                                     <aspxform:XTextBox ID="hidOffAreaName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
@@ -222,7 +228,6 @@
                     </table>
 
                     <h2 class="SubTitle"><%=PageLangs.Get("eform039_PCPsSubTitle", "目前使用中的電腦週邊相關設備")%></h2>
-                    <%--目前使用中的電腦週邊相關設備--%>
                     <table id="tbPCList" class="table table-bordered">
                         <thead class="table-secondary">
                             <tr>
@@ -242,12 +247,10 @@
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <%--追加提示訊息--%>
                     <h2 class="SubTitle"><%= PageLangs.Get("eform039_label_SubTitle","注意事項：") %></h2>
                     <p class="ListText font-red"><%= PageLangs.Get("eform039_label_ListText1","1.申請週邊設備者，請務必填寫財產編號。") %></p>
                     <p class="ListText font-red"><%= PageLangs.Get("eform039_label_ListText2","2.公用Email帳號命名原則為 用途(英文).service@topco-global.com") %></p>
                     <p class="ListText font-red"><%= PageLangs.Get("eform039_label_ListText3","(ex. Email.service@topco-global.com)") %></p>
-                    <%--追加提示訊息--%>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>

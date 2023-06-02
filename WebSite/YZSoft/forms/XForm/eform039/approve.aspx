@@ -22,7 +22,6 @@
         var srv = new FRM039Service(_dbSrv);
         var formData = GetFormData<Form039Data>();
         uceFormHeader.FormName = PageLangs.Get("eform039_FormName", "電腦設備申請單");
-        //FRM039_D1 加入項目
         tableD1.SetGridAttr(d1Table);
 
         lblItemName.XDataBind = lblItemName.GetBPMBindingString(d1Table);
@@ -34,10 +33,10 @@
 
         if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
         {
-            txbType.XDataBind = txbType.GetBPMBindingString(d1Table);//機器型號
-            txbSeq.XDataBind = txbSeq.GetBPMBindingString(d1Table);//序號
-            txbRentNo.XDataBind = txbRentNo.GetBPMBindingString(d1Table);//租賃代碼
-            txbAmount.XDataBind = txbAmount.GetBPMBindingString(d1Table);//未稅金額
+            txbType.XDataBind = txbType.GetBPMBindingString(d1Table);
+            txbSeq.XDataBind = txbSeq.GetBPMBindingString(d1Table);
+            txbRentNo.XDataBind = txbRentNo.GetBPMBindingString(d1Table);
+            txbAmount.XDataBind = txbAmount.GetBPMBindingString(d1Table);
 
             divC_GStationTypeSeq.Visible = true;
             divC_GStationRentNoAmount.Visible = true;
@@ -74,10 +73,13 @@
             divStationAfterAssetNo.Visible = true;
             lblAfterAssetNo.XDataBind = lblAfterAssetNo.GetBPMBindingString(d1Table);
         }
-        //FRM039_D1 加入項目 End
 
-        //供應商
-        if (Array.IndexOf(new string[] { "C", "G", "D", "F", "E", "FINISH", "" }, GetBPstation()) != -1)
+        //hidTip.Value = Request["pid"];
+        if (Array.IndexOf(new string[] { "C", "G", "D", "F", "E", "FINISH" }, GetBPstation()) != -1)
+        {
+            tbSupply.Visible = true;
+        }
+        else if (Request["pid"] == null) //其他匣開啟表單顯示供應商
         {
             tbSupply.Visible = true;
         }
@@ -103,16 +105,13 @@
             spaSupplyMSG.Visible = false;
         }
 
-        //申請內容
         lblOffAreaName.XDataBind = lblOffAreaName.GetBPMBindingString(masterTable);
         lblUseAddress.XDataBind = lblUseAddress.GetBPMBindingString(masterTable);
         hidUseDate.XDataBind = hidUseDate.GetBPMBindingString(masterTable);
         lblUseDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidUseDate.XDataBind);
 
         lblRemark.XDataBind = lblRemark.GetBPMBindingString(masterTable);
-        //申請內容End
 
-        //短缺已申請的資料綁定
     }
 
 </script>
@@ -141,12 +140,13 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
 
+                   <%-- <div>
+                        <input type="text" id="hidTip" runat="server">
+                    </div>--%>
                     <!-- 各表單內容 -->
-                    <%--申請加入--%>
                     <div>
                         <input type="hidden" id="hidBpStation" runat="server">
                     </div>
-                    <%--<br />--%>
                     <div class="mt-4 mb-4">
                         <table id="tableD1" runat="server" class="table table-bordered">
                             <thead class="table-secondary">
@@ -245,44 +245,36 @@
                             </tfoot>
                         </table>
                     </div>
-                    <%--供應商--%>
-                    <%--<br />--%>
-                    <div class="">
-                        <table id="tbSupply" runat="server" class="table table-bordered">
-                            <thead class="table-secondary">
-                                <%-- <tr class="text-center ">
-                                <td>序號</td>
-                            </tr>--%>
-                            </thead>
-                            <tbody>
-                                <tr class="bg-white text-center">
-                                    <td class="table-secondary align-middle col-2">
+                    <table id="tbSupply" runat="server" class="table table-bordered">
+                        <thead class="table-secondary">
+                            <%-- <tr class="text-center "> <td>序號</td> </tr>--%>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary align-middle col-2">
+                                    <div>
                                         <div>
-                                            <div>
-                                                <span id="spaSupply" class="font-red" runat="server">*</span>
-                                                <%=PageLangs.Get("eform039_Supply", "供應商")%>
-                                            </div>
+                                            <span id="spaSupply" class="font-red" runat="server">*</span>
+                                            <%=PageLangs.Get("eform039_Supply", "供應商")%>
                                         </div>
-                                    </td>
-                                    <td class="text-left">
-                                        <aspxform:XLabel ID="lblSupply" runat="server"></aspxform:XLabel>
-                                        <aspxform:XTextBox ID="txtSupply" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                        <br />
-                                        <span id="spaSupplyMSG" class="font-red" runat="server">* <%=PageLangs.Get("eform039_SupplyMemo", "無供應商請輸入\"*\"")%></span>
-                                    </td>
-                                </tr>
+                                    </div>
+                                </td>
+                                <td class="text-left">
+                                    <aspxform:XLabel ID="lblSupply" runat="server"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="txtSupply" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    <br />
+                                    <span id="spaSupplyMSG" class="font-red" runat="server">* <%=PageLangs.Get("eform039_SupplyMemo", "無供應商請輸入\"*\"")%></span>
+                                </td>
+                            </tr>
 
-                            </tbody>
-                            <tfoot>
-                            </tfoot>
-                        </table>
-                    </div>
+                        </tbody>
+                        <tfoot>
+                        </tfoot>
+                    </table>
 
                     <h2 class="SubTitle"><%=PageLangs.Get("eform039_ApplySubTitle", "申請內容")%></h2>
-                    <%--申請內容--%>
                     <table id="tableFRM039" class="table table-bordered ">
-                        <%--   <thead class="table-secondary">
-                        </thead>--%>
+                        <%-- <thead class="table-secondary"> </thead>--%>
                         <tbody>
                             <tr class="bg-white text-center">
                                 <td class="table-secondary col-2">
@@ -319,7 +311,6 @@
                     </table>
 
                     <h2 class="SubTitle"><%=PageLangs.Get("eform039_PCPsSubTitle", "目前使用中的電腦週邊相關設備")%></h2>
-                    <%--目前使用中的電腦週邊相關設備--%>
                     <table id="tbPCList" class="table table-bordered">
                         <thead class="table-secondary">
                             <tr>
@@ -339,14 +330,12 @@
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <%--追加提示訊息--%>
                     <h2 class="SubTitle"><%= PageLangs.Get("eform039_label_SubTitle","注意事項：") %></h2>
                     <p class="ListText "><%= PageLangs.Get("eform039_label_ListText1","1.申請週邊設備者，請務必填寫財產編號。") %></p>
                     <p class="ListText "><%= PageLangs.Get("eform039_label_ListText2","2.公用Email帳號命名原則為 用途(英文).service@topco-global.com") %></p>
                     <p class="ListText "><%= PageLangs.Get("eform039_label_ListText3","(ex. Email.service@topco-global.com)\r\n") %></p>
                     <p class="ListText font-red"><%= PageLangs.Get("eform039_label_ListText4","3.資產管理人節點時，公用Email帳號入資產設定為：資產區別碼=B 一般資產，") %></p>
                     <p class="ListText font-red"><%= PageLangs.Get("eform039_label_ListText5","科目屬性=61 生財器具，分類別號=X 其他") %></p>
-                    <%--追加提示訊息--%>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
