@@ -54,9 +54,12 @@
         year = formData.FRM055.Year;
         helf = formData.FRM055.Helf;
         cocode = formData.FRM055.CoCode;
-        supervisorRank = srv.GetSupervisorInfo(cocode, year, helf, formData.FRM055.LeaderNo).Rows[0]["user_role"].ToString();
+        if (srv.GetSupervisorInfo(cocode, year, helf, formData.FRM055.LeaderNo).Rows.Count > 0)
+        {
+            supervisorRank = srv.GetSupervisorInfo(cocode, year, helf, formData.FRM055.LeaderNo).Rows[0]["user_role"].ToString();
+        }
 
-        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(year, helf, formData.FRM055.LeaderNo);
+        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(cocode, year, helf, formData.FRM055.LeaderNo);
         var groups = new List<string>();
         foreach (System.Data.DataRow dr in dt.Rows)
         {
