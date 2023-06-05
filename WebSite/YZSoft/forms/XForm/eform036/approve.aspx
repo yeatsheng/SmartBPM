@@ -31,6 +31,9 @@
         tableD2.SetGridAttr(d2Table);
         uctSourceData1.XDataBind = uctSourceData1.GetBPMBindingString(d2Table);
         uctChangeData1.XDataBind = uctChangeData1.GetBPMBindingString(d2Table);
+        uctChangeData2.XDataBind = uctChangeData2.GetBPMBindingString(d2Table);
+        uctChangeData3.XDataBind = uctChangeData3.GetBPMBindingString(d2Table);
+        lblChangeColumnName.XDataBind = lblChangeColumnName.GetBPMBindingString(d2Table);
 
         // 多國語處理
         InitializeLang();
@@ -100,7 +103,7 @@
                             <uc3:ucHtmlText ID="uctRemark" runat="server" />
                         </div>
                     </div>                   
-                    <div>
+                    <div class="mt-4">
                         <table class="table table-bordered" id="tableD1" runat="server">
                             <thead class="table-secondary">
                                 <tr class="table-warning">
@@ -120,14 +123,14 @@
                                 <tr>
                                     <td class="d-none">
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                    <td>
+                                    <td style="padding:0px 0px 0px 0px;">
                                         <div id="divChangeInfo" class="row bg-yellow TitleTleft fw-bolder">
-                                            <div class="col-12">
+                                            <div class="col-12 pt-2 pb-2">
                                                 <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
                                                 <aspxform:XLabel ID="lblPlatFormName" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
-                                        <table class="table table-bordered mt-3" id="tableD2" runat="server">
+                                        <table class="table table-bordered" id="tableD2" runat="server">
                                             <thead class="table-secondary">
                                                 <tr>
                                                     <td class="table-warning"></td>
@@ -148,6 +151,8 @@
                                                     </td>
                                                     <td class="bg-red">
                                                         <uc3:ucHtmlText ID="uctChangeData1" runat="server" />
+                                                        <uc3:ucHtmlText ID="uctChangeData2" runat="server" />
+                                                        <uc3:ucHtmlText ID="uctChangeData3" runat="server" />
                                                     </td>
                                                 </tr>
                                             </tbody>

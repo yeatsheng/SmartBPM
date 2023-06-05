@@ -27,6 +27,8 @@ function validation(data) {
     var frm036 = data['FormData']['FRM036'];
     var frm036_d1 = data['FormData']['FRM036_D1'];
     var frm036_d2 = data['FormData']['FRM036_D2'];
+    var systemid = frm036['SystemId'];
+    var systemsubid = frm036['ReportClass'];
 
     $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
     $("div[id=lblGistTitle]").find('span').removeClass('font-red');
@@ -55,6 +57,7 @@ function validation(data) {
             return false;
         }
         for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
+            var changecolumntype = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').val();
             var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
             var $source = $tr.find('#hidSourceData1 input');
             var $change = $tr.find('#hidChangeData1 input');
@@ -74,20 +77,58 @@ function validation(data) {
                 return false;
             }
 
-            if ($.trim($source.val()) === $.trim($change.val()) || $.trim($oldworktype.val()) === $.trim($newworktype1.val()) || $.trim($sourcedata3.val()) === $.trim($changedata3.val())) {
+            if ($.trim($source.val()) === $.trim($change.val())) {
                 msg += '異動前與異動後資料不可相同!';
                 result = false;
                 if (msg != '') alert(msg);
                 return false;
             }
 
-            if ($.trim($change.val()).indexOf('請選擇') != -1 || $.trim($worktype.val()).indexOf('請選擇') != -1 || $.trim($worktype.val()) === ''
-                || $newworktype.val() === '0' || $newworktype1.val() === '0' || $changedata3.val() === '0')
-            {
+
+            if ($.trim($change.val()).indexOf('請選擇') != -1) {
                 msg += '請選擇異動資料!';
                 result = false;
                 if (msg != '') alert(msg);
                 return false;
+            }
+
+            if (systemid === '3' && systemsubid === '3') {
+                if (changecolumntype === '3') {
+                    if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype.val() === '0') {
+                        msg += '請選擇異動資料!';
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
+                }
+                if (changecolumntype === '4') {
+                    if ($.trim($oldworktype.val()) === $.trim($newworktype1.val())) {
+                        msg += '異動前與異動後資料不可相同!';
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
+                    if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype1.val() === '0') {
+                        msg += '請選擇異動資料!';
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
+                }
+                if (changecolumntype === '5') {
+                    if ($.trim($sourcedata3.val()) === $.trim($changedata3.val())) {
+                        msg += '異動前與異動後資料不可相同!';
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
+                    if ($changedata3.val() === '0') {
+                        msg += '請選擇異動資料!';
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
+                }
             }
         }
     }
@@ -189,6 +230,9 @@ function SourceControlTypeValueChange(val, type, e, target) {
     var $oldweekno = $(target).parent().parent().parent().parent().parent().find('#hidOldWeekNo input').val();
     var $oldprojectno = $(target).parent().parent().parent().parent().parent().find('#hidProjectNo input').val();
 
+    $(target).parent().find('#hidSourceData1 input').val('');
+    $(target).parent().find('#hidSourceData2 input').val('');
+
     if (source === type) {
         if (source === 'Label') {
             if (systemsubid == '1')
@@ -260,6 +304,12 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
     var weekval = $(target).parent().parent().find('#hidOldWeek input').val();
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+
+    $(target).parent().find('#hidChangeData1 input').val('');
+    $(target).parent().find('#hidChangeData2 input').val('');
+    $(target).parent().find('#hidNewWorkType input').val('');
+    $(target).parent().find('#ddlChangeData3 select').val('');
+
     if (change === type) {
         if (change === 'DropDownList') {
             GetReportNo(target, weekval);
@@ -947,7 +997,7 @@ function OldWorkTypeValueChange(val, e, target) {
     var systemid = $('#ddlSystemId select').val();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (systemid === '3' && systemsubid === '3' && changecolumntype === '3')
+    if (systemid === '3' && systemsubid === '3' && (changecolumntype === '3' || changecolumntype === '4' || changecolumntype === '5'))
         $(target).find('input').val($(target).parent().find('#ddlOldWorkType select option:selected').text());
     else
         $(target).find('input').val('');
@@ -1053,14 +1103,37 @@ function GetWorkHour(target, val) {
 //}
 
 function SetNewWTValue(target) {
-    $(target).parent().find('#hidNewWorkType input').val($(target).find('select option:selected').val());
-    $(target).parent().find('#hidChangeData2 input').val($(target).find('select option:selected').text());
+    var systemid = $('#ddlSystemId select').val();
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    if (systemid === '3' && systemsubid === '3' && (changecolumntype === '3' || changecolumntype === '4')) {
+        $(target).parent().find('#hidNewWorkType input').val($(target).find('select option:selected').val());
+        $(target).parent().find('#hidChangeData2 input').val($(target).find('select option:selected').text());
+    }
+    else {
+        $(target).parent().find('#hidNewWorkType input').val('');
+        $(target).parent().find('#hidChangeData2 input').val('');
+    }
 }
 function SetSourceData(target) {
-    $(target).parent().find('#hidSourceData1 input').val($(target).find('textarea').val());
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    if (changecolumntype === '0') {
+        $(target).parent().find('#hidSourceData1 input').val($(target).find('textarea').val());
+    }
+    else {
+        $(target).parent().find('#hidSourceData1 input').val('');
+    }
 }
 function SetChangeData(target) {
-    $(target).parent().find('#hidChangeData1 input').val($(target).find('textarea').val());
+    var systemid = $('#ddlSystemId select').val();
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    if (systemid === '3' && systemsubid === '3' && (changecolumntype === '6' || changecolumntype === '7')) {
+        $(target).parent().find('#hidChangeData1 input').val($(target).find('textarea').val());
+    }
+    else {
+        $(target).parent().find('#hidChangeData1 input').val('');
+    }
 }
 
 function SetNewDate(target) {
