@@ -142,7 +142,7 @@ function SystemValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
     $('#divD1 select').val('');
-    $('input[name=rblReportClass]')[0].checked = true;
+    $('#ddlPlatFormId select').val('');
     var now = new Date(); //當前日期
     var today = formatInputDate(now);
     var nowDay = now.getDate(); //當前日
@@ -177,9 +177,11 @@ function SystemValueChange(val, e, target) {
     }
     //日週報
     if (val === '3') {
+        $('input[name=rblReportClass]')[0].checked = true;
         $('.Report').removeClass('d-none');
     }
     else {
+        $('input[name=rblReportClass]').prop('checked', false);
         $('.Report').addClass('d-none');
     }
     //ERP、TT、POS系統
@@ -232,6 +234,12 @@ function SourceControlTypeValueChange(val, type, e, target) {
 
     $(target).parent().find('#hidSourceData1 input').val('');
     $(target).parent().find('#hidSourceData2 input').val('');
+    $(target).parent().find('#hidOldCDeptNo input').val('');
+    $(target).parent().find('#hidOldCDeptAbbv input').val('');
+    $(target).parent().find('#hidOldJobType input').val('');
+    $(target).parent().find('#hidOldWeek input').val('');
+    $(target).parent().find('#hidOldProjectNo input').val('');
+    $(target).parent().find('#ddlSourceData3 select').val('');
 
     if (source === type) {
         if (source === 'Label') {
@@ -307,7 +315,12 @@ function ChangeControlTypeValueChange(val, type, e, target) {
 
     $(target).parent().find('#hidChangeData1 input').val('');
     $(target).parent().find('#hidChangeData2 input').val('');
+    $(target).parent().find('#hidNewCDeptNo input').val('');
+    $(target).parent().find('#hidNewCDeptAbbv input').val('');
+    $(target).parent().find('#hidNewJobType input').val('');
     $(target).parent().find('#hidNewWorkType input').val('');
+    $(target).parent().find('#hidNewWeek input').val('');
+    $(target).parent().find('#hidNewProjectNo input').val('');
     $(target).parent().find('#ddlChangeData3 select').val('');
 
     if (change === type) {
@@ -387,6 +400,9 @@ function ReportClassValueChange(val, e, target) {
 }
 //取得原資料(查詢鈕事件觸發)
 function GetFormData(doctype) {
+    $('#atcDocType_txt_Text').attr('disabled', false);
+    $('#atcDocType').css('background-color', '#fff');
+
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     var type = $('#ddlSystemId select').val();
     if (doctype === undefined && type === '2')
@@ -1128,7 +1144,7 @@ function SetChangeData(target) {
     var systemid = $('#ddlSystemId select').val();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (systemid === '3' && systemsubid === '3' && (changecolumntype === '6' || changecolumntype === '7')) {
+    if (changecolumntype === '0' || (systemid === '3' && systemsubid === '3' && (changecolumntype === '6' || changecolumntype === '7'))) {
         $(target).parent().find('#hidChangeData1 input').val($(target).find('textarea').val());
     }
     else {
