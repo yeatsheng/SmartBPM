@@ -28,7 +28,7 @@
         year = Request["Year"] ?? "";
         helf = Request["Helf"] ?? "";
         leader = Request["Leader"] ?? "";
-        cocode = Request["Cocode"] ?? "";
+        cocode = Request["previewcocode"] ?? "";
 
         var infoHR = srv.GetSupervisorInfo(cocode, year, helf, leader);
 
@@ -37,6 +37,12 @@
             uceFormApplyInfoHR.ApplyEmpNo = leader;
             uceFormApplyInfoHR.ApplyEmpName = infoHR.Rows[0]["suname"].ToString();
             uceFormApplyInfoHR.ApplyDeptName = infoHR.Rows[0]["deptabbv"].ToString();
+        }
+        else
+        {
+            uceFormApplyInfoHR.ApplyEmpNo = "";
+            uceFormApplyInfoHR.ApplyEmpName = "";
+            uceFormApplyInfoHR.ApplyDeptName = "";
         }
 
         if (!srv.GetPreviewAuthByEmpno(year, helf, LoginUser.UserID))
@@ -48,9 +54,12 @@
     }
     protected void PageInit(FRM055Service srv)
     {
-        supervisorRank = srv.GetSupervisorInfo(cocode, year, helf, leader).Rows[0]["user_role"].ToString();
+        if (srv.GetSupervisorInfo(cocode, year, helf, leader).Rows.Count > 0)
+        {
+            supervisorRank = srv.GetSupervisorInfo(cocode, year, helf, leader).Rows[0]["user_role"].ToString();
+        }
 
-        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(year, helf, leader);
+        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(cocode, year, helf, leader);
         var groups = new List<string>();
         foreach (System.Data.DataRow dr in dt.Rows)
         {

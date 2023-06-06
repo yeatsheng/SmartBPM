@@ -114,6 +114,12 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
                     Cocode = LoginUser.CoCode,
                     SUser = LoginUser.UserID
                 });
+
+                if (!dt.Columns.Contains("SDateTime"))
+                {
+                    _logSrv.Log(Topco.Utility.Services.LogLevel.Information, string.Format("附加表單BPM & K2查無SDateTime紀錄 Cocode:{0} SUser:{1} {2}",
+                        LoginUser.CoCode, LoginUser.UserID, sql));
+                }
             }
             #endregion
 
@@ -155,6 +161,12 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
                 dt.Columns["FormInstID"].MaxLength = 200;
                 dt.Columns["ItemClient"].MaxLength = 500;
                 dt.Merge(dtEF);
+
+                if (!dt.Columns.Contains("SDateTime"))
+                {
+                    _logSrv.Log(Topco.Utility.Services.LogLevel.Information, string.Format("附加表單EasyFlow查無SDateTime紀錄 Cocode:{0} SUser:{1} {2}",
+                        LoginUser.CoCode, LoginUser.UserID, sql));
+                }
             }
             #endregion
         }
@@ -163,8 +175,10 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
             _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
         }
 
+
         var dv = dt.DefaultView;
-        dv.Sort = "SDateTime DESC";
+
+        if (dt.Columns.Contains("SDateTime")) dv.Sort = "SDateTime DESC";
 
         atcAttachForm.DataSource = dv.ToTable();
     }
