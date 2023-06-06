@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
@@ -47,8 +48,8 @@
         hidApplyTypeName.HiddenExpress = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
 
         var applytype = srv.GetApplyType(LoginUser.CoCode);
-        ddlApplyType.Items.Add(new ListItem("",""));
-        foreach(var item in applytype)
+        ddlApplyType.Items.Add(new ListItem("", ""));
+        foreach (var item in applytype)
         {
             ListItem listitem = new ListItem(item.ApplyTypeName, item.ApplyType);
             var applytypetip = !string.IsNullOrEmpty(item.ApplyTypeTip) ? item.ApplyTypeTip : "";
@@ -96,8 +97,8 @@
     <script src="../../scripts/eForm/eform005.js"></script>
 
     <style>
-        .ddlhei{
-            height:38px;
+        .ddlhei {
+            height: 38px;
         }
     </style>
 </head>
@@ -105,11 +106,11 @@
     <form runat="server">
         <div class="bpm-form" runat="server">
             <header class="header">
-                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="mt-4">
                         <div id="divApproveType" class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
@@ -168,7 +169,7 @@
                                 </aspxform:XRadioButtonList>
                             </div>
                         </div>
-                    </div>                  
+                    </div>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -194,22 +195,24 @@
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
             </div>
         </div>
-        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
-		TOPCO.FnBeforeDraft = function (data) {
-            return applyDoTransaction(data);
-		}
-
-		TOPCO.FnBeforeSubmit = function (data) {
-            return applyDoTransaction(data);
-		}
-		
-        TOPCO.FnsReady.push(function () {
-            TOPCO.lockRejectForm();
-            if (YZSoft.LoginUser.CoCode.startsWith('Z') || YZSoft.LoginUser.CoCode.startsWith('T0')) {
-                $("#rblIsReportToChairman_1").attr("checked", true);
+            TOPCO.FnBeforeDraft = function (data) {
+                data.FormData.APP_EFORM_COMMON.Folio = data.FormData.APP_EFORM_COMMON.CoAbbv + '<%= PageLangs.Get("eform005_FormName","簽呈") %>' + ' ' + data.FormData.FRM005.Topic;
+                return applyDoTransaction(data);
             }
-        });   
+
+            TOPCO.FnBeforeSubmit = function (data) {
+                data.FormData.APP_EFORM_COMMON.Folio = data.FormData.APP_EFORM_COMMON.CoAbbv + '<%= PageLangs.Get("eform005_FormName","簽呈") %>' + ' ' + data.FormData.FRM005.Topic;
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnsReady.push(function () {
+                TOPCO.lockRejectForm();
+                if (YZSoft.LoginUser.CoCode.startsWith('Z') || YZSoft.LoginUser.CoCode.startsWith('T0')) {
+                    $("#rblIsReportToChairman_1").attr("checked", true);
+                }
+            });
             validateMsg = {
                 uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別！") %>',
                 uctProjValue: '<%= PageLangs.Get("eform021_validate_uctProj","請選擇專案案號！") %>',

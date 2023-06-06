@@ -700,6 +700,7 @@
                 dtpCheckDateValue: '<%= PageLangs.Get("eform031_validate_dtpCheckDate","驗收日期為必填！") %>',
                 atcReceiverValue: '<%= PageLangs.Get("eform031_validate_atcReceiver","接案人為必填！") %>',
                 atcProgramManagerValue: '<%= PageLangs.Get("eform031_validate_atcProgramManager","程式管理人為必填！") %>',
+                atcProgramManagerErrValue: '<%= PageLangs.Get("eform031_validate_atcProgramManagerErr","送出表單即可，無需再次選取相同程式管理人!") %>',
                 IsNaNValue: '<%= PageLangs.Get("eform031_validate_IsNaNError","工時需為數字！") %>',
             };
         </script>
