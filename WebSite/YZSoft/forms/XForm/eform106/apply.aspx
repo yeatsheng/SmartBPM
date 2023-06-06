@@ -23,6 +23,7 @@
             Title = formName;
             uceFormHeader.FormName = formName;
             //var url2 = "https://portal.topco-global.com/TopcoContract2/Gate.wgx?vwginstance=0";
+            
             var url2 = atcContractCode.TextField;
             CaseNumber.HRef = url2;
 
@@ -182,9 +183,9 @@
             hidPerfBond.XDataBind = hidPerfBond.GetBPMBindingString(masterTable);
             txtPerfBondProjectPeriodQuota.XDataBind = txtPerfBondProjectPeriodQuota.GetBPMBindingString(masterTable);//履約擔保工程期間額度
             txtPerfBond_OtherDesc.XDataBind = txtPerfBond_OtherDesc.GetBPMBindingString(masterTable);//履約擔保工程期間其他
-                                                                                                     //chkPerfBondProjectPeriodId.XDataBind = chkPerfBondProjectPeriodId.GetBPMBindingString(masterTable);//履約擔保工程期間chk方式
-                                                                                                     //hidPerfBondProjectPeriod.XDataBind = hidPerfBondProjectPeriod.GetBPMBindingString(masterTable);
-                                                                                                     //txtPerfBondProjectPeriod_OtherDesc.XDataBind = txtPerfBondProjectPeriod_OtherDesc.GetBPMBindingString(masterTable);
+            //chkPerfBondProjectPeriodId.XDataBind = chkPerfBondProjectPeriodId.GetBPMBindingString(masterTable);//履約擔保工程期間chk方式
+            //hidPerfBondProjectPeriod.XDataBind = hidPerfBondProjectPeriod.GetBPMBindingString(masterTable);
+            //txtPerfBondProjectPeriod_OtherDesc.XDataBind = txtPerfBondProjectPeriod_OtherDesc.GetBPMBindingString(masterTable);
 
             //chkPerfBondWarrantyId.XDataBind = chkPerfBondWarrantyId.GetBPMBindingString(masterTable);//履約擔保(保固方式)chk方式
             //hidPerfBondWarranty.XDataBind = hidPerfBondWarranty.GetBPMBindingString(masterTable);
@@ -198,7 +199,7 @@
             txtAgreeLiquidatedDamagesDaysPerth.XDataBind = txtAgreeLiquidatedDamagesDaysPerth.GetBPMBindingString(masterTable);//違約金：___‰
             txtAgreeLiquidatedDamagesCumUpperLimitPerth.XDataBind = txtAgreeLiquidatedDamagesCumUpperLimitPerth.GetBPMBindingString(masterTable);//累計上限___‰
             rblIsSetLimitofOurTotalLiability1B.XDataBind = rblIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);//設定我方總賠償責任上限
-                                                                                                                               //hidIsSetLimitofOurTotalLiability1B.XDataBind = hidIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);
+            //hidIsSetLimitofOurTotalLiability1B.XDataBind = hidIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);
             txtLimitofOurTotalLiabilityDesc1B.XDataBind = txtLimitofOurTotalLiabilityDesc1B.GetBPMBindingString(masterTable);//上限text
             txtOtherDesc1B.XDataBind = txtOtherDesc1B.GetBPMBindingString(masterTable);//其他說明事項
 
@@ -230,7 +231,7 @@
             txtPaymentTerms1C.XDataBind = txtPaymentTerms1C.GetBPMBindingString(masterTable);//付款條件
             txtExtaxTotalPrice1C.XDataBind = txtExtaxTotalPrice1C.GetBPMBindingString(masterTable);//總價（未稅）
             rblIsSetLimitofOurTotalLiability1C.XDataBind = rblIsSetLimitofOurTotalLiability1C.GetBPMBindingString(masterTable);//總賠償責任上限
-                                                                                                                               //hidIsSetLimitofOurTotalLiability1C.XDataBind = hidIsSetLimitofOurTotalLiability1C.GetBPMBindingString(masterTable);
+            //hidIsSetLimitofOurTotalLiability1C.XDataBind = hidIsSetLimitofOurTotalLiability1C.GetBPMBindingString(masterTable);
             txtOtherDesc1C.XDataBind = txtOtherDesc1C.GetBPMBindingString(masterTable);//其他說明事項
 
             hidOurWorkContent.Express = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
@@ -486,6 +487,8 @@
 
             // 多國語處理
             //InitializeLang();
+            lblFilerNo.Text= PageLangs.Get("EForm106_lblFilerNo", "立案人:");
+
             lblTitl1_1B.Text= PageLangs.Get("EForm006_DescContent", "每");
             lblTitl2_1B.Text= PageLangs.Get("EForm006_DescContent", "日");
             lblTitl3_1B.Text= PageLangs.Get("EForm006_DescContent", "累計上限");
@@ -559,6 +562,10 @@
     <script src="../../scripts/eForm/eform106.js?2023060600001"></script>
 
     <style>
+        .divFilerNoStyle { /*立案人div*/
+            margin-left: 316px;
+            margin-top: 10px;
+        }
         .txtOurSideItemStyle { /*關企共簽text*/
             margin-left: 316px;
             margin-top: -58px;
@@ -768,7 +775,7 @@
                             <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm054_CarClass", "需求")%></div>
                             <div class="col-10 ContentB" >
-                                <div class="col-3" >
+                                <div class="col-4" >
                              <aspxform:XTextBox ID="hidContractRequirement" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XRadioButtonList ID="rblContractRequirementId" runat="server" RepeatDirection="Vertical">
                                 <asp:ListItem Value="2" id="rblContractRequirementId_2" type="radio" name="ContractRequirementIdOptions" Text="既有合約（續約、增補）" ></asp:ListItem>
@@ -776,11 +783,11 @@
                             </aspxform:XRadioButtonList>                                                      
                                     </div>
                                 
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title" id="div_title1">
-                                    <%=PageLangs.Get("EForm106_CarClass", "立案人:")%>
+                                <div class="col-4">
+                                    <div class="col-4" id="div_title1">
+                                     <aspxform:XLabel ID="lblFilerNo" runat="server" style="width: 100px;"></aspxform:XLabel>
                                     </div>
-                                <div class="col-9">
+                                <div class="col-8">
 <%--                                   <aspxform:XDropDownList ID="ddlFilerNo" runat="server" Width="100%" DataTextField="empno" DataValueField="empno" SearchField="empno,empnamec" onchange="ddlSelectFilerNo(this)">
                                        <asp:ListItem Value="" Text="" Selected="True"></asp:ListItem>
                                    </aspxform:XDropDownList>--%>
@@ -790,26 +797,18 @@
                                     <input type="hidden" id="hfAcSelectEmpnoCacheName" runat="server" />
                                         </div>
                                     </div>
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title" >
-                                        <a href="#" runat="server" id="CaseNumber">案件編號</a>
+                                <div class="col-4">
+                                    <div class="col-4" >
+                                        <a href="#" runat="server" id="CaseNumber" style="width: 100px;"></a>
                                         <a href="#" runat="server" id="cntContractUseTimes"></a>
                                         </div>
-                                    <div class="col-9" >
-
-                                        <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="Code" TextField="Code" SearchField="Code,Title">
+                                    <div class="col-8" >
+                                        <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="Code" TextField="Code" SearchField="Code,Title" OnClientSelectedValueChanged="atcContractCodeOnChange">
                                             <Columns>
                                                 <cc1:AutoCompleteColumn BaseFieldName="Code" Title="案號" Width="50px" />
                                                 <cc1:AutoCompleteColumn BaseFieldName="Title" Title="名稱" Width="80px" />
                                             </Columns>
                                         </cc1:AutoComplete>
-
-                      <%--                  <aspxform:XDropDownList ID="ddlContractCode" runat="server" Width="100%" DataTextField="Code" DataValueField="Code" SearchField="Code,Title" >
-                                       <asp:ListItem Value="" Text="" Selected="True"></asp:ListItem>
-                                   </aspxform:XDropDownList>--%>
-
-                                         <%--<cc1:AutoComplete ID="atcContractCode" TextField="Code" ValueField="Code" runat="server" SearchField="Code,Title" >
-                                </cc1:AutoComplete>--%>
                                         </div>
                                     </div>
                             </div>

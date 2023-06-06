@@ -203,14 +203,7 @@ function updateUrl() {
     //// 如果你要在当前窗口打开URL，请使用以下代码
     //window.location.href = url;
 }
-//合約案號自動完成
-//function atcContractCodeOnChange(obj, cols, val) {
-//    debugger;
 
-//    //var EMPNAMEC = cols.EMPNAMEC;
-//    //$("#txtFromName input").val(EMPNAMEC);
-
-//}
 
 
 function validation(data) {
@@ -1263,7 +1256,7 @@ function ContractRequirementIdValueChange(val, e, target) {
         $('#CaseNumber input').attr('disabled', false);
 
         document.getElementById("CaseNumber").style.display = "block";
-        document.getElementById("ddlContractCode").style.display = "block";
+        document.getElementById("atcContractCode").style.display = "block";
 
     }
     if (val == "1") {
@@ -1272,9 +1265,9 @@ function ContractRequirementIdValueChange(val, e, target) {
         // document.getElementById("div_title2").style.display = "none";
         document.getElementById("div_title1").style.display = "none";
         document.getElementById("CaseNumber").style.display = "none";
-        document.getElementById("ddlContractCode").style.display = "none";
+        document.getElementById("atcContractCode").style.display = "none";
         //$('#atcContractCode input').val('');
-        $('#ddlContractCode_txt_Text').val('');
+        $('#atcContractCode_txt_Text').val('');
     }
     
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
@@ -2691,25 +2684,57 @@ function ChooseContractTypeId(val) {
     }
 }
 
-//debugger;
-////112
-//function ddlFilerNo(obj) {
-//    debugger;
-//    var selectValue = $(obj).find('select').val();
 
-//    //$('#txtFromLocation').val(selectValue);
-//    $('#txtFromLocation input').val(selectValue);
+//function atcSelectEmpnoOnChange(e, row, text) {
+//    var $table = $('#atcContractCode');
+//    TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
+//    var empno = '';
+//    if (row == undefined) empno = YZSoft.LoginUser.Account; //所選的工號沒在立案人預設帶登入者
+//    else empno = row.EMPNO; //取得立案人工號 若是要取其他欄位就是row.欄位名稱
 
+//    if (empno == '') return; //立案人工號為空就不繼續執行
+//    var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
+//    TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno);
 //}
-
-
 function atcSelectEmpnoOnChange(e, row, text) {
+    debugger;
     var $table = $('#atcContractCode');
     TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
     var empno = '';
+    //var cocode = '';
     if (row == undefined) empno = YZSoft.LoginUser.Account; //所選的工號沒在立案人預設帶登入者
-    else empno = row.EMPNO; //取得立案人工號
+    else empno = row.EMPNO; //取得立案人工號 若是要取其他欄位就是row.欄位名稱
+
+    //if (row == undefined) empno = YZSoft.LoginUser.CoCode; 
+    //else cocode = row.COCODE;
+
     if (empno == '') return; //立案人工號為空就不繼續執行
+    //if (cocode == '') return;
     var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
     TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno);
+    //TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno + '&cocode=' + cocode);
+
+
+}
+
+//合約案號選取
+function atcContractCodeOnChange(e, row, text) {
+    debugger;
+    //$("#CaseNumber input").val(target);
+    var CODE = row.CODE;
+    //$("#CaseNumber input").val(CODE);
+
+    //var as123 = "101022334";
+    //$("#ext-element-22 input").val(as123);
+
+    document.getElementById("CaseNumber").innerHTML = CODE;
+
+
+    //document.getElementById("ext-element-22").style.display = "none";
+
+    //var EMPNAMEC = cols.EMPNAMEC;
+    //$("#txtFromName input").val(EMPNAMEC);
+
+
+
 }

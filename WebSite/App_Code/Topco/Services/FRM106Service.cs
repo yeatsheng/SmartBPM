@@ -186,14 +186,15 @@ order by d003.empno
         {
             var sql = string.Format(@"SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
             var sqlParams = new { EmpNo = empno };
-            return ee.ExecuteDataTable(sql,sqlParams);
-            //var sqlParams = new
-            //{
-            //    empno = empno
-            //};
-
-            //return ee.ExecuteDataTable(sql, sqlParams); ;
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        //{
+        //    var sql = string.Format(@"SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
+        //    var sqlParams = new { EmpNo = empno };
+        //    //var sqlParams = new { EmpNo = empno, Cocode = cocode };
+        //    return ee.ExecuteDataTable(sql, sqlParams);
+        //}
 
     }
     //WHERE CoCode = @CoCode AND(Code COLLATE Chinese_Taiwan_Stroke_CI_AS) IN

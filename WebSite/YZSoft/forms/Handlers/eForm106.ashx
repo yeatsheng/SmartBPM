@@ -103,6 +103,7 @@ public class eForm106 : YZServiceHandler
         var yz = new YZRequest(context);
         var cacheName = yz.GetString("cacheName", "");
         var empno = yz.GetString("empno");
+            //var cocode = yz.GetString("cocode");
         var dt = _frmSrv.GetFrom(empno);
         HttpContext.Current.Session[cacheName] = dt;
     }
