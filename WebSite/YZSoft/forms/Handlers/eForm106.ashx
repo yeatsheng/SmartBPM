@@ -99,9 +99,10 @@ public class eForm106 : YZServiceHandler
 
 
     public System.Data.DataTable GetFrom(HttpContext context)
-    {
+    {   
         var yz = new YZRequest(context);
         var empno = yz.GetString("empno");
+            //var cocode = yz.GetString("cocode");
         return _frmSrv.GetFrom(empno);
     }
     //public System.Data.DataTable GetFiler(HttpContext context)

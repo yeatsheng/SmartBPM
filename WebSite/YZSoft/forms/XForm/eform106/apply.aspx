@@ -23,7 +23,7 @@
         Title = formName;
         uceFormHeader.FormName = formName;
         //var url2 = "https://portal.topco-global.com/TopcoContract2/Gate.wgx?vwginstance=0";
-        var url2 = atcContractCode.TextField;
+        var url2 = ddlContractCode.Text;
         CaseNumber.HRef = url2;
 
 
@@ -84,10 +84,11 @@
         atcLegalEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
         atcLegalEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
+
         //合約案號
-        atcContractCode.XDataBindValue = atcContractCode.GetBPMBindingString(tableName: masterTable, colName: "ContractCode");
-        atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Code", Title = PageLangs.Get("eform106_Code", "案件編號") });
-        atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Title", Title = PageLangs.Get("eform106_Title", "合約名稱") });
+        ddlContractCode.XDataBind = ddlContractCode.GetBPMBindingString(masterTable);
+        //atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Code", Title = PageLangs.Get("eform106_Code", "案件編號") });
+        //atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Title", Title = PageLangs.Get("eform106_Title", "合約名稱") });
 
         //立案人
         //atcFilerNo.XDataBindText = atcFilerNo.GetBPMBindingString(tableName: masterTable, colName: "FilerName");
@@ -529,8 +530,8 @@
         ddlFilerNo.DataBind();
 
         //合約案號
-        atcContractCode.DataSource = srv.GetFrom(LoginUser.UserID);
-        atcContractCode.DataBind();
+        ddlContractCode.DataSource = srv.GetFrom(LoginUser.UserID);
+        ddlContractCode.DataBind();
     }
 
 </script>
@@ -786,12 +787,9 @@
                                         <a href="#" runat="server" id="cntContractUseTimes"></a>
                                         </div>
                                     <div class="col-9" >
-                                        <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="Code" TextField="Code" SearchField="Code,Title" >
-                                                <Columns>
-                                                    <cc1:AutoCompleteColumn BaseFieldName="Code" Title="案號" Width="50px" />
-                                                    <cc1:AutoCompleteColumn BaseFieldName="Title" Title="名稱" Width="80px" />
-                                                </Columns>
-                                            </cc1:AutoComplete>
+                                        <aspxform:XDropDownList ID="ddlContractCode" runat="server" Width="100%" DataTextField="Code" DataValueField="Code" SearchField="Code,Title" >
+                                       <asp:ListItem Value="" Text="" Selected="True"></asp:ListItem>
+                                   </aspxform:XDropDownList>
                                          <%--<cc1:AutoComplete ID="atcContractCode" TextField="Code" ValueField="Code" runat="server" SearchField="Code,Title" >
                                 </cc1:AutoComplete>--%>
                                         </div>
@@ -2687,17 +2685,13 @@
                     
                     //all
                     txtBackgroundFactDescValue: '<%= PageLangs.Get("EForm106_BackgroundFactDescValue","請填寫背景事實說明") %>',
-                    txtTwowayCooperationModelValue: '<%= PageLangs.Get("EForm106_TwowayCooperationModelValue","請填寫雙方合作模式") %>',
-                   
+                    txtTwowayCooperationModelValue: '<%= PageLangs.Get("EForm106_TwowayCooperationModelValue","請填寫雙方合作模式") %>',                 
                     rblLeaseSubjectMatterIdValue: '<%= PageLangs.Get("EForm106_ TEST12345 Value","請選擇123") %>',
 
-              
-                    
+
                     //d1表
                     txtOtherSideCompilationValue: '<%= PageLangs.Get("EForm106_OtherSideCompilationValue","請填寫統編/統一社會信用代碼/身分證") %>',
                     txtOtherSideFullNameValue: '<%= PageLangs.Get("EForm106_OtherSideFullNameValue","請填寫全名") %>',
-
-
 
                 };
 
@@ -2705,6 +2699,6 @@
             });
         </script>
 
-    <script src="../../scripts/eForm/eform106.js?2023043000033"></script>
+    <script src="../../scripts/eForm/eform106.js?2023043000034"></script>
 </body>
 </html>
