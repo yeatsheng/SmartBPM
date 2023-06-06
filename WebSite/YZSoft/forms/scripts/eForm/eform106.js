@@ -131,8 +131,7 @@ function ddlSelectFilerNo(obj) {
     let options1 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&empno=' + selectValue);
     //let options = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFiler&empno=' + selectValue);
     /*    atcContractCode_txt_Text*/
-    $('#ddlFilerNo select').empty();
-    $('#ddlFilerNo select').append($('<option>').val('').text(''));
+
 
     //alert(options);
     //$('#txtFromLocation').val(selectValue);
