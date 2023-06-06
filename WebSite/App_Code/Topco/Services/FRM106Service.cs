@@ -182,15 +182,11 @@ order by d003.empno
     /// <returns>合約案號資料</returns>
     public DataTable GetFrom(string empno)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine("BPMCONTRACTConnString"))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"
-                        SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
-WHERE XUser='{0}'
-
-                                    
-", empno);
-            return ee.ExecuteDataTable(sql);
+            var sql = string.Format(@"SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
+            var sqlParams = new { EmpNo = empno };
+            return ee.ExecuteDataTable(sql,sqlParams);
             //var sqlParams = new
             //{
             //    empno = empno

@@ -1243,8 +1243,8 @@ function ContractRequirementIdValueChange(val, e, target) {
     if (val == "2"){
         //document.getElementById("NEWContract_div").style.display = "none";
         //document.getElementById("OLDContract_div").style.display = "block";
-        //document.getElementById("atcFilerNo").style.display = "block";
-        document.getElementById("ddlFilerNo").style.display = "block";
+        document.getElementById("atcFilerNo").style.display = "block";
+        //document.getElementById("ddlFilerNo").style.display = "block";
         //document.getElementById("div_title2").style.display = "block";
         document.getElementById("div_title1").style.display = "block";
         $('#CaseNumber input').attr('disabled', false);
@@ -1254,8 +1254,8 @@ function ContractRequirementIdValueChange(val, e, target) {
 
     }
     if (val == "1") {
-        //document.getElementById("atcFilerNo").style.display = "none";
-        document.getElementById("ddlFilerNo").style.display = "none";
+        document.getElementById("atcFilerNo").style.display = "none";
+        //document.getElementById("ddlFilerNo").style.display = "none";
         // document.getElementById("div_title2").style.display = "none";
         document.getElementById("div_title1").style.display = "none";
         document.getElementById("CaseNumber").style.display = "none";
@@ -2688,3 +2688,15 @@ function ChooseContractTypeId(val) {
 //    $('#txtFromLocation input').val(selectValue);
 
 //}
+
+
+function atcSelectEmpnoOnChange(e, row, text) {
+    var $table = $('#atcContractCode');
+    TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
+    var empno = '';
+    if (row == undefined) empno = YZSoft.LoginUser.Account; //所選的工號沒在立案人預設帶登入者
+    else empno = row.EMPNO; //取得立案人工號
+    if (empno == '') return; //立案人工號為空就不繼續執行
+    var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno);
+}

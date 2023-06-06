@@ -98,11 +98,13 @@ public class eForm106 : YZServiceHandler
 
 
 
-    public System.Data.DataTable GetFrom(HttpContext context)
+    public void GetFrom(HttpContext context)
     {
         var yz = new YZRequest(context);
+        var cacheName = yz.GetString("cacheName", "");
         var empno = yz.GetString("empno");
-        return _frmSrv.GetFrom(empno);
+        var dt = _frmSrv.GetFrom(empno);
+        HttpContext.Current.Session[cacheName] = dt;
     }
     //public System.Data.DataTable GetFiler(HttpContext context)
     //{

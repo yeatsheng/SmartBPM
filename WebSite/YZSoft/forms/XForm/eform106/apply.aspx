@@ -85,15 +85,15 @@
         atcLegalEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
         //合約案號
-        atcContractCode.XDataBindValue = atcContractCode.GetBPMBindingString(tableName: masterTable, colName: "ContractCode");
-        atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Code", Title = PageLangs.Get("eform106_Code", "案件編號") });
-        atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Title", Title = PageLangs.Get("eform106_Title", "合約名稱") });
+        //atcContractCode.XDataBindValue = atcContractCode.GetBPMBindingString(tableName: masterTable, colName: "ContractCode");
+        //atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Code", Title = PageLangs.Get("eform106_Code", "案件編號") });
+        //atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Title", Title = PageLangs.Get("eform106_Title", "合約名稱") });
 
         //立案人
-        //atcFilerNo.XDataBindText = atcFilerNo.GetBPMBindingString(tableName: masterTable, colName: "FilerName");
-        //atcFilerNo.XDataBindValue = atcFilerNo.GetBPMBindingString(tableName: masterTable, colName: "FilerNo");
-        //atcFilerNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號") });
-        //atcFilerNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+        atcFilerNo.XDataBindText = atcFilerNo.GetBPMBindingString(tableName: masterTable, colName: "FilerName");
+        atcFilerNo.XDataBindValue = atcFilerNo.GetBPMBindingString(tableName: masterTable, colName: "FilerNo");
+        atcFilerNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號") });
+        atcFilerNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
         //ddlFilerNo0.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlFilerNo.XDataBind);
 
@@ -523,14 +523,14 @@
 
 
         //立案人
-        //atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
-        //atcFilerNo.DataBind();
-        ddlFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
-        ddlFilerNo.DataBind();
+        atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
+        atcFilerNo.DataBind();
+        //ddlFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
+        //ddlFilerNo.DataBind();
 
         //合約案號
-        atcContractCode.DataSource = srv.GetFrom(LoginUser.UserID);
-        atcContractCode.DataBind();
+        //atcContractCode.DataSource = srv.GetFrom(LoginUser.UserID);
+        //atcContractCode.DataBind();
     }
 
 </script>
@@ -547,6 +547,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform106.js?2023060600001"></script>
 
     <style>
         .txtOurSideItemStyle { /*關企共簽text*/
@@ -771,13 +772,13 @@
                                     <%=PageLangs.Get("EForm106_CarClass", "立案人:")%>
                                     </div>
                                 <div class="col-9">
-                                   <aspxform:XDropDownList ID="ddlFilerNo" runat="server" Width="100%" DataTextField="empno" DataValueField="empno" SearchField="empno,empnamec" onchange="ddlSelectFilerNo(this)">
+<%--                                   <aspxform:XDropDownList ID="ddlFilerNo" runat="server" Width="100%" DataTextField="empno" DataValueField="empno" SearchField="empno,empnamec" onchange="ddlSelectFilerNo(this)">
                                        <asp:ListItem Value="" Text="" Selected="True"></asp:ListItem>
-                                   </aspxform:XDropDownList>
+                                   </aspxform:XDropDownList>--%>
 
-                                    <%--<cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcSelectEmpnoOnChange">                              
-                            </cc1:AutoComplete>
-                                    <input type="hidden" id="hfAcSelectEmpnoCacheName" runat="server" />--%>
+                                    <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcSelectEmpnoOnChange">
+                                    </cc1:AutoComplete>
+                                    <input type="hidden" id="hfAcSelectEmpnoCacheName" runat="server" />
                                         </div>
                                     </div>
                                 <div class="row Border-bottom">
@@ -786,12 +787,12 @@
                                         <a href="#" runat="server" id="cntContractUseTimes"></a>
                                         </div>
                                     <div class="col-9" >
-                                        <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="Code" TextField="Code" SearchField="Code,Title" >
-                                                <Columns>
-                                                    <cc1:AutoCompleteColumn BaseFieldName="Code" Title="案號" Width="50px" />
-                                                    <cc1:AutoCompleteColumn BaseFieldName="Title" Title="名稱" Width="80px" />
-                                                </Columns>
-                                            </cc1:AutoComplete>
+                                        <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="Code" TextField="Code" SearchField="Code,Title">
+                                            <Columns>
+                                                <cc1:AutoCompleteColumn BaseFieldName="Code" Title="案號" Width="50px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="Title" Title="名稱" Width="80px" />
+                                            </Columns>
+                                        </cc1:AutoComplete>
                                          <%--<cc1:AutoComplete ID="atcContractCode" TextField="Code" ValueField="Code" runat="server" SearchField="Code,Title" >
                                 </cc1:AutoComplete>--%>
                                         </div>
@@ -2703,8 +2704,13 @@
 
 
             });
+
+
+            TOPCO.FnsReady.push(function () {
+                atcSelectEmpnoOnChange();
+            });
         </script>
 
-    <script src="../../scripts/eForm/eform106.js?2023043000033"></script>
+
 </body>
 </html>
