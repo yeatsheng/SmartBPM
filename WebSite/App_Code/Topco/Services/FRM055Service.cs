@@ -30,16 +30,17 @@ public class FRM055Service
         _commonSrv = new CommonService();
         _bpmClientSrv = new BPMClientService();
     }
-    public DataTable GetGroupUnderSupervisor(string year, string helf, string supervisor)
+    public DataTable GetGroupUnderSupervisor(string cocode, string year, string helf, string supervisor)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = "select * from frm055_r1 where empno = @empno and year = @year and helf = @helf order by sorting";
+            var sql = "select * from frm055_r1 where empno = @empno and year = @year and helf = @helf and cocode = @cocode order by sorting";
             var sqlParas = new
             {
                 year = year,
                 helf = helf,
-                empno = supervisor
+                empno = supervisor,
+                cocode = cocode
             };
 
             return ee.ExecuteDataTable(sql, sqlParas);

@@ -3304,11 +3304,10 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
 
             Ext.each(action.result.children, function (data, index, countriesItSelf) {
                 if (data) {
-
-                    if (data.OwnerAccount === undefined || countriesItSelf === undefined || countriesItSelf[index + 1] === undefined) return;
+                    if (data.OwnerAccount === undefined || countriesItSelf === undefined) return;
 
                     //批次發單申請人同收件人，不顯示第一關選項
-                    if (index === 0 && data.AgentAccount == 'sa' && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
+                    if (index === 0 && data.AgentAccount == 'sa' && countriesItSelf[index + 1] !== undefined && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
 
                     if (isBreak === true) return;
 
