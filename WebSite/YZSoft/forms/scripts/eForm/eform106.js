@@ -68,32 +68,101 @@ function delD1Row(obj) {
     grid.deleteBlocks(no - 1, 1);//刪除該行資料列
 }
 
-function FilerNoValueChange(e, row, val) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    debugger;
+
+//function FilerNoValueChange(e, row, val) {
+//    $(target).find('input').val($(target).parent().find('select option:selected').text());
+//    debugger;
+//    //let cocode = val;
+//    //if (cocode == '') return;
+//    //let optionsHTML = '';
+//    let options = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&&newcocode=' + cocode);
+//    $('#ddlFilerNo select').empty();
+//    $('#ddlFilerNo select').append($('<option>').val('').text(''));
+//    for (var i = 0; i < options.length; i++) {
+//        $('#ddlFilerNo select').append($('<option>').val(options[i].empno).text(options[i].empnamec));
+//    }
+
+//    var leaderCacheName = ddlFilerNo_txt_Text_parameter.extraParams.cacheName;
+//    TOPCO.clearAutoComplete($('#atcLeaderList'));
+//    TOPCO.ajax('../../Handlers/eForm106.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&newcocode=' + cocode);
+
+//    //var assistCacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
+//    //TOPCO.clearAutoComplete($('#atcAssistList'));
+//    //TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
+
+//    return true;
+
+
+//}
+
+debugger;
+function CocodeValueChange(val, e, target) {
+   // $(target).find('input').val($(target).parent().find('select option:selected').text());
+
     //let cocode = val;
     //if (cocode == '') return;
-    //let optionsHTML = '';
-    let options = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&&newcocode=' + cocode);
-    $('#ddlFilerNo select').empty();
-    $('#ddlFilerNo select').append($('<option>').val('').text(''));
-    for (var i = 0; i < options.length; i++) {
-        $('#ddlFilerNo select').append($('<option>').val(options[i].empno).text(options[i].empnamec));
-    }
+    let empno = val;
+    if (empno == '') return;
+    let optionsHTML = '';
+    /*let options = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDeptList&&newcocode=' + cocode);*/
+    //就是ajax去跟handers要資料
+    let options = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFiler&&newempno=' + empno);
+    alert(options);
+    //$('#ddlDeptNo select').empty();
+    //$('#ddlDeptNo select').append($('<option>').val('').text(''));
+    //for (var i = 0; i < options.length; i++) {
+    //    $('#ddlDeptNo select').append($('<option>').val(options[i].DEPTNO).text(options[i].DEPTABBV));
+    //}
 
-    var leaderCacheName = ddlFilerNo_txt_Text_parameter.extraParams.cacheName;
-    TOPCO.clearAutoComplete($('#atcLeaderList'));
-    TOPCO.ajax('../../Handlers/eForm106.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&newcocode=' + cocode);
+    //var leaderCacheName = atcLeaderList_txt_Text_parameter.extraParams.cacheName;
+    //TOPCO.clearAutoComplete($('#atcLeaderList'));
+    //TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&newcocode=' + cocode);
 
     //var assistCacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
     //TOPCO.clearAutoComplete($('#atcAssistList'));
     //TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
 
     return true;
-
-
 }
 
+function ddlSelectFilerNo(obj) {
+    debugger;
+    var selectValue = $(obj).find('select').val();
+    let options1 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&empno=' + selectValue);
+    //let options = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFiler&empno=' + selectValue);
+    /*    atcContractCode_txt_Text*/
+    $('#ddlFilerNo select').empty();
+    $('#ddlFilerNo select').append($('<option>').val('').text(''));
+
+    //alert(options);
+    //$('#txtFromLocation').val(selectValue);
+    // $('#txtFromLocation input').val(selectValue);
+
+    //var ddlFilerNo = document.getElementById("<%= ddlFilerNo.ClientID %>");
+
+    // 在数据绑定之后，对每个选项进行格式化处理
+
+    //ddlFilerNo.addEventListener("dataloaded", function () {
+    //    var options = ddlFilerNo.getElementsByTagName("option");
+    //    for (var i = 0; i < options.length; i++) {
+    //        var option = options[i];
+    //        var empno = option.value;
+    //        var empnamec = option.innerText;
+
+    //        // 自定义格式，以显示两个字段的内容
+    //        var formattedText = empno + ' - ' + empnamec;
+    //        option.setAttribute("data-formatted-text", formattedText);
+    //    }
+    //});
+
+    // 设置下拉列表的显示文本为自定义格式化文本
+    //ddlFilerNo.addEventListener("change", function () {
+    //    var selectedOption = ddlFilerNo.options[ddlFilerNo.selectedIndex];
+    //    var formattedText = selectedOption.getAttribute("data-formatted-text");
+    //    ddlFilerNo.selectedOptions[0].innerText = formattedText;
+    //});
+
+}
 
 function tempContractCode(e, row, val) {
     //debugger;
@@ -1174,7 +1243,8 @@ function ContractRequirementIdValueChange(val, e, target) {
     if (val == "2"){
         //document.getElementById("NEWContract_div").style.display = "none";
         //document.getElementById("OLDContract_div").style.display = "block";
-        document.getElementById("atcFilerNo").style.display = "block";
+        //document.getElementById("atcFilerNo").style.display = "block";
+        document.getElementById("ddlFilerNo").style.display = "block";
         //document.getElementById("div_title2").style.display = "block";
         document.getElementById("div_title1").style.display = "block";
         $('#CaseNumber input').attr('disabled', false);
@@ -1184,8 +1254,9 @@ function ContractRequirementIdValueChange(val, e, target) {
 
     }
     if (val == "1") {
-        document.getElementById("atcFilerNo").style.display = "none";
-       // document.getElementById("div_title2").style.display = "none";
+        //document.getElementById("atcFilerNo").style.display = "none";
+        document.getElementById("ddlFilerNo").style.display = "none";
+        // document.getElementById("div_title2").style.display = "none";
         document.getElementById("div_title1").style.display = "none";
         document.getElementById("CaseNumber").style.display = "none";
         document.getElementById("atcContractCode").style.display = "none";
@@ -2606,3 +2677,14 @@ function ChooseContractTypeId(val) {
 
     }
 }
+
+//debugger;
+////112
+//function ddlFilerNo(obj) {
+//    debugger;
+//    var selectValue = $(obj).find('select').val();
+
+//    //$('#txtFromLocation').val(selectValue);
+//    $('#txtFromLocation input').val(selectValue);
+
+//}

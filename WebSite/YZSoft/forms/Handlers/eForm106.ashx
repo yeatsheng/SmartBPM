@@ -55,17 +55,87 @@ public class eForm106 : YZServiceHandler
 
         return result;
     }
-
-    public void SetAssistListCache(HttpContext context)
+    //049
+    public object GetEmpData(HttpContext context)
     {
-        var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
-        var cocode = yzReq.GetString("newcocode");
+        var yz = new YZRequest(context);
+        var Cocode = yz.GetString("CoCode");
+        var Empno = yz.GetString("EmpNo");
+        var RespData = new RespData();
 
-        //TODO 依照傳遞過來的參數抓出對應的資料
-        var dt = _frmSrv.GetFrom();
-            
-        HttpContext.Current.Session[cacheName] = dt;
+        var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
+        return new RespData
+        {
+            success = true,
+            cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
+            //coabbv = _frmSrv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
+            deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
+            deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
+            duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
+            dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
+            leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
+            //leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
+            jobtype = UserInfo_dt.Rows[0]["Job_Type"].ToString(),
+            //jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _frmSrv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
+        };
     }
+    //049
+    class RespData
+    {//AJAX用到的欄位
+        public bool success { get; set; }
+        public string cocode { get; set; }
+        public string coabbv { get; set; }
+        public string deptno { get; set; }
+        public string deptabbv { get; set; }
+        public string duty { get; set; }
+        public string dclass { get; set; }
+        public string dclassname { get; set; }
+        public string leader { get; set; }
+        public string leadername { get; set; }
+        public string jobtype { get; set; }
+        public string jobtypename { get; set; }
+    }
+
+
+
+    public System.Data.DataTable GetFrom(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var empno = yz.GetString("empno");
+        return _frmSrv.GetFrom(empno);
+    }
+    //public System.Data.DataTable GetFiler(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("newcocode");
+    //    var empno = yz.GetString("empno");
+    //    return _frmSrv.GetFiler(empno,cocode);
+    //}
+
+    //205
+    //public System.Data.DataTable GetDeptList(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("newcocode");
+    //    return _frmSrv.GetDeptList(cocode);
+    //}
+    //public void SetAssistListCache(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var cacheName = yzReq.GetString("cacheName", "");
+    //    var cocode = yzReq.GetString("newcocode");
+
+    //    //TODO 依照傳遞過來的參數抓出對應的資料
+    //    var dt = _frmSrv.GetFrom(cocode);
+
+    //    HttpContext.Current.Session[cacheName] = dt;
+    //}
+
+    //public System.Data.DataTable GetFrom(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("newcocode");
+    //    return _frmSrv.GetFrom(cocode);
+    //}
 
 }

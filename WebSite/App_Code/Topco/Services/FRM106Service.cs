@@ -94,7 +94,13 @@ order by d003.empno
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            return ee.ExecuteDataTable(sql);
+            var sqlParams = new
+            {
+                empno = empno
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParams); ;
+            //return ee.ExecuteDataTable(sql);
         }
     }
 
@@ -174,17 +180,23 @@ order by d003.empno
     /// 取得合約案號
     /// </summary>
     /// <returns>合約案號資料</returns>
-    public DataTable GetFrom()
+    public DataTable GetFrom(string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine("BPMCONTRACTConnString"))
         {
             var sql = string.Format(@"
                         SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+WHERE XUser='{0}'
 
                                     
-");
+", empno);
             return ee.ExecuteDataTable(sql);
+            //var sqlParams = new
+            //{
+            //    empno = empno
+            //};
 
+            //return ee.ExecuteDataTable(sql, sqlParams); ;
         }
 
     }
@@ -211,6 +223,39 @@ order by d003.empno
     }
 
 
+    //205
+    public DataTable GetDeptList(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @" SELECT DEPTNO, DEPTNO || DEPTABBV AS DEPTABBV FROM DCD002$MASTER WHERE COCODE=:COCODE AND STATUS='1' ORDER BY DEPTNO";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+    //205
+    public DataTable GetEmpnoList(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @"SELECT B.DEPTABBV as deptname, A.EMPNO, A.EMPNAMEC
+FROM DCD003$MASTER A, DCD002$MASTER B 
+WHERE A.COCODE = B.COCODE AND A.DEPTNO = B.DEPTNO AND A.COCODE=:COCODE
+AND A.QUITDATE IS NULL
+AND SUBSTR(EMPNO, 1,1) NOT IN  (' ', '!', '#', '*', '?', '@')
+AND A.ESTATUS <> 3
+ORDER BY A.EMPNO";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParams); ;
+        }
+    }
 
     //由登入人員取得幕僚單位=>改成撈取的案號
     public IEnumerable<CoSignDialogSelectModel> GetCoSign(string cocode)
