@@ -106,7 +106,7 @@ function CocodeValueChange(val, e, target) {
     let optionsHTML = '';
     /*let options = TOPCO.ajax('../../Handlers/eForm205.ashx?method=GetDeptList&&newcocode=' + cocode);*/
     //就是ajax去跟handers要資料
-    let options = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFiler&&newempno=' + empno);
+    let options = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFiler&newempno=' + empno);
     alert(options);
     //$('#ddlDeptNo select').empty();
     //$('#ddlDeptNo select').append($('<option>').val('').text(''));
@@ -125,14 +125,16 @@ function CocodeValueChange(val, e, target) {
     return true;
 }
 
+//立案人
 function ddlSelectFilerNo(obj) {
     debugger;
     var selectValue = $(obj).find('select').val();
     let options1 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&empno=' + selectValue);
+    //let options1 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&empno=' + empno + '&cocode=' + cocode);
+
     //let options = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFiler&empno=' + selectValue);
     /*    atcContractCode_txt_Text*/
-    $('#ddlFilerNo select').empty();
-    $('#ddlFilerNo select').append($('<option>').val('').text(''));
+
 
     //alert(options);
     //$('#txtFromLocation').val(selectValue);
@@ -163,6 +165,17 @@ function ddlSelectFilerNo(obj) {
     //});
 
 }
+
+//合約案號
+function ddlSelectContractCode(val, e, target) {
+    var selectValue = $(val).find('select').val();
+    //let options1 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&empno=' + selectValue);
+
+    //將值給各欄位
+    //let options1 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetFrom&empno=' + empno + '&cocode=' + cocode);
+
+}
+
 
 function tempContractCode(e, row, val) {
     //debugger;
@@ -1250,7 +1263,7 @@ function ContractRequirementIdValueChange(val, e, target) {
         $('#CaseNumber input').attr('disabled', false);
 
         document.getElementById("CaseNumber").style.display = "block";
-        document.getElementById("atcContractCode").style.display = "block";
+        document.getElementById("ddlContractCode").style.display = "block";
 
     }
     if (val == "1") {
@@ -1259,9 +1272,9 @@ function ContractRequirementIdValueChange(val, e, target) {
         // document.getElementById("div_title2").style.display = "none";
         document.getElementById("div_title1").style.display = "none";
         document.getElementById("CaseNumber").style.display = "none";
-        document.getElementById("atcContractCode").style.display = "none";
+        document.getElementById("ddlContractCode").style.display = "none";
         //$('#atcContractCode input').val('');
-        $('#atcContractCode_txt_Text').val('');
+        $('#ddlContractCode_txt_Text').val('');
     }
     
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
