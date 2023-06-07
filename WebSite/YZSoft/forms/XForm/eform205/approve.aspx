@@ -163,7 +163,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblHireDate" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblHireDateDayOfWeek" runat="server"></aspxform:XLabel>
+                            <span style="margin-top: 2px;">(</span><aspxform:XLabel ID="lblHireDateDayOfWeek" runat="server"></aspxform:XLabel><span style="margin-top: 2px;">)</span>
                         </div>
                     </div>
                     <div class="row TBborder">
