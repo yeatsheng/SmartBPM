@@ -33,6 +33,7 @@
             divApproveType.Visible = false;
             hidIsShowApproveType.Value = "false";
         }
+        hidFormName.Value = PageLangs.Get("eform005_FormName", "簽呈");
 
         uctApproveType.BindTable = masterTable;
         ddlApplyType.XDataBind = ddlApplyType.GetBPMBindingString(masterTable);
@@ -191,6 +192,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
             </div>
@@ -198,12 +200,10 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
-                data.FormData.APP_EFORM_COMMON.Folio = data.FormData.APP_EFORM_COMMON.CoAbbv + '<%= PageLangs.Get("eform005_FormName","簽呈") %>' + ' ' + data.FormData.FRM005.Topic;
                 return applyDoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
-                data.FormData.APP_EFORM_COMMON.Folio = data.FormData.APP_EFORM_COMMON.CoAbbv + '<%= PageLangs.Get("eform005_FormName","簽呈") %>' + ' ' + data.FormData.FRM005.Topic;
                 return applyDoTransaction(data);
             }
 
