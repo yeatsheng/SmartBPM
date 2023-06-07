@@ -43,6 +43,7 @@
         lblCardDutyScript.XDataBind = lblCardDutyScript.GetBPMBindingString(masterTable);
         lblCardExtNumber.XDataBind = lblCardExtNumber.GetBPMBindingString(masterTable);
         lblCardMobile.XDataBind = lblCardMobile.GetBPMBindingString(masterTable);
+        lblHireDateDayOfWeek.XDataBind = lblHireDateDayOfWeek.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
@@ -62,22 +63,13 @@
         rptPrework.DataSource = dtPrework;
         rptPrework.DataBind();
 
-        var hireDate = Convert.ToDateTime(formData.FRM205.HireDate);
-        var dayOfWeek = hireDate.DayOfWeek.ToString();
-        lblDayOfWeek.Text = CovertDayOfWeekToChinese(dayOfWeek);
-    }
-    private string CovertDayOfWeekToChinese(string dayOfWeek)
-    {
-        switch (dayOfWeek)
+        if (formData.FRM205.HireDateDayOfWeek.Length > 0)
         {
-            case "Monday": return "(一)";
-            case "Tuesday": return "(二)";
-            case "Wednesday": return "(三)";
-            case "Thursday": return "(四)";
-            case "Friday": return "(五)";
-            case "Saturday": return "(六)";
-            case "Sunday": return "(日)";
-            default: return "";
+            lblHireDateDayOfWeek.Text = "(" + formData.FRM205.HireDateDayOfWeek + ")";
+        }
+        else
+        {
+            lblHireDateDayOfWeek.Text = "";
         }
     }
     protected void rptPrework_ItemDataBound(object sender, RepeaterItemEventArgs e)
@@ -180,7 +172,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblHireDate" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblDayOfWeek" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblHireDateDayOfWeek" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
                     <div class="row TBborder">
