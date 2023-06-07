@@ -26,7 +26,7 @@ public class Shared : YZServiceHandler
     public object getBPRoleUser(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var cocode = yzReq.GetString("cocode", "A");
+        var cocode = yzReq.GetString("rolecocode", "A");
         var roleid = yzReq.GetString("roleid");
         var members = _bpmSrv.GetBPRoleUser(cocode, roleid);
         var data = members.Select(m => new
@@ -208,7 +208,7 @@ public class Shared : YZServiceHandler
 
             if (data == null || !data.taskid.HasValue) return null;
 
-            return _sharedSrv.GetAttachFileInfo(data.taskid.Value);
+            return _sharedSrv.GetAttachFileInfo(data.taskid.Value, data.BindTable, data.BindColumn);
         }
         catch (Exception ex)
         {
