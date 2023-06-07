@@ -132,7 +132,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230418002"></script>
+    <script src="../../scripts/eForm/eform205.js?20230607001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -172,7 +172,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblHireDate" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblHireDateDayOfWeek" runat="server"></aspxform:XLabel>
+                            (<aspxform:XLabel ID="lblHireDateDayOfWeek" runat="server"></aspxform:XLabel>)
                         </div>
                     </div>
                     <div class="row TBborder">
