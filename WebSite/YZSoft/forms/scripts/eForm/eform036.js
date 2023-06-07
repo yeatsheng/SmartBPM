@@ -1161,3 +1161,30 @@ function SetNewDate(target) {
         val = formatInputDate(new Date($(target).val()));
     $(target).parent().parent().parent().find('#hidChangeData1 input').val(val);
 }
+
+function PlagFormValue(val, e, target) {
+    $(target).find('span').text(val);
+    return false;
+}
+
+function ChangeDataValue(val, type, e, target) {
+    var datalist = []; 
+    var str = '';
+    if ((type === '3' || type === '4') && $(target).attr('id') === 'hidChangeData2') {
+        if ($(target).parent().find('#uctChangeData1_lblData').text() != '') {
+            datalist.push($(target).parent().find('#uctChangeData1_lblData').text());
+            datalist.push($(target).parent().find('#hidChangeData2 input').val());
+            $(target).parent().find('#uctChangeData1_lblData').text('');
+            for (var i = 0; i < datalist.length; i++) {
+                str += datalist[i] + '\n';
+            }
+            $(target).parent().find('#uctChangeData1_lblData').text(str);
+        }
+        else
+            $(target).parent().find('#uctChangeData1_lblData').text($(target).parent().find('#hidChangeData2 input').val());
+    }
+    else if (type === '5' && $(target).attr('id') === 'hidChangeData3') {
+        $(target).parent().find('#uctChangeData1_lblData').text($(target).parent().find('#hidChangeData3 input').val());
+    }
+    return true;
+}

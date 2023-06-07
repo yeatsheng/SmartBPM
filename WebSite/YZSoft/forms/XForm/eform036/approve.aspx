@@ -25,15 +25,25 @@
         lblFinishDate.XDataBind = lblFinishDate.GetBPMBindingString(masterTable);
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
+        hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
         lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
-        lblPlatFormName.XDataBind = lblPlatFormName.GetBPMBindingString(d1Table);
         tableD2.SetGridAttr(d2Table);
         uctSourceData1.XDataBind = uctSourceData1.GetBPMBindingString(d2Table);
         uctChangeData1.XDataBind = uctChangeData1.GetBPMBindingString(d2Table);
-        uctChangeData2.XDataBind = uctChangeData2.GetBPMBindingString(d2Table);
-        uctChangeData3.XDataBind = uctChangeData3.GetBPMBindingString(d2Table);
+        hidChangeData2.XDataBind = hidChangeData2.GetBPMBindingString(d2Table);
+        hidChangeData3.XDataBind = hidChangeData3.GetBPMBindingString(d2Table);
         lblChangeColumnName.XDataBind = lblChangeColumnName.GetBPMBindingString(d2Table);
+        hidChangeColumnType.XDataBind = hidChangeColumnType.GetBPMBindingString(d2Table);
+
+        lblPlatFormName.HiddenExpress = string.Format("javascript('PlagFormValue',{0})", hidPlatFormName.XDataBind);
+        hidChangeData2.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData2.XDataBind,hidChangeColumnType.XDataBind);
+        hidChangeData3.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData3.XDataBind,hidChangeColumnType.XDataBind);
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
 
         // 多國語處理
         InitializeLang();
@@ -104,6 +114,7 @@
                         </div>
                     </div>                   
                     <div class="mt-4">
+                        <aspxform:XTextBox ID="hidPlatFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         <table class="table table-bordered" id="tableD1" runat="server">
                             <thead class="table-secondary">
                                 <tr class="table-warning">
@@ -145,14 +156,15 @@
                                                         <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                                     <td class="bg-yellow w-15">
                                                         <aspxform:XLabel ID="lblChangeColumnName" runat="server"></aspxform:XLabel>
+                                                        <aspxform:XTextBox ID="hidChangeColumnType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
                                                     <td class="table-light">
                                                         <uc3:ucHtmlText ID="uctSourceData1" runat="server" />
                                                     </td>
                                                     <td class="bg-red">
                                                         <uc3:ucHtmlText ID="uctChangeData1" runat="server" />
-                                                        <uc3:ucHtmlText ID="uctChangeData2" runat="server" />
-                                                        <uc3:ucHtmlText ID="uctChangeData3" runat="server" />
+                                                        <aspxform:XTextBox ID="hidChangeData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidChangeData3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
                                                 </tr>
                                             </tbody>
@@ -165,6 +177,106 @@
                             <tfoot>
                             </tfoot>
                         </table>
+                    </div>
+                    <div class="row TBborder mt-4">
+                        <div class="col-12 ContentB bg-gray fw-bolder">
+                            <%=PageLangs.Get("EForm036_", "接案人處理")%>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                             <%=PageLangs.Get("EForm036_", "異動項目")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDropDownList ID="ddl" runat="server" CssClass="w-75"></aspxform:XDropDownList>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                             CoCode
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtCoCode" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                             B2BUrl
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtB2BUrl" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                             AccountName
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XTextBox ID="txtAccountName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">                          
+                             SubAccountName
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XTextBox ID="txtSubAccountName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                            ContactCoCode
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtContactCoCode" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                             ContactDeptNo
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XTextBox ID="txtContactDeptNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">                          
+                              ContactDeptName
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XTextBox ID="txtContactDeptName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                             ContactEmpNo
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XTextBox ID="txtContactEmpNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">                          
+                              ContactEmpName
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XTextBox ID="txtContactEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                            ContactEmail
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtContactEmail" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                     <div class="row TBborder">
+                        <div class="col-12 ContentB bg-gray AlignC">
+                            <button class="btn btn-secondary" type="button" onclick=""><%=PageLangs.Get("EForm036_Confirm", "確認異動資料")%></button>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                             <%=PageLangs.Get("EForm036_", "執行結果")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblResult" CssClass="font-red" runat="server" Text="執行成功！"></aspxform:XLabel>
+                        </div>
                     </div>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
@@ -193,6 +305,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
