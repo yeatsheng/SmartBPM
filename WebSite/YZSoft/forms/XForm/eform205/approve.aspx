@@ -62,15 +62,6 @@
 
         rptPrework.DataSource = dtPrework;
         rptPrework.DataBind();
-
-        if (formData.FRM205.HireDateDayOfWeek.Length > 0)
-        {
-            lblHireDateDayOfWeek.Text = "(" + formData.FRM205.HireDateDayOfWeek + ")";
-        }
-        else
-        {
-            lblHireDateDayOfWeek.Text = "";
-        }
     }
     protected void rptPrework_ItemDataBound(object sender, RepeaterItemEventArgs e)
     {
@@ -172,7 +163,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblHireDate" runat="server"></aspxform:XLabel>
-                            (<aspxform:XLabel ID="lblHireDateDayOfWeek" runat="server"></aspxform:XLabel>)
+                            <aspxform:XLabel ID="lblHireDateDayOfWeek" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
                     <div class="row TBborder">
