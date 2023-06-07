@@ -34,6 +34,20 @@ public class eForm211 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form211Data>();
+        var bpStation = GetBPstation();
         //發個mail
+        if (bpStation == "B")
+        {
+            if (_frmSrv.InsertIntoMailTodo(formData))
+            {
+                _logSrv.Log(LogLevel.Information, string.Format("FRM211 filed, formId= {0}",
+                    formData.APP_EFORM_COMMON.FormInstID));
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, string.Format("FRM211 file failed, formId= {0}",
+                    formData.APP_EFORM_COMMON.FormInstID));
+            }
+        }
     }
 }

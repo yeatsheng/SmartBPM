@@ -52,4 +52,45 @@ public class FRM211Service
             return ee.Query<FRM211_R2>(sql, sqlParas);
         }
     }
+    public bool InsertIntoMailTodo(Form211Data formData)
+    {
+        try
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                var sql = @"merge into FRM211_D2 t 
+using (select @taskid as taskid, @type as type) s on t.taskid = s.taskid and t.type = s.type 
+when matched then update set t.xuser = @xuser, t.xdatetime = GETDATE() 
+when not matched then insert values (@taskid, @customer, @receiver, @ccreceiver, @type, @subject, 'N', @xuser, GETDATE());";
+                var sqlParas = new
+                {
+                    taskid = formData.APP_EFORM_COMMON.TaskID,
+                    customer = formData.FRM211.Customer,
+                    receiver = formData.FRM211.ReceiverEnviMail,
+                    ccreceiver = "",
+                    type = "0",
+                    subject = "崇越科技：消防系統完工暨檢查結果報告",
+                    xuser = formData.APP_EFORM_COMMON.XUser
+                };
+                ee.Execute(sql, sqlParas);
+
+                sqlParas = new
+                {
+                    taskid = formData.APP_EFORM_COMMON.TaskID,
+                    customer = formData.FRM211.Customer,
+                    receiver = formData.FRM211.ReceiverProjMail,
+                    ccreceiver = "",
+                    type = "1",
+                    subject = "崇越科技：消防系統完工暨檢查結果報告",
+                    xuser = formData.APP_EFORM_COMMON.XUser
+                };
+                ee.Execute(sql, sqlParas);
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            return false;
+        }
+    }
 }

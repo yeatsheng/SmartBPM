@@ -9,15 +9,19 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data) {
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm211.ashx?method=DoTransaction', data['FormData']);
+
     return true;
 }
 function validation(data) {
     var msg = '';
+    var frm211 = data['FormData']['FRM211'];
 
-    if ($('#hidReceiverEnvi').val() == '') {
+    if (frm211['ReceiverEnvi'] == '') {
         msg += (validateMsg['ddlReceiverEnviEmpty'] + '\n');
     }
-    if ($('#hidReceiverProj').val() == '') {
+    if (frm211['ReceiverProj'] == '') {
         msg += (validateMsg['ddlReceiverProjEmpty'] + '\n');
     }
 

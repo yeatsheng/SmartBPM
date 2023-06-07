@@ -13,5 +13,9 @@ public class FRM211
     public string CheckDate { get; set; }
     public string CheckUnit { get; set; }
     public string Inspector { get; set; }
+    public string ReceiverEnvi { get; set; }
+    public string ReceiverEnviMail { get; set; }
+    public string ReceiverProj { get; set; }
+    public string ReceiverProjMail { get; set; }
     public string Advice { get; set; }
 }
