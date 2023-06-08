@@ -31,7 +31,6 @@
         ddlReceiverProj.DataSource = srv.GetReceiver(formData.FRM211.Customer, "1");
         ddlReceiverProj.DataBind();
 
-        lblFileName.XDataBind = lblFileName.GetBPMBindingString(masterTable);
         lblSystemModel.XDataBind = lblSystemModel.GetBPMBindingString(masterTable);
         lblSystemType.XDataBind = lblSystemType.GetBPMBindingString(masterTable);
         lblCustomer.XDataBind = lblCustomer.GetBPMBindingString(masterTable);
@@ -126,7 +125,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform211.js?20230606002"></script>
+    <script src="../../scripts/eForm/eform211.js?20230608001"></script>
     <style>
         .rowSpanItem input, .rowSpanItem span {
             margin-top: 5rem;
@@ -152,14 +151,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <br />
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform211_attach", "附件")%></span>
-                        </div>
-                        <div class="col-10 ContentA AlignC">
-                            <aspxform:XLabel ID="lblFileName" runat="server"></aspxform:XLabel>
-                        </div>
-                    </div>
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span><%=PageLangs.Get("eform211_system_model", "消防系統型號")%></span>
