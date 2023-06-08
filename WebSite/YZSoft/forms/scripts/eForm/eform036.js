@@ -1167,18 +1167,27 @@ function PlagFormValue(val, e, target) {
     return false;
 }
 
+function SourceDataValue(val, type, e, target) {
+    $(target).parent().find('#uctSourceData_lblData').addClass('d-none');
+    $(target).parent().find('#uctSourceDataA_lblData').addClass('d-none');
+    if ((type === '3' || type === '4' || type === '5') && $(target).attr('id') === 'hidSourceData2') {        
+        $(target).parent().find('#uctSourceData_lblData').text($(target).parent().find('#hidSourceData2 input').val());
+    }
+    else if (type === '5' && $(target).attr('id') === 'hidSourceData3') {
+        $(target).parent().find('#uctSourceDataA_lblData').text($(target).parent().find('#hidSourceData3 input').val());
+    }
+    if ($(target).parent().find('#uctSourceData_lblData').text() !== '')
+        $(target).parent().find('#uctSourceData_lblData').removeClass('d-none');
+    if ($(target).parent().find('#uctSourceDataA_lblData').text() !== '')
+        $(target).parent().find('#uctSourceDataA_lblData').removeClass('d-none');
+    return true;
+}
+
 function ChangeDataValue(val, type, e, target) {
-    var datalist = []; 
-    var str = '';
+    $(target).parent().find('#uctChangeData_lblData').addClass('d-none');
     if ((type === '3' || type === '4') && $(target).attr('id') === 'hidChangeData2') {
         if ($(target).parent().find('#uctChangeData1_lblData').text() != '') {
-            datalist.push($(target).parent().find('#uctChangeData1_lblData').text());
-            datalist.push($(target).parent().find('#hidChangeData2 input').val());
-            $(target).parent().find('#uctChangeData1_lblData').text('');
-            for (var i = 0; i < datalist.length; i++) {
-                str += datalist[i] + '\n';
-            }
-            $(target).parent().find('#uctChangeData1_lblData').text(str);
+            $(target).parent().find('#uctChangeData_lblData').text($(target).parent().find('#hidChangeData2 input').val());
         }
         else
             $(target).parent().find('#uctChangeData1_lblData').text($(target).parent().find('#hidChangeData2 input').val());
@@ -1186,5 +1195,7 @@ function ChangeDataValue(val, type, e, target) {
     else if (type === '5' && $(target).attr('id') === 'hidChangeData3') {
         $(target).parent().find('#uctChangeData1_lblData').text($(target).parent().find('#hidChangeData3 input').val());
     }
+    if ($(target).parent().find('#uctChangeData_lblData').text !== '')
+        $(target).parent().find('#uctChangeData_lblData').removeClass('d-none');
     return true;
 }

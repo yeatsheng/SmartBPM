@@ -30,13 +30,21 @@
         lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
         tableD2.SetGridAttr(d2Table);
         uctSourceData1.XDataBind = uctSourceData1.GetBPMBindingString(d2Table);
+        uctSourceData.XDataBind = uctSourceData.GetBPMBindingString(d2Table);
+        uctSourceDataA.XDataBind = uctSourceDataA.GetBPMBindingString(d2Table);
+        hidSourceData2.XDataBind = hidSourceData2.GetBPMBindingString(d2Table);
+        hidSourceData3.XDataBind = hidSourceData3.GetBPMBindingString(d2Table);
         uctChangeData1.XDataBind = uctChangeData1.GetBPMBindingString(d2Table);
+        uctChangeData.XDataBind = uctChangeData.GetBPMBindingString(d2Table);
         hidChangeData2.XDataBind = hidChangeData2.GetBPMBindingString(d2Table);
         hidChangeData3.XDataBind = hidChangeData3.GetBPMBindingString(d2Table);
         lblChangeColumnName.XDataBind = lblChangeColumnName.GetBPMBindingString(d2Table);
         hidChangeColumnType.XDataBind = hidChangeColumnType.GetBPMBindingString(d2Table);
 
         lblPlatFormName.HiddenExpress = string.Format("javascript('PlagFormValue',{0})", hidPlatFormName.XDataBind);
+
+        hidSourceData2.HiddenExpress = string.Format("javascript('SourceDataValue',{0},{1})", hidSourceData2.XDataBind,hidChangeColumnType.XDataBind);
+        hidSourceData3.HiddenExpress = string.Format("javascript('SourceDataValue',{0},{1})", hidSourceData3.XDataBind,hidChangeColumnType.XDataBind);
         hidChangeData2.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData2.XDataBind,hidChangeColumnType.XDataBind);
         hidChangeData3.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData3.XDataBind,hidChangeColumnType.XDataBind);
 
@@ -160,9 +168,14 @@
                                                     </td>
                                                     <td class="table-light">
                                                         <uc3:ucHtmlText ID="uctSourceData1" runat="server" />
+                                                        <uc3:ucHtmlText ID="uctSourceData" runat="server" />
+                                                        <uc3:ucHtmlText ID="uctSourceDataA" runat="server" />
+                                                        <aspxform:XTextBox ID="hidSourceData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidSourceData3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
                                                     <td class="bg-red">
                                                         <uc3:ucHtmlText ID="uctChangeData1" runat="server" />
+                                                        <uc3:ucHtmlText ID="uctChangeData" runat="server" />
                                                         <aspxform:XTextBox ID="hidChangeData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidChangeData3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
