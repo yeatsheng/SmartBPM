@@ -1145,7 +1145,7 @@ function SetChangeData(target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (changecolumntype === '0' || (systemid === '3' && systemsubid === '3' && (changecolumntype === '6' || changecolumntype === '7'))) {
-        $(target).parent().find('#hidChangeData1 input').val($(target).find('textarea').val());
+        $(target).parent().find('#hidChangeData1 input').val($(target).find('textarea').val().replace(/[\r\n]/g, ','));
     }
     else {
         $(target).parent().find('#hidChangeData1 input').val('');
@@ -1195,7 +1195,7 @@ function ChangeDataValue(val, type, e, target) {
     else if (type === '5' && $(target).attr('id') === 'hidChangeData3') {
         $(target).parent().find('#uctChangeData1_lblData').text($(target).parent().find('#hidChangeData3 input').val());
     }
-    if ($(target).parent().find('#uctChangeData_lblData').text !== '')
+    if ($(target).parent().find('#uctChangeData_lblData').text() !== '')
         $(target).parent().find('#uctChangeData_lblData').removeClass('d-none');
     return true;
 }
