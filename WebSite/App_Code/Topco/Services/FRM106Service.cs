@@ -45,7 +45,7 @@ public class FRM106Service
     public DataTable GetSalesmanEmpNo(string empno)
     {
         var sql = string.Format(@"
-                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno  
+                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no 
 from dcd003$master d003　
             inner join dcd002$master d002 on d002.status ='1'　
             and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
@@ -68,7 +68,7 @@ from dcd003$master d003　
     {
         //eq.Query = "select distinct empno || empnamec as name,empno from dcd003$master where leader='" + userid + "' and cocode='" + this.eFormRuntime.CoCode + "' and (quitdate is null or to_char(sysdate - interval '90' day,'yyyymmdd') <= quitdate) order by empno";
         var sql = string.Format(@"
-                                select d003.empnamec,d003.empno
+                                select d003.empnamec,d003.empno,d003.cocode
                                 from dcd003$master d003
                                 where leader='{0}' and cocode='{1}'
                                 and (quitdate is null or to_char(sysdate - interval '90' day,'yyyymmdd') <= quitdate)
@@ -180,30 +180,82 @@ order by d003.empno
     /// 取得合約案號
     /// </summary>
     /// <returns>合約案號資料</returns>
-    public DataTable GetFrom(string empno)
+    public DataTable GetFrom(string empno, string cocode)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
-            var sqlParams = new { EmpNo = empno };
-            return ee.ExecuteDataTable(sql, sqlParams);
-        }
+
         //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         //{
         //    var sql = string.Format(@"SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
         //    var sqlParams = new { EmpNo = empno };
-        //    //var sqlParams = new { EmpNo = empno, Cocode = cocode };
         //    return ee.ExecuteDataTable(sql, sqlParams);
         //}
 
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))//撈清單
+        {
+            //var sql = string.Format(@"SELECT* FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
+
+            var sql = string.Format(@"SELECT c.Code, c.Title AS Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
+FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] c
+INNER JOIN [TOPCO_BPM].[dbo].[FRM106] f ON (c.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) = f.ContractCode
+WHERE XUser=@EmpNo
+  AND c.CoCode =@cocode 
+  AND f.CoCode =@cocode
+  AND c.SignetStatus <> '0' 
+  AND c.SignetStatus <> '4'
+  
+GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
+
+
+");
+
+
+            //已經OK 語法有誤
+            //var sql = string.Format(@"SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] 
+            // WHERE CoCode=@cocode AND(Code COLLATE Chinese_Taiwan_Stroke_CI_AS) IN
+            //(SELECT ContractCode FROM TOPCO_BPM.dbo.FRM106
+            //    WHERE CoCode=@cocode AND XUser=@EmpNo)
+            //    AND SignetStatus<> '0' and SignetStatus <> '4' 
+            //    ORDER BY CurrentVersion DESC
+            //");
+
+
+            //ai合併
+            //SELECT c.Code, c.Title AS MaxApplyDate, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
+            //FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] c
+            //INNER JOIN[TOPCO_BPM].[dbo].[FRM106] f ON(c.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) = f.ContractCode
+            //WHERE c.CoCode = @CoCode
+            //  AND f.CoCode = @CoCode
+            //  AND f.SUser = @SUser
+            //  AND c.SignetStatus <> '0'
+            //  AND c.SignetStatus <> '4'
+            //  AND f.ContractCode = @ContractCode
+            //  AND f.CoCode = @CoCode
+            //GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
+            //ORDER BY c.CurrentVersion DESC
+
+
+            var sqlParams = new { EmpNo = empno, CoCode  = cocode};
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+        
     }
-    //WHERE CoCode = @CoCode AND(Code COLLATE Chinese_Taiwan_Stroke_CI_AS) IN
-    //(SELECT ContractCode FROM TOPCO_BPM.dbo.FRM106
-    //WHERE CoCode= @CoCode AND XUser = @XUser)
 
-    //AND SignetStatus<> '0' and SignetStatus <> '4' 
-    //ORDER BY CurrentVersion DESC
+    //撈取對應合約資料
+    //public DataTable GetContractCodeData() {
 
+    //    var sql = @"
+    //        SELECT MAX(@ApplyDate), ContractName, SalesmanEmpNo, SalesmanEmpName, SalesmanExtNo, ContractCode, DestinationUserA
+    //        FROM FRM106 
+    //        WHERE ContractCode = @ContractCode AND CoCode = @CoCode
+    //        GROUP BY ContractCode, ContractName, SalesmanEmpName, DestinationUserA
+    //    ";
+
+        
+
+
+
+    //    return GetFinalData(ee, sql, cocode);
+    //}
 
     //計算合約使用次數
     public DataTable GetCnt()
@@ -219,6 +271,22 @@ order by d003.empno
         }
     }
 
+    /// <summary>
+    /// 取得分機號碼
+    /// </summary>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    public string GetExtNo(string cocode,string empno)//049
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            //var sql = string.Format(@"Select empnamec from dcd003$master where cocode=:cocode and empno=:empno");
+            var sql = string.Format(@"select d003.empnamec,d003.empno,d003.ext_no from dcd003$master d003 where empno=:empno");
+            
+            var sqlParams = new { cocode = cocode, empno = empno };
+            return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
+        }
+    }
 
     //205
     public DataTable GetDeptList(string cocode)
