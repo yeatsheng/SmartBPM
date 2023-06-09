@@ -60,7 +60,7 @@ function validation(data) {
             var changecolumntype = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').val();
             var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
             var $source = $tr.find('#hidSourceData1 input');
-            var $change = $tr.find('#hidChangeData1 input');
+            var $change = $tr.find('#hidChangeData1 textarea');
             var $worktype = $tr.find('#hidNewWorkType input');
             var $oldworktype = $tr.find('#ddlOldWorkType select');
             var $newworktype = $tr.find('#ddlNewWorkType0 select');
@@ -85,7 +85,7 @@ function validation(data) {
             }
 
 
-            if ($.trim($change.val()).indexOf('請選擇') != -1) {
+            if ($.trim($source.val()).indexOf('請選擇') != -1 || $.trim($change.val()).indexOf('請選擇') != -1) {
                 msg += '請選擇異動資料!';
                 result = false;
                 if (msg != '') alert(msg);
@@ -313,7 +313,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     var weekval = $(target).parent().parent().find('#hidOldWeek input').val();
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
 
-    $(target).parent().find('#hidChangeData1 input').val('');
+    $(target).parent().find('#hidChangeData1 textarea').val('');
     $(target).parent().find('#hidChangeData2 input').val('');
     $(target).parent().find('#hidNewCDeptNo input').val('');
     $(target).parent().find('#hidNewCDeptAbbv input').val('');
@@ -322,27 +322,24 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     $(target).parent().find('#hidNewWeek input').val('');
     $(target).parent().find('#hidNewProjectNo input').val('');
     $(target).parent().find('#ddlChangeData3 select').val('');
-
+    GetWorkHour($(target).parent().find('#ddlChangeData3'));
     if (change === type) {
+        $(target).parent().find('#ddlChangeData3').addClass('d-none');
         if (change === 'DropDownList') {
             GetReportNo(target, weekval);
             if (systemsubid == '3') {
                 $(target).find('select').empty();
                 if (val == '2') {
                     GetProjects(target, date);
-                    $(target).parent().find('#ddlChangeData3').addClass('d-none');
                 }
                 if (val == '3') {
                     GetWorkItems(target);
-                    $(target).parent().find('#ddlChangeData3').addClass('d-none');
                 }
                 if (val == '4') {
-                    $(target).parent().find('#ddlChangeData3').addClass('d-none');
                     return true;
                 }
                 if (val == '5') {
                     $(target).parent().find('#ddlChangeData3').removeClass('d-none');
-                    GetWorkHour($(target).parent().find('#ddlChangeData3'));
                     return true;
                 }
             }
@@ -609,6 +606,10 @@ function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
 
+    if ($('#ddlFormInstID').find('select option:selected').text().indexOf('請選擇') != -1) {
+        alert('請選擇表單');
+        return;
+    }
     for (var i = 0; i < length; i++) {
         if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
@@ -721,6 +722,9 @@ function formatInputDate(date,type) {
 //明細內事件
 function SourceTextValueChange(val, e, target) {
     var source = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').attr('source');
+    var systemid = $('#ddlSystemId select').val();
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     var hasdnone = $(target).parent().find('#ddlSourceData').is('.d-none');
     if (source === 'Label' || hasdnone === true) {
         if ($(target).parent().find('#lblSource span').text() === '')
@@ -728,8 +732,14 @@ function SourceTextValueChange(val, e, target) {
         else
             $(target).find('input').val($(target).parent().find('#lblSource span').text());
     }
-    else if (source === 'DropDownList') 
-        $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').text());    
+    else if (source === 'DropDownList') {
+        //工作內容說明有選項過長進行縮短為...，所以必須撈取詳細的title
+        if (systemid === '3' && systemsubid === '3' && (changecolumntype === '6' || changecolumntype === '7')) {
+            $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').attr('title'));
+        }
+        else
+            $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').text());    
+    }
     else
         $(target).find('input').val(val);
 
@@ -757,7 +767,7 @@ function atcCostCentreOnChange(e, row, text) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidOldCDeptAbbv input').val(row.DEPTABBV);
     }
     else if (e.target.id.indexOf('Change') != -1) {
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeData1 input').val(text);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeData1 textarea').val(text);
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidNewCDeptNo input').val(row.DEPTNO);
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
     }
@@ -1145,10 +1155,10 @@ function SetChangeData(target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (changecolumntype === '0' || (systemid === '3' && systemsubid === '3' && (changecolumntype === '6' || changecolumntype === '7'))) {
-        $(target).parent().find('#hidChangeData1 input').val($(target).find('textarea').val().replace(/[\r\n]/g, ','));
+        $(target).parent().find('#hidChangeData1 textarea').val($(target).find('textarea').val());
     }
     else {
-        $(target).parent().find('#hidChangeData1 input').val('');
+        $(target).parent().find('#hidChangeData1 textarea').val('');
     }
 }
 
@@ -1159,7 +1169,7 @@ function SetNewDate(target) {
         val = formatInputDate(now);
     else
         val = formatInputDate(new Date($(target).val()));
-    $(target).parent().parent().parent().find('#hidChangeData1 input').val(val);
+    $(target).parent().parent().parent().find('#hidChangeData1 textarea').val(val);
 }
 
 function PlagFormValue(val, e, target) {
@@ -1167,6 +1177,8 @@ function PlagFormValue(val, e, target) {
     return false;
 }
 
+
+//-------------------------------------------------簽核頁的部分---------------------------------------------------------------
 function SourceDataValue(val, type, e, target) {
     $(target).parent().find('#uctSourceData_lblData').addClass('d-none');
     $(target).parent().find('#uctSourceDataA_lblData').addClass('d-none');
