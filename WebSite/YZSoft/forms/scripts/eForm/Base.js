@@ -185,9 +185,9 @@ TOPCO = {
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
-
+        debugger;
         if (roleid !== undefined) url += '&roleid=' + roleid;
-        if (cocode !== undefined) url += '&cocode=' + cocode;
+        if (cocode !== undefined) url += '&rolecocode=' + cocode;
 
         return TOPCO.ajax(url);
     },//取得簽核腳色資料

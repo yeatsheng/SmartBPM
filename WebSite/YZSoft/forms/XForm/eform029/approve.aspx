@@ -21,6 +21,9 @@
 
         Title = formName;
         uceFormHeader.FormName = formName;
+        uceEditReceiverUpload.BindTable = "FRM029";
+        uceEditReceiverUpload.BindColumn = "ReceiverAttachFiles";
+        uceEditReceiverUpload.LabelName = PageLangs.Get("EForm029_ReceiveEmployeeUpload", "接案人附加檔案");
 
         if (Request["tid"] != null)
         {
@@ -54,6 +57,15 @@
                 }
             }
 
+            //顯示接案人上傳檔案欄位
+            if (bpStation.Equals("G") || bpStation.Equals("Finish") || string.IsNullOrEmpty(hfDataPid.Value))
+            {
+                if (formData.FRM029.SystemId.Equals("007") && formData.FRM029.ApplyType.Equals("3"))
+                {
+                    divEditReceiverUpload.Visible = true;
+                }
+            }
+
             //顯示已處理過的接案人名字
             if (!string.IsNullOrEmpty(formData.FRM029.ReceiveEmpDetail))
             {
@@ -71,16 +83,27 @@
             }
 
             //顯示AMS編輯區塊
-            if (bpStation.Equals("F") && !formData.FRM029.SystemId.Equals("007"))
+            if (bpStation.Equals("F"))
             {
-                amsTitleRow.Visible = true;
-                amsEditRow.Visible = true;
+                if (formData.FRM029.SystemId.Equals("007"))
+                {
+                    if (formData.FRM029.ApplyType.Equals("3"))
+                    {
+                        divEditReceiverUpload.Visible = true;
+                        uceEditReceiverUpload.ReadOnly = false;
+                    }
+                }
+                else
+                {
+                    amsTitleRow.Visible = true;
+                    amsEditRow.Visible = true;
 
-                acDept.DataSource = srv.GetAmsDeptData();
-                acDept.DataBind();
+                    acDept.DataSource = srv.GetAmsDeptData();
+                    acDept.DataBind();
 
-                acEmp.DataSource = srv.GetUsagerData();
-                acEmp.DataBind();
+                    acEmp.DataSource = srv.GetUsagerData();
+                    acEmp.DataBind();
+                }
             }
 
             //顯示AMS已設定的資訊
@@ -109,6 +132,21 @@
             if (string.IsNullOrEmpty(hfDataPid.Value))
             {
                 uceFormComment.Visible = false;
+            }
+
+
+            if (LoginUser.UserID.Equals(processSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "ERP_MIS")))
+            {
+                if (formData.FRM029.SystemId.Equals("700") || formData.FRM029.SystemId.Equals("701"))
+                {
+                    var isAccountingDept = srv.IsAccountingDept(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+                    if (!isAccountingDept)
+                    {
+                        //會簽人員關卡 且 簽核人為 ERP主管 且 系統名稱 = (ERP會計系統(700) 或 ERP出納系統(701)) 且 申請人員部門非財會單位
+                        //顯示提示訊息
+                        lblNotAccoutingDeptTip.Visible = true;
+                    }
+                }
             }
         }
 
@@ -235,6 +273,7 @@
                         </div>
                         <div class="col-10 ContentA BrText AlignL">
                             <label id="lblSystemName"></label>
+                            <label class="font-red ml-2" id="lblNotAccoutingDeptTip" runat="server" visible="false"><%=PageLangs.Get("EForm029_NotAccoutingDeptTip", "(申請人員的部門非財會部門)")%></label>
                         </div>
                     </div>
 
@@ -394,6 +433,10 @@
                         </div>
                     </div>
 
+                    <div class="row TBborder" id="divEditReceiverUpload" runat="server" visible="false">
+                        <uc3:uceFormFileUpload ID="uceEditReceiverUpload" runat="server" IsShowUploader="true" ReadOnly="true" />
+                    </div>
+
                     <div class="not007" id="divReason">
                         <h2 class="SubTitle"><%=PageLangs.Get("EForm029_ContentReason", "請簡述申請/取消的內容及理由")%></h2>
                         <div class="row TBborder ContentA BrText AlignL" style="text-align: left;">
@@ -432,7 +475,7 @@
                     <div class="row TBborder" id="amsEditRow" runat="server" visible="false">
                         <div class="col-3 ContentB BrText LineR">
                             <cc1:AutoComplete ID="acDept" runat="server" TextField="Dept_Name" ValueField="DeptNo"
-                                SearchField="DeptNo,Dept_Name" Height="25px" 
+                                SearchField="DeptNo,Dept_Name" Height="25px"
                                 OnClientSelectedValueChanged="acDeptClientSelectedValueChanged" OnClientTextDelValue="acDeptClientTextDelValue">
                                 <Columns>
                                     <cc1:AutoCompleteColumn BaseFieldName="Dept_Name" Title="系統負責單位" Width="80px" />
@@ -539,6 +582,6 @@
             };
         });
     </script>
-    <script src="../../scripts/eForm/eForm029.js"></script>
+    <script src="../../scripts/eForm/eForm029.js?20230524"></script>
 </body>
 </html>

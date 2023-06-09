@@ -4,6 +4,7 @@ public class FRM205
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
     public string HireDate { get; set; }
+    public string HireDateDayOfWeek { get; set; }
     public string NewCocode { get; set; }
     public string NewCoName { get; set; }
     public string EmpNameC { get; set; }
