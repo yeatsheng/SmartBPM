@@ -1211,3 +1211,11 @@ function ChangeDataValue(val, type, e, target) {
         $(target).parent().find('#uctChangeData_lblData').removeClass('d-none');
     return true;
 }
+
+function UrlValue(val, e, target) {
+    if (val !== '') {
+        $(target).parent().find('a').attr('href', val).attr('target', '_blank');
+        $(target).parent().find('#lblChangeInfo span').css('text-decoration','underline');
+    }
+    return true;
+}

@@ -28,6 +28,7 @@
         hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
         lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
+        hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(d1Table);
         tableD2.SetGridAttr(d2Table);
         uctSourceData1.XDataBind = uctSourceData1.GetBPMBindingString(d2Table);
         uctSourceData.XDataBind = uctSourceData.GetBPMBindingString(d2Table);
@@ -47,6 +48,7 @@
         hidSourceData3.HiddenExpress = string.Format("javascript('SourceDataValue',{0},{1})", hidSourceData3.XDataBind,hidChangeColumnType.XDataBind);
         hidChangeData2.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData2.XDataBind,hidChangeColumnType.XDataBind);
         hidChangeData3.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData3.XDataBind,hidChangeColumnType.XDataBind);
+        hidFormUrl.HiddenExpress = string.Format("javascript('UrlValue',{0})", hidFormUrl.XDataBind);
 
         if (Request["tid"] != null)
         {
@@ -145,17 +147,18 @@
                                     <td style="padding:0px 0px 0px 0px;">
                                         <div id="divChangeInfo" class="row bg-yellow TitleTleft fw-bolder">
                                             <div class="col-12 pt-2 pb-2">
-                                                <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
+                                                <a><aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel></a>
+                                                <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XLabel ID="lblPlatFormName" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <table class="table table-bordered" id="tableD2" runat="server">
                                             <thead class="table-secondary">
                                                 <tr>
-                                                    <td class="table-warning"></td>
-                                                    <td class="table-warning fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                                    <td class="table-secondary fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                                    <td class="table-danger fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                    <td class="table-warning" style="width:5%;"></td>
+                                                    <td class="table-warning fw-bolder w-15"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
+                                                    <td class="table-secondary fw-bolder" style="width:40%;"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
+                                                    <td class="table-danger fw-bolder" style="width:40%;"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
                                                 </tr>
                                             </thead>
                                             <tbody>
