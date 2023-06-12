@@ -51,18 +51,23 @@ public class FRM005Service
         
         if (!string.IsNullOrEmpty(formData.FRM005.ProjNo))
         {
-            if (GetProjectData(formData, loginUser).Contains("_"))
+            string projData = GetProjectData(formData, loginUser);
+
+            if (projData.Contains("_"))
             {
-                if (!string.IsNullOrEmpty(GetProjectData(formData, loginUser).Split('_')[1]))
+                string projDataEmpnoList = projData.Split('_')[0];
+                string projDataMSG = projData.Split('_')[1];
+                if (!string.IsNullOrEmpty(projDataMSG))
                 {
-                    return "API_" + GetProjectData(formData, loginUser).Split('_')[1];
+                    return "API_" + projDataMSG;
                 }
-                else
+                else 
                 {
-                    projempnolist = GetProjectData(formData, loginUser).Split('_')[0].Split(';').ToList(); //專案簽核人員資料
+                    projempnolist = projDataEmpnoList.Split(';').ToList(); //專案簽核人員資料
                 }
             }
-            projempnolist = GetProjectData(formData, loginUser).Split(';').ToList(); //專案簽核人員資料
+
+            projempnolist = projData.Split(';').ToList(); //專案簽核人員資料
 
             List<string> stationASigners = GetAllUsersInStationA(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
             var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
