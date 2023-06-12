@@ -7,4 +7,6 @@ public class FRM036DestinationUser
     public string DestinationUserF { get; set; }
     public string DestinationUserA { get; set; }
     public string MisAdminBpRoleId { get; set; }
+    public string OriSigeUsers { get; set; }
+    public string OriSupervisor { get; set; }
 }

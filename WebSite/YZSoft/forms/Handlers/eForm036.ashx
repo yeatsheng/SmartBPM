@@ -39,10 +39,14 @@ public class eForm036 : YZServiceHandler
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.OriSigeUsers = _frmSrv.GetOriSigeUsers(formData);
+                result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 break;
             case "F":
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.OriSigeUsers = _frmSrv.GetOriSigeUsers(formData);
+                result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 break;
             case "A":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
@@ -54,6 +58,8 @@ public class eForm036 : YZServiceHandler
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
+                result.OriSigeUsers = _frmSrv.GetOriSigeUsers(formData);
+                result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 break;
         }
 
