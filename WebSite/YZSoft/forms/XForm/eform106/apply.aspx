@@ -79,7 +79,8 @@
             atcSalesmanEmpNo.XDataBindValue = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpNo");
             atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
             atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
-            //法務承辦 法務主管(B)關卡顯示
+            txtSalesmanExtNo.XDataBind = txtSalesmanExtNo.GetBPMBindingString(masterTable);
+        //法務承辦 法務主管(B)關卡顯示
             atcLegalEmpNo.XDataBindText = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpName");
             atcLegalEmpNo.XDataBindValue = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpNo");
             atcLegalEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
@@ -559,7 +560,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?2023060600001"></script>
+    <script src="../../scripts/eForm/eform106.js?2023061200006"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
@@ -725,13 +726,13 @@
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
-            <header class="header">
-                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
-            </header>
+            <HEADER class="header">
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server" ReadOnly="false"></uc3:uceFormHeader>
+            </HEADER>
             <SECTION class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR1" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <br/>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR1" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
+                    <br />
 
                     <!--法務主管顯示-->
                     <div class="row TBborder">
@@ -739,16 +740,14 @@
                             <%=PageLangs.Get("EForm012_DutyDate", "法務承辦")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <cc1:AutoComplete ID="atcLegalEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">                              
+                            <cc1:AutoComplete ID="atcLegalEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
                             </cc1:AutoComplete>
                         </div>
-                            
-                        
-                        <div class="col-2 Title bg-gray">	
-                            
+
+
+                        <div class="col-2 Title bg-gray">
                         </div>
                         <div class="col-4 ContentA AlignL">
-
                         </div>
                     </div>
 
@@ -758,66 +757,65 @@
                             <%=PageLangs.Get("EForm012_DutyDate", "負責業務")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <cc1:AutoComplete ID="atcSalesmanEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">                              
+                            <cc1:AutoComplete ID="atcSalesmanEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcSalesmanEmpNoOnChange">
                             </cc1:AutoComplete>
-
                         </div>
-                            
-                        
-                        <div class="col-2 Title bg-gray">	
+
+
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm012_DutyArea", "系統自動帶出分機")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtSalesmanExtNo" runat="server" Style="width: 90px" ReadOnly="true"></aspxform:XTextBox>
+
 
                         </div>
                     </div>
                     <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm054_CarClass", "需求")%></div>
-                            <div class="col-10 ContentB" >
-                                <div class="col-4" >
-                             <aspxform:XTextBox ID="hidContractRequirement" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblContractRequirementId" runat="server" RepeatDirection="Vertical">
-                                <asp:ListItem Value="2" id="rblContractRequirementId_2" type="radio" name="ContractRequirementIdOptions" Text="既有合約（續約、增補）" ></asp:ListItem>
-                                <asp:ListItem Value="1" id="rblContractRequirementId_1" type="radio" name="ContractRequirementIdOptions" Text="新約審閱、新約撰寫" Selected="True"></asp:ListItem>
-                            </aspxform:XRadioButtonList>                                                      
-                                    </div>
-                                
-                                <div class="col-4">
-                                    <div class="col-4" id="div_title1">
-                                     <aspxform:XLabel ID="lblFilerNo" runat="server" style="width: 100px;"></aspxform:XLabel>
-                                    </div>
-                                <div class="col-8">
-<%--                                   <aspxform:XDropDownList ID="ddlFilerNo" runat="server" Width="100%" DataTextField="empno" DataValueField="empno" SearchField="empno,empnamec" onchange="ddlSelectFilerNo(this)">
-                                       <asp:ListItem Value="" Text="" Selected="True"></asp:ListItem>
-                                   </aspxform:XDropDownList>--%>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm054_CarClass", "需求")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <div class="col-5">
+                                <aspxform:XTextBox ID="hidContractRequirement" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblContractRequirementId" runat="server" RepeatDirection="Vertical">
+                                    <asp:ListItem Value="1" id="rblContractRequirementId_1" type="radio" name="ContractRequirementIdOptions" Text="新約(審閱、撰寫)" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblContractRequirementId_3" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-不接續案號"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblContractRequirementId_2" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-接續前一案號"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                            </div>
 
+                            <div class="col-3">
+                                <div class="col-4" id="div_title1">
+                                    <aspxform:XLabel ID="lblFilerNo" runat="server" Style="width: 100px;"></aspxform:XLabel>
+                                </div>
+                                <div class="col-8">
                                     <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcSelectEmpnoOnChange">
                                     </cc1:AutoComplete>
                                     <input type="hidden" id="hfAcSelectEmpnoCacheName" runat="server" />
-                                        </div>
-                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
                                 <div class="col-4">
-                                    <div class="col-4" >
-                                        <a href="#" runat="server" id="CaseNumber" style="width: 100px;"></a>
-                                        <a href="#" runat="server" id="cntContractUseTimes"></a>
-                                        </div>
-                                    <div class="col-8" >
-                                        <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="Code" TextField="Code" SearchField="Code,Title" OnClientSelectedValueChanged="atcContractCodeOnChange">
-                                            <Columns>
-                                                <cc1:AutoCompleteColumn BaseFieldName="Code" Title="案號" Width="50px" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="Title" Title="名稱" Width="80px" />
-                                            </Columns>
-                                        </cc1:AutoComplete>
-                                        </div>
-                                    </div>
+                                    <a href="#" runat="server" id="CaseNumber" style="width: 100px;"></a>
+                                    <a href="#" runat="server" id="cntContractUseTimes"></a>
+                                </div>
+                                <div class="col-8">
+                                    <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="Code" TextField="Code" SearchField="Code,Title" OnClientSelectedValueChanged="atcContractCodeOnChange">
+                                        <Columns>
+                                            <cc1:AutoCompleteColumn BaseFieldName="Code" Title="案件編號" Width="100px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="Title" Title="案件名稱" Width="100px" />
+                                        </Columns>
+                                    </cc1:AutoComplete>
+                                </div>
                             </div>
                         </div>
+                    </div>
 
 
-                    <br/>
+                    <br />
 
-                        <div class="row TBborder" rowspan="3">
+                    <div class="row TBborder" rowspan="3">
                         <div class="col-2 Title bg-gray" colspan="3">
                             <%=PageLangs.Get("EForm012_DutyArea", "簽約人")%>
                         </div>
@@ -825,19 +823,19 @@
                             <div class="col-12 tr-box">
                                 <div class="col-1 Title bg-gray">
                                     <%=PageLangs.Get("EForm012_DutyArea", "我方")%>
-                                    </div>
+                                </div>
                                 <div class="col-3 ContentB BrText">
                                     <%=PageLangs.Get("EForm012_DutyArea", "(系統依表單別自動帶入)")%>
-                                    </div>
+                                </div>
                                 <div class="col-8 ContentB BrText">
                                     <aspxform:XTextBox ID="hidOurSideItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                        <aspxform:XCheckBoxList ID="chkOurSideItemId" runat="server" RepeatDirection="Horizontal" class="form-check-input">
-                                            <asp:ListItem Text="正確（沒點無法發出表單)" Value="1" />
-                                            <asp:ListItem Text="關企共簽" Value="2" />
-                                        </aspxform:XCheckBoxList>
-                                         <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" CssClass="txtOurSideItemStyle top-0 start-0 " style="width: 90px; height: 25px"  BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    </div>
-                                
+                                    <aspxform:XCheckBoxList ID="chkOurSideItemId" runat="server" RepeatDirection="Horizontal" class="form-check-input">
+                                        <asp:ListItem Text="正確（沒點無法發出表單)" Value="1" />
+                                        <asp:ListItem Text="關企共簽" Value="2" />
+                                    </aspxform:XCheckBoxList>
+                                    <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" CssClass="txtOurSideItemStyle top-0 start-0 " Style="width: 90px; height: 25px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                </div>
+
                             </div>
                             <div class="col-12 tr-box">
                                 <div class="col-1 Title bg-gray">
@@ -846,46 +844,46 @@
                                 <div class="col-11 ContentB BrText">
                                     <div class="col-12 tr-box">
                                         <div class="col-7 Title bg-gray">
-                                            <%=PageLangs.Get("EForm106_caption", "統編統一社會信用代碼/身分證")%>                                           
-                                            </div>
-                                        <div class="col-5 Title bg-gray">                                          
+                                            <%=PageLangs.Get("EForm106_caption", "統編統一社會信用代碼/身分證")%>
+                                        </div>
+                                        <div class="col-5 Title bg-gray">
                                             <%=PageLangs.Get("EForm106_caption", "對方身分")%>
-                                            </div>
+                                        </div>
                                     </div>
 
                                     <div class="col-12 tr-box">
                                         <div class="col-7 Border-bottom">
-                            <div class="DownText">
-                                <table class="table table-bordered" id="tableD1"  runat="server">
-                        <thead class="table-secondary" >
-                            <tr>
-                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_ToName","統編統一社會信用代碼 身分證") %></th>
-                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform194_ToAddress","全名") %></th>                              
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td >
-                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XTextBox ID="txtOtherSideCompilation" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
-                                </td>
-                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XTextBox ID="txtOtherSideFullName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
-                                </td>
-                               
+                                            <div class="DownText">
+                                                <table class="table table-bordered" id="tableD1" runat="server">
+                                                    <thead class="table-secondary">
+                                                        <tr>
+                                                            <th class="tg-0pky table-warning" style="padding: 10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
+                                                            <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_ToName","統編統一社會信用代碼 身分證") %></th>
+                                                            <th class="tg-0pky table-danger"><%= PageLangs.Get("eform194_ToAddress","全名") %></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                                            <td class="tg-0pky table-light" style="background-color: white">
+                                                                <aspxform:XTextBox ID="txtOtherSideCompilation" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                                            </td>
+                                                            <td class="tg-0pky table-light" style="background-color: white">
+                                                                <aspxform:XTextBox ID="txtOtherSideFullName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                                            </td>
 
-                                <td class="text-start" style="background-color:white">
-                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                       
-                            </div>
-                        </div>
-                           
+
+                                                            <td class="text-start" style="background-color: white">
+                                                                <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("Delete", "刪除") %></button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                        </div>
+
 
                                         <div class="col-5 Border-bottom">
                                             <div class="DownText">
@@ -898,17 +896,15 @@
                                                     <asp:ListItem Value="5" id="rblOurSideIdentityId_5" type="radio" name="OurSideIdentityOptions" Text="通路商"></asp:ListItem>
                                                     <asp:ListItem Value="6" id="rblOurSideIdentityId_6" type="radio" name="OurSideIdentityOptions" Text="其他"></asp:ListItem>
                                                 </aspxform:XRadioButtonList>
-                                                
-
                                             </div>
-                                            <aspxform:XTextBox ID="txtOurSideIdentity_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurSideIdentityStyle position-absolute top-0 start-0 " style="display:block"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="txtOurSideIdentity_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurSideIdentityStyle position-absolute top-0 start-0 " Style="display: block"></aspxform:XTextBox>
                                         </div>
 
                                     </div>
 
                                     <div class="col-12 ContentB BrText">
-                                        <%=PageLangs.Get("EForm106_caption", "（對方多人時，自增欄位）")%> 
-                                       <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增") %></button>
+                                        <%=PageLangs.Get("EForm106_caption", "（對方多人時，自增欄位）")%>
+                                        <button class="btn btn-secondary text-start" runat="server" id="btnAdd" type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增") %></button>
                                     </div>
 
 
@@ -917,11 +913,11 @@
 
 
                             </div>
-                            </div>
                         </div>
+                    </div>
 
                     <h2></h2>
-                    <div class="row TBborder" >
+                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm054_CarClass", "文件")%>
                         </div>
@@ -929,23 +925,23 @@
                             <aspxform:XTextBox ID="disContractType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidContractType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XRadioButtonList ID="rblContractTypeId" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="K" id="rblContractTypeId_1" type="radio" name="ContractTypeIdOptions" Text="保密合約" ></asp:ListItem>
+                                <asp:ListItem Value="K" id="rblContractTypeId_1" type="radio" name="ContractTypeIdOptions" Text="保密合約"></asp:ListItem>
                                 <asp:ListItem Value="NOTK" id="rblContractTypeId_2" type="radio" name="ContractTypeIdOptions" Text="非保密合約，請填寫完整正確合約名稱"></asp:ListItem>
-                                </aspxform:XRadioButtonList>
+                            </aspxform:XRadioButtonList>
 
-                            <aspxform:XTextBox ID="txtContractName" runat="server"  BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtContractName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                         </div>
                     </div>
 
                     <h2></h2>
                     <p>（如上一欄位選"保密合約"，以下欄位是不可勾選的型態；如選 "非保密合約"，以下欄位呈現必須勾選的型態） </p>
-                    
+
                     <div class="row TBborder" id="div_ContractTarget">
-                        <div class="col-2 Title bg-gray" >
+                        <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm054_CarClass", "標的")%>
                         </div>
                         <div class="col-10 ContenB">
-                            
+
                             <aspxform:XRadioButtonList ID="rblContractTargetId" runat="server" RepeatDirection="Vertical">
                                 <asp:ListItem Value="A" id="rblContractTargetId_1" type="radio" name="ContractTargetOptions" Text="產品、材料、設備"></asp:ListItem>
                                 <asp:ListItem Value="B" id="rblContractTargetId_2" type="radio" name="ContractTargetOptions" Text="工程（包括拆分的材料包）"></asp:ListItem>
@@ -954,38 +950,38 @@
                                 <asp:ListItem Value="E" id="rblContractTargetId_5" type="radio" name="ContractTargetOptions" Text="銀行、投資相關"></asp:ListItem>
                                 <asp:ListItem Value="F" id="rblContractTargetId_6" type="radio" name="ContractTargetOptions" Text="其他"></asp:ListItem>
                             </aspxform:XRadioButtonList>
-                            <aspxform:XTextBox ID="hidContractTarget" runat="server" HiddenInput="true" style="visibility: hidden;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidContractTarget" runat="server" HiddenInput="true" Style="visibility: hidden;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                             <div class="row">
                                 <div class="col-auto">
-                            <aspxform:XTextBox ID="txtContractTarget_OtherDesc" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="1" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
-                                   
-                                    </div>
+                                    <aspxform:XTextBox ID="txtContractTarget_OtherDesc" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="1" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
+
                                 </div>
+                            </div>
                         </div>
-                        
-                   </div>
-                    
-                     <h2></h2>       
-                    
-                    <h2 class="SubTitle">名細區塊（1 + A）區塊 </h2>
-                    <div class="table-responsive" id="div_1A" style="display:none;">
-                    <!--名細區塊（1 + A）區塊-->
-                    <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm054_CarClass", "交易態樣")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="hidTransPattern1A" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblTransPatternId1A" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblTransPatternId1A_1" type="radio" name="TransPatternId1AOptions" Text="現品銷售" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblTransPatternId1A_2" type="radio" name="TransPatternId1AOptions" Text="寄售"></asp:ListItem>
-                                <asp:ListItem Value="3" id="rblTransPatternId1A_3" type="radio" name="TransPatternId1AOptions" Text="代工"></asp:ListItem>
-                                <asp:ListItem Value="4" id="rblTransPatternId1A_4" type="radio" name="TransPatternId1AOptions" Text="其他"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            <aspxform:XTextBox ID="txtTransPattern1A_OtherDesc" runat="server"  BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
+
                     </div>
+
+                    <h2></h2>
+
+                    <h2 class="SubTitle">名細區塊（1 + A）區塊 </h2>
+                    <div class="table-responsive" id="div_1A" style="display: none;">
+                        <!--名細區塊（1 + A）區塊-->
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm054_CarClass", "交易態樣")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="hidTransPattern1A" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblTransPatternId1A" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" id="rblTransPatternId1A_1" type="radio" name="TransPatternId1AOptions" Text="現品銷售"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblTransPatternId1A_2" type="radio" name="TransPatternId1AOptions" Text="寄售"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblTransPatternId1A_3" type="radio" name="TransPatternId1AOptions" Text="代工"></asp:ListItem>
+                                    <asp:ListItem Value="4" id="rblTransPatternId1A_4" type="radio" name="TransPatternId1AOptions" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="txtTransPattern1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
@@ -1005,34 +1001,34 @@
                                 <aspxform:XTextBox ID="txtSupplier" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
-                        
-                            <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "交期、價格")%>
+
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "交期、價格")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="hidDeliveryDateAndPrice" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblDeliveryDatePriceId" runat="server" RepeatDirection="Vertical">
+                                    <asp:ListItem Value="1" id="rblDeliveryDatePriceId_1" type="radio" name="ContractRequirementIdOptions" Text="長期合約，依各訂單"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblDeliveryDatePriceId_2" type="radio" name="ContractRequirementIdOptions" Text="單次交易合約，交貨日"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblDeliveryDatePriceId_3" type="radio" name="DeliveryDatePriceIdOptions" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+
+                                <aspxform:XDateTimePicker ID="dtpDeliveryDateAndPriceDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 20px; height: 25px" />
+                                <aspxform:XLabel ID="XLabel55" runat="server" Text="，未稅金額"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="txtDeliveryDateAndPriceExtaxPrice" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Style="margin-top: 20px; height: 25px" CssClass="txteliveryDateAndPriceExStyle  bottom-0 start-0 translate-middle-x" />
+                                <aspxform:XTextBox ID="txtDeliveryDateAndPrice_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Height="22px" CssClass="txtDeliveryDateAndPrice_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x" />
+                                <aspxform:XLabel ID="lblUploadQuotation_1A" runat="server" Style="color: #831E16" Text="（上傳報價單和訂單）"></aspxform:XLabel>
+                            </div>
                         </div>
-                         <div class="col-10 ContentB" >
-                             <aspxform:XTextBox ID="hidDeliveryDateAndPrice" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                             <aspxform:XRadioButtonList ID="rblDeliveryDatePriceId" runat="server" RepeatDirection="Vertical">
-                                <asp:ListItem Value="1" id="rblDeliveryDatePriceId_1" type="radio" name="ContractRequirementIdOptions" Text="長期合約，依各訂單" ></asp:ListItem>
-                                 <asp:ListItem Value="2" id="rblDeliveryDatePriceId_2" type="radio" name="ContractRequirementIdOptions" Text="單次交易合約，交貨日"></asp:ListItem>
-                            <asp:ListItem Value="3" id="rblDeliveryDatePriceId_3" type="radio" name="DeliveryDatePriceIdOptions" Text="其他" ></asp:ListItem>
-                            </aspxform:XRadioButtonList>      
-                             
-                             <aspxform:XDateTimePicker ID="dtpDeliveryDateAndPriceDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" style="margin-top: 20px; height:25px"/>
-                             <aspxform:XLabel ID="XLabel55" runat="server" Text="，未稅金額"></aspxform:XLabel>
-                             <aspxform:XTextBox ID="txtDeliveryDateAndPriceExtaxPrice" BorderWidth="1" BorderColor="#DCDCDC" runat="server" style="margin-top: 20px; height:25px" CssClass="txteliveryDateAndPriceExStyle  bottom-0 start-0 translate-middle-x"/>
-                             <aspxform:XTextBox ID="txtDeliveryDateAndPrice_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Height="22px" CssClass="txtDeliveryDateAndPrice_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x"/>
-                         <aspxform:XLabel ID="lblUploadQuotation_1A" runat="server" style="color:#831E16" Text="（上傳報價單和訂單）" ></aspxform:XLabel>
-                         </div>
-                    </div>
-                
+
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "付款條件")%>
                             </div>
-                            <div class="col-10 ContentB"> 
+                            <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtPaymentTerms1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -1043,16 +1039,17 @@
                             </div>
                             <div class="col-10 ContentB BrText AlignL">
                                 <aspxform:XTextBox ID="hidOurResponsibilities1A" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XCheckBoxList ID="chkOurResponsibilitiesId1A" runat="server" RepeatDirection="Horizontal">
-                                        <asp:ListItem Text="交貨" Value="1" />
-                                        <asp:ListItem Text="安裝" Value="2" />
-                                        <asp:ListItem Text="保固期間" Value="3" />
-                                        <asp:ListItem Text="其他" Value="4" />
-                                     </aspxform:XCheckBoxList>
+                                <aspxform:XCheckBoxList ID="chkOurResponsibilitiesId1A" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Text="交貨" Value="1" />
+                                    <asp:ListItem Text="安裝" Value="2" />
+                                    <asp:ListItem Text="保固期間" Value="3" />
+                                    <asp:ListItem Text="其他" Value="4" />
+                                </aspxform:XCheckBoxList>
                                 <aspxform:XTextBox ID="txtOurResponsibilities1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurResponsibilities1A_OtherDescStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />~
+                                <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                ~
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                
+
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -1063,11 +1060,11 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidQualityBasis1A" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XCheckBoxList ID="chkQualityBasisId1A" runat="server" RepeatDirection="Horizontal">
-                                        <asp:ListItem Text="規格書" Value="1" />
-                                        <asp:ListItem Text="訂單" Value="2" />
-                                        <asp:ListItem Text="其他" Value="3" />
-                                     </aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtQualityBasis1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    <asp:ListItem Text="規格書" Value="1" />
+                                    <asp:ListItem Text="訂單" Value="2" />
+                                    <asp:ListItem Text="其他" Value="3" />
+                                </aspxform:XCheckBoxList>
+                                <aspxform:XTextBox ID="txtQualityBasis1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -1076,11 +1073,11 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "如為寄庫交易，客戶領用期限")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XRadioButtonList ID="rblIsHasCustomerUsePeriod" runat="server" RepeatDirection="Horizontal" >
-                                <asp:ListItem Value="Y" id="rblIsHasCustomerUsePeriod_Y" type="radio" name="IsHasCustomerUsePeriodOptions" Text="有，交貨後" ></asp:ListItem>
-                                <asp:ListItem Value="N" id="rblIsHasCustomerUsePeriod_N" type="radio" name="IsHasCustomerUsePeriodOptions" Text="無"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtCustomerUsePeriodAfterDeliveryDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblIsHasCustomerUsePeriod" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsHasCustomerUsePeriod_Y" type="radio" name="IsHasCustomerUsePeriodOptions" Text="有，交貨後"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsHasCustomerUsePeriod_N" type="radio" name="IsHasCustomerUsePeriodOptions" Text="無"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="txtCustomerUsePeriodAfterDeliveryDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -1089,15 +1086,15 @@
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "是否設定我方總賠償責任上限")%>
                             </div>
-                            <div class="col-10 ContentB" >
-                            <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability1A" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability1A_Y" type="radio" name="IsSetLimitofOurTotalLiability1AOptions" Text="是" ></asp:ListItem>
-                                <asp:ListItem Value="N" id="rblIsSetLimitofOurTotalLiability1A_N" type="radio" name="IsSetLimitofOurTotalLiability1AOptions" Text="否"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability1A" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability1A_Y" type="radio" name="IsSetLimitofOurTotalLiability1AOptions" Text="是"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsSetLimitofOurTotalLiability1A_N" type="radio" name="IsSetLimitofOurTotalLiability1AOptions" Text="否"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
                                 <aspxform:XLabel ID="lblTitl6_1A" runat="server"></aspxform:XLabel></br>
                                 <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl7_1A" runat="server"></aspxform:XLabel></br>
-                        </div>
+                            </div>
 
                         </div>
                         <div class="row TBborder">
@@ -1114,31 +1111,31 @@
                     </div>
 
                     <h2 class="SubTitle">名細區塊（1 + B）區塊 </h2>
-                    <div class="table-responsive" id="div_1B" style="display:block;">
-                    <!--名細區塊（1 + B）區塊-->
-                        <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "工程名稱")%>
+                    <div class="table-responsive" id="div_1B" style="display: block;">
+                        <!--名細區塊（1 + B）區塊-->
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "工程名稱")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtProjectName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB" >
-                            <aspxform:XTextBox ID="txtProjectName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        </div>
-                    </div>
 
-                        <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "共同投標、聯合承攬")%>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "共同投標、聯合承攬")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblIsJointBiddingOrContracting" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsJointBiddingOrContracting_Y" type="radio" name="IsJointBiddingOptions" Text="是"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsJointBiddingOrContracting_N" type="radio" name="IsJointBiddingOptions" Text="否"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <span class="font-red">*<%=PageLangs.Get("EForm106_CarClass", "提醒向財務申請背書保證額度")%></span>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XRadioButtonList ID="rblIsJointBiddingOrContracting" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="Y" id="rblIsJointBiddingOrContracting_Y" type="radio" name="IsJointBiddingOptions" Text="是" ></asp:ListItem>
-                                <asp:ListItem Value="N" id="rblIsJointBiddingOrContracting_N" type="radio" name="IsJointBiddingOptions" Text="否"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            <span class="font-red">*<%=PageLangs.Get("EForm106_CarClass", "提醒向財務申請背書保證額度")%></span>
-                        </div>
-                    </div>
                         <%--<div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                             <span class="TableText font-red">*</span>
@@ -1154,23 +1151,24 @@
                             <div class="col-2 Title bg-gray">
                                 <div>
                                     <span class="TableText font-red">*</span>
-                                <%= PageLangs.Get("EForm106_CarClass","我方責任事項") %>
-                                    <p style="color:#831E16"><%= PageLangs.Get("EForm106_CarClass","(上傳報價單)") %></p>
-                                    </div>
-                                
-                                    </div>
+                                    <%= PageLangs.Get("EForm106_CarClass","我方責任事項") %>
+                                    <p style="color: #831E16"><%= PageLangs.Get("EForm106_CarClass","(上傳報價單)") %></p>
+                                </div>
+
+                            </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidOurResponsibilities1B" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XCheckBoxList ID="chkOurResponsibilitiesId1B" runat="server" RepeatDirection="Horizontal" >
-                                        <asp:ListItem Text="設計" Value="1" />
-                                        <asp:ListItem Text="材料採購 " Value="2" />
-                                        <asp:ListItem Text="施工" Value="3" />
-                                        <asp:ListItem Text="太陽能核備作業辦理" Value="4" />
-                                        <asp:ListItem Text="保固（期間" Value="5" />
-                                     </aspxform:XCheckBoxList>
-                                <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" style="margin-top: 10px; height:25px;"/>~
-                            <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" style="margin-top: 10px; height: 25px;"/>
-                                
+                                <aspxform:XCheckBoxList ID="chkOurResponsibilitiesId1B" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Text="設計" Value="1" />
+                                    <asp:ListItem Text="材料採購 " Value="2" />
+                                    <asp:ListItem Text="施工" Value="3" />
+                                    <asp:ListItem Text="太陽能核備作業辦理" Value="4" />
+                                    <asp:ListItem Text="保固（期間" Value="5" />
+                                </aspxform:XCheckBoxList>
+                                <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
+                                ~
+                            <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
+
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -1181,167 +1179,168 @@
                             <div class="col-10 ContentB">
 
                                 <aspxform:XLabel ID="XLabel3" runat="server" Text="開工日"></aspxform:XLabel>
-                
-                                <aspxform:XDateTimePicker ID="dtpStartDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" class="datepicker-toggle-button"/>
-                           
-                                    <aspxform:XLabel ID="XLabel2" runat="server" Text="完工日"></aspxform:XLabel></br>
+
+                                <aspxform:XDateTimePicker ID="dtpStartDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" class="datepicker-toggle-button" />
+
+                                <aspxform:XLabel ID="XLabel2" runat="server" Text="完工日"></aspxform:XLabel></br>
                                 <aspxform:XDateTimePicker ID="dtpEndDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                              
+
                                 <aspxform:XLabel ID="XLabel4" runat="server" Text="試車期"></aspxform:XLabel></br>
-                                <aspxform:XDateTimePicker ID="dtpTrialPeriodStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" /></br>
+                                <aspxform:XDateTimePicker ID="dtpTrialPeriodStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                </br>
                                 <aspxform:XDateTimePicker ID="dtpTrialPeriodEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                             
+
                                 <aspxform:XLabel ID="XLabel5" runat="server" Text="預計驗收通過日"></aspxform:XLabel></br>
                                 <aspxform:XDateTimePicker ID="dtpEstimatedAccDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
 
-                               
+
                             </div>
 
                         </div>
 
 
-                         <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "目前工程進度")%>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "目前工程進度")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtCurrentProjectProgress" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB" >
-                            <aspxform:XTextBox ID="txtCurrentProjectProgress" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "「未稅」總價")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtExtaxTotalPrice1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
                         </div>
-                    </div>
-                        <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "「未稅」總價")%>
-                        </div>
-                        <div class="col-10 ContentB" >
-                            <aspxform:XTextBox ID="txtExtaxTotalPrice1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
 
-                    <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm054_CarClass", "計價模式")%>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm054_CarClass", "計價模式")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="hidPricingModel" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblPricingModelId" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" id="rblPricingModelId_1" type="radio" name="PricingModelIdOptions" Text="固定總價"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblPricingModelId_2" type="radio" name="PricingModelIdOptions" Text="固定單價＋實作實算"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblPricingModelId_3" type="radio" name="PricingModelIdOptions" Text="實際發包成本＋管理利潤"></asp:ListItem>
+                                    <asp:ListItem Value="4" id="rblPricingModelId_4" type="radio" name="PricingModelIdOptions" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="txtPricingModel_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB" >     
-                            <aspxform:XTextBox ID="hidPricingModel" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblPricingModelId" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblPricingModelId_1" type="radio" name="PricingModelIdOptions" Text="固定總價" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblPricingModelId_2" type="radio" name="PricingModelIdOptions" Text="固定單價＋實作實算"></asp:ListItem>
-                                <asp:ListItem Value="3" id="rblPricingModelId_3" type="radio" name="PricingModelIdOptions" Text="實際發包成本＋管理利潤"></asp:ListItem>
-                                <asp:ListItem Value="4" id="rblPricingModelId_4" type="radio" name="PricingModelIdOptions" Text="其他"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            <aspxform:XTextBox ID="txtPricingModel_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
 
-                        <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm054_CarClass", "付款條件 ")%>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm054_CarClass", "付款條件 ")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtPaymentTerms1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB" >  
-                            <aspxform:XTextBox ID="txtPaymentTerms1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
 
-                        <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm054_CarClass", "業主付款項目")%>
-                        </div>
-                        <div class="col-10 ContentB" >
-                           
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm054_CarClass", "業主付款項目")%>
+                            </div>
+                            <div class="col-10 ContentB">
+
                                 <aspxform:XRadioButtonList ID="rblIsHasOwnerPaymentItem" runat="server" RepeatDirection="Vertical">
-                                <asp:ListItem Value="NO" id="rblIsHasOwnerPaymentItem_N" type="radio" name="IsHasOwnerPaymentItemOptions" Text="無" ></asp:ListItem>
-                                <asp:ListItem Value="YES" id="rblIsHasOwnerPaymentItem_Y" type="radio" name="IsHasOwnerPaymentItemOptions" Text="有=>是否已註記在報價單中"></asp:ListItem>   
-                            </aspxform:XRadioButtonList>
-                            
-                                    <aspxform:XRadioButtonList ID="rblIsOwnerPaymentItemNotedInTheQuotation" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="Y" id="rblIsOwnerPaymentItemNotedInTheQuotation_Y" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="是" ></asp:ListItem>
-                                <asp:ListItem Value="N" id="rblIsOwnerPaymentItemNotedInTheQuotation_N" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="否，請說明業主付款項目"></asp:ListItem>   
-                            </aspxform:XRadioButtonList>
-                            <aspxform:XTextBox ID="txtOwnerPaymentItemDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                 
-                      
+                                    <asp:ListItem Value="NO" id="rblIsHasOwnerPaymentItem_N" type="radio" name="IsHasOwnerPaymentItemOptions" Text="無"></asp:ListItem>
+                                    <asp:ListItem Value="YES" id="rblIsHasOwnerPaymentItem_Y" type="radio" name="IsHasOwnerPaymentItemOptions" Text="有=>是否已註記在報價單中"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
 
+                                <aspxform:XRadioButtonList ID="rblIsOwnerPaymentItemNotedInTheQuotation" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsOwnerPaymentItemNotedInTheQuotation_Y" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="是"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsOwnerPaymentItemNotedInTheQuotation_N" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="否，請說明業主付款項目"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="txtOwnerPaymentItemDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+
+
+
+                            </div>
                         </div>
-                    </div>
-                      <div class="row TBborder">
+                        <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "履約擔保")%>
                             </div>
                             <div class="col-10 ContentB">
-                                    <aspxform:XTextBox ID="hidPerfBond" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidPerfBond" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XCheckBoxList ID="chkPerfBondId" runat="server" RepeatDirection="Vertical">
-                                        <asp:ListItem Text="工程期間，額度" Value="1" />
-                                        <asp:ListItem Text="保固，額度" Value="2" />
-                                        <asp:ListItem Text="其他" Value="3" />
-                                     </aspxform:XCheckBoxList>
-                                            <aspxform:XLabel ID="XLabel56" runat="server" text="，方式" CssClass="lblPerfBondProjectPeriodQuotaStyle position-absolute top-0 start-0"></aspxform:XLabel>
-                                            <aspxform:XLabel ID="XLabel57" runat=server text="，方式" CssClass="lblPerfBondWarrantyQuotaStyle position-absolute top-0 start-0"></aspxform:XLabel>
-                                    <aspxform:XTextBox ID="txtPerfBondProjectPeriodQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondProjectPeriodQuotaStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                    <aspxform:XTextBox ID="txtPerfBondWarrantyQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondWarrantyQuotaStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                    <aspxform:XTextBox ID="txtPerfBond_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px"  CssClass="txtPerfBond_OtherDescStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                            
-                                    <aspxform:XTextBox ID="hidPerfBondProjectPeriod" runat="server" HiddenInput="true"></aspxform:XTextBox>               
-                                        <aspxform:XCheckBoxList ID="chkPerfBondProjectPeriodId" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondProjectPeriodIdStyle position-absolute top-0 start-0 ">
-                                        <asp:ListItem Text="銀行保函" Value="1" />
-                                        <asp:ListItem Text="票據" Value="2" />
-                                        <asp:ListItem Text="其他" Value="3" />
-                                     </aspxform:XCheckBoxList>
-                                            <aspxform:XTextBox ID="txtPerfBondProjectPeriod_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="lblPerfBondProjectPeriod_OtherDescStyle position-absolute top-0 start-0 "></aspxform:XTextBox>
+                                    <asp:ListItem Text="工程期間，額度" Value="1" />
+                                    <asp:ListItem Text="保固，額度" Value="2" />
+                                    <asp:ListItem Text="其他" Value="3" />
+                                </aspxform:XCheckBoxList>
+                                <aspxform:XLabel ID="XLabel56" runat="server" Text="，方式" CssClass="lblPerfBondProjectPeriodQuotaStyle position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel57" runat="server" Text="，方式" CssClass="lblPerfBondWarrantyQuotaStyle position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="txtPerfBondProjectPeriodQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondProjectPeriodQuotaStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPerfBondWarrantyQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondWarrantyQuotaStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPerfBond_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBond_OtherDescStyle position-absolute top-0 start-0"></aspxform:XTextBox>
 
-                                <aspxform:XTextBox ID="hidPerfBondWarrantyId" runat="server" HiddenInput="true"></aspxform:XTextBox>               
-                                        <aspxform:XCheckBoxList ID="chkPerfBondWarrantyId" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondWarrantyIdStyle position-absolute top-0 start-0 ">
-                                        <asp:ListItem Text="銀行保函" Value="1" />
-                                        <asp:ListItem Text="票據" Value="2" />
-                                        <asp:ListItem Text="其他" Value="3" />
-                                     </aspxform:XCheckBoxList>
-                                            <aspxform:XTextBox ID="txtPerfBondWarranty_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondWarranty_OtherDescStyle position-absolute top-0 start-0 "></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidPerfBondProjectPeriod" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XCheckBoxList ID="chkPerfBondProjectPeriodId" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondProjectPeriodIdStyle position-absolute top-0 start-0 ">
+                                    <asp:ListItem Text="銀行保函" Value="1" />
+                                    <asp:ListItem Text="票據" Value="2" />
+                                    <asp:ListItem Text="其他" Value="3" />
+                                </aspxform:XCheckBoxList>
+                                <aspxform:XTextBox ID="txtPerfBondProjectPeriod_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="lblPerfBondProjectPeriod_OtherDescStyle position-absolute top-0 start-0 "></aspxform:XTextBox>
+
+                                <aspxform:XTextBox ID="hidPerfBondWarrantyId" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XCheckBoxList ID="chkPerfBondWarrantyId" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondWarrantyIdStyle position-absolute top-0 start-0 ">
+                                    <asp:ListItem Text="銀行保函" Value="1" />
+                                    <asp:ListItem Text="票據" Value="2" />
+                                    <asp:ListItem Text="其他" Value="3" />
+                                </aspxform:XCheckBoxList>
+                                <aspxform:XTextBox ID="txtPerfBondWarranty_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondWarranty_OtherDescStyle position-absolute top-0 start-0 "></aspxform:XTextBox>
                             </div>
 
-                     </div>
+                        </div>
 
-                        <div class="row TBborder" >
+                        <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm054_CarClass", "是否同意逾期違約金")%>
                             </div>
-                        <div class="col-10 ContentB" >
-                            <aspxform:XRadioButtonList ID="rblIsAgreeLiquidatedDamages" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="Y" id="rblIsAgreeLiquidatedDamages_Y" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="是" Selected="True"></asp:ListItem>
-                                <asp:ListItem Value="N" id="IsAgreeLiquidatedDamages_N" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="否"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            
-                            <aspxform:XLabel ID="lblTitl1_1B" runat="server" ></aspxform:XLabel></br>
-                            <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDays" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
-                            <aspxform:XLabel ID="lblTitl2_1B" runat="server"></aspxform:XLabel></br>
-                            <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDaysPerth" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
-                            <aspxform:XLabel ID="XLabel9" runat=server text="‰ ,"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblTitl3_1B" runat="server"></aspxform:XLabel></br>
-                            <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesCumUpperLimitPerth" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
-                            <aspxform:XLabel ID="XLabel7" runat=server text="‰"></aspxform:XLabel>
-                        </div>
-                    </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblIsAgreeLiquidatedDamages" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsAgreeLiquidatedDamages_Y" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="是" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="IsAgreeLiquidatedDamages_N" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="否"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
 
-                    <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "設定我方總賠償責任上限")%>
+                                <aspxform:XLabel ID="lblTitl1_1B" runat="server"></aspxform:XLabel></br>
+                            <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDays" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblTitl2_1B" runat="server"></aspxform:XLabel></br>
+                            <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDaysPerth" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="XLabel9" runat="server" Text="‰ ,"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblTitl3_1B" runat="server"></aspxform:XLabel></br>
+                            <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesCumUpperLimitPerth" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="XLabel7" runat="server" Text="‰"></aspxform:XLabel>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB" >
-                            <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability1B" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability1B_Y" type="radio" name="IsSetLimitofOurTotalLiability1BOptions" Text="是" ></asp:ListItem>
-                                <asp:ListItem Value="N" id="rblIsSetLimitofOurTotalLiability1B_N" type="radio" name="IsSetLimitofOurTotalLiability1BOptions" Text="否"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            <aspxform:XLabel ID="lblTitl4_1B" runat="server"></aspxform:XLabel></br>
-                            <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
-                            <aspxform:XLabel ID="lblTitl5_1B" runat="server"></aspxform:XLabel></br>
+
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "設定我方總賠償責任上限")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability1B" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability1B_Y" type="radio" name="IsSetLimitofOurTotalLiability1BOptions" Text="是"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsSetLimitofOurTotalLiability1B_N" type="radio" name="IsSetLimitofOurTotalLiability1BOptions" Text="否"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XLabel ID="lblTitl4_1B" runat="server"></aspxform:XLabel></br>
+                            <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblTitl5_1B" runat="server"></aspxform:XLabel></br>
+                            </div>
                         </div>
-                    </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有)")%>
@@ -1353,34 +1352,34 @@
 
 
 
-                        </div>
+                    </div>
 
                     <h2 class="SubTitle">名細區塊（1 + C）區塊 </h2>
-                    <div class="table-responsive" id="div_1C" style="display:block;">
-                    <!--名細區塊（1 + C）區塊-->
+                    <div class="table-responsive" id="div_1C" style="display: block;">
+                        <!--名細區塊（1 + C）區塊-->
                         <div class="row TBborder">
-                        <div class="col-2 Title bg-gray" >
-                            <div>
-                                <span class="TableText font-red">*</span>
-                        <%=PageLangs.Get("EForm106_CarClass", "我方工作內容")%>
-                            <p style="color:#831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳報價單和訂單）")%></p>
+                            <div class="col-2 Title bg-gray">
+                                <div>
+                                    <span class="TableText font-red">*</span>
+                                    <%=PageLangs.Get("EForm106_CarClass", "我方工作內容")%>
+                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳報價單和訂單）")%></p>
                                 </div>
 
-                        </div>
-                        <div class="col-10 ContenC" >
-                            <aspxform:XTextBox ID="hidOurWorkContent" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblOurWorkContentId" runat="server" RepeatDirection="Vertical" >                              
-                                <asp:ListItem Value="1" id="rblOurWorkContentId_1" type="radio" name="OurWorkContentIdOptions" Text="設備相關服務（設備名稱" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblOurWorkContentId_2" type="radio" name="OurWorkContentIdOptions" Text="環境評估、監測"></asp:ListItem>
-                                <asp:ListItem Value="3" id="rblOurWorkContentId_3" type="radio" name="OurWorkContentIdOptions" Text="太陽能維運" ></asp:ListItem>
-                                <asp:ListItem Value="4" id="rblOurWorkContentId_4" type="radio" name="OurWorkContentIdOptions" Text="廢棄物清除"></asp:ListItem>
-                                <asp:ListItem Value="5" id="rblOurWorkContentId_5" type="radio" name="OurWorkContentIdOptions" Text="運動服務" ></asp:ListItem>
-                                <asp:ListItem Value="6" id="rblOurWorkContentId_6" type="radio" name="OurWorkContentIdOptions" Text="其他" ></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            <aspxform:XTextBox ID="txtOurWorkContent_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentStyle position-absolute top-0 start-0" ></aspxform:XTextBox>
-                        </div>
                             </div>
-                        
+                            <div class="col-10 ContenC">
+                                <aspxform:XTextBox ID="hidOurWorkContent" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblOurWorkContentId" runat="server" RepeatDirection="Vertical">
+                                    <asp:ListItem Value="1" id="rblOurWorkContentId_1" type="radio" name="OurWorkContentIdOptions" Text="設備相關服務（設備名稱"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblOurWorkContentId_2" type="radio" name="OurWorkContentIdOptions" Text="環境評估、監測"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblOurWorkContentId_3" type="radio" name="OurWorkContentIdOptions" Text="太陽能維運"></asp:ListItem>
+                                    <asp:ListItem Value="4" id="rblOurWorkContentId_4" type="radio" name="OurWorkContentIdOptions" Text="廢棄物清除"></asp:ListItem>
+                                    <asp:ListItem Value="5" id="rblOurWorkContentId_5" type="radio" name="OurWorkContentIdOptions" Text="運動服務"></asp:ListItem>
+                                    <asp:ListItem Value="6" id="rblOurWorkContentId_6" type="radio" name="OurWorkContentIdOptions" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="txtOurWorkContent_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                            </div>
+                        </div>
+
                         <%--<div class="row TBborder" >
                         <div class="col-2 Title bg-gray" >
                             <%=PageLangs.Get("EForm106_CarClass", "期間")%>
@@ -1391,36 +1390,36 @@
                         </div>
                             </div>--%>
                         <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "期間")%>
-                        </div>
-                        <div class="col-10 ContentA AlignL">                          
-                            <aspxform:XDateTimePicker ID="dtpStartDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <aspxform:XDateTimePicker ID="dtpEndDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            
-                            <!--控件對應
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "期間")%>
+                            </div>
+                            <div class="col-10 ContentA AlignL">
+                                <aspxform:XDateTimePicker ID="dtpStartDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XDateTimePicker ID="dtpEndDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+
+                                <!--控件對應
                             <aspxform:XDateTimePicker id="dtpValidityDateS" runat="server" Width="200px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XDateTimePicker>
                             <div class="symbol">&nbsp;~&nbsp; 
                             </div>
                             <aspxform:XDateTimePicker id="dtpValidityDateE" runat="server" Width="200px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XDateTimePicker>-->
+                            </div>
                         </div>
-                    </div>
-                        <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "總價（未稅）")%>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "總價（未稅）")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtExtaxTotalPrice1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB" >
-                            <aspxform:XTextBox ID="txtExtaxTotalPrice1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        </div>
-                    </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "付款條件")%>
                             </div>
-                            <div class="col-10 ContentB"> 
+                            <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtPaymentTerms1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -1430,23 +1429,23 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "設定我方總賠償責任上限")%>
                             </div>
                             <div class="col-10 ContentB">
-                            <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability1C" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability1C_Y" type="radio" name="IsSetLimitofOurTotalLiability1COptions" Text="是" ></asp:ListItem>
-                                <asp:ListItem Value="N" id="rblIsSetLimitofOurTotalLiability1C_N" type="radio" name="IsSetLimitofOurTotalLiability1COptions" Text="否"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
+                                <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability1C" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability1C_Y" type="radio" name="IsSetLimitofOurTotalLiability1COptions" Text="是"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsSetLimitofOurTotalLiability1C_N" type="radio" name="IsSetLimitofOurTotalLiability1COptions" Text="否"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
                                 <aspxform:XLabel ID="lblTitl8_1C" runat="server"></aspxform:XLabel></br>
                                 <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl9_1C" runat="server"></aspxform:XLabel></br>
                             </div>
                         </div>
-                        <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有)")%>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有)")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtOtherDesc1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB" >
-                            <aspxform:XTextBox ID="txtOtherDesc1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        </div>
-                    </div>
                     </div>
 
                     <h2 class="SubTitle">名細區塊（2 + A）區塊  </h2>
@@ -1460,13 +1459,13 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidTransPattern2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblTransPatternId2A" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="1" id="rblTransPatternId2A_1" type="radio" name="TransPatternId2AOptions" Text="現品經銷" ></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblTransPatternId2A_1" type="radio" name="TransPatternId2AOptions" Text="現品經銷"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblTransPatternId2A_2" type="radio" name="TransPatternId2AOptions" Text="佣金代理"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblTransPatternId2A_3" type="radio" name="TransPatternId2AOptions" Text="代工"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblTransPatternId2A_4" type="radio" name="TransPatternId2AOptions" Text="代工"></asp:ListItem>
                                     <asp:ListItem Value="4" id="rblTransPatternId2A_5" type="radio" name="TransPatternId2AOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                
+
                                 <aspxform:XTextBox ID="txtTransPattern2A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -1508,253 +1507,253 @@
                                     <asp:ListItem Text="規格書" Value="1" />
                                     <asp:ListItem Text="訂單" Value="2" />
                                     <asp:ListItem Text="其他" Value="3" />
-                                </aspxform:XCheckBoxList>                                                                
+                                </aspxform:XCheckBoxList>
                                 <aspxform:XTextBox ID="txtQualityBasis2A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
 
                         <div class="row TBborder">
-                        <div class="col-2 Title bg-gray Border-right">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "如選 現品經銷")%>                          
-                        </div>
-                        <div class="col-10">
-                        <div class="row TBNOborder">
-                            <div class="col-12 Border-right">
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title">
-                                        <aspxform:XLabel ID="XLabel11" runat="server" Text="授權區域"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-9">
-                                        <div class="DownText">  
-                                     <aspxform:XTextBox ID="hidSpotDistributionAuthArea" runat="server" HiddenInput="true"></aspxform:XTextBox>   
-                                    <aspxform:XCheckBoxList ID="chkSpotDistributionAuthAreaId" runat="server" RepeatDirection="Horizontal">
-                                        <asp:ListItem Text="台灣" Value="1" />
-                                        <asp:ListItem Text="中國" Value="2" />
-                                        <asp:ListItem Text="新加坡" Value="3" />
-                                        <asp:ListItem Text="馬來西亞" Value="4" />
-                                        <asp:ListItem Text="美國" Value="5" />
-                                        <asp:ListItem Text="日本" Value="6" />
-                                        <asp:ListItem Text="其他" Value="7" />
-                                    </aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtSpotDistributionAuthArea_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title">
-                                        <aspxform:XLabel ID="XLabel12" runat=server text="獨家"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-9">
-                                        <div class="DownText">
-                                        <aspxform:XRadioButtonList ID="rblIsSpotDistributionExclusive" runat="server" RepeatDirection="Vertical">
-                                            <asp:ListItem Value="N" id="rblIsSpotDistributionExclusive_N" type="radio" name="IsSpotDistributionExclusiveOptions" Text="否" ></asp:ListItem>
-                                            <asp:ListItem Value="Y" id="rblIsSpotDistributionExclusive_Y" type="radio" name="IsSpotDistributionExclusiveOptions" Text="是" ></asp:ListItem>
-                                        </aspxform:XRadioButtonList>
-                                   
-                                            <div class="DownText">
-                                            <aspxform:XTextBox ID="hidSpotDistributionExclusiveItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                    <aspxform:XRadioButtonList ID="rblSpotDistributionExclusiveItemId" runat="server" RepeatDirection="Horizontal">
-                                            <asp:ListItem Value="1" id="rblSpotDistributionExclusiveItemId_1" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="獨家範圍" ></asp:ListItem>
-                                            <asp:ListItem Value="2" id="rblSpotDistributionExclusiveItemId_2" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
-                                            <asp:ListItem Value="3" id="rblSpotDistributionExclusiveItemId_3" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="約定客戶"></asp:ListItem>
-                                    </aspxform:XRadioButtonList>
-                                                <aspxform:XLabel ID="lblUpload1_2A" style="color:#831E16" runat="server" Text="(上傳客戶名單)"></aspxform:XLabel>
-                                            </div>       
-                                      
-                                        </div>
-                                        
-                                </div>
-                                    </div>
-
-                                <div class="row">
-                                    <div class="col-3 Title">
-                                       <aspxform:XLabel ID="XLabel13" runat=server text="我方可否經營競爭性商品"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-9">
-                                        <div class="DownText">
-                                            <aspxform:XRadioButtonList ID="rblIsSpotDistributionOperateCompetProd" runat="server" RepeatDirection="Horizontal">
-                                            <asp:ListItem Value="Y" id="rblIsSpotDistributionOperateCompetProd_Y" type="radio" name="IsSpotDistributionOperateCompetProdOptions" Text="可" ></asp:ListItem>
-                                            <asp:ListItem Value="N" id="rblIsSpotDistributionOperateCompetProd_N" type="radio" name="IsSpotDistributionOperateCompetProdOptions" Text="不可"></asp:ListItem>
-                                        </aspxform:XRadioButtonList>
-                                        <aspxform:XLabel ID="XLabel14" runat=server text="，請說明同意受限 原因"></aspxform:XLabel>
-                                        <aspxform:XTextBox ID="txtSpotDistributionOperateCompetProdDesc" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
-                                       <aspxform:XTextBox ID="hidIsSpotDistributionOperateCompetProd" runat="server" HiddenInput="true" style="visibility: hidden; "></aspxform:XTextBox>
+                            <div class="col-2 Title bg-gray Border-right">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "如選 現品經銷")%>
+                            </div>
+                            <div class="col-10">
+                                <div class="row TBNOborder">
+                                    <div class="col-12 Border-right">
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel11" runat="server" Text="授權區域"></aspxform:XLabel>
                                             </div>
+                                            <div class="col-9">
+                                                <div class="DownText">
+                                                    <aspxform:XTextBox ID="hidSpotDistributionAuthArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XCheckBoxList ID="chkSpotDistributionAuthAreaId" runat="server" RepeatDirection="Horizontal">
+                                                        <asp:ListItem Text="台灣" Value="1" />
+                                                        <asp:ListItem Text="中國" Value="2" />
+                                                        <asp:ListItem Text="新加坡" Value="3" />
+                                                        <asp:ListItem Text="馬來西亞" Value="4" />
+                                                        <asp:ListItem Text="美國" Value="5" />
+                                                        <asp:ListItem Text="日本" Value="6" />
+                                                        <asp:ListItem Text="其他" Value="7" />
+                                                    </aspxform:XCheckBoxList>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionAuthArea_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel12" runat="server" Text="獨家"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText">
+                                                    <aspxform:XRadioButtonList ID="rblIsSpotDistributionExclusive" runat="server" RepeatDirection="Vertical">
+                                                        <asp:ListItem Value="N" id="rblIsSpotDistributionExclusive_N" type="radio" name="IsSpotDistributionExclusiveOptions" Text="否"></asp:ListItem>
+                                                        <asp:ListItem Value="Y" id="rblIsSpotDistributionExclusive_Y" type="radio" name="IsSpotDistributionExclusiveOptions" Text="是"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+
+                                                    <div class="DownText">
+                                                        <aspxform:XTextBox ID="hidSpotDistributionExclusiveItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XRadioButtonList ID="rblSpotDistributionExclusiveItemId" runat="server" RepeatDirection="Horizontal">
+                                                            <asp:ListItem Value="1" id="rblSpotDistributionExclusiveItemId_1" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="獨家範圍"></asp:ListItem>
+                                                            <asp:ListItem Value="2" id="rblSpotDistributionExclusiveItemId_2" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
+                                                            <asp:ListItem Value="3" id="rblSpotDistributionExclusiveItemId_3" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="約定客戶"></asp:ListItem>
+                                                        </aspxform:XRadioButtonList>
+                                                        <aspxform:XLabel ID="lblUpload1_2A" Style="color: #831E16" runat="server" Text="(上傳客戶名單)"></aspxform:XLabel>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel13" runat="server" Text="我方可否經營競爭性商品"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText">
+                                                    <aspxform:XRadioButtonList ID="rblIsSpotDistributionOperateCompetProd" runat="server" RepeatDirection="Horizontal">
+                                                        <asp:ListItem Value="Y" id="rblIsSpotDistributionOperateCompetProd_Y" type="radio" name="IsSpotDistributionOperateCompetProdOptions" Text="可"></asp:ListItem>
+                                                        <asp:ListItem Value="N" id="rblIsSpotDistributionOperateCompetProd_N" type="radio" name="IsSpotDistributionOperateCompetProdOptions" Text="不可"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <aspxform:XLabel ID="XLabel14" runat="server" Text="，請說明同意受限 原因"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionOperateCompetProdDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="hidIsSpotDistributionOperateCompetProd" runat="server" HiddenInput="true" Style="visibility: hidden;"></aspxform:XTextBox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray Border-right">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_CarClass", "如選 佣金代理")%>
+                            </div>
+                            <div class="col-10">
+                                <div class="row TBNOborder">
+                                    <div class="col-12 Border-right">
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel15" runat="server" Text="授權區域"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText">
+                                                    <aspxform:XCheckBoxList ID="chkCommAgencyAuthorizedAreaId" runat="server" RepeatDirection="Horizontal">
+                                                        <asp:ListItem Text="台灣" Value="1" />
+                                                        <asp:ListItem Text="中國" Value="2" />
+                                                        <asp:ListItem Text="新加坡" Value="3" />
+                                                        <asp:ListItem Text="馬來西亞" Value="4" />
+                                                        <asp:ListItem Text="美國" Value="5" />
+                                                        <asp:ListItem Text="日本" Value="6" />
+                                                        <asp:ListItem Text="其他" Value="7" />
+                                                    </aspxform:XCheckBoxList>
+                                                    <aspxform:XTextBox ID="hidCommAgencyAuthorizedArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCommAgencyAuthorizedArea_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel16" runat="server" Text="獨家"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText">
+                                                    <aspxform:XRadioButtonList ID="rblIsCommAgencyExclusive" runat="server" RepeatDirection="Vertical">
+                                                        <asp:ListItem Value="N" id="rblIsCommAgencyExclusive_N" type="radio" name="IsCommAgencyExclusiveOptions" Text="否"></asp:ListItem>
+                                                        <asp:ListItem Value="Y" id="rblIsCommAgencyExclusive_Y" type="radio" name="IsCommAgencyExclusiveOptions" Text="是"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <div class="DownText">
+                                                        <aspxform:XTextBox ID="hidCommAgencyExclusiveItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XRadioButtonList ID="rblCommAgencyExclusiveItemId" runat="server" RepeatDirection="Horizontal">
+                                                            <asp:ListItem Value="1" id="rblCommAgencyExclusiveItemId_1" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="獨家範圍"></asp:ListItem>
+                                                            <asp:ListItem Value="2" id="rblCommAgencyExclusiveItemId_2" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
+                                                            <asp:ListItem Value="3" id="rblCommAgencyExclusiveItemId_3" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="約定客戶 "></asp:ListItem>
+                                                        </aspxform:XRadioButtonList>
+                                                        <aspxform:XLabel ID="lblUpload2_2A" runat="server" Text="[上傳客戶名單]"></aspxform:XLabel>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel17" runat="server" Text="我方可否經營競爭性商品"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText">
+                                                    <aspxform:XRadioButtonList ID="rblIsCommAgencyOperateCompetitiveProd" runat="server" RepeatDirection="Horizontal">
+                                                        <asp:ListItem Value="Y" id="rblIsCommAgencyOperateCompetitiveProd_Y" type="radio" name="IsCommAgencyOperateCompetitiveProdOptions" Text="可"></asp:ListItem>
+                                                        <asp:ListItem Value="N" id="rblIsCommAgencyOperateCompetitiveProd_N" type="radio" name="IsCommAgencyOperateCompetitiveProdOptions" Text="不可"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <aspxform:XLabel ID="XLabel18" runat="server" Text="，請說明同意受限 原因"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtCommAgencyOperateCompetitiveProdDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="hidIsCommAgencyOperateCompetitiveProd" runat="server" HiddenInput="true" Style="visibility: hidden;"></aspxform:XTextBox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel19" runat="server" Text="「未稅」佣金=客戶"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText">
+                                                    <aspxform:XTextBox ID="hidCommAgencyTaxComm" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XRadioButtonList ID="rblCommAgencyTaxCommId" runat="server" RepeatDirection="Horizontal">
+                                                        <asp:ListItem Value="1" id="rblCommAgencyTaxCommId_1" type="radio" name="CommAgencyTaxCommIdOptions" Text="含稅"></asp:ListItem>
+                                                        <asp:ListItem Value="2" id="rblCommAgencyTaxCommId_2" type="radio" name="CommAgencyTaxCommIdOptions" Text="未稅"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <aspxform:XLabel ID="XLabel23" runat="server" Text="訂單金額 X"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtCommAgencyTaxOrderAmount" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCommAgencyExtaxOrderAmount" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel20" runat="server" Text="%"></aspxform:XLabel>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel22" runat="server" Text="付款條件"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText">
+                                                    <aspxform:XTextBox ID="hidCommAgencyPaymentTerm2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XRadioButtonList ID="rblCommAgencyPaymentTermId2A" runat="server" RepeatDirection="Horizontal">
+                                                        <asp:ListItem Value="1" id="rblCommAgencyPaymentTermId2A_1" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶下單"></asp:ListItem>
+                                                        <asp:ListItem Value="2" id="rblCommAgencyPaymentTermId2A_2" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="交貨"></asp:ListItem>
+                                                        <asp:ListItem Value="3" id="rblCommAgencyPaymentTermId2A_3" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶付款"></asp:ListItem>
+                                                        <asp:ListItem Value="4" id="rblCommAgencyPaymentTermId2A_4" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="其他"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTerm2A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel24" runat="server" Text="後，"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTermDays2A" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel25" runat="server" Text="天"></aspxform:XLabel>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel21" runat="server" Text="如對方隱匿客戶訂單，效果"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText">
+                                                    <aspxform:XTextBox ID="txtCommAgencyEffect" CssClass="w-100" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            
                         </div>
-                       </div>
-                    </div>
 
                         <div class="row TBborder">
-                        <div class="col-2 Title bg-gray Border-right">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "如選 佣金代理")%>                          
-                        </div>
-                        <div class="col-10">
-                        <div class="row TBNOborder">
-                            <div class="col-12 Border-right">
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title">
-                                        <aspxform:XLabel ID="XLabel15" runat="server" Text="授權區域"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-9">
-                                        <div class="DownText">                                     
-                                    <aspxform:XCheckBoxList ID="chkCommAgencyAuthorizedAreaId" runat="server" RepeatDirection="Horizontal">
-                                        <asp:ListItem Text="台灣" Value="1" />
-                                        <asp:ListItem Text="中國" Value="2" />
-                                        <asp:ListItem Text="新加坡" Value="3" />
-                                        <asp:ListItem Text="馬來西亞" Value="4" />
-                                        <asp:ListItem Text="美國" Value="5" />
-                                        <asp:ListItem Text="日本" Value="6" />
-                                        <asp:ListItem Text="其他" Value="7" />
-                                    </aspxform:XCheckBoxList>
-                                      <aspxform:XTextBox ID="hidCommAgencyAuthorizedArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                    <aspxform:XTextBox ID="txtCommAgencyAuthorizedArea_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title">
-                                        <aspxform:XLabel ID="XLabel16" runat=server text="獨家"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-9">
-                                        <div class="DownText">
-                                            <aspxform:XRadioButtonList ID="rblIsCommAgencyExclusive" runat="server" RepeatDirection="Vertical">
-                                                <asp:ListItem Value="N" id="rblIsCommAgencyExclusive_N" type="radio" name="IsCommAgencyExclusiveOptions" Text="否" ></asp:ListItem>
-                                                <asp:ListItem Value="Y" id="rblIsCommAgencyExclusive_Y" type="radio" name="IsCommAgencyExclusiveOptions" Text="是"></asp:ListItem>
-                                            </aspxform:XRadioButtonList>
-                                            <div class="DownText">
-                                            <aspxform:XTextBox ID="hidCommAgencyExclusiveItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            <aspxform:XRadioButtonList ID="rblCommAgencyExclusiveItemId" runat="server" RepeatDirection="Horizontal">
-                                                <asp:ListItem Value="1" id="rblCommAgencyExclusiveItemId_1" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="獨家範圍" ></asp:ListItem>
-                                                <asp:ListItem Value="2" id="rblCommAgencyExclusiveItemId_2" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
-                                                <asp:ListItem Value="3" id="rblCommAgencyExclusiveItemId_3" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="約定客戶 "></asp:ListItem>
-                                            </aspxform:XRadioButtonList>
-                                                <aspxform:XLabel ID="lblUpload2_2A" runat="server" Text="[上傳客戶名單]"></aspxform:XLabel>
-                                        </div>
-                                        </div>
- 
-                                    </div>
-                                </div>
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title">
-                                       <aspxform:XLabel ID="XLabel17" runat=server text="我方可否經營競爭性商品"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-9">
-                                        <div class="DownText">
-                                            <aspxform:XRadioButtonList ID="rblIsCommAgencyOperateCompetitiveProd" runat="server" RepeatDirection="Horizontal">
-                                            <asp:ListItem Value="Y" id="rblIsCommAgencyOperateCompetitiveProd_Y" type="radio" name="IsCommAgencyOperateCompetitiveProdOptions" Text="可" ></asp:ListItem>
-                                            <asp:ListItem Value="N" id="rblIsCommAgencyOperateCompetitiveProd_N" type="radio" name="IsCommAgencyOperateCompetitiveProdOptions" Text="不可"></asp:ListItem>
-                                        </aspxform:XRadioButtonList>
-                                        <aspxform:XLabel ID="XLabel18" runat=server text="，請說明同意受限 原因"></aspxform:XLabel>
-                                        <aspxform:XTextBox ID="txtCommAgencyOperateCompetitiveProdDesc" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
-                                        <aspxform:XTextBox ID="hidIsCommAgencyOperateCompetitiveProd" runat="server" HiddenInput="true" style="visibility: hidden; "></aspxform:XTextBox>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title">
-                                       <aspxform:XLabel ID="XLabel19" runat=server text="「未稅」佣金=客戶"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-9">
-                                    <div class="DownText">
-                                        <aspxform:XTextBox ID="hidCommAgencyTaxComm" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                        <aspxform:XRadioButtonList ID="rblCommAgencyTaxCommId" runat="server" RepeatDirection="Horizontal">
-                                            <asp:ListItem Value="1" id="rblCommAgencyTaxCommId_1" type="radio" name="CommAgencyTaxCommIdOptions" Text="含稅" ></asp:ListItem>
-                                            <asp:ListItem Value="2" id="rblCommAgencyTaxCommId_2" type="radio" name="CommAgencyTaxCommIdOptions" Text="未稅"></asp:ListItem>
-                                        </aspxform:XRadioButtonList>
-                                        <aspxform:XLabel ID="XLabel23" runat=server text="訂單金額 X"></aspxform:XLabel>
-                                        <aspxform:XTextBox ID="txtCommAgencyTaxOrderAmount" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
-                                        <aspxform:XTextBox ID="txtCommAgencyExtaxOrderAmount" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XTextBox>
-                              <aspxform:XLabel ID="XLabel20" runat=server text="%"></aspxform:XLabel>
-                                        </div>
-                                        </div>
-                                        </div>
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title">
-                                        <aspxform:XLabel ID="XLabel22" runat="server" Text="付款條件"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-9">
-                                        <div class="DownText">  
-                                            <aspxform:XTextBox ID="hidCommAgencyPaymentTerm2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                    <aspxform:XRadioButtonList ID="rblCommAgencyPaymentTermId2A" runat="server" RepeatDirection="Horizontal">
-                                            <asp:ListItem Value="1" id="rblCommAgencyPaymentTermId2A_1" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶下單" ></asp:ListItem>
-                                            <asp:ListItem Value="2" id="rblCommAgencyPaymentTermId2A_2" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="交貨"></asp:ListItem>
-                                       <asp:ListItem Value="3" id="rblCommAgencyPaymentTermId2A_3" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶付款" ></asp:ListItem>
-                                        <asp:ListItem Value="4" id="rblCommAgencyPaymentTermId2A_4" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="其他"></asp:ListItem>                                    
-                                    </aspxform:XRadioButtonList>
-                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTerm2A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                            <aspxform:XLabel ID="XLabel24" runat=server text="後，"></aspxform:XLabel>
-                                            <aspxform:XTextBox ID="txtCommAgencyPaymentTermDays2A" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
-                                            <aspxform:XLabel ID="XLabel25" runat=server text="天"></aspxform:XLabel>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row Border-bottom">
-                                    <div class="col-3 Title">
-                                       <aspxform:XLabel ID="XLabel21" runat=server text="如對方隱匿客戶訂單，效果"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-9">
-                                        <div class="DownText">
-                                        <aspxform:XTextBox ID="txtCommAgencyEffect" CssClass="w-100" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>                         
-                        </div>
-                       </div>
-                    </div>
-
-                        <div class="row TBborder">
-                        <div class="col-2 Title bg-gray Border-right">
-                            <%=PageLangs.Get("EForm106_CarClass", "如選 採購或代工")%>                          
-                        </div>
-                        <div class="col-10">
-                        <div class="row TBNOborder">
-                            <div class="col-12 Border-right">
-                                <div class="row Border-bottom">
-                                    <div class="col-1 Title">
-                                        <aspxform:XLabel ID="XLabel26" runat="server" Text="交期"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-11">
-                                        <div class="DownText"> 
-                                            <aspxform:XTextBox ID="hidProcurementOrOEMDelivery" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                        <aspxform:XRadioButtonList ID="rblProcurementOrOEMDeliveryDateId" runat="server" RepeatDirection="Horizontal">
-                                            <asp:ListItem Value="1" id="rblProcurementOrOEMDeliveryDateId_1" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="長期合約，依各訂單" ></asp:ListItem>
-                                            <asp:ListItem Value="2" id="rblProcurementOrOEMDeliveryDateId_2" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="單次交易合約，交貨日"></asp:ListItem>
-                                            <asp:ListItem Value="3" id="rblProcurementOrOEMDeliveryDateId_3" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="其他" ></asp:ListItem>
-                                        </aspxform:XRadioButtonList>
-                                            <aspxform:XDateTimePicker ID="dtpProcurementOrOEMDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
-                                            
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row Border-bottom">
-                                    <div class="col-1 Title">
-                                        <aspxform:XLabel ID="XLabel27" runat=server text="價格"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-11">
-                                        <div class="DownText">
-                                            <aspxform:XTextBox ID="hidProcurementOrOEMPriceItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            <aspxform:XRadioButtonList ID="rblProcurementOrOEMPriceItemId" runat="server" RepeatDirection="Horizontal">
-                                            <asp:ListItem Value="1" id="rblProcurementOrOEMPriceItemId_1" type="radio" name="ProcurementOrOEMPriceItemIdOptions" Text="長期合約，依各訂單" ></asp:ListItem>
-                                            <asp:ListItem Value="2" id="rblProcurementOrOEMPriceItemId_2" type="radio" name="ProcurementOrOEMPriceItemIdOptions" Text="單次交易合約「未稅」金額"></asp:ListItem>
-                                        </aspxform:XRadioButtonList>
-                                    <aspxform:XTextBox ID="txtProcurementOrOEMUntaxedAmount" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                        </div>
-                                    </div>
-                                </div>
-
+                            <div class="col-2 Title bg-gray Border-right">
+                                <%=PageLangs.Get("EForm106_CarClass", "如選 採購或代工")%>
                             </div>
-                            
+                            <div class="col-10">
+                                <div class="row TBNOborder">
+                                    <div class="col-12 Border-right">
+                                        <div class="row Border-bottom">
+                                            <div class="col-1 Title">
+                                                <aspxform:XLabel ID="XLabel26" runat="server" Text="交期"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-11">
+                                                <div class="DownText">
+                                                    <aspxform:XTextBox ID="hidProcurementOrOEMDelivery" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XRadioButtonList ID="rblProcurementOrOEMDeliveryDateId" runat="server" RepeatDirection="Horizontal">
+                                                        <asp:ListItem Value="1" id="rblProcurementOrOEMDeliveryDateId_1" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="長期合約，依各訂單"></asp:ListItem>
+                                                        <asp:ListItem Value="2" id="rblProcurementOrOEMDeliveryDateId_2" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="單次交易合約，交貨日"></asp:ListItem>
+                                                        <asp:ListItem Value="3" id="rblProcurementOrOEMDeliveryDateId_3" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="其他"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <aspxform:XDateTimePicker ID="dtpProcurementOrOEMDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row Border-bottom">
+                                            <div class="col-1 Title">
+                                                <aspxform:XLabel ID="XLabel27" runat="server" Text="價格"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-11">
+                                                <div class="DownText">
+                                                    <aspxform:XTextBox ID="hidProcurementOrOEMPriceItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XRadioButtonList ID="rblProcurementOrOEMPriceItemId" runat="server" RepeatDirection="Horizontal">
+                                                        <asp:ListItem Value="1" id="rblProcurementOrOEMPriceItemId_1" type="radio" name="ProcurementOrOEMPriceItemIdOptions" Text="長期合約，依各訂單"></asp:ListItem>
+                                                        <asp:ListItem Value="2" id="rblProcurementOrOEMPriceItemId_2" type="radio" name="ProcurementOrOEMPriceItemIdOptions" Text="單次交易合約「未稅」金額"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMUntaxedAmount" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
-                       </div>
-                    </div>
 
 
                         <div class="row TBborder">
@@ -1763,7 +1762,7 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "對方責任事項")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="hidOtherSideResponsibilities" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidOtherSideResponsibilities" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XCheckBoxList ID="chkOtherSideResponsibilitiesId" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Text="交貨" Value="1" />
                                     <asp:ListItem Text="安裝" Value="2" />
@@ -1771,10 +1770,10 @@
                                     <asp:ListItem Text="保固 ，驗收後___個月" Value="4" />
                                     <asp:ListItem Text="其他" Value="5" />
                                 </aspxform:XCheckBoxList>
-                               
-                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesDeliveryMonth" BorderWidth=1 BorderColor=#DCDCDC runat="server" Style="display: none;"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesAfterAcceptMonth" BorderWidth=1 BorderColor=#DCDCDC runat="server" Style="display: none;"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtOtherSideResponsibilities_OtherDesc" BorderWidth=1 BorderColor=#DCDCDC runat="server"></aspxform:XTextBox>
+
+                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesDeliveryMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Style="display: none;"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesAfterAcceptMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Style="display: none;"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherSideResponsibilities_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -1785,7 +1784,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsSetLiquidatedDamages" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="Y" id="rblIsSetLiquidatedDamages_Y" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="是" ></asp:ListItem>
+                                    <asp:ListItem Value="Y" id="rblIsSetLiquidatedDamages_Y" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="是"></asp:ListItem>
                                     <asp:ListItem Value="N" id="rblIsSetLiquidatedDamages_N" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="否"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XLabel ID="lblTitl10_2A" runat="server"></aspxform:XLabel></br>
@@ -1805,8 +1804,8 @@
 
                     <h2 class="SubTitle">名細區塊（2 + B）區塊 
                     </h2>
-                    <div class="table-responsive" id="div_2B" style="display:block;">                   
-                    <!--名細區塊（2 + B）區塊-->
+                    <div class="table-responsive" id="div_2B" style="display: block;">
+                        <!--名細區塊（2 + B）區塊-->
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
@@ -1816,23 +1815,23 @@
                                 <aspxform:XTextBox ID="txtOwnerProjectName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
-                        
+
                         <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <div>
-                                <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm106_CarClass", "發包內容")%>
-                                <p style="color:#831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳採購單和報價單）")%></p>
+                            <div class="col-2 Title bg-gray">
+                                <div>
+                                    <span class="TableText font-red">*</span>
+                                    <%=PageLangs.Get("EForm106_CarClass", "發包內容")%>
+                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳採購單和報價單）")%></p>
                                 </div>
-                            
-                        </div>
-                        <div class="col-10 ContentB BrText">
-                            <div class="w200-btn">
-                                <aspxform:XTextBox ID="txtOwnerProjectContent" runat="server" rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+
                             </div>
-                            
+                            <div class="col-10 ContentB BrText">
+                                <div class="w200-btn">
+                                    <aspxform:XTextBox ID="txtOwnerProjectContent" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                </div>
+
+                            </div>
                         </div>
-                    </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
@@ -1842,11 +1841,11 @@
                                 <aspxform:XTextBox ID="txtSupAgreedItems" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
-                        </div>
+                    </div>
 
                     <h2 class="SubTitle">名細區塊（2 + C）區塊 </h2>
-                    <div class="table-responsive" id="div_2C" style="display:none;">                   
-                    <!--名細區塊（2 + C）區塊-->
+                    <div class="table-responsive" id="div_2C" style="display: none;">
+                        <!--名細區塊（2 + C）區塊-->
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
@@ -1855,18 +1854,18 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidType2C" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblTypeId2C" runat="server" RepeatDirection="Vertical">
-                                <asp:ListItem Value="1" id="rblTypeId2C_1" type="radio" name="TypeId2COptions" Text="我方接單後的發包" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblTypeId2C_2" type="radio" name="TypeId2COptions" Text="非接單後的發包"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                                <aspxform:XLabel ID="XLabel6" runat=server text="("></aspxform:XLabel>
-                                
-                              <aspxform:XRadioButtonList ID="rblNonOrderTypeId" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="2A" id="rblNonOrderTypeId_1" type="radio" name="NonOrderTypeIdOptions" Text="內部顧問" ></asp:ListItem>
-                                <asp:ListItem Value="2B" id="rblNonOrderTypeId_2" type="radio" name="NonOrderTypeIdOptions" Text="產學合作"></asp:ListItem>
-                                <asp:ListItem Value="2C" id="rblNonOrderTypeId_3" type="radio" name="NonOrderTypeIdOptions" Text="其他"></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblTypeId2C_1" type="radio" name="TypeId2COptions" Text="我方接單後的發包"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblTypeId2C_2" type="radio" name="TypeId2COptions" Text="非接單後的發包"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtNonOrder_OtherDesc" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
-                                <aspxform:XLabel ID="XLabel58" runat=server text=" )"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel6" runat="server" Text="("></aspxform:XLabel>
+
+                                <aspxform:XRadioButtonList ID="rblNonOrderTypeId" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="2A" id="rblNonOrderTypeId_1" type="radio" name="NonOrderTypeIdOptions" Text="內部顧問"></asp:ListItem>
+                                    <asp:ListItem Value="2B" id="rblNonOrderTypeId_2" type="radio" name="NonOrderTypeIdOptions" Text="產學合作"></asp:ListItem>
+                                    <asp:ListItem Value="2C" id="rblNonOrderTypeId_3" type="radio" name="NonOrderTypeIdOptions" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="txtNonOrder_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="XLabel58" runat="server" Text=" )"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidNonOrderType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -1875,20 +1874,20 @@
                             <div class="col-2 Title bg-gray Border-right">
                                 <div>
                                     <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_OurOrderContent", "我方接單後的發包內容")%>
-                                    <p style="color:#831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳客戶訂單或合約、報價單和我方採購單）")%></p>
-                                    
-                                    </div>
+                                    <%=PageLangs.Get("EForm106_OurOrderContent", "我方接單後的發包內容")%>
+                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳客戶訂單或合約、報價單和我方採購單）")%></p>
+
+                                </div>
                             </div>
                             <div class="col-10">
                                 <div class="col-12 ContentA AlignL">
-                                          <div >
-                                              <span class="TableText font-red">*</span>
-                                              <%=PageLangs.Get("EForm106_OurOrderContent", "發包內容")%>
-                                              </div>
-                                                <div class="col-10 ContentA AlignL">
-                                                    <aspxform:XTextBox ID="txtOurOrderContent" runat="server" rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                </div>                                            
+                                    <div>
+                                        <span class="TableText font-red">*</span>
+                                        <%=PageLangs.Get("EForm106_OurOrderContent", "發包內容")%>
+                                    </div>
+                                    <div class="col-10 ContentA AlignL">
+                                        <aspxform:XTextBox ID="txtOurOrderContent" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1903,29 +1902,29 @@
                                     <div class="col-12 Border-right">
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
-                                                
+
                                                 <div class="DownText">
-                                                    <aspxform:XLabel ID="XLabel28" runat=server text="顧問事項"></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="XLabel28" runat="server" Text="顧問事項"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtInternalConsMatters" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
-                                                    </div>
-                                                    
+                                                </div>
+
                                             </div>
 
                                         </div>
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
-                                                    <aspxform:XLabel ID="XLabel29" runat=server text="顧問費"></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="XLabel29" runat="server" Text="顧問費"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtInternalConsFee" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
-                                                    <p style="color:#831E16"><%=PageLangs.Get("EForm106_CarClass", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%></p>
+                                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%></p>
                                                 </div>
                                             </div>
                                         </div>
-                                        
+
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
-                                                    <aspxform:XLabel ID="XLabel31" runat=server text="付款條件"></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="XLabel31" runat="server" Text="付款條件"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtInternalConsPaymentTerms" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
                                                 </div>
                                             </div>
@@ -1933,10 +1932,10 @@
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
-                                                    <aspxform:XLabel ID="XLabel32" runat=server text="期間，起"></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="XLabel32" runat="server" Text="期間，起"></aspxform:XLabel>
                                                     <aspxform:XDateTimePicker ID="dtpInternalConsStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                    <aspxform:XLabel ID="XLabel33" runat=server text="，迄"></aspxform:XLabel>
-                                                    <aspxform:XDateTimePicker ID="dtpInternalConsEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"/>
+                                                    <aspxform:XLabel ID="XLabel33" runat="server" Text="，迄"></aspxform:XLabel>
+                                                    <aspxform:XDateTimePicker ID="dtpInternalConsEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                                 </div>
                                             </div>
                                         </div>
@@ -1945,7 +1944,7 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder" >
+                        <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "非接單後的發包 產學合作")%>
@@ -1956,9 +1955,9 @@
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
-                                                    <aspxform:XLabel ID="XLabel10" runat=server text="計畫名稱"></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="XLabel10" runat="server" Text="計畫名稱"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtIndustryUnivCoopProjectName" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
-                                                    <p style="color:#831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳計劃書）")%></p>
+                                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳計劃書）")%></p>
                                                 </div>
                                             </div>
                                         </div>
@@ -1971,7 +1970,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                      
+
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
@@ -1981,7 +1980,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="row  Border-bottom" >
+                                        <div class="row  Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel40" runat="server" Text="期間，起"></aspxform:XLabel>
@@ -1996,23 +1995,23 @@
 
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
-                                                    <aspxform:XLabel ID="XLabel42" runat="server" Text="成果的智財權"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="XLabel42" runat="server" Text="成果的智財權"></aspxform:XLabel>
                                             </div>
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
                                                     <aspxform:XTextBox ID="hidIndustryUnivCoopIPRType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     <aspxform:XRadioButtonList ID="rblIndustryUnivCoopIPRId" runat="server" RepeatDirection="Vertical">
-                                <asp:ListItem Value="1" id="rblIndustryUnivCoopIPRId_1" type="radio" name="IndustryUnivCoopIPRIdOptions" Text="歸屬學校，我方需另支付授權金才可利用計畫成果" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblIndustryUnivCoopIPRId_2" type="radio" name="IndustryUnivCoopIPRIdOptions" Text="歸屬學校，但我方可無償自行利用"></asp:ListItem>
-                                                    <asp:ListItem Value="3" id="rblIndustryUnivCoopIPRId_3" type="radio" name="IndustryUnivCoopIPRIdOptions" Text="歸屬我方"></asp:ListItem>
-                                                    <asp:ListItem Value="4" id="rblIndustryUnivCoopIPRId_4" type="radio" name="IndustryUnivCoopIPRIdOptions" Text="其他約定方式"></asp:ListItem>
-                                             </aspxform:XRadioButtonList>
-                                                    </div>
-                                                  <aspxform:XTextBox ID="txtIndustryUnivCoopIPR_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtIndustryUnivCoopIPRStyle position-absolute bottom-0 start-0 translate-middle-y " ></aspxform:XTextBox>
-
+                                                        <asp:ListItem Value="1" id="rblIndustryUnivCoopIPRId_1" type="radio" name="IndustryUnivCoopIPRIdOptions" Text="歸屬學校，我方需另支付授權金才可利用計畫成果"></asp:ListItem>
+                                                        <asp:ListItem Value="2" id="rblIndustryUnivCoopIPRId_2" type="radio" name="IndustryUnivCoopIPRIdOptions" Text="歸屬學校，但我方可無償自行利用"></asp:ListItem>
+                                                        <asp:ListItem Value="3" id="rblIndustryUnivCoopIPRId_3" type="radio" name="IndustryUnivCoopIPRIdOptions" Text="歸屬我方"></asp:ListItem>
+                                                        <asp:ListItem Value="4" id="rblIndustryUnivCoopIPRId_4" type="radio" name="IndustryUnivCoopIPRIdOptions" Text="其他約定方式"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
                                                 </div>
+                                                <aspxform:XTextBox ID="txtIndustryUnivCoopIPR_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtIndustryUnivCoopIPRStyle position-absolute bottom-0 start-0 translate-middle-y "></aspxform:XTextBox>
 
-                                        </div>        
+                                            </div>
+
+                                        </div>
 
                                     </div>
                                 </div>
@@ -2023,20 +2022,20 @@
                             <div class="col-2 Title bg-gray Border-right">
                                 <div>
                                     <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_OurOrderContent", "其他發包內容")%>
-                                    <p style="color:#831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳報價單、採購單和我方採購單）")%></p>
-                                    
-                                    </div>
+                                    <%=PageLangs.Get("EForm106_OurOrderContent", "其他發包內容")%>
+                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳報價單、採購單和我方採購單）")%></p>
+
+                                </div>
                             </div>
                             <div class="col-10">
                                 <div class="col-12 ContentA AlignL">
-                                          <div >
-                                              <span class="TableText font-red">*</span>
-                                              <%=PageLangs.Get("EForm106_OurOrderContent", "發包內容")%>
-                                              </div>
-                                                <div class="col-10 ContentA AlignL">
-                                                    <aspxform:XTextBox ID="txtOtherContent" runat="server" rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                </div>                                            
+                                    <div>
+                                        <span class="TableText font-red">*</span>
+                                        <%=PageLangs.Get("EForm106_OurOrderContent", "發包內容")%>
+                                    </div>
+                                    <div class="col-10 ContentA AlignL">
+                                        <aspxform:XTextBox ID="txtOtherContent" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -2050,11 +2049,11 @@
                             </div>
                         </div>
 
-</div>
+                    </div>
 
                     <h2 class="SubTitle">名細區塊（3 + D）區塊 </h2>
-                    <div class="table-responsive" id="div_3D" style="display:none;">                   
-                    <!--名細區塊（3 + d）區塊-->
+                    <div class="table-responsive" id="div_3D" style="display: none;">
+                        <!--名細區塊（3 + d）區塊-->
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
@@ -2063,12 +2062,12 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidLeaseSubjectMatter" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblLeaseSubjectMatterId" runat="server" RepeatDirection="Vertical">
-                                    <asp:ListItem Value="1" id="rblLeaseSubjectMatterId_1" type="radio" name="LeaseSubjectMatterIdOptions" Text="不動產 ，地址" ></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblLeaseSubjectMatterId_1" type="radio" name="LeaseSubjectMatterIdOptions" Text="不動產 ，地址"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblLeaseSubjectMatterId_2" type="radio" name="LeaseSubjectMatterIdOptions" Text="設備"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblLeaseSubjectMatterId_3" type="radio" name="LeaseSubjectMatterIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="hidLeaseSubjectMatterId" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtLeaseSubjectMatterAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="txtLeaseSubjectMatterAddressStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtLeaseSubjectMatterAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtLeaseSubjectMatterAddressStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="txtLeaseSubjectMatter_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtLeaseSubjectMatter_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -2077,18 +2076,18 @@
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "如選不動產，承租目的")%>
                             </div>
-                            <div class="col-10 ContentB" >
-                                <aspxform:XTextBox ID="hidLeasePurpose" runat="server" HiddenInput="true"></aspxform:XTextBox>  
-                            <aspxform:XRadioButtonList ID="rblLeasePurposeId" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblLeasePurposeId_1" type="radio" name="LeasePurposeIdOptions" Text="辦公場所" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblLeasePurposeId_2" type="radio" name="LeasePurposeIdOptions" Text="員工宿舍"></asp:ListItem>
-                                 <asp:ListItem Value="3" id="rblLeasePurposeId_3" type="radio" name="LeasePurposeIdOptions" Text="倉庫"></asp:ListItem>
-                                <asp:ListItem Value="4" id="rblLeasePurposeId_4" type="radio" name="LeasePurposeIdOptions" Text="門市"></asp:ListItem>
-                                <asp:ListItem Value="5" id="rblLeasePurposeId_5" type="radio" name="LeasePurposeIdOptions" Text="其他"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="hidLeasePurpose" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblLeasePurposeId" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" id="rblLeasePurposeId_1" type="radio" name="LeasePurposeIdOptions" Text="辦公場所"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblLeasePurposeId_2" type="radio" name="LeasePurposeIdOptions" Text="員工宿舍"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblLeasePurposeId_3" type="radio" name="LeasePurposeIdOptions" Text="倉庫"></asp:ListItem>
+                                    <asp:ListItem Value="4" id="rblLeasePurposeId_4" type="radio" name="LeasePurposeIdOptions" Text="門市"></asp:ListItem>
+                                    <asp:ListItem Value="5" id="rblLeasePurposeId_5" type="radio" name="LeasePurposeIdOptions" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="txtLeasePurpose_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
                         </div>
-                        </div>                                       
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
@@ -2100,24 +2099,24 @@
                                     <div class="col-12 Border-right">
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
-                                          <div class="col-2 ContentA AlignL">
-                                              <%=PageLangs.Get("EForm106_OurOrderContent", "月租金")%>
-                                              </div>
+                                                <div class="col-2 ContentA AlignL">
+                                                    <%=PageLangs.Get("EForm106_OurOrderContent", "月租金")%>
+                                                </div>
                                                 <div class="col-4 ContentA AlignL">
                                                     <aspxform:XTextBox ID="txtMonthlyRent" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                </div>   
+                                                </div>
                                                 <div class="col-6 ContentA AlignL">
-                                                    <%=PageLangs.Get("EForm106_CarClass", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%>                                                  
-                                                    </div>
+                                                    <%=PageLangs.Get("EForm106_CarClass", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%>
+                                                </div>
                                             </div>
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="col-2 ContentA AlignL">
                                                     <%=PageLangs.Get("EForm106_CarClass", "契約期間總租金")%>
-                                                    </div>
+                                                </div>
                                                 <div class="col-8 ContentA AlignL">
                                                     <aspxform:XTextBox ID="txtMonthlyRentTotalRent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                                    </div>
                                                 </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -2130,7 +2129,7 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "押金")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtDeposit" runat="server" BorderColor="#DCDCDC"  BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtDeposit" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -2148,8 +2147,9 @@
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "租賃期間")%>
                             </div>
-                            <div class="col-10 ContentB">                               
-                                    <aspxform:XDateTimePicker ID="dtpLeaseStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />~
+                            <div class="col-10 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpLeaseStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                ~
                                      <aspxform:XDateTimePicker ID="dtpLeaseEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
@@ -2164,26 +2164,26 @@
                             </div>
                         </div>
 
-                        </div>
+                    </div>
 
                     <h2 class="SubTitle">名細區塊（4 + E）區塊 </h2>
-                    <div class="table-responsive" id="div_4E" style="display:none;">                   
-                    <!--名細區塊（4 + E）區塊-->
+                    <div class="table-responsive" id="div_4E" style="display: none;">
+                        <!--名細區塊（4 + E）區塊-->
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "類型")%>
                             </div>
-                            <div class="col-10 ContentB" >
+                            <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidType4E" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblTypeId4E" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblTypeId4E_1" type="radio" name="TypeId4EOptions" Text="銀行 授信銀行" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblTypeId4E_2" type="radio" name="TypeId4EOptions" Text="銀行 非授信銀行"></asp:ListItem>
-                                <asp:ListItem Value="3" id="rblTypeId4E_3" type="radio" name="TypeId4EOptions" Text="投資相關"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                               
+                                <aspxform:XRadioButtonList ID="rblTypeId4E" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" id="rblTypeId4E_1" type="radio" name="TypeId4EOptions" Text="銀行 授信銀行"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblTypeId4E_2" type="radio" name="TypeId4EOptions" Text="銀行 非授信銀行"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblTypeId4E_3" type="radio" name="TypeId4EOptions" Text="投資相關"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+
+                            </div>
                         </div>
-                        </div>                                       
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
@@ -2196,39 +2196,39 @@
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
-                                                    <aspxform:XLabel ID="XLabel45" runat=server text="授信額度"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtCreditBankLineofCredit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
-                                                    </div>                                               
+                                                    <aspxform:XLabel ID="XLabel45" runat="server" Text="授信額度"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtCreditBankLineofCredit" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                 </div>
+                                            </div>
                                         </div>
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
-                                                    <aspxform:XLabel ID="XLabel34" runat=server text="授信期間，起"></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="XLabel34" runat="server" Text="授信期間，起"></aspxform:XLabel>
                                                     <aspxform:XDateTimePicker ID="dtpCreditBankStartDate" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XDateTimePicker>
-                                                    <aspxform:XLabel ID="XLabel36" runat=server text="，迄"></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="XLabel36" runat="server" Text="，迄"></aspxform:XLabel>
                                                     <aspxform:XDateTimePicker ID="dtpCreditBankEndDate" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XDateTimePicker>
 
                                                 </div>
                                             </div>
                                         </div>
-                                        
+
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
-                                                    <aspxform:XLabel ID="XLabel43" runat=server text="擔保"></aspxform:XLabel>
-                                                      <aspxform:XTextBox ID="hidCreditBankGuar" runat="server" HiddenInput="true" class="form-check-input"></aspxform:XTextBox>            
+                                                    <aspxform:XLabel ID="XLabel43" runat="server" Text="擔保"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="hidCreditBankGuar" runat="server" HiddenInput="true" class="form-check-input"></aspxform:XTextBox>
                                                     <aspxform:XCheckBoxList ID="chkCreditBankGuarId" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Text="連帶保證人" Value="1" />
-                                    <asp:ListItem Text="本票" Value="2" />
-                                    <asp:ListItem Text="無" Value="3" />
-                                    <asp:ListItem Text="其他" Value="4" />
-                                </aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtCreditBankGuar_OtherDesc" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
+                                                        <asp:ListItem Text="連帶保證人" Value="1" />
+                                                        <asp:ListItem Text="本票" Value="2" />
+                                                        <asp:ListItem Text="無" Value="3" />
+                                                        <asp:ListItem Text="其他" Value="4" />
+                                                    </aspxform:XCheckBoxList>
+                                                    <aspxform:XTextBox ID="txtCreditBankGuar_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
-                     
+
                                     </div>
                                 </div>
                             </div>
@@ -2242,11 +2242,11 @@
                             <div class="col-10 ContentB">
                                 <div class="col-2 ContentA AlignL">
                                     <%=PageLangs.Get("EForm106_CarClass", "需求說明")%>
-                                    </div>
+                                </div>
                                 <div class="col-10 ContentA AlignL">
                                     <aspxform:XTextBox ID="txtNonAccreditedBankDesc" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
-                                    </div>
                                 </div>
+                            </div>
                         </div>
 
                         <div class="row TBborder">
@@ -2257,11 +2257,11 @@
                             <div class="col-10 ContentB">
                                 <div class="col-2 ContentA AlignL">
                                     <%=PageLangs.Get("EForm106_CarClass", "投資條件及架構")%>
-                                    </div>
+                                </div>
                                 <div class="col-10 ContentA AlignL">
                                     <aspxform:XTextBox ID="txtInvestmentRelatedDesc" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
-                                    </div>
                                 </div>
+                            </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
@@ -2283,30 +2283,30 @@
                                     <div class="col-12 Border-right">
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
-                                          <div class="col-2 ContentA AlignL">
-                                              <%=PageLangs.Get("EForm106_OurOrderContent", "test月租金")%>
-                                              </div>
+                                                <div class="col-2 ContentA AlignL">
+                                                    <%=PageLangs.Get("EForm106_OurOrderContent", "test月租金")%>
+                                                </div>
                                                 <div class="col-4 ContentA AlignL">
                                                     <aspxform:XTextBox ID="XTextBox8" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                </div>   
+                                                </div>
                                                 <div class="col-6 ContentA AlignL">
-                                                    <%=PageLangs.Get("EForm106_CarClass", "test（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%>                                                  
-                                                    </div>
+                                                    <%=PageLangs.Get("EForm106_CarClass", "test（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%>
+                                                </div>
                                             </div>
-                                            </div>
+                                        </div>
 
                                         <div class="row Border-bottom">
-                                                <div class="col-12 ContentA AlignL">                                               
+                                            <div class="col-12 ContentA AlignL">
                                                 <div class="col-2 ContentA AlignL">
                                                     <%=PageLangs.Get("EForm106_CarClass", "test總租金")%>
-                                                    </div>
+                                                </div>
                                                 <div class="col-8 ContentA AlignL">
                                                     <aspxform:XTextBox ID="XTextBox9" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                                    </div>
                                                 </div>
-                                                    </div>
-                                            
-                                        
+                                            </div>
+                                        </div>
+
+
                                     </div>
                                 </div>
                             </div>
@@ -2314,33 +2314,33 @@
 
 
 
-                        </div>
+                    </div>
 
                     <h2 class="SubTitle">名細區塊（5 + A）區塊 </h2>
-                    <div class="table-responsive" id="div_5A" style="display:none;">                   
-                    <!--名細區塊（5 + A）區塊-->
-                        <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm054_CarClass", "交易態樣")%>
+                    <div class="table-responsive" id="div_5A" style="display: none;">
+                        <!--名細區塊（5 + A）區塊-->
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm054_CarClass", "交易態樣")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="hidTransPattern5A" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblTransPatternId5A" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" id="rblTransPatternId5A_1" type="radio" name="TransPatternId5AOptions" Text="現品銷售"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblTransPatternId5A_2" type="radio" name="TransPatternId5AOptions" Text="寄賣"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblTransPatternId5A_3" type="radio" name="TransPatternId5AOptions" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="txtTransPattern5A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="hidTransPattern5A" runat="server" HiddenInput="true"></aspxform:XTextBox> 
-                            <aspxform:XRadioButtonList ID="rblTransPatternId5A" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblTransPatternId5A_1" type="radio" name="TransPatternId5AOptions" Text="現品銷售" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblTransPatternId5A_2" type="radio" name="TransPatternId5AOptions" Text="寄賣"></asp:ListItem>
-                                <asp:ListItem Value="3" id="rblTransPatternId5A_3" type="radio" name="TransPatternId5AOptions" Text="其他"></asp:ListItem>
-                            </aspxform:XRadioButtonList>                             
-                            <aspxform:XTextBox ID="txtTransPattern5A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>                                
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "上架通路的產品")%>
                             </div>
                             <div class="col-10 ContentB">
-							<aspxform:XLabel ID="XLabel46" runat="server" Text="[上傳報價單/商品提報單]"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel46" runat="server" Text="[上傳報價單/商品提報單]"></aspxform:XLabel>
                             </div>
                         </div>
 
@@ -2350,12 +2350,12 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "通路類型")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="hidAccessType" runat="server" HiddenInput="true"></aspxform:XTextBox> 
+                                <aspxform:XTextBox ID="hidAccessType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XCheckBoxList ID="chkAccessTypeId" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Text="實體" Value="1" />
                                     <asp:ListItem Text="電商" Value="2" />
                                 </aspxform:XCheckBoxList>
-                                                               
+
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2363,64 +2363,64 @@
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "通路抽成")%>
                             </div>
-                            <div class="col-10 ContentB">    
-                                <aspxform:XTextBox ID="txtChannelExtraction" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtChannelExtraction" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
                             </div>
                         </div>
-						<div class="row TBborder">
+                        <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "我方發票開立對象")%>
                             </div>
-                            <div class="col-10 ContentB">   
-                                <aspxform:XTextBox ID="hidOurInvoiceObject" runat="server" HiddenInput="true"></aspxform:XTextBox>    
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="hidOurInvoiceObject" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblOurInvoiceObjectId" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblOurInvoiceObjectId_1" type="radio" name="OurInvoiceObjectIdOptions" Text="通路商" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblOurInvoiceObjectId_2" type="radio" name="OurInvoiceObjectIdOptions" Text="消費者"></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblOurInvoiceObjectId_1" type="radio" name="OurInvoiceObjectIdOptions" Text="通路商"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblOurInvoiceObjectId_2" type="radio" name="OurInvoiceObjectIdOptions" Text="消費者"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblOurInvoiceObjectId_3" type="radio" name="OurInvoiceObjectIdOptions" Text="其他"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
+                                </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="txtOurInvoiceObject_OtherDesc" CssClass="txtOurInvoiceObjectStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
                         </div>
-							</div>
-                        
+
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "付款條件")%>
                             </div>
-                            <div class="col-10 ContentB">   
-                                <aspxform:XTextBox ID="txtPaymentTerms5A" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
-							</div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtPaymentTerms5A" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                            </div>
                         </div>
-						<div class="row TBborder">
+                        <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "是否設定我方總賠償責任上限")%>
                             </div>
-                            <div class="col-10 ContentB" >
-                            <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability5A" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability5A_Y" type="radio" name="IsSetLimitofOurTotalLiability5AOptions" Text="是"></asp:ListItem>
-                                <asp:ListItem Value="N" id="rblIsSetLimitofOurTotalLiability5A_N" type="radio" name="IsSetLimitofOurTotalLiability5AOptions" Text="否"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            <aspxform:XLabel ID="lblTitl11_5A" runat="server"></aspxform:XLabel></br>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability5A" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability5A_Y" type="radio" name="IsSetLimitofOurTotalLiability5AOptions" Text="是"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsSetLimitofOurTotalLiability5A_N" type="radio" name="IsSetLimitofOurTotalLiability5AOptions" Text="否"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <aspxform:XLabel ID="lblTitl11_5A" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc5A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            <aspxform:XLabel ID="lblTitl12_5A" runat="server"></aspxform:XLabel></br>
-                        </div>
+                                <aspxform:XLabel ID="lblTitl12_5A" runat="server"></aspxform:XLabel></br>
+                            </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtOtherDesc5A" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherDesc5A" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>
 
 
                     <h2 class="SubTitle">名細區塊（16 + K）區塊 </h2>
-                    <div class="table-responsive" id="div_16k" style="display:none;">                   
-                    <!--名細區塊（1~6 + k）區塊-->
+                    <div class="table-responsive" id="div_16k" style="display: none;">
+                        <!--名細區塊（1~6 + k）區塊-->
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
@@ -2453,12 +2453,12 @@
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "我方需否將收到的資訊提供第三人（例如客戶、供應商等）")%>
                             </div>
-                            <div class="col-10 ContentB" >
-                            <aspxform:XRadioButtonList ID="rblIsProvidedToThirdParty" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="Y" id="rblIsProvidedToThirdParty_Y" type="radio" name="IsProvidedToThirdPartyOptions" Text="是" ></asp:ListItem>
-                                <asp:ListItem Value="N" id="rblIsProvidedToThirdParty_N" type="radio" name="IsProvidedToThirdPartyOptions" Text="否"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                        </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblIsProvidedToThirdParty" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsProvidedToThirdParty_Y" type="radio" name="IsProvidedToThirdPartyOptions" Text="是"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsProvidedToThirdParty_N" type="radio" name="IsProvidedToThirdPartyOptions" Text="否"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                            </div>
                         </div>
 
                         <div class="row TBborder">
@@ -2466,8 +2466,9 @@
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "保密期")%>
                             </div>
-                            <div class="col-10 ContentB">                               
-                                    <aspxform:XDateTimePicker ID="dtpConfidentialityPeriodStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />~
+                            <div class="col-10 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpConfidentialityPeriodStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                ~
                                      <aspxform:XDateTimePicker ID="dtpConfidentialityPeriodEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
@@ -2477,22 +2478,22 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtOtherDescK" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherDescK" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
 
-                        </div>
+                    </div>
 
                     <h2 class="SubTitle">名細區塊（ALL）區塊 </h2>
-                    <div class="table-responsive" id="div_all" style="display:none;">                   
-                    <!--名細區塊（任何不在上開組合的情況）區塊-->
+                    <div class="table-responsive" id="div_all" style="display: none;">
+                        <!--名細區塊（任何不在上開組合的情況）區塊-->
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "背景事實說明")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtBackgroundFactDesc" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtBackgroundFactDesc" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2501,7 +2502,7 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "雙方合作模式")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtTwowayCooperationModel" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtTwowayCooperationModel" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2509,8 +2510,8 @@
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_CarClass", "付款條件")%>
                             </div>
-                            <div class="col-10 ContentB"> 
-                                <aspxform:XTextBox ID="txtPaymentTerms" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtPaymentTerms" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2518,33 +2519,30 @@
                                 <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtOtherDesc" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherDesc" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
 
-                        </div>
+                    </div>
 
 
 
-                    
+
 
 
                     <div class="mt-4">
-                    <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
-                        
-                        </div>
+                        <!-- 各表單內容 -->
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+
+                    </div>
                 </div>
 
-
-                
-                 
             </SECTION>
             <FOOTER>
             </FOOTER>
@@ -2584,11 +2582,14 @@
                     AttachFilesValue_3D: '<%= PageLangs.Get("EForm106_AttachFilesValue_3D","「租賃標的物」選擇不動產：請上傳謄本、產權證明!」") %>',
                     AttachFilesValue_5A: '<%= PageLangs.Get("EForm106_AttachFilesValue_5A","「請上傳 報價單/商品提報單!」") %>',
 
-
-
                     atcSalesmanEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇負責業務") %>',
                     chkOurSideItemIdAValue: '<%= PageLangs.Get("EForm106_OurSideItemIdAValue","正確未勾選") %>',
-                    txtContractNameValue: '<%= PageLangs.Get("EForm106_ContractNameValue","非保密合約，請填寫完整正確合約名稱") %>',
+                    txtOurSideIdentityIdValue: '<%= PageLangs.Get("EForm106_OurSideIdentityIdValue","請選擇對方身分") %>',
+                    txtOurSideIdentity_OtherDescValue: '<%= PageLangs.Get("EForm106_OurSideIdentity_OtherDescValue","請填寫對方身分的其它") %>',
+                    txtContractNameValue: '<%= PageLangs.Get("EForm106_ContractNameValue","選擇非保密合約，請填寫名稱") %>',
+                    txtContractTargetIdValue: '<%= PageLangs.Get("EForm106_ContractTargetIdValue","選擇非保密合約，標的為必填") %>',
+
+
                 //1A
                     rblTransPatternId1AValue: '<%= PageLangs.Get("EForm106_TransPatternId1AValue","請選擇交易態樣") %>',
                     txtProductName1AValue: '<%= PageLangs.Get("EForm106_ProductName1AValue","產品名（大類通稱，非料號）為必填") %>',

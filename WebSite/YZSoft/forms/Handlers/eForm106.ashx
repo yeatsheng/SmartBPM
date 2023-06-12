@@ -55,30 +55,7 @@ public class eForm106 : YZServiceHandler
 
         return result;
     }
-    //049
-    public object GetEmpData(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var Cocode = yz.GetString("CoCode");
-        var Empno = yz.GetString("EmpNo");
-        var RespData = new RespData();
 
-        var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
-        return new RespData
-        {
-            success = true,
-            cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
-            //coabbv = _frmSrv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
-            deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
-            deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
-            duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
-            dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
-            leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
-            //leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
-            jobtype = UserInfo_dt.Rows[0]["Job_Type"].ToString(),
-            //jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _frmSrv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
-        };
-    }
     //049
     class RespData
     {//AJAX用到的欄位
@@ -103,10 +80,59 @@ public class eForm106 : YZServiceHandler
         var yz = new YZRequest(context);
         var cacheName = yz.GetString("cacheName", "");
         var empno = yz.GetString("empno");
-            //var cocode = yz.GetString("cocode");
-        var dt = _frmSrv.GetFrom(empno);
+        var cocode = yz.GetString("cocode");
+        //var cocode = "A";
+        var dt = _frmSrv.GetFrom(empno,cocode);
         HttpContext.Current.Session[cacheName] = dt;
     }
+
+    public void GetEmpData(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cacheName = yz.GetString("cacheName", "");
+        var empno = yz.GetString("empno");
+        var cocode = yz.GetString("cocode");
+        //var cocode = "A";
+        var dt = _frmSrv.GetFrom(empno,cocode);
+        HttpContext.Current.Session[cacheName] = dt;
+
+        //var yz = new YZRequest(context);
+        //var Cocode = yz.GetString("CoCode");
+        //var Empno = yz.GetString("EmpNo");
+        //var RespData = new RespData();
+
+        //var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
+        //return new RespData
+        //{
+        //    success = true,
+        //    cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
+
+
+        //    //coabbv = _frmSrv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
+        //    deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
+        //    deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
+        //    duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
+        //    dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
+        //    leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
+
+        //    //leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
+        //    leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetExtNo(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
+
+        //};
+    }
+
+
+    //public void GetSalesmanEmpNo(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cacheName = yz.GetString("cacheName", "");
+    //    var empno = yz.GetString("empno");
+    //    //var cocode = yz.GetString("cocode");
+    //    //var cocode = "A";
+    //    //var dt = _frmSrv.GetFrom(empno,cocode);
+    //    HttpContext.Current.Session[cacheName] = dt;
+    //}
+
     //public System.Data.DataTable GetFiler(HttpContext context)
     //{
     //    var yz = new YZRequest(context);
@@ -116,12 +142,12 @@ public class eForm106 : YZServiceHandler
     //}
 
     //205
-    //public System.Data.DataTable GetDeptList(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cocode = yz.GetString("newcocode");
-    //    return _frmSrv.GetDeptList(cocode);
-    //}
+    public System.Data.DataTable GetDeptList(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("newcocode");
+        return _frmSrv.GetDeptList(cocode);
+    }
     //public void SetAssistListCache(HttpContext context)
     //{
     //    var yzReq = new YZRequest(context);
