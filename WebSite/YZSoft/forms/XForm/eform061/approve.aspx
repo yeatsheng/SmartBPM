@@ -63,11 +63,14 @@
         hidGroupChairman.Value = groupChairman;
         var destinationUserDs = formData.FRM061.DestinationUserD != null ? formData.FRM061.DestinationUserD.Split(';') : new string[] { "" };
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
-        if ((bpStation.Equals("B") && formData.FRM061.DestinationUserD.Split(';').FirstOrDefault() == groupChairman)
-            || (bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData))))
+        if (formData.FRM061.DestinationUserD != null)
         {
-            uceFormApply.HasReportTo = true;
-            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+            if ((bpStation.Equals("B") && formData.FRM061.DestinationUserD.Split(';').FirstOrDefault() == groupChairman)
+                || (bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData))))
+            {
+                uceFormApply.HasReportTo = true;
+                hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+            }
         }
 
         PageInit(srv);
