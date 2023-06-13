@@ -6,5 +6,6 @@ public class FRM036_D1
         public string FormCoCode { get; set; }
         public string FormDocNo { get; set; }
         public string FormUrl { get; set; }
+        public string DocType { get; set; }
 }
 

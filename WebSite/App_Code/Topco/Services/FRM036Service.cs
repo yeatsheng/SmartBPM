@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Linq;
+using System.Runtime.ConstrainedExecution;
 using System.Text;
 using System.Web;
 using System.Web.UI.Design.WebControls;
@@ -71,16 +72,19 @@ public class FRM036Service
         {
             k2 = GeteFormHistoryUsers(formData.APP_EFORM_COMMON.Cocode, string.Join(",", eforminstids.Select(x => "" + x + "")));
             bpm = GetBPMFormHistoryUsers(string.Join(",", taskids.Select(x => "" + x + "")));
+            result = k2.Union(bpm).ToList();
         }
         if (formData.FRM036.SystemId.Equals("1"))
         {
-
+            foreach (var d1 in formData.FRM036_D1)
+                result = GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo);
         }
         if (formData.FRM036.SystemId.Equals("4"))
         {
-
+            foreach (var d1 in formData.FRM036_D1)
+                result = GeteEasyFlowHistoryUsers(d1.DocType, d1.FormDocNo, formData.APP_EFORM_COMMON.ApplyEmpNo);
         }
-        result = k2.Union(bpm).ToList();
+
         result.RemoveAll(x => x == applyempno);
         var nextUsers = string.Join(";", result.ToArray());
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -141,27 +145,13 @@ public class FRM036Service
         else
         {
             bpChainId = "supers-3"; //預設簽核層級為總經理(supers-3)
-            List<string> orisigeusers = GetOriSigeUsers(formData).Split(';').ToList();
             //若原表單簽核人員工號(OriSigeUsers)欄位有執行長、董事長或集團董事長或系統類別 = WEB-ERP，則簽核層級改為執行長(supers-1)
             if (new List<string> { ceo, chairman, groupChairman }.Any(x => formData.FRM036.OriSigeUsers == x) || formData.FRM036.SystemId.Equals("1"))
             {
                 bpChainId = "supers-1";
             }
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-            stationASigners = nextUsers.Split(';').ToList(); //階層主管簽核人員資料
-
-            //若原表單簽核人員工號(OriSigeUsers)欄位有執行長且階層主管人員集合沒有，則階層主管人員集合加入執行長工號
-            if (orisigeusers.Contains(ceo) && !stationASigners.Contains(ceo))
-                stationASigners.Add(ceo);
-            //若原表單簽核人員工號(OriSigeUsers)欄位有董事長且階層主管人員集合沒有，則階層主管人員集合加入董事長工號
-            if (orisigeusers.Contains(chairman) && !stationASigners.Contains(chairman))
-                stationASigners.Add(chairman);
-            //若原表單簽核人員工號(OriSigeUsers)欄位有母公司(A)董事長且階層主管人員集合沒有，則階層主管人員集合加入母公司(A)董事長工號
-            if (orisigeusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
-                stationASigners.Add(masterChairman);
-            //若原表單簽核人員工號(OriSigeUsers)欄位有集團董事長且階層主管人員集合沒有，則階層主管人員集合加入集團董事長工號
-            if (orisigeusers.Contains(groupChairman) && !stationASigners.Contains(groupChairman))
-                stationASigners.Add(groupChairman);
+            stationASigners = nextUsers.Split(';').ToList(); //階層主管簽核人員資料            
         }
         nextUsers = string.Join(";", stationASigners.ToArray());
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -174,7 +164,27 @@ public class FRM036Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form036Data formData)
     {
-        var nextUsers = "";
+        var orisigeusers = GetOriSigeUsers(formData).Split(';').ToList();
+        var stationASigners = GetOriSupervisor(formData).Split(';').ToList();
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
+        var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        //若原表單簽核人員工號(OriSigeUsers)欄位有執行長且階層主管人員集合沒有，則階層主管人員集合加入執行長工號
+        if (orisigeusers.Contains(ceo) && !stationASigners.Contains(ceo))
+            stationASigners.Add(ceo);
+        //若原表單簽核人員工號(OriSigeUsers)欄位有董事長且階層主管人員集合沒有，則階層主管人員集合加入董事長工號
+        if (orisigeusers.Contains(chairman) && !stationASigners.Contains(chairman))
+            stationASigners.Add(chairman);
+        //若原表單簽核人員工號(OriSigeUsers)欄位有母公司(A)董事長且階層主管人員集合沒有，則階層主管人員集合加入母公司(A)董事長工號
+        if (orisigeusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
+            stationASigners.Add(masterChairman);
+        //若原表單簽核人員工號(OriSigeUsers)欄位有集團董事長且階層主管人員集合沒有，則階層主管人員集合加入集團董事長工號
+        if (orisigeusers.Contains(groupChairman) && !stationASigners.Contains(groupChairman))
+            stationASigners.Add(groupChairman);
+
+        var nextUsers = string.Join(";", stationASigners.ToArray());
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
     public string GetMisAdminBpRoleId(Form036Data formData)
@@ -279,7 +289,7 @@ public class FRM036Service
         var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            var sql = string.Format(@"with s as (select distinct s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = @cocode and doc_type in (@doctype) and s.eFormInstID in (@docnos)
+            var sql = string.Format(@"with s as (select distinct s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = @cocode and doc_type = @doctype and s.eFormInstID = @docnos
             and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=s.cocode and doc_type=s.doc_type and eFormInstID=s.eFormInstID and eFormAction in('START','RESTART')))
             SELECT DISTINCT s.cocode+'_'+s.eFormInstID AS TaskID,s.xuser AS OwnerAccounts
             FROM s");
@@ -855,6 +865,68 @@ public class FRM036Service
 
 
         return dt;
+    }
+    /// <summary>
+    /// 取得接案人資料
+    /// </summary>
+    /// <param name="CoCode">公司別</param>
+    /// <returns>接案人資料</returns>
+    public DataTable GetReceivers(string CoCode)
+    {
+        var dataTable = new DataTable();
+        var sql = string.Format(@"SELECT ReceivedDeptno, ReceivedEmpno FROM FRM036_R2 
+                     WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		             OR (StartDate IS NULL AND GETDATE() < EndDate)
+		             OR (EndDate IS NULL AND GETDATE() > StartDate)
+		             OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                AND Status = 'Y' AND CoCode = @CoCode");
+        var sqlParams = new { CoCode = CoCode };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        using (var jps = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            dataTable = ee.ExecuteDataTable(sql, sqlParams);
+
+            if (dataTable == null || dataTable.Rows.Count == 0)//特殊公司別找不到資料時，使用一般公司別的系統類別
+            {
+                sql = string.Format(@"SELECT ReceivedDeptno, ReceivedEmpno FROM FRM036_R2
+                    WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		            OR (StartDate IS NULL AND GETDATE() < EndDate)
+		            OR (EndDate IS NULL AND GETDATE() > StartDate)
+		            OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                AND Status = 'Y' AND CoCode = '*'");
+                dataTable = ee.ExecuteDataTable(sql);
+            }
+
+            var deptNos = new List<string>();
+            var empNos = new List<string>();
+
+            foreach (DataRow dataRow in dataTable.Rows)
+            {
+                var deptNo = dataRow["ReceivedDeptno"].ToString();
+                var empNo = dataRow["ReceivedEmpno"].ToString();
+
+                if (!string.IsNullOrEmpty(deptNo))
+                {
+                    deptNos.Add(deptNo);
+                }
+
+                if (!string.IsNullOrEmpty(empNo))
+                {
+                    empNos.Add(empNo);
+                }
+            }
+
+            sql = string.Format(@"select empno,empnamec,deptno 
+                    from dcd003$master 
+                    where cocode='A' AND quitdate IS NULL 
+                        AND ((deptno IN ('{0}') AND estatus IN ('1', '2')) 
+                            OR (empno IN ('{1}')))  
+                    order by deptno,empno ", string.Join("','", deptNos.ToArray()), string.Join("','", empNos.ToArray()));
+
+            dataTable = jps.ExecuteDataTable(sql);
+        }
+
+        return dataTable;
     }
     #endregion
 }

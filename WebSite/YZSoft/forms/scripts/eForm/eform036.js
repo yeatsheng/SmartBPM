@@ -438,6 +438,7 @@ function GetFormData(doctype) {
         success: function (result) {
             var data = JSON.parse(result);
             if (data.success === false || data.length === 0) {
+                $('#divD1').addClass('d-none');
                 TOPCO.showLoading(false);
                 return;
             }
@@ -499,6 +500,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, ChangeData3
             });
 
             if (ChangeColumnType != undefined) {
+                $('#divD1').removeClass('d-none');
                 if (SystemId === '2' || SystemId === '4') {
                     $('#atcDocType_txt_Text').attr('disabled', true);
                     $('#atcDocType').css('background-color', '#e9ecef');
@@ -653,6 +655,8 @@ function addD1Row() {
         $("div[id=hidFormDocNo]").eq(length).find('input').val(str[1]);
         $("div[id=hidFormFolio]").eq(length).find('input').val(str[2]);
         $("div[id=hidFormUrl]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('url'));
+        $("div[id=hidDocType]").eq(length).find('input').val($('#atcDocType_txt_Value').val());
+        $("div[id=hidDocTypeName]").eq(length).find('input').val($('#atcDocType_txt_Text').val());
     }
     $('[id=tableD2]').each(function () {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列

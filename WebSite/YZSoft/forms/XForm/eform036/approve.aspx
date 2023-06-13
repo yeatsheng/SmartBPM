@@ -20,7 +20,15 @@
         var d1Table = "FRM036_D1";
         var d2Table = "FRM036_D2";
         var srv = new FRM036Service(_dbSrv);
+        var formData = GetFormData<Form036Data>();
 
+        atcReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
+        atcReceiver.DataBind();
+
+        atcReceiver.XDataBindText = atcReceiver.GetBPMBindingString(tableName: masterTable, colName: "empnamec");
+        atcReceiver.XDataBindValue = atcReceiver.GetBPMBindingString(tableName: masterTable, colName: "empno");
+
+        lblReceiveEmpName.XDataBind = lblReceiveEmpName.GetBPMBindingString(masterTable);
         lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
         lblFinishDate.XDataBind = lblFinishDate.GetBPMBindingString(masterTable);
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
@@ -52,9 +60,21 @@
 
         if (Request["tid"] != null)
         {
-            hidBpStation.Value = GetBPstation();
+            var bpStation = GetBPstation();
+            hidBpStation.Value = bpStation ;
+
+            if (bpStation.Equals("C"))
+            {
+                spanReceiver.Visible = true;
+                divCReceiver.Visible = true;
+            }
         }
 
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
         // 多國語處理
         InitializeLang();
     }
@@ -105,6 +125,57 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblFinishDate" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span id="spanReceiver" class="font-red" runat="server" visible="false">*</span>
+                            <%=PageLangs.Get("EForm031_ReceiveEmp", "接案人")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblReceiveEmpName" runat="server" Visible="false"></aspxform:XLabel>
+                            <div id="divCReceiver" class="row" runat="server" visible="false">
+                                <div class="col-12">
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <cc1:AutoComplete ID="atcReceiver" TextField="empnamec" ValueField="empno"
+                                                runat="server" SearchField="empno,empnamec">
+                                                <Columns>
+                                                    <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                                        Title="工號" />
+                                                    <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
+                                                        Title="員工姓名" />
+                                                </Columns>
+                                            </cc1:AutoComplete>
+                                        </div>
+                                        <div class="col-2">
+                                            <button class="btn btn-secondary d-none" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addReceiver();"><%= PageLangs.Get("Add1", "新增") %></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <div class="row">
+                                        <div class="col-6"><span class="font-red"><%=PageLangs.Get("eform031_ReceiveEmpExp", "請負責的MIS主管，選擇接案人！")%></span></div>
+                                    </div>
+                                </div>
+                                <div class="col-8 mt-2">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <table class="table table-bordered d-none" id="receiverTable">
+                                                <thead>
+                                                    <tr>
+                                                        <th>&nbsp;</th>
+                                                        <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EmpNo", "員工編號")%></th>
+                                                        <th align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"><%=PageLangs.Get("EForm_empname", "員工姓名")%></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="row TBborder mt-4">
