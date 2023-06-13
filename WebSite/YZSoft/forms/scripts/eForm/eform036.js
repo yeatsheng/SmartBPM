@@ -406,7 +406,6 @@ function GetFormData(doctype) {
     var type = $('#ddlSystemId select').val();
     if (doctype === undefined && type === '2')
         grid.clearBlocks();
-    $('#divD1').removeClass('d-none');
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
     var formid = "0";
@@ -438,7 +437,11 @@ function GetFormData(doctype) {
         url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date + '&Systemsubid=' + systemsubid,
         success: function (result) {
             var data = JSON.parse(result);
-
+            if (data.success === false || data.length === 0) {
+                TOPCO.showLoading(false);
+                return;
+            }
+            $('#divD1').removeClass('d-none');
             $.each(data, function (k, v) {
                 resultcocode = v.CoCode;
                 resultforminstid = v.FormInstID;
@@ -496,6 +499,11 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, ChangeData3
             });
 
             if (ChangeColumnType != undefined) {
+                if (SystemId === '2' || SystemId === '4') {
+                    $('#atcDocType_txt_Text').attr('disabled', true);
+                    $('#atcDocType').css('background-color', '#e9ecef');
+                }
+
                 $('[id=tableD2]').each(function () {
                     $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
                     $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
@@ -650,8 +658,11 @@ function addD1Row() {
         $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
         $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
     })
-    $('#atcDocType_txt_Text').attr('disabled', true);
-    $('#atcDocType').css('background-color', '#e9ecef');
+    if ($('#ddlSystemId select').val() === '2' || $('#ddlSystemId select').val() === '4') {
+        $('#atcDocType_txt_Text').attr('disabled', true);
+        $('#atcDocType').css('background-color', '#e9ecef');
+    }
+
     $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
 
     var table = $('#tableD1').find('tr #tableD2:eq(' + length + ')');
