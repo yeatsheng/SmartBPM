@@ -50,7 +50,7 @@ public class eForm211 : YZServiceHandler
                     formData.APP_EFORM_COMMON.FormInstID));
             }
         }
-        result = _frmSrv.GetAllUsersInStationA(formData);
+        result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
 
         return result;
     }

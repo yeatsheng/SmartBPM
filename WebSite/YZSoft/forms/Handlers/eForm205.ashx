@@ -45,7 +45,7 @@ public class eForm205 : YZServiceHandler
         return new RespData
         {
             success = true,
-            destinationUserA = _frmSrv.GetAllUsersInStationA(formData),
+            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
             cosignusers = _frmSrv.GetAllUsersInStationB(formData),
             hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
@@ -69,7 +69,7 @@ public class eForm205 : YZServiceHandler
     class RespData
     {
         public bool success { get; set; }
-        public string destinationUserA { get; set; }
+        public string DestinationUserA { get; set; }
         public string cosignusers { get; set; }
         public string hiredatedayofweek { get; set; }
     }
