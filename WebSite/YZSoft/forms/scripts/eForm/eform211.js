@@ -5,6 +5,7 @@ function applyDoTransaction(data) {
     if (!validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm211.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM211', 'DestinationUserA', resultData.DestinationUserA);
 
     return true;
 }
