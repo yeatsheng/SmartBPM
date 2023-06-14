@@ -49,7 +49,7 @@ public class FRM036Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string GetOriSigeUsers(Form036Data formData)
+    public string GetOriSignUsers(Form036Data formData)
     {
         var applyempno = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var eforminstids = new List<string>();
@@ -70,8 +70,10 @@ public class FRM036Service
         }
         if (formData.FRM036.SystemId.Equals("2"))
         {
-            k2 = GeteFormHistoryUsers(formData.APP_EFORM_COMMON.Cocode, string.Join(",", eforminstids.Select(x => "" + x + "")));
-            bpm = GetBPMFormHistoryUsers(string.Join(",", taskids.Select(x => "" + x + "")));
+            if (eforminstids.Count() > 0)
+                k2 = GeteFormHistoryUsers(formData.APP_EFORM_COMMON.Cocode, string.Join(",", eforminstids.Select(x => "" + x + "")));
+            if (taskids.Count() > 0)
+                bpm = GetBPMFormHistoryUsers(string.Join(",", taskids.Select(x => "" + x + "")));
             result = k2.Union(bpm).ToList();
         }
         if (formData.FRM036.SystemId.Equals("1"))
@@ -102,7 +104,7 @@ public class FRM036Service
         var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
-        var orisignusers = GetOriSigeUsers(formData).Split(';').ToList(); //原本原簽核人
+        var orisignusers = GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
         var orisupervisor = GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
         var newsignusers = orisignusers.Except(orisupervisor).ToList(); //過濾完階層主管的原簽核人
         newsignusers.RemoveAll(x => x == chairman || x == masterChairman || x == ceo || x == groupChairman); //高階主管移到階層主管剩下的就是原簽核人
@@ -146,8 +148,8 @@ public class FRM036Service
         else
         {
             bpChainId = "supers-3"; //預設簽核層級為總經理(supers-3)
-            //若原表單簽核人員工號(OriSigeUsers)欄位有執行長、董事長或集團董事長或系統類別 = WEB-ERP，則簽核層級改為執行長(supers-1)
-            if (new List<string> { ceo, chairman, groupChairman }.Any(x => formData.FRM036.OriSigeUsers == x) || formData.FRM036.SystemId.Equals("1"))
+            //若原表單簽核人員工號(OriSignUsers)欄位有執行長、董事長或集團董事長或系統類別 = WEB-ERP，則簽核層級改為執行長(supers-1)
+            if (new List<string> { ceo, chairman, groupChairman }.Any(x => formData.FRM036.OriSignUsers == x) || formData.FRM036.SystemId.Equals("1"))
             {
                 bpChainId = "supers-1";
             }
@@ -166,23 +168,23 @@ public class FRM036Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form036Data formData)
     {
-        var orisigeusers = GetOriSigeUsers(formData).Split(';').ToList();
+        var orisignusers = GetOriSignUsers(formData).Split(';').ToList();
         var stationASigners = GetOriSupervisor(formData).Split(';').ToList();
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        //若原表單簽核人員工號(OriSigeUsers)欄位有執行長且階層主管人員集合沒有，則階層主管人員集合加入執行長工號
-        if (orisigeusers.Contains(ceo) && !stationASigners.Contains(ceo))
+        //若原表單簽核人員工號(OriSignUsers)欄位有執行長且階層主管人員集合沒有，則階層主管人員集合加入執行長工號
+        if (orisignusers.Contains(ceo) && !stationASigners.Contains(ceo))
             stationASigners.Add(ceo);
-        //若原表單簽核人員工號(OriSigeUsers)欄位有董事長且階層主管人員集合沒有，則階層主管人員集合加入董事長工號
-        if (orisigeusers.Contains(chairman) && !stationASigners.Contains(chairman))
+        //若原表單簽核人員工號(OriSignUsers)欄位有董事長且階層主管人員集合沒有，則階層主管人員集合加入董事長工號
+        if (orisignusers.Contains(chairman) && !stationASigners.Contains(chairman))
             stationASigners.Add(chairman);
-        //若原表單簽核人員工號(OriSigeUsers)欄位有母公司(A)董事長且階層主管人員集合沒有，則階層主管人員集合加入母公司(A)董事長工號
-        if (orisigeusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
+        //若原表單簽核人員工號(OriSignUsers)欄位有母公司(A)董事長且階層主管人員集合沒有，則階層主管人員集合加入母公司(A)董事長工號
+        if (orisignusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
             stationASigners.Add(masterChairman);
-        //若原表單簽核人員工號(OriSigeUsers)欄位有集團董事長且階層主管人員集合沒有，則階層主管人員集合加入集團董事長工號
-        if (orisigeusers.Contains(groupChairman) && !stationASigners.Contains(groupChairman))
+        //若原表單簽核人員工號(OriSignUsers)欄位有集團董事長且階層主管人員集合沒有，則階層主管人員集合加入集團董事長工號
+        if (orisignusers.Contains(groupChairman) && !stationASigners.Contains(groupChairman))
             stationASigners.Add(groupChairman);
 
         var nextUsers = string.Join(";", stationASigners.ToArray());

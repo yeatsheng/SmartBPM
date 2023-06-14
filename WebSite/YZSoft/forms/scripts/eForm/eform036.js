@@ -19,7 +19,7 @@
         TOPCO.setFormValue('FRM036', 'DestinationUserF', resultData.DestinationUserF);
         TOPCO.setFormValue('FRM036', 'DestinationUserA', resultData.DestinationUserA);
         TOPCO.setFormValue('FRM036', 'MisAdminBpRoleId', resultData.MisAdminBpRoleId);
-        TOPCO.setFormValue('FRM036', 'OriSigeUsers', resultData.OriSigeUsers);
+        TOPCO.setFormValue('FRM036', 'OriSignUsers', resultData.OriSignUsers);
         TOPCO.setFormValue('FRM036', 'OriSupervisor', resultData.OriSupervisor);
     }
     return true;
@@ -430,6 +430,8 @@ function GetFormData(doctype) {
     var resultfolio = "";
     var resulturl = "";
     var resultweekno = "";
+
+    if (doctype !== undefined) return;
 
     TOPCO.showLoading();
     $.ajax({

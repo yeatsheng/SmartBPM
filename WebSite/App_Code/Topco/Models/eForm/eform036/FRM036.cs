@@ -4,7 +4,7 @@
 		public string CoCode { get; set; }
 		public string FormInstID { get; set; }
         public string SystemId { get; set; }
-	    public string OriSigeUsers { get; set; }
+	    public string OriSignUsers { get; set; }
 	    public string OriSupervisor { get; set; }
 }
 
