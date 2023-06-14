@@ -157,9 +157,10 @@ function doTransaction(data) {
 
     TOPCO.tempData = data;
 
-    //if (!validation(data)) return false;
+    if (!validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm207.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM207', 'DestinationUserA', resultData.DestinationUserA);
 
     if (resultData == null) {
         return false;

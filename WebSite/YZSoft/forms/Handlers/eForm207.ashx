@@ -30,11 +30,12 @@ public class eForm207 : YZServiceHandler
         _frmSrv = new FRM207Service(_dbSrv);
     }
 
-    public void DoTransaction(HttpContext context)
+    public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form207Data>();
         var ym = Convert.ToDateTime(formData.FRM207.Year + "/" + formData.FRM207.Month + "/01");
+        var result = new FRM207DestinationUser();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
         {
             ee.BeginTransaction();
@@ -51,6 +52,10 @@ public class eForm207 : YZServiceHandler
                 ee.Rollback();
             }
         }
+
+        result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+
+        return result;
     }
     private void DeleteForecast(IExecutionEngine ee, string cocode, string deptno, List<string> ym)
     {

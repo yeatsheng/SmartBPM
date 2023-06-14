@@ -30,10 +30,11 @@ public class eForm211 : YZServiceHandler
         _frmSrv = new FRM211Service(_dbSrv);
     }
 
-    public void DoTransaction(HttpContext context)
+    public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form211Data>();
+        var result = new FRM211DestinationUser();
         var bpStation = GetBPstation();
         //發個mail
         if (bpStation == "B")
@@ -49,5 +50,8 @@ public class eForm211 : YZServiceHandler
                     formData.APP_EFORM_COMMON.FormInstID));
             }
         }
+        result = _frmSrv.GetAllUsersInStationA(formData);
+
+        return result;
     }
 }
