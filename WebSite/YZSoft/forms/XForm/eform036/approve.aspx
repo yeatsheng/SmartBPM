@@ -275,104 +275,17 @@
                             </tfoot>
                         </table>
                     </div>
-                    <div class="row TBborder mt-4">
-                        <div class="col-12 ContentB bg-gray fw-bolder">
-                            <%=PageLangs.Get("EForm036_", "接案人處理")%>
+                    <div id="divDReceiver" runat="server" visible="false">
+                        <div class="row TBborder mt-4">
+                            <div class="col-12 ContentB bg-gray fw-bolder">
+                                <%=PageLangs.Get("EForm036_", "接案人處理")%>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                             <%=PageLangs.Get("EForm036_", "異動項目")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddl" runat="server" CssClass="w-75"></aspxform:XDropDownList>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                             CoCode
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtCoCode" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                             B2BUrl
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtB2BUrl" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                             AccountName
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtAccountName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-2 Title bg-gray">                          
-                             SubAccountName
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtSubAccountName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                            ContactCoCode
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtContactCoCode" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                             ContactDeptNo
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtContactDeptNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-2 Title bg-gray">                          
-                              ContactDeptName
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtContactDeptName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                             ContactEmpNo
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtContactEmpNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-2 Title bg-gray">                          
-                              ContactEmpName
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtContactEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                            ContactEmail
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtContactEmail" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                     <div class="row TBborder">
-                        <div class="col-12 ContentB bg-gray AlignC">
-                            <button class="btn btn-secondary" type="button" onclick=""><%=PageLangs.Get("EForm036_Confirm", "確認異動資料")%></button>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
-                             <%=PageLangs.Get("EForm036_", "執行結果")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblResult" CssClass="font-red" runat="server" Text="執行成功！"></aspxform:XLabel>
+                        <div class="row TBborder">
+                            <div class="col-12 ContentB">
+                                <button class="btn btn-secondary" type="button" onclick=""><%=PageLangs.Get("EForm036_Confirm", "確認異動資料")%></button>
+                                <aspxform:XLabel ID="lblResult" CssClass="font-red font-weight-bold" runat="server" Text="執行成功！"></aspxform:XLabel>
+                            </div>
                         </div>
                     </div>
                     <div class="mt-4">
