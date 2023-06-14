@@ -108,6 +108,7 @@ public class FRM036Service
         newsignusers.RemoveAll(x => x == chairman || x == masterChairman || x == ceo || x == groupChairman); //高階主管移到階層主管剩下的就是原簽核人
 
         var nextUsers = string.Join(";", newsignusers.ToArray());
+        nextUsers = GetWhereEmpNo(nextUsers);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -154,6 +155,7 @@ public class FRM036Service
             stationASigners = nextUsers.Split(';').ToList(); //階層主管簽核人員資料            
         }
         nextUsers = string.Join(";", stationASigners.ToArray());
+        nextUsers = GetWhereEmpNo(nextUsers);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -287,7 +289,7 @@ public class FRM036Service
     public List<string> GetERPHistoryUsers(string cocode, string doctype,string docnos)
     {
         var dt = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
         {
             var sql = string.Format(@"with s as (select distinct s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = @cocode and doc_type = @doctype and s.eFormInstID = @docnos
             and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=s.cocode and doc_type=s.doc_type and eFormInstID=s.eFormInstID and eFormAction in('START','RESTART')))
@@ -318,12 +320,40 @@ public class FRM036Service
         }
         return result;
     }
-        #region UI Data
-        /// <summary>
-        /// 取得系統類別資料
-        /// </summary>
-        /// <param name="cocode"></param>
-        /// <returns></returns>
+    #region 依照組織階層層級進行人員排序
+    public string GetWhereEmpNo(string EmpNo)
+    {
+        var whereEmpnos = string.Join(",", EmpNo.Split(';').Select(x => string.Format("'{0}'", x)));
+        var sql = string.Format(@"
+            with t as (
+              select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel
+              from dcd003$master
+              where length(empno) > 0 and instr('1,2',estatus) > 0 and empno in ({0})
+            ),
+            a as (
+              select empno,empnamec,cocode,xdatetime,adm_rank,dclass,dlevel
+              ,ROW_NUMBER() OVER (PARTITION BY empno ORDER BY empno,xdatetime,adm_rank DESC, dclass ASC, dlevel ASC) as rid
+              from t
+            )
+            select empno ,empnamec ,cocode 
+            from a
+            where rid = 1
+            order by adm_rank DESC, dclass ASC, dlevel ASC
+        ", whereEmpnos);
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var dt = ee.ExecuteDataTable(sql);
+            var result = dt.AsEnumerable().Select(r => r.Field<string>("EMPNO")).Distinct().ToList();
+            return string.Join(";", result.ToArray());
+        }
+    }    
+    #endregion
+    #region UI Data
+    /// <summary>
+    /// 取得系統類別資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
     public IEnumerable<FRM036_R1> GetSystem(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
