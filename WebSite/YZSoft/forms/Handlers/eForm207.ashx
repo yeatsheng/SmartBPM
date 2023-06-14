@@ -36,24 +36,31 @@ public class eForm207 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form207Data>();
         var ym = Convert.ToDateTime(formData.FRM207.Year + "/" + formData.FRM207.Month + "/01");
         var result = new FRM207DestinationUser();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        var bpStation = GetBPstation();
+        switch (bpStation)
         {
-            ee.BeginTransaction();
-            try
-            {
-                //DeleteForecast(ee, formData.FRM207.CoCode, formData.FRM207.DeptNo, new List<string> { ym.ToString("yyyyMM"), ym.AddMonths(1).ToString("yyyyMM"), ym.AddMonths(2).ToString("yyyyMM") });
-                InsertForecast(ee, formData);
-
-                ee.Commit();
-            }
-            catch (Exception ex)
-            {
-                _logSrv.Log(LogLevel.Information, ex, string.Format("業績預估表單儲存失敗：{0}", ex));
-                ee.Rollback();
-            }
+            case "A":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationA(formData);
+                break;
+            case "B":
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+                {
+                    ee.BeginTransaction();
+                    try
+                    {
+                        InsertForecast(ee, formData);
+                        ee.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        _logSrv.Log(LogLevel.Information, ex, string.Format("業績預估表單儲存失敗：{0}", ex));
+                        ee.Rollback();
+                    }
+                }
+                break;
+            default:
+                break;
         }
-
-        result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
 
         return result;
     }

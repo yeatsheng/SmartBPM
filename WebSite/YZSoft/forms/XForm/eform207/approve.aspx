@@ -259,7 +259,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform207.js?20230614001"></script>
+    <script src="../../scripts/eForm/eform207.js?20230614002"></script>
 </head>
 <body>
     <form runat="server">
@@ -586,7 +586,7 @@
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
-                return doTransaction(data);
+                return approveDoTransaction(data);
             }
 
             TOPCO.FnsReady.push(function () {

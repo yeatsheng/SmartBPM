@@ -3,5 +3,5 @@
 /// </summary>
 public class FRM207DestinationUser
 {
-    public string DestinationUserA { get; set; }
+    public string DestinationUserB { get; set; }
 }
