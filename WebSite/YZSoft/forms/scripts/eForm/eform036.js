@@ -22,6 +22,21 @@
         TOPCO.setFormValue('FRM036', 'OriSignUsers', resultData.OriSignUsers);
         TOPCO.setFormValue('FRM036', 'OriSupervisor', resultData.OriSupervisor);
     }
+
+    //為了不要上呈後，將階層主管簽核資料蓋掉，需要加上判斷
+    if ($('#hidBpStation').val() == '' || ($('#hidBpStation').val() == 'A' && YZSoft.LoginUser.Account != $('#hidGroupChairman').val()))
+        TOPCO.setFormValue('FRM036', 'DestinationUserA', resultData.DestinationUserA);
+
+    //action為送件則略過集董簽核
+    if ($('#hidIsReportToChairman').val() == 'NO') {
+        var groupChairman = $('#hidGroupChairman').val();
+        var destinationuserA = resultData.DestinationUserA;
+        if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0) {
+            destinationuserA = destinationuserA.replace(';' + groupChairman, '');
+            TOPCO.setFormValue('FRM036', 'DestinationUserA', destinationuserA);
+        }
+    }
+
     return true;
 }
 function validation(data) {

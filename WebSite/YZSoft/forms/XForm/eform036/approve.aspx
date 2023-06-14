@@ -20,7 +20,10 @@
         var d1Table = "FRM036_D1";
         var d2Table = "FRM036_D2";
         var srv = new FRM036Service(_dbSrv);
+        var _procSrv = new ProcessService();
         var formData = GetFormData<Form036Data>();
+        var bpStation = GetBPstation();
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
         atcReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
         atcReceiver.DataBind();
@@ -58,9 +61,16 @@
         hidChangeData3.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData3.XDataBind,hidChangeColumnType.XDataBind);
         hidFormUrl.HiddenExpress = string.Format("javascript('UrlValue',{0})", hidFormUrl.XDataBind);
 
+        //在集團董事長的前一個簽核者關卡，上呈集團董事長勾選不需要時，顯示上呈按鈕
+        if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
+        {
+            uceFormApply.HasReportTo = true;
+            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+        }
+        hidGroupChairman.Value = groupChairman;
+
         if (Request["tid"] != null)
         {
-            var bpStation = GetBPstation();
             hidBpStation.Value = bpStation ;
 
             if (bpStation.Equals("C"))
@@ -393,6 +403,8 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidIsReportToChairman" runat="server">
+                <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -401,8 +413,8 @@
             return applyDoTransaction(data);
 		}
 
-		TOPCO.FnBeforeSubmit = function (data) {
-            return applyDoTransaction(data);
+        TOPCO.FnBeforeSubmit = function (data, action) {
+            return applyDoTransaction(data, action);
 		}
 		
 		TOPCO.FnsReady.push(function () {
