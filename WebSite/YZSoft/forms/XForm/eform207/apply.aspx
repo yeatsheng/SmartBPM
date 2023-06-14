@@ -690,7 +690,7 @@
 
                 TOPCO.FnBeforeSubmit = function (data) {
                     //送件前事件
-                    return validation(data);
+                    return applyDoTransaction(data);
                 }
             });
 
