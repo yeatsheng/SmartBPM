@@ -97,7 +97,8 @@
         hidNewWeek.XDataBind = hidNewWeek.GetBPMBindingString(d2Table);
         hidOldProjectNo.XDataBind = hidOldProjectNo.GetBPMBindingString(d2Table);
         hidNewProjectNo.XDataBind = hidNewProjectNo.GetBPMBindingString(d2Table);
-
+        hidReportSeriNo.XDataBind = hidReportSeriNo.GetBPMBindingString(d2Table);
+        hidReportSeq.XDataBind = hidReportSeq.GetBPMBindingString(d2Table);
 
 
 
@@ -129,6 +130,8 @@
         hidOldJobType.HiddenExpress = string.Format("javascript('JobTypeValueChange',{0})", ddlSourceData.XDataBind);
         hidSourceData1.Express = string.Format("javascript('SourceTextValueChange',{0})", ddlSourceData.XDataBind);
         hidSourceData1.HiddenExpress = string.Format("javascript('SourceTextValueChange',{0})", ddlSourceData.XDataBind);
+        hidReportSeriNo.HiddenExpress = string.Format("javascript('SerinoSeqValueGet',{0},\"serino\")", ddlSourceData.XDataBind);
+        hidReportSeq.HiddenExpress = string.Format("javascript('SerinoSeqValueGet',{0},\"seq\")", ddlSourceData.XDataBind);
         hidSourceData2.Express = string.Format("javascript('OldWorkTypeValueChange',{0})", ddlOldWorkType.XDataBind);
         hidSourceData2.HiddenExpress = string.Format("javascript('OldWorkTypeValueChange',{0})", ddlOldWorkType.XDataBind);
         hidNewJobType.Express = string.Format("javascript('JobTypeValueChange',{0})", ddlChangeData.XDataBind);
@@ -403,6 +406,8 @@
                                                                 <aspxform:XTextBox ID="hidOldJobType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldWeek" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldProjectNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidReportSeriNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidReportSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>

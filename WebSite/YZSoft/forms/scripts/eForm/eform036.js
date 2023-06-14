@@ -240,6 +240,10 @@ function ControlTypeValueChange(val, e, target) {
     }
     return true;
 }
+function SerinoSeqValueGet(val,type, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').attr(type));
+    return true;
+}
 //異動欄位切換帶出原始資料控件
 function SourceControlTypeValueChange(val, type, e, target) {
     var result = '';
@@ -298,8 +302,8 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 if (content.length > 30) {
                     var text = content.substring(0, 30) + '...';
                     $(target).find('select option').eq(i).html(text);
-                    $(target).find('select option').eq(i).attr('title', content);
                 }
+                $(target).find('select option').eq(i).attr('title', content);
             }
         }
         else {
@@ -821,15 +825,15 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
     $.each(data, function (k, v) {
         var workitemdata = v.JOB_TYPE + '-' + v.LAYER_DESC1;
         var workmemojobdata = v.JOB_TYPE + '_' + v.MEMO_JOB;
-        resultjobtype.add(workitemdata);
-        resultmemojob.add(workmemojobdata);
+        resultjobtype.add({ workitemdata : workitemdata , serino : v.SERINO , seq : v.SEQ });
+        resultmemojob.add({ workmemojobdata : workmemojobdata , serino : v.SERINO });
     });
     if (val == '3' || val == '4' || val == '5') {
         $(target).removeClass('d-none');
         $(target).find('select').append($('<option>').val('0').text('請選擇...'));
         resultjobtype.forEach(function (value) {
-            var resultworkitemdata = value.split('-');
-            $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(value));
+            var resultworkitemdata = value.workitemdata.split('-');
+            $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(value.workitemdata).attr('serino',value.serino).attr('seq',value.seq));
         });
         if (oldjobtype === undefined || oldjobtype === '')
             $(target).find('select').val('0');
@@ -843,8 +847,8 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
             $(target).find('select').append($('<option>').val('0').text('請選擇...'));
             $(labelsource).hide();
             resultmemojob.forEach(function (value) {
-                var resultmemojobdata = value.split('_');
-                $(target).find('select').append($('<option>').val(resultmemojobdata[0]).text(resultmemojobdata[1]));
+                var resultmemojobdata = value.workmemojobdata.split('_');
+                $(target).find('select').append($('<option>').val(resultmemojobdata[0]).text(resultmemojobdata[1]).attr('serino', value.serino));
             });
             if (oldjobtype === undefined || oldjobtype === '')
                 $(target).find('select').val('0');
@@ -855,9 +859,10 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
             $(target).addClass('d-none');
             $(labelsource).show();
             if (sourcedata === undefined || sourcedata === '')
-                $(labelsource).find('span').text(resultmemojob.values().next().value.split('_')[1]);
+                $(labelsource).find('span').text(resultmemojob.values().next().value.workmemojobdata.split('_')[1]);
             else
                 $(labelsource).find('span').text(sourcedata);
+            $(labelsource).parent().find('#hidReportSeriNo input').val(resultmemojob.values().next().value.serino);
         }
     }
     if (val == '7') {
