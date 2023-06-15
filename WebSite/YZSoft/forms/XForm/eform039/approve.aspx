@@ -22,6 +22,9 @@
         var srv = new FRM039Service(_dbSrv);
         var formData = GetFormData<Form039Data>();
         uceFormHeader.FormName = PageLangs.Get("eform039_FormName", "電腦設備申請單");
+        lblSupplyTitle.Text = PageLangs.Get("eform039_Supply", "供應商");
+        lblAfterAssetNoTitle.Text = PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號");
+
         tableD1.SetGridAttr(d1Table);
 
         lblItemName.XDataBind = lblItemName.GetBPMBindingString(d1Table);
@@ -31,34 +34,6 @@
 
         hidBpStation.Value = GetBPstation();
 
-        if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
-        {
-            txbType.XDataBind = txbType.GetBPMBindingString(d1Table);
-            txbSeq.XDataBind = txbSeq.GetBPMBindingString(d1Table);
-            txbRentNo.XDataBind = txbRentNo.GetBPMBindingString(d1Table);
-            txbAmount.XDataBind = txbAmount.GetBPMBindingString(d1Table);
-
-            divC_GStationTypeSeq.Visible = true;
-            divC_GStationRentNoAmount.Visible = true;
-
-            divStationTypeSeq.Visible = false;
-            div_StationRentNoAmount.Visible = false;
-        }
-        else
-        {
-            lblType.XDataBind = lblType.GetBPMBindingString(d1Table);
-            lblSeq.XDataBind = lblSeq.GetBPMBindingString(d1Table);
-            lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
-
-            hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
-            lblAmount.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidAmount.XDataBind);
-
-            divC_GStationTypeSeq.Visible = false;
-            divC_GStationRentNoAmount.Visible = false;
-
-            divStationTypeSeq.Visible = true;
-            div_StationRentNoAmount.Visible = true;
-        }
 
         if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1)
         {
@@ -87,22 +62,54 @@
         {
             tbSupply.Visible = false;//預設隱藏
         }
-        if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
+
+        if (Array.IndexOf(new string[] { "A", "H", "B" }, GetBPstation()) != -1)
         {
-            tbSupply.Visible = true;//預設隱藏
+            divC_GStationTypeSeq.Visible = false;
+            divC_GStationRentNoAmount.Visible = false;
+            divStationTypeSeq.Visible = false;
+            div_StationRentNoAmount.Visible = false;
+        }
+        else if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
+        {
+            txbType.XDataBind = txbType.GetBPMBindingString(d1Table);
+            txbSeq.XDataBind = txbSeq.GetBPMBindingString(d1Table);
+            txbRentNo.XDataBind = txbRentNo.GetBPMBindingString(d1Table);
+            txbAmount.XDataBind = txbAmount.GetBPMBindingString(d1Table);
+
+            tbSupply.Visible = true;
             txtSupply.XDataBind = txtSupply.GetBPMBindingString(masterTable);
             spaSupply.Visible = true;
             txtSupply.Visible = true;
             lblSupply.Visible = false;
             spaSupplyMSG.Visible = true;
+
+            divC_GStationTypeSeq.Visible = true;
+            divC_GStationRentNoAmount.Visible = true;
+
+            divStationTypeSeq.Visible = false;
+            div_StationRentNoAmount.Visible = false;
         }
         else
         {
+            lblType.XDataBind = lblType.GetBPMBindingString(d1Table);
+            lblSeq.XDataBind = lblSeq.GetBPMBindingString(d1Table);
+            lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
+
+            hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
+            lblAmount.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidAmount.XDataBind);
+
             lblSupply.XDataBind = lblSupply.GetBPMBindingString(masterTable);
             spaSupply.Visible = false;
             txtSupply.Visible = false;
             lblSupply.Visible = true;
             spaSupplyMSG.Visible = false;
+
+            divC_GStationTypeSeq.Visible = false;
+            divC_GStationRentNoAmount.Visible = false;
+
+            divStationTypeSeq.Visible = true;
+            div_StationRentNoAmount.Visible = true;
         }
 
         lblOffAreaName.XDataBind = lblOffAreaName.GetBPMBindingString(masterTable);
@@ -140,7 +147,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
 
-                   <%-- <div>
+                    <%-- <div>
                         <input type="text" id="hidTip" runat="server">
                     </div>--%>
                     <!-- 各表單內容 -->
@@ -180,7 +187,7 @@
                                         <div class="col text-left pl-3 pr-0">
                                             <div>
                                                 <span id="spaAfterAssetNo" class="font-red" runat="server" visible="false">*</span>
-                                                <%=PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號")%>
+                                                <aspxform:XLabel ID="lblAfterAssetNoTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div><%=PageLangs.Get("eform039_AfterAssetNoMemo", "(總務填)")%></div>
                                         </div>
@@ -255,7 +262,7 @@
                                     <div>
                                         <div>
                                             <span id="spaSupply" class="font-red" runat="server">*</span>
-                                            <%=PageLangs.Get("eform039_Supply", "供應商")%>
+                                            <aspxform:XLabel ID="lblSupplyTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                     </div>
                                 </td>

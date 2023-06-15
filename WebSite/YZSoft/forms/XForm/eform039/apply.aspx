@@ -20,6 +20,9 @@
         var d1Table = "FRM039_D1";
         var srv = new FRM039Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform039_FormName", "電腦設備申請單");
+        lblItemTitle.Text = PageLangs.Get("eform039_ItemType", "項目");
+        lblOffAreaTitle.Text = PageLangs.Get("eform039_OffArea", "辦公區域");
+        lblRemarkTitle.Text = PageLangs.Get("eform039_Remark", "申請說明");
 
         ddlItemType.Items.Add(new ListItem("", "-1"));
         ddlItemType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlItemType_{0}", "1"), "PC"), "1"));
@@ -99,7 +102,8 @@
                                         <div class="mt-2 mb-2">
                                             <div class="mt-2">
                                                 <span class="font-red">*</span>
-                                                <%=PageLangs.Get("eform039_ItemType", "項目")%>
+                                                <aspxform:XLabel ID="lblItemTitle" runat="server"></aspxform:XLabel>
+
                                             </div>
                                             <div class="mt-2">
                                                 <%=PageLangs.Get("eform039_ItemTypeEmail", "(新增:公用Email帳號)")%>
@@ -183,7 +187,8 @@
                             <tr class="bg-white">
                                 <td class="table-secondary  text-center align-middle col-3">
                                     <span class="font-red">*</span>
-                                    <%=PageLangs.Get("eform039_OffArea", "辦公區域")%>
+                                    <aspxform:XLabel ID="lblOffAreaTitle" runat="server"></aspxform:XLabel>
+                                    
                                 </td>
                                 <td class="col-9 text-left">
                                     <aspxform:XDropDownList ID="ddlOffArea" runat="server" CssClass="w-25">
@@ -216,7 +221,7 @@
                             <tr class="bg-white">
                                 <td class="table-secondary text-center align-middle col-3">
                                     <span class="font-red">*</span>
-                                    <%=PageLangs.Get("eform039_Remark", "申請說明")%>
+                                    <aspxform:XLabel ID="lblRemarkTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-9 text-left">
                                     <span class="font-red "><%=PageLangs.Get("eform039_RemarkMemo", "公用Email帳號請登打在此")%></span>

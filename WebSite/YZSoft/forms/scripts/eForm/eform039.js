@@ -29,7 +29,7 @@
                     TOPCO.setFormValue('FRM039', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM039', 'DestinationUserA', data.DestinationUserA);
                 }
-            
+
             } catch (e) {
                 doTransactionresult = false;
                 return;
@@ -51,26 +51,32 @@ function validation(data) {
     var msg = '';
     var result = true;
     var frm039 = data['FormData']['FRM039'];
+    $("div[id=lblOffAreaTitle]").find('span').removeClass('font-red');
+    $("div[id=lblRemarkTitle]").find('span').removeClass('font-red');
+    $("div[id=lblSupplyTitle]").find('span').removeClass('font-red');
 
     if (frm039['OffArea'] == '-1') {
         result = false;
         msg += validateMsg['ddlOffAreaValue'] + '\n';
-        $('#ddlOffArea').focus();
+        $("div[id=lblOffAreaTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
+        $('#ddlOffArea').focus();
         return false;
     }
     if (frm039['Remark'] == '' || frm039['Remark'].trim().length == 0) {
         result = false;
         msg += validateMsg['txtRemarkValue'] + '\n';
-        $('#txtRemark').focus();
+        $("div[id=lblRemarkTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
+        $('#txtRemark').focus();
         return false;
     }
     if (Array("C", "G").indexOf($('#hidBpStation').val()) != -1 && frm039['Supply'].trim().length == 0) {
         result = false;
         msg += validateMsg['SupplyValue'] + '\n';
-        $('#txtSupply').focus();
+        $("div[id=lblSupplyTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
+        $('#txtSupply').focus();
         return false;
     }
 
@@ -83,6 +89,8 @@ function validationD1(data) {
     var msg = '';
     var hasEmailApply = 0;
     var frm039_D1 = data['FormData']['FRM039_D1'];
+    $("div[id=lblItemTitle]").find('span').removeClass('font-red');
+    $("div[id=lblAfterAssetNoTitle]").find('span').removeClass('font-red');
     if (frm039_D1.length == 0) {
         result = false;
         msg += validateMsg['ApplyItemNullValue'] + '\n';
@@ -93,12 +101,14 @@ function validationD1(data) {
         if (frm039_D1[i].ItemType == '-1') {
             result = false;
             msg += validateMsg['ddlItemTypeValue'] + '\n';
+            $("div[id=lblItemTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }
         if ($('#hidBpStation').val() == 'F' && frm039_D1[i].AfterAssetNo.trim().length == 0) {
             result = false;
             msg += validateMsg['AfterAssetNoValue'] + '\n';
+            $("div[id=lblAfterAssetNoTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }
