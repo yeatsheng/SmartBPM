@@ -6,7 +6,8 @@
 		public int DocSeq { get; set; }
 	    public string OtherSideCompilation { get; set; }
      	public string OtherSideFullName { get; set; }
-    	
+
+	    public int SN { get; set; }
 
 }
 

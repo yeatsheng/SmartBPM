@@ -7,7 +7,7 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 
 /// <summary>
-/// FRM012Service 的摘要描述
+/// FRM106Service 的摘要描述
 /// </summary>
 public class FRM106Service
 {
@@ -334,6 +334,160 @@ ORDER BY A.EMPNO";
         }
     }
 
-    
+    //SharedService範例
+    //法務主管(B)關卡且「合約案號」為空：送單後寫入合約資料
+    public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
+    {
+        try
+        {
+            var sql = @"
+                INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]([Title], [CurrentVersion], [CoCode], [ApplyDeptNo], 
+[ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], 
+[SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
+VALUES(@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, 
+@ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, 
+@SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime)
+            
+";
+
+//select @Title as 'Title',@Object as 'Object', @CurrentVersion as 'CurrentVersion' ,@CoCode as 'CoCode' ,@ApplyDeptNo as 'ApplyDeptNo',
+//@ApplyDeptName as 'ApplyDeptName', @ApplyUser as 'ApplyUser', @ApplyUserName as 'ApplyUserName', @LegalTaker as 'LegalTaker',@LegalTakerName as 'LegalTakerName',@ApplyDate as 'ApplyDate',@Type as 'Type',@Memo as 'Memo',@EscalationDate as 'EscalationDate',@EscalationPeriod as 'EscalationPeriod',
+//@SignetStatus as 'SignetStatus',@XStatus as 'XStatus',@XUser as 'XUser',@XUserName as 'XUserName',@XDatetime as 'XDatetime',      
+            var sqlParams = new
+            {
+                Title = formData.FRM106.ContractName,
+                //Object = fRM106_D1.OtherSideFullName,
+                //Object = formData.FRM106_D1.OtherSideFullName,
+                CurrentVersion = "1",
+                CoCode = formData.APP_EFORM_COMMON.Cocode,
+                ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
+                ApplyUser = formData.FRM106.SalesmanEmpNo,
+                ApplyUserName = formData.FRM106.SalesmanEmpName,
+                LegalTaker = formData.FRM106.LegalEmpNo,
+                LegalTakerName = formData.FRM106.LegalEmpName,
+                ApplyDate = DateTime.Now.Date,
+                Type = "1",
+                Memo = string.Empty,
+                EscalationDate = null as DateTime?,
+                EscalationPeriod = "3",
+                SignetStatus = "4",
+                XStatus = "0",
+
+                XUser = loginUser.UserID,
+                XUserName = loginUser.UserName,
+                XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+
+
+            };
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                return ee.Execute(sql, sqlParams) > 0;
+            }
+        }
+        catch (Exception ex)
+        {
+            //_logSrv.Log(LogLevel.Information, ex);
+        }
+        return false;
+    }
+
+    //法務主管(B)關卡 且 「需求」選擇”既有合約(續約、增補、終止)-接續前一案號”：送單後更新合約的用印狀態為4(審核中)
+    public bool UPDATE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
+    {
+        try
+        {
+
+            var sql = @"
+            UPDATE [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+            SET [SignetStatus] = @SignetStatus, [LegalTaker] = @LegalTaker, [LegalTakerName] = @LegalTakerName
+            WHERE [Code] = @Code AND [CoCode] = @CoCode
+        ";
+
+            var sqlParams = new
+            {
+                Title = formData.FRM106.ContractName,
+                Code = formData.FRM106.ContractCode,
+                CoCode = "A",
+                SignetStatus = "4",    //@SignetStats：4或5           
+                LegalTaker = "03052",
+                LegalTakerName = "卓震生",
+
+                //Title = formData.FRM106.ContractName,
+                //Code = formData.FRM106.ContractCode,
+                //CoCode = formData.APP_EFORM_COMMON.Cocode,
+                //SignetStatus = "4",    //@SignetStats：4或5           
+                //LegalTaker = formData.FRM106.LegalEmpNo,
+                //LegalTakerName = formData.FRM106.LegalEmpName,
+
+            };
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                return ee.Execute(sql, sqlParams) > 0;
+            }
+        }
+        catch (Exception ex)
+        {
+            //_logSrv.Log(LogLevel.Information, ex);
+        }
+        return false;
+    }
+
+    //094範例
+    public bool SaveToCNTAnnounce(Form094Data formData, UserInfoModel loginUser, out int cntid)
+    {
+        var sql = @"
+            INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType,CateId,Cocode,Deptno,Suser,Sequence,Subject,Abstract,Description,Url,FormInstId,PublishedDate,ExpiredDate,XUser,XUserName,XDatetime,Status,Guoup)
+            VALUES(@AnnounceType,@CateId,@Cocode,@Deptno,@Suser,@Sequence,@Subject,@Abstract,@Description,@Url,@FormInstId,@PublishedDate,@ExpiredDate,@XUser,@XUserName,@XDatetime,@Status,@Guoup)
+            select max(CntId) from TOPCO.dbo.CNT_ANNOUNCE
+        ";
+        var sqlParams = new
+        {
+            AnnounceType = formData.FRM094.EIPAnnounceClassValue,
+            CateId = formData.FRM094.EIPAnnounceDeptValue,
+            Cocode = formData.APP_EFORM_COMMON.Cocode,
+            Deptno = formData.APP_EFORM_COMMON.ApplyEmpNo,
+            Suser = formData.APP_EFORM_COMMON.ApplyEmpNo,
+            Sequence = 0,
+            Subject = formData.FRM094.EIPAnnounceTopic,
+            Abstract = string.Empty,
+            Url = formData.FRM094.EIPAnnounceLinkURL,
+            FormInstId = formData.APP_EFORM_COMMON.FormInstID,
+            PublishedDate = formData.FRM094.EIPAnnounceDateS,
+            ExpiredDate = formData.FRM094.EIPAnnounceDateE,
+            XUser = loginUser.UserID,
+            XUserName = loginUser.UserName,
+            XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+            Status = 0,
+            Guoup = formData.FRM094.EIPAnnounceCocodeList,
+        };
+
+        cntid = -1;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            ee.BeginTransaction();
+
+            int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out cntid);
+
+            if (formData.FRM094_D1.Any())
+            {
+                sql = "INSERT INTO [dbo].[CNT_ANNOUNCE_PERMISSION]([CntId],[ExcludeCoCode],[ExcludeDeptNo]) VALUES(@CntId,@ExcludeCoCode,@ExcludeDeptNo)";
+                foreach (var d1 in formData.FRM094_D1)
+                {
+                    ee.Execute(sql, new
+                    {
+                        CntId = cntid,
+                        ExcludeCoCode = d1.CoCode,
+                        ExcludeDeptNo = d1.ExcludeDeptNo,
+                    });
+                }
+            }
+
+            ee.Commit();
+        }
+        return true;
+    }
 
 }
