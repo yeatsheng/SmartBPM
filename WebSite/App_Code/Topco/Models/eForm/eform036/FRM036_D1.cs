@@ -7,7 +7,8 @@ public class FRM036_D1
         public string FormCoCode { get; set; }
         public string FormDocNo { get; set; }
         public string FormUrl { get; set; }
-        public string DocDate { get; set; }
+        public string OldDocDate { get; set; }
+        public string NewDocDate { get; set; }
         public string DocType { get; set; }
         public string ReportNo { get; set; }
 }

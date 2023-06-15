@@ -72,7 +72,8 @@
         hidFormFolio.XDataBind = hidFormFolio.GetBPMBindingString(d1Table);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(d1Table);
         lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
-        hidDocDate.XDataBind = hidDocDate.GetBPMBindingString(d1Table);
+        hidOldDocDate.XDataBind = hidOldDocDate.GetBPMBindingString(d1Table);
+        hidNewDocDate.XDataBind = hidNewDocDate.GetBPMBindingString(d1Table);
         hidDocType.XDataBind = hidDocType.GetBPMBindingString(d1Table);
         hidDocTypeName.XDataBind = hidDocTypeName.GetBPMBindingString(d1Table);
         hidReportNo.XDataBind = hidReportNo.GetBPMBindingString(d1Table);
@@ -354,7 +355,8 @@
                                                     <div class="col-12 pt-2 pb-2">
                                                         <button class="btn btn-danger" style="height: 38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
                                                         <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
-                                                        <aspxform:XTextBox ID="hidDocDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidOldDocDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidNewDocDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidDocType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidDocTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidReportNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -515,6 +517,7 @@
                 var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
                 var changecolumn = [];
                 var sourcedata1 = [];
+                var sourcedata2 = [];
                 var changedata1 = [];
                 var changedata3 = [];
                 var oldjobtype = [];
@@ -547,6 +550,7 @@
                         var row = agent.FormTablesByName.FRM036_D2.Rows[i];
                         changecolumn.push(row['ChangeColumnType']);
                         sourcedata1.push(row['SourceData1']);
+                        sourcedata2.push(row['SourceData2']);
                         changedata1.push(row['ChangeData1']);
                         changedata3.push(row['ChangeData3']);
                         oldjobtype.push(row['OldJobType']);
@@ -556,7 +560,7 @@
                         newweek.push(row['NewWeek']);
                         newproj.push(row['NewProjectNo']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid);
                 }
             });
             validateMsg = {

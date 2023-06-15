@@ -281,8 +281,15 @@
                             </div>
                         </div>
                         <div class="row TBborder">
-                            <div class="col-12 ContentB">
-                                <button id="btnChange" class="btn btn-secondary" type="button" onclick="ChangeReportData();"><%=PageLangs.Get("EForm036_Confirm", "確認異動資料")%></button>
+                            <div class="col-12 ContentB AlignC">
+                                <button id="btnChange" class="btn btn-secondary" type="button" onclick="ChangeReportData();"><%=PageLangs.Get("EForm036_Confirm", "確認異動資料")%></button>                        
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm036_", "執行結果")%>
+                            </div>
+                            <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblResult" CssClass="font-red font-weight-bold" runat="server"></aspxform:XLabel>
                             </div>
                         </div>

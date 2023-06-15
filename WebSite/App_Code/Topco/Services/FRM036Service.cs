@@ -1001,7 +1001,7 @@ public class FRM036Service
             {
                 forminstid = d1.FormInstID;
                 reportno = d1.ReportNo;
-                docdate = d1.DocDate;
+                docdate = !string.IsNullOrEmpty(d1.NewDocDate) ? d1.NewDocDate : d1.OldDocDate;
 
                 foreach (var d2 in formData.FRM036_D2)
                 {

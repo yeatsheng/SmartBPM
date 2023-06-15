@@ -73,81 +73,89 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
-        for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
-            var changecolumntype = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').val();
-            var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
-            var $source = $tr.find('#hidSourceData1 input');
-            var $change = $tr.find('#hidChangeData1 textarea');
-            var $worktype = $tr.find('#hidNewWorkType input');
-            var $oldworktype = $tr.find('#ddlOldWorkType select');
-            var $newworktype = $tr.find('#ddlNewWorkType0 select');
-            var $newworktype1 = $tr.find('#ddlNewWorkType1 select');
-            var $sourcedata3 = $tr.find('#ddlSourceData3 select');
-            var $changedata3 = $tr.find('#ddlChangeData3 select');
-            var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
-            var rowd2Num = $tr.find('#gnoD2 span').html();
-
-            if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
-                msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
-                result = false;
-                if (msg != '') alert(msg);
-                return false;
-            }
-
-            if ($.trim($source.val()) === $.trim($change.val())) {
-                msg += '異動前與異動後資料不可相同!';
-                result = false;
-                if (msg != '') alert(msg);
-                return false;
-            }
-
-
-            if ($.trim($source.val()).indexOf('請選擇') != -1 || $.trim($change.val()).indexOf('請選擇') != -1) {
-                msg += '請選擇異動資料!';
-                result = false;
-                if (msg != '') alert(msg);
-                return false;
-            }
-
-            if (systemid === '3' && systemsubid === '3') {
-                if (changecolumntype === '3') {
-                    if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype.val() === '0') {
-                        msg += '請選擇異動資料!';
-                        result = false;
-                        if (msg != '') alert(msg);
-                        return false;
-                    }
-                }
-                if (changecolumntype === '4') {
-                    if ($.trim($oldworktype.val()) === $.trim($newworktype1.val())) {
-                        msg += '異動前與異動後資料不可相同!';
-                        result = false;
-                        if (msg != '') alert(msg);
-                        return false;
-                    }
-                    if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype1.val() === '0') {
-                        msg += '請選擇異動資料!';
-                        result = false;
-                        if (msg != '') alert(msg);
-                        return false;
-                    }
-                }
-                if (changecolumntype === '5') {
-                    if ($.trim($sourcedata3.val()) === $.trim($changedata3.val())) {
-                        msg += '異動前與異動後資料不可相同!';
-                        result = false;
-                        if (msg != '') alert(msg);
-                        return false;
-                    }
-                    if ($changedata3.val() === '0') {
-                        msg += '請選擇異動資料!';
-                        result = false;
-                        if (msg != '') alert(msg);
-                        return false;
-                    }
-                }
-            }
+        if ($('#tableD1 tr #ddlChangeColumnType').length === 0) {
+            msg += ("請選擇要異動的資料" + '\n');
+            result = false;
+            if (msg != '') alert(msg);
+            return false;
         }
+        else {
+            for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
+                var changecolumntype = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').val();
+                var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
+                var $source = $tr.find('#hidSourceData1 input');
+                var $change = $tr.find('#hidChangeData1 textarea');
+                var $worktype = $tr.find('#hidNewWorkType input');
+                var $oldworktype = $tr.find('#ddlOldWorkType select');
+                var $newworktype = $tr.find('#ddlNewWorkType0 select');
+                var $newworktype1 = $tr.find('#ddlNewWorkType1 select');
+                var $sourcedata3 = $tr.find('#ddlSourceData3 select');
+                var $changedata3 = $tr.find('#ddlChangeData3 select');
+                var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
+                var rowd2Num = $tr.find('#gnoD2 span').html();
+
+                if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
+                    msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
+                    result = false;
+                    if (msg != '') alert(msg);
+                    return false;
+                }
+
+                if ($.trim($source.val()) === $.trim($change.val())) {
+                    msg += '異動前與異動後資料不可相同!';
+                    result = false;
+                    if (msg != '') alert(msg);
+                    return false;
+                }
+
+
+                if ($.trim($source.val()).indexOf('請選擇') != -1 || $.trim($change.val()).indexOf('請選擇') != -1) {
+                    msg += '請選擇異動資料!';
+                    result = false;
+                    if (msg != '') alert(msg);
+                    return false;
+                }
+
+                if (systemid === '3' && systemsubid === '3') {
+                    if (changecolumntype === '3') {
+                        if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype.val() === '0') {
+                            msg += '請選擇異動資料!';
+                            result = false;
+                            if (msg != '') alert(msg);
+                            return false;
+                        }
+                    }
+                    if (changecolumntype === '4') {
+                        if ($.trim($oldworktype.val()) === $.trim($newworktype1.val())) {
+                            msg += '異動前與異動後資料不可相同!';
+                            result = false;
+                            if (msg != '') alert(msg);
+                            return false;
+                        }
+                        if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype1.val() === '0') {
+                            msg += '請選擇異動資料!';
+                            result = false;
+                            if (msg != '') alert(msg);
+                            return false;
+                        }
+                    }
+                    if (changecolumntype === '5') {
+                        if ($.trim($sourcedata3.val()) === $.trim($changedata3.val())) {
+                            msg += '異動前與異動後資料不可相同!';
+                            result = false;
+                            if (msg != '') alert(msg);
+                            return false;
+                        }
+                        if ($changedata3.val() === '0') {
+                            msg += '請選擇異動資料!';
+                            result = false;
+                            if (msg != '') alert(msg);
+                            return false;
+                        }
+                    }
+                }
+            }
+        }      
     }
 
     if (msg != '') alert(msg);
@@ -493,7 +501,7 @@ function GetFormData(doctype) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId) {
+function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -568,6 +576,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, ChangeData3
                         $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val(SourceData1[i]);
                     }
                     $('#tableD1').find('tr #hidSourceData1:eq(' + i + ') input').val(SourceData1[i]);
+                    $('#tableD1').find('tr #hidSourceData2:eq(' + i + ') input').val(SourceData2[i]);
                     $('#tableD1').find('tr #hidOldJobType:eq(' + i + ') input').val(OldJobType[i]);
 
                     if (change === 'TextBox') {
@@ -666,7 +675,7 @@ function addD1Row() {
             var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
             var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
             $("div[id=hidProjectNo]").eq(length).find('input').val(projno); //專案編號
-            $("div[id=hidDocDate]").eq(length).find('input').val(projdate); //日報日期
+            $("div[id=hidOldDocDate]").eq(length).find('input').val(projdate); //原日報日期
             GetWorkData(projdate, projno, $("div[id=divdata]").eq(length));
         }
     }
@@ -1210,6 +1219,8 @@ function SetNewDate(target) {
     else
         val = formatInputDate(new Date($(target).val()));
     $(target).parent().parent().parent().find('#hidChangeData1 textarea').val(val);
+    var docdate = val.replace(/\//g, '');
+    $(target).parent().parent().parent().parent().parent().parent().parent().find('#hidNewDocDate input').val(docdate); //異動後日期
 }
 
 function PlagFormValue(val, e, target) {
