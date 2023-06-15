@@ -72,6 +72,7 @@
         hidFormFolio.XDataBind = hidFormFolio.GetBPMBindingString(d1Table);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(d1Table);
         lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
+        hidDocDate.XDataBind = hidDocDate.GetBPMBindingString(d1Table);
         hidDocType.XDataBind = hidDocType.GetBPMBindingString(d1Table);
         hidDocTypeName.XDataBind = hidDocTypeName.GetBPMBindingString(d1Table);
         hidReportNo.XDataBind = hidReportNo.GetBPMBindingString(d1Table);
@@ -353,6 +354,7 @@
                                                     <div class="col-12 pt-2 pb-2">
                                                         <button class="btn btn-danger" style="height: 38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
                                                         <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
+                                                        <aspxform:XTextBox ID="hidDocDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidDocType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidDocTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidReportNo" runat="server" HiddenInput="true"></aspxform:XTextBox>

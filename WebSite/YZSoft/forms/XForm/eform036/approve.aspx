@@ -213,7 +213,6 @@
                                     <td>
                                         <div class="row TitleTleft">
                                             <div class="col-12">
-                                                <span class="font-red">*</span>
                                                 <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>
                                                 <span id="weberpexp" class="d-none"><%=PageLangs.Get("EForm036_WebERPExp", "(成本中心異動, 將提報原始及異動後之單位主管簽核)")%></span>
                                             </div>
@@ -275,7 +274,7 @@
                             </tfoot>
                         </table>
                     </div>
-                    <div id="divDReceiver" runat="server" visible="false">
+                    <div id="divDReceiver" runat="server">
                         <div class="row TBborder mt-4">
                             <div class="col-12 ContentB bg-gray fw-bolder">
                                 <%=PageLangs.Get("EForm036_", "接案人處理")%>
@@ -283,8 +282,8 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-12 ContentB">
-                                <button class="btn btn-secondary" type="button" onclick=""><%=PageLangs.Get("EForm036_Confirm", "確認異動資料")%></button>
-                                <aspxform:XLabel ID="lblResult" CssClass="font-red font-weight-bold" runat="server" Text="執行成功！"></aspxform:XLabel>
+                                <button id="btnChange" class="btn btn-secondary" type="button" onclick="ChangeReportData();"><%=PageLangs.Get("EForm036_Confirm", "確認異動資料")%></button>
+                                <aspxform:XLabel ID="lblResult" CssClass="font-red font-weight-bold" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
                     </div>

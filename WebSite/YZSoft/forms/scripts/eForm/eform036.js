@@ -617,7 +617,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, ChangeData1, ChangeData3
 
                         $('#tableD1').find('tr #divAtcChangeData:eq(' + i + ') input[id *= _txt_Text]').val(ChangeData1[i]);
                     }
-                    $('#tableD1').find('tr #hidChangeData1:eq(' + i + ') input').val(ChangeData1[i]);
+                    $('#tableD1').find('tr #hidChangeData1:eq(' + i + ') textarea').val(ChangeData1[i]);
                     $('#tableD1').find('tr #hidNewJobType:eq(' + i + ') input').val(NewJobType[i]);
                     $('#tableD1').find('tr #hidNewProjectNo:eq(' + i + ') input').val(NewProj[i]);
                 }
@@ -657,7 +657,7 @@ function addD1Row() {
     //取得建越工程日誌選項資料，在這邊做只會取一次資料
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     if ($('#ddlSystemId select').val() === '3') {
-        $("div[id=hidReportNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').val());
+        $("div[id=hidReportNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').val()); //日報編號
         $("div[id=hidReportDesc]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').text());
         if (systemsubid === '2')
             $("div[id=hidOldWeekNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('weekno'));
@@ -665,7 +665,8 @@ function addD1Row() {
             var $div = $("div[id=lblChangeInfo]").eq(length).find('span').text();
             var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
             var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
-            $("div[id=hidProjectNo]").eq(length).find('input').val(projno);
+            $("div[id=hidProjectNo]").eq(length).find('input').val(projno); //專案編號
+            $("div[id=hidDocDate]").eq(length).find('input').val(projdate); //日報日期
             GetWorkData(projdate, projno, $("div[id=divdata]").eq(length));
         }
     }
@@ -789,11 +790,11 @@ function ChangeTextValueChange(val, e, target) {
     if (change ==='CalendarPicker')
         SetNewDate($(target).parent().find('#dtpChange'));
     else if (change === 'DropDownList' && changecolumntype !== '5')
-        $(target).find('input').val($(target).parent().find('#ddlChangeData select option:selected').text());
+        $(target).find('textarea').val($(target).parent().find('#ddlChangeData select option:selected').text());
     else if (change === 'DropDownList' && changecolumntype === '5')
-        $(target).find('input').val('');
+        $(target).find('textarea').val('');
     else
-        $(target).find('input').val(val);
+        $(target).find('textarea').val(val);
 
     return true;
 }
@@ -1257,4 +1258,20 @@ function UrlValue(val, e, target) {
         $(target).parent().find('#lblChangeInfo span').css('text-decoration','underline');
     }
     return true;
+}
+
+function ChangeReportData() {
+    TOPCO.showLoading();
+    var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=ChangeReportData');
+
+    if (resultData !== null) {
+        if (resultData.success == true) $('#lblResult span').text('執行成功！');
+        else $('#lblResult span').text('執行失敗！');
+    }
+    else 
+        $('#lblResult span').text('執行失敗！');
+    $('#btnChange').attr('disabled', true);
+    $('#btnChange').removeClass('btn-secondary');
+    $('#btnChange').addClass('btn-light');
+    TOPCO.showLoading(false);
 }

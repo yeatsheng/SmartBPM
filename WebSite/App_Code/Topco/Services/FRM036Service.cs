@@ -2,6 +2,7 @@
 using ICSharpCode.SharpZipLib.Zip;
 using iTextSharp.text;
 using Newtonsoft.Json;
+using NPOI.OpenXmlFormats.Dml;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -770,171 +771,7 @@ public class FRM036Service
 
 
         return result;
-    }
-    //異動專案編號API
-    private string ChangeReportProject(UserInfoModel loginUser,string reportno,string projno)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportProject");
-        object postdata = new { DailyNo = reportno, ChangedProjectNo = projno };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result = data["ResponseData"].ToString();
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    //異動工作項目、工作類別、工時API
-    private string ChangeReportItem(UserInfoModel loginUser, string docdate, string serino, string seq, string workitem, string worktype, string workhour)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportItem");
-        object postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedWorkType = worktype, ChangedWorkHour = workhour };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result= data["ResponseData"].ToString();
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    //異動工作內容說明API
-    private string ChangeReportContent(UserInfoModel loginUser, string serino, string cocode, string forminstid, string docseq)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportContent");
-        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result = data["ResponseData"].ToString();
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    //異動建議或改善事項說明API
-    private string ChangeReportSuggest(UserInfoModel loginUser, string serino, string cocode, string forminstid, string docseq)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportSuggest");
-        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result = data["ResponseData"].ToString();
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
+    }    
     public DataTable GetProjects(UserInfoModel loginUser,string querydate)
     {
         var result = string.Empty;
@@ -1141,6 +978,333 @@ public class FRM036Service
 
         return dataTable;
     }
+    public bool ChangeReportData(Form036Data formData , UserInfoModel loginUser)
+    {
+        var result = false;
+        var editResult = "";
+        var statisticResult = "";
+        var forminstid = "";
+        var sourcedata1 = "";
+        var changedata1 = "";
+        var reportno = "";
+        var newprojno = "";
+        var serino = "";
+        var seq = "";
+        var docdate = "";
+        var newjobtype = "";
+        var newworktype = "";
+        var changedata3 = "";
+
+        if(formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3"}.Any(x => formData.FRM036.ReportClass == x))
+        {
+            foreach (var d1 in formData.FRM036_D1)
+            {
+                forminstid = d1.FormInstID;
+                reportno = d1.ReportNo;
+                docdate = d1.DocDate;
+
+                foreach (var d2 in formData.FRM036_D2)
+                {
+                    sourcedata1 = d2.SourceData1;
+                    changedata1 = d2.ChangeData1;
+                    newprojno = d2.NewProjectNo;
+                    serino = d2.ReportSeriNo;
+                    seq = d2.ReportSeq;
+                    newjobtype = d2.NewJobType;
+                    newworktype = d2.NewWorkType;
+                    changedata3 = d2.ChangeData3;
+
+                    if (d1.DocSeq == d2.ItemDocSeq)
+                    {
+                        switch (d2.ChangeColumnType)
+                        {
+                            case "1":
+                                editResult = ChangeReportDate(loginUser, reportno, Convert.ToDateTime(changedata1).ToString("yyyyMMdd"));
+                                statisticResult = ChangeReportStatisticDate(loginUser, formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
+                                break;
+                            case "2":
+                                editResult = ChangeReportProject(loginUser, reportno, newprojno);
+                                break;
+                            case "3":
+                                editResult = ChangeReportItem(loginUser, docdate, serino, seq, newjobtype, newworktype, "");
+                                break;
+                            case "4":
+                                editResult = ChangeReportItem(loginUser, docdate, serino, seq, "", newworktype, "");
+                                break;
+                            case "5":
+                                editResult = ChangeReportItem(loginUser, docdate, serino, seq, "", "", changedata3);
+                                break;
+                            case "6":
+                                editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d1.DocSeq.ToString());
+                                break;
+                            case "7":
+                                editResult = ChangeReportSuggest(loginUser,serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d1.DocSeq.ToString());
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+        if (!string.IsNullOrEmpty(statisticResult))
+        {
+            if (statisticResult.Equals("Y") && editResult.Equals("Y"))
+                result = true;
+        }
+        else
+        {
+            if (editResult.Equals("Y"))
+                result = true;
+        }
+
+        return result;
+    }
+    #region 日報及建越工程日誌異動資料API
+    //異動日期API
+    private string ChangeReportDate(UserInfoModel loginUser, string reportno, string changedate)
+    {
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportDate");
+        object postdata = new { DailyNo = reportno, ChangedDate = changedate };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseNo"].Equals("0000"))
+                    {
+                        result = "Y";
+                    }
+                    else
+                    {
+                        result = data["ResponseData"].ToString();
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return result;
+    }
+    private string ChangeReportStatisticDate(UserInfoModel loginUser, string empno, string orgdate, string changedate)
+    {
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportStatisticDate");
+        object postdata = new { EmpNo = empno, OrgDate = orgdate, ChangedDate = changedate };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseNo"].Equals("0000"))
+                    {
+                        result = "Y";
+                    }
+                    else
+                    {
+                        result = data["ResponseData"].ToString();
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return result;
+    }
+    //異動專案編號API
+    private string ChangeReportProject(UserInfoModel loginUser, string reportno, string projno)
+    {
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportProject");
+        object postdata = new { DailyNo = reportno, ChangedProjectNo = projno };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseNo"].Equals("0000"))
+                    {
+                        result = "Y";
+                    }
+                    else
+                    {
+                        result = data["ResponseData"].ToString();
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return result;
+    }
+    //異動工作項目、工作類別、工時API
+    private string ChangeReportItem(UserInfoModel loginUser, string docdate, string serino, string seq, string workitem, string worktype, string workhour)
+    {
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportItem");
+        object postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedWorkType = worktype, ChangedWorkHour = workhour };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseNo"].Equals("0000"))
+                    {
+                        result = "Y";
+                    }
+                    else
+                    {
+                        result = data["ResponseData"].ToString();
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return result;
+    }
+    //異動工作內容說明API
+    private string ChangeReportContent(UserInfoModel loginUser, string serino, string cocode, string forminstid, string docseq)
+    {
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportContent");
+        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseNo"].Equals("0000"))
+                    {
+                        result = "Y";
+                    }
+                    else
+                    {
+                        result = data["ResponseData"].ToString();
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return result;
+    }
+    //異動建議或改善事項說明API
+    private string ChangeReportSuggest(UserInfoModel loginUser, string serino, string cocode, string forminstid, string docseq)
+    {
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportSuggest");
+        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseNo"].Equals("0000"))
+                    {
+                        result = "Y";
+                    }
+                    else
+                    {
+                        result = data["ResponseData"].ToString();
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return result;
+    }
+    #endregion
     #endregion
 }
 class WorkItem

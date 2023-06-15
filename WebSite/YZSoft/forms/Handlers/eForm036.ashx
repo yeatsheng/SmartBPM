@@ -173,6 +173,14 @@ public class eForm036 : YZServiceHandler
         var WorkItemNo = yz.GetString("WorkItemNo");
         return _frmSrv.GetWorkTypes(LoginUser,WorkItemNo);
     }
+    public object ChangeReportData(HttpContext context)
+    {
+        var formData = GetFormData<Form036Data>();
+        return new Result
+        {
+            success = _frmSrv.ChangeReportData(formData, LoginUser)
+        };
+    }
 }
 
 public class PostData
