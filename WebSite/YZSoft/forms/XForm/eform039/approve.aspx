@@ -283,31 +283,31 @@
                     <table id="tableFRM039" class="table table-bordered ">
                         <%-- <thead class="table-secondary"> </thead>--%>
                         <tbody>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary col-2">
+                            <tr class="bg-white">
+                                <td class="table-secondary text-center align-middle col-2">
                                     <%=PageLangs.Get("eform039_OffArea", "辦公區域")%>
                                 </td>
                                 <td class="text-left">
                                     <aspxform:XLabel ID="lblOffAreaName" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary col-2"><%=PageLangs.Get("eform039_UseAddress", "使用地點")%>
+                            <tr class="bg-white">
+                                <td class="table-secondary text-center align-middle col-2"><%=PageLangs.Get("eform039_UseAddress", "使用地點")%>
                                 </td>
                                 <td class="col-10 text-left">
                                     <aspxform:XLabel ID="lblUseAddress" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary col-2"><%=PageLangs.Get("eform039_UseDate", "需求完成日")%>
+                            <tr class="bg-white">
+                                <td class="table-secondary text-center align-middle col-2"><%=PageLangs.Get("eform039_UseDate", "需求完成日")%>
                                 </td>
                                 <td class="text-left">
                                     <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                             </tr>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary col-2">
+                            <tr class="bg-white">
+                                <td class="table-secondary text-center align-middle col-2">
                                     <%=PageLangs.Get("eform039_Remark", "申請說明")%>
                                 </td>
                                 <td class="text-left">
