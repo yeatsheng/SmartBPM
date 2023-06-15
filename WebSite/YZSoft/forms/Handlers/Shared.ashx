@@ -5,7 +5,7 @@ using System.Web;
 using System.Linq;
 using System.Collections.Generic;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using Topco.Utility.Service.Authentication;
 
 public class Shared : YZServiceHandler
 {
@@ -26,7 +26,7 @@ public class Shared : YZServiceHandler
     public object getBPRoleUser(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var cocode = yzReq.GetString("cocode", "A");
+        var cocode = yzReq.GetString("rolecocode", "A");
         var roleid = yzReq.GetString("roleid");
         var members = _bpmSrv.GetBPRoleUser(cocode, roleid);
         var data = members.Select(m => new
@@ -124,26 +124,6 @@ public class Shared : YZServiceHandler
 
             using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMDBConnString))
             {
-                #region 稽核判斷與處理
-                var isAudit = _sharedSrv.IsAudit(qData.Empno);
-
-                if (!isAudit)
-                {
-                    var fakeAuditEmpnos = _sharedSrv.GetCommonSettings(ee, "FormPermission_Ignore").FirstOrDefault().Value1;
-                    isAudit = fakeAuditEmpnos.Contains(qData.Empno);
-                }
-
-                if (isAudit)
-                {
-                    return new PermissionModel
-                    {
-                        AllowCopy = "Y",
-                        AllowPrint = "Y",
-                        AllowReadFiles = "Y"
-                    };
-                }
-                #endregion
-
                 var isCheck = _sharedSrv.HasCheckFormPermission(ee, qData);
 
                 if (!isCheck)
@@ -152,7 +132,8 @@ public class Shared : YZServiceHandler
                     {
                         AllowCopy = "Y",
                         AllowPrint = "Y",
-                        AllowReadFiles = "Y"
+                        AllowReadFiles = "Y",
+                        AllowReadForm = "Y"
                     };
                 }
 
@@ -227,7 +208,7 @@ public class Shared : YZServiceHandler
 
             if (data == null || !data.taskid.HasValue) return null;
 
-            return _sharedSrv.GetAttachFileInfo(data.taskid.Value);
+            return _sharedSrv.GetAttachFileInfo(data.taskid.Value, data.BindTable, data.BindColumn);
         }
         catch (Exception ex)
         {
@@ -252,6 +233,34 @@ public class Shared : YZServiceHandler
         catch (Exception ex)
         {
             _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
-        }        
+        }
+    }
+    /// <summary>
+    /// 取得使用者資訊
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object UserInfo(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var assignDeptno = yzReq.GetString("deptno", string.Empty);
+            var tamSrv = new TAMService();
+
+            using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.JPSConnString))
+            {
+                var infos = tamSrv.GetUserProfiles(ee, LoginUser.CoCode, LoginUser.UserID);
+
+                if (string.IsNullOrEmpty(assignDeptno)) return infos.FirstOrDefault();
+
+                return infos.FirstOrDefault(x => x.UserDeptNo == assignDeptno);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }
+        return null;
     }
 }

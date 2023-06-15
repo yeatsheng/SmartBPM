@@ -43,6 +43,7 @@
         lblCardDutyScript.XDataBind = lblCardDutyScript.GetBPMBindingString(masterTable);
         lblCardExtNumber.XDataBind = lblCardExtNumber.GetBPMBindingString(masterTable);
         lblCardMobile.XDataBind = lblCardMobile.GetBPMBindingString(masterTable);
+        lblHireDateDayOfWeek.XDataBind = lblHireDateDayOfWeek.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
@@ -61,24 +62,6 @@
 
         rptPrework.DataSource = dtPrework;
         rptPrework.DataBind();
-
-        var hireDate = Convert.ToDateTime(formData.FRM205.HireDate);
-        var dayOfWeek = hireDate.DayOfWeek.ToString();
-        lblDayOfWeek.Text = CovertDayOfWeekToChinese(dayOfWeek);
-    }
-    private string CovertDayOfWeekToChinese(string dayOfWeek)
-    {
-        switch (dayOfWeek)
-        {
-            case "Monday": return "(一)";
-            case "Tuesday": return "(二)";
-            case "Wednesday": return "(三)";
-            case "Thursday": return "(四)";
-            case "Friday": return "(五)";
-            case "Saturday": return "(六)";
-            case "Sunday": return "(日)";
-            default: return "";
-        }
     }
     protected void rptPrework_ItemDataBound(object sender, RepeaterItemEventArgs e)
     {
@@ -140,7 +123,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230418002"></script>
+    <script src="../../scripts/eForm/eform205.js?20230614001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -180,7 +163,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblHireDate" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblDayOfWeek" runat="server"></aspxform:XLabel>
+                            <span style="margin-top: 2px;">(</span><aspxform:XLabel ID="lblHireDateDayOfWeek" runat="server"></aspxform:XLabel><span style="margin-top: 2px;">)</span>
                         </div>
                     </div>
                     <div class="row TBborder">

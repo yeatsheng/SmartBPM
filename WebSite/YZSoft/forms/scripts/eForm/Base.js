@@ -185,9 +185,9 @@ TOPCO = {
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
-
+        debugger;
         if (roleid !== undefined) url += '&roleid=' + roleid;
-        if (cocode !== undefined) url += '&cocode=' + cocode;
+        if (cocode !== undefined) url += '&rolecocode=' + cocode;
 
         return TOPCO.ajax(url);
     },//取得簽核腳色資料
@@ -269,6 +269,9 @@ TOPCO = {
         $('button').attr('disabled', true);
         $('div.yz-xform-field-trigger-date').remove();
 
+        $('label').removeAttr('for');
+        $('label').removeAttr('id');
+
         var $extraButtons = $('div.Btns');
         $extraButtons.find('input').removeAttr('disabled');
         $extraButtons.find('select').removeAttr('disabled');
@@ -282,6 +285,7 @@ TOPCO = {
         $('div[id*="divRemind"]').find('input').removeAttr('disabled');
 
         $('div.FBtn button').removeAttr('disabled');
+
 
     },//鎖住表單上所有控件
     clearEmptyItem: function (data, tableName, mustHasValColNames) {
@@ -308,33 +312,41 @@ TOPCO = {
         }
     },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
-        TOPCO.initSwal();
-        msg = msg.replaceAll('\n', '<br>');
-        Swal.fire({
-            icon: icon,
-            html: msg,
-            confirmButtonText: confirmButtonText
-        }).then((result) => {
-            if (func === undefined) return;
-            func(result.isConfirmed, result);
+        TOPCO.initSwal(function () {
+            msg = msg.replaceAll('\n', '<br>');
+            Swal.fire({
+                icon: icon,
+                html: msg,
+                confirmButtonText: confirmButtonText
+            }).then((result) => {
+                if (func === undefined) return;
+                func(result.isConfirmed, result);
+            });
         });
     },//跳出提示訊息
     confirm: function (msg, func, icon) {
-        TOPCO.initSwal();
-        Swal.fire({
-            icon: icon,
-            text: msg,
-            showCancelButton: true,
-            confirmButtonText: confirmButtonText,
-            cancelButtonText: cancelButtonText
-        }).then((result) => {
-            func(result.isConfirmed, result);
+        TOPCO.initSwal(function () {
+            Swal.fire({
+                icon: icon,
+                text: msg,
+                showCancelButton: true,
+                confirmButtonText: confirmButtonText,
+                cancelButtonText: cancelButtonText
+            }).then((result) => {
+                func(result.isConfirmed, result);
+            });
         });
     },
-    initSwal() {
-        if (typeof (Swal) != 'undefined') return;
+    initSwal(func) {
 
-        $.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert2.min.js');
+        if (func === undefined) return;
+
+        if (typeof (Swal) != 'undefined') {
+            func();
+            return;
+        }
+
+        $.getScript('/BPM/YZSoft/forms/scripts/eForm/sweetalert2.min.js', func);
 
         $('<link/>', {
             rel: 'stylesheet',
@@ -342,12 +354,61 @@ TOPCO = {
             href: '/BPM/YZSoft/forms/style/eForm/sweetalert2.min.css'
         }).appendTo('head');
     },
-    banFormCopy: function () {
+    allowFormCopy: function (isAllow) {
+        if (isAllow === true) {
+            $('body').removeClass('no-select');
+            return;
+        }
         $('body').addClass('no-select');
-    },//禁止頁面選取功能
-    banFormReadFiles: function () {
+    },//禁止/開放頁面選取功能
+    allowFormReadFiles: function (isAllow) {
+        if (isAllow === true) {
+            $('#divFormFileUpload').find('a').addClass('link');
+            return;
+        }
         $('#divFormFileUpload').find('a').removeClass('link');
-    },//禁止附加檔案下載
+    },//禁止/開放附加檔案下載
+    allowFormPrint: function (isAllow) {
+        if (isAllow === true) {
+            $('head').find('[media="print"]').remove();
+            $('body').removeAttr('oncontextmenu');
+            return;
+        }
+
+        $('head').append('<link href="../../style/eForm/NoPrint.css" rel="stylesheet" type="text/css" media="print">');
+        $('body').attr('oncontextmenu', 'return false;');
+        //oncontextmenu ="return false"
+    },//禁止/開放表單列印
+    allowFormReadForm: function (isAllow) {
+
+        var $link = $('div#divUsereFormHistory a');
+
+        if (isAllow === true) {
+
+            if (TOPCO.ReadForm === undefined) return;
+
+            for (var i = 0; i < TOPCO.ReadForm.length; i++) {
+                var $a = $('a#' + TOPCO.ReadForm[i].id);
+                $a.attr('href', TOPCO.ReadForm[i].href);
+                $a.attr('target', TOPCO.ReadForm[i].target);
+            }
+            return;
+        }
+
+        TOPCO.ReadForm = [];
+        for (var i = 0; i < $link.length; i++) {
+            var $a = $($link[i]);
+            TOPCO.ReadForm.push({
+                id: $a.attr('id'),
+                href: $a.attr('href'),
+                target: $a.attr('target')
+            });
+        }
+        $link.attr('href', 'javascript:void(0)');
+        $link.removeAttr('target');
+
+
+    },//禁止/開放開啟附加表單
     validateInputSize(data) {
         var invalidated = [];
 
@@ -383,6 +444,19 @@ TOPCO = {
         TOPCO.alert(text);
         return false;
     },//驗證送出的資料是否符合資料庫欄位長度
+    IsAgent() {
+        var result = false;
+        var $runningSigns = $('#divSignHistory table.SignTraceDefault tr.Running td.SignCell');
+        for (var i = 0; i < $runningSigns.length; i++) {
+            var $runningSign = $($runningSigns[i]);
+
+            if ($runningSign.find('.Owner').length < 0) continue;
+
+            result = $runningSign.html().indexOf(YZSoft.LoginUser.DisplayName) == 0;
+            break;
+        }
+        return result;
+    },
     toHtmlText(text) {
 
         if (text === null || text === undefined) return '';
@@ -402,9 +476,10 @@ TOPCO = {
         $.ajax({
             type: 'Post',
             url: '../../Handlers/Shared.ashx?method=SendLog',
+            async: true,
             data: JSON.stringify(postData),
             success: function () {
-               
+
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 console.log(errorThrown);
@@ -518,12 +593,17 @@ agent.on({
         }
 
         function handlerPermission() {
+
             var postData = {
                 CoCode: YZSoft.LoginUser.CoCode,
                 Formid: YZSoft.TOPCO.FORMID,
                 Empno: YZSoft.LoginUser.Account,
                 Detpno: YZSoft.LoginUser.DeptNo
             };
+
+            if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Cocode !== undefined) postData.AssignFormCoCode = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Cocode;
+            if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID !== undefined) postData.AssignFormInstID = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID;
+
             $.ajax({
                 type: 'Post',
                 url: '../../Handlers/Shared.ashx?method=GetPermission',
@@ -539,9 +619,18 @@ agent.on({
                         YZSoft.TOPCO.AllowCopy = data.AllowCopy;
                         YZSoft.TOPCO.AllowPrint = data.AllowPrint;
                         YZSoft.TOPCO.AllowReadFiles = data.AllowReadFiles;
+                        YZSoft.TOPCO.AllowReadForm = data.AllowReadForm;
 
-                        if (YZSoft.TOPCO.AllowCopy != 'Y') TOPCO.banFormCopy();
-                        if (YZSoft.TOPCO.AllowReadFiles != 'Y') TOPCO.banFormReadFiles();
+                        if (YZSoft.TOPCO.AllowCopy != 'Y') TOPCO.allowFormCopy();
+                        if (YZSoft.TOPCO.AllowReadFiles != 'Y') TOPCO.allowFormReadFiles();
+                        if (YZSoft.TOPCO.AllowPrint != 'Y') TOPCO.allowFormPrint();
+                        if (YZSoft.TOPCO.AllowReadForm != 'Y') TOPCO.allowFormReadForm();
+
+                        if (TOPCO.IsContractForm === true) {
+                            $.getScript('/BPM/YZSoft/forms/scripts/eForm/ExtraFormPermission.js', function () {
+                                handleContractForm();
+                            });
+                        }
 
                     } catch (e) {
                         return;

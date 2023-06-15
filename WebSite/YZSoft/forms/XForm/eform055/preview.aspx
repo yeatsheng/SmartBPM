@@ -18,6 +18,7 @@
     private string helf;
     private string supervisorRank;
     private string leader;
+    private string cocode;
     protected void Page_Load(object sender, EventArgs e)
     {
         var srv = new FRM055Service(_dbSrv);
@@ -27,12 +28,22 @@
         year = Request["Year"] ?? "";
         helf = Request["Helf"] ?? "";
         leader = Request["Leader"] ?? "";
+        cocode = Request["previewcocode"] ?? "";
 
-        var infoHR = srv.GetSupervisorInfo(year, helf, leader);
+        var infoHR = srv.GetSupervisorInfo(cocode, year, helf, leader);
 
-        uceFormApplyInfoHR.ApplyEmpNo = leader;
-        uceFormApplyInfoHR.ApplyEmpName = infoHR.Rows[0]["suname"].ToString();
-        uceFormApplyInfoHR.ApplyDeptName = infoHR.Rows[0]["deptabbv"].ToString();
+        if (infoHR.Rows.Count > 0)
+        {
+            uceFormApplyInfoHR.ApplyEmpNo = leader;
+            uceFormApplyInfoHR.ApplyEmpName = infoHR.Rows[0]["suname"].ToString();
+            uceFormApplyInfoHR.ApplyDeptName = infoHR.Rows[0]["deptabbv"].ToString();
+        }
+        else
+        {
+            uceFormApplyInfoHR.ApplyEmpNo = "";
+            uceFormApplyInfoHR.ApplyEmpName = "";
+            uceFormApplyInfoHR.ApplyDeptName = "";
+        }
 
         if (!srv.GetPreviewAuthByEmpno(year, helf, LoginUser.UserID))
         {
@@ -43,9 +54,12 @@
     }
     protected void PageInit(FRM055Service srv)
     {
-        supervisorRank = srv.GetSupervisorInfo(year, helf, leader).Rows[0]["user_role"].ToString();
+        if (srv.GetSupervisorInfo(cocode, year, helf, leader).Rows.Count > 0)
+        {
+            supervisorRank = srv.GetSupervisorInfo(cocode, year, helf, leader).Rows[0]["user_role"].ToString();
+        }
 
-        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(year, helf, leader);
+        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(cocode, year, helf, leader);
         var groups = new List<string>();
         foreach (System.Data.DataRow dr in dt.Rows)
         {
@@ -54,7 +68,7 @@
                 groups.Add(dr["groupid"].ToString());
             }
         }
-        var count = srv.GetEmployeesCountUnderSupervisor(year, helf, leader, groups);
+        var count = srv.GetEmployeesCountUnderSupervisor(cocode, year, helf, leader, groups);
 
         rptTab.DataSource = dt;
         rptTab.DataBind();
@@ -76,7 +90,7 @@
             Repeater rptDept = e.Item.FindControl("rptDept") as Repeater;
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var group = rowv["groupid"];
-            System.Data.DataTable dt = srv.GetDeptUnderSupervisoByGroup(year, helf, leader, group.ToString());
+            System.Data.DataTable dt = srv.GetDeptUnderSupervisoByGroup(cocode, year, helf, leader, group.ToString());
             if (dt.Rows.Count > 0)
             {
                 rptDept.DataSource = dt;
@@ -84,7 +98,7 @@
             }
 
             Repeater rptLeaderJobTitle = e.Item.FindControl("rptLeaderJobTitle") as Repeater;
-            dt = srv.GetApproveSettingByEmpNo(year, helf, leader, group.ToString());
+            dt = srv.GetApproveSettingByEmpNo(cocode, year, helf, leader, group.ToString());
             if (dt.Rows.Count > 0)
             {
                 rptLeaderJobTitle.DataSource = dt;
@@ -126,15 +140,15 @@
             var empno = rowv["empno"];
             var groupid = rowv["group_id"].ToString();
             var suvisor = rowv["suvisor"].ToString();
-            var target = srv.GetApproveCountByGroupId(year, helf, leader, groupid);
+            var target = srv.GetApproveCountByGroupId(cocode, year, helf, leader, groupid);
             var hasRemark = false;
-            System.Data.DataTable dt = srv.GetScoreByEmpNo(year, helf, empno.ToString(), target, groupid);
+            System.Data.DataTable dt = srv.GetScoreByEmpNo(cocode, year, helf, empno.ToString(), target, groupid);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderScore.DataSource = dt;
                 rptLeaderScore.DataBind();
             }
-            dt = srv.GetRemarkByEmpNo(year, helf, empno.ToString(), target, groupid, suvisor);
+            dt = srv.GetRemarkByEmpNo(cocode, year, helf, empno.ToString(), target, groupid, suvisor);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderRemark.DataSource = dt;
