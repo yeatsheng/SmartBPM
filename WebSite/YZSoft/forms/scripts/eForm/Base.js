@@ -101,12 +101,12 @@ TOPCO = {
         $child.each(function (index, el) {
             var fileid = $(el).attr('fileid');
             var filename = $(el).attr('filename');
-
             if (fileid === undefined) return;
 
             filesInfo.push({
                 fileid: fileid,
-                filename: filename
+                filename: filename,
+                isUploading: $(el).find('b').length > 0
             });
         });
         return filesInfo;
@@ -646,6 +646,15 @@ agent.on({
         var result = true;
 
         try {
+
+            var filesInfo = TOPCO.getUploadFiles();
+            var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
+            for (var i = 0; i < notReadyFiles.length; i++) {
+                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                TOPCO.showLoading(false);
+                return false;
+            }
+
             if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
@@ -663,6 +672,15 @@ agent.on({
         TOPCO.isFromPostSave = undefined;
 
         try {
+
+            var filesInfo = TOPCO.getUploadFiles();
+            var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
+            for (var i = 0; i < notReadyFiles.length; i++) {
+                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                TOPCO.showLoading(false);
+                return false;
+            }
+
             if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
