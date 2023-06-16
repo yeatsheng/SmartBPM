@@ -192,6 +192,11 @@ public class FRM036Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    /// <summary>
+    /// 取得Mis主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
     public string GetMisAdminBpRoleId(Form036Data formData)
     {
         return GetBPRoleID(formData.APP_EFORM_COMMON.Cocode, formData.FRM036.SystemId);
@@ -242,6 +247,12 @@ public class FRM036Service
             return result != null ? result.ToString() : string.Empty;
         }
     }
+    /// <summary>
+    /// 取得部門資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
     public string GetDeptNo(string cocode, string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -252,7 +263,11 @@ public class FRM036Service
             return result != null ? result.ToString() : string.Empty;
         }
     }
-    //BPM原表單簽核人員
+    /// <summary>
+    /// 取得BPM原表單簽核人員
+    /// </summary>
+    /// <param name="taskids"></param>
+    /// <returns></returns>
     public List<string> GetBPMFormHistoryUsers(string taskids)
     {
         var dt = new DataTable();
@@ -270,7 +285,12 @@ public class FRM036Service
         var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccounts")).Distinct().ToList();
         return result;
     }
-    //K2原表單簽核人員
+    /// <summary>
+    /// 取得K2原表單簽核人員
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="eFormInstIDs"></param>
+    /// <returns></returns>
     public List<string> GeteFormHistoryUsers(string cocode , string eFormInstIDs)
     {
         var dt = new DataTable();
@@ -288,7 +308,13 @@ public class FRM036Service
         var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccounts")).Distinct().ToList();
         return result;
     }
-    //WEB-ERP原表單簽核人員
+    /// <summary>
+    /// 取得WEB-ERP原表單簽核人員
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="doctype"></param>
+    /// <param name="docnos"></param>
+    /// <returns></returns>
     public List<string> GetERPHistoryUsers(string cocode, string doctype,string docnos)
     {
         var dt = new DataTable();
@@ -307,7 +333,13 @@ public class FRM036Service
         var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccounts")).Distinct().ToList();
         return result;
     }
-    //EF原表單簽核人員
+    /// <summary>
+    /// 取得EF原表單簽核人員
+    /// </summary>
+    /// <param name="EFDocType"></param>
+    /// <param name="EFDocNo"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
     public List<string> GeteEasyFlowHistoryUsers(string EFDocType, string EFDocNo, string empno)
     {
         var result = new List<string>();
@@ -413,6 +445,13 @@ public class FRM036Service
             return result;
         }
     }
+    /// <summary>
+    /// 取得原始資料和異動資料控件資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="systemid"></param>
+    /// <param name="systemsubId"></param>
+    /// <returns></returns>
     public DataTable GetControl(string cocode,string systemid,string systemsubId)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -434,6 +473,11 @@ public class FRM036Service
             return result;
         }
     }
+    /// <summary>
+    /// 取得會簽幕僚單位資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
     public IEnumerable<CoSignDialogSelectModel> GetCoSign(string cocode)
     {
         var Account_Admin = _procSrv.GetBPRoleUser(cocode, "Account_Admin"); //會計
@@ -636,6 +680,11 @@ public class FRM036Service
         }
         return dt;
     }
+    /// <summary>
+    /// 取得成本中心資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
     public DataTable GetCostCentre(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
@@ -646,7 +695,14 @@ public class FRM036Service
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
-
+    /// <summary>
+    /// 取得日週報資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="date"></param>
+    /// <param name="systemsubid"></param>
+    /// <returns></returns>
     public DataTable GetReportNo(string cocode, string empno, string date,string systemsubid)
     {
         var sql = "";
@@ -666,6 +722,15 @@ public class FRM036Service
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
+    /// <summary>
+    /// 取得原始資料工作項目資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="date"></param>
+    /// <param name="projno"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns>
     public DataTable GetWorkData(string cocode,string empno,string date,string projno, UserInfoModel loginUser)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
@@ -690,6 +755,14 @@ public class FRM036Service
             return result;
         }
     }
+    /// <summary>
+    /// 取得工作項目中文名稱
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="workitemno"></param>
+    /// <param name="pwd"></param>
+    /// <returns></returns>
     private string GetWorkItemName(string cocode,string empno , string workitemno, string pwd)
     {
         var result = string.Empty;
@@ -731,6 +804,14 @@ public class FRM036Service
 
         return result;
     }
+    /// <summary>
+    /// 取得工作類別中文名稱
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="worktypeno"></param>
+    /// <param name="pwd"></param>
+    /// <returns></returns>
     private string GetWorkTypeName(string cocode, string empno, string worktypeno, string pwd)
     {
         var result = string.Empty;
@@ -771,7 +852,13 @@ public class FRM036Service
 
 
         return result;
-    }    
+    }
+    /// <summary>
+    /// 取得異動資料專案編號資訊
+    /// </summary>
+    /// <param name="loginUser"></param>
+    /// <param name="querydate"></param>
+    /// <returns></returns>
     public DataTable GetProjects(UserInfoModel loginUser,string querydate)
     {
         var result = string.Empty;
@@ -820,6 +907,11 @@ public class FRM036Service
 
         return dt;
     }
+    /// <summary>
+    /// 取得異動資料工作項目資訊
+    /// </summary>
+    /// <param name="loginUser"></param>
+    /// <returns></returns>
     public DataTable GetWorkItems(UserInfoModel loginUser)
     {
         var result = string.Empty;
@@ -868,6 +960,12 @@ public class FRM036Service
 
         return dt;
     }
+    /// <summary>
+    /// 取得異動資料工作類別資訊
+    /// </summary>
+    /// <param name="loginUser"></param>
+    /// <param name="workitemno"></param>
+    /// <returns></returns>
     public DataTable GetWorkTypes(UserInfoModel loginUser,string workitemno)
     {
         var result = string.Empty;
@@ -978,6 +1076,12 @@ public class FRM036Service
 
         return dataTable;
     }
+    /// <summary>
+    /// 接案人確認異動資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns>
     public bool ChangeReportData(Form036Data formData , UserInfoModel loginUser)
     {
         var result = false;
@@ -1058,6 +1162,7 @@ public class FRM036Service
 
         return result;
     }
+
     #region 日報及建越工程日誌異動資料API
     //異動日期API
     private string ChangeReportDate(UserInfoModel loginUser, string reportno, string changedate)
@@ -1305,6 +1410,197 @@ public class FRM036Service
         return result;
     }
     #endregion
+
+    #region 建立日報工作計畫資料
+    /// <summary>
+    /// 取得新的日報工作計畫序號
+    /// </summary>
+    /// <returns>工作計畫序號資料</returns>
+    public string GetPlanNo()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            var sql = string.Format(@"select seq_tjp_master.nextval as next from dual");
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+    /// <summary>
+    /// 取得接案人資訊
+    /// </summary>
+    /// <param name="empno">接案人工號</param>
+    /// <returns>接案人資訊</returns>
+    public IEnumerable<EmpnoData> GetReceiveEmpNoData(string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            var sql = string.Format(@"select cocode,deptno,empno,empnamec from dcd003$master where empno= :empno and cocode= 'A' 
+		              and quitdate is null and estatus<> '3'");
+            var sqlParams = new { empno = empno };
+            var result = ee.Query<EmpnoData>(sql, sqlParams);
+            return result;
+        }
+    }
+    /// <summary>
+    /// 組成工作計畫XML
+    /// </summary>
+    /// <returns>工作計畫XML</returns>
+    public string GetXMLPlan()
+    {
+        var result = "<xml version=\"1.0\" encoding=\"BIG5\">+EOL\r\n<sopc name=\"Chinese SOP\" pubdate= \"" + DateTime.Now.ToString() + "\" ><stage name=\"需求分析\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"需求規格訂定\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"程式編修興測試\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"整合測試\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"教育訓練\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"資料處理\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"上線\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n<stage name=\"結案\" cdata=\"\" cdate1=\"\" cdate2=\"\" cemp=\"\"/>+EOL\r\n</sopc>+EOL\r\n<sope title=\"English SOP\" pubdate= \" " + DateTime.Now.ToString() + "\" >+EOL \r\n</sope>+EOL\r\n</xml>+EOL\r\n";
+
+        return result;
+    }
+    /// <summary>
+    /// 插入工作計畫主資料表
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public bool InsertPlan(Form036Data formData, UserInfoModel loginUser)
+    {
+        var receiveempno = formData.FRM036.ReceiveEmpNo;
+        if (receiveempno.Contains(";"))
+        {
+            string[] sArray = receiveempno.Split(';');
+            receiveempno = sArray[0];
+        }
+        var planno = GetPlanNo();
+        var workid = BizTjp.getSeq_WorkID();
+        var receiveempnodata = GetReceiveEmpNoData(receiveempno).FirstOrDefault();
+        var cocode = receiveempnodata.cocode;
+        var deptno = receiveempnodata.deptno;
+        var empno = receiveempnodata.empno;
+        var empnamec = receiveempnodata.empnamec;
+        var plan_date2 = DateTime.Now.AddDays(30).ToString("yyyyMMdd");
+        if (!string.IsNullOrEmpty(formData.FRM036.FinishDate) && Convert.ToDateTime(formData.FRM036.FinishDate) > DateTime.Now.AddDays(30))
+        {
+            plan_date2 = Convert.ToDateTime(formData.FRM036.FinishDate).ToString("yyyyMMdd");
+        }
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            ee.BeginTransaction();
+            var sql = string.Format(@"insert into tjp_master 
+                      (planno, cocode, deptno, empno, plan_desc_c, plan_date1, plan_date2, sopno, plan_sub, xuser, xdate, xtime, plan_subj_c, pps_cocode, pps_empno, pps_deptno, pps_date, pps_time, serino, pps_empnamec, plan_sub_1, plan_sub_2, NO, PLAN_HR,WORK_SDATE, WORK_EDATE,WORK_ID, PROGRESS, REAL_EDATE, PM_COCODE, pm_empno, PM_DEPTNO, PM_EMPNAMEC) 
+                      values (:planno,:cocode,:deptno,:empno, :plan_desc_c, :plan_date1, :plan_date2, :sopno, :plan_sub, :xuser, :xdate, :xtime, :plan_subj_c, :pps_cocode, :pps_empno, :pps_deptno, :pps_date, :pps_time, :serino, :pps_empnamec, :plan_sub_1, :plan_sub_2, :NO, :PLAN_HR,:WORK_SDATE, :WORK_EDATE,:WORK_ID, :PROGRESS, :REAL_EDATE, :PM_COCODE, :pm_empno, :PM_DEPTNO, :PM_EMPNAMEC)");
+            var sqlParams = new
+            {
+                planno = planno,
+                cocode = cocode,
+                deptno = deptno,
+                empno = empno,
+                plan_desc_c = formData.FRM036.Remark,
+                plan_date1 = DateTime.Now.ToString("yyyyMMdd"),
+                plan_date2 = plan_date2,
+                sopno = "50",
+                plan_sub = GetXMLPlan(),
+                xuser = "SYSTEM",
+                xdate = DateTime.Now.ToString("yyyyMMdd"),
+                xtime = DateTime.Now.ToString("HH:mm:ss"),
+                plan_subj_c = formData.FRM036.Gist,
+                pps_cocode = formData.APP_EFORM_COMMON.Cocode,
+                pps_empno = formData.APP_EFORM_COMMON.ApplyEmpNo,
+                pps_deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                pps_date = "",
+                pps_time = "",
+                serino = formData.FRM036.FormInstID,
+                pps_empnamec = formData.APP_EFORM_COMMON.ApplyEmpName,
+                plan_sub_1 = "",
+                plan_sub_2 = "",
+                NO = "1",
+                PLAN_HR = "0",
+                WORK_SDATE = "",
+                WORK_EDATE = "",
+                WORK_ID = workid,
+                PROGRESS = "0",
+                REAL_EDATE = "",
+                PM_COCODE = "A",
+                pm_empno = empno,
+                PM_DEPTNO = deptno,
+                PM_EMPNAMEC = empnamec
+            };
+            ee.Execute(sql, sqlParams);
+            ee.Commit();
+        }
+        InsertPlanParter(formData, loginUser, planno, workid);
+        InsertPlanDetail(planno, workid);
+        return true;
+    }
+    /// <summary>
+    /// 插入工作夥伴資料表
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public bool InsertPlanParter(Form036Data formData, UserInfoModel loginUser, string planno, decimal workid)
+    {
+        var receiveempno = formData.FRM036.ReceiveEmpNo;
+        string[] sArray = receiveempno.Split(';');
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            ee.BeginTransaction();
+            var sql = string.Format(@"insert into tjp_PARTNER (COCODE_G,PLANNO,PART_COCODE,PART_EMPNO,EMPNO,XUSER,XDATE,XTIME,WORK_ID,PROGRESS,REAL_EDATE) 
+                      values (:COCODE_G,:PLANNO,:PART_COCODE,:PART_EMPNO,:EMPNO,:XUSER,:XDATE,:XTIME,:WORK_ID,:PROGRESS,:REAL_EDATE) ");
+            foreach (var item in sArray)
+            {
+                ee.Execute(sql, new
+                {
+                    COCODE_G = GetReceiveEmpNoData(item).FirstOrDefault().cocode,
+                    PLANNO = planno,
+                    PART_COCODE = "A",
+                    PART_EMPNO = GetReceiveEmpNoData(item).FirstOrDefault().empno,
+                    EMPNO = loginUser.UserID,
+                    XUSER = loginUser.UserName,
+                    XDATE = DateTime.Now.ToString("yyyyMMdd"),
+                    XTIME = DateTime.Now.ToString("HH:mm:ss"),
+                    WORK_ID = workid,
+                    PROGRESS = "0",
+                    REAL_EDATE = ""
+                });
+            }
+            ee.Commit();
+        }
+        return true;
+    }
+    /// <summary>
+    /// 取得工作項目資料
+    /// </summary>
+    /// <returns>工作項目資料</returns> 
+    public IEnumerable<SopName> GetSopName()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            var sql = string.Format(@"select NAME from tpm_sop_detail where sopno = 50");
+            var result = ee.Query<SopName>(sql);
+            return result;
+        }
+    }
+    /// <summary>
+    /// 插入工作計畫明細資料表
+    /// </summary>
+    /// <returns></returns> 
+    public bool InsertPlanDetail(string planno, decimal workid)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        {
+            ee.BeginTransaction();
+            var sql = string.Format(@"insert into tjp_master_detail (PLANNO,SOPNO,SOP_CODE,WORK_ID) 
+                      values (:PLANNO,:SOPNO,:SOP_CODE,:WORK_ID)");
+            foreach (var d1 in GetSopName())
+            {
+                ee.Execute(sql, new
+                {
+                    PLANNO = planno,
+                    SOPNO = "50",
+                    SOP_CODE = d1.NAME,
+                    WORK_ID = workid
+                });
+            }
+            ee.Commit();
+        }
+        return true;
+    }
+    #endregion
+
     #endregion
 }
 class WorkItem

@@ -32,8 +32,14 @@ public class eForm036 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form036Data>();
         var result = new FRM036DestinationUser();
+        var bpStation = GetBPstation();
+        //新增工作計畫、工作夥伴資料
+        if (bpStation == "C" && !string.IsNullOrEmpty(formData.FRM036.ReceiveEmpNo))
+        {
+            _frmSrv.InsertPlan(formData,LoginUser);
+        }
 
-        switch (GetBPstation())
+        switch (bpStation)
         {
             case "E":
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);

@@ -4,6 +4,10 @@
 		public string CoCode { get; set; }
 		public string FormInstID { get; set; }
         public string SystemId { get; set; }
+        public string FinishDate { get; set; }
+        public string Gist { get; set; }
+        public string Remark { get; set; }
+        public string ReceiveEmpNo { get; set; }
         public string ReportClass { get; set; }
         public string OriSignUsers { get; set; }
 	    public string OriSupervisor { get; set; }
