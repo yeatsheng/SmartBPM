@@ -9,4 +9,5 @@ public class FRM055_D1
     public string Score { get; set; }
     public string Grade { get; set; }
     public string Remark { get; set; }
+    public string LeaderRank { get; set; }
 }
