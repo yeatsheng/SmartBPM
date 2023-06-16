@@ -1106,7 +1106,7 @@ public class FRM036Service
             foreach (var d1 in formData.FRM036_D1)
             {
                 forminstid = d1.FormInstID;
-                var d2docseq = 0;
+                var d2docseq = 0;  //日期DocSeq初始為0
                 changecolumntype.Clear();
                 changecolumntypeseq.Clear();
 
@@ -1125,11 +1125,18 @@ public class FRM036Service
                     {
                         reportno = d1.ReportNo;
 
-                        changecolumntype.Add(d2.ChangeColumnType);
-                        changecolumntypeseq.Add(d2.DocSeq);
-                        var index = changecolumntype.FindIndex(a => a == "1");
+                        changecolumntype.Add(d2.ChangeColumnType);  //異動欄位類別
+                        changecolumntypeseq.Add(d2.DocSeq);  //異動資料的DocSeq
+                        var index = changecolumntype.FindIndex(a => a == "1");  //取得異動欄位類別1也就是日期的index
                         if (index != -1)
-                            d2docseq = changecolumntypeseq[index];
+                            d2docseq = changecolumntypeseq[index];  //撈取日期對應index的DocSeq
+
+                        //目前這列的DocSeq>日期的DocSeq或日期DocSeq不等於0撈取異動日期，否則就撈取原始日期
+                        
+                        //EX:
+                        //工作項目 DocSeq 54 <---撈原始日期
+                        //日期 DocSeq 55
+                        //工時 DocSeq 56 <---撈異動日期
 
                         docdate = (d2docseq != 0 && d2.DocSeq > d2docseq) ? d1.NewDocDate : d1.OldDocDate;
 
