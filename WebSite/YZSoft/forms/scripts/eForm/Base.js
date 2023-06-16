@@ -589,7 +589,7 @@ agent.on({
                 }
             }
         } catch (e) {
-
+            TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }
 
         function handlerPermission() {
@@ -644,7 +644,13 @@ agent.on({
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
-        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
+        try {
+            if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+        } catch (e) {
+            TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
+            return false;
+        }
 
         TOPCO.showLoading(false);
         return result;
@@ -656,7 +662,12 @@ agent.on({
 
         TOPCO.isFromPostSave = undefined;
 
-        if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+        try {
+            if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+        } catch (e) {
+            TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
+            return false;
+        }
 
         TOPCO.showLoading(false);
         return result;
@@ -674,7 +685,8 @@ agent.on({
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
-    }, afterSave: function (actioName, result) {
+    },
+    afterSave: function (actioName, result) {
         if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
     }
 });
