@@ -140,6 +140,7 @@
             var empno = rowv["empno"];
             var groupid = rowv["group_id"].ToString();
             var suvisor = rowv["suvisor"].ToString();
+            var surank = rowv["surank"].ToString();
             var target = srv.GetApproveCountByGroupId(cocode, year, helf, leader, groupid);
             var hasRemark = false;
             System.Data.DataTable dt = srv.GetScoreByEmpNo(cocode, year, helf, empno.ToString(), target, groupid);
@@ -148,7 +149,7 @@
                 rptLeaderScore.DataSource = dt;
                 rptLeaderScore.DataBind();
             }
-            dt = srv.GetRemarkByEmpNo(cocode, year, helf, empno.ToString(), target, groupid, suvisor);
+            dt = srv.GetRemarkByEmpNo(cocode, year, helf, empno.ToString(), target, groupid, surank, suvisor);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderRemark.DataSource = dt;

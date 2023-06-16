@@ -71,7 +71,9 @@ public class FRM055Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
-            var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo2 as v_memo, a. suvisor from frm055_employees a inner join dmb005 b on a.cocode = b.cocode and a.empno = b.empno and a.year = b.year and a.helf = b.helf 
+            var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo2 as v_memo, a. suvisor, c.surank from frm055_employees a 
+inner join dmb005 b on a.cocode = b.cocode and a.empno = b.empno and a.year = b.year and a.helf = b.helf 
+inner join frm055_dept_group c on a.cocode = c.cocode and a.suvisor = c.supervisor and a.deptno = c.deptno and a.group_id = c.groupid
 where a.year = :year and a.helf = :helf and a.cocode = :cocode and a.deptno = :deptno and a.suvisor = :suvisor order by a.empno";
             var sqlParas = new
             {
@@ -155,7 +157,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             return approveCount;
         }
     }
-    public DataTable GetScoreByEmpNo(string cocode, string year, string helf, string empno, string target, string groupid)
+    public DataTable GetScoreByEmpNo(string cocode, string year, string helf, string empno, string target, string surank)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
@@ -163,7 +165,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             var target_value = Convert.ToInt16(target);
             for (int i = 1; i <= target_value; i++)
             {
-                sqls.Add(@"select " + i + " as rank, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+                sqls.Add(@"select " + surank + " as surank, " + i + " as rank, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
             }
             var sql = string.Join("union all ", sqls);
             var sqlParas = new
@@ -171,23 +173,23 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
                 year = year,
                 helf = helf,
                 empno = empno,
-                groupid = groupid
+                surank = surank
             };
 
 
             return ee.ExecuteDataTable(sql, sqlParas);
         }
     }
-    public DataTable GetRemarkByEmpNo(string cocode, string year, string helf, string empno, string target, string groupid, string suvisor)
+    public DataTable GetRemarkByEmpNo(string cocode, string year, string helf, string empno, string target, string groupid, string surank, string suvisor)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sqls = new List<string>();
             var target_value = Convert.ToInt16(target);
-            sqls.Add(@"select 0 as rank, cast('直屬主管' as nvarchar2(10)) as jobtitle, signuser01 as score, v_memo2 as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+            sqls.Add(@"select " + surank + " as surank, 0 as rank, cast('直屬主管' as nvarchar2(10)) as jobtitle, signuser01 as score, v_memo2 as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
             for (int i = 1; i <= target_value; i++)
             {
-                sqls.Add(@"select " + i + " as rank, (select jobtitle from frm055_title_setting where rank = '" + i + "' and groupid = :groupid and empno = :suvisor and year = :year and helf = :helf) as jobtitle, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+                sqls.Add(@"select " + surank + " as surank, " + i + " as rank, (select jobtitle from frm055_title_setting where rank = '" + i + "' and groupid = :groupid and empno = :suvisor and year = :year and helf = :helf) as jobtitle, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
             }
             var sql = string.Join("union all ", sqls);
             var sqlParas = new
@@ -195,6 +197,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
                 year = year,
                 helf = helf,
                 empno = empno,
+                surank = surank,
                 groupid = groupid,
                 suvisor = suvisor
             };

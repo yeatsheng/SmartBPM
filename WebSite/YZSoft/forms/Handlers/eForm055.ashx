@@ -110,7 +110,7 @@ public class eForm055 : YZServiceHandler
     }
     private void FiledFormStatus(IExecutionEngine ee, Form055Data formData)
     {
-        var sql = @"update EVALUATION_FORMID_MAPPING set Status = 'P' where BatchName = 'eform055Batch' and Cocode = @Cocode and EmpNo = @EmpNo and FormInstID = @FormInstID and Obj_year = @Obj_year and Obj_ver = @Obj_ver";
+        var sql = @"update EVALUATION_FORMID_MAPPING set Status = 'P', FormInstID = @FormInstID where BatchName = 'eform055Batch' and Cocode = @Cocode and EmpNo = @EmpNo  and Obj_year = @Obj_year and Obj_ver = @Obj_ver";
         var sqlParams = new
         {
             Cocode = formData.FRM055.CoCode,
