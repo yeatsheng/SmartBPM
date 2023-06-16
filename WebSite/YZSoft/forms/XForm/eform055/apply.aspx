@@ -637,7 +637,7 @@
                                 </tr>
                             </table>
                         </div>
-                        <div style="display: block;">
+                        <div style="display: none;">
                             <input id="listCount" runat="server" />
                             <aspxform:XTextBox ID="txtYear" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtHelf" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
