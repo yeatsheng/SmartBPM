@@ -1098,14 +1098,17 @@ public class FRM036Service
         var newjobtype = "";
         var newworktype = "";
         var changedata3 = "";
+        var changecolumntype = new List<string>();
+        var changecolumntypeseq=new List<int>();
 
-        if(formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3"}.Any(x => formData.FRM036.ReportClass == x))
+        if (formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3"}.Any(x => formData.FRM036.ReportClass == x))
         {
             foreach (var d1 in formData.FRM036_D1)
             {
                 forminstid = d1.FormInstID;
-                reportno = d1.ReportNo;
-                docdate = !string.IsNullOrEmpty(d1.NewDocDate) ? d1.NewDocDate : d1.OldDocDate;
+                var d2docseq = 0;
+                changecolumntype.Clear();
+                changecolumntypeseq.Clear();
 
                 foreach (var d2 in formData.FRM036_D2)
                 {
@@ -1120,6 +1123,16 @@ public class FRM036Service
 
                     if (d1.DocSeq == d2.ItemDocSeq)
                     {
+                        reportno = d1.ReportNo;
+
+                        changecolumntype.Add(d2.ChangeColumnType);
+                        changecolumntypeseq.Add(d2.DocSeq);
+                        var index = changecolumntype.FindIndex(a => a == "1");
+                        if (index != -1)
+                            d2docseq = changecolumntypeseq[index];
+
+                        docdate = (d2docseq != 0 && d2.DocSeq > d2docseq) ? d1.NewDocDate : d1.OldDocDate;
+
                         switch (d2.ChangeColumnType)
                         {
                             case "1":
