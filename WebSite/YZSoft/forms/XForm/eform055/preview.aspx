@@ -143,7 +143,7 @@
             var surank = rowv["surank"].ToString();
             var target = srv.GetApproveCountByGroupId(cocode, year, helf, leader, groupid);
             var hasRemark = false;
-            System.Data.DataTable dt = srv.GetScoreByEmpNo(cocode, year, helf, empno.ToString(), target, groupid);
+            System.Data.DataTable dt = srv.GetScoreByEmpNo(cocode, year, helf, empno.ToString(), target, surank);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderScore.DataSource = dt;
