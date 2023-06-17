@@ -26,12 +26,13 @@ function applyDoTransaction(data) {
     
     TOPCO.showLoading();
     
-    //var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
 
     var testFolio = "測試主旨";
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', testFolio);
 
     debugger;
+    //var bpStation = $("#hfBpStation").val();
     $.ajax({
         type: 'Post',
         url: '../../Handlers/eForm106.ashx?DateFormat=text&method=DoTransaction',
@@ -46,9 +47,7 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM106', 'DestinationUserL', data.DestinationUserL);
                 TOPCO.setFormValue('FRM106', 'DestinationUserB', data.DestinationUserB);
 
-                if (data.BpStation == "") {
-                    alert('ajax的BpStation');
-                }
+               
                 
             } catch (e) {
                 return false;

@@ -42,7 +42,8 @@
             atcLegalEmpNo.Visible = true;
             div_Legal.Visible = true;
         }
-        else {
+        else
+        {
             atcLegalEmpNo.Visible = false;
             div_Legal.Visible = false;
         }
@@ -67,7 +68,7 @@
 
                 PageInit(srv);
             }
-            if (ContractRequirementId == "3"  || ContractRequirementId == "1")
+            if (ContractRequirementId == "3" || ContractRequirementId == "1")
             {
                 atcContractCode.Visible = false;
                 rblContractRequirementId.Enabled = false;
@@ -433,6 +434,7 @@
         hidNonOrderType.XDataBind = hidNonOrderType.GetBPMBindingString(masterTable);
         txtNonOrder_OtherDesc.XDataBind = txtNonOrder_OtherDesc.GetBPMBindingString(masterTable);
         txtOurOrderContent.XDataBind = txtOurOrderContent.GetBPMBindingString(masterTable);
+        txtInternalConsMatters.XDataBind = txtInternalConsMatters.GetBPMBindingString(masterTable);
         txtInternalConsFee.XDataBind = txtInternalConsFee.GetBPMBindingString(masterTable);
         txtInternalConsPaymentTerms.XDataBind = txtInternalConsPaymentTerms.GetBPMBindingString(masterTable);
         dtpInternalConsStartDate.XDataBind = dtpInternalConsStartDate.GetBPMBindingString(masterTable);//期間起
@@ -636,7 +638,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?2023061500004"></script>
+    <script src="../../scripts/eForm/eform106.js?2023061700001"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
