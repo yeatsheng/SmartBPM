@@ -263,4 +263,24 @@ public class Shared : YZServiceHandler
         }
         return null;
     }
+    /// <summary>
+    /// 透過表單連結取得附加檔案資訊
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object GetFormFilesInfo(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<FormFilesInfoQueryModel>();
+
+            return _sharedSrv.GetFormFilesInfo(data);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+        }
+        return null;
+    }
 }
