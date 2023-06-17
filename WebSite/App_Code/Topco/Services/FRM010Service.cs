@@ -47,12 +47,12 @@ public class FRM010Service
     //    if (formData.FRM010.ApplicationType != "1") return string.Empty;
     //    var bpChainId = "supers-6";//(部門主管)
     //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        
+
     //    return nextUsers;
 
     //}
 
-  
+   
     public DataTable GetSealType(string cocode) 
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -66,7 +66,7 @@ public class FRM010Service
         }
 
     }
-
+    
     public DataTable GetDocumentType(string cocode,string SealTypeId)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -86,7 +86,7 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select FormInstID from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
+                        select ContractCode from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
                                      ", cocode, FormInstID);
             return ee.ExecuteDataTable(sql);
         }
@@ -97,7 +97,7 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select FormInstID from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
+                        select ContractCode from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
                                      ", cocode, FormInstID);
             return ee.ExecuteDataTable(sql);
         }
@@ -108,8 +108,74 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
             var sql = string.Format(@"
-                        select odmga106002 from odmga106 where (cocode ='HXX' or cocode ='H01') and  odmga106002 ='{1}' 
+                        select contractcode from odmga106 where (cocode ='HXX' or cocode ='H01') and  odmga106002 ='{1}' 
                                      ", cocode, FormInstID);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetBPMContractUsageCount(string cocode, string AttachForm)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select COUNT(*) AS CNT FROM FRM010,BPMDB.dbo.BPMInstTasks,TOPCO_BPM.dbo.APP_EFORM_COMMON
+                        where 1=1
+                        and FRM010.TaskID = BPMInstTasks.TaskID
+                        and FRM010.TaskID =　APP_EFORM_COMMON.TaskID
+                        and BPMInstTasks.State <>'Deleted'
+                        and FRM010.CoCode ='{0}'
+                        and APP_EFORM_COMMON.AttachForm ='{1}' 
+                                     ", cocode, AttachForm);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable Getk2ContractUsageCount(string cocode, string AttachForm)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.K2DBConnString))
+        {
+            var sql = string.Format(@"
+                        
+              SELECT COUNT(*) AS CNT FROM FRM010 
+              WHERE COCODE='{0}' AND AttachList='{1}' AND (Status <> 'DELETED' AND Status <> 'TEMPORARY')
+ 
+                                     ", cocode, AttachForm);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetEFContractUsageCount(string cocode, string AttachForm)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var sql = string.Format(@"
+                        
+              SELECT COUNT(*) AS CNT FROM odmga011,resda
+              WHERE cocode='{0}' AND attachlist='{1}' 
+             and odmga011.odmga011001 = resda.resda001
+             and odmga011.odmga011002 = resda.resda002
+             and resda.resda021 <>'4'
+ 
+                                     ", cocode, AttachForm);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable CheckBPMlatestContract(string cocode, string AttachForm, string FormInstID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select COUNT(*) AS CNT FROM FRM106,BPMDB.dbo.BPMInstTasks,TOPCO_BPM.dbo.APP_EFORM_COMMON
+                        where 1=1
+                        and FRM106.TaskID = BPMInstTasks.TaskID
+                        and FRM106.TaskID =　APP_EFORM_COMMON.TaskID
+                        and BPMInstTasks.State ='Approved'
+                        and FRM106.CoCode ='{0}'
+                        and FRM106.FormInstID ='{1}'
+                        and FRM106.FormInstID ='{2}' 
+                                     ", cocode, AttachForm, FormInstID);
             return ee.ExecuteDataTable(sql);
         }
     }

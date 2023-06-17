@@ -123,4 +123,48 @@ public class eForm010 : YZServiceHandler
 
         return tResult;
     }
+
+    /// <summary>
+    /// 計算該合約撰擬及審閱單被使用次數
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string CountContractUse(HttpContext context)
+    {
+
+        var coCode = context.Request.QueryString["cocode"];
+        var FormInstID = context.Request.QueryString["FormInstID"];
+
+        DataTable BPMContractUsageCountDT =_frmSrv.GetBPMContractUsageCount(coCode,FormInstID);
+
+        DataTable k2ContractUsageCountDT =_frmSrv.Getk2ContractUsageCount(coCode,FormInstID);
+
+        DataTable EFContractUsageCountDT =_frmSrv.GetEFContractUsageCount(coCode,FormInstID);
+
+        string tResultBPM = "0";
+        string tResultK2 = "0";
+        string tResultEF = "0";
+        int tResultsum = 0;
+
+        if (BPMContractUsageCountDT.Rows.Count > 0)
+        {
+            tResultBPM = BPMContractUsageCountDT.Rows[0]["CNT"].ToString().Trim();
+        }
+
+
+        if (k2ContractUsageCountDT.Rows.Count > 0)
+        {
+            tResultK2 = k2ContractUsageCountDT.Rows[0]["CNT"].ToString().Trim();
+        }
+
+
+        if (EFContractUsageCountDT.Rows.Count > 0)
+        {
+            tResultEF = EFContractUsageCountDT.Rows[0]["CNT"].ToString().Trim();
+        }
+
+        tResultsum = Convert.ToInt16(tResultBPM) + Convert.ToInt16(tResultK2) + Convert.ToInt16(tResultEF);
+
+        return tResultsum.ToString();
+    }
 }

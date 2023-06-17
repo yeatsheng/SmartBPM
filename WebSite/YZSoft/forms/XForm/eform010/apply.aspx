@@ -278,7 +278,8 @@
             validateMsg = {
                 uctApproveTypeValue: '<%= PageLangs.Get("eform010_validate_uctApproveType","請選擇簽核類別！") %>',
                  uctProjValue: '<%= PageLangs.Get("eform010_validate_uctProj","請選擇專案案號！") %>',
-                 ddlApplyTypeValue: '<%= PageLangs.Get("eform010_validate_ddlApplyType","類別為必填！") %>',
+                ddlApplyTypeValue: '<%= PageLangs.Get("eform010_validate_ddlApplyType","類別為必填！") %>',
+                ContractUsageCountValue: '<%= PageLangs.Get("eform010_validate_ContractUsageCount","合約撰擬審閱單只能用一次!") %>',
                 <%-- txtTopicValue: '<%= PageLangs.Get("eform005_validate_txtTopic","主旨為必填！") %>',
                  txtContextValue: '<%= PageLangs.Get("eform005_validate_txtContext","說明為必填！") %>',
                 rblIsReportToChairmanValue: '<%= PageLangs.Get("eform005_validate_rblIsReportToChairman","上呈集團董事長為必填！") %>',
@@ -292,61 +293,98 @@
                 
                 if (target) {
                         var targetresult = '';
-                        var observer = new MutationObserver(function (mutations) {
-                            mutations.forEach(function (mutation) {
+                    var observer = new MutationObserver(function (mutations) {
+                        mutations.forEach(function (mutation) {
 
-                                var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-                                document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = atcAttachForm;
+                            var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+                            document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = atcAttachForm;
 
-                               // target = 'A.106.23.1234';
-                                if (atcAttachForm != '') {
+                            // target = 'A.106.23.1234';
+                            if (atcAttachForm != '') {
+
+                                var coCode = YZSoft.LoginUser.CoCode;
+                                var ContractCodeJS = '';
+                                var ContractuseTimes = '';
+
+                                if (coCode != "" && coCode != undefined) {
+
+                                    $.ajax({
+                                        type: 'Get',
+                                        url: '../../Handlers/eForm010.ashx?method=CountContractUse&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
+                                        async: false,
+                                        success: function (result) {
+                                            var data = JSON.parse(result);
+                                            ContractuseTimes = data;
+                                            return data.success;
+                                        },
+                                        error: function (jqXHR, textStatus, errorThrown) {
+                                        }
+                                    });
+                                }
+
+                                if (parseInt(ContractuseTimes) > 0) {
+
+                                    alert(validateMsg['ContractUsageCountValue'] + '\n');
+                                }
+                                else {
+
                                     var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
 
                                     var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
-                                   
+
                                     if (isEnglishLetter) {
                                         var result = atcAttachForm.replace(/^[^.]*\./, '');
                                         targetresult = result.substring(0, 3);
-                                                                              
+
                                     } else {
                                         targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
-                                        
-                                    }                                    
+
+                                    }
+
+                                    if (targetresult == '106') {
+                                        debugger
+                                        $('#divContractCode').show();
+
+
+                                        if (coCode != "" && coCode != undefined) {
+
+                                            $.ajax({
+                                                type: 'Get',
+                                                url: '../../Handlers/eForm010.ashx?method=GetContractCode&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
+                                                async: false,
+                                                success: function (result) {
+                                                    var data = JSON.parse(result);
+                                                    ContractCodeJS = data;
+                                                    return data.success;
+                                                },
+                                                error: function (jqXHR, textStatus, errorThrown) {
+                                                }
+                                            });
+                                        }
+
+                                        var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
+                                        link.removeAttribute('disabled');
+                                        var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
+                                        if (PreSiteURL != "" && PreSiteURL != undefined) {
+                                            ////link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=J10&qsCode=2023020901';//測試
+                                            link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + ContractCodeJS;
+                                        }
+                                    }
+                                    else {
+
+                                        $('#divContractCode').hide();
+                                    }
                                 }
+                            }
+                            else {
+
+                                $('#divContractCode').hide();
+                            }
                             });
                         });
-                    if (targetresult == '194') {
-                        debugger
-                        $('#divContractCode').show();
-
-                        var coCode = YZSoft.LoginUser.CoCode;
-                        var FormInstIDJS = '';
-
-                        if (coCode != "" && coCode != undefined) {
-
-                            $.ajax({
-                                type: 'Get',
-                                url: '../../Handlers/eForm010.ashx?method=GetContractCode&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
-                                async: false,
-                                success: function (result) {
-                                    var data = JSON.parse(result);
-                                    FormInstIDJS = data;
-                                    return data.success;
-                                },
-                                error: function (jqXHR, textStatus, errorThrown) {
-                                }
-                            });
-                        }
-
-                        var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
-                        link.removeAttribute('disabled');
-                        link.href = 'http://portal.topco-global.com/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=J10&qsCode=2023020901';//測試
-                        //link.href = 'http://portal.topco-global.com/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + FormInstIDJS;
-                    }
-                    else {
-                        debugger
-                        $('#divContractCode').hide();
-                    }
+                    debugger
+                 
+                   
                         observer.observe(target, { attributes: true, childList: true, characterData: true });
                     
                 } else {
