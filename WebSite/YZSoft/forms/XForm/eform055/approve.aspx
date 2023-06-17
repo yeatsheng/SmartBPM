@@ -16,7 +16,6 @@
 <script runat="server">
     private string year;
     private string helf;
-    private string supervisorRank;
     private string cocode;
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -35,10 +34,6 @@
         year = formData.FRM055.Year;
         helf = formData.FRM055.Helf;
         cocode = formData.FRM055.CoCode;
-        if (srv.GetSupervisorInfo(cocode, year, helf, formData.FRM055.LeaderNo).Rows.Count > 0)
-        {
-            supervisorRank = srv.GetSupervisorInfo(cocode, year, helf, formData.FRM055.LeaderNo).Rows[0]["user_role"].ToString();
-        }
 
         System.Data.DataTable dt = srv.GetGroupUnderSupervisor(cocode, year, helf, formData.FRM055.LeaderNo);
         var groups = new List<string>();
@@ -216,7 +211,8 @@
             var rank = rowv["rank"].ToString();
             var score = rowv["score"].ToString().Contains("-") ? rowv["score"].ToString().Split('-')[1] : rowv["score"].ToString();
             var last_high = rowv["last_high"].ToString().Contains("-") ? rowv["last_high"].ToString().Split('-')[1] : rowv["last_high"].ToString();
-            if (rank == supervisorRank)
+            var surank = rowv["surank"].ToString();
+            if (rank == surank)
             {
                 inputScore.Attributes["title"] = "inputScore";
                 if (score.Length > 0)
@@ -251,9 +247,10 @@
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var remark = rowv["remark"].ToString();
             var rank = rowv["rank"].ToString();
-            if (remark.Length > 0 || rank == supervisorRank)
+            var surank = rowv["surank"].ToString();
+            if (remark.Length > 0 || rank == surank)
             {
-                if (rank == supervisorRank)
+                if (rank == surank)
                 {
                     showRemark.Visible = false;
                     inputRemark.Attributes["value"] = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
