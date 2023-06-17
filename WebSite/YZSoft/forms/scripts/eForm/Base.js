@@ -102,11 +102,11 @@ TOPCO = {
             var fileid = $(el).attr('fileid');
             var filename = $(el).attr('filename');
             if (fileid === undefined) return;
-
+          
             filesInfo.push({
                 fileid: fileid,
                 filename: filename,
-                isUploading: $(el).find('b').length > 0
+                isUploading: $(el).find('b').length > 0 && $(el).find('b').html().length > 0
             });
         });
         return filesInfo;
