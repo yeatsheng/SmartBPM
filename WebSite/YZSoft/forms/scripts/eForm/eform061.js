@@ -3,6 +3,7 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM061', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM061', 'DestinationUserD', resultData.DestinationUserD);
 
     return true;

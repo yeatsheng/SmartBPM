@@ -109,6 +109,8 @@ public class eForm061 : YZServiceHandler
         {
             case "A":
             case "B":
+                result.DestinationUserB = formData.APP_EFORM_COMMON.ApplyEmpNo;
+                break;
             case "D":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;

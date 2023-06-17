@@ -45,8 +45,11 @@
         TOPCO.setFormValue('FRM005', 'DestinationUserB', resultData.DestinationUserB);
         TOPCO.setFormValue('FRM005', 'DestinationUserP', resultData.DestinationUserP);
         TOPCO.setFormValue('FRM005', 'DestinationUserF', resultData.DestinationUserF);
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.APP_EFORM_COMMON.CoAbbv + $('#hidFormName').val() + ' ' + data.FormData.FRM005.Topic);
         if (frm005['ApplyType'] == '3' || frm005['ApplyType'] == '4')
             TOPCO.setFormValue('FRM005', 'MailReceiver', resultData.MailReceiver);
+
+
     }
 
     //為了不要上呈後，將階層主管簽核資料蓋掉，需要加上判斷
@@ -109,7 +112,7 @@ function validation(data) {
         }
         return result;
     }
-       
+
     if (msg != '') alert(msg);
 
     return result;
@@ -143,7 +146,7 @@ function validationD1(data) {
             if (msg != '')
                 return msg;
         }
-    }    
+    }
     if (frm005['IsReportToChairman'] == '') {
         msg += (validateMsg['rblIsReportToChairmanValue'] + '\n');
         result = false;
