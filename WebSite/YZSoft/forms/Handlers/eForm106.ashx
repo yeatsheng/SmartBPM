@@ -75,6 +75,7 @@ public class eForm106 : YZServiceHandler
             string ContractCodeValue = formData.FRM106.ContractCode;
             if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
             {
+                  
                 _frmSrv.INSERT_CONTRACTCONTRACT(formData,LoginUser);
 
             }
