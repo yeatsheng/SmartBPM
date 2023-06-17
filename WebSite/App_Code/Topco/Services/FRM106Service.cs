@@ -337,54 +337,80 @@ ORDER BY A.EMPNO";
     //SharedService範例
     //法務主管(B)關卡且「合約案號」為空：送單後寫入合約資料
     public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
-    {
+    {  
+
         try
         {
-            var sql = @"
-                INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]([Title], [CurrentVersion], [CoCode], [ApplyDeptNo], 
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                //ee.BeginTransaction();
+                //int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out cntid);
+
+                //if (formData.FRM106_D1.Any())
+                //{
+                //    sql = "INSERT INTO [dbo].[CNT_ANNOUNCE_PERMISSION]([CntId],[ExcludeCoCode],[ExcludeDeptNo]) VALUES(@CntId,@ExcludeCoCode,@ExcludeDeptNo)";
+                //    foreach (var d1 in formData.FRM106_D1)
+                //    {
+                //        ee.Execute(sql, new
+                //        {
+                //            CntId = cntid,
+                //            ExcludeCoCode = d1.CoCode,
+                //            ExcludeDeptNo = d1.ExcludeDeptNo,
+                //        });
+                //    }
+                //}
+                //ee.Commit();
+
+
+                var sql = @"
+                INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]([Title], [Object], [CurrentVersion], [CoCode], [ApplyDeptNo], 
 [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], 
 [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
-VALUES(@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, 
+VALUES(@Title, @Object, @CurrentVersion, @CoCode, @ApplyDeptNo, 
 @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, 
 @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime)
             
-";
+";     
+                var sqlParams = new
+                {
+                    Title = formData.FRM106.ContractName,
+                    //Object = fRM106_D1.OtherSideFullName,
+                    //Object = formData.FRM106_D1.ToString(),
+                    Object = formData.FRM106_D1.OtherSideFullName,
+                    CurrentVersion = "1",
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                    ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
+                    ApplyUser = formData.FRM106.SalesmanEmpNo,
+                    ApplyUserName = formData.FRM106.SalesmanEmpName,
+                    LegalTaker = formData.FRM106.LegalEmpNo,
+                    LegalTakerName = formData.FRM106.LegalEmpName,
+                    ApplyDate = DateTime.Now.Date,
+                    Type = "1",
+                    Memo = string.Empty,
+                    EscalationDate = null as DateTime?,
+                    EscalationPeriod = "3",
+                    SignetStatus = "4",
+                    XStatus = "0",
 
-//select @Title as 'Title',@Object as 'Object', @CurrentVersion as 'CurrentVersion' ,@CoCode as 'CoCode' ,@ApplyDeptNo as 'ApplyDeptNo',
-//@ApplyDeptName as 'ApplyDeptName', @ApplyUser as 'ApplyUser', @ApplyUserName as 'ApplyUserName', @LegalTaker as 'LegalTaker',@LegalTakerName as 'LegalTakerName',@ApplyDate as 'ApplyDate',@Type as 'Type',@Memo as 'Memo',@EscalationDate as 'EscalationDate',@EscalationPeriod as 'EscalationPeriod',
-//@SignetStatus as 'SignetStatus',@XStatus as 'XStatus',@XUser as 'XUser',@XUserName as 'XUserName',@XDatetime as 'XDatetime',      
-            var sqlParams = new
-            {
-                Title = formData.FRM106.ContractName,
-                //Object = fRM106_D1.OtherSideFullName,
-                //Object = formData.FRM106_D1.OtherSideFullName,
-                CurrentVersion = "1",
-                CoCode = formData.APP_EFORM_COMMON.Cocode,
-                ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
-                ApplyUser = formData.FRM106.SalesmanEmpNo,
-                ApplyUserName = formData.FRM106.SalesmanEmpName,
-                LegalTaker = formData.FRM106.LegalEmpNo,
-                LegalTakerName = formData.FRM106.LegalEmpName,
-                ApplyDate = DateTime.Now.Date,
-                Type = "1",
-                Memo = string.Empty,
-                EscalationDate = null as DateTime?,
-                EscalationPeriod = "3",
-                SignetStatus = "4",
-                XStatus = "0",
-
-                XUser = loginUser.UserID,
-                XUserName = loginUser.UserName,
-                XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                    XUser = loginUser.UserID,
+                    XUserName = loginUser.UserName,
+                    XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
 
 
-            };
+                };
 
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-            {
+
+                
+
+                
+
                 return ee.Execute(sql, sqlParams) > 0;
             }
+
+
+
+
         }
         catch (Exception ex)
         {
