@@ -6,6 +6,8 @@ public class FRM036_D2
         public int ItemDocSeq { get; set; }
         public int DocSeq { get; set; }
         public string ChangeColumnType { get; set; }
+        public string OldCDeptNo { get; set; }
+        public string NewCDeptNo { get; set; }
         public string NewProjectNo { get; set; }
         public string ReportSeriNo { get; set; }
         public string ReportSeq { get; set; }

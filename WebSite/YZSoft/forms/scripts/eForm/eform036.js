@@ -22,6 +22,10 @@
         TOPCO.setFormValue('FRM036', 'OriSignUsers', resultData.OriSignUsers);
         TOPCO.setFormValue('FRM036', 'OriSupervisor', resultData.OriSupervisor);
     }
+    if ($('#hidBpStation').val() == 'C') {
+        TOPCO.setFormValue('FRM036', 'ReceiveEmpNo', $("#atcReceiver_txt_Value").val());
+        TOPCO.setFormValue('FRM036', 'ReceiveEmpName', $("#atcReceiver_txt_Text").val());
+    }
 
     //為了不要上呈後，將階層主管簽核資料蓋掉，需要加上判斷
     if ($('#hidBpStation').val() == '' || ($('#hidBpStation').val() == 'A' && YZSoft.LoginUser.Account != $('#hidGroupChairman').val()))
@@ -1285,4 +1289,18 @@ function ChangeReportData() {
     $('#btnChange').removeClass('btn-secondary');
     $('#btnChange').addClass('btn-light');
     TOPCO.showLoading(false);
+}
+
+function CheckIsSignUsers() {
+    var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
+    var length = grid.getBlockCountDom();//獲取當前明細表總行數
+    var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=CheckIsSignUsers');
+    var docseq = "";
+    if (resultData != null) {
+        docseq = resultData.D1DocSeq;
+        for (var i = 0; i < length; i++) {           
+            if (docseq.indexOf($('#tableD1').find('tr #hidDocSeq:eq(' + i + ') input').val()) != -1)
+                $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().addClass('d-none');
+        }
+    }
 }

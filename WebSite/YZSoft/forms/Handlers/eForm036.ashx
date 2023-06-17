@@ -187,6 +187,13 @@ public class eForm036 : YZServiceHandler
             success = _frmSrv.ChangeReportData(formData, LoginUser)
         };
     }
+    public object CheckIsSignUsers(HttpContext context)
+    {
+        var formData = GetFormData<Form036Data>();
+        var result = new CheckIsSignUsers();
+        result.D1DocSeq = _frmSrv.CheckIsSignUsers(formData, LoginUser);
+        return result;
+    }
 }
 
 public class PostData
@@ -198,4 +205,8 @@ public class PostData
     public string DocDate { get; set; }
 
     public string ProjNo { get; set; }
+}
+public class CheckIsSignUsers
+{
+    public string D1DocSeq { get; set; }
 }

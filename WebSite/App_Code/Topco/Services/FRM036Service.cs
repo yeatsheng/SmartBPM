@@ -72,20 +72,20 @@ public class FRM036Service
         if (formData.FRM036.SystemId.Equals("2"))
         {
             if (eforminstids.Count() > 0)
-                k2 = GeteFormHistoryUsers(formData.APP_EFORM_COMMON.Cocode, string.Join(",", eforminstids.Select(x => "" + x + "")));
+                k2 = k2.Union(GeteFormHistoryUsers(formData.APP_EFORM_COMMON.Cocode, string.Join(",", eforminstids.Select(x => "" + x + "")))).ToList();
             if (taskids.Count() > 0)
-                bpm = GetBPMFormHistoryUsers(string.Join(",", taskids.Select(x => "" + x + "")));
+                bpm = bpm.Union(GetBPMFormHistoryUsers(string.Join(",", taskids.Select(x => "" + x + "")))).ToList();
             result = k2.Union(bpm).ToList();
         }
         if (formData.FRM036.SystemId.Equals("1"))
         {
             foreach (var d1 in formData.FRM036_D1)
-                result = GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo);
+                result = result.Union(GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo)).ToList();
         }
         if (formData.FRM036.SystemId.Equals("4"))
         {
             foreach (var d1 in formData.FRM036_D1)
-                result = GeteEasyFlowHistoryUsers(d1.DocType, d1.FormDocNo, formData.APP_EFORM_COMMON.ApplyEmpNo);
+                result = result.Union(GeteEasyFlowHistoryUsers(d1.DocType, d1.FormDocNo, formData.APP_EFORM_COMMON.ApplyEmpNo)).ToList();
         }
 
         result.RemoveAll(x => x == applyempno);
@@ -320,9 +320,9 @@ public class FRM036Service
         var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
         {
-            var sql = string.Format(@"with s as (select distinct s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = @cocode and doc_type = @doctype and s.eFormInstID = @docnos
+            var sql = string.Format(@"with s as (select distinct s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = :cocode and doc_type = :doctype and s.eFormInstID = :docnos
             and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=s.cocode and doc_type=s.doc_type and eFormInstID=s.eFormInstID and eFormAction in('START','RESTART')))
-            SELECT DISTINCT s.cocode+'_'+s.eFormInstID AS TaskID,s.xuser AS OwnerAccounts
+            SELECT DISTINCT s.cocode || '_' || s.eFormInstID AS TaskID,s.xuser AS OwnerAccounts
             FROM s");
             dynamic sqlParams = new System.Dynamic.ExpandoObject();
             sqlParams.cocode = cocode;
@@ -1181,6 +1181,78 @@ public class FRM036Service
         }
 
         return result;
+    }
+    public string CheckIsSignUsers(Form036Data formData, UserInfoModel loginUser)
+    {
+        var signempno = loginUser.UserID; //目前簽核人
+        var leader = new List<string>(); 
+        var d1docseq = new List<int>();
+        //WEB-ERP-任一項目回傳true，才顯示此筆明細資料，也就是下方原本遇到false加入的DocSeq，再遇到true就移除DocSeq
+        if (formData.FRM036.SystemId.Equals("1"))
+        {
+            foreach (var d1 in formData.FRM036_D1)
+            {
+                var isinerphistory = IsInERPHistory(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo, signempno);
+                //傳回false代表目前簽核人不是此表單簽核人
+                if (!isinerphistory)
+                {
+                    //那就把此表單對應的D1的DocSeq加到list
+                    d1docseq.Add(d1.DocSeq);
+                    foreach (var d2 in formData.FRM036_D2)
+                    {
+                        if (d1.DocSeq == d2.ItemDocSeq)
+                        {
+                            leader = GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, d2.OldCDeptNo, d2.NewCDeptNo);
+                            //目前簽核人不是成本中心主管，那就把此表單對應的D1的DocSeq加到list
+                            if (!leader.Contains(signempno))
+                                d1docseq.Add(d1.DocSeq);
+                            //目前簽核人是成本中心主管，把原本加入對應的D1的DocSeq移除
+                            else
+                                d1docseq.RemoveAll(x => x == d1.DocSeq);                                                    
+                        }
+                    }
+                }             
+            }
+        }
+        //這些取到的D1的DocSeq傳回JS，做隱藏對應的DocSeq明細用
+        var result = string.Join(";", d1docseq.Distinct().ToList().ToArray());
+        return result;
+    }
+    /// <summary>
+    /// 依deptno抓部門主管dcd002.leader
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="deptno"></param>
+    /// <returns></returns>
+    public List<string> GetLeaderByDeptno(string cocode, string olddeptno,string newdeptno)
+    {
+        var dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select leader from dcd002$master where cocode=:cocode and deptno in (:olddeptno,:newdeptno)");
+            var sqlParams = new { cocode = cocode, olddeptno = olddeptno, newdeptno = newdeptno };
+            dt = ee.ExecuteDataTable(sql,sqlParams);
+        }
+        var result = dt.AsEnumerable().Select(r => r.Field<string>("leader")).Distinct().ToList();
+        return result;
+    }
+    /// <summary>
+    /// 判斷員工是否在ERP表單的簽核歷程上
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public bool IsInERPHistory(string cocode, string docType, string docNo, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            var sql = string.Format(@"SELECT distinct xuser FROM APP_EFORM_HISTORY a  WHERE cocode=:cocode and doc_type=:doctype and eFormInstID=:docno and xuser=:xuser and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=a.cocode and doc_type=a.doc_type and eFormInstID=a.eFormInstID and eFormAction in('START','RESTART'))");
+            var sqlParams = new { cocode = cocode, doctype = docType, docno = docNo, xuser = empno };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result != null ? true : false;
+        }
     }
 
     #region 日報及建越工程日誌異動資料API
