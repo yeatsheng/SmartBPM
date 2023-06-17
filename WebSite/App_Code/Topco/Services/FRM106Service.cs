@@ -349,41 +349,42 @@ VALUES(@Title, @CurrentVersion, @CoCode, @ApplyDeptNo,
 @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime)
             
 ";
-
-//select @Title as 'Title',@Object as 'Object', @CurrentVersion as 'CurrentVersion' ,@CoCode as 'CoCode' ,@ApplyDeptNo as 'ApplyDeptNo',
-//@ApplyDeptName as 'ApplyDeptName', @ApplyUser as 'ApplyUser', @ApplyUserName as 'ApplyUserName', @LegalTaker as 'LegalTaker',@LegalTakerName as 'LegalTakerName',@ApplyDate as 'ApplyDate',@Type as 'Type',@Memo as 'Memo',@EscalationDate as 'EscalationDate',@EscalationPeriod as 'EscalationPeriod',
-//@SignetStatus as 'SignetStatus',@XStatus as 'XStatus',@XUser as 'XUser',@XUserName as 'XUserName',@XDatetime as 'XDatetime',      
-            var sqlParams = new
+            //select @Title as 'Title',@Object as 'Object', @CurrentVersion as 'CurrentVersion' ,@CoCode as 'CoCode' ,@ApplyDeptNo as 'ApplyDeptNo',
+            //@ApplyDeptName as 'ApplyDeptName', @ApplyUser as 'ApplyUser', @ApplyUserName as 'ApplyUserName', @LegalTaker as 'LegalTaker',@LegalTakerName as 'LegalTakerName',@ApplyDate as 'ApplyDate',@Type as 'Type',@Memo as 'Memo',@EscalationDate as 'EscalationDate',@EscalationPeriod as 'EscalationPeriod',
+            //@SignetStatus as 'SignetStatus',@XStatus as 'XStatus',@XUser as 'XUser',@XUserName as 'XUserName',@XDatetime as 'XDatetime',      
+            foreach (var detail in formData.FRM106_D1)
             {
-                Title = formData.FRM106.ContractName,
-                //Object = fRM106_D1.OtherSideFullName,
-                //Object = formData.FRM106_D1.OtherSideFullName,
-                CurrentVersion = "1",
-                CoCode = formData.APP_EFORM_COMMON.Cocode,
-                ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
-                ApplyUser = formData.FRM106.SalesmanEmpNo,
-                ApplyUserName = formData.FRM106.SalesmanEmpName,
-                LegalTaker = formData.FRM106.LegalEmpNo,
-                LegalTakerName = formData.FRM106.LegalEmpName,
-                ApplyDate = DateTime.Now.Date,
-                Type = "1",
-                Memo = string.Empty,
-                EscalationDate = null as DateTime?,
-                EscalationPeriod = "3",
-                SignetStatus = "4",
-                XStatus = "0",
+                var sqlParams = new
+                {
+                    Title = formData.FRM106.ContractName,
+                    Object = detail.OtherSideFullName,
+                    CurrentVersion = "1",
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                    ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
+                    ApplyUser = formData.FRM106.SalesmanEmpNo,
+                    ApplyUserName = formData.FRM106.SalesmanEmpName,
+                    LegalTaker = formData.FRM106.LegalEmpNo,
+                    LegalTakerName = formData.FRM106.LegalEmpName,
+                    ApplyDate = DateTime.Now.Date,
+                    Type = "1",
+                    Memo = string.Empty,
+                    EscalationDate = null as DateTime?,
+                    EscalationPeriod = "3",
+                    SignetStatus = "4",
+                    XStatus = "0",
 
-                XUser = loginUser.UserID,
-                XUserName = loginUser.UserName,
-                XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                    XUser = loginUser.UserID,
+                    XUserName = loginUser.UserName,
+                    XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
 
 
-            };
+                };
 
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-            {
-                return ee.Execute(sql, sqlParams) > 0;
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+                {
+                    return ee.Execute(sql, sqlParams) > 0;
+                }
             }
         }
         catch (Exception ex)
