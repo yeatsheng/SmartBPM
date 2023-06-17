@@ -22,6 +22,8 @@
         var formName = PageLangs.Get("eform106_FormName", "合約撰擬及審閱單");
         Title = formName;
         uceFormHeader.FormName = formName;
+        var bpStation = GetBPstation();
+        hfBpStation.Value = bpStation;
         //var url2 = "https://portal.topco-global.com/TopcoContract2/Gate.wgx?vwginstance=0";
 
         //var url2 = atcContractCode.TextField;
@@ -33,6 +35,52 @@
         //var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode={表單公司別}&qsCode={合約案號})";
         var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode=" + cocode + "&qsCode=" + code;
         CaseNumber.HRef = url;
+
+        if (bpStation.Equals("B"))
+        {
+            //this.uceFormFileUpload.ReadOnly =false;
+            atcLegalEmpNo.Visible = true;
+            div_Legal.Visible = true;
+        }
+        else {
+            atcLegalEmpNo.Visible = false;
+            div_Legal.Visible = false;
+        }
+
+        if (bpStation.Equals(""))
+        {
+            //需求區塊
+            atcContractCode.Visible = true;
+            rblContractRequirementId.Enabled = true;
+        }
+        else
+        {
+            atcSalesmanEmpNo.Enabled = false;
+            var formData = GetFormData<Form106Data>();
+            var ContractRequirementId = formData.FRM106.ContractRequirementId;
+            if (ContractRequirementId != null && ContractRequirementId == "2")
+            {
+                atcContractCode.Visible = false;
+                rblContractRequirementId.Enabled = false;
+                atcFilerNo.Enabled = false;
+                CaseNumber.Visible = true;
+
+                PageInit(srv);
+            }
+            if (ContractRequirementId == "3"  || ContractRequirementId == "1")
+            {
+                atcContractCode.Visible = false;
+                rblContractRequirementId.Enabled = false;
+                atcFilerNo.Enabled = false;
+                CaseNumber.Visible = false;
+                lblFilerNo.Visible = false;
+                atcFilerNo.Visible = false;
+                //
+            }
+
+
+        }
+
 
 
         //divContractTypeId.Enabled = false;//起始標的不可選
@@ -192,14 +240,14 @@
         hidPerfBond.XDataBind = hidPerfBond.GetBPMBindingString(masterTable);
         txtPerfBondProjectPeriodQuota.XDataBind = txtPerfBondProjectPeriodQuota.GetBPMBindingString(masterTable);//履約擔保工程期間額度
         txtPerfBond_OtherDesc.XDataBind = txtPerfBond_OtherDesc.GetBPMBindingString(masterTable);//履約擔保工程期間其他
-                                                                                                 //chkPerfBondProjectPeriodId.XDataBind = chkPerfBondProjectPeriodId.GetBPMBindingString(masterTable);//履約擔保工程期間chk方式
-                                                                                                 //hidPerfBondProjectPeriod.XDataBind = hidPerfBondProjectPeriod.GetBPMBindingString(masterTable);
-                                                                                                 //txtPerfBondProjectPeriod_OtherDesc.XDataBind = txtPerfBondProjectPeriod_OtherDesc.GetBPMBindingString(masterTable);
+        chkPerfBondProjectPeriod.XDataBind = chkPerfBondProjectPeriod.GetBPMBindingString(masterTable);//履約擔保工程期間chk方式
+        hidPerfBondProjectPeriodId.XDataBind = hidPerfBondProjectPeriodId.GetBPMBindingString(masterTable);
+        txtPerfBondProjectPeriod_OtherDesc.XDataBind = txtPerfBondProjectPeriod_OtherDesc.GetBPMBindingString(masterTable);
 
-        //chkPerfBondWarrantyId.XDataBind = chkPerfBondWarrantyId.GetBPMBindingString(masterTable);//履約擔保(保固方式)chk方式
-        //hidPerfBondWarranty.XDataBind = hidPerfBondWarranty.GetBPMBindingString(masterTable);
-        //txtPerfBondWarrantyQuota.XDataBind = txtPerfBondWarrantyQuota.GetBPMBindingString(masterTable);//履約擔保保固額度
-        //txtPerfBondWarranty_OtherDesc.XDataBind = txtPerfBondWarranty_OtherDesc.GetBPMBindingString(masterTable);//履約擔保保固其他
+        chkPerfBondWarranty.XDataBind = chkPerfBondWarranty.GetBPMBindingString(masterTable);//履約擔保(保固方式)chk方式
+        hidPerfBondWarrantyId.XDataBind = hidPerfBondWarrantyId.GetBPMBindingString(masterTable);
+        txtPerfBondWarrantyQuota.XDataBind = txtPerfBondWarrantyQuota.GetBPMBindingString(masterTable);//履約擔保保固額度
+        txtPerfBondWarranty_OtherDesc.XDataBind = txtPerfBondWarranty_OtherDesc.GetBPMBindingString(masterTable);//履約擔保保固其他
 
 
         //hidIsAgreeLiquidatedDamages.XDataBind = hidIsAgreeLiquidatedDamages.GetBPMBindingString(masterTable);//是否同意逾期違約金
@@ -216,13 +264,14 @@
         hidOurResponsibilities1B.HiddenExpress = string.Format("javascript('OurResponsibilitiesId1BValueChange',{0})", chkOurResponsibilitiesId1B.XDataBind);
         hidPricingModel.Express = string.Format("javascript('PricingModelIdValueChange',{0})", rblPricingModelId.XDataBind);
         hidPricingModel.HiddenExpress = string.Format("javascript('PricingModelIdValueChange',{0})", rblPricingModelId.XDataBind);
-        hidPerfBond.Express = string.Format("javascript('PerfBondIdValueChange',{0})", chkPerfBondId.XDataBind);
+        //hidPerfBond.Express = string.Format("javascript('PerfBondIdValueChange',{0})", chkPerfBondId.XDataBind);
         hidPerfBond.HiddenExpress = string.Format("javascript('PerfBondIdValueChange',{0})", chkPerfBondId.XDataBind);
-        //hidPerfBondProjectPeriod.Express = string.Format("javascript('PerfBondProjectPeriodIdValueChange',{0})", chkPerfBondProjectPeriodId.XDataBind);
-        //hidPerfBondProjectPeriod.HiddenExpress = string.Format("javascript('PerfBondProjectPeriodIdValueChange',{0})", chkPerfBondProjectPeriodId.XDataBind);
 
-        //hidPerfBondWarranty.Express = string.Format("javascript('PerfBondWarrantyIdValueChange',{0})", chkPerfBondWarrantyId.XDataBind);
-        //hidPerfBondWarranty.HiddenExpress = string.Format("javascript('PerfBondWarrantyIdValueChange',{0})", chkPerfBondWarrantyId.XDataBind);
+        //hidPerfBondProjectPeriodId.Express = string.Format("javascript('PerfBondProjectPeriodIdValueChange',{0})", chkPerfBondProjectPeriod.XDataBind);
+        hidPerfBondProjectPeriodId.HiddenExpress = string.Format("javascript('PerfBondProjectPeriodIdValueChange',{0})", chkPerfBondProjectPeriod.XDataBind);
+
+        //hidPerfBondWarrantyId.Express = string.Format("javascript('PerfBondWarrantyIdValueChange',{0})", chkPerfBondWarranty.XDataBind);
+        hidPerfBondWarrantyId.HiddenExpress = string.Format("javascript('PerfBondWarrantyIdValueChange',{0})", chkPerfBondWarranty.XDataBind);
 
         rblIsHasOwnerPaymentItem.Express = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);
         rblIsHasOwnerPaymentItem.HiddenExpress = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);
@@ -524,6 +573,25 @@
 
         Bind(srv);
     }
+
+
+    protected void PageInit(FRM106Service srv)
+    {
+        //顯示既有合約代入內容
+        var formData = GetFormData<Form106Data>();
+        var cocode = formData.FRM106.CoCode;
+        var CaseNumberValue = formData.FRM106.ContractCode;
+        CaseNumber.InnerText = CaseNumberValue;
+
+
+
+        var ContractName = formData.FRM106.ContractName;
+        txtContractName.Text = ContractName;
+
+
+
+    }
+
     /// <summary>
     /// 資料繫結
     /// </summary>
@@ -568,7 +636,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?2023061500001"></script>
+    <script src="../../scripts/eForm/eform106.js?2023061500004"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
@@ -743,7 +811,7 @@
                     <br />
 
                     <!--法務主管顯示-->
-                    <div class="row TBborder">
+                    <div class="row TBborder" id="div_Legal" runat="server">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm012_DutyDate", "法務承辦")%>
                         </div>
@@ -1293,8 +1361,8 @@
                                 <aspxform:XTextBox ID="txtPerfBondWarrantyQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondWarrantyQuotaStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="txtPerfBond_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBond_OtherDescStyle position-absolute top-0 start-0"></aspxform:XTextBox>
 
-                                <aspxform:XTextBox ID="hidPerfBondProjectPeriod" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XCheckBoxList ID="chkPerfBondProjectPeriodId" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondProjectPeriodIdStyle position-absolute top-0 start-0 ">
+                                <aspxform:XTextBox ID="hidPerfBondProjectPeriodId" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XCheckBoxList ID="chkPerfBondProjectPeriod" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondProjectPeriodIdStyle position-absolute top-0 start-0 ">
                                     <asp:ListItem Text="銀行保函" Value="1" />
                                     <asp:ListItem Text="票據" Value="2" />
                                     <asp:ListItem Text="其他" Value="3" />
@@ -1302,7 +1370,7 @@
                                 <aspxform:XTextBox ID="txtPerfBondProjectPeriod_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="lblPerfBondProjectPeriod_OtherDescStyle position-absolute top-0 start-0 "></aspxform:XTextBox>
 
                                 <aspxform:XTextBox ID="hidPerfBondWarrantyId" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XCheckBoxList ID="chkPerfBondWarrantyId" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondWarrantyIdStyle position-absolute top-0 start-0 ">
+                                <aspxform:XCheckBoxList ID="chkPerfBondWarranty" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondWarrantyIdStyle position-absolute top-0 start-0 ">
                                     <asp:ListItem Text="銀行保函" Value="1" />
                                     <asp:ListItem Text="票據" Value="2" />
                                     <asp:ListItem Text="其他" Value="3" />
@@ -1319,7 +1387,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsAgreeLiquidatedDamages" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="Y" id="rblIsAgreeLiquidatedDamages_Y" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="是" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="Y" id="rblIsAgreeLiquidatedDamages_Y" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="是" ></asp:ListItem>
                                     <asp:ListItem Value="N" id="IsAgreeLiquidatedDamages_N" type="radio" name="IsAgreeLiquidatedDamagesOptions" Text="否"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
 
@@ -2589,7 +2657,7 @@
                     AttachFilesValue_2C3: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C3","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
                     AttachFilesValue_3D: '<%= PageLangs.Get("EForm106_AttachFilesValue_3D","「租賃標的物」選擇不動產：請上傳謄本、產權證明!」") %>',
                     AttachFilesValue_5A: '<%= PageLangs.Get("EForm106_AttachFilesValue_5A","「請上傳 報價單/商品提報單!」") %>',
-
+                    atcLegalEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇法務承辦") %>',
                     atcSalesmanEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇負責業務") %>',
                     chkOurSideItemIdAValue: '<%= PageLangs.Get("EForm106_OurSideItemIdAValue","正確未勾選") %>',
                     txtOurSideIdentityIdValue: '<%= PageLangs.Get("EForm106_OurSideIdentityIdValue","請選擇對方身分") %>',

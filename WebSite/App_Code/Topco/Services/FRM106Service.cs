@@ -168,9 +168,9 @@ order by d003.empno
     public string GetAllUsersInStationL(Form106Data formData)
     {
         //if (formData.FRM106.ApplicationType != "1") return string.Empty;
+
         var bpChainId = "supers-6";//(部門主管)
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-
         return nextUsers;
 
     }
@@ -407,19 +407,19 @@ VALUES(@Title, @CurrentVersion, @CoCode, @ApplyDeptNo,
 
             var sqlParams = new
             {
-                Title = formData.FRM106.ContractName,
-                Code = formData.FRM106.ContractCode,
-                CoCode = "A",
-                SignetStatus = "4",    //@SignetStats：4或5           
-                LegalTaker = "03052",
-                LegalTakerName = "卓震生",
-
                 //Title = formData.FRM106.ContractName,
                 //Code = formData.FRM106.ContractCode,
                 //CoCode = formData.APP_EFORM_COMMON.Cocode,
                 //SignetStatus = "4",    //@SignetStats：4或5           
-                //LegalTaker = formData.FRM106.LegalEmpNo,
-                //LegalTakerName = formData.FRM106.LegalEmpName,
+                //LegalTaker = "02099",
+                //LegalTakerName = "連偉伶TEST",
+
+                Title = formData.FRM106.ContractName,
+                Code = formData.FRM106.ContractCode,
+                CoCode = formData.APP_EFORM_COMMON.Cocode,
+                SignetStatus = "4",    //@SignetStats：4或5           
+                LegalTaker = formData.FRM106.LegalEmpNo,
+                LegalTakerName = formData.FRM106.LegalEmpName,
 
             };
 
