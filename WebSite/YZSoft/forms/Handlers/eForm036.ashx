@@ -46,12 +46,14 @@ public class eForm036 : YZServiceHandler
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.OriSignUsers = _frmSrv.GetOriSignUsers(formData);
+                result.OriSignUsersD = _frmSrv.GetOriSignUsersD(formData);
                 result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 break;
             case "F":
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.OriSignUsers = _frmSrv.GetOriSignUsers(formData);
+                result.OriSignUsersD = _frmSrv.GetOriSignUsersD(formData);
                 result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 break;
             case "A":
@@ -65,6 +67,7 @@ public class eForm036 : YZServiceHandler
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
                 result.OriSignUsers = _frmSrv.GetOriSignUsers(formData);
+                result.OriSignUsersD = _frmSrv.GetOriSignUsersD(formData);
                 result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 break;
         }
@@ -189,9 +192,11 @@ public class eForm036 : YZServiceHandler
     }
     public object CheckIsSignUsers(HttpContext context)
     {
+        var yz = new YZRequest(context);
+        var EmpNo = yz.GetString("EmpNo");
         var formData = GetFormData<Form036Data>();
         var result = new CheckIsSignUsers();
-        result.D1DocSeq = _frmSrv.CheckIsSignUsers(formData, LoginUser);
+        result.D1DocSeq = _frmSrv.CheckIsSignUsers(formData, EmpNo);
         return result;
     }
 }

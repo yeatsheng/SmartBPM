@@ -10,6 +10,7 @@
         public string ReceiveEmpNo { get; set; }
         public string ReportClass { get; set; }
         public string OriSignUsers { get; set; }
-	    public string OriSupervisor { get; set; }
+        public string OriSignUsersD { get; set; }
+        public string OriSupervisor { get; set; }
 }
 

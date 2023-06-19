@@ -351,6 +351,9 @@
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
+        agent.on({
+            ready: function () { CheckIsSignUsers(); }
+        });
 		TOPCO.FnBeforeDraft = function (data) {
             return applyDoTransaction(data);
 		}
@@ -358,10 +361,9 @@
         TOPCO.FnBeforeSubmit = function (data, action) {
             return applyDoTransaction(data, action);
 		}
-		
+
 		TOPCO.FnsReady.push(function () {
-            if ($('#hidBpStation').val() == 'F')
-                CheckIsSignUsers();
+            
         });
         </script>
     </form>

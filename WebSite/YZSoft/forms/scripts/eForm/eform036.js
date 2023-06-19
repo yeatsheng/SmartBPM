@@ -20,6 +20,7 @@
         TOPCO.setFormValue('FRM036', 'DestinationUserA', resultData.DestinationUserA);
         TOPCO.setFormValue('FRM036', 'MisAdminBpRoleId', resultData.MisAdminBpRoleId);
         TOPCO.setFormValue('FRM036', 'OriSignUsers', resultData.OriSignUsers);
+        TOPCO.setFormValue('FRM036', 'OriSignUsersD', resultData.OriSignUsersD);
         TOPCO.setFormValue('FRM036', 'OriSupervisor', resultData.OriSupervisor);
     }
     if ($('#hidBpStation').val() == 'C') {
@@ -1292,15 +1293,48 @@ function ChangeReportData() {
 }
 
 function CheckIsSignUsers() {
-    var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
-    var length = grid.getBlockCountDom();//獲取當前明細表總行數
-    var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=CheckIsSignUsers');
-    var docseq = "";
-    if (resultData != null) {
-        docseq = resultData.D1DocSeq;
-        for (var i = 0; i < length; i++) {           
-            if (docseq.indexOf($('#tableD1').find('tr #hidDocSeq:eq(' + i + ') input').val()) != -1)
-                $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().addClass('d-none');
+    var rows = agent.FormTablesByName['FRM036_D1'].Rows;
+    var tid = TOPCO.getUrlParams().tid;
+    if (tid === undefined) return;
+    var postData = { taskid: tid };
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/Shared.ashx?method=SignHistory',
+        async: true,
+        data: JSON.stringify(postData),
+        success: function (result) {
+            try {
+                var data = TOPCO.jsonStringToObj(result);
+                if (data.success !== undefined && !data.success) {
+                    alert(data.errorMessage);
+                    return;
+                }
+                $.each(data, function (k, v) {
+                    if (YZSoft.LoginUser.Account === v.OwnerAccount) {
+                        var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=CheckIsSignUsers&EmpNo=' + v.OwnerAccount + '');
+                        var docseq = "";
+                        if (resultData != null) {
+                            docseq = resultData.D1DocSeq;
+                            for (var i = 0; i < rows.length; i++) {
+                                if (docseq.indexOf($('#tableD1').find('tr #hidDocSeq:eq(' + i + ') input').val()) != -1) {
+                                    if (v.NodeName.indexOf('原表單簽核人員') !== -1) 
+                                        $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().addClass('d-none');
+                                    else
+                                        $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().removeClass('d-none');
+                                }                           
+                            }
+                        }
+                    }
+                });
+
+            } catch (e) {
+                console.log(e);
+                return;
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            returnData = null;
+            return;
         }
-    }
+    });
 }

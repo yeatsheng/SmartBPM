@@ -509,6 +509,10 @@
             }
 
             TOPCO.FnsReady.push(function () {
+                var now = new Date(); //當前日期
+                var today = formatInputDate(now);
+                $('#dtpFinishDate input').val(today);
+
                 TOPCO.lockRejectForm();
                 var master = agent.FormTablesByName.FRM036.Rows[0];
                 var systemid = master['SystemId'];
