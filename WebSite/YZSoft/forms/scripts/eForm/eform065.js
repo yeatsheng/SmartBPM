@@ -43,20 +43,21 @@ function DateValueChange(val, e, target) {
 
     return true;
 }
-function SatisfyValueChange(item) {
-    var radioBtnList = $('input[type=radio][name=rblSatisfy' + item + ']')
+function SatisfyValueChange(val, cons, dom, d) {
+    var id = dom.id.replace('txtSatisfy', '').replace('_Other', '')
+    var radioBtnList = $('input[type=radio][name=rblSatisfy' + id + ']')
     for (var i = 0; i < radioBtnList.length; i++) {
         let rBtn = radioBtnList[i];
         if (rBtn.checked == true) {
             if (rBtn.parentElement.children[1].innerHTML == '其他') {
-                $('#txtSatisfy' + item + '_Other input').attr('disabled', false);
-                $('#txtSatisfy' + item + '_Other div:first').css("background-color", "");
+                $('#' + dom.id + ' input').attr('disabled', false);
+                $('#' + dom.id + ' div:first').css("background-color", "");
             }
         }else {
-            $('#txtSatisfy' + item + '_Other input').attr('disabled', true);
-            $('#txtSatisfy' + item + '_Other input').val('');
-            $('#txtSatisfy' + item + '_Other div:first').css("background-color", "#ddd");
+            $('#' + dom.id + ' input').attr('disabled', true);
+            $('#' + dom.id + ' input').val('');
+            $('#' + dom.id + ' div:first').css("background-color", "#ddd");
         }
     }
-    return true;
+    return '';
 }

@@ -46,11 +46,12 @@
         hidAcceptDate.Express = string.Format("javascript('DateValueChange',{0})", dtpDate.XDataBind);
         hidAcceptDate.HiddenExpress = string.Format("javascript('DateValueChange',{0})", dtpDate.XDataBind);
 
-        txtSatisfy1_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange(1)',{0})", rblSatisfy1.XDataBind);
-        txtSatisfy2_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange(2)',{0})", rblSatisfy2.XDataBind);
-        txtSatisfy3_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange(3)',{0})", rblSatisfy3.XDataBind);
-        txtSatisfy4_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange(4)',{0})", rblSatisfy4.XDataBind);
-        txtSatisfy5_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange(5)',{0})", rblSatisfy5.XDataBind);
+        txtSatisfy1_Other.Express = string.Format("javascript('SatisfyValueChange',{0})", rblSatisfy1.XDataBind);
+        txtSatisfy1_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange',{0})", rblSatisfy1.XDataBind);
+        txtSatisfy2_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange',{0})", rblSatisfy2.XDataBind);
+        txtSatisfy3_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange',{0})", rblSatisfy3.XDataBind);
+        txtSatisfy4_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange',{0})", rblSatisfy4.XDataBind);
+        txtSatisfy5_Other.HiddenExpress = string.Format("javascript('SatisfyValueChange',{0})", rblSatisfy5.XDataBind);
 
         atcAcceptorNo.DataSource = srv.GetAcceptorEmployees(LoginUser.CoCode);
         atcAcceptorNo.DataBind();
@@ -70,7 +71,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform065.js?20230617011"></script>
+    <script src="../../scripts/eForm/eform065.js?20230617017"></script>
 </head>
 <body>
     <form runat="server">
