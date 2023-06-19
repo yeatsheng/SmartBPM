@@ -76,6 +76,7 @@ function fillD1Table() {
         let empname = employees[i].querySelectorAll('div[name="empinfo"]')[0].innerHTML;
         let score = employees[i].querySelectorAll('input[title="inputScore"]')[0].value;
         let remark = employees[i].querySelectorAll('input[title="inputRemark"]')[0].value;
+        let surank = employees[i].querySelectorAll('span[title="hdSurank"]')[0].innerHTML;
 
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[1].setValue(deptno);
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[2].setValue(deptname);
@@ -85,6 +86,7 @@ function fillD1Table() {
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[5].setValue(score);//評分
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[6].setValue(GetGradeByScore(score));//評等
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[7].setValue(remark);//調整說明
+        agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[8].setValue(surank);//主管在該頁籤之層級
 
         countingRemarkedInDeptInfo(deptno);
     }
@@ -273,7 +275,7 @@ function validation(data) {
 function doTemporarySave(data) {
     TOPCO.tempData = data;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTemporarySave', data['FormData']);
 
     if (resultData == null) {
         return false;
