@@ -206,7 +206,7 @@
                                         <aspxform:XTextBox ID="hidItemType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </td>
                                     <td class="align-middle col-2">
-                                        <aspxform:XLabel ID="lblBeforeAssetNo" runat="server"></aspxform:XLabel>
+                                        <uc3:ucHtmlText ID="lblBeforeAssetNo" runat="server" />
                                     </td>
                                     <td class="col-2">
                                         <div id="divC_GStationTypeSeq" runat="server">
@@ -217,8 +217,8 @@
                                         </div>
                                         <div id="divStationTypeSeq" runat="server">
                                             <div class="col text-left">
-                                                <aspxform:XLabel ID="lblType" CssClass="w-100" runat="server"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblSeq" CssClass="w-100 mt-3" runat="server"></aspxform:XLabel>
+                                                <uc3:ucHtmlText ID="lblType" runat="server" />
+                                                <uc3:ucHtmlText ID="lblSeq" runat="server" />
                                             </div>
                                         </div>
                                     </td>
@@ -231,7 +231,7 @@
                                         </div>
                                         <div id="div_StationRentNoAmount" runat="server">
                                             <div class="col text-left">
-                                                <aspxform:XLabel ID="lblRentNo" CssClass="w-100" runat="server"></aspxform:XLabel>
+                                                <uc3:ucHtmlText ID="lblRentNo" runat="server" />
                                                 <aspxform:XLabel ID="lblAmount" CssClass="w-100 mt-3" runat="server"></aspxform:XLabel>
                                                 <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                             </div>
@@ -242,7 +242,7 @@
                                             <aspxform:XTextBox ID="txbAfterAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                         </div>
                                         <div id="divStationAfterAssetNo" runat="server">
-                                            <aspxform:XLabel ID="lblAfterAssetNo" runat="server"></aspxform:XLabel>
+                                            <uc3:ucHtmlText ID="lblAfterAssetNo" runat="server" />
                                         </div>
                                     </td>
                                 </tr>
