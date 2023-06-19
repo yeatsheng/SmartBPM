@@ -89,7 +89,7 @@ public class eForm055 : YZServiceHandler
     {
         foreach (var detail in formData.FRM055_D1)
         {
-            var leaderRank = Convert.ToInt16(formData.FRM055.LeaderRank);
+            var leaderRank = Convert.ToInt16(detail.LeaderRank);
             var sql = @"update dmb005 set highmgr" + leaderRank.ToString("00") + " = :score, h_memo" + leaderRank.ToString() + " = :remark, last_high = :score, a_last_updated = :suvisor, A_LAST_UPDATEDTIME = sysdate, a_serino = :doc_no, xuser = :suvisor, xdate = :xdate, xtime = :xtime where year = :year and helf = :helf and empno = :empno";
             var sqlParams = new
             {
@@ -110,7 +110,7 @@ public class eForm055 : YZServiceHandler
     }
     private void FiledFormStatus(IExecutionEngine ee, Form055Data formData)
     {
-        var sql = @"update EVALUATION_FORMID_MAPPING set Status = 'P' where BatchName = 'eform055Batch' and Cocode = @Cocode and EmpNo = @EmpNo and FormInstID = @FormInstID and Obj_year = @Obj_year and Obj_ver = @Obj_ver";
+        var sql = @"update EVALUATION_FORMID_MAPPING set Status = 'P', FormInstID = @FormInstID where BatchName = 'eform055Batch' and Cocode = @Cocode and EmpNo = @EmpNo  and Obj_year = @Obj_year and Obj_ver = @Obj_ver";
         var sqlParams = new
         {
             Cocode = formData.FRM055.CoCode,

@@ -421,6 +421,16 @@ body {
         min-width: 99%;
     }
 
+
+@media print {
+    .bpm-form .TBContent {
+        overflow: initial;
+    }
+    .bpm-form .TBContent table {
+        width: 100% !important;
+    }
+}
+
 .bpm-form .ContentB {
     padding: 0.5%;
     display: -webkit-box;
