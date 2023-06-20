@@ -142,7 +142,7 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm036_SystemId", "系統類別")%>
+                            <%=PageLangs.Get("EForm031_SysClass", "系統類別")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblSystemName" runat="server"></aspxform:XLabel>
@@ -212,7 +212,7 @@
                     </div>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                             <%=PageLangs.Get("EForm036_Gist", "主旨")%>
+                             <%=PageLangs.Get("EForm031_Gist", "主旨")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblGist" runat="server"></aspxform:XLabel>
@@ -235,8 +235,8 @@
                                     <td>
                                         <div class="row TitleTleft">
                                             <div class="col-12">
-                                                <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>
-                                                <span id="weberpexp" class="d-none"><%=PageLangs.Get("EForm036_WebERPExp", "(成本中心異動, 將提報原始及異動後之單位主管簽核)")%></span>
+                                                <span class="fw-bolder"><%=PageLangs.Get("EForm036_ChangeData", "異動資料")%></span>
+                                                <span id="weberpexp" class="d-none"><%=PageLangs.Get("EForm036_ChangeDataInfo", "(成本中心異動, 將提報原始及異動後之單位主管簽核)")%></span>
                                             </div>
                                         </div>
                                     </td>
@@ -300,17 +300,17 @@
                     <div id="divDReceiver" runat="server" visible="false">
                         <div class="row TBborder mt-4">
                             <div class="col-12 ContentB bg-gray fw-bolder">
-                                <%=PageLangs.Get("EForm036_", "接案人處理")%>
+                                <%=PageLangs.Get("EForm036_ReceiveEmpProcess", "接案人處理")%>
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-12 ContentB AlignC">
-                                <button id="btnChange" class="btn btn-secondary" type="button" onclick="ChangeReportData();"><%=PageLangs.Get("EForm036_Confirm", "確認異動資料")%></button>                        
+                                <button id="btnChange" class="btn btn-secondary" type="button" onclick="ChangeReportData();"><%=PageLangs.Get("EForm036_SaveToExec", "確認異動資料")%></button>                        
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm036_", "執行結果")%>
+                                <%=PageLangs.Get("EForm036_Result", "執行結果")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblResult" CssClass="font-red font-weight-bold" runat="server"></aspxform:XLabel>
@@ -327,13 +327,13 @@
                             <h2 class="SubTitle"><%=PageLangs.Get("eform036_Desc", "注意事項")%>：
                             </h2>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("eform036_Exp1", "1.原因說明欄請詳填修改理由。")%>
+                                <%=PageLangs.Get("EForm036_Remark_1", "1.原因說明欄請詳填修改理由。")%>
                             </p>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("eform036_Exp2", "2.選取表單異動時，")%><span class="fw-bolder"><%=PageLangs.Get("eform036_Exp2_1", "僅能異動自己發起且已歸檔的表單")%></span><%=PageLangs.Get("eform036_Exp2_2", "，可透過查詢功能查詢欲異動的表單，並選擇為異動資料。")%>
+                                <%=PageLangs.Get("EForm036_Remark_2", "2.選取表單異動時，")%><span class="fw-bolder"><%=PageLangs.Get("EForm036_Remark_3", "僅能異動自己發起且已歸檔的表單")%></span><%=PageLangs.Get("EForm036_Remark_4", "，可透過查詢功能查詢欲異動的表單，並選擇為異動資料。")%>
                             </p>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("eform036_Exp3", "3.選取表單異動時，此資料異動申請除原應簽核人員外，另將送至原表單的簽核人員進行簽核。")%>
+                                <%=PageLangs.Get("EForm036_Remark_5", "3.選取表單異動時，此資料異動申請除原應簽核人員外，另將送至原表單的簽核人員進行簽核。")%>
                             </p>
                         </div>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -365,6 +365,10 @@
 		TOPCO.FnsReady.push(function () {
             
         });
+            validateMsg = {
+                ExecSucceed: '<%= PageLangs.Get("EForm036_Msg_34","執行成功！") %>',
+                ExecFailed: '<%= PageLangs.Get("EForm036_Msg_35","執行失敗！") %>',
+             };
         </script>
     </form>
 </body>

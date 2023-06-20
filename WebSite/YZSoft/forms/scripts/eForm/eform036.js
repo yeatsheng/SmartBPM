@@ -79,7 +79,7 @@ function validation(data) {
             return false;
         }
         if ($('#tableD1 tr #ddlChangeColumnType').length === 0) {
-            msg += ("請選擇要異動的資料" + '\n');
+            msg += (validateMsg['NoChooseDataValue'] + '\n');
             result = false;
             if (msg != '') alert(msg);
             return false;
@@ -100,14 +100,14 @@ function validation(data) {
                 var rowd2Num = $tr.find('#gnoD2 span').html();
 
                 if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
-                    msg += ('第' + rowd1Num + '組編號' + rowd2Num + '原始資料與異動資料必須填寫完整！' + '\n');
+                    msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
                     result = false;
                     if (msg != '') alert(msg);
                     return false;
                 }
 
                 if ($.trim($source.val()) === $.trim($change.val())) {
-                    msg += '異動前與異動後資料不可相同!';
+                    msg += (validateMsg['SameValue'] + '\n');
                     result = false;
                     if (msg != '') alert(msg);
                     return false;
@@ -115,7 +115,7 @@ function validation(data) {
 
 
                 if ($.trim($source.val()).indexOf('請選擇') != -1 || $.trim($change.val()).indexOf('請選擇') != -1) {
-                    msg += '請選擇異動資料!';
+                    msg += (validateMsg['ChooseDataValue'] + '\n');
                     result = false;
                     if (msg != '') alert(msg);
                     return false;
@@ -124,7 +124,7 @@ function validation(data) {
                 if (systemid === '3' && systemsubid === '3') {
                     if (changecolumntype === '3') {
                         if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype.val() === '0') {
-                            msg += '請選擇異動資料!';
+                            msg += (validateMsg['ChooseDataValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
                             return false;
@@ -132,13 +132,13 @@ function validation(data) {
                     }
                     if (changecolumntype === '4') {
                         if ($.trim($oldworktype.val()) === $.trim($newworktype1.val())) {
-                            msg += '異動前與異動後資料不可相同!';
+                            msg += (validateMsg['SameValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
                             return false;
                         }
                         if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype1.val() === '0') {
-                            msg += '請選擇異動資料!';
+                            msg += (validateMsg['ChooseDataValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
                             return false;
@@ -146,13 +146,13 @@ function validation(data) {
                     }
                     if (changecolumntype === '5') {
                         if ($.trim($sourcedata3.val()) === $.trim($changedata3.val())) {
-                            msg += '異動前與異動後資料不可相同!';
+                            msg += (validateMsg['SameValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
                             return false;
                         }
                         if ($changedata3.val() === '0') {
-                            msg += '請選擇異動資料!';
+                            msg += (validateMsg['ChooseDataValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
                             return false;
@@ -237,8 +237,12 @@ function SystemValueChange(val, e, target) {
     return true;
 }
 function PlatValueChange(val, e, target) {
-    if ($('#ddlSystemId select').val() === '6')
-        $(target).find('input').val($(target).parent().find('select option:selected').text());
+    if ($('#ddlSystemId select').val() === '0' || $('#ddlSystemId select').val() === '6') {
+        if (val === '0')
+            $(target).find('input').val($(target).parent().find('#txtPlatFormName input').val());
+        else
+            $(target).find('input').val($(target).parent().find('select option:selected').text());
+    }
     else
         $(target).find('input').val('');
     return true;
@@ -248,6 +252,7 @@ function ChangeColumnTypeValueChange(val, e, target) {
     return true;
 }
 function ControlTypeValueChange(val, e, target) {
+    $('#txtPlatFormName input').val('');//清空原先輸入資料
     if (val === '0') {
         return false
     }
@@ -454,7 +459,7 @@ function GetFormData(doctype) {
         forminstid = $('#txtFormInstID input').val();
     var formdata = '';
     $('#ddlFormInstID select').empty();
-    $('#ddlFormInstID select').append($('<option>').val('').text('請選擇...'));
+    $('#ddlFormInstID select').append($('<option>').val('').text(validateMsg['Choose']));
     if (cocode == "" && empno == "" && formid == "" && start == "" && end == "" && forminstid == "") return;
 
     var resultcocode = "";
@@ -527,7 +532,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1
             var data = JSON.parse(result);
 
             $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').empty();
-            $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text('請選擇...'));
+            $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text(validateMsg['Choose']));
 
             $.each(data, function (k, v) {
                 $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));                
@@ -546,7 +551,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1
                 })
                 for (var i = 0; i < ChangeColumnType.length; i++) {
                     $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').empty();
-                    $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val('').text('請選擇...'));
+                    $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val('').text(validateMsg['Choose']));
                     $.each(data, function (k, v) {
                         $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
                     });
@@ -654,7 +659,7 @@ function addD1Row() {
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
 
     if ($('#ddlFormInstID').find('select option:selected').text().indexOf('請選擇') != -1) {
-        alert('請選擇表單');
+        alert(validateMsg['NoChoose']);
         return;
     }
     for (var i = 0; i < length; i++) {
@@ -845,7 +850,7 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
     });
     if (val == '3' || val == '4' || val == '5') {
         $(target).removeClass('d-none');
-        $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+        $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
         resultjobtype.forEach(function (value) {
             var resultworkitemdata = value.workitemdata.split('-');
             $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(value.workitemdata).attr('serino',value.serino).attr('seq',value.seq));
@@ -859,7 +864,7 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
         var size = resultmemojob.size;
         if (parseInt(size) > 1) {
             $(target).removeClass('d-none');
-            $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+            $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
             $(labelsource).hide();
             resultmemojob.forEach(function (value) {
                 var resultmemojobdata = value.workmemojobdata.split('_');
@@ -946,7 +951,7 @@ function GetWorkData(date, projno, target) {
 //取得專案名稱
 function GetProjects(target, querydate, val) {
     $(target).find('select').empty();
-    $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+    $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -972,7 +977,7 @@ function GetProjects(target, querydate, val) {
 //取得異動資料工作項目
 function GetWorkItems(target,val) {
     $(target).find('select').empty();
-    $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+    $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -1044,7 +1049,7 @@ function ChangeValueChange(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '' && val != '0' && changecolumntype == '3') {
         $(target).find('select').empty();
-        $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+        $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
         TOPCO.showLoading();
         GetWorkTypes(val, target);
         return false;
@@ -1056,7 +1061,7 @@ function ChangeValueChange1(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '' && val != '0' && changecolumntype == '4') {
         $(target).find('select').empty();
-        $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+        $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
         TOPCO.showLoading();
         GetWorkTypes(val, target);
         return false;
@@ -1129,7 +1134,7 @@ function GetWorkTypes(workitem,target,val) {
 //取得異動資料工時
 function GetWorkHour(target, val) {
     $(target).find('select').empty();
-    $(target).find('select').append($('<option>').val('0').text('請選擇...'));
+    $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
     for (var i = 0.5; i <= 8.0; i = i + 0.5) {
         $(target).find('select').append($('<option>').val(i).text(i.toFixed(1)));
     }
@@ -1215,7 +1220,15 @@ function SetChangeData(target) {
         $(target).parent().find('#hidChangeData1 textarea').val('');
     }
 }
-
+function SetPlatFormName(target) {
+    var systemid = $('#ddlSystemId select').val();
+    if ((systemid === '0' || systemid === '6') && $('#ddlPlatFormId select').val() === '0') {
+        $(target).parent().find('#hidPlatFormName input').val($(target).find('input').val());
+    }
+    else {
+        $(target).parent().find('#hidPlatFormName input').val('');
+    }
+}
 function SetNewDate(target) {
     var val = $(target).val();
     var now = new Date(); //當前日期
@@ -1275,28 +1288,29 @@ function UrlValue(val, e, target) {
     }
     return true;
 }
-
+//系統類別為日週報確認異動資料
 function ChangeReportData() {
     TOPCO.showLoading();
     var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=ChangeReportData');
 
     if (resultData !== null) {
-        if (resultData.success == true) $('#lblResult span').text('執行成功！');
-        else $('#lblResult span').text('執行失敗！');
+        if (resultData.success == true) $('#lblResult span').text(validateMsg['ExecSucceed']);
+        else $('#lblResult span').text(validateMsg['ExecFailed']);
     }
     else 
-        $('#lblResult span').text('執行失敗！');
+        $('#lblResult span').text(validateMsg['ExecFailed']);
     $('#btnChange').attr('disabled', true);
     $('#btnChange').removeClass('btn-secondary');
     $('#btnChange').addClass('btn-light');
     TOPCO.showLoading(false);
 }
-
+//簽核頁表單明細顯示隱藏(適用系統類別為電子表單、WEBERP、EF)
 function CheckIsSignUsers() {
     var rows = agent.FormTablesByName['FRM036_D1'].Rows;
     var tid = TOPCO.getUrlParams().tid;
     if (tid === undefined) return;
     var postData = { taskid: tid };
+    //撈取簽核歷程資料
     $.ajax({
         type: 'Post',
         url: '../../Handlers/Shared.ashx?method=SignHistory',
@@ -1311,14 +1325,17 @@ function CheckIsSignUsers() {
                 }
                 $.each(data, function (k, v) {
                     if (YZSoft.LoginUser.Account === v.OwnerAccount) {
+                        //將登入者工號帶入036判斷是否隱藏明細的方法
                         var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=CheckIsSignUsers&EmpNo=' + v.OwnerAccount + '');
                         var docseq = "";
                         if (resultData != null) {
                             docseq = resultData.D1DocSeq;
                             for (var i = 0; i < rows.length; i++) {
                                 if (docseq.indexOf($('#tableD1').find('tr #hidDocSeq:eq(' + i + ') input').val()) != -1) {
+                                    //原表單簽核人關卡就將取回的對應docseq明細隱藏
                                     if (v.NodeName.indexOf('原表單簽核人員') !== -1) 
                                         $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().addClass('d-none');
+                                    //其他關卡相同工號就顯示對應docseq明細
                                     else
                                         $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().removeClass('d-none');
                                 }                           

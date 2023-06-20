@@ -46,6 +46,12 @@
             rblReportClass.Items.Add(new ListItem("建越工程日誌", "3"));
         }
 
+        //登入者為蘇州公司人員，動態加入蘇州工程日誌選項
+        if (LoginUser.CoCode.Equals("Z"))
+        {
+            rblReportClass.Items.Add(new ListItem("蘇州工程日誌", "4"));
+        }
+
         ddlSystemId.XDataBind = ddlSystemId.GetBPMBindingString(masterTable);
         hidSystemName.XDataBind = hidSystemName.GetBPMBindingString(masterTable);
         dtpFinishDate.XDataBind = dtpFinishDate.GetBPMBindingString(masterTable);
@@ -158,8 +164,8 @@
     private void InitializeLang()
     {
         uceFormHeader.FormName = PageLangs.Get("eform036_FormName", "資料異動申請單");
-        lblSystemTitle.Text = PageLangs.Get("EForm036_SystemId", "系統類別");
-        lblGistTitle.Text = PageLangs.Get("EForm036_Gist", "主旨");
+        lblSystemTitle.Text = PageLangs.Get("EForm031_SysClass", "系統類別");
+        lblGistTitle.Text = PageLangs.Get("EForm031_Gist", "主旨");
         lblRemarkTitle.Text = PageLangs.Get("EForm036_Remark", "原因說明");
         lblDateTitle.Text = PageLangs.Get("EForm036_ReportDate", "欲調整日期");
         lblWeekTitle.Text = PageLangs.Get("EForm036_ReportWeek", "欲調整週數");
@@ -312,7 +318,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlPlatFormId" DataValueField="PlatFormId" DataTextField="PlatFormName" runat="server" CssClass="w-50"></aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="txtPlatFormName" runat="server" CssClass="w-50 pl-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPlatFormName" runat="server" CssClass="w-50 pl-3" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetPlatFormName(this)"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidPlatFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -478,13 +484,13 @@
                             <h2 class="SubTitle"><%=PageLangs.Get("eform036_Desc", "注意事項")%>：
                             </h2>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("eform036_Exp1", "1.原因說明欄請詳填修改理由。")%>
+                                <%=PageLangs.Get("EForm036_Remark_1", "1.原因說明欄請詳填修改理由。")%>
                             </p>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("eform036_Exp2", "2.選取表單異動時，")%><span class="fw-bolder"><%=PageLangs.Get("eform036_Exp2_1", "僅能異動自己發起且已歸檔的表單")%></span><%=PageLangs.Get("eform036_Exp2_2", "，可透過查詢功能查詢欲異動的表單，並選擇為異動資料。")%>
+                                <%=PageLangs.Get("EForm036_Remark_2", "2.選取表單異動時，")%><span class="fw-bolder"><%=PageLangs.Get("EForm036_Remark_3", "僅能異動自己發起且已歸檔的表單")%></span><%=PageLangs.Get("EForm036_Remark_4", "，可透過查詢功能查詢欲異動的表單，並選擇為異動資料。")%>
                             </p>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("eform036_Exp3", "3.選取表單異動時，此資料異動申請除原應簽核人員外，另將送至原表單的簽核人員進行簽核。")%>
+                                <%=PageLangs.Get("EForm036_Remark_5", "3.選取表單異動時，此資料異動申請除原應簽核人員外，另將送至原表單的簽核人員進行簽核。")%>
                             </p>
                         </div>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -517,6 +523,7 @@
                 var master = agent.FormTablesByName.FRM036.Rows[0];
                 var systemid = master['SystemId'];
                 var systemsubid = master['ReportClass'];
+                var platformid = master['PlatFormId'];
                 var d1length = agent.FormTablesByName.FRM036_D1.Rows.length;
                 var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
                 var changecolumn = [];
@@ -531,6 +538,8 @@
                 var newweek = [];
                 var newproj = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
+                if ((systemid === '0' || systemid === '6') && platformid === '0')
+                    $('#txtPlatFormName input').val(master['PlatFormName']);
                 if (d1length > 0) {
                     GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode);
                     GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
@@ -568,11 +577,19 @@
                 }
             });
             validateMsg = {
-                FormSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該表單已經選擇過！") %>',
-                ReportSameValue: '<%= PageLangs.Get("eform036_validate_FormSame","該日報已經選擇過！") %>',
-                ddlSystemValue: '<%= PageLangs.Get("eform036_validate_System","系統類別為必填！") %>',
-                txtGistValue: '<%= PageLangs.Get("eform036_validate_Gist","主旨為必填！") %>',
-                txtRemarkValue: '<%= PageLangs.Get("eform036_validate_Remark","原因說明為必填！") %>',
+                FormSameValue: '<%= PageLangs.Get("EForm036_Msg_30","該表單已經選擇過！") %>',
+                ReportSameValue: '<%= PageLangs.Get("EForm036_Msg_26","該日報已經選擇過！") %>',
+                ddlSystemValue: '<%= PageLangs.Get("EForm036_Msg_36","系統類別為必填！") %>',
+                txtGistValue: '<%= PageLangs.Get("EForm036_Msg_37","主旨為必填！") %>',
+                txtRemarkValue: '<%= PageLangs.Get("EForm036_Msg_38","原因說明為必填！") %>',
+                SameValue: '<%= PageLangs.Get("EForm036_validate_Same","異動前與異動後資料不可相同！") %>',
+                ChooseDataValue: '<%= PageLangs.Get("EForm036_validate_Same","請選擇異動資料！") %>',
+                NoChooseDataValue: '<%= PageLangs.Get("eform036_validate_NoChooseData","請選擇要異動的資料！") %>',
+                Choose: '<%= PageLangs.Get("EForm_Msg_PleaseSelect","請選擇...") %>',
+                NoChoose: '<%= PageLangs.Get("EForm036_validate_NoChoose","請選擇表單！") %>',
+                the: '<%= PageLangs.Get("the","第") %>',
+                Number: '<%= PageLangs.Get("EForm036_validate_Number","組編號") %>',
+                CompletedValue: '<%= PageLangs.Get("EForm036_validate_Completed","原始資料與異動資料必須填寫完整！") %>',
             };
         </script>
     </form>
