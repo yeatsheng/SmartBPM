@@ -1215,11 +1215,17 @@ public class FRM036Service
 
         return result;
     }
+    /// <summary>
+    /// 原表單簽核人員僅能檢視自己已簽核過的表單
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="signempno"></param>
+    /// <returns></returns>
     public string CheckIsSignUsers(Form036Data formData, string signempno)
     {
         var leader = new List<string>(); 
         var d1docseq = new List<int>();
-        //電子表單、WEBERP、EF才執行
+        //電子表單、WEB-ERP、EF才執行
         if(new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
         {
             //任一項目回傳true，才顯示此筆明細資料，也就是下方原本遇到false加入的DocSeq，再遇到true就移除DocSeq
@@ -1277,8 +1283,7 @@ public class FRM036Service
     /// <summary>
     /// 判斷員工是否在表單的簽核歷程上
     /// </summary>
-    /// <param name="cocode"></param>
-    /// <param name="docType"></param>
+    /// <param name="orisignusersd"></param>
     /// <param name="docNo"></param>
     /// <param name="empno"></param>
     /// <returns></returns>

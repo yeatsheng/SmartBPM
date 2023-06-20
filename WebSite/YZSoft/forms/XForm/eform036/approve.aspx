@@ -247,7 +247,7 @@
                                     <td class="d-none">
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                     <td style="padding:0px 0px 0px 0px;">
-                                        <div id="divChangeInfo" class="row bg-yellow TitleTleft fw-bolder">
+                                        <div id="divChangeInfo" class="row bg-yellow TitleTleft fw-bolder ml-0 mr-0">
                                             <div class="col-12 pt-2 pb-2">
                                                 <a><aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel></a>
                                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
