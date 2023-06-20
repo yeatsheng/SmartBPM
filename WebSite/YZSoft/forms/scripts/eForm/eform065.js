@@ -53,7 +53,7 @@ function SatisfyValueChange(val, cons, dom, d) {
                 $('#' + dom.id + ' input').attr('disabled', false);
                 $('#' + dom.id + ' div:first').css("background-color", "");
             }
-        }else {
+        } else {
             $('#' + dom.id + ' input').attr('disabled', true);
             $('#' + dom.id + ' input').val('');
             $('#' + dom.id + ' div:first').css("background-color", "#ddd");
