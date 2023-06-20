@@ -55,7 +55,7 @@
         rblSatisfy5.XDataBind = rblSatisfy5.GetBPMBindingString(masterTable);
         txtSatisfy5_Other.XDataBind = txtSatisfy5_Other.GetBPMBindingString(masterTable, colName: "SatisfyList5");
 
-        lblCustomer.XDataBind = lblCustomer.GetBPMBindingString(masterTable);
+        lblSuggest.XDataBind = lblSuggest.GetBPMBindingString(masterTable);
         txtMethod.XDataBind = txtMethod.GetBPMBindingString(masterTable);
         lblMethod.XDataBind = lblMethod.GetBPMBindingString(masterTable);
 
