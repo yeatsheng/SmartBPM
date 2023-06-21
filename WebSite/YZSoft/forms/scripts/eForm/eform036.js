@@ -845,8 +845,10 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
     $.each(data, function (k, v) {
         var workitemdata = v.JOB_TYPE + '-' + v.LAYER_DESC1;
         var workmemojobdata = v.JOB_TYPE + '_' + v.MEMO_JOB;
+        var workmemomatedata = v.JOB_TYPE + '_' + v.MEMO_MATE;
         resultjobtype.add({ workitemdata : workitemdata , serino : v.SERINO , seq : v.SEQ });
-        resultmemojob.add({ workmemojobdata : workmemojobdata , serino : v.SERINO });
+        resultmemojob.add({ workmemojobdata: workmemojobdata, serino: v.SERINO });
+        resultmemomate.add({ workmemomatedata: workmemomatedata, serino: v.SERINO });
     });
     if (val == '3' || val == '4' || val == '5') {
         $(target).removeClass('d-none');
@@ -882,22 +884,40 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
                 $(labelsource).find('span').text(resultmemojob.values().next().value.workmemojobdata.split('_')[1]);
             else
                 $(labelsource).find('span').text(sourcedata);
-            $(labelsource).parent().find('#hidReportSeriNo input').val(resultmemojob.values().next().value.serino);
+            $(target).find('select').append($('<option>').val(resultmemojob.values().next().value.workmemojobdata.split('_')[0]).text(resultmemojob.values().next().value.workmemojobdata.split('_')[1]).attr('serino', resultmemojob.values().next().value.serino));
+            //$(labelsource).parent().find('#hidReportSeriNo input').val(resultmemojob.values().next().value.serino);
         }
     }
     if (val == '7') {
-        if (resultmemomate.size > 1) {
+        var size = resultmemomate.size;
+        var datatext = '';
+        if (parseInt(size) > 1) {
             $(target).removeClass('d-none');
+            $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
             $(labelsource).hide();
             resultmemomate.forEach(function (value) {
-                $(target).find('select').append($('<option>').val(value).text(value));
+                var resultmemomatedata = value.workmemomatedata.split('_');
+                //if (resultmemomatedata[1] !== 'null')
+                    datatext = resultmemomatedata[1];
+                $(target).find('select').append($('<option>').val(resultmemomatedata[0]).text(datatext).attr('serino', value.serino));
             });
+            if (oldjobtype === undefined || oldjobtype === '')
+                $(target).find('select').val('0');
+            else
+                $(target).find('select').val(oldjobtype);
         }
         else {
             $(target).addClass('d-none');
-            $(labelsource).find('span').text('');
             $(labelsource).show();
-            $(labelsource).find('span').text(resultmemomate.values().next().value);
+            if (sourcedata === undefined || sourcedata === '') {
+                //if (resultmemomate.values().next().value.workmemomatedata.split('_')[1] !== 'null')
+                    datatext = resultmemomate.values().next().value.workmemomatedata.split('_')[1];
+                $(labelsource).find('span').text(datatext);
+            }
+            else
+                $(labelsource).find('span').text(sourcedata);
+            $(target).find('select').append($('<option>').val(resultmemomate.values().next().value.workmemomatedata.split('_')[0]).text(resultmemomate.values().next().value.workmemomatedata.split('_')[1]).attr('serino', resultmemomate.values().next().value.serino));
+            //$(labelsource).parent().find('#hidReportSeriNo input').val(resultmemomate.values().next().value.serino);
         }
     }   
 }
