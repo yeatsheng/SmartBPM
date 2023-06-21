@@ -1192,10 +1192,10 @@ public class FRM036Service
                                 editResult = ChangeReportItem(loginUser, docdate, serino, seq, "", "", changedata3);
                                 break;
                             case "6":
-                                editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d1.DocSeq.ToString());
+                                editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
                                 break;
                             case "7":
-                                editResult = ChangeReportSuggest(loginUser,serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d1.DocSeq.ToString());
+                                editResult = ChangeReportSuggest(loginUser,serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
                                 break;
                         }
                     }
