@@ -50,17 +50,9 @@ public class eForm106 : YZServiceHandler
         switch (bpStation)
         {
             case "A":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                break;
-            case "B":
-            case "C":
-            case "D":
-                break;
             case "L":
-                result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
                 break;
-            
-                default:
+            default:
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);//會簽
                 result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);//階層主管
                 break;
@@ -75,7 +67,6 @@ public class eForm106 : YZServiceHandler
             string ContractCodeValue = formData.FRM106.ContractCode;
             if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
             {
-                  
                 _frmSrv.INSERT_CONTRACTCONTRACT(formData,LoginUser);
 
             }
