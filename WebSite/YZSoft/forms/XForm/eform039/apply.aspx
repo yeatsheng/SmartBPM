@@ -173,7 +173,7 @@
                             <tfoot>
                                 <tr class="bg-white text-center">
                                     <td class="tg-0pky" colspan="6">
-                                        <button type="button" class="btn btn-secondary" onclick="addD1Row()"><%=PageLangs.Get("eform039_D1AddItem", "加入項目")%></button>
+                                        <button type="button" class="btn btn-secondary" onclick="addD1Row()"><%=PageLangs.Get("eform039_D1AddItem", "新增項目")%></button>
                                     </td>
                                 </tr>
                             </tfoot>
