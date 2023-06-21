@@ -23,10 +23,6 @@
         TOPCO.setFormValue('FRM020', 'DeptName', $('#hidDeptName input').val());
         TOPCO.setFormValue('FRM020', 'DestinationUserB', resultData.DestinationUserB);
         TOPCO.setFormValue('FRM020', 'DestinationUserA', resultData.DestinationUserA);
-        if (files.length == 0) {
-            alert(validateMsg['FileLengthValue'] + '\n');
-            return false;
-        }
     }
 
     return true;
