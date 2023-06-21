@@ -28,8 +28,15 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
             return new SharedService().GetEasyFlowSuperHashId(LoginUser.UserID);
         }
     }
+    /// <summary>
+    /// 選項切換綁定JS事件
+    /// </summary>
 
     public string OnClientSelectedValueChanged { get; set; }
+    /// <summary>
+    /// 是否顯示附加表單的附件連結
+    /// </summary>
+    public bool IsShowOptionFiles { get; set; }
 
     protected void Page_Load(object sender, EventArgs e)
     {
