@@ -203,41 +203,9 @@ function getPCList(empno, coCode) {
 
 }
 
-
 function UICtl(val, e, target) {
-    console.log('UICtl');
-    console.log(
-        'lblType:' + $(target).closest('#lblType').find('span').val()
-    );
-    console.log(
-        'lblSeq:' + $(target).closest('#lblSeq').find('span').val()
-    );
-    console.log(val);
-    if (val.length == 0) {
-        console.log('a');
+    if (val.length > 0) {
         $(target).closest('#divStationTypeSeq').removeClass('d-none')
         $(target).closest('#div_StationRentNoAmount').removeClass('d-none')
-        //$('#divStationTypeSeq').removeClass('d-none');
-    } else {
-        console.log('aN');
-        $(target).closest('#divStationTypeSeq').addClass('d-none')
-        $(target).closest('#div_StationRentNoAmount').addClass('d-none')
-        //$('#divStationTypeSeq').addClass('d-none');
     }
-
-
-    //if ($('#lblType span').val().length > 0 || $('#lblSeq span').val().length > 0) {
-    //    console.log('a');
-    //    $('#divStationTypeSeq').removeClass('d-none');
-    //} else {
-    //    console.log('aN');
-    //    $('#divStationTypeSeq').addClass('d-none');
-    //}
-    //if ($('#lblRentNo span').val().length > 0 || $('#lblAmount span').val().length > 0) {
-    //    console.log('b');
-    //    $('#div_StationRentNoAmount').removeClass('d-none');
-    //} else {
-    //    console.log('bN');
-    //    $('#div_StationRentNoAmount').addClass('d-none');
-    //}
 }

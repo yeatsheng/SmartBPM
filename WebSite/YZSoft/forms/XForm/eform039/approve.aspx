@@ -63,7 +63,7 @@
         {
             tbSupply.Visible = false;//預設隱藏
         }
-      
+
         if (Array.IndexOf(new string[] { "A", "H", "B" }, GetBPstation()) != -1)
         {
             divC_GStationTypeSeq.Visible = false;
@@ -108,15 +108,18 @@
 
             divC_GStationTypeSeq.Visible = false;
             divC_GStationRentNoAmount.Visible = false;
-            //追加判斷是否是無資料,控制顯示該區塊
-            lblType.HiddenExpress = string.Format("javascript('UICtl',{0})", lblType.XDataBind);
-            lblSeq.HiddenExpress = string.Format("javascript('UICtl',{0})", lblSeq.XDataBind);
-            lblRentNo.HiddenExpress = string.Format("javascript('UICtl',{0})", lblRentNo.XDataBind);
-            
-            //追加判斷是否是無資料,控制顯示該區塊end
+
 
             divStationTypeSeq.Visible = true;
             div_StationRentNoAmount.Visible = true;
+            //追加判斷是否是無資料,控制顯示該區塊
+            divStationTypeSeq.Attributes["Class"] = "d-none";
+            div_StationRentNoAmount.Attributes["Class"] = "d-none";
+            lblType.HiddenExpress = string.Format("javascript('UICtl',{0})", lblType.XDataBind);
+            lblSeq.HiddenExpress = string.Format("javascript('UICtl',{0})", lblSeq.XDataBind);
+            lblRentNo.HiddenExpress = string.Format("javascript('UICtl',{0})", lblRentNo.XDataBind);
+            hidAmount.HiddenExpress = string.Format("javascript('UICtl',{0})", hidAmount.XDataBind);
+            //追加判斷是否是無資料,控制顯示該區塊
         }
 
         lblOffAreaName.XDataBind = lblOffAreaName.GetBPMBindingString(masterTable);
@@ -213,11 +216,10 @@
                                         <aspxform:XTextBox ID="hidItemType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </td>
                                     <td class="align-middle col-2">
-                                        <%--<uc3:ucHtmlText ID="lblBeforeAssetNo" runat="server" />--%>
                                         <aspxform:XLabel ID="lblBeforeAssetNo" CssClass="text-break" runat="server"></aspxform:XLabel>
                                     </td>
                                     <td class="col-2 p-0">
-                                        <div id="divC_GStationTypeSeq" runat="server">
+                                        <div id="divC_GStationTypeSeq" runat="server" class="mt-2 mb-2">
                                             <div class="col text-left">
                                                 <aspxform:XTextBox ID="txbType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="txbSeq" runat="server" CssClass="w-100 mt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -225,17 +227,15 @@
                                         </div>
                                         <div id="divStationTypeSeq" runat="server">
                                             <div class="text-center">
-                                                <%--<uc3:ucHtmlText ID="lblType" runat="server" CssClass="text-center" />--%>
                                                 <aspxform:XLabel ID="lblType" CssClass="text-break" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="border-top text-center" style="border-block-start: 1px solid #b6b6b6;">
-                                                <%--<uc3:ucHtmlText ID="lblSeq"  runat="server" />--%>
                                                 <aspxform:XLabel ID="lblSeq" CssClass="text-break" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
                                     </td>
                                     <td class="col-2 p-0">
-                                        <div id="divC_GStationRentNoAmount" runat="server">
+                                        <div id="divC_GStationRentNoAmount" runat="server" class="mt-2 mb-2">
                                             <div class="col text-left">
                                                 <aspxform:XTextBox ID="txbRentNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="txbAmount" runat="server" CssClass="w-100 mt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -243,12 +243,11 @@
                                         </div>
                                         <div id="div_StationRentNoAmount" runat="server">
                                             <div class="text-center">
-                                                <aspxform:XLabel ID="lblRentNo" CssClass="text-break text-center" runat="server"></aspxform:XLabel>
-                                                <%--<uc3:ucHtmlText ID="lblRentNo" runat="server" />--%>
+                                                <aspxform:XLabel ID="lblRentNo" CssClass="text-break" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="border-top text-center" style="border-block-start: 1px solid #b6b6b6;">
                                                 <aspxform:XLabel ID="lblAmount" CssClass="text-break" runat="server"></aspxform:XLabel>
-                                                <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                     </td>
