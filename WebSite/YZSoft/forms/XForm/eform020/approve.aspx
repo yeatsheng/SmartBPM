@@ -62,9 +62,9 @@
         ////明細表End
 
         //是否有重大差異表
-        chkIsImportantDiff.XDataBind = chkIsImportantDiff.GetBPMBindingString(masterTable);
+        chkImportantDiff.XDataBind = chkImportantDiff.GetBPMBindingString(masterTable);
         //hidIsImportantDiff.XDataBind = hidIsImportantDiff.GetBPMBindingString(masterTable);
-        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkIsImportantDiff.XDataBind);
+        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkImportantDiff.XDataBind);
 
 
         uctTrackingLastItem.XDataBind = uctTrackingLastItem.GetBPMBindingString(masterTable);
@@ -74,6 +74,11 @@
         if (Request["tid"] != null)
         {
             hidBpStation.Value = GetBPstation();
+        }
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
         }
     }
 
@@ -206,7 +211,7 @@
                                 <%=PageLangs.Get("EForm020_ImportantDiff", "重大差異")%>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XCheckBox ID="chkIsImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" Enabled="false" />
+                                <aspxform:XCheckBox ID="chkImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" Enabled="false" />
                                 <span class="text-center"><%=PageLangs.Get("EForm020_chkImportantDiff", "有重大差異追蹤表")%> </span>
                                 <aspxform:XTextBox ID="hidIsImportantDiff" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>

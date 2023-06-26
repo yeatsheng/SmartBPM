@@ -58,11 +58,20 @@
         lblacct_attr_name.XDataBind = lblacct_attr_name.GetBPMBindingString(d1Table);
 
         hidActual_Amt.XDataBind = hidActual_Amt.GetBPMBindingString(d1Table);
+        lblActual_Amt.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidActual_Amt.XDataBind);
+
         hidBG_Amt.XDataBind = hidBG_Amt.GetBPMBindingString(d1Table);
+        lblBG_Amt.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidBG_Amt.XDataBind);
+
         hidDiff_Amt.XDataBind = hidDiff_Amt.GetBPMBindingString(d1Table);
+        lblDiff_Amt.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidDiff_Amt.XDataBind);
 
         hidDiff_Rate.XDataBind = hidDiff_Rate.GetBPMBindingString(d1Table);
+        lblDiff_Rate.HiddenExpress = string.Format("javascript('GetFormatPer',{0})", hidDiff_Rate.XDataBind);
+
         hidAch_Rate.XDataBind = hidAch_Rate.GetBPMBindingString(d1Table);
+        lblAch_Rate.HiddenExpress = string.Format("javascript('GetFormatPer',{0})", hidAch_Rate.XDataBind);
+
         txtDifferenceDesc.XDataBind = txtDifferenceDesc.GetBPMBindingString(d1Table);
 
         hidYM.XDataBind = hidYM.GetBPMBindingString(d1Table);
@@ -73,9 +82,9 @@
         //明細表End
 
         //是否有重大差異表
-        chkIsImportantDiff.XDataBind = chkIsImportantDiff.GetBPMBindingString(masterTable);
+        chkImportantDiff.XDataBind = chkImportantDiff.GetBPMBindingString(masterTable);
         hidIsImportantDiff.XDataBind = hidIsImportantDiff.GetBPMBindingString(masterTable);
-        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkIsImportantDiff.XDataBind);
+        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkImportantDiff.XDataBind);
         //是否有重大差異表
 
         txtTrackingLastItem.XDataBind = txtTrackingLastItem.GetBPMBindingString(masterTable);//上期追蹤事項
@@ -238,7 +247,7 @@
                                         <aspxform:XTextBox ID="txtDifferenceDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
 
-                                    <td class="BorderedA text-right d-none ">
+                                    <td class="BorderedA text-right d-none">
                                         <aspxform:XTextBox ID="hidActual_Amt" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XTextBox ID="hidBG_Amt" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XTextBox ID="hidDiff_Amt" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -262,9 +271,9 @@
                                 <%=PageLangs.Get("EForm020_ImportantDiff", "重大差異")%>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XCheckBox ID="chkIsImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" />
                                 <span><%=PageLangs.Get("EForm020_chkImportantDiff", "有重大差異追蹤表")%> </span>
-                                <aspxform:XTextBox ID="hidIsImportantDiff" runat="server" HiddenInput="false"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidIsImportantDiff" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div id="divIsImportantDiff" class="d-none">
@@ -349,16 +358,55 @@
                     ChargeEmpValue: '<%= PageLangs.Get("eform020_validate_atcChargeEmp","負責人員為必填！") %>',
                     FileLengthValue: '<%= PageLangs.Get("eform020_validate_FileUploadError","請上傳相關附加檔案，謝謝！") %>',
                 };
+                $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8')));
+                $('#trData').addClass('d-none');
 
                 var now = new Date();
                 var year = now.getFullYear();
                 var mon = now.getMonth() + 1;
 
                 initYYYY(year);
-                initMM(mon);
-                $('#divFormFileUpload div:first').prepend($('<span>').text('*').addClass('font-red'));
-                $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8')));
-                $('#trData').addClass('d-none');
+                if (agent.FormTablesByName['FRM020'].Rows[0].AchievementDate != null) {
+                    var tempYear = agent.FormTablesByName['FRM020'].Rows[0].AchievementDate.substr(0, 4);
+                    var tempMM = agent.FormTablesByName['FRM020'].Rows[0].AchievementDate.substr(5, 2);
+
+                    if (tempYear == now.getFullYear()) {
+                        initMM(mon);
+                    } else {
+                        initMM(12);
+                    }
+                    $("#ddlAchievementDateByYYYY select option[value=" + tempYear + "]").attr("selected", "selected");
+                    $("#ddlAchievementDateByMM select option[value=" + tempMM + "]").attr("selected", "selected");
+                } else {
+                    initMM(mon);
+                }
+
+                if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff != null) {
+                    if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff == false) {
+                        $('#hidIsImportantDiff').find('input').val('0');
+                    } else {
+                        $('#hidIsImportantDiff').find('input').val('1');
+
+                    }
+                }
+                 
+                //測試區塊
+                //if (agent.FormTablesByName['FRM020'].Rows[0].DeptNo != null) {
+                //    //$('#atcDept').find($("input[id*='_txt_Value']")).val(agent.FormTablesByName['FRM020'].Rows[0].DeptNo)
+                //    $('#atcDept').find($("input[id*='_txt_Text']")).val(agent.FormTablesByName['FRM020'].Rows[0].DeptNo)
+                //}
+                //if (agent.FormTablesByName['FRM020'].Rows[0].ChargeEmp != null) {
+                //    //$('#atcChargeEmp').find($("input[id*='_txt_Value']")).val(agent.FormTablesByName['FRM020'].Rows[0].ChargeEmp)
+                //    $('#atcChargeEmp').find($("input[id*='_txt_Text']")).val(agent.FormTablesByName['FRM020'].Rows[0].ChargeEmp)
+                //}
+                
+                //$('#atcDept').find($("input[id*='_txt_Text']")).val(01510)
+                //測試區塊
+
+
+
+
+
             });
 
         </script>
