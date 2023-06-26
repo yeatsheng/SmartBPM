@@ -94,16 +94,20 @@ function validation(data) {
                 var $oldworktype = $tr.find('#ddlOldWorkType select');
                 var $newworktype = $tr.find('#ddlNewWorkType0 select');
                 var $newworktype1 = $tr.find('#ddlNewWorkType1 select');
+                var $sourcedata = $tr.find('#ddlSourceData select');
                 var $sourcedata3 = $tr.find('#ddlSourceData3 select');
                 var $changedata3 = $tr.find('#ddlChangeData3 select');
+                var $lblsource = $tr.find('#lblSource span');
                 var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
                 var rowd2Num = $tr.find('#gnoD2 span').html();
 
-                if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
-                    msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
-                    result = false;
-                    if (msg != '') alert(msg);
-                    return false;
+                if ($sourcedata.find('option:selected').text().indexOf(validateMsg['ddlNoDataValue']) === -1 && $lblsource.text() !== '') {
+                    if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
+                        msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
                 }
 
                 if ($.trim($source.val()) === $.trim($change.val())) {
@@ -251,6 +255,10 @@ function ChangeColumnTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+function ChangeColumnTypeValueChange1(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').attr('key'));
+    return true;
+}
 function ControlTypeValueChange(val, e, target) {
     $('#txtPlatFormName input').val('');//清空原先輸入資料
     if (val === '0') {
@@ -258,8 +266,11 @@ function ControlTypeValueChange(val, e, target) {
     }
     return true;
 }
-function SerinoSeqValueGet(val,type, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').attr(type));
+function SerinoSeqValueGet(val, type, e, target) {
+    if (type === 'seq')
+        $(target).find('input').val($(target).parent().find('select option:selected').attr(type));
+    else
+        $(target).find('input').val(val);
     return true;
 }
 //異動欄位切換帶出原始資料控件
@@ -535,7 +546,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1
             $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text(validateMsg['Choose']));
 
             $.each(data, function (k, v) {
-                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));                
+                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));                
             });
 
             if (ChangeColumnType != undefined) {
@@ -553,7 +564,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1
                     $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').empty();
                     $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val('').text(validateMsg['Choose']));
                     $.each(data, function (k, v) {
-                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType));
+                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));
                     });
                     $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
 
@@ -786,14 +797,17 @@ function SourceTextValueChange(val, e, target) {
     var hasdnone = $(target).parent().find('#ddlSourceData').is('.d-none');
     if (source === 'Label' || hasdnone === true) {
         if ($(target).parent().find('#lblSource span').text() === '')
-            $(target).find('input').val('NO DATA!');
+            $(target).find('input').val('');
         else
             $(target).find('input').val($(target).parent().find('#lblSource span').text());
     }
     else if (source === 'DropDownList') {
         //工作內容說明有選項過長進行縮短為...，所以必須撈取詳細的title
         if (systemid === '3' && systemsubid === '3' && (changecolumntype === '6' || changecolumntype === '7')) {
-            $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').attr('title'));
+            if ($(target).parent().find('#ddlSourceData select option:selected').text().indexOf(validateMsg['ddlNoDataValue']) !== -1)
+                $(target).find('input').val('');
+            else
+                $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').attr('title'));
         }
         else
             $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').text());    
@@ -844,11 +858,9 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
 
     $.each(data, function (k, v) {
         var workitemdata = v.JOB_TYPE + '-' + v.LAYER_DESC1;
-        var workmemojobdata = v.JOB_TYPE + '_' + v.MEMO_JOB;
-        var workmemomatedata = v.JOB_TYPE + '_' + v.MEMO_MATE;
         resultjobtype.add({ workitemdata : workitemdata , serino : v.SERINO , seq : v.SEQ });
-        resultmemojob.add({ workmemojobdata: workmemojobdata, serino: v.SERINO });
-        resultmemomate.add({ workmemomatedata: workmemomatedata, serino: v.SERINO });
+        resultmemojob.add({ workmemojobdata: v.MEMO_JOB, serino: v.SERINO });
+        resultmemomate.add({ workmemomatedata: v.MEMO_MATE, serino: v.SERINO });
     });
     if (val == '3' || val == '4' || val == '5') {
         $(target).removeClass('d-none');
@@ -869,37 +881,12 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
             $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
             $(labelsource).hide();
             resultmemojob.forEach(function (value) {
-                var resultmemojobdata = value.workmemojobdata.split('_');
-                $(target).find('select').append($('<option>').val(resultmemojobdata[0]).text(resultmemojobdata[1]).attr('serino', value.serino));
-            });
-            if (oldjobtype === undefined || oldjobtype === '')
-                $(target).find('select').val('0');
-            else
-                $(target).find('select').val(oldjobtype);
-        }
-        else {
-            $(target).addClass('d-none');
-            $(labelsource).show();
-            if (sourcedata === undefined || sourcedata === '')
-                $(labelsource).find('span').text(resultmemojob.values().next().value.workmemojobdata.split('_')[1]);
-            else
-                $(labelsource).find('span').text(sourcedata);
-            $(target).find('select').append($('<option>').val(resultmemojob.values().next().value.workmemojobdata.split('_')[0]).text(resultmemojob.values().next().value.workmemojobdata.split('_')[1]).attr('serino', resultmemojob.values().next().value.serino));
-            //$(labelsource).parent().find('#hidReportSeriNo input').val(resultmemojob.values().next().value.serino);
-        }
-    }
-    if (val == '7') {
-        var size = resultmemomate.size;
-        var datatext = '';
-        if (parseInt(size) > 1) {
-            $(target).removeClass('d-none');
-            $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
-            $(labelsource).hide();
-            resultmemomate.forEach(function (value) {
-                var resultmemomatedata = value.workmemomatedata.split('_');
-                //if (resultmemomatedata[1] !== 'null')
-                    datatext = resultmemomatedata[1];
-                $(target).find('select').append($('<option>').val(resultmemomatedata[0]).text(datatext).attr('serino', value.serino));
+                var resultmemojobdata = value.workmemojobdata;
+                if (resultmemojobdata !== 'null')
+                    datatext = resultmemojobdata;
+                else
+                    datatext = '(' + value.serino + ') ' + validateMsg['ddlNoDataValue'];
+                $(target).find('select').append($('<option>').val(value.serino).text(datatext));
             });
             if (oldjobtype === undefined || oldjobtype === '')
                 $(target).find('select').val('0');
@@ -910,14 +897,52 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
             $(target).addClass('d-none');
             $(labelsource).show();
             if (sourcedata === undefined || sourcedata === '') {
-                //if (resultmemomate.values().next().value.workmemomatedata.split('_')[1] !== 'null')
-                    datatext = resultmemomate.values().next().value.workmemomatedata.split('_')[1];
+                var resultmemojobdata = resultmemojob.values().next().value.workmemojobdata;
+                if (resultmemojobdata !== null)
+                    datatext = resultmemojobdata;
+                else
+                    datatext = '';
                 $(labelsource).find('span').text(datatext);
             }
             else
                 $(labelsource).find('span').text(sourcedata);
-            $(target).find('select').append($('<option>').val(resultmemomate.values().next().value.workmemomatedata.split('_')[0]).text(resultmemomate.values().next().value.workmemomatedata.split('_')[1]).attr('serino', resultmemomate.values().next().value.serino));
-            //$(labelsource).parent().find('#hidReportSeriNo input').val(resultmemomate.values().next().value.serino);
+            $(target).find('select').append($('<option>').val(resultmemojob.values().next().value.serino).text(resultmemojob.values().next().value.workmemojobdata));
+        }
+    }
+    if (val == '7') {
+        var size = resultmemomate.size;
+        var datatext = '';
+        if (parseInt(size) > 1) {
+            $(target).removeClass('d-none');
+            $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
+            $(labelsource).hide();
+            resultmemomate.forEach(function (value) {
+                var resultmemomatedata = value.workmemomatedata;
+                if (resultmemomatedata !== null)
+                    datatext = resultmemomatedata;
+                else
+                    datatext = '(' + value.serino + ') ' + validateMsg['ddlNoDataValue'];
+                $(target).find('select').append($('<option>').val(value.serino).text(datatext));
+            });
+            if (oldjobtype === undefined || oldjobtype === '')
+                $(target).find('select').val('0');
+            else
+                $(target).find('select').val(oldjobtype);
+        }
+        else {
+            $(target).addClass('d-none');
+            $(labelsource).show();
+            if (sourcedata === undefined || sourcedata === '') {
+                var resultmemomatedata = resultmemomate.values().next().value.workmemomatedata;
+                if (resultmemomatedata !== 'null')
+                    datatext = resultmemomatedata;
+                else
+                    datatext = '';
+                $(labelsource).find('span').text(datatext);
+            }
+            else
+                $(labelsource).find('span').text(sourcedata);
+            $(target).find('select').append($('<option>').val(resultmemomate.values().next().value.serino).text(resultmemomate.values().next().value.workmemomatedata));
         }
     }   
 }

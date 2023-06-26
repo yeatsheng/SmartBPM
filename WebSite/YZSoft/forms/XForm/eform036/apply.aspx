@@ -87,6 +87,7 @@
         tableD2.SetGridAttr(d2Table);
         ddlChangeColumnType.XDataBind = ddlChangeColumnType.GetBPMBindingString(d2Table);
         hidChangeColumnName.XDataBind = hidChangeColumnName.GetBPMBindingString(d2Table);
+        hidChangeColumnKey.XDataBind = hidChangeColumnKey.GetBPMBindingString(d2Table);
         hidOldCDeptNo.XDataBind = hidOldCDeptNo.GetBPMBindingString(d2Table);
         hidOldCDeptAbbv.XDataBind = hidOldCDeptAbbv.GetBPMBindingString(d2Table);
         hidNewCDeptNo.XDataBind = hidNewCDeptNo.GetBPMBindingString(d2Table);
@@ -127,6 +128,7 @@
         chkChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
         ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
+        hidChangeColumnKey.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange1',{0})", ddlChangeColumnType.XDataBind);
 
 
         ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0},'')", ddlSourceData.XDataBind);
@@ -394,6 +396,7 @@
                                                                 <aspxform:XDropDownList ID="ddlChangeColumnType" runat="server" CssClass="pt-3"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="txtChangeColumnName" runat="server" CssClass="w-100 pt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidChangeColumnKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="table-light">
                                                                 <aspxform:XTextBox ID="txtSource" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetSourceData(this)"></aspxform:XTextBox>
@@ -590,6 +593,7 @@
                 the: '<%= PageLangs.Get("the","第") %>',
                 Number: '<%= PageLangs.Get("EForm036_validate_Number","組編號") %>',
                 CompletedValue: '<%= PageLangs.Get("EForm036_validate_Completed","原始資料與異動資料必須填寫完整！") %>',
+                ddlNoDataValue: '<%= PageLangs.Get("EForm036_NoData","無資料！") %>',
             };
         </script>
     </form>
