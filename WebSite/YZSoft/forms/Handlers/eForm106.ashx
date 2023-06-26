@@ -49,13 +49,32 @@ public class eForm106 : YZServiceHandler
 
         switch (bpStation)
         {
+            case "":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
+                break;
             case "A":
+            case "B":
+            case "C":
+            case "D":
+                result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
+                break;
             case "L":
+                result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
+                break;
+            case "Finish":
                 break;
             default:
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);//會簽
-                result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);//階層主管
+                //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                //result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
                 break;
+                //case "A":
+                //case "L":
+                //    break;
+                //default:
+                //    result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);//會簽
+                //    result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);//階層主管
+                //    break;
         }
 
 
@@ -63,178 +82,25 @@ public class eForm106 : YZServiceHandler
         {
             //_frmSrv.UPDATE_CONTRACTCONTRACT(formData,LoginUser);
 
-            string  ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
+            string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
             string ContractCodeValue = formData.FRM106.ContractCode;
             if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
             {
-                _frmSrv.INSERT_CONTRACTCONTRACT(formData,LoginUser);
+                _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
 
             }
-            if (ContractRequirementIdValue =="2") //2 – 既有合約(續約、增補、終止)-接續前一案號
+            if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
             {
-                _frmSrv.UPDATE_CONTRACTCONTRACT(formData,LoginUser);
+                _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
-
-            //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-            //{
-            //    var sql = string.Format(@"
-            //                MERGE [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] AS t
-            //USING [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] AS s
-            //ON t.Code = s.Code and t.CoCode = s.CoCode
-            //WHEN MATCHED THEN
-            //    UPDATE SET [Title] = @Title,
-
-            //               [CurrentVersion] = @CurrentVersion,
-            //               [CoCode] = @CoCode,
-            //               [ApplyDeptNo] = @ApplyDeptNo,
-            //               [ApplyDeptName] = @ApplyDeptName,
-            //               [ApplyUser] = @ApplyUser,
-            //               [ApplyUserName] = @ApplyUserName,
-            //               [LegalTaker] = @LegalTaker,
-            //               [LegalTakerName] = @LegalTakerName,
-            //               [ApplyDate] = @ApplyDate,
-            //               [Type] = @Type,
-            //               [Memo] = @Memo,
-            //               [EscalationDate] = @EscalationDate,
-            //               [EscalationPeriod] = @EscalationPeriod,
-            //               [SignetStatus] = @SignetStatus,
-            //               [XStatus] = @XStatus,
-            //               [XUser] = @XUser,
-            //               [XUserName] = @XUserName,
-            //               [XDatetime] = @XDatetime
-            //WHEN NOT MATCHED BY TARGET THEN
-            //INSERT ([Title], [CurrentVersion], [CoCode], [ApplyDeptNo],
-            //            [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod],
-            //            [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
-
-            //VALUES (@Title, @CurrentVersion, @CoCode, @ApplyDeptNo,
-            //            @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod,
-            //            @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);
-            //");
-
-            //    object sqlParams = new
-            //    {
-            //        Title = "測試合約名稱444",
-            //        CurrentVersion = "1",
-            //        CoCode = "A",
-            //        ApplyDeptNo = "00252",
-            //        ApplyDeptName = "資訊處 應用系統軟體部",
-            //        ApplyUser = "03273",
-            //        ApplyUserName = "郭思吟",
-            //        LegalTaker = formData.FRM106.LegalEmpNo,
-            //        LegalTakerName = formData.FRM106.LegalEmpName,
-            //        ApplyDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-            //        Type = "1",
-            //        //Memo = string.Empty,
-            //        Memo = "testBPM",
-            //        EscalationDate = null as DateTime?,
-            //        EscalationPeriod = "3",
-            //        SignetStatus = "4",
-            //        XStatus = "0",
-            //        XUser = LoginUser.UserID,
-            //        XUserName = LoginUser.UserName,
-            //        //XDatetime = DateTime.Now,
-            //        XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-
-            //        //Title = formData.FRM106.ContractName,
-            //        ////Object = formData.FRM106_D1.OtherSideFullName,
-            //        //CurrentVersion = "1",
-            //        //CoCode = formData.APP_EFORM_COMMON.Cocode,
-            //        //ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-            //        //ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
-            //        //ApplyUser = formData.FRM106.SalesmanEmpNo,
-            //        //ApplyUserName = formData.FRM106.SalesmanEmpName,
-            //        //LegalTaker = formData.FRM106.LegalEmpNo,
-            //        //LegalTakerName = formData.FRM106.LegalEmpName,
-            //        //ApplyDate = "2023-05-13 11:38:27.000", //DateTime.Now.Date,
-            //        //Type = "1",
-            //        ////Memo = string.Empty,
-            //        //Memo = "testBPM",
-            //        //EscalationDate = null as DateTime?,
-            //        //EscalationPeriod = "3",
-            //        //SignetStatus = "4",
-            //        //XStatus = "0",
-            //        //XUser = LoginUser.UserID,
-            //        //XUserName = LoginUser.UserName,
-            //        ////XDatetime = DateTime.Now,
-            //        //XDatetime = "2023-05-13 11:38:27.000",
-            //        //XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-
-            //    };
-
-
-            //    //if (ee.ExecuteDataTable(sql,sqlParams).Rows.Count.Equals(0))
-            //    //{
-            //    //    //sqlParams = new
-            //    //    //{
-            //    //    //    Title = Title,
-            //    //    //    CoCode = CoCode,
-            //    //    //    CurrentVersion = CurrentVersion,
-            //    //    //    ApplyDeptNo = ApplyDeptNo,
-            //    //    //    ApplyDeptName = ApplyDeptName,
-            //    //    //    ApplyUser = ApplyUser,
-            //    //    //    ApplyUserName = ApplyUserName,
-            //    //    //    LegalTaker = LegalTaker,
-            //    //    //    LegalTakerName = LegalTakerName,
-            //    //    //    ApplyDate = ApplyDate,
-            //    //    //    Type = Type,
-            //    //    //    Memo = Memo,
-            //    //    //    EscalationDate = EscalationDate,
-            //    //    //    EscalationPeriod = EscalationPeriod,
-            //    //    //    SignetStatus = SignetStatus,
-            //    //    //    XStatus = XStatus,
-            //    //    //    XUser = XUser,
-            //    //    //    XUserName = XUserName,
-            //    //    //    XDatetime = XDatetime,
-            //    //    //};
-            //    //}
-
-            //    //ee.BeginTransaction();
-
-            //    //int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out cntid);
-
-            //    //if (formData.FRM106_D1.Any())
-            //    //{
-            //    //    //sql = "INSERT INTO [dbo].[CONTRACT_CONTRACT]([Object]) VALUES(@ExcludeOtherSideFullName)";
-            //    //    sql = "UPDATE [dbo].[CONTRACT_CONTRACT] SET [Object] = 'test123' WHERE code = '2020333333'";
-            //    //    foreach (var d1 in formData.FRM106_D1)
-            //    //    {
-            //    //        ee.Execute(sql, new
-            //    //        {
-            //    //            FormInstID = d1.FormInstID,
-            //    //            ExcludeOtherSideFullName = d1.OtherSideFullName,
-
-            //    //        });
-            //    //    }
-            //    //}
-
-            //    //ee.Commit();
-
-            //    return ee.ExecuteDataTable(sql,sqlParams);
-            //}
 
         }
 
         return result;
     }
 
-    //049
-    class RespData
-    {//AJAX用到的欄位
-        public bool success { get; set; }
-        public string cocode { get; set; }
-        public string coabbv { get; set; }
-        public string deptno { get; set; }
-        public string deptabbv { get; set; }
-        public string duty { get; set; }
-        public string dclass { get; set; }
-        public string dclassname { get; set; }
-        public string leader { get; set; }
-        public string leadername { get; set; }
-        public string jobtype { get; set; }
-        public string jobtypename { get; set; }
-    }
+
 
 
 
@@ -245,7 +111,7 @@ public class eForm106 : YZServiceHandler
         var empno = yz.GetString("empno");
         var cocode = yz.GetString("cocode");
         //var cocode = "A";
-        var dt = _frmSrv.GetFrom(empno,cocode);
+        var dt = _frmSrv.GetFrom(empno, cocode);
         HttpContext.Current.Session[cacheName] = dt;
     }
 
@@ -256,7 +122,7 @@ public class eForm106 : YZServiceHandler
         var empno = yz.GetString("empno");
         var cocode = yz.GetString("cocode");
         //var cocode = "A";
-        var dt = _frmSrv.GetFrom(empno,cocode);
+        var dt = _frmSrv.GetFrom(empno, cocode);
         HttpContext.Current.Session[cacheName] = dt;
 
         //var yz = new YZRequest(context);

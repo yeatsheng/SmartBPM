@@ -23,7 +23,7 @@
         Title = formName;
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
-        //hfBpStation.Value = bpStation;
+        hfBpStation.Value = bpStation;
         //var url2 = "https://portal.topco-global.com/TopcoContract2/Gate.wgx?vwginstance=0";
 
         //var url2 = atcContractCode.TextField;
@@ -35,9 +35,33 @@
         //var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode={表單公司別}&qsCode={合約案號})";
         var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode=" + cocode + "&qsCode=" + code;
         CaseNumber.HRef = url;
-
-
         div_Legal.Visible = false;
+
+        atcSalesmanEmpNo.Enabled = false;
+
+        var formData = GetFormData<Form106Data>();
+        var ContractRequirementId = formData.FRM106.ContractRequirementId;
+        if (ContractRequirementId != null && ContractRequirementId == "2")
+        {
+            //atcContractCode.Visible = false;
+            div_atcContractCode.Style["display"] = "none";
+
+            rblContractRequirementId.Enabled = false;
+            //atcFilerNo.Enabled = false;
+            CaseNumber.Visible = true;
+
+            PageInit(srv);
+        }
+        if (ContractRequirementId == "3" || ContractRequirementId == "1")
+        {
+            atcContractCode.Visible = false;
+            rblContractRequirementId.Enabled = false;
+            atcFilerNo.Enabled = false;
+            CaseNumber.Visible = false;
+            lblFilerNo.Visible = false;
+            atcFilerNo.Visible = false;
+            //
+        }
 
         //if (bpStation.Equals("B"))
         //{
@@ -858,7 +882,7 @@
                                     <a href="url2" runat="server" id="CaseNumber" style="width: 100px;"></a>
                                     <a href="#" runat="server" id="cntContractUseTimes"></a>
                                 </div>
-                                <div class="col-8">
+                                <div class="col-8"  runat="server" id="div_atcContractCode">
                                     <cc1:AutoComplete ID="atcContractCode" runat="server" Enabled="false" ValueField="Code" TextField="Code" SearchField="Code,Title" >
                                         <Columns>
                                             <cc1:AutoCompleteColumn BaseFieldName="Code" Title="案件編號" Width="100px" />
@@ -2562,6 +2586,170 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
 
     </form>
-    <script src="../../scripts/eForm/eform106.js?202306160001"></script>
+    <script type="text/javascript">
+            $(document).ready(function () {
+                //必填欄位
+                validateMsg = {
+                    AttachFilesValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","測試附件數量") %>',
+                    AttachFilesValue_1A: '<%= PageLangs.Get("EForm106_AttachFilesValue_1A","「交期、價格」選擇單次交易合約：請上傳報價單和訂單!」") %>',
+                    AttachFilesValue_1B: '<%= PageLangs.Get("EForm106_AttachFilesValue_1B","「請上傳 業主訂單、得標通知 和報價單!」") %>',
+                    AttachFilesValue_1C: '<%= PageLangs.Get("EForm106_AttachFilesValue_1B","「有選擇「我方工作內容」：請上傳報價單和訂單!」") %>',
+                    AttachFilesValue_2A1: '<%= PageLangs.Get("EForm106_AttachFilesValue_2A1","「現品經銷」選擇約定客戶：請上傳客戶名單!」") %>',
+                    AttachFilesValue_2A2: '<%= PageLangs.Get("EForm106_AttachFilesValue_2A2","「佣金代理」選擇約定客戶：請上傳客戶名單!」") %>',
+                    AttachFilesValue_2B: '<%= PageLangs.Get("EForm106_AttachFilesValue_2B","「有填寫「發包內容」：請上傳報採購單和報價單!」") %>',
+                    AttachFilesValue_2C1: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C1","「有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!」") %>',
+                    AttachFilesValue_2C2: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C2","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
+                    AttachFilesValue_2C3: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C3","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
+                    AttachFilesValue_3D: '<%= PageLangs.Get("EForm106_AttachFilesValue_3D","「租賃標的物」選擇不動產：請上傳謄本、產權證明!」") %>',
+                    AttachFilesValue_5A: '<%= PageLangs.Get("EForm106_AttachFilesValue_5A","「請上傳 報價單/商品提報單!」") %>',
+                    atcLegalEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇法務承辦") %>',
+                    atcSalesmanEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇負責業務") %>',
+                    chkOurSideItemIdAValue: '<%= PageLangs.Get("EForm106_OurSideItemIdAValue","正確未勾選") %>',
+                    txtOurSideIdentityIdValue: '<%= PageLangs.Get("EForm106_OurSideIdentityIdValue","請選擇對方身分") %>',
+                    txtOurSideIdentity_OtherDescValue: '<%= PageLangs.Get("EForm106_OurSideIdentity_OtherDescValue","請填寫對方身分的其它") %>',
+                    txtContractNameValue: '<%= PageLangs.Get("EForm106_ContractNameValue","選擇非保密合約，請填寫名稱") %>',
+                    txtContractTargetIdValue: '<%= PageLangs.Get("EForm106_ContractTargetIdValue","選擇非保密合約，標的為必填") %>',
+
+
+                //1A
+                    rblTransPatternId1AValue: '<%= PageLangs.Get("EForm106_TransPatternId1AValue","請選擇交易態樣") %>',
+                    txtProductName1AValue: '<%= PageLangs.Get("EForm106_ProductName1AValue","產品名（大類通稱，非料號）為必填") %>',
+                    txtSupplierValue: '<%= PageLangs.Get("EForm106_SupplierValue","供應商為必填") %>',
+                    rblDeliveryDateAndPriceIdValue: '<%= PageLangs.Get("EForm106_DeliveryDateAndPriceIdValue","交期、價格為必填") %>',
+                    dtpDeliveryDateAndPriceDeliveryDateValue: '<%= PageLangs.Get("EForm106_DeliveryDateAndPriceDeliveryDateValue","選擇單次交易請填寫交貨日") %>',
+                    txtDeliveryDateAndPriceExtaxPriceValue: '<%= PageLangs.Get("EForm106_DeliveryDateAndPriceExtaxPriceValue","選擇單次交易請填寫未稅金額") %>',
+                    txtDeliveryDateAndPrice_OtherDescValue: '<%= PageLangs.Get("EForm106_DeliveryDateAndPrice_OtherDescValue","請填寫其他") %>',
+                    chkOurResponsibilitiesId1AValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesId1AValue","請選擇我方責任事項") %>',
+                    dtpOurResponsibilitiesStartDate1AValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesStartDate1AValue","請填寫保固期間") %>',
+                    chkQualityBasisId1AValue: '<%= PageLangs.Get("EForm106_QualityBasisId1AValue","請選擇品質依據") %>',
+                    txtQualityBasis1A_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
+                    rblIsHasCustomerUsePeriodValue: '<%= PageLangs.Get("EForm106_IsHasCustomerUsePeriodValue","請選擇如為寄庫交易，客戶領用期限") %>',
+                    rblIsSetLimitofOurTotalLiability1AValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability1AValue","請選擇是否設定我方總賠償責任上限") %>',
+                    txtLimitofOurTotalLiabilityDesc1AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc1A","請填寫上限") %>',
+                    //1B
+                    txtProjectNameValue: '<%= PageLangs.Get("EForm106_ProjectNameValue","請填寫工程名稱") %>',
+                    rblIsJointBiddingOrContractingValue: '<%= PageLangs.Get("EForm106_IsJointBiddingOrContractingValue","請選擇是否為共同投標、聯合承攬") %>',
+                    chkOurResponsibilitiesId1BValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesId1BValue","請選擇我方責任事項") %>',
+                    DateRange: '<%= PageLangs.Get("EForm106_DateRange","請選擇期間") %>',
+                    dtpStartDate1BValue: '<%= PageLangs.Get("EForm106_StartDate1BValue","請填寫完整工期") %>',
+                    txtCurrentProjectProgressValue: '<%= PageLangs.Get("EForm106_CurrentProjectProgressValue","請填寫目前工程進度") %>',
+                    txtExtaxTotalPrice1BValue: '<%= PageLangs.Get("EForm106_ExtaxTotalPrice1BValue","請填寫「未稅」總價") %>',
+                    rblPricingModelIdValue: '<%= PageLangs.Get("EForm106_PricingModelIdValue","請選擇計價模式") %>',
+                    txtPricingModel_OtherDesc: '<%= PageLangs.Get("EForm106_PricingModel_OtherDesc","請填寫其他") %>',
+                    rblIsHasOwnerPaymentItemValue: '<%= PageLangs.Get("EForm106_IsHasOwnerPaymentItemValue","請選擇業主付款項目") %>',
+                    txtOwnerPaymentItemDescValue: '<%= PageLangs.Get("EForm106_IsHasOwnerPaymentItemValue","選擇否，請說明業主付款項目") %>',
+
+
+                    rblIsAgreeLiquidatedDamagesValue: '<%= PageLangs.Get("EForm106_IsAgreeLiquidatedDamagesValue","請選擇是否同意逾期違約金") %>',
+                    txtAgreeLiquidatedDamagesDaysValue: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesDaysValue","同意逾期違約金，請填寫天數") %>',
+                    txtAgreeLiquidatedDamagesDaysPerthValue: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesDaysPerthValue","同意逾期違約金，請填寫‰") %>',
+                    txtAgreeLiquidatedDamagesCumUpperLimitPerth: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesCumUpperLimitPerth","同意逾期違約金，請填寫累計上限‰") %>',
+                    rblIsSetLimitofOurTotalLiability1BValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability1BValue","請選擇是否設定我方總賠償責任上限") %>',
+                    txtLimitofOurTotalLiabilityDesc1BValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc1BValue","請填寫上限") %>',
+
+                    //1C
+                    rblOurWorkContentIdValue: '<%= PageLangs.Get("EForm106_OurWorkContentIdValueValue","請選擇我方工作內容") %>',
+                    txtOurWorkContent_OtherDesc: '<%= PageLangs.Get("EForm106_OurWorkContent_OtherDesc","請填寫其他說明") %>',
+                    dtpStartDate1CValue: '<%= PageLangs.Get("EForm106_StartDate1CValueValue","請選擇日期") %>',
+                    txtExtaxTotalPrice1CValue: '<%= PageLangs.Get("EForm106_ExtaxTotalPrice1CValue","請填寫總價（未稅）") %>',
+                    allPaymentTermsValue: '<%= PageLangs.Get("EForm106_allPaymentTermsValue","請填寫付款條件") %>',
+                    rblIsSetLimitofOurTotalLiability1CValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability1CValue","請選擇設定我方總賠償責任上限") %>',
+                    txtLimitofOurTotalLiabilityDesc1CValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc1CValue","請填寫上限") %>',
+
+                    //2A
+                    rblTransPatternId2AValue: '<%= PageLangs.Get("EForm106_TransPatternId2AValue","請選擇交易態樣") %>',
+                    allOtherDescValue: '<%= PageLangs.Get("EForm106_allOtherDescValue","請填寫其他說明") %>',
+                    txtProductName2AValue: '<%= PageLangs.Get("EForm106_ProductName2AValue","請填寫產品名（大類通稱，非料號）") %>',
+                    txtPaymentTerms2AValue: '<%= PageLangs.Get("EForm106_PaymentTerms2AValue","請選擇付款條件") %>',
+
+
+                    chkQualityBasis2AIdValue: '<%= PageLangs.Get("EForm106_QualityBasis2AIdValue","請選擇品質依據") %>',
+                    chkSpotDistributionAuthAreaIdValue: '<%= PageLangs.Get("EForm106_SpotDistributionAuthAreaIdValue","請選擇授權區域") %>',
+                    rblIsSpotDistributionExclusiveValue: '<%= PageLangs.Get("EForm106_IsSpotDistributionExclusiveValue","請填寫現品經銷是否獨家") %>',
+                    rblSpotDistributionExclusiveItemIdValue: '<%= PageLangs.Get("EForm106_SpotDistributionExclusiveItemIdValue","現品經銷若是獨家請選擇") %>',
+                    rblIsSpotDistributionOperateCompetProdValue: '<%= PageLangs.Get("EForm106_IsSpotDistributionOperateCompetProdValue","請選擇我方可否經營競爭性商品") %>',
+                    txtSpotDistributionOperateCompetProdDescValue: '<%= PageLangs.Get("EForm106_SpotDistributionOperateCompetProdDescValue","不可，請說明同意受限原因") %>',
+
+                    rblIsCommAgencyOperateCompetitiveProdValue: '<%= PageLangs.Get("EForm106_CIsCommAgencyOperateCompetitiveProdValue","請選擇我方可否經營競爭性商品") %>',
+                    rblCommAgencyTaxCommIdValue: '<%= PageLangs.Get("EForm106_CommAgencyTaxCommIdValue","請選擇含稅未稅") %>',
+                    rblCommAgencyPaymentTermId2AValue: '<%= PageLangs.Get("EForm106_CommAgencyPaymentTermId2AValue","請選擇付款條件") %>',
+                    txtCommAgencyPaymentTerm2A_OtherDescValue: '<%= PageLangs.Get("EForm106_CommAgencyPaymentTerm2A_OtherDescValue","佣金代理付款條件請填寫其他") %>',
+                    txtCommAgencyEffectValue: '<%= PageLangs.Get("EForm106_CommAgencyEffectValue","如對方隱匿客戶訂單，效果") %>',
+                    rblProcurementOrOEMDeliveryDateIdValue: '<%= PageLangs.Get("EForm106_ProcurementOrOEMDeliveryDateIdValue","請選擇交期") %>',
+                    dtpProcurementOrOEMDeliveryDateValue: '<%= PageLangs.Get("EForm106_ProcurementOrOEMDeliveryDateValue","請填寫交貨日") %>',
+                    rblProcurementOrOEMPriceItemIdValue: '<%= PageLangs.Get("EForm106_ProcurementOrOEMPriceItemIdValue","請選擇價格") %>',
+                    txtProcurementOrOEMUntaxedAmount: '<%= PageLangs.Get("EForm106_ProcurementOrOEMUntaxedAmount","請填寫單次交易合約「未稅」金額") %>',
+                    rblIsSetLiquidatedDamagesValue: '<%= PageLangs.Get("EForm106_IsSetLiquidatedDamagesValue","請選擇是否需設定逾期違約金") %>',
+                    txtLiquidatedDamagesDailyPercentValue: '<%= PageLangs.Get("EForm106_LiquidatedDamagesDailyPercentValue","請填寫每日多少百分比") %>',
+
+
+                    //2b
+                    txtOwnerProjectNameValue: '<%= PageLangs.Get("EForm106_OwnerProjectNameValue","請填寫對應業主工程名稱") %>',
+                    txtOwnerProjectContentValue: '<%= PageLangs.Get("EForm106_OwnerProjectContentValue","請填寫發包內容") %>',
+                    txtSupAgreedItemsValue: '<%= PageLangs.Get("EForm106_SupAgreedItemsValue","請填寫採購單以外，需再另以合約補充約定的事項") %>',
+                    //2c
+                    rblTypeId2CValue: '<%= PageLangs.Get("EForm106_TypeId2CValue","請選擇類型") %>',
+                    rblNonOrderTypeIdValue: '<%= PageLangs.Get("EForm106_NonOrderTypeIdValue","類型已選擇非接單後的發包，請選取內部顧問、產學合作、其他") %>',
+                    txtOurOrderContentValue: '<%= PageLangs.Get("EForm106_OurOrderContentValue","類型選擇「我方接單後的發包」請填寫發包內容") %>',
+                    txtInternalConsMattersValue: '<%= PageLangs.Get("EForm106_InternalConsMattersValue","請填寫顧問事項") %>',
+                    txtInternalConsFeeValue: '<%= PageLangs.Get("EForm106_InternalConsFeeValue","請填寫顧問費") %>',
+                    txtIndustryUnivCoopProjectNameValue: '<%= PageLangs.Get("EForm106_IndustryUnivCoopProjectNameValue","請填寫計畫名稱") %>',
+                    txtIndustryUnivCoopTotalCostValue: '<%= PageLangs.Get("EForm106_IndustryUnivCoopTotalCostValue","請填寫「含稅」總費用") %>',
+                    rblIndustryUnivCoopIPRIdValue: '<%= PageLangs.Get("EForm106_IndustryUnivCoopIPRIdValue","請選擇成果的智財權") %>',
+                    txtIndustryUnivCoopIPR_OtherDescValue: '<%= PageLangs.Get("EForm106_IndustryUnivCoopIPR_OtherDescValue","請填寫其他約定方式") %>',
+                    txtOtherContentValue: '<%= PageLangs.Get("EForm106_OtherContentValue","請填寫發包內容") %>',
+
+                    //3D
+                    rblLeaseSubjectMatterIdValue: '<%= PageLangs.Get("EForm106_LeaseSubjectMatterIdValue","請選擇租賃標的物") %>',
+                    rblLeasePurposeIdValueValue: '<%= PageLangs.Get("EForm106_LeasePurposeIdValueValue","請選擇承租目的") %>',
+                    txtMonthlyRentValue: '<%= PageLangs.Get("EForm106_MonthlyRentValue","月租金為必填") %>',
+                    txtMonthlyRentTotalRentValue: '<%= PageLangs.Get("EForm106_MonthlyRentTotalRentValueValue","契約期間總租金為必填") %>',
+                    txtDepositValue: '<%= PageLangs.Get("EForm106_DepositValue","押金為必填") %>',
+                    txtOtherFeeValue: '<%= PageLangs.Get("EForm106_OtherFeeValue","物業、管理等其他費用為必填") %>',
+                    dtpLeaseStartDateValue: '<%= PageLangs.Get("EForm106_LeaseStartDateValue","請選擇租賃起始日") %>',
+                    dtpLeaseEndDateValue: '<%= PageLangs.Get("EForm106_LeaseEndDateValue","請選擇租賃結束日") %>',
+                    //4E
+                    rblTypeId4EValue: '<%= PageLangs.Get("EForm106_TypeId4EValue","請選擇類型") %>',
+                    txtCreditBankLineofCreditValue: '<%= PageLangs.Get("EForm106_CreditBankLineofCreditValue","請填寫授信額度") %>',
+                    chkCreditBankGuarIdValue: '<%= PageLangs.Get("EForm106_CreditBankGuarIdValue","請選擇擔保") %>',
+                    txtNonAccreditedBankDescValue: '<%= PageLangs.Get("EForm106_NonAccreditedBankDescValue","請填寫需求說明") %>',
+                    txtInvestmentRelatedDescValue: '<%= PageLangs.Get("EForm106_InvestmentRelatedDescValue","請填寫投資條件及架構") %>',
+                    //5A
+                    rblTransPatternId5AValue: '<%= PageLangs.Get("EForm106_TransPatternId5AValue","請選擇交易態樣") %>',
+                    chkAccessTypeIdValue: '<%= PageLangs.Get("EForm106_AccessTypeIdValue","請選擇通路類型") %>',
+                    txtChannelExtractionValue: '<%= PageLangs.Get("EForm106_ChannelExtractionValue","請填寫通路抽成") %>',
+                    rblOurInvoiceObjectIdValue: '<%= PageLangs.Get("EForm106_OurInvoiceObjectIdValue","請選擇我方發票開立對象") %>',
+                    rblIsSetLimitofOurTotalLiability5AValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability5AValue","是否設定我方總賠償責任上限") %>',
+                    txtLimitofOurTotalLiabilityDesc5AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc5A","請填寫我方發票開立對象上限") %>',
+                    //16k保密合約
+                    txtExpectedCooperationContentValue: '<%= PageLangs.Get("EForm106_ExpectedCooperationContentValue","請填寫雙方預期合作內容") %>',
+                    txtOurInfoValue: '<%= PageLangs.Get("EForm106_OurInfoValue","請填寫我方可能提供的資訊") %>',
+                    txtOtherPartyInfoValue: '<%= PageLangs.Get("EForm106_OtherPartyInfoValue","請填寫對方可能提供的資訊") %>',
+                    rblIsProvidedToThirdPartyValue: '<%= PageLangs.Get("EForm106_IsProvidedToThirdPartyValue","我方需否將收到的資訊提供第三人（例如客戶、供應商等）") %>',
+                    dtpConfidentialityDateRange: '<%= PageLangs.Get("EForm106_ConfidentialityDateRangeValue","請填寫保密期") %>',
+                    
+                    //all
+                    txtBackgroundFactDescValue: '<%= PageLangs.Get("EForm106_BackgroundFactDescValue","請填寫背景事實說明") %>',
+                    txtTwowayCooperationModelValue: '<%= PageLangs.Get("EForm106_TwowayCooperationModelValue","請填寫雙方合作模式") %>',                 
+                    rblLeaseSubjectMatterIdValue: '<%= PageLangs.Get("EForm106_ TEST12345 Value","請選擇123") %>',
+
+
+                    //d1表
+                    txtOtherSideCompilationValue: '<%= PageLangs.Get("EForm106_OtherSideCompilationValue","請填寫統編/統一社會信用代碼/身分證") %>',
+                    txtOtherSideFullNameValue: '<%= PageLangs.Get("EForm106_OtherSideFullNameValue","請填寫全名") %>',
+
+                };
+
+
+            });
+
+
+            TOPCO.FnsReady.push(function () {
+                //atcSelectEmpnoOnChange();
+
+            });
+    </script>
+
+    <script src="../../scripts/eForm/eform106.js?202306260004"></script>
 </body>
 </html>

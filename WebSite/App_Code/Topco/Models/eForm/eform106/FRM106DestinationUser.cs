@@ -9,7 +9,5 @@ public class FRM106DestinationUser
     public string BpStation { get; set; }
     public string DestinationUserL { get; set; }
     public string DestinationUserA { get; set; }
-    public string DestinationUserB { get; set; }
-
-
+   
 }

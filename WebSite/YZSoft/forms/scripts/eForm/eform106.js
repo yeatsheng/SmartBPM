@@ -21,21 +21,22 @@ $(document).ready(function () {
 
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
-
+    debugger;
     if (!validation(data)) return false;
     
-    TOPCO.showLoading();
+    //TOPCO.showLoading();
     
     var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
 
     var testFolio = "測試主旨";
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', testFolio);
 
-    debugger;
+    
     //var bpStation = $("#hfBpStation").val();
     $.ajax({
         type: 'Post',
         url: '../../Handlers/eForm106.ashx?DateFormat=text&method=DoTransaction',
+        //url: '../../Handlers/eForm106.ashx?method=DoTransaction',
         async: false,
         data: JSON.stringify(data['FormData']),
         success: function (result) {
@@ -43,10 +44,10 @@ function applyDoTransaction(data) {
             try {
                 var data = JSON.parse(result);
                 //將要寫入的資料補充進去
-                //TOPCO.setFormValue('FRM106', 'DestinationUserA', data.DestinationUserA);
+                TOPCO.setFormValue('FRM106', 'DestinationUserA', data.DestinationUserA);
                 TOPCO.setFormValue('FRM106', 'DestinationUserL', data.DestinationUserL);
-                TOPCO.setFormValue('FRM106', 'DestinationUserB', data.DestinationUserB);
-
+                //TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.DestinationUserA);
+                //TOPCO.setFormValue('FRM106', 'DestinationUserL', resultData.DestinationUserL);
                
                 
             } catch (e) {
@@ -188,7 +189,7 @@ function ddlSelectContractCode(val, e, target) {
 
 
 function validation(data) {
-
+    debugger;
     if (validateMsg === undefined) return true;
     var msg = '';
     var frm106 = data['FormData']['FRM106'];
@@ -1403,7 +1404,7 @@ function ContractRequirementIdValueChange(val, e, target) {//需求變動時
 function ContractRequirementIdValue(val, e, target) {//需求載入時
     debugger;
     var bpStation = $("#hfBpStation").val();
-    if (bpStation == '') {
+    if (bpStation == '' || bpStation == 'FINISH' || bpStation == 'L') {
         if (val == "2") {//既有合約
             //document.getElementById("NEWContract_div").style.display = "none";
             //document.getElementById("OLDContract_div").style.display = "block";
