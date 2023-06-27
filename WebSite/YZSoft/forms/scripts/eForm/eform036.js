@@ -522,7 +522,7 @@ function GetFormData(doctype) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId) {
+function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -581,7 +581,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1
                     else if (source === 'DropDownList') {
                         $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
                         if (SystemId === '3' && SystemsubId === '3') {
-                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
+                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], ReportSeriNo[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
                             SourceValueChange(OldJobType[i], OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
                         }
                     }
@@ -845,7 +845,7 @@ function atcCostCentreOnChange(e, row, text) {
     }
 }
 //建越工程日誌取得資料
-function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
+function GetWorkItemData(val,sourcedata,oldjobtype,reportserino, target, labelsource) {
     var resultjobtype = new Set();
     var resultmemojob = new Set();
     var resultmemomate = new Set();
@@ -888,10 +888,10 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
                     datatext = '(' + value.serino + ') ' + validateMsg['ddlNoDataValue'];
                 $(target).find('select').append($('<option>').val(value.serino).text(datatext));
             });
-            if (oldjobtype === undefined || oldjobtype === '')
+            if (reportserino === undefined || reportserino === '')
                 $(target).find('select').val('0');
             else
-                $(target).find('select').val(oldjobtype);
+                $(target).find('select').val(reportserino);
         }
         else {
             $(target).addClass('d-none');
@@ -924,10 +924,10 @@ function GetWorkItemData(val,sourcedata,oldjobtype, target, labelsource) {
                     datatext = '(' + value.serino + ') ' + validateMsg['ddlNoDataValue'];
                 $(target).find('select').append($('<option>').val(value.serino).text(datatext));
             });
-            if (oldjobtype === undefined || oldjobtype === '')
+            if (reportserino === undefined || reportserino === '')
                 $(target).find('select').val('0');
             else
-                $(target).find('select').val(oldjobtype);
+                $(target).find('select').val(reportserino);
         }
         else {
             $(target).addClass('d-none');

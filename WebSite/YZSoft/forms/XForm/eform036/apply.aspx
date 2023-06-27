@@ -540,6 +540,7 @@
                 var newworktype = [];
                 var newweek = [];
                 var newproj = [];
+                var reportserino = [];
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
                 if ((systemid === '0' || systemid === '6') && platformid === '0')
                     $('#txtPlatFormName input').val(master['PlatFormName']);
@@ -575,8 +576,9 @@
                         newworktype.push(row['NewWorkType']);
                         newweek.push(row['NewWeek']);
                         newproj.push(row['NewProjectNo']);
+                        reportserino.push(row['ReportSeriNo']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid);
+                    GetControl($('#tableD2'), changecolumn, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino);
                 }
             });
             validateMsg = {
