@@ -34,8 +34,9 @@ public class eForm055 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form055Data>();
+        var cocode = formData.FRM055.CoCode;
         //更新到考核資料表dmb005
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        using (var ee = _frmSrv.GetExecutionEngineByCococde(cocode))
         {
             ee.BeginTransaction();
             try
@@ -69,8 +70,9 @@ public class eForm055 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form055Data>();
+        var cocode = formData.FRM055.CoCode;
         //更新到考核資料表dmb005
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        using (var ee = _frmSrv.GetExecutionEngineByCococde(cocode))
         {
             ee.BeginTransaction();
             try
@@ -99,7 +101,7 @@ public class eForm055 : YZServiceHandler
                 score = detail.Score.Length > 0 ? formData.FRM055.LeaderNo + "-" + detail.Score : null,
                 remark = detail.Remark.Length > 0 ? formData.FRM055.LeaderNo + "-" + detail.Remark : null,
                 doc_no = formData.APP_EFORM_COMMON.FormInstID,
-                suvisor = formData.FRM055.LeaderNo,                
+                suvisor = formData.FRM055.LeaderNo,
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
                 xtime = DateTime.Now.ToString("HH:mm:ss")
 
