@@ -24,17 +24,13 @@ public class FRM106Service
     //綁定法務承辦人員資料
     public DataTable GetLegal()
     {
-        var sql = @"
-            select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno　
-              from dcd003$master d003　
-              inner join dcd002$master d002 on d002.status ='1'　
-              and d002.cocode = d003.cocode and d002.deptno = d003.deptno 　where d003.cocode in ('A','E','H','K','M','J07','L','J10') 
-       and estatus in ('1','2') 
-       and quitdate is null　
-       and d003.adm_rank > 3 
-       order by d003.cocode,d003.deptno,d003.empno
+        //select distinct empno,empnamec from dcd003$master where deptno='00192' and quitdate is null and estatus<>'3' and empno<>'*' and empno<>'00000' order by empno
 
-        ";
+        var sql = @"
+             select distinct d003.empnamec,d003.empno　from dcd003$master d003　
+        where deptno='00192'
+        and estatus<>'3' and quitdate is null　and empno<>'*' and empno<>'00000' order by d003.empno
+         ";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             return ee.ExecuteDataTable(sql);
