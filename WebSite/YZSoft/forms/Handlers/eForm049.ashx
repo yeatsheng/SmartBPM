@@ -89,7 +89,7 @@ public class eForm049 : YZServiceHandler
         var receiver = _frmSrv.GetReceiver(formData);
         try
         {
-            return new Result
+            return new ResultData
             {
                 success = _msgSrv.Send(new MessageModel
                 {
@@ -338,7 +338,7 @@ public class eForm049 : YZServiceHandler
     }
 }
 
-class Result
+class ResultData
 {
     public bool success { get; set; }
     public string msg { get; set; }
@@ -358,9 +358,4 @@ class RespData
     public string leadername { get; set; }
     public string jobtype { get; set; }
     public string jobtypename { get; set; }
-}
-
-class FormData : BaseFormData
-{
-    public FRM049 FRM049 { get; set; }
 }
