@@ -42,9 +42,6 @@ public class eForm106 : YZServiceHandler
         var result = new FRM106DestinationUser(); //關卡相關
         var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
         result.BpStation = bpStation;
-        //var frm106_d1 = formData.FRM106_D1;
-        //var tid = yzReq.GetString("tid");
-        //_frmSrv.UPDATE_CONTRACTCONTRACT(formData,LoginUser);
 
 
         switch (bpStation)
@@ -68,20 +65,12 @@ public class eForm106 : YZServiceHandler
                 //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 //result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
                 break;
-                //case "A":
-                //case "L":
-                //    break;
-                //default:
-                //    result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);//會簽
-                //    result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);//階層主管
-                //    break;
+               
         }
 
 
         if (bpStation == "B")//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
         {
-            //_frmSrv.UPDATE_CONTRACTCONTRACT(formData,LoginUser);
-
             string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
             string ContractCodeValue = formData.FRM106.ContractCode;
             if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
@@ -125,50 +114,9 @@ public class eForm106 : YZServiceHandler
         var dt = _frmSrv.GetFrom(empno, cocode);
         HttpContext.Current.Session[cacheName] = dt;
 
-        //var yz = new YZRequest(context);
-        //var Cocode = yz.GetString("CoCode");
-        //var Empno = yz.GetString("EmpNo");
-        //var RespData = new RespData();
-
-        //var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
-        //return new RespData
-        //{
-        //    success = true,
-        //    cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
-
-
-        //    //coabbv = _frmSrv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
-        //    deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
-        //    deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
-        //    duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
-        //    dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
-        //    leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
-
-        //    //leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
-        //    leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetExtNo(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
-
-        //};
     }
 
 
-    //public void GetSalesmanEmpNo(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cacheName = yz.GetString("cacheName", "");
-    //    var empno = yz.GetString("empno");
-    //    //var cocode = yz.GetString("cocode");
-    //    //var cocode = "A";
-    //    //var dt = _frmSrv.GetFrom(empno,cocode);
-    //    HttpContext.Current.Session[cacheName] = dt;
-    //}
-
-    //public System.Data.DataTable GetFiler(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cocode = yz.GetString("newcocode");
-    //    var empno = yz.GetString("empno");
-    //    return _frmSrv.GetFiler(empno,cocode);
-    //}
 
     //205
     public System.Data.DataTable GetDeptList(HttpContext context)
@@ -177,23 +125,5 @@ public class eForm106 : YZServiceHandler
         var cocode = yz.GetString("newcocode");
         return _frmSrv.GetDeptList(cocode);
     }
-    //public void SetAssistListCache(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    var cacheName = yzReq.GetString("cacheName", "");
-    //    var cocode = yzReq.GetString("newcocode");
-
-    //    //TODO 依照傳遞過來的參數抓出對應的資料
-    //    var dt = _frmSrv.GetFrom(cocode);
-
-    //    HttpContext.Current.Session[cacheName] = dt;
-    //}
-
-    //public System.Data.DataTable GetFrom(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cocode = yz.GetString("newcocode");
-    //    return _frmSrv.GetFrom(cocode);
-    //}
 
 }

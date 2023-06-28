@@ -41,7 +41,7 @@ public class FRM106Service
         }
     }
 
-//綁定值負責業務
+    //綁定值負責業務
     public DataTable GetSalesmanEmpNo(string empno)
     {
         var sql = string.Format(@"
@@ -251,7 +251,7 @@ GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.
     //        GROUP BY ContractCode, ContractName, SalesmanEmpName, DestinationUserA
     //    ";
 
-        
+
 
 
 
@@ -259,18 +259,35 @@ GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.
     //}
 
     //計算合約使用次數
-    public DataTable GetCnt()
+    public string GetCnt(string CoCode, string ContractCode)
     {
         var sql = @"
-            select COUNT(*) AS CNT FROM FRM106
-            where CoCode=@CoCode AND ContractCode=@ContractCode
+        SELECT COUNT(*) AS CNT FROM FRM106
+        WHERE CoCode = @CoCode AND ContractCode = @ContractCode
+    ";
 
-        ";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            return ee.ExecuteDataTable(sql);
+            var sqlParams = new { CoCode = CoCode, ContractCode = ContractCode };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result.ToString();
         }
     }
+
+    //public DataTable GetCnt(string CoCode, string ContractCode)
+    //{
+    //    var sql = @"
+    //        select COUNT(*) AS CNT FROM FRM106
+    //        where CoCode=@CoCode AND ContractCode=@ContractCode
+    //    ";
+
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+
+    //        var sqlParams = new { CoCode = CoCode, ContractCode = ContractCode };
+    //        return ee.ExecuteDataTable(sql, sqlParams);
+    //    }
+    //}
 
     /// <summary>
     /// 取得分機號碼

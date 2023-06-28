@@ -24,15 +24,10 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         hfBpStation.Value = bpStation;
-        //var url2 = "https://portal.topco-global.com/TopcoContract2/Gate.wgx?vwginstance=0";
-
-        //var url2 = atcContractCode.TextField;
-        //CaseNumber.HRef = url2;
         var cocode = LoginUser.CoCode;
         var code = CaseNumber;
 
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
-        //var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode={表單公司別}&qsCode={合約案號})";
         var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode=" + cocode + "&qsCode=" + code;
         CaseNumber.HRef = url;
         div_Legal.Visible = false;
@@ -47,7 +42,7 @@
             div_atcContractCode.Style["display"] = "none";
 
             rblContractRequirementId.Enabled = false;
-            //atcFilerNo.Enabled = false;
+            atcFilerNo.Enabled = false;
             CaseNumber.Visible = true;
 
             PageInit(srv);
@@ -62,53 +57,6 @@
             atcFilerNo.Visible = false;
             //
         }
-
-        //if (bpStation.Equals("B"))
-        //{
-        //    this.uceFormFileUpload.ReadOnly = false;
-        //    atcLegalEmpNo.Visible = true;
-        //    div_Legal.Visible = true;
-        //}
-        //else
-        //{
-        //    atcLegalEmpNo.Visible = false;
-        //    div_Legal.Visible = false;
-        //}
-
-        //if (bpStation.Equals(""))
-        //{
-        //    //需求區塊
-        //    atcContractCode.Visible = true;
-        //    rblContractRequirementId.Enabled = true;
-        //}
-        //else
-        //{
-        //    atcSalesmanEmpNo.Enabled = false;
-        //    var formData = GetFormData<Form106Data>();
-        //    var ContractRequirementId = formData.FRM106.ContractRequirementId;
-        //    if (ContractRequirementId != null && ContractRequirementId == "2")
-        //    {
-        //        atcContractCode.Visible = false;
-        //        rblContractRequirementId.Enabled = false;
-        //        atcFilerNo.Enabled = false;
-        //        CaseNumber.Visible = true;
-
-        //        PageInit(srv);
-        //    }
-        //    if (ContractRequirementId == "3" || ContractRequirementId == "1")
-        //    {
-        //        atcContractCode.Visible = false;
-        //        rblContractRequirementId.Enabled = false;
-        //        atcFilerNo.Enabled = false;
-        //        CaseNumber.Visible = false;
-        //        lblFilerNo.Visible = false;
-        //        atcFilerNo.Visible = false;
-
-        //    }
-
-
-        //}
-
 
 
         #region BPM綁定主表資料欄位
@@ -131,20 +79,11 @@
 
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
-
-        hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
         hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
-        //hfContractCode.Value = string.Format("javascript('jsContractCodeValueChange',{0})", atcContractCode.ValueField);
-
-        //hidOurSideItem.Express = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);//我方選項
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
-        //hidOurSideIdentity.Express = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);//對方身分
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
-
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
         hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
-
-        //hidContractTarget.Express = string.Format("javascript('ContractTargetIdValueChange',{0})", rblContractTargetId.XDataBind);//標的
         hidContractTarget.HiddenExpress = string.Format("javascript('ContractTargetIdValueChange',{0})", rblContractTargetId.XDataBind);
 
 
@@ -163,20 +102,6 @@
 
         //合約案號
         atcContractCode.XDataBindValue = atcContractCode.GetBPMBindingString(tableName: masterTable, colName: "ContractCode");
-        //使用次數
-        //txtContractUseTimes.XDataBind = txtContractUseTimes.GetBPMBindingString(tableName: masterTable, colName: "ContractCode");
-        //string selectedValue = atcContractCode.GetBPMBindingString(tableName: masterTable, colName: "ContractCode");
-        //string cntValue = GetCnt();
-        //txtContractUseTimes.XDataBind = cntValue;
-
-
-
-
-
-        //txtContractUseTimes.XDataBind = txtContractUseTimes.GetBPMBindingString(masterTable);
-
-        //atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Code", Title = PageLangs.Get("eform106_Code", "案件編號") });
-        //atcContractCode.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Title", Title = PageLangs.Get("eform106_Title", "合約名稱") });
 
         //立案人
         atcFilerNo.XDataBindText = atcFilerNo.GetBPMBindingString(tableName: masterTable, colName: "FilerName");
@@ -195,36 +120,26 @@
         txtDeliveryDateAndPriceExtaxPrice.XDataBind = txtDeliveryDateAndPriceExtaxPrice.GetBPMBindingString(masterTable);//未稅價格
         dtpDeliveryDateAndPriceDeliveryDate.XDataBind = dtpDeliveryDateAndPriceDeliveryDate.GetBPMBindingString(masterTable);//交貨日
         txtDeliveryDateAndPrice_OtherDesc.XDataBind = txtDeliveryDateAndPrice_OtherDesc.GetBPMBindingString(masterTable);
-
         txtPaymentTerms1A.XDataBind = txtPaymentTerms1A.GetBPMBindingString(masterTable);//付款條件
         chkQualityBasisId1A.XDataBind = chkQualityBasisId1A.GetBPMBindingString(masterTable);//品質依據
         hidQualityBasis1A.XDataBind = hidQualityBasis1A.GetBPMBindingString(masterTable);
         txtQualityBasis1A_OtherDesc.XDataBind = txtQualityBasis1A_OtherDesc.GetBPMBindingString(masterTable);
         rblIsHasCustomerUsePeriod.XDataBind = rblIsHasCustomerUsePeriod.GetBPMBindingString(masterTable);
-        //hidIsHasCustomerUsePeriod.XDataBind = hidIsHasCustomerUsePeriod.GetBPMBindingString(masterTable);
         txtCustomerUsePeriodAfterDeliveryDesc.XDataBind = txtCustomerUsePeriodAfterDeliveryDesc.GetBPMBindingString(masterTable);
         chkOurResponsibilitiesId1A.XDataBind = chkOurResponsibilitiesId1A.GetBPMBindingString(masterTable);//我方責任事項
         hidOurResponsibilities1A.XDataBind = hidOurResponsibilities1A.GetBPMBindingString(masterTable);
         dtpOurResponsibilitiesStartDate1A.XDataBind = dtpOurResponsibilitiesStartDate1A.GetBPMBindingString(masterTable);
         dtpOurResponsibilitiesEndDate1A.XDataBind = dtpOurResponsibilitiesEndDate1A.GetBPMBindingString(masterTable);
         txtOurResponsibilities1A_OtherDesc.XDataBind = txtOurResponsibilities1A_OtherDesc.GetBPMBindingString(masterTable);
-
-        //txtQualityBasis1A_OtherDesc.XDataBind = txtQualityBasis1A_OtherDesc.GetBPMBindingString(masterTable);//品質依據其他說名
         rblIsSetLimitofOurTotalLiability1A.XDataBind = rblIsSetLimitofOurTotalLiability1A.GetBPMBindingString(masterTable);//是否設定我方總賠償責任上限
         txtLimitofOurTotalLiabilityDesc1A.XDataBind = txtLimitofOurTotalLiabilityDesc1A.GetBPMBindingString(masterTable);
-        //hidIsSetLimitofOurTotalLiability1A.XDataBind = hidIsSetLimitofOurTotalLiability1A.GetBPMBindingString(masterTable);
         txtOtherDesc1A.XDataBind = txtOtherDesc1A.GetBPMBindingString(masterTable);//其他說明事項
-
-
 
         hidTransPattern1A.Express = string.Format("javascript('TransPatternId1AValueChange',{0})", rblTransPatternId1A.XDataBind);//交易態樣
         hidTransPattern1A.HiddenExpress = string.Format("javascript('TransPatternId1AValueChange',{0})", rblTransPatternId1A.XDataBind);
-        //hidDeliveryDateAndPrice.Express = string.Format("javascript('DeliveryDateAndPriceIdValueChange',{0})", rblDeliveryDateAndPriceId.XDataBind);
         hidDeliveryDateAndPriceId.HiddenExpress = string.Format("javascript('DeliveryDateAndPriceIdValueChange',{0})", rblDeliveryDateAndPrice.XDataBind);
-
         hidQualityBasis1A.Express = string.Format("javascript('QualityBasisId1AValueChange',{0})", chkQualityBasisId1A.XDataBind);
         hidQualityBasis1A.HiddenExpress = string.Format("javascript('QualityBasisId1AValueChange',{0})", chkQualityBasisId1A.XDataBind);
-
         rblIsHasCustomerUsePeriod.Express = string.Format("javascript('IsHasCustomerUsePeriodValueChange',{0})", rblIsHasCustomerUsePeriod.XDataBind);
         rblIsHasCustomerUsePeriod.HiddenExpress = string.Format("javascript('IsHasCustomerUsePeriodValueChange',{0})", rblIsHasCustomerUsePeriod.XDataBind);
         hidOurResponsibilities1A.Express = string.Format("javascript('OurResponsibilitiesId1AValueChange',{0})", chkOurResponsibilitiesId1A.XDataBind);
@@ -240,7 +155,6 @@
         hidOurResponsibilities1B.XDataBind = hidOurResponsibilities1B.GetBPMBindingString(masterTable);
         dtpOurResponsibilitiesStartDate1B.XDataBind = dtpOurResponsibilitiesStartDate1B.GetBPMBindingString(masterTable);//保固期間
         dtpOurResponsibilitiesEndDate1B.XDataBind = dtpOurResponsibilitiesEndDate1B.GetBPMBindingString(masterTable);
-
         dtpStartDate1B.XDataBind = dtpStartDate1B.GetBPMBindingString(masterTable);
         dtpEndDate1B.XDataBind = dtpEndDate1B.GetBPMBindingString(masterTable);
         dtpTrialPeriodStartDate.XDataBind = dtpTrialPeriodStartDate.GetBPMBindingString(masterTable);
@@ -254,7 +168,6 @@
         txtPaymentTerms1B.XDataBind = txtPaymentTerms1B.GetBPMBindingString(masterTable);//付款條件
         rblIsHasOwnerPaymentItem.XDataBind = rblIsHasOwnerPaymentItem.GetBPMBindingString(masterTable);//業主付款項目(無/有)
         rblIsOwnerPaymentItemNotedInTheQuotation.XDataBind = rblIsOwnerPaymentItemNotedInTheQuotation.GetBPMBindingString(masterTable);//業主付款項目(是/否)
-
         chkPerfBondId.XDataBind = chkPerfBondId.GetBPMBindingString(masterTable);//履約擔保
         hidPerfBond.XDataBind = hidPerfBond.GetBPMBindingString(masterTable);
         txtPerfBondProjectPeriodQuota.XDataBind = txtPerfBondProjectPeriodQuota.GetBPMBindingString(masterTable);//履約擔保工程期間額度
@@ -262,36 +175,22 @@
         chkPerfBondProjectPeriod.XDataBind = chkPerfBondProjectPeriod.GetBPMBindingString(masterTable);//履約擔保工程期間chk方式
         hidPerfBondProjectPeriodId.XDataBind = hidPerfBondProjectPeriodId.GetBPMBindingString(masterTable);
         txtPerfBondProjectPeriod_OtherDesc.XDataBind = txtPerfBondProjectPeriod_OtherDesc.GetBPMBindingString(masterTable);
-
         chkPerfBondWarranty.XDataBind = chkPerfBondWarranty.GetBPMBindingString(masterTable);//履約擔保(保固方式)chk方式
         hidPerfBondWarrantyId.XDataBind = hidPerfBondWarrantyId.GetBPMBindingString(masterTable);
         txtPerfBondWarrantyQuota.XDataBind = txtPerfBondWarrantyQuota.GetBPMBindingString(masterTable);//履約擔保保固額度
         txtPerfBondWarranty_OtherDesc.XDataBind = txtPerfBondWarranty_OtherDesc.GetBPMBindingString(masterTable);//履約擔保保固其他
-
-
         rblIsAgreeLiquidatedDamages.XDataBind = rblIsAgreeLiquidatedDamages.GetBPMBindingString(masterTable);//是否同意逾期違約金
         txtAgreeLiquidatedDamagesDays.XDataBind = txtAgreeLiquidatedDamagesDays.GetBPMBindingString(masterTable);//每日
         txtAgreeLiquidatedDamagesDaysPerth.XDataBind = txtAgreeLiquidatedDamagesDaysPerth.GetBPMBindingString(masterTable);//違約金：___‰
         txtAgreeLiquidatedDamagesCumUpperLimitPerth.XDataBind = txtAgreeLiquidatedDamagesCumUpperLimitPerth.GetBPMBindingString(masterTable);//累計上限___‰
-        rblIsSetLimitofOurTotalLiability1B.XDataBind = rblIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);//設定我方總賠償責任上限
-                                                                                                                           //hidIsSetLimitofOurTotalLiability1B.XDataBind = hidIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);
+        rblIsSetLimitofOurTotalLiability1B.XDataBind = rblIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);//設定我方總賠償責任上限                                                                                                                         //hidIsSetLimitofOurTotalLiability1B.XDataBind = hidIsSetLimitofOurTotalLiability1B.GetBPMBindingString(masterTable);
         txtLimitofOurTotalLiabilityDesc1B.XDataBind = txtLimitofOurTotalLiabilityDesc1B.GetBPMBindingString(masterTable);//上限text
         txtOtherDesc1B.XDataBind = txtOtherDesc1B.GetBPMBindingString(masterTable);//其他說明事項
-
-        //hidOurResponsibilities1B.Express = string.Format("javascript('OurResponsibilitiesId1BValueChange',{0})", chkOurResponsibilitiesId1B.XDataBind);
         hidOurResponsibilities1B.HiddenExpress = string.Format("javascript('OurResponsibilitiesId1BValueChange',{0})", chkOurResponsibilitiesId1B.XDataBind);
-        //hidPricingModel.Express = string.Format("javascript('PricingModelIdValueChange',{0})", rblPricingModelId.XDataBind);
         hidPricingModel.HiddenExpress = string.Format("javascript('PricingModelIdValueChange',{0})", rblPricingModelId.XDataBind);
-        //hidPerfBond.Express = string.Format("javascript('PerfBondIdValueChange',{0})", chkPerfBondId.XDataBind);
         hidPerfBond.HiddenExpress = string.Format("javascript('PerfBondIdValueChange',{0})", chkPerfBondId.XDataBind);
-
-        //hidPerfBondProjectPeriodId.Express = string.Format("javascript('PerfBondProjectPeriodIdValueChange',{0})", chkPerfBondProjectPeriod.XDataBind);
         hidPerfBondProjectPeriodId.HiddenExpress = string.Format("javascript('PerfBondProjectPeriodIdValueChange',{0})", chkPerfBondProjectPeriod.XDataBind);
-
-        //hidPerfBondWarrantyId.Express = string.Format("javascript('PerfBondWarrantyIdValueChange',{0})", chkPerfBondWarranty.XDataBind);
         hidPerfBondWarrantyId.HiddenExpress = string.Format("javascript('PerfBondWarrantyIdValueChange',{0})", chkPerfBondWarranty.XDataBind);
-
-        //rblIsHasOwnerPaymentItem.Express = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);
         rblIsHasOwnerPaymentItem.HiddenExpress = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);
         rblIsAgreeLiquidatedDamages.HiddenExpress = string.Format("javascript('IsAgreeLiquidatedDamagesValueChange',{0})", rblIsAgreeLiquidatedDamages.XDataBind);
         rblIsSetLimitofOurTotalLiability1B.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1BValueChange',{0})", rblIsSetLimitofOurTotalLiability1B.XDataBind);
@@ -301,7 +200,6 @@
         rblOurWorkContentId.XDataBind = rblOurWorkContentId.GetBPMBindingString(masterTable);//我方工作內容
         hidOurWorkContent.XDataBind = hidOurWorkContent.GetBPMBindingString(masterTable);
         txtOurWorkContent_OtherDesc.XDataBind = txtOurWorkContent_OtherDesc.GetBPMBindingString(masterTable);
-
         dtpStartDate1C.XDataBind = dtpStartDate1C.GetBPMBindingString(masterTable);//期間
         dtpEndDate1C.XDataBind = dtpEndDate1C.GetBPMBindingString(masterTable);//期間
         txtPaymentTerms1C.XDataBind = txtPaymentTerms1C.GetBPMBindingString(masterTable);//付款條件
@@ -311,7 +209,6 @@
 
         hidOurWorkContent.Express = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
         hidOurWorkContent.HiddenExpress = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
-        //hidIsSetLimitofOurTotalLiability1C.Express = string.Format("javascript('IsSetLimitofOurTotalLiability1CValueChange',{0})", rblIsSetLimitofOurTotalLiability1C.XDataBind);
         rblIsSetLimitofOurTotalLiability1C.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1CValueChange',{0})", rblIsSetLimitofOurTotalLiability1C.XDataBind);
 
 
@@ -323,28 +220,21 @@
         chkSpotDistributionAuthAreaId.XDataBind = chkSpotDistributionAuthAreaId.GetBPMBindingString(masterTable);//授權區域
         hidSpotDistributionAuthArea.XDataBind = hidSpotDistributionAuthArea.GetBPMBindingString(masterTable);
         txtSpotDistributionAuthArea_OtherDesc.XDataBind = txtSpotDistributionAuthArea_OtherDesc.GetBPMBindingString(masterTable);
-
-        rblIsSpotDistributionExclusive.XDataBind = rblIsSpotDistributionExclusive.GetBPMBindingString(masterTable);//現品經銷獨家(Y/N)
-                                                                                                                   //hidIsSpotDistributionExclusive.XDataBind = hidIsSpotDistributionExclusive.GetBPMBindingString(masterTable);
+        rblIsSpotDistributionExclusive.XDataBind = rblIsSpotDistributionExclusive.GetBPMBindingString(masterTable);//現品經銷獨家(Y/N)                                                                                                                   //hidIsSpotDistributionExclusive.XDataBind = hidIsSpotDistributionExclusive.GetBPMBindingString(masterTable);
         rblSpotDistributionExclusiveItemId.XDataBind = rblSpotDistributionExclusiveItemId.GetBPMBindingString(masterTable);//獨家項目代碼
         hidSpotDistributionExclusiveItem.XDataBind = hidSpotDistributionExclusiveItem.GetBPMBindingString(masterTable);//獨家項目名稱
         rblIsSpotDistributionOperateCompetProd.XDataBind = rblIsSpotDistributionOperateCompetProd.GetBPMBindingString(masterTable);
-        //hidIsSpotDistributionOperateCompetProd.XDataBind = hidIsSpotDistributionOperateCompetProd.GetBPMBindingString(masterTable);
         txtSpotDistributionOperateCompetProdDesc.XDataBind = txtSpotDistributionOperateCompetProdDesc.GetBPMBindingString(masterTable);
-
         chkCommAgencyAuthorizedAreaId.XDataBind = chkCommAgencyAuthorizedAreaId.GetBPMBindingString(masterTable);//傭金代理 授權區域代碼
         hidCommAgencyAuthorizedArea.XDataBind = hidCommAgencyAuthorizedArea.GetBPMBindingString(masterTable);//授權區域名稱
         txtCommAgencyAuthorizedArea_OtherDesc.XDataBind = txtCommAgencyAuthorizedArea_OtherDesc.GetBPMBindingString(masterTable);
         rblIsCommAgencyExclusive.XDataBind = rblIsCommAgencyExclusive.GetBPMBindingString(masterTable);//佣金代理獨家(Y/N)
         rblCommAgencyExclusiveItemId.XDataBind = rblCommAgencyExclusiveItemId.GetBPMBindingString(masterTable);//佣金代理，獨家項目代碼
         hidCommAgencyExclusiveItem.XDataBind = hidCommAgencyExclusiveItem.GetBPMBindingString(masterTable);
-
         rblIsCommAgencyOperateCompetitiveProd.XDataBind = rblIsCommAgencyOperateCompetitiveProd.GetBPMBindingString(masterTable);//我方可否經營競爭性商品
         txtCommAgencyOperateCompetitiveProdDesc.XDataBind = txtCommAgencyOperateCompetitiveProdDesc.GetBPMBindingString(masterTable);
-
         hidCommAgencyTaxComm.XDataBind = hidCommAgencyTaxComm.GetBPMBindingString(masterTable);//「未稅」佣金=客戶
         rblCommAgencyTaxCommId.XDataBind = rblCommAgencyTaxCommId.GetBPMBindingString(masterTable);
-        //txtCommAgencyTaxOrderAmount.XDataBind = txtCommAgencyTaxOrderAmount.GetBPMBindingString(masterTable);
         txtCommAgencyTaxOrderAmount.XDataBind = txtCommAgencyTaxOrderAmount.GetBPMBindingString(masterTable);//含稅
         txtCommAgencyExtaxOrderAmount.XDataBind = txtCommAgencyExtaxOrderAmount.GetBPMBindingString(masterTable);//未稅
 
@@ -367,55 +257,37 @@
         txtOtherSideResponsibilitiesDeliveryMonth.XDataBind = txtOtherSideResponsibilitiesDeliveryMonth.GetBPMBindingString(masterTable);//交貨___月內製造產品
         txtOtherSideResponsibilitiesAfterAcceptMonth.XDataBind = txtOtherSideResponsibilitiesAfterAcceptMonth.GetBPMBindingString(masterTable);//驗收後___個月
         txtOtherSideResponsibilities_OtherDesc.XDataBind = txtOtherSideResponsibilities_OtherDesc.GetBPMBindingString(masterTable);
-
         rblIsSetLiquidatedDamages.XDataBind = rblIsSetLiquidatedDamages.GetBPMBindingString(masterTable);//是否需設定逾期違約金
         txtLiquidatedDamagesDailyPercent.XDataBind = txtLiquidatedDamagesDailyPercent.GetBPMBindingString(masterTable);
         txtOtherDesc2A.XDataBind = txtOtherDesc2A.GetBPMBindingString(masterTable);
 
-        //hidTransPattern2A.Express = string.Format("javascript('TransPatternId2AValueChange',{0})", rblTransPatternId2A.XDataBind);//交易態樣
         hidTransPattern2A.HiddenExpress = string.Format("javascript('TransPatternId2AValueChange',{0})", rblTransPatternId2A.XDataBind);
-
-
         hidQualityBasis2A.Express = string.Format("javascript('QualityBasis2AIdValueChange',{0})", chkQualityBasis2AId.XDataBind);//品質依據
         hidQualityBasis2A.HiddenExpress = string.Format("javascript('QualityBasis2AIdValueChange',{0})", chkQualityBasis2AId.XDataBind);
-
         hidSpotDistributionAuthArea.Express = string.Format("javascript('SpotDistributionAuthAreaIdValueChange',{0})", chkSpotDistributionAuthAreaId.XDataBind);//授權區域
         hidSpotDistributionAuthArea.HiddenExpress = string.Format("javascript('SpotDistributionAuthAreaIdValueChange',{0})", chkSpotDistributionAuthAreaId.XDataBind);
-
         hidCommAgencyAuthorizedArea.Express = string.Format("javascript('CommAgencyAuthorizedAreaIdValueChange',{0})", chkCommAgencyAuthorizedAreaId.XDataBind);//傭金代理 授權區域代碼
         hidCommAgencyAuthorizedArea.HiddenExpress = string.Format("javascript('CommAgencyAuthorizedAreaIdValueChange',{0})", chkCommAgencyAuthorizedAreaId.XDataBind);
         rblIsCommAgencyExclusive.Express = string.Format("javascript('IsCommAgencyExclusiveValueChange',{0})", rblIsCommAgencyExclusive.XDataBind);
         rblIsCommAgencyExclusive.HiddenExpress = string.Format("javascript('IsCommAgencyExclusiveValueChange',{0})", rblIsCommAgencyExclusive.XDataBind);
         hidIsCommAgencyOperateCompetitiveProd.Express = string.Format("javascript('IsCommAgencyOperateCompetitiveProd',{0})", rblIsCommAgencyOperateCompetitiveProd.XDataBind);
         hidIsCommAgencyOperateCompetitiveProd.HiddenExpress = string.Format("javascript('IsCommAgencyOperateCompetitiveProd',{0})", rblIsCommAgencyOperateCompetitiveProd.XDataBind);
-
         hidCommAgencyExclusiveItem.Express = string.Format("javascript('CommAgencyExclusiveItemIdValueChange',{0})", rblCommAgencyExclusiveItemId.XDataBind);//佣金代理 獨家
         hidCommAgencyExclusiveItem.HiddenExpress = string.Format("javascript('CommAgencyExclusiveItemIdValueChange',{0})", rblCommAgencyExclusiveItemId.XDataBind);
-
         rblIsSpotDistributionExclusive.Express = string.Format("javascript('IsSpotDistributionExclusiveValueChange',{0})", rblIsSpotDistributionExclusive.XDataBind);//現品經銷 獨家
         rblIsSpotDistributionExclusive.HiddenExpress = string.Format("javascript('IsSpotDistributionExclusiveValueChange',{0})", rblIsSpotDistributionExclusive.XDataBind);
         hidSpotDistributionExclusiveItem.Express = string.Format("javascript('SpotDistributionExclusiveItemIdValueChange',{0})", rblSpotDistributionExclusiveItemId.XDataBind);
         hidSpotDistributionExclusiveItem.HiddenExpress = string.Format("javascript('SpotDistributionExclusiveItemIdValueChange',{0})", rblSpotDistributionExclusiveItemId.XDataBind);
-
-        //hidIsSpotDistributionOperateCompetProd.Express = string.Format("javascript('IsSpotDistributionOperateCompetProdValueChange',{0})", rblIsSpotDistributionOperateCompetProd.XDataBind);
         rblIsSpotDistributionOperateCompetProd.HiddenExpress = string.Format("javascript('IsSpotDistributionOperateCompetProdValueChange',{0})", rblIsSpotDistributionOperateCompetProd.XDataBind);
-
         hidCommAgencyTaxComm.Express = string.Format("javascript('CommAgencyTaxCommIdValueChange',{0})", rblCommAgencyTaxCommId.XDataBind);//「未稅」佣金=客戶
         hidCommAgencyTaxComm.HiddenExpress = string.Format("javascript('CommAgencyTaxCommIdValueChange',{0})", rblCommAgencyTaxCommId.XDataBind);
-
         hidCommAgencyPaymentTerm2A.Express = string.Format("javascript('CommAgencyPaymentTermId2AValueChange',{0})", rblCommAgencyPaymentTermId2A.XDataBind);//付款條件
         hidCommAgencyPaymentTerm2A.HiddenExpress = string.Format("javascript('CommAgencyPaymentTermId2AValueChange',{0})", rblCommAgencyPaymentTermId2A.XDataBind);
-
         hidProcurementOrOEMDelivery.Express = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);//佣金代理，交期
         hidProcurementOrOEMDelivery.HiddenExpress = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);
-
-        //hidProcurementOrOEMPriceItem.Express = string.Format("javascript('ProcurementOrOEMPriceItemIdValueChange',{0})", rblProcurementOrOEMPriceItemId.XDataBind);//價格
         hidProcurementOrOEMPriceItem.HiddenExpress = string.Format("javascript('ProcurementOrOEMPriceItemIdValueChange',{0})", rblProcurementOrOEMPriceItemId.XDataBind);
-
-
         hidOtherSideResponsibilities.Express = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);//佣金代理，交期
         hidOtherSideResponsibilities.HiddenExpress = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);
-        //hidIsSetLiquidatedDamages.Express = string.Format("javascript('IsSetLiquidatedDamagesValueChange',{0})", rblIsSetLiquidatedDamages.XDataBind);
         rblIsSetLiquidatedDamages.HiddenExpress = string.Format("javascript('IsSetLiquidatedDamagesValueChange',{0})", rblIsSetLiquidatedDamages.XDataBind);
 
         txtTransPattern2A_OtherDesc.XDataBind = txtTransPattern2A_OtherDesc.GetBPMBindingString(masterTable);
@@ -453,19 +325,14 @@
         txtOtherContent.XDataBind = txtOtherContent.GetBPMBindingString(masterTable);
         txtOtherDesc2C.XDataBind = txtOtherDesc2C.GetBPMBindingString(masterTable);
 
-
-        //hidType2C.Express = string.Format("javascript('TypeId2CValueChange',{0})", rblTypeId2C.XDataBind);
         hidType2C.HiddenExpress = string.Format("javascript('TypeId2CValueChange',{0})", rblTypeId2C.XDataBind);
-        //hidNonOrderType.Express = string.Format("javascript('NonOrderTypeIdValueChange',{0})", rblNonOrderTypeId.XDataBind);
         hidNonOrderType.HiddenExpress = string.Format("javascript('NonOrderTypeIdValueChange',{0})", rblNonOrderTypeId.XDataBind);
-        //hidIndustryUnivCoopIPRType.Express = string.Format("javascript('IndustryUnivCoopIPRIdValueChange',{0})", rblIndustryUnivCoopIPRId.XDataBind);
         hidIndustryUnivCoopIPRType.HiddenExpress = string.Format("javascript('IndustryUnivCoopIPRIdValueChange',{0})", rblIndustryUnivCoopIPRId.XDataBind);
 
         //（3 + D）區塊
         rblLeaseSubjectMatterId.XDataBind = rblLeaseSubjectMatterId.GetBPMBindingString(masterTable);
         hidLeaseSubjectMatter.XDataBind = hidLeaseSubjectMatter.GetBPMBindingString(masterTable);
         txtLeaseSubjectMatterAddress.XDataBind = txtLeaseSubjectMatterAddress.GetBPMBindingString(masterTable);
-        //txtLeaseSubjectMatter_OtherDesc.XDataBind = txtLeaseSubjectMatter_OtherDesc.GetBPMBindingString(masterTable);
         rblLeasePurposeId.XDataBind = rblLeasePurposeId.GetBPMBindingString(masterTable);
         hidLeasePurpose.XDataBind = hidLeasePurpose.GetBPMBindingString(masterTable);
         txtLeasePurpose_OtherDesc.XDataBind = txtLeasePurpose_OtherDesc.GetBPMBindingString(masterTable);
@@ -476,10 +343,7 @@
         dtpLeaseStartDate.XDataBind = dtpLeaseStartDate.GetBPMBindingString(masterTable);
         dtpLeaseEndDate.XDataBind = dtpLeaseEndDate.GetBPMBindingString(masterTable);
         txtOtherDesc3D.XDataBind = txtOtherDesc3D.GetBPMBindingString(masterTable);
-
-        //hidLeaseSubjectMatter.Express = string.Format("javascript('LeaseSubjectMatterIdValueChange',{0})", rblLeaseSubjectMatterId.XDataBind);
         hidLeaseSubjectMatter.HiddenExpress = string.Format("javascript('LeaseSubjectMatterIdValueChange',{0})", rblLeaseSubjectMatterId.XDataBind);
-        //hidLeasePurpose.Express = string.Format("javascript('LeasePurposeIdValueChange',{0})", rblLeasePurposeId.XDataBind);
         hidLeasePurpose.HiddenExpress = string.Format("javascript('LeasePurposeIdValueChange',{0})", rblLeasePurposeId.XDataBind);
 
 
@@ -494,11 +358,7 @@
         txtNonAccreditedBankDesc.XDataBind = txtNonAccreditedBankDesc.GetBPMBindingString(masterTable);
         txtInvestmentRelatedDesc.XDataBind = txtInvestmentRelatedDesc.GetBPMBindingString(masterTable);
         txtOtherDesc4E.XDataBind = txtOtherDesc4E.GetBPMBindingString(masterTable);
-
-        //hidType4E.Express = string.Format("javascript('TypeId4EValueChange',{0})", rblTypeId4E.XDataBind);
         hidType4E.HiddenExpress = string.Format("javascript('TypeId4EValueChange',{0})", rblTypeId4E.XDataBind);
-
-        //hidCreditBankGuar.Express = string.Format("javascript('CreditBankGuarIdValueChange',{0})", chkCreditBankGuarId.XDataBind);//銀行-授信銀行：擔保名稱
         hidCreditBankGuar.HiddenExpress = string.Format("javascript('CreditBankGuarIdValueChange',{0})", chkCreditBankGuarId.XDataBind);
 
         //（5 + A）區塊
@@ -514,16 +374,9 @@
         rblIsSetLimitofOurTotalLiability5A.XDataBind = rblIsSetLimitofOurTotalLiability5A.GetBPMBindingString(masterTable);//是否設定我方總賠償責任上限
         txtLimitofOurTotalLiabilityDesc5A.XDataBind = txtLimitofOurTotalLiabilityDesc5A.GetBPMBindingString(masterTable);
         txtOtherDesc5A.XDataBind = txtOtherDesc5A.GetBPMBindingString(masterTable);
-
-        //hidTransPattern5A.Express = string.Format("javascript('TransPatternId5AValueChange',{0})", rblTransPatternId5A.XDataBind);//交易態樣
         hidTransPattern5A.HiddenExpress = string.Format("javascript('TransPatternId5AValueChange',{0})", rblTransPatternId5A.XDataBind);
-
-        //hidAccessType.Express = string.Format("javascript('AccessTypeIdValueChange',{0})", chkAccessTypeId.XDataBind);//通路類型
         hidAccessType.HiddenExpress = string.Format("javascript('AccessTypeIdValueChange',{0})", chkAccessTypeId.XDataBind);
-
-        //hidOurInvoiceObject.Express = string.Format("javascript('OurInvoiceObjectIdValueChange',{0})", rblOurInvoiceObjectId.XDataBind);//我方發票開立對象
         hidOurInvoiceObject.HiddenExpress = string.Format("javascript('OurInvoiceObjectIdValueChange',{0})", rblOurInvoiceObjectId.XDataBind);
-        //rblIsSetLimitofOurTotalLiability5A.Express = string.Format("javascript('IsSetLimitofOurTotalLiability5AValueChange',{0})", rblIsSetLimitofOurTotalLiability5A.XDataBind);
         rblIsSetLimitofOurTotalLiability5A.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability5AValueChange',{0})", rblIsSetLimitofOurTotalLiability5A.XDataBind);
         //（1~6 + k）區塊
         txtExpectedCooperationContent.XDataBind = txtExpectedCooperationContent.GetBPMBindingString(masterTable);
@@ -604,29 +457,12 @@
     /// </summary>
     private void Bind(FRM106Service srv)
     {
-        //LoginUser.CoCode = "";
-        //法務承辦
         atcLegalEmpNo.DataSource = srv.GetLegal();
         atcLegalEmpNo.DataBind();//沒有sql，邏輯法務承辦人員的資料來源：崇越(A)法務室(部門代號00192)的所有在職同仁
-
-        //負責業務
         atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID);
         atcSalesmanEmpNo.DataBind();
-
-
-        //立案人
         atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
         atcFilerNo.DataBind();
-        //ddlFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
-        //ddlFilerNo.DataBind();
-
-        //合約案號
-
-        //atcContractCode.DataSource = srv.GetFrom(LoginUser.UserID);
-        //atcContractCode.DataBind();
-
-        //ddlContractCode.DataSource = srv.GetFrom(LoginUser.UserID);
-        //ddlContractCode.DataBind();
     }
 </script>
 <!DOCTYPE html>
@@ -812,7 +648,7 @@
             </HEADER>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR1" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
 
                     <!--法務主管顯示-->
@@ -954,11 +790,6 @@
                                                             <td class="tg-0pky table-light" style="background-color: white">
                                                                 <aspxform:XTextBox ID="txtOtherSideFullName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Enabled="false"></aspxform:XTextBox>
                                                             </td>
-
-
-                                                            <%--<td class="text-start" style="background-color: white">
-                                                                <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("Delete", "刪除") %></button>
-                                                            </td>--%>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -983,14 +814,6 @@
                                         </div>
 
                                     </div>
-
-                                    <%--<div class="col-12 ContentB BrText">
-                                        <%=PageLangs.Get("EForm106_caption", "（對方多人時，自增欄位）")%>
-                                        <button class="btn btn-secondary text-start" runat="server" id="btnAdd" type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增") %></button>
-                                    </div>--%>
-
-
-
                                 </div>
 
 
@@ -1023,7 +846,6 @@
                             <%=PageLangs.Get("EForm054_CarClass", "標的")%>
                         </div>
                         <div class="col-10 ContenB">
-
                             <aspxform:XRadioButtonList ID="rblContractTargetId" runat="server" Enabled="false" RepeatDirection="Vertical">
                                 <asp:ListItem Value="A" id="rblContractTargetId_1" type="radio" name="ContractTargetOptions" Text="產品、材料、設備"></asp:ListItem>
                                 <asp:ListItem Value="B" id="rblContractTargetId_2" type="radio" name="ContractTargetOptions" Text="工程（包括拆分的材料包）"></asp:ListItem>
@@ -1045,7 +867,6 @@
 
                     <h2></h2>
 
-                    <h2 class="SubTitle">名細區塊（1 + A）區塊 </h2>
                     <div class="table-responsive" id="div_1A" style="display: none;">
                         <!--名細區塊（1 + A）區塊-->
                         <div class="row TBborder">
@@ -1187,11 +1008,7 @@
 
                             </div>
                         </div>
-
-
                     </div>
-
-                    <h2 class="SubTitle">名細區塊（1 + B）區塊 </h2>
                     <div class="table-responsive" id="div_1B" style="display: block;">
                         <!--名細區塊（1 + B）區塊-->
                         <div class="row TBborder">
@@ -1424,7 +1241,6 @@
 
                     </div>
 
-                    <h2 class="SubTitle">名細區塊（1 + C）區塊 </h2>
                     <div class="table-responsive" id="div_1C" style="display: block;">
                         <!--名細區塊（1 + C）區塊-->
                         <div class="row TBborder">
@@ -1518,7 +1334,6 @@
                         </div>
                     </div>
 
-                    <h2 class="SubTitle">名細區塊（2 + A）區塊  </h2>
                     <div class="table-responsive" id="div_2A" style="display: block;">
                         <!--名細區塊（2 + A）區塊-->
                         <div class="row TBborder">
@@ -1871,8 +1686,6 @@
                         </div>
                     </div>
 
-                    <h2 class="SubTitle">名細區塊（2 + B）區塊 
-                    </h2>
                     <div class="table-responsive" id="div_2B" style="display: block;">
                         <!--名細區塊（2 + B）區塊-->
                         <div class="row TBborder">
@@ -1912,7 +1725,6 @@
                         </div>
                     </div>
 
-                    <h2 class="SubTitle">名細區塊（2 + C）區塊 </h2>
                     <div class="table-responsive" id="div_2C" style="display: none;">
                         <!--名細區塊（2 + C）區塊-->
                         <div class="row TBborder">
@@ -2120,7 +1932,6 @@
 
                     </div>
 
-                    <h2 class="SubTitle">名細區塊（3 + D）區塊 </h2>
                     <div class="table-responsive" id="div_3D" style="display: none;">
                         <!--名細區塊（3 + d）區塊-->
                         <div class="row TBborder">
@@ -2235,7 +2046,6 @@
 
                     </div>
 
-                    <h2 class="SubTitle">名細區塊（4 + E）區塊 </h2>
                     <div class="table-responsive" id="div_4E" style="display: none;">
                         <!--名細區塊（4 + E）區塊-->
                         <div class="row TBborder">
@@ -2342,7 +2152,6 @@
                         </div>
                     </div>
 
-                    <h2 class="SubTitle">名細區塊（5 + A）區塊 </h2>
                     <div class="table-responsive" id="div_5A" style="display: none;">
                         <!--名細區塊（5 + A）區塊-->
                         <div class="row TBborder">
@@ -2443,8 +2252,6 @@
                         </div>
                     </div>
 
-
-                    <h2 class="SubTitle">名細區塊（16 + K）區塊 </h2>
                     <div class="table-responsive" id="div_16k" style="display: none;">
                         <!--名細區塊（1~6 + k）區塊-->
                         <div class="row TBborder">
@@ -2510,7 +2317,6 @@
 
                     </div>
 
-                    <h2 class="SubTitle">名細區塊（ALL）區塊 </h2>
                     <div class="table-responsive" id="div_all" style="display: none;">
                         <!--名細區塊（任何不在上開組合的情況）區塊-->
                         <div class="row TBborder">
@@ -2750,6 +2556,6 @@
             });
     </script>
 
-    <script src="../../scripts/eForm/eform106.js?202306260004"></script>
+    <script src="../../scripts/eForm/eform106.js?202306260005"></script>
 </body>
 </html>
