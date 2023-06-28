@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Web;
+using System.Web.UI.Design.WebControls;
 using System.Windows.Forms;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
@@ -30,6 +31,15 @@ public class FRM055Service
         _commonSrv = new CommonService();
         _bpmClientSrv = new BPMClientService();
     }
+    public IExecutionEngine GetExecutionEngineByCococde(string cocode)
+    {
+        //因T跟Z以外的考核資料都放在A公司TPDB
+        if (cocode != "T" && cocode != "Z" )
+        {
+            cocode = "A";
+        }
+        return _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode);
+    }
     public DataTable GetGroupUnderSupervisor(string cocode, string year, string helf, string supervisor)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -48,7 +58,7 @@ public class FRM055Service
     }
     public DataTable GetDeptUnderSupervisoByGroup(string cocode, string year, string helf, string supervisor, string group)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = GetExecutionEngineByCococde(cocode))
         {
             var sql = "select cocode, deptno, deptabbv, count(empno) as deptcount from frm055_employees where suvisor = :suvisor and year = :year and helf = :helf ";
             if (group != null && group.Length > 0)
@@ -69,7 +79,7 @@ public class FRM055Service
     }
     public DataTable GetEmployeesUnderSupervisorByDeptno(string year, string helf, string cocode, string deptno, string supervisor)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = GetExecutionEngineByCococde(cocode))
         {
             var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo2 as v_memo, a. suvisor, c.surank from frm055_employees a 
 inner join dmb005 b on a.cocode = b.cocode and a.empno = b.empno and a.year = b.year and a.helf = b.helf 
@@ -89,7 +99,7 @@ where a.year = :year and a.helf = :helf and a.cocode = :cocode and a.deptno = :d
     }
     public DataTable GetLeaderScoreByEmpno(string cocode, string year, string helf, string empno)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = GetExecutionEngineByCococde(cocode))
         {
             var sql = @"select a.cocode, a.deptno, a.deptabbv, a.empno, a.empnamec, '' as score, '' as remark, b.cocode, b.deptno, b.deptabbv, b.supervisor, b.suname 
 from frm055_employees a inner join frm055_supervisors b on a.suvisor = b.supervisor and a.year = b.year and a.helf = b.helf 
@@ -106,7 +116,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
     }
     public string GetEmployeesCountUnderSupervisor(string cocode, string year, string helf, string supervisor, List<string> groups)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = GetExecutionEngineByCococde(cocode))
         {
             var sql = @"select count(*) from frm055_employees where suvisor = :suvisor and year = :year and helf = :helf ";
             if (groups.Count > 0)
@@ -125,7 +135,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
     }
     public DataTable GetApproveSettingByEmpNo(string cocode, string year, string helf, string supervisor, string group)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = GetExecutionEngineByCococde(cocode))
         {
             var sql = @"select * from frm055_title_setting where year = :year and helf = :helf and empno = :empno and groupid = :groupid order by rank ";
             var sqlParas = new
@@ -141,7 +151,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
     }
     public string GetApproveCountByGroupId(string cocode, string year, string helf, string supervisor, string group)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = GetExecutionEngineByCococde(cocode))
         {
             var sql = @"select count(*) as approveCount from frm055_title_setting where year = :year and helf = :helf and empno = :empno and groupid = :groupid";
             var sqlParas = new
@@ -159,7 +169,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
     }
     public DataTable GetScoreByEmpNo(string cocode, string year, string helf, string empno, string target, string surank)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = GetExecutionEngineByCococde(cocode))
         {
             var sqls = new List<string>();
             var target_value = Convert.ToInt16(target);
@@ -182,7 +192,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
     }
     public DataTable GetRemarkByEmpNo(string cocode, string year, string helf, string empno, string target, string groupid, string surank, string suvisor)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = GetExecutionEngineByCococde(cocode))
         {
             var sqls = new List<string>();
             var target_value = Convert.ToInt16(target);
@@ -208,7 +218,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
     }
     public DataTable GetSupervisorInfo(string cocode, string year, string helf, string supervisor)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = GetExecutionEngineByCococde(cocode))
         {
             var sql = @"select * from frm055_supervisors where year = :year and helf = :helf and supervisor = :supervisor";
             var sqlParas = new
