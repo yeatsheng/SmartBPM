@@ -432,34 +432,52 @@
 
         #endregion
 
-
-        // 多國語處理
-        //InitializeLang();
+        #region 多國語處理
+        InitializeLang();
         lblFilerNo.Text= PageLangs.Get("EForm106_lblFilerNo", "立案人:");
+        lblTitl1_1B.Text= PageLangs.Get("EForm106_lblTitl1_1B", "每");
+        lblTitl2_1B.Text= PageLangs.Get("EForm106_lblTitl2_1B", "日");
+        lblTitl3_1B.Text= PageLangs.Get("EForm106_lblTitl3_1B", "累計上限");
+        lblTitl4_1B.Text= PageLangs.Get("EForm106_lblTitl4_1B", "以");
+        lblTitl5_1B.Text= PageLangs.Get("EForm106_lblTitl5_1B", "為上限");
+        lblTitl6_1A.Text= PageLangs.Get("EForm106_lblTitl6_1A", "以");
+        lblTitl7_1A.Text= PageLangs.Get("EForm106_lblTitl7_1A", "為上限");
+        lblUploadQuotation_1A.Text= PageLangs.Get("EForm106_UploadQuotation", "（上傳報價單和訂單）");
+        lblTitl8_1C.Text= PageLangs.Get("EForm106_lblTitl8_1C", "以");
+        lblTitl9_1C.Text= PageLangs.Get("EForm106_lblTitl9_1C", "為上限");
+        lblTitl10_2A.Text= PageLangs.Get("EForm106_lblTitl10_2A", "每日");
+        XLabel16.Text= PageLangs.Get("EForm106_Exclusive", "獨家");
+        XLabel17.Text= PageLangs.Get("EForm106_IsCommAgencyOperateCompetitiveProd", "我方可否經營競爭性商品");
+        XLabel19.Text= PageLangs.Get("EForm106_CommAgencyTaxComm", "「未稅」佣金=客戶");
+        XLabel19.Text= PageLangs.Get("EForm106_CommAgencyTaxOrderAmount", "訂單金額");
+        XLabel22.Text= PageLangs.Get("EForm106_PaymentTerms", "訂單金額");
+        XLabel21.Text= PageLangs.Get("EForm106_CommAgencyEffect", "如對方隱匿客戶訂單，效果");
+        XLabel11.Text= PageLangs.Get("EForm106_AuthorizedArea", "授權區域");
+        XLabel15.Text= PageLangs.Get("EForm106_AuthorizedArea", "授權區域");
 
-        lblTitl1_1B.Text= PageLangs.Get("EForm006_DescContent", "每");
-        lblTitl2_1B.Text= PageLangs.Get("EForm006_DescContent", "日");
-        lblTitl3_1B.Text= PageLangs.Get("EForm006_DescContent", "累計上限");
-        lblTitl4_1B.Text= PageLangs.Get("EForm006_DescContent", "以");
-        lblTitl5_1B.Text= PageLangs.Get("EForm006_DescContent", "為上限");
-        lblTitl6_1A.Text= PageLangs.Get("EForm006_DescContent", "以");
-        lblTitl7_1A.Text= PageLangs.Get("EForm006_DescContent", "為上限");
-        lblUploadQuotation_1A.Text= PageLangs.Get("EForm006_DescContent", "（上傳報價單和訂單）");
-        lblTitl8_1C.Text= PageLangs.Get("EForm006_DescContent", "以");
-        lblTitl9_1C.Text= PageLangs.Get("EForm006_DescContent", "為上限");
-        lblTitl10_2A.Text= PageLangs.Get("EForm006_DescContent", "每日");
-        lblTitl11_5A.Text= PageLangs.Get("EForm006_DescContent", "以");
-        lblTitl12_5A.Text= PageLangs.Get("EForm006_DescContent", "為上限");
-
-        lblUpload1_2A.Text= PageLangs.Get("EForm106_DescContent", "(上傳客戶名單)");
-        lblUpload2_2A.Text= PageLangs.Get("EForm106_DescContent", "(上傳客戶名單)");
-
-        foreach (ListItem listItem in chkQualityBasis2AId.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("EForm106_Require_{0}", listItem.Value), listItem.Text);
-        }
-
-        chkQualityBasis2AId.Text = PageLangs.Get("EForm106_Require", "品質依據");
+        XLabel26.Text= PageLangs.Get("Form106_DeliveryDate", "交期");
+        XLabel27.Text= PageLangs.Get("Form106_ProcurementOrOEMPrice", "價格");
+        XLabel28.Text= PageLangs.Get("Form106_InternalConsMatters", "顧問事項");
+        XLabel29.Text= PageLangs.Get("Form106_InternalConsFee", "顧問費");
+        XLabel31.Text= PageLangs.Get("EForm106_PaymentTerms", "付款條件");
+        XLabel32.Text= PageLangs.Get("EForm106_InternalConsStartDate", "期間，起");
+        XLabel33.Text= PageLangs.Get("EForm106_ENDDate", "，迄");
+        XLabel10.Text= PageLangs.Get("EForm106_ProjectName", "計畫名稱");
+        XLabel37.Text= PageLangs.Get("EForm106_IndustryUnivCoopTotalCost", "「含稅」總費用");
+        XLabel39.Text= PageLangs.Get("EForm106_PaymentTerms", "付款條件");
+        XLabel40.Text= PageLangs.Get("EForm106_InternalConsStartDate", "期間，起");
+        XLabel41.Text= PageLangs.Get("EForm106_ENDDate", "，迄");
+        XLabel42.Text= PageLangs.Get("EForm106_IndustryUnivCoopIPRType", "成果的智財權");
+        XLabel45.Text= PageLangs.Get("EForm106_ICreditBankLineofCredit", "授信額度");
+        XLabel34.Text= PageLangs.Get("EForm106_CreditBankStartDate", "授信期間，起");
+        XLabel36.Text= PageLangs.Get("EForm106_CreditBankEndDate", "，迄");
+        XLabel43.Text= PageLangs.Get("EForm106_Guar", "擔保");
+        XLabel46.Text= PageLangs.Get("EForm106_Upload5a", "[上傳報價單/商品提報單]");
+        lblTitl11_5A.Text= PageLangs.Get("EForm106_lblTitl11_5A", "以");
+        lblTitl12_5A.Text= PageLangs.Get("EForm106_lblTitl12_5A", "為上限");
+        lblUpload1_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
+        #endregion
+        
 
         Bind(srv);
     }
@@ -500,6 +518,73 @@
         atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
         atcFilerNo.DataBind();
 
+    }
+
+
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    { 
+        //2a
+        foreach (ListItem listItem in rblProcurementOrOEMDeliveryDateId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_ProcurementOrOEMDeliveryDateId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblProcurementOrOEMPriceItemId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_ProcurementOrOEMPriceItemId_{0}", listItem.Value), listItem.Text);
+        }
+        //2C
+        foreach (ListItem listItem in rblTypeId2C.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_TypeId2C_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblNonOrderTypeId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_NonOrderTypeId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIndustryUnivCoopIPRId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IndustryUnivCoopIPRId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblLeaseSubjectMatterId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_LeaseSubjectMatterId_{0}", listItem.Value), listItem.Text);
+        }
+        //4e
+        foreach (ListItem listItem in rblTypeId4E.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_TypeId4E_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkCreditBankGuarId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_CreditBankGuarId_{0}", listItem.Value), listItem.Text);
+        }
+        //5A
+        foreach (ListItem listItem in rblTransPatternId5A.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_TransPatternId5A_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkAccessTypeId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_AccessTypeId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblOurInvoiceObjectId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_OurInvoiceObjectId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsSetLimitofOurTotalLiability5A.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsSetLimitofOurTotalLiability5A_{0}", listItem.Value), listItem.Text);
+        }
+        //EX
+        foreach (ListItem listItem in chkQualityBasis2AId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_Require_{0}", listItem.Value), listItem.Text);
+        }
+        chkQualityBasis2AId.Text = PageLangs.Get("EForm106_Require", "品質依據");
+    
     }
 
 </script>
@@ -699,7 +784,7 @@
                     <!--法務主管顯示-->
                     <div class="row TBborder" id="div_Legal" runat="server">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_DutyDate", "法務承辦")%>
+                            <%=PageLangs.Get("EForm106_LegalEmpNo", "法務承辦")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcLegalEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
@@ -716,7 +801,7 @@
                     <!--主要欄位-->
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_DutyDate", "負責業務")%>
+                            <%=PageLangs.Get("EForm106_SalesmanEmpNo", "負責業務")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcSalesmanEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcSalesmanEmpNoOnChange">
@@ -725,7 +810,7 @@
 
 
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_DutyArea", "系統自動帶出分機")%>
+                            <%=PageLangs.Get("EForm106_SalesmanExtNo", "系統自動帶出分機")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtSalesmanExtNo" runat="server" Style="width: 90px" ReadOnly="true"></aspxform:XTextBox>
@@ -735,7 +820,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm054_CarClass", "需求")%>
+                            <%=PageLangs.Get("EForm106_ContractRequirement", "需求")%>
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-5">
@@ -783,15 +868,15 @@
 
                     <div class="row TBborder" rowspan="3">
                         <div class="col-2 Title bg-gray" colspan="3">
-                            <%=PageLangs.Get("EForm012_DutyArea", "簽約人")%>
+                            <%=PageLangs.Get("EForm106_Signatory", "簽約人")%>
                         </div>
                         <div class="col-10 ContentB BrText">
                             <div class="col-12 tr-box">
                                 <div class="col-1 Title bg-gray">
-                                    <%=PageLangs.Get("EForm012_DutyArea", "我方")%>
+                                    <%=PageLangs.Get("EForm106_OUR", "我方")%>
                                 </div>
                                 <div class="col-3 ContentB BrText">
-                                    <%=PageLangs.Get("EForm012_DutyArea", "(系統依表單別自動帶入)")%>
+                                    <%=PageLangs.Get("EForm106_automatic", "(系統依表單別自動帶入)")%>
                                 </div>
                                 <div class="col-8 ContentB BrText">
                                     <aspxform:XTextBox ID="hidOurSideItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -805,15 +890,15 @@
                             </div>
                             <div class="col-12 tr-box">
                                 <div class="col-1 Title bg-gray">
-                                    <%=PageLangs.Get("EForm106_caption", "對方")%>
+                                    <%=PageLangs.Get("EForm106_otherside", "對方")%>
                                 </div>
                                 <div class="col-11 ContentB BrText">
                                     <div class="col-12 tr-box">
                                         <div class="col-7 Title bg-gray">
-                                            <%=PageLangs.Get("EForm106_caption", "統編統一社會信用代碼/身分證")%>
+                                            <%=PageLangs.Get("EForm106_Compilation", "統編統一社會信用代碼/身分證")%>
                                         </div>
                                         <div class="col-5 Title bg-gray">
-                                            <%=PageLangs.Get("EForm106_caption", "對方身分")%>
+                                            <%=PageLangs.Get("EForm106_identity", "對方身分")%>
                                         </div>
                                     </div>
 
@@ -823,9 +908,9 @@
                                                 <table class="table table-bordered" id="tableD1" runat="server">
                                                     <thead class="table-secondary">
                                                         <tr>
-                                                            <th class="tg-0pky table-warning" style="padding: 10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
-                                                            <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_ToName","統編統一社會信用代碼 身分證") %></th>
-                                                            <th class="tg-0pky table-danger"><%= PageLangs.Get("eform194_ToAddress","全名") %></th>
+                                                            <th class="tg-0pky table-warning" style="padding: 10px"><%= PageLangs.Get("EForm106_DocSeq","序號") %></th>
+                                                            <th class="tg-0pky table-warning"><%= PageLangs.Get("EForm106_Compilation","統編統一社會信用代碼 身分證") %></th>
+                                                            <th class="tg-0pky table-danger"><%= PageLangs.Get("EFORM106_FullName","全名") %></th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -869,7 +954,7 @@
                                     </div>
 
                                     <div class="col-12 ContentB BrText">
-                                        <%=PageLangs.Get("EForm106_caption", "（對方多人時，自增欄位）")%>
+                                        <%=PageLangs.Get("EForm106_SelfIncrement", "（對方多人時，自增欄位）")%>
                                         <button class="btn btn-secondary text-start" runat="server" id="btnAdd" type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增") %></button>
                                     </div>
 
@@ -885,7 +970,7 @@
                     <h2></h2>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm054_CarClass", "文件")%>
+                            <%=PageLangs.Get("EForm106_ContractType", "文件")%>
                         </div>
                         <div class="col-10 ContentB" id="divContractTypeId">
 
@@ -904,7 +989,7 @@
 
                     <div class="row TBborder" id="div_ContractTarget">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm054_CarClass", "標的")%>
+                            <%=PageLangs.Get("EForm106_ContractTarget", "標的")%>
                         </div>
                         <div class="col-10 ContenB">
 
@@ -935,7 +1020,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm054_CarClass", "交易態樣")%>
+                                <%=PageLangs.Get("EForm106_TransPattern", "交易態樣")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidTransPattern1A" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -952,7 +1037,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "產品名（大類通稱，非料號）")%>
+                                <%=PageLangs.Get("EForm106_ProductName", "產品名（大類通稱，非料號）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtProductName1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -961,7 +1046,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "供應商")%>
+                                <%=PageLangs.Get("EForm106_Supplier", "供應商")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtSupplier" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -971,7 +1056,7 @@
                          <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "交期、價格")%>
+                                <%=PageLangs.Get("EForm106_DeliveryDateAndPrice", "交期、價格")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidDeliveryDateAndPriceId" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -992,7 +1077,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "付款條件")%>
+                                <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtPaymentTerms1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -1001,7 +1086,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "我方責任事項 ")%>
+                                <%=PageLangs.Get("EForm106_OurResponsibilities", "我方責任事項 ")%>
                             </div>
                             <div class="col-10 ContentB BrText AlignL">
                                 <aspxform:XTextBox ID="hidOurResponsibilities1A" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1020,7 +1105,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "品質依據")%>
+                                <%=PageLangs.Get("EForm106_QualityBasis", "品質依據")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidQualityBasis1A" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1035,7 +1120,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "如為寄庫交易，客戶領用期限")%>
+                                <%=PageLangs.Get("EForm106_IsHasCustomerUsePeriod", "如為寄庫交易，客戶領用期限")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsHasCustomerUsePeriod" runat="server" RepeatDirection="Horizontal">
@@ -1049,7 +1134,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "是否設定我方總賠償責任上限")%>
+                                <%=PageLangs.Get("EForm106_YNIsSetLimitofOurTotalLiability", "是否設定我方總賠償責任上限")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability1A" runat="server" RepeatDirection="Horizontal">
@@ -1064,7 +1149,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc1A" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -1081,7 +1166,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "工程名稱")%>
+                                <%=PageLangs.Get("EForm106_ProjectName", "工程名稱")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtProjectName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -1091,14 +1176,14 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "共同投標、聯合承攬")%>
+                                <%=PageLangs.Get("EForm106_IsJointBiddingOrContracting", "共同投標、聯合承攬")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsJointBiddingOrContracting" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="Y" id="rblIsJointBiddingOrContracting_Y" type="radio" name="IsJointBiddingOptions" Text="是"></asp:ListItem>
                                     <asp:ListItem Value="N" id="rblIsJointBiddingOrContracting_N" type="radio" name="IsJointBiddingOptions" Text="否"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <span class="font-red">*<%=PageLangs.Get("EForm106_CarClass", "提醒向財務申請背書保證額度")%></span>
+                                <span class="font-red">*<%=PageLangs.Get("EForm106_remind", "提醒向財務申請背書保證額度")%></span>
                             </div>
                         </div>
 
@@ -1106,8 +1191,8 @@
                             <div class="col-2 Title bg-gray">
                                 <div>
                                     <span class="TableText font-red">*</span>
-                                    <%= PageLangs.Get("EForm106_CarClass","我方責任事項") %>
-                                    <p style="color: #831E16"><%= PageLangs.Get("EForm106_CarClass","(上傳報價單)") %></p>
+                                    <%= PageLangs.Get("EForm106_Responsibilities","我方責任事項") %>
+                                    <p style="color: #831E16"><%= PageLangs.Get("EForm106_UploadQuotation","(上傳報價單)") %></p>
                                 </div>
 
                             </div>
@@ -1129,7 +1214,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "工期")%>
+                                <%=PageLangs.Get("EForm106_WorkDate", "工期")%>
                             </div>
                             <div class="col-10 ContentB">
 
@@ -1157,7 +1242,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "目前工程進度")%>
+                                <%=PageLangs.Get("EForm106_ProjectProgress", "目前工程進度")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtCurrentProjectProgress" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -1166,7 +1251,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "「未稅」總價")%>
+                                <%=PageLangs.Get("EForm106_ExtaxTotalPrice", "「未稅」總價")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtExtaxTotalPrice1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -1176,7 +1261,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm054_CarClass", "計價模式")%>
+                                <%=PageLangs.Get("EForm106_PricingModel", "計價模式")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidPricingModel" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1193,7 +1278,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm054_CarClass", "付款條件 ")%>
+                                <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件 ")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtPaymentTerms1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -1203,7 +1288,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm054_CarClass", "業主付款項目")%>
+                                <%=PageLangs.Get("EForm106_IsHasOwnerPayment", "業主付款項目")%>
                             </div>
                             <div class="col-10 ContentB">
 
@@ -1225,7 +1310,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "履約擔保")%>
+                                <%=PageLangs.Get("EForm106_PerfBond", "履約擔保")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidPerfBond" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1262,7 +1347,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm054_CarClass", "是否同意逾期違約金")%>
+                                <%=PageLangs.Get("EForm106_IsAgreeLiquidatedDamages", "是否同意逾期違約金")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsAgreeLiquidatedDamages" runat="server" RepeatDirection="Horizontal">
@@ -1284,7 +1369,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "設定我方總賠償責任上限")%>
+                                <%=PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability", "設定我方總賠償責任上限")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability1B" runat="server" RepeatDirection="Horizontal">
@@ -1298,7 +1383,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有)")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有)")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -1316,8 +1401,8 @@
                             <div class="col-2 Title bg-gray">
                                 <div>
                                     <span class="TableText font-red">*</span>
-                                    <%=PageLangs.Get("EForm106_CarClass", "我方工作內容")%>
-                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳報價單和訂單）")%></p>
+                                    <%=PageLangs.Get("EForm106_WorkContent", "我方工作內容")%>
+                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_UploadQuotation", "（上傳報價單和訂單）")%></p>
                                 </div>
 
                             </div>
@@ -1337,7 +1422,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "期間")%>
+                                <%=PageLangs.Get("EForm106_Period", "期間")%>
                             </div>
                             <div class="col-10 ContentA AlignL">
                                 <aspxform:XDateTimePicker ID="dtpStartDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -1347,7 +1432,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "總價（未稅）")%>
+                                <%=PageLangs.Get("EForm106_ExtaxTotalPrice", "總價（未稅）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtExtaxTotalPrice1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -1356,7 +1441,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "付款條件")%>
+                                <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtPaymentTerms1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -1365,7 +1450,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "設定我方總賠償責任上限")%>
+                                <%=PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability", "設定我方總賠償責任上限")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability1C" runat="server" RepeatDirection="Horizontal">
@@ -1379,7 +1464,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有)")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有)")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -1393,7 +1478,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "交易態樣")%>
+                                <%=PageLangs.Get("EForm106_TransPattern", "交易態樣")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidTransPattern2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1410,7 +1495,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "產品名（大類通稱，非料號）")%>
+                                <%=PageLangs.Get("EForm106_ProductName", "產品名（大類通稱，非料號）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtProductName2A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -1419,7 +1504,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "產品原廠製造商（如簽約對象非原廠")%>
+                                <%=PageLangs.Get("EForm106_ProductOriginalFactoryOrMfr", "產品原廠製造商（如簽約對象非原廠")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" CssClass="w-100"></aspxform:XTextBox>
@@ -1428,7 +1513,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "付款條件")%>
+                                <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtPaymentTerms2A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -1437,7 +1522,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "品質依據")%>
+                                <%=PageLangs.Get("EForm106_QualityBasis", "品質依據")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidQualityBasis2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1453,7 +1538,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "如選 現品經銷")%>
+                                <%=PageLangs.Get("EForm106_SpotDistribution", "如選 現品經銷")%>
                             </div>
                             <div class="col-10">
                                 <div class="row TBNOborder">
@@ -1529,7 +1614,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "如選 佣金代理")%>
+                                <%=PageLangs.Get("EForm106_brokerage", "如選 佣金代理")%>
                             </div>
                             <div class="col-10">
                                 <div class="row TBNOborder">
@@ -1648,7 +1733,7 @@
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
-                                <%=PageLangs.Get("EForm106_CarClass", "如選 採購或代工")%>
+                                <%=PageLangs.Get("EForm106_PurchasingOEM", "如選 採購或代工")%>
                             </div>
                             <div class="col-10">
                                 <div class="row TBNOborder">
@@ -1697,7 +1782,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "對方責任事項")%>
+                                <%=PageLangs.Get("EForm106_Responsibility", "對方責任事項")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidOtherSideResponsibilities" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1718,7 +1803,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "是否需設定逾期違約金")%>
+                                <%=PageLangs.Get("EForm106_IsSetLiquidatedDamages", "是否需設定逾期違約金")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsSetLiquidatedDamages" runat="server" RepeatDirection="Horizontal">
@@ -1732,7 +1817,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc2A" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -1747,7 +1832,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "對應業主工程名稱")%>
+                                <%=PageLangs.Get("EForm106_OwnerProjectName", "對應業主工程名稱")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOwnerProjectName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -1758,8 +1843,8 @@
                             <div class="col-2 Title bg-gray">
                                 <div>
                                     <span class="TableText font-red">*</span>
-                                    <%=PageLangs.Get("EForm106_CarClass", "發包內容")%>
-                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳採購單和報價單）")%></p>
+                                    <%=PageLangs.Get("EForm106_OurOrderContent", "發包內容")%>
+                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_ProcurementQuotation", "（上傳採購單和報價單）")%></p>
                                 </div>
 
                             </div>
@@ -1773,7 +1858,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "採購單以外，需再另以合約補充約定的事項")%>
+                                <%=PageLangs.Get("EForm106_SupAgreedItems", "採購單以外，需再另以合約補充約定的事項")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtSupAgreedItems" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -1787,7 +1872,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "類型")%>
+                                <%=PageLangs.Get("EForm106_TypeId", "類型")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidType2C" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1813,7 +1898,7 @@
                                 <div>
                                     <span class="TableText font-red">*</span>
                                     <%=PageLangs.Get("EForm106_OurOrderContent", "我方接單後的發包內容")%>
-                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳客戶訂單或合約、報價單和我方採購單）")%></p>
+                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_Upload2c", "（上傳客戶訂單或合約、報價單和我方採購單）")%></p>
 
                                 </div>
                             </div>
@@ -1833,7 +1918,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "非接單後的發包 內部顧問")%>
+                                <%=PageLangs.Get("EForm106_InternalConsultant", "非接單後的發包 內部顧問")%>
                             </div>
                             <div class="col-10">
                                 <div class="row TBNOborder">
@@ -1854,7 +1939,7 @@
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel29" runat="server" Text="顧問費"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtInternalConsFee" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
-                                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%></p>
+                                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_REMARK2C", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%></p>
                                                 </div>
                                             </div>
                                         </div>
@@ -1885,7 +1970,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "非接單後的發包 產學合作")%>
+                                <%=PageLangs.Get("EForm106_IndustryUniversityCooperation", "非接單後的發包 產學合作")%>
                             </div>
                             <div class="col-10">
                                 <div class="row TBNOborder">
@@ -1895,7 +1980,7 @@
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel10" runat="server" Text="計畫名稱"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtIndustryUnivCoopProjectName" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
-                                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳計劃書）")%></p>
+                                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_UploadProjec", "（上傳計劃書）")%></p>
                                                 </div>
                                             </div>
                                         </div>
@@ -1960,7 +2045,7 @@
                                 <div>
                                     <span class="TableText font-red">*</span>
                                     <%=PageLangs.Get("EForm106_OurOrderContent", "其他發包內容")%>
-                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_CarClass", "（上傳報價單、採購單和我方採購單）")%></p>
+                                    <p style="color: #831E16"><%=PageLangs.Get("EForm106_Uploadx3", "（上傳報價單、採購單和我方採購單）")%></p>
 
                                 </div>
                             </div>
@@ -1979,7 +2064,7 @@
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有)")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有)")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc2C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -1994,7 +2079,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "租賃標的物")%>
+                                <%=PageLangs.Get("EForm106_SubjectMatter", "租賃標的物")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidLeaseSubjectMatter" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -2011,7 +2096,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "如選不動產，承租目的")%>
+                                <%=PageLangs.Get("EForm106_LeasePurpose", "如選不動產，承租目的")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidLeasePurpose" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -2029,7 +2114,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_OurOrderContent", "每月租金")%>
+                                <%=PageLangs.Get("EForm106_MonthlyRent", "每月租金")%>
                             </div>
                             <div class="col-10">
                                 <div class="row TBNOborder">
@@ -2037,18 +2122,18 @@
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="col-2 ContentA AlignL">
-                                                    <%=PageLangs.Get("EForm106_OurOrderContent", "月租金")%>
+                                                    <%=PageLangs.Get("EForm106_MonthlyRent", "月租金")%>
                                                 </div>
                                                 <div class="col-4 ContentA AlignL">
                                                     <aspxform:XTextBox ID="txtMonthlyRent" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                 </div>
                                                 <div class="col-6 ContentA AlignL">
-                                                    <%=PageLangs.Get("EForm106_CarClass", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%>
+                                                    <%=PageLangs.Get("EForm106_Notice2c", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%>
                                                 </div>
                                             </div>
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="col-2 ContentA AlignL">
-                                                    <%=PageLangs.Get("EForm106_CarClass", "契約期間總租金")%>
+                                                    <%=PageLangs.Get("EForm106_TotalRent", "契約期間總租金")%>
                                                 </div>
                                                 <div class="col-8 ContentA AlignL">
                                                     <aspxform:XTextBox ID="txtMonthlyRentTotalRent" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -2063,7 +2148,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "押金")%>
+                                <%=PageLangs.Get("EForm106_Deposit", "押金")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtDeposit" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2073,7 +2158,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "物業、管理等其他費用")%>
+                                <%=PageLangs.Get("EForm106_OtherFee", "物業、管理等其他費用")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherFee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2082,7 +2167,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "租賃期間")%>
+                                <%=PageLangs.Get("EForm106_LeaseDate", "租賃期間")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpLeaseStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -2093,7 +2178,7 @@
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc3D" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2109,7 +2194,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "類型")%>
+                                <%=PageLangs.Get("EForm106_TypeId", "類型")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidType4E" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -2125,7 +2210,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "如選銀行-授信銀行")%>
+                                <%=PageLangs.Get("EForm106_BankTrusting", "如選銀行-授信銀行")%>
                             </div>
                             <div class="col-10">
                                 <div class="row TBNOborder">
@@ -2174,11 +2259,11 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "如選銀行-非授信銀行")%>
+                                <%=PageLangs.Get("EForm106_NonAccredited", "如選銀行-非授信銀行")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <div class="col-2 ContentA AlignL">
-                                    <%=PageLangs.Get("EForm106_CarClass", "需求說明")%>
+                                    <%=PageLangs.Get("EForm106_NonAccreditedBankDesc", "需求說明")%>
                                 </div>
                                 <div class="col-10 ContentA AlignL">
                                     <aspxform:XTextBox ID="txtNonAccreditedBankDesc" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
@@ -2189,11 +2274,11 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "如選銀行-投資相關")%>
+                                <%=PageLangs.Get("EForm106_InvestmentRelated", "如選銀行-投資相關")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <div class="col-2 ContentA AlignL">
-                                    <%=PageLangs.Get("EForm106_CarClass", "投資條件及架構")%>
+                                    <%=PageLangs.Get("EForm106_InvestmentRelatedDesc", "投資條件及架構")%>
                                 </div>
                                 <div class="col-10 ContentA AlignL">
                                     <aspxform:XTextBox ID="txtInvestmentRelatedDesc" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
@@ -2202,7 +2287,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc4E" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2218,7 +2303,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm054_CarClass", "交易態樣")%>
+                                <%=PageLangs.Get("EForm106_TransPattern", "交易態樣")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidTransPattern5A" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -2233,7 +2318,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "上架通路的產品")%>
+                                <%=PageLangs.Get("EForm106_ShelfAccess", "上架通路的產品")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="XLabel46" runat="server" Text="[上傳報價單/商品提報單]"></aspxform:XLabel>
@@ -2243,7 +2328,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "通路類型")%>
+                                <%=PageLangs.Get("EForm106_AccessType", "通路類型")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidAccessType" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -2257,7 +2342,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "通路抽成")%>
+                                <%=PageLangs.Get("EForm106_Extraction", "通路抽成")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtChannelExtraction" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
@@ -2266,7 +2351,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "我方發票開立對象")%>
+                                <%=PageLangs.Get("EForm106_InvoiceObject", "我方發票開立對象")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidOurInvoiceObject" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -2282,7 +2367,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "付款條件")%>
+                                <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtPaymentTerms5A" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
@@ -2291,7 +2376,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "是否設定我方總賠償責任上限")%>
+                                <%=PageLangs.Get("EForm106_YNIsSetLimitofOurTotalLiability", "是否設定我方總賠償責任上限")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsSetLimitofOurTotalLiability5A" runat="server" RepeatDirection="Horizontal">
@@ -2305,7 +2390,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc5A" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2320,7 +2405,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "雙方預期合作內容")%>
+                                <%=PageLangs.Get("EForm106_ExpectedCooperationContent", "雙方預期合作內容")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtExpectedCooperationContent" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -2329,7 +2414,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "我方可能提供的資訊")%>
+                                <%=PageLangs.Get("EForm106_OurInfo", "我方可能提供的資訊")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOurInfo" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -2338,7 +2423,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "對方可能提供的資訊")%>
+                                <%=PageLangs.Get("EForm106_OtherPartyInfo", "對方可能提供的資訊")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherPartyInfo" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -2347,7 +2432,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "我方需否將收到的資訊提供第三人（例如客戶、供應商等）")%>
+                                <%=PageLangs.Get("EForm106_Notice5a", "我方需否將收到的資訊提供第三人（例如客戶、供應商等）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsProvidedToThirdParty" runat="server" RepeatDirection="Horizontal">
@@ -2360,7 +2445,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "保密期")%>
+                                <%=PageLangs.Get("EForm106_ConfidentialityPeriod", "保密期")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpConfidentialityPeriodStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -2371,7 +2456,7 @@
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDescK" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2386,7 +2471,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "背景事實說明")%>
+                                <%=PageLangs.Get("EForm106_BackgroundFactDesc", "背景事實說明")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtBackgroundFactDesc" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2395,7 +2480,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "雙方合作模式")%>
+                                <%=PageLangs.Get("EForm106_TwowayCooperation", "雙方合作模式")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtTwowayCooperationModel" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2404,7 +2489,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_CarClass", "付款條件")%>
+                                <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtPaymentTerms" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2412,7 +2497,7 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_CarClass", "其他說明事項（如有）")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項（如有）")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
