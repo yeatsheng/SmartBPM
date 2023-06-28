@@ -25,7 +25,6 @@
         lblSupplyTitle.Text = PageLangs.Get("eform039_Supply", "供應商");
         lblAfterAssetNoTitle.Text = PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號");
 
-        tableD1.SetGridAttr(d1Table);
 
         lblItemName.XDataBind = lblItemName.GetBPMBindingString(d1Table);
         hidItemType.XDataBind = hidItemType.GetBPMBindingString(d1Table);
@@ -68,8 +67,11 @@
         {
             divC_GStationTypeSeq.Visible = false;
             divC_GStationRentNoAmount.Visible = false;
-            divStationTypeSeq.Visible = false;
-            div_StationRentNoAmount.Visible = false;
+            divStationType.Visible = false;
+            divStationSeq.Visible = false;
+            divStationRentNo.Visible = false;
+            divStationAmount.Visible = false;
+
         }
         else if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
         {
@@ -88,8 +90,10 @@
             divC_GStationTypeSeq.Visible = true;
             divC_GStationRentNoAmount.Visible = true;
 
-            divStationTypeSeq.Visible = false;
-            div_StationRentNoAmount.Visible = false;
+            divStationType.Visible = false;
+            divStationSeq.Visible = false;
+            divStationRentNo.Visible = false;
+            divStationAmount.Visible = false;
         }
         else
         {
@@ -110,16 +114,10 @@
             divC_GStationRentNoAmount.Visible = false;
 
 
-            divStationTypeSeq.Visible = true;
-            div_StationRentNoAmount.Visible = true;
-            //追加判斷是否是無資料,控制顯示該區塊
-            divStationTypeSeq.Attributes["Class"] = "d-none";
-            div_StationRentNoAmount.Attributes["Class"] = "d-none";
-            lblType.HiddenExpress = string.Format("javascript('UICtl',{0})", lblType.XDataBind);
-            lblSeq.HiddenExpress = string.Format("javascript('UICtl',{0})", lblSeq.XDataBind);
-            lblRentNo.HiddenExpress = string.Format("javascript('UICtl',{0})", lblRentNo.XDataBind);
-            hidAmount.HiddenExpress = string.Format("javascript('UICtl',{0})", hidAmount.XDataBind);
-            //追加判斷是否是無資料,控制顯示該區塊
+            divStationType.Visible = true;
+            divStationSeq.Visible = true;
+            divStationRentNo.Visible = true;
+            divStationAmount.Visible = true;
         }
 
         lblOffAreaName.XDataBind = lblOffAreaName.GetBPMBindingString(masterTable);
@@ -165,7 +163,7 @@
                         <input type="hidden" id="hidBpStation" runat="server">
                     </div>
                     <div class="mt-4 mb-4">
-                        <table id="tableD1" runat="server" class="table table-bordered">
+                        <table id="tableD1" runat="server" class="table table-bordered" xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM039_D1" dynamicarea="1,2">
                             <thead class="table-secondary">
                                 <tr class="text-center">
                                     <%--<td>序號</td>--%>
@@ -206,16 +204,16 @@
                             </thead>
                             <tbody>
                                 <tr id="rowD1" class="bg-white text-center">
-                                    <td class="d-none" style="width: 100px;">
+                                    <td rowspan="2" class="d-none" style="width: 100px;">
                                         <div class="Title RowStyle">
                                             <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                         </div>
                                     </td>
-                                    <td class="align-middle col-2">
+                                    <td rowspan="2" class="align-middle col-2">
                                         <aspxform:XLabel ID="lblItemName" runat="server"></aspxform:XLabel>
                                         <aspxform:XTextBox ID="hidItemType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </td>
-                                    <td class="align-middle col-2">
+                                    <td rowspan="2" class="align-middle col-2">
                                         <aspxform:XLabel ID="lblBeforeAssetNo" CssClass="text-break" runat="server"></aspxform:XLabel>
                                     </td>
                                     <td id="tdTypeSeq" class="col-2 p-0">
@@ -225,13 +223,8 @@
                                                 <aspxform:XTextBox ID="txbSeq" runat="server" CssClass="w-100 mt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                             </div>
                                         </div>
-                                        <div id="divStationTypeSeq" runat="server">
-                                            <div class="text-center d-flex justify-content-center" id="divType">
-                                                <aspxform:XLabel ID="lblType" CssClass="text-break" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div id="divSeq" class="border-top text-center d-flex justify-content-center" style="border-block-start: 1px solid #b6b6b6;">
-                                                <aspxform:XLabel ID="lblSeq" CssClass="text-break" runat="server"></aspxform:XLabel>
-                                            </div>
+                                        <div id="divStationType" class="text-center d-flex justify-content-center" runat="server">
+                                            <aspxform:XLabel ID="lblType" CssClass="text-break" runat="server"></aspxform:XLabel>
                                         </div>
                                     </td>
                                     <td id="tdRentNoAmount" class="col-2 p-0">
@@ -241,26 +234,32 @@
                                                 <aspxform:XTextBox ID="txbAmount" runat="server" CssClass="w-100 mt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                             </div>
                                         </div>
-                                        <div id="div_StationRentNoAmount" runat="server">
-                                            <div class="text-center d-flex justify-content-center" id="divRentNo">
-                                                <aspxform:XLabel ID="lblRentNo" CssClass="text-break" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div id="divAmount" class="border-top text-center d-flex justify-content-center" style="border-block-start: 1px solid #b6b6b6;">
-                                                <aspxform:XLabel ID="lblAmount" CssClass="text-break" runat="server"></aspxform:XLabel>
-                                                <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                            </div>
+                                        <div id="divStationRentNo" class="text-center d-flex justify-content-center" runat="server">
+                                            <aspxform:XLabel ID="lblRentNo" CssClass="text-break" runat="server"></aspxform:XLabel>
                                         </div>
                                     </td>
-                                    <td class="col-2 align-middle">
+                                    <td rowspan="2" class="col-2 align-middle">
                                         <div id="divFStationAfterAssetNo" runat="server">
                                             <aspxform:XTextBox ID="txbAfterAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                         </div>
                                         <div id="divStationAfterAssetNo" runat="server">
-                                            <uc3:ucHtmlText ID="lblAfterAssetNo" runat="server" />
+                                            <aspxform:XLabel ID="lblAfterAssetNo" CssClass="text-break" runat="server"></aspxform:XLabel>
                                         </div>
                                     </td>
                                 </tr>
-
+                                <tr>
+                                    <td class="col-2 p-0 align-middle">
+                                        <div id="divStationSeq" runat="server" class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblSeq" CssClass="text-break" runat="server"></aspxform:XLabel>
+                                        </div>
+                                    </td>
+                                    <td class="col-2 p-0 align-middle">
+                                        <div id="divStationAmount" runat="server" class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblAmount" CssClass="text-break" runat="server"></aspxform:XLabel>
+                                            <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        </div>
+                                    </td>
+                                </tr>
                             </tbody>
                             <tfoot>
                             </tfoot>
@@ -397,53 +396,6 @@
                 var EmpNo = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].ApplyEmpNo;
                 var coCode = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].Cocode;
                 getPCList(EmpNo, coCode);
-
-                resizeTable();
-                $(window).resize(function () {
-                    resizeTable();
-                });
-                function resizeTable() {
-                    //console.log('----------------------------------------');
-                    if (Array("D", "F", "E", "FINISH",'').indexOf($('#hidBpStation').val()) != -1) {
-                        $('#tableD1 tbody tr').each(function () {
-                            //console.log($(this).find('#lblItemName span').text());
-                            var maxH1 = 0;
-                            var maxH2 = 0;
-                            var minH1 = 33;
-                            var minH2 = 33;
-
-                            var $divTypeH = $(this).find('#divType span').height();
-                            var $divRentNoH = $(this).find('#divRentNo span').height();
-                            if ($divTypeH >= $divRentNoH) { maxH1 = $divTypeH; }
-                            if ($divTypeH < $divRentNoH) { maxH1 = $divRentNoH; }
-                            maxH1 = maxH1 + 0;
-                            if (maxH1 < minH1) { maxH1 = minH1; }
-
-                            //重新設定div高度
-                            $(this).find('#divType').height(maxH1);
-                            $(this).find('#divRentNo').height(maxH1);
-
-                            var $divSeqH = $(this).find('#divSeq span').height();
-                            var $divAmountH = $(this).find('#divAmount span').height();
-
-                            if ($divSeqH >= $divAmountH) { maxH2 = $divSeqH; }
-                            if ($divSeqH < $divAmountH) { maxH2 = $divAmountH; }
-                            maxH2 = maxH2 + 0;
-                            if (maxH2 < minH2) { maxH2 = minH2; }
-
-                            //重新設定div高度
-                            $(this).find('#divSeq').height(maxH2);
-                            $(this).find('#divAmount').height(maxH2);
-
-                            //重新設定td高度
-                            $(this).find('#tdTypeSeq').height(maxH1 + maxH2);
-                            $(this).find('#tdRentNoAmount').height(maxH1 + maxH2);
-                            //console.log($(this).find('#lblItemName span').text() + ' maxH1:' + maxH1 + ',maxH2:' + maxH2 + ',sum:' + (maxH1 + maxH2))
-                        });
-                    }
-                }
-
-
             });
         </script>
     </form>

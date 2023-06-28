@@ -202,10 +202,4 @@ function getPCList(empno, coCode) {
     });
 
 }
-
-function UICtl(val, e, target) {
-    if (val.length > 0) {
-        $(target).closest('#divStationTypeSeq').removeClass('d-none')
-        $(target).closest('#div_StationRentNoAmount').removeClass('d-none')
-    }
-}
+ 
