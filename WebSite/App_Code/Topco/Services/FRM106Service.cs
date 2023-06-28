@@ -41,15 +41,9 @@ public class FRM106Service
     public DataTable GetSalesmanEmpNo(string empno)
     {
         var sql = string.Format(@"
-                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no 
-from dcd003$master d003　
-            inner join dcd002$master d002 on d002.status ='1'　
-            and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-          where d003.cocode in ('A','E','H','K','M','J07','L','J10') 
-				 and estatus = '1'　
-                 and dclass in ('05','06','07','08') 
-				 and quitdate is null 
-				 and empno <> '{0}'
+                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no from dcd003$master d003　
+                  inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+          where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate is null 
                order by d003.cocode,d003.deptno,d003.empno
 ", empno);
 
@@ -66,9 +60,9 @@ from dcd003$master d003　
         var sql = string.Format(@"
                                 select d003.empnamec,d003.empno,d003.cocode
                                 from dcd003$master d003
-                                where leader='{0}' and cocode='{1}'
+                                where leader='{0}' and cocode='{1}' 
                                 and (quitdate is null or to_char(sysdate - interval '90' day,'yyyymmdd') <= quitdate)
-
+or d003.empno='{0}' and cocode='{1}' 
 order by d003.empno
         ", empno, cocode);
 
