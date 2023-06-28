@@ -1470,7 +1470,7 @@ public class FRM036Service
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportContent");
-        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq };
+        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename="FRM036_D2" };
         try
         {
             var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
@@ -1511,7 +1511,7 @@ public class FRM036Service
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportSuggest");
-        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq };
+        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename = "FRM036_D2" };
         try
         {
             var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);

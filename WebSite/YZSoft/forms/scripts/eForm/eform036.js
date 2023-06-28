@@ -324,7 +324,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkItemData(val,'','', target, $(target).parent().find('#lblSource'));
+            GetWorkItemData(val,'','','', target, $(target).parent().find('#lblSource'));
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -882,7 +882,7 @@ function GetWorkItemData(val,sourcedata,oldjobtype,reportserino, target, labelso
             $(labelsource).hide();
             resultmemojob.forEach(function (value) {
                 var resultmemojobdata = value.workmemojobdata;
-                if (resultmemojobdata !== 'null')
+                if (resultmemojobdata !== null)
                     datatext = resultmemojobdata;
                 else
                     datatext = '(' + value.serino + ') ' + validateMsg['ddlNoDataValue'];
@@ -934,7 +934,7 @@ function GetWorkItemData(val,sourcedata,oldjobtype,reportserino, target, labelso
             $(labelsource).show();
             if (sourcedata === undefined || sourcedata === '') {
                 var resultmemomatedata = resultmemomate.values().next().value.workmemomatedata;
-                if (resultmemomatedata !== 'null')
+                if (resultmemomatedata !== null)
                     datatext = resultmemomatedata;
                 else
                     datatext = '';
@@ -1117,7 +1117,7 @@ function JobTypeValueChange(val, e, target) {
     var systemid = $('#ddlSystemId select').val();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (systemid === '3' && systemsubid === '3' && (changecolumntype === '3' || changecolumntype === '4' || changecolumntype === '5' || changecolumntype === '6'))
+    if (systemid === '3' && systemsubid === '3' && (changecolumntype === '3' || changecolumntype === '4' || changecolumntype === '5'))
         $(target).find('input').val(val);
     else
         $(target).find('input').val('');
