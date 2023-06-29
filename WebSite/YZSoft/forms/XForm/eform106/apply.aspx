@@ -497,7 +497,7 @@
         txtContractName.Text = ContractName;
 
         // 调用 GetCnt 方法并将返回值分配给 lblContractUseTimes.Text
-        lblContractUseTimes.Text = srv.GetCnt(cocode, CaseNumberValue);
+        //lblContractUseTimes.Text = srv.GetCnt(cocode, CaseNumberValue);
 
     }
 
@@ -601,18 +601,22 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20230626007"></script>
+    <script src="../../scripts/eForm/eform106.js?20230627002"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
             margin-left: 316px;
             margin-top: 10px;
         }
-        .txtContractUseTimesStyle { /*合約次數div*/
+        .CaseNumberstyle { /*案號*/
             margin-left: 100px;
-            margin-top: -50px;
+            margin-top: 22px;
         }
-
+        .lblContractUseTimestyle { /*次數*/
+            margin-left: 99px;
+            margin-top: -40px;
+   
+        }
 
         .txtOurSideItemStyle { /*關企共簽text*/
             margin-left: 316px;
@@ -843,14 +847,6 @@
                                 </div>
                             </div>
                             <div class="col-4">
-                                <div class="col-4">
-                                    
-                                    <a href="url2" runat="server" id="CaseNumber" style="width: 100px;"></a>
-                                    <%--<a href="#" runat="server" id="ContractUseTimes"></a>--%>
-                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" Text="" style="color: red;"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblContractUseTimesValue" runat="server" Text="Label" Visible="false"></aspxform:XLabel>
-                                    
-                                </div>
                                 <div class="col-8" runat="server" id="div_atcContractCode">
                                     <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="Code" TextField="Code" SearchField="Code,Title" OnClientSelectedValueChanged="atcContractCodeOnChange">
                                         <Columns>
@@ -859,6 +855,13 @@
                                         </Columns>
                                     </cc1:AutoComplete>
                                 </div>
+                                <div class="col-4">
+                          
+                                    <a href="url2" runat="server" id="CaseNumber" CssClass="CaseNumberstyle" style="width: 100px;"></a>
+                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle" Text="" style="color: red;"></aspxform:XLabel>
+                    
+                               </div>
+                                
                             </div>
                         </div>
                     </div>
@@ -2563,6 +2566,9 @@
                     AttachFilesValue_3D: '<%= PageLangs.Get("EForm106_AttachFilesValue_3D","「租賃標的物」選擇不動產：請上傳謄本、產權證明!」") %>',
                     AttachFilesValue_5A: '<%= PageLangs.Get("EForm106_AttachFilesValue_5A","「請上傳 報價單/商品提報單!」") %>',
                     atcLegalEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇法務承辦") %>',
+                    Notice2Value: '<%= PageLangs.Get("EForm106_Notice2","「其他人仍有上傳附檔，按同意後申請人可能忽視意見，直接歸檔，確定要按同意?」") %>',
+
+                    
                     atcSalesmanEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇負責業務") %>',
                     chkOurSideItemIdAValue: '<%= PageLangs.Get("EForm106_OurSideItemIdAValue","正確未勾選") %>',
                     txtOurSideIdentityIdValue: '<%= PageLangs.Get("EForm106_OurSideIdentityIdValue","請選擇對方身分") %>',

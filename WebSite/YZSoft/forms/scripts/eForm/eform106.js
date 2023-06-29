@@ -81,6 +81,8 @@ function validation(data) {
     debugger;
     if (validateMsg === undefined) return true;
     var msg = '';
+
+    var msgConfirm = '';
     var frm106 = data['FormData']['FRM106'];
 
     debugger;
@@ -104,6 +106,11 @@ function validation(data) {
             msg += (validateMsg['atcLegalEmpNoValue'] + '\n');
             result = false;
         }
+    }
+    debugger;
+    if (bpStation == 'D') {
+        msgConfirm += (validateMsg['Notice2Value'] + '\n');
+        result = true;
     }
 
 
@@ -1393,6 +1400,9 @@ function ContractRequirementIdValueChange(val, e, target) {//需求變動時
             document.getElementById("div_title1").style.display = "block";
             $('#CaseNumber input').attr('disabled', false);
             document.getElementById("CaseNumber").style.display = "block";
+            $('#lblContractUseTimes input').attr('disabled', false);
+            document.getElementById("lblContractUseTimes").style.display = "block";
+            
             document.getElementById("atcContractCode").style.display = "block";
             $('#rblContractTypeId_2 input').prop('checked', true);
             $('#rblContractTypeId_2 input').attr('disabled', false);
@@ -1412,6 +1422,8 @@ function ContractRequirementIdValueChange(val, e, target) {//需求變動時
             document.getElementById("atcFilerNo").style.display = "none";
             document.getElementById("div_title1").style.display = "none";
             document.getElementById("CaseNumber").style.display = "none";
+            document.getElementById("lblContractUseTimes").style.display = "none";
+                       
             document.getElementById("atcContractCode").style.display = "none";
             $('#txtContractTarget_OtherDesc input').attr('disabled', true);
             $('#txtContractTarget_OtherDesc input').val('');
@@ -1431,7 +1443,8 @@ function ContractRequirementIdValueChange(val, e, target) {//需求變動時
             var element = document.getElementById("CaseNumber");
             // 清空元素的内容
             element.innerHTML = "";
-
+            $('#lblContractUseTimes input').val('');
+            document.getElementById("lblContractUseTimes").innerHTML = '';
         }
         else {
 
@@ -1451,6 +1464,9 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             document.getElementById("div_title1").style.display = "block";
             $('#CaseNumber input').attr('disabled', false);
             document.getElementById("CaseNumber").style.display = "block";
+            $('#lblContractUseTimes input').attr('disabled', false);
+            document.getElementById("lblContractUseTimes").style.display = "block";
+            
             document.getElementById("atcContractCode").style.display = "block";
 
             $('#rblContractTypeId_2 input').prop('checked', true);
@@ -2914,6 +2930,7 @@ function atcContractCodeOnChange(e, row, text) {
     var CODE = row.CODE;
     var TITLE = row.TITLE;
     var COCODE = row.COCODE;
+    var value1 = "A";
     var SALESMANEMPNO = row.SALESMANEMPNO;
     var SALESMANEMPNAME = row.SALESMANEMPNAME;
     var SALESMANEXTNO = row.SALESMANEXTNO;
@@ -2923,7 +2940,43 @@ function atcContractCodeOnChange(e, row, text) {
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNAME);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
 
+    var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + value1 + '&ContractCode=' + CODE;
+    //TOPCO.ajax(url, ajaxCallback);
+    sendAjaxRequest(url, ajaxCallback);
+    //TOPCO.ajax(url);
+    
     // 點選完核約案號後隐藏atcContractCode的选项，重新點選立案人會在顯示合約案號選項
     div_atcContractCode.style.display = "none";
 
 }
+
+//function ajaxCallback(response) {
+//    console.log(response); // 输出返回值到控制台
+//    document.getElementById("lblContractUseTimes").innerHTML = response;
+//}
+
+function ajaxCallback(response) {
+    console.log(response); // 输出返回值到控制台
+    document.getElementById("lblContractUseTimes").innerHTML = response;
+}
+
+function sendAjaxRequest(url, callback) {
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            callback(xhr.responseText);
+        }
+    };
+    xhr.open("GET", url, true);
+    xhr.send();
+}
+
+//function atcContractCodeOnChange(e, row, text) {
+//    // 其他代码...
+
+//    var value1 = "A";
+//    var CODE = row.CODE;
+//    var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + value1 + '&ContractCode=' + CODE;
+
+//    sendAjaxRequest(url, ajaxCallback);
+//}

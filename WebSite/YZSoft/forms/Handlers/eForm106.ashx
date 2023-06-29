@@ -65,7 +65,7 @@ public class eForm106 : YZServiceHandler
                 //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 //result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
                 break;
-               
+
         }
 
 
@@ -92,7 +92,7 @@ public class eForm106 : YZServiceHandler
 
 
 
-
+    //主要是將自動完成的CatchName換掉，來達到資料的替換
     public void GetFrom(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -116,7 +116,19 @@ public class eForm106 : YZServiceHandler
 
     }
 
-
+    public string GetCnt(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cacheName = yz.GetString("cacheName", "");
+        var ContractCode = yz.GetString("ContractCode");
+        var cocode = yz.GetString("cocode");
+        //var cocode = "A";
+        //var dt = _frmSrv.GetCnt(cocode, ContractCode);
+        //HttpContext.Current.Session[cacheName] = dt;
+        var val12 = _frmSrv.GetCnt(cocode,ContractCode);
+        //return _frmSrv.GetCnt(cocode,ContractCode);
+        return val12;
+    }
 
     //205
     public System.Data.DataTable GetDeptList(HttpContext context)

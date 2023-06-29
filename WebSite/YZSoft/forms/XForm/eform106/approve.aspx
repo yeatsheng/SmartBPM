@@ -566,6 +566,10 @@
             margin-left: 316px;
             margin-top: 10px;
         }
+        .lblContractUseTimestyle { /*次數*/
+            margin-left: 100px;
+            margin-top: -22px;
+        }
         .txtOurSideItemStyle { /*關企共簽text*/
             margin-left: 316px;
             margin-top: -58px;
