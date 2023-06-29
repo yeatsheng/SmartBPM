@@ -912,7 +912,8 @@ public class FRM036Service
         dt.Columns.Add("DSC");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjects");
+        var APIName = loginUser.CoCode.Equals("H") ? "GetProjects" : "GetZProjects";
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { CoCode = loginUser.CoCode, EmpNo = loginUser.UserID, QueryDate = querydate };
         try
         {
@@ -1013,14 +1014,20 @@ public class FRM036Service
     public DataTable GetWorkTypes(UserInfoModel loginUser,string workitemno)
     {
         var result = string.Empty;
+        var cocode = loginUser.CoCode;
         var dt = new DataTable();
         dt.Clear();
         dt.Columns.Add("LAYER_NO2");
         dt.Columns.Add("LAYER_DESC2");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkTypes");
-        object postdata = new { CoCode = loginUser.CoCode, WorkItemNo = workitemno };
+        var APIName = cocode.Equals("H") ? "GetWorkTypes" : "GetZWorkTypes";
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+        object postdata = new { };
+        if (cocode.Equals("H"))
+            postdata = new { CoCode = cocode, WorkItemNo = workitemno };
+        else
+            postdata = new { CoCode = cocode };
         try
         {
             var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
@@ -1038,8 +1045,8 @@ public class FRM036Service
                         foreach (var item in resultData)
                         {
                             DataRow row = dt.NewRow();
-                            row["LAYER_NO2"] = item.LAYER_NO2;
-                            row["LAYER_DESC2"] = item.LAYER_DESC2;
+                            row["LAYER_NO2"] = cocode.Equals("H") ? item.LAYER_NO2 : item.NO;
+                            row["LAYER_DESC2"] = cocode.Equals("H") ? item.LAYER_DESC2 : item.DSC;
                             dt.Rows.Add(row);
                         }
                     }
@@ -1772,6 +1779,8 @@ class WorkTypes
 {
     public string LAYER_NO2 { get; set; }
     public string LAYER_DESC2 { get; set; }
+    public string NO { get; set; }
+    public string DSC { get; set; }
 }
 
 class OriSignUsers
