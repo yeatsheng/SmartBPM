@@ -40,11 +40,14 @@ public class eForm205 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form205Data>();
+        var hiredate = formData.FRM205.HireDate;
 
         return new RespData
         {
             success = true,
-            cosignusers = _frmSrv.GetAllUsersInStationB(formData)
+            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
+            cosignusers = _frmSrv.GetAllUsersInStationB(formData),
+            hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
     }
     public object GetDefaultCosignUsers(HttpContext context)
@@ -66,7 +69,9 @@ public class eForm205 : YZServiceHandler
     class RespData
     {
         public bool success { get; set; }
+        public string DestinationUserA { get; set; }
         public string cosignusers { get; set; }
+        public string hiredatedayofweek { get; set; }
     }
 
     public void SetAssistListCache(HttpContext context)
@@ -77,7 +82,21 @@ public class eForm205 : YZServiceHandler
 
         //TODO 依照傳遞過來的參數抓出對應的資料
         var dt = _frmSrv.GetEmpnoList(cocode);
-            
+
         HttpContext.Current.Session[cacheName] = dt;
+    }
+    public string CovertDayOfWeekToChinese(string dayOfWeek)
+    {
+        switch (dayOfWeek)
+        {
+            case "Monday": return "一";
+            case "Tuesday": return "二";
+            case "Wednesday": return "三";
+            case "Thursday": return "四";
+            case "Friday": return "五";
+            case "Saturday": return "六";
+            case "Sunday": return "日";
+            default: return "";
+        }
     }
 }
