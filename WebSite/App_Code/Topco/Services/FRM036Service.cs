@@ -912,7 +912,7 @@ public class FRM036Service
         dt.Columns.Add("DSC");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var APIName = loginUser.CoCode.Equals("H") ? "GetProjects" : "GetZProjects";
+        var APIName = loginUser.CoCode.Equals("Z") ? "GetZProjects" : "GetProjects";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { CoCode = loginUser.CoCode, EmpNo = loginUser.UserID, QueryDate = querydate };
         try
@@ -1317,14 +1317,15 @@ public class FRM036Service
         return result;
     }
 
-    #region 日報及建越工程日誌異動資料API
+    #region 日報、建越工程日誌、蘇州工程日誌異動資料API
     //異動日期API
     private string ChangeReportDate(UserInfoModel loginUser, string reportno, string changedate)
     {
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportDate");
+        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportDate" : "ChangeReportDate";
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { DailyNo = reportno, ChangedDate = changedate };
         try
         {
@@ -1405,7 +1406,8 @@ public class FRM036Service
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportProject");
+        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportProject" : "ChangeReportProject";
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { DailyNo = reportno, ChangedProjectNo = projno };
         try
         {
@@ -1446,7 +1448,8 @@ public class FRM036Service
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportItem");
+        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportItem" : "ChangeReportItem";
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedWorkType = worktype, ChangedWorkHour = workhour };
         try
         {
@@ -1487,7 +1490,8 @@ public class FRM036Service
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportContent");
+        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportContent" : "ChangeReportContent";
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename="FRM036_D2" };
         try
         {
@@ -1528,7 +1532,8 @@ public class FRM036Service
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportSuggest");
+        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportSuggest" : "ChangeReportSuggest";
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename = "FRM036_D2" };
         try
         {
