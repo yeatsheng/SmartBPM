@@ -59,50 +59,37 @@ ORDER BY SORTNO
     }
 
 
-
-
-    /// <summary>
-    /// 取得費用分攤部門資料
-    /// </summary>
-    /// <returns>費用分攤部門資料</returns>
-    public DataTable GetFromName()
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-
-            var sql = string.Format(@"SELECT A.DEPTNO,B.DEPTABBV,A.EMPNO,A.EMPNAMEC EMPDATA,A.EMPNAMEC,A.EMPNO,B.COCODE EMPVALUES
-                                    FROM DCD003$MASTER A, DCD002$MASTER B 
-                                    WHERE A.COCODE=B.COCODE AND A.DEPTNO=B.DEPTNO 
-                                    AND A.COCODE IN ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19')
-                                    AND A.QUITDATE IS NULL AND A.ESTATUS IN ('1','2') 
-                                    ORDER BY A.COCODE, A.DEPTNO, A.EMPNO
-                                     ");
-
-            return ee.ExecuteDataTable(sql);
-        }
-
-    }
-
-
-    /// <summary>
-    /// 取得指定公司別部門資料
-    /// </summary>
-    /// <param name="coCode">公司別</param>
-    /// <returns>部門資料</returns>
     public DataTable GetDeptData(string coCode)
     {
         bool hasSetting = HasEXP099_ALLO_DEPTNO_Data(coCode);
+        DataTable dataTable;
 
-        string sql = string.Format(@"select cocode,deptno,deptabbv
-                                     from dcd002$master
-                                     where cocode='{0}' and status='1' and deptno = c_deptno
-                                     order by g_deptno ", coCode);
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
+            string ttSql = string.Format(@"select replace(COCODE, 'XX', '') as cocode, RIGHT(GEM01, 5) as deptno, GEM02 as deptabbv
+                                from TT_GEM
+                                where replace(COCODE, 'XX', '') = '{0}' 
+                                order by RIGHT(GEM01, 5)", coCode);
 
-            return ee.ExecuteDataTable(sql);
+            dataTable = ee.ExecuteDataTable(ttSql);
         }
+
+        if (dataTable == null || dataTable.Rows.Count == 0)
+        {
+            using (var ee1 = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                string jpsSql = string.Format(@"select cocode, deptno, deptabbv
+                            from dcd002$master
+                            where cocode = '{0}' and status = '1' and deptno = c_deptno and (C_DEPTNO <> '00000')
+                            order by g_deptno", coCode, hasSetting ? string.Empty : " and c_deptno<>'00000' ");
+
+                dataTable = ee1.ExecuteDataTable(jpsSql);
+            }
+        }
+
+        return dataTable;
     }
+
 
     /// <summary>
     /// 判斷分攤可帶出00000部門之公司別
