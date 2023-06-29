@@ -806,8 +806,8 @@ public class ProcessService
 
             if (!string.IsNullOrEmpty(userId))
             {
-                sql += " and empno like '_' ||:empno ";
-                sqlParams.empno = userId.Substring(1);
+                sql += " and empno =:empno ";
+                sqlParams.empno = userId;
             }
 
             if (!string.IsNullOrEmpty(deptno))

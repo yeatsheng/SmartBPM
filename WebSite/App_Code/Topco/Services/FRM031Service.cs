@@ -44,13 +44,19 @@ public class FRM031Service
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //技術長
         var bpChainId = GetBPChainID(formData.APP_EFORM_COMMON.Cocode,formData.FRM031.SystemId);
-        var deptno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? GetDeptNo(formData.APP_EFORM_COMMON.Cocode, misadmin) : formData.APP_EFORM_COMMON.ApplyDeptNO;
-        var empno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? misadmin : formData.APP_EFORM_COMMON.ApplyEmpNo;
+        var isMis = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var deptno = isMis ? GetDeptNo(formData.APP_EFORM_COMMON.Cocode, misadmin) : formData.APP_EFORM_COMMON.ApplyDeptNO;
+        var empno = isMis ? misadmin : formData.APP_EFORM_COMMON.ApplyEmpNo;
+        
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
-        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman) && nextUsers.Split(';').ToList().Count() > 1)
+
+        var directLeader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", deptno, empno);
+        //只簽核（申請人的直屬主管為集董）
+        if (!directLeader.Contains(groupChairman) && nextUsers.Contains(groupChairman))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
+
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -69,10 +75,14 @@ public class FRM031Service
             bpChainId = "supers-5";
         }
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman) && nextUsers.Split(';').ToList().Count() > 1)
+
+        var directLeader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        //只簽核（申請人的直屬主管為集董）
+        if (!directLeader.Contains(groupChairman) && nextUsers.Contains(groupChairman))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
+
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }

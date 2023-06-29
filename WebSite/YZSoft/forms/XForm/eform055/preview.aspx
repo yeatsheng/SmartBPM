@@ -16,7 +16,6 @@
 <script runat="server">
     private string year;
     private string helf;
-    private string supervisorRank;
     private string leader;
     private string cocode;
     protected void Page_Load(object sender, EventArgs e)
@@ -28,7 +27,7 @@
         year = Request["Year"] ?? "";
         helf = Request["Helf"] ?? "";
         leader = Request["Leader"] ?? "";
-        cocode = Request["Cocode"] ?? "";
+        cocode = Request["previewcocode"] ?? "";
 
         var infoHR = srv.GetSupervisorInfo(cocode, year, helf, leader);
 
@@ -37,6 +36,12 @@
             uceFormApplyInfoHR.ApplyEmpNo = leader;
             uceFormApplyInfoHR.ApplyEmpName = infoHR.Rows[0]["suname"].ToString();
             uceFormApplyInfoHR.ApplyDeptName = infoHR.Rows[0]["deptabbv"].ToString();
+        }
+        else
+        {
+            uceFormApplyInfoHR.ApplyEmpNo = "";
+            uceFormApplyInfoHR.ApplyEmpName = "";
+            uceFormApplyInfoHR.ApplyDeptName = "";
         }
 
         if (!srv.GetPreviewAuthByEmpno(year, helf, LoginUser.UserID))
@@ -48,9 +53,7 @@
     }
     protected void PageInit(FRM055Service srv)
     {
-        supervisorRank = srv.GetSupervisorInfo(cocode, year, helf, leader).Rows[0]["user_role"].ToString();
-
-        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(year, helf, leader);
+        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(cocode, year, helf, leader);
         var groups = new List<string>();
         foreach (System.Data.DataRow dr in dt.Rows)
         {
@@ -131,15 +134,16 @@
             var empno = rowv["empno"];
             var groupid = rowv["group_id"].ToString();
             var suvisor = rowv["suvisor"].ToString();
+            var surank = rowv["surank"].ToString();
             var target = srv.GetApproveCountByGroupId(cocode, year, helf, leader, groupid);
             var hasRemark = false;
-            System.Data.DataTable dt = srv.GetScoreByEmpNo(cocode, year, helf, empno.ToString(), target, groupid);
+            System.Data.DataTable dt = srv.GetScoreByEmpNo(cocode, year, helf, empno.ToString(), target, surank);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderScore.DataSource = dt;
                 rptLeaderScore.DataBind();
             }
-            dt = srv.GetRemarkByEmpNo(cocode, year, helf, empno.ToString(), target, groupid, suvisor);
+            dt = srv.GetRemarkByEmpNo(cocode, year, helf, empno.ToString(), target, groupid, surank, suvisor);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderRemark.DataSource = dt;
@@ -221,7 +225,8 @@
             var rank = rowv["rank"].ToString();
             var score = rowv["score"].ToString().Contains("-") ? rowv["score"].ToString().Split('-')[1] : rowv["score"].ToString();
             var last_high = rowv["last_high"].ToString().Contains("-") ? rowv["last_high"].ToString().Split('-')[1] : rowv["last_high"].ToString();
-            if (rank == supervisorRank)
+            var surank = rowv["surank"].ToString();
+            if (rank == surank)
             {
                 showScore.Visible = false;
                 inputScore.Attributes["title"] = "inputScore";
@@ -248,9 +253,10 @@
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var remark = rowv["remark"].ToString();
             var rank = rowv["rank"].ToString();
-            if (remark.Length > 0 || rank == supervisorRank)
+            var surank = rowv["surank"].ToString();
+            if (remark.Length > 0 || rank == surank)
             {
-                if (rank == supervisorRank)
+                if (rank == surank)
                 {
                     showRemark.Visible = false;
                     inputRemark.Attributes["title"] = "inputRemark";

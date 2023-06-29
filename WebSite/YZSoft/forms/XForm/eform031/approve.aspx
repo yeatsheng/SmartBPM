@@ -237,7 +237,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform031.js"></script>
+    <script src="../../scripts/eForm/eform031.js?20230607001"></script>
 </head>
 <body>
     <form runat="server">
@@ -700,6 +700,7 @@
                 dtpCheckDateValue: '<%= PageLangs.Get("eform031_validate_dtpCheckDate","驗收日期為必填！") %>',
                 atcReceiverValue: '<%= PageLangs.Get("eform031_validate_atcReceiver","接案人為必填！") %>',
                 atcProgramManagerValue: '<%= PageLangs.Get("eform031_validate_atcProgramManager","程式管理人為必填！") %>',
+                atcProgramManagerErrValue: '<%= PageLangs.Get("eform031_validate_atcProgramManagerErr","送出表單即可，無需再次選取相同程式管理人!") %>',
                 IsNaNValue: '<%= PageLangs.Get("eform031_validate_IsNaNError","工時需為數字！") %>',
             };
         </script>
