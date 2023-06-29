@@ -36,8 +36,8 @@
         //業績年月 End
 
         //業務部門
-        atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "deptabbv");
-        atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "deptno");
+        atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
+        atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
         hidGroupDeptNo.XDataBind = hidGroupDeptNo.GetBPMBindingString(masterTable);
         hidGroupDeptName.XDataBind = hidGroupDeptName.GetBPMBindingString(masterTable);
@@ -45,12 +45,9 @@
         hidLeaderName.XDataBind = hidLeaderName.GetBPMBindingString(masterTable);
 
         //負責人員
-        atcChargeEmp.XDataBindText = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "empnamec");
-        atcChargeEmp.XDataBindValue = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "empno");
+        atcChargeEmp.XDataBindText = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "ChargeEmpName");
+        atcChargeEmp.XDataBindValue = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "ChargeEmp");
 
-        hidChargeEmp.XDataBind = hidChargeEmp.GetBPMBindingString(masterTable);
-        hidChargeEmpName.XDataBind = hidChargeEmpName.GetBPMBindingString(masterTable);
-        //負責人員
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);//主旨
 
         //明細表
@@ -82,9 +79,9 @@
         //明細表End
 
         //是否有重大差異表
-        chkImportantDiff.XDataBind = chkImportantDiff.GetBPMBindingString(masterTable);
+        chkIsImportantDiff.XDataBind = chkIsImportantDiff.GetBPMBindingString(masterTable);
         hidIsImportantDiff.XDataBind = hidIsImportantDiff.GetBPMBindingString(masterTable);
-        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkImportantDiff.XDataBind);
+        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkIsImportantDiff.XDataBind);
         //是否有重大差異表
 
         txtTrackingLastItem.XDataBind = txtTrackingLastItem.GetBPMBindingString(masterTable);//上期追蹤事項
@@ -172,9 +169,6 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="leadername" HorizontalAlign="Center" Width="100px" Title="主管名稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
-
-                                <%--<aspxform:XTextBox ID="hidDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
-                                <%--<aspxform:XTextBox ID="hidDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                                 <aspxform:XTextBox ID="hidGroupDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGroupDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidLeader" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -195,8 +189,6 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px" Title="員工姓名" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <aspxform:XTextBox ID="hidChargeEmp" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidChargeEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>
@@ -215,12 +207,12 @@
                             <thead>
                                 <tr class="TBborder">
                                     <td class="col-2  bg-gray BorderedA"><%=PageLangs.Get("EForm020_Accountancy", "會計科目")%></td>
-                                    <td class="col-auto  bg-gray BorderedA"><%=PageLangs.Get("EForm020_Actual_Amt", "實際金額(仟)")%></td>
-                                    <td class="col-auto  bg-gray BorderedA"><%=PageLangs.Get("EForm020_BG_Amt", "積極預算(仟)")%></td>
-                                    <td class="col-auto  bg-gray BorderedA"><%=PageLangs.Get("EForm020_Diff_Amt", "差異數")%></td>
-                                    <td class="col-auto  bg-gray BorderedA"><%=PageLangs.Get("EForm020_Diff_Rate", "差異率")%></td>
-                                    <td class="col-auto  bg-gray BorderedA"><%=PageLangs.Get("EForm020_Ach_Rate", "達成率")%></td>
-                                    <td class="col-4  bg-gray BorderedA"><%=PageLangs.Get("EForm020_DifferenceDesc", "差異說明")%></td>
+                                    <td class="col-auto bg-gray BorderedA"><%=PageLangs.Get("EForm020_Actual_Amt", "實際金額(仟)")%></td>
+                                    <td class="col-auto bg-gray BorderedA"><%=PageLangs.Get("EForm020_BG_Amt", "積極預算(仟)")%></td>
+                                    <td class="col-auto bg-gray BorderedA"><%=PageLangs.Get("EForm020_Diff_Amt", "差異數")%></td>
+                                    <td class="col-auto bg-gray BorderedA"><%=PageLangs.Get("EForm020_Diff_Rate", "差異率")%></td>
+                                    <td class="col-auto bg-gray BorderedA"><%=PageLangs.Get("EForm020_Ach_Rate", "達成率")%></td>
+                                    <td class="col-4 bg-gray BorderedA"><%=PageLangs.Get("EForm020_DifferenceDesc", "差異說明")%></td>
                                 </tr>
                             </thead>
                             <tbody>
@@ -271,7 +263,7 @@
                                 <%=PageLangs.Get("EForm020_ImportantDiff", "重大差異")%>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XCheckBox ID="chkImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkIsImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" />
                                 <span><%=PageLangs.Get("EForm020_chkImportantDiff", "有重大差異追蹤表")%> </span>
                                 <aspxform:XTextBox ID="hidIsImportantDiff" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -381,14 +373,13 @@
                     initMM(mon);
                 }
 
-                if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff != null) {
-                    if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff == false) {
-                        $('#hidIsImportantDiff').find('input').val('0');
-                    } else {
-                        $('#hidIsImportantDiff').find('input').val('1');
-
-                    }
-                }
+                //if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff != null) {
+                //    if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff == false) {
+                //        $('#hidIsImportantDiff').find('input').val('0');
+                //    } else {
+                //        $('#hidIsImportantDiff').find('input').val('1');
+                //    }
+                //}
                  
                 //測試區塊
                 //if (agent.FormTablesByName['FRM020'].Rows[0].DeptNo != null) {

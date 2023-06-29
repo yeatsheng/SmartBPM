@@ -20,7 +20,7 @@
     if ($('#hidBpStation').val() == '') {
         var yyyyMM = $('#hidYYYY').find('input').val() + '-' + $('#hidMM').find('input').val();
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', yyyyMM + ' ' + data.FormData.APP_EFORM_COMMON.CoAbbv + $('#hidFormName').val());
-        TOPCO.setFormValue('FRM020', 'DeptName', $('#hidDeptName input').val());
+        //TOPCO.setFormValue('FRM020', 'DeptName', $('#hidDeptName input').val());
         TOPCO.setFormValue('FRM020', 'DestinationUserB', resultData.DestinationUserB);
         TOPCO.setFormValue('FRM020', 'DestinationUserA', resultData.DestinationUserA);
     }
