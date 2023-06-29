@@ -3,6 +3,7 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM061', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM061', 'DestinationUserD', resultData.DestinationUserD);
 
     return true;
@@ -25,20 +26,18 @@ function approveDoTransaction(data, action) {
 
     if (bpStation == 'B' || bpStation == 'D') {
         //action為送件則略過集董簽核
-        if ($('#hidIsReportToChairman').val() == 'NO') {
-            var resultData = TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);
-            var groupChairman = $('#hidGroupChairman').val();
-            var destinationuserD = resultData.DestinationUserD;
-            if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0) {
-                if (bpStation == 'B') {
-                    destinationuserD = destinationuserD.replace(groupChairman, '');
-                }
-                if (bpStation == 'D') {
-                    destinationuserD = destinationuserD.replace(';' + groupChairman, '');
-                }
+        var resultData = TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);
+        var groupChairman = $('#hidGroupChairman').val();
+        var destinationuserD = resultData.DestinationUserD;
+        if ((action == '送件' || $('#hidIsReportToChairman').val() == 'NO') && destinationuserD.indexOf(groupChairman) >= 0) {
+            if (bpStation == 'B') {
+                destinationuserD = destinationuserD.replace(groupChairman, '');
             }
-            TOPCO.setFormValue('FRM061', 'DestinationUserD', destinationuserD);
+            if (bpStation == 'D') {
+                destinationuserD = destinationuserD.replace(';' + groupChairman, '');
+            }
         }
+        TOPCO.setFormValue('FRM061', 'DestinationUserD', destinationuserD);
     }
     if (bpStation == 'FINISH') {
         TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);

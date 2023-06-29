@@ -10,4 +10,6 @@ public class HandleFormModel
 {
     public int? taskid { get; set; }
     public string dfaftid { get; set; }
+    public string BindTable { get; set; }
+    public string BindColumn { get; set; }
 }
