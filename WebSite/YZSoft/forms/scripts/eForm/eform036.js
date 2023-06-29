@@ -324,7 +324,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkItemData(val,'','','', target, $(target).parent().find('#lblSource'));
+            GetWorkItemData(val,'','','','', target, $(target).parent().find('#lblSource'));
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -591,8 +591,8 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1
                     }
                     else if (source === 'DropDownList') {
                         $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
-                        if (SystemId === '3' && SystemsubId === '3') {
-                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], ReportSeriNo[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
+                        if (SystemId === '3' && (SystemsubId === '3' || SystemsubId === '4')) {
+                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], OldWorkType[i], ReportSeriNo[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
                             SourceValueChange(OldJobType[i], OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
                         }
                     }
@@ -619,7 +619,7 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1
                         $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').show();
                         if (SystemId === '3') {
                             GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewWeek[i]);
-                            if (SystemsubId === '3') {
+                            if (SystemsubId === '3' || SystemsubId === '4') {
                                 if (ChangeColumnType[i] === '2') {
                                     var $div = $.trim($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text());
                                     var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
@@ -856,7 +856,7 @@ function atcCostCentreOnChange(e, row, text) {
     }
 }
 //建越工程日誌取得資料
-function GetWorkItemData(val, sourcedata, oldjobtype, reportserino, target, labelsource) {
+function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino, target, labelsource) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var resultjobtype = new Set();
     var resultworktype = new Set();
@@ -897,6 +897,10 @@ function GetWorkItemData(val, sourcedata, oldjobtype, reportserino, target, labe
                 var resultworktypedata = value.worktypedata.split('-');
                 $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(value.worktypedata).attr('serino', value.serino).attr('seq', value.seq));
             });
+            if (oldworktype === undefined || oldworktype === '')
+                $(target).find('select').val('0');
+            else
+                $(target).find('select').val(oldworktype);
         }
     }         
     if (val == '6') {
@@ -1074,15 +1078,28 @@ function GetWorkItems(target,val) {
 function SourceValueChange(val, worktype, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (val != '0' && systemsubid === '3' && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
+    if (val != '0' && (systemsubid === '3' || systemsubid === '4') && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
         var workdata = $(target).parent().parent().parent().parent().parent().find('#divdata').text();
         if (workdata != '')
             var data = JSON.parse(workdata);
         var resultworktype = new Set();
         $(target).find('select').empty();
         $.each(data, function (k, v) {
-            if (v.JOB_TYPE == val && val != '')
-                var worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
+            var worktypedata = '';
+            if (systemsubid === '3') {
+                if (v.JOB_TYPE == val && val != '')
+                    worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
+            }
+            else {
+                if (val != '') {
+                    if (v.WK_TYPE == val)
+                        worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
+                }
+                else {
+                    if (v.WK_TYPE == worktype)
+                        worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
+                }   
+            }
             resultworktype.add(worktypedata);
             if (resultworktype.has(undefined)) resultworktype.delete(undefined);
         });
@@ -1090,7 +1107,10 @@ function SourceValueChange(val, worktype, e, target) {
             var resultworktypedata = value.split('-');
             $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(value));
         });
-        return false;
+        if (systemsubid === '3')
+            return false;
+        else
+            return true;
     }        
     return true;
 }
@@ -1180,7 +1200,7 @@ function NewProjectValueChange(val, e, target) {
     var systemid = $('#ddlSystemId select').val();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (systemid === '3' && systemsubid === '3' && changecolumntype === '2')
+    if (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && changecolumntype === '2')
         $(target).find('input').val(val);
     else
         $(target).find('input').val('');
@@ -1269,7 +1289,7 @@ function SetNewWTValue(target) {
     var systemid = $('#ddlSystemId select').val();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (systemid === '3' && systemsubid === '3' && (changecolumntype === '3' || changecolumntype === '4')) {
+    if (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && (changecolumntype === '3' || changecolumntype === '4')) {
         $(target).parent().find('#hidNewWorkType input').val($(target).find('select option:selected').val());
         $(target).parent().find('#hidChangeData2 input').val($(target).find('select option:selected').text());
     }

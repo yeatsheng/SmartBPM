@@ -84,7 +84,7 @@
                 divCStation.Visible = true;
                 lblReceiveEmpName.Visible = true;
                 //接案人關卡系統類別=日週報系統 且 日/週報欄位=(日報 或 建越工程日誌)，才呈現確認異動資料區塊
-                if (formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3" }.Any(x => formData.FRM036.ReportClass == x))
+                if (formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3" ,"4"}.Any(x => formData.FRM036.ReportClass == x))
                     divDReceiver.Visible = true;
             }
             if (bpStation.Equals("FINISH") || bpStation.Equals(""))

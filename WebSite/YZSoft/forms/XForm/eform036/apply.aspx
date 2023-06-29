@@ -550,7 +550,7 @@
 
 
                     if (systemid === '3') {
-                        if (systemsubid == '3') {
+                        if (systemsubid == '3' || systemsubid == '4') {
                             for (var i = 0; i < d1length; i++) {
                                 var row = agent.FormTablesByName.FRM036_D1.Rows[i];
                                 var $div = row['ChangeInfo'];

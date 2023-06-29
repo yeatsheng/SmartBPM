@@ -1024,10 +1024,10 @@ public class FRM036Service
         var APIName = cocode.Equals("H") ? "GetWorkTypes" : "GetZWorkTypes";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { };
-        if (cocode.Equals("H"))
-            postdata = new { CoCode = cocode, WorkItemNo = workitemno };
-        else
+        if (cocode.Equals("Z"))
             postdata = new { CoCode = cocode };
+        else
+            postdata = new { CoCode = cocode, WorkItemNo = workitemno };
         try
         {
             var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
@@ -1045,8 +1045,8 @@ public class FRM036Service
                         foreach (var item in resultData)
                         {
                             DataRow row = dt.NewRow();
-                            row["LAYER_NO2"] = cocode.Equals("H") ? item.LAYER_NO2 : item.NO;
-                            row["LAYER_DESC2"] = cocode.Equals("H") ? item.LAYER_DESC2 : item.DSC;
+                            row["LAYER_NO2"] = cocode.Equals("Z") ? item.NO : item.LAYER_NO2;
+                            row["LAYER_DESC2"] = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
                             dt.Rows.Add(row);
                         }
                     }
