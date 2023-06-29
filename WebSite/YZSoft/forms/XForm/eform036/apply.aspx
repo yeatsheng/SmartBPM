@@ -115,7 +115,6 @@
 
 
 
-        txtChangeColumnName.HiddenExpress = string.Format("javascript('ControlTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
         txtSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
         lblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
@@ -392,14 +391,14 @@
                                                         <tr>
                                                             <td class="bg-yellow align-middle">
                                                                 <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                                            <td class="bg-yellow">
+                                                            <td class="bg-yellow align-middle">
                                                                 <aspxform:XDropDownList ID="ddlChangeColumnType" runat="server" CssClass="pt-3"></aspxform:XDropDownList>
-                                                                <aspxform:XTextBox ID="txtChangeColumnName" runat="server" CssClass="w-100 pt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="txtChangeColumnName" runat="server" CssClass="w-100 pt-3 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeColumnKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="table-light">
-                                                                <aspxform:XTextBox ID="txtSource" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetSourceData(this)"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="txtSource" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetSourceData(this)"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblSource" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlSourceData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblSource" runat="server" RepeatDirection="Horizontal">
@@ -423,7 +422,7 @@
                                                                 <aspxform:XTextBox ID="hidReportSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
-                                                                <aspxform:XTextBox ID="txtChange" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="txtChange" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblChange" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlChangeData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XDropDownList ID="ddlChangeData3" runat="server" CssClass="w-100 d-none"></aspxform:XDropDownList>

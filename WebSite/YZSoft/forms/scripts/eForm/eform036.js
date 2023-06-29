@@ -543,7 +543,18 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1
             var data = JSON.parse(result);
 
             $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').empty();
-            $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text(validateMsg['Choose']));
+
+            if (data.length > 1) {
+                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text(validateMsg['Choose']));
+            }
+            else {
+                $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').addClass('d-none');
+                if (data[0]['ChangeColumnType'] === '0') {
+                    $(table).find('tr #txtChangeColumnName:eq(' + count + ')').removeClass('d-none');
+                    $(table).find('tr #txtSource:eq(' + count + ')').show();
+                    $(table).find('tr #txtChange:eq(' + count + ')').show();
+                }
+            }
 
             $.each(data, function (k, v) {
                 $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));                
