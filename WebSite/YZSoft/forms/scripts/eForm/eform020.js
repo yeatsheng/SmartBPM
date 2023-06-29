@@ -20,7 +20,6 @@
     if ($('#hidBpStation').val() == '') {
         var yyyyMM = $('#hidYYYY').find('input').val() + '-' + $('#hidMM').find('input').val();
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', yyyyMM + ' ' + data.FormData.APP_EFORM_COMMON.CoAbbv + $('#hidFormName').val());
-        //TOPCO.setFormValue('FRM020', 'DeptName', $('#hidDeptName input').val());
         TOPCO.setFormValue('FRM020', 'DestinationUserB', resultData.DestinationUserB);
         TOPCO.setFormValue('FRM020', 'DestinationUserA', resultData.DestinationUserA);
     }
@@ -127,11 +126,8 @@ function IsImportantDiffValueChange(val, e, target) {
     return true;
 }
 
-//業務部門
 function atcDempNoValueChange(e, row, text) {
     if (row != null) {
-        //$('#hidDeptNo input').val(row.DEPTNO);
-        //$('#hidDeptName input').val(row.DEPTABBV);
         $('#hidGroupDeptNo input').val(row.GROUPNO);
         $('#hidGroupDeptName input').val(row.GROUPNAME);
         $('#hidLeader input').val(row.LEADER);
@@ -139,7 +135,6 @@ function atcDempNoValueChange(e, row, text) {
         checkPostRPTIsDiff1Test();
     }
 }
-//負責人員
 function atcChargeEmpValueChange(e, row, text) {
     if (row != null) {
         $('#hidChargeEmp input').val(row.EMPNO);
@@ -166,7 +161,6 @@ function checkPostRPTIsDiff1Test() {
         $('#trNoData').remove();
 
         if (resultData.length > 0) {
-            //console.log(resultData)
             for (var i = 0; i < resultData.length; i++) {
                 agent.findGridFromTableName('', 'FRM020_D1').appendBlock(0);
                 var Acct_Attr_name = resultData[i].Acct_Attr_name;

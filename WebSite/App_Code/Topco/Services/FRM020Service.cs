@@ -64,7 +64,6 @@ public class FRM020Service
         {
             bpChainId = "supers-1"; //supers-1 簽到執行長等級
         }
-        //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.FRM020.DeptNo, formData.FRM020.ChargeEmp);
         var nextUsersList = nextUsers.Split(';').ToList();
         nextUsersList.Remove(ChargeEmpNo);

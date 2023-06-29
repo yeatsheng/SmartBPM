@@ -22,7 +22,7 @@
         var srv = new FRM020Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform020_FormName", "差異分析表");
         hidFormName.Value = PageLangs.Get("eform005_FormName", "差異分析表");
-        lblDeptTitle.Text = PageLangs.Get("EForm020_Dept", "業績部門");
+        lblDeptTitle.Text = PageLangs.Get("EForm020_Dept", "業務部門");
         lblChargeEmpTitle.Text = PageLangs.Get("EForm020_ChargeEmp", "負責人員");
         lblTopicTitle.Text = PageLangs.Get("EForm020_Topic", "主旨");
         hidAchievementDate.XDataBind = lblAchievementDate.GetBPMBindingString(masterTable);
@@ -33,7 +33,6 @@
         lblChargeEmpName.XDataBind = lblChargeEmpName.GetBPMBindingString(masterTable);
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
 
-        ////明細表
         tableD1.SetGridAttr(d1Table);
         lblacct_attr_name.XDataBind = lblacct_attr_name.GetBPMBindingString(d1Table);
 
@@ -53,9 +52,7 @@
         lblAch_Rate.HiddenExpress = string.Format("javascript('GetFormatPer',{0})", hidAch_Rate.XDataBind);
 
         lblDifferenceDesc.XDataBind = lblDifferenceDesc.GetBPMBindingString(d1Table);
-        ////明細表End
 
-        //是否有重大差異表
         chkIsImportantDiff.XDataBind = chkIsImportantDiff.GetBPMBindingString(masterTable);
         hidIsImportantDiff.XDataBind = hidIsImportantDiff.GetBPMBindingString(masterTable);
         hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkIsImportantDiff.XDataBind);

@@ -21,10 +21,10 @@
         var srv = new FRM020Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform020_FormName", "差異分析表");
         hidFormName.Value = PageLangs.Get("eform005_FormName", "差異分析表");
-        lblDeptTitle.Text = PageLangs.Get("EForm020_Dept", "業績部門");
+        lblDeptTitle.Text = PageLangs.Get("EForm020_Dept", "業務部門");
         lblChargeEmpTitle.Text = PageLangs.Get("EForm020_ChargeEmp", "負責人員");
         lblTopicTitle.Text = PageLangs.Get("EForm020_Topic", "主旨");
-        //業績年月
+
         ddlAchievementDateByYYYY.XDataBind = ddlAchievementDateByYYYY.GetBPMBindingString(masterTable);
         hidYYYY.XDataBind = hidYYYY.GetBPMBindingString(masterTable);
         hidYYYY.HiddenExpress = string.Format("javascript('YYYYValueChange',{0})", ddlAchievementDateByYYYY.XDataBind);
@@ -33,9 +33,7 @@
         hidMM.XDataBind = hidMM.GetBPMBindingString(masterTable);
         hidMM.HiddenExpress = string.Format("javascript('MMValueChange',{0})", ddlAchievementDateByMM.XDataBind);
         hidAchievementDate.XDataBind = hidAchievementDate.GetBPMBindingString(masterTable);
-        //業績年月 End
 
-        //業務部門
         atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
         atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
@@ -44,13 +42,11 @@
         hidLeader.XDataBind = hidLeader.GetBPMBindingString(masterTable);
         hidLeaderName.XDataBind = hidLeaderName.GetBPMBindingString(masterTable);
 
-        //負責人員
         atcChargeEmp.XDataBindText = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "ChargeEmpName");
         atcChargeEmp.XDataBindValue = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "ChargeEmp");
 
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);//主旨
 
-        //明細表
         tableD1.SetGridAttr(d1Table);
         lblacct_attr_name.XDataBind = lblacct_attr_name.GetBPMBindingString(d1Table);
 
@@ -76,13 +72,10 @@
         hidDeptName.XDataBind = hidDeptName.GetBPMBindingString(d1Table);
         hidBI_RPT_ID.XDataBind = hidBI_RPT_ID.GetBPMBindingString(d1Table);
         hidAcct_attr_id.XDataBind = hidAcct_attr_id.GetBPMBindingString(d1Table);
-        //明細表End
 
-        //是否有重大差異表
         chkIsImportantDiff.XDataBind = chkIsImportantDiff.GetBPMBindingString(masterTable);
         hidIsImportantDiff.XDataBind = hidIsImportantDiff.GetBPMBindingString(masterTable);
         hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkIsImportantDiff.XDataBind);
-        //是否有重大差異表
 
         txtTrackingLastItem.XDataBind = txtTrackingLastItem.GetBPMBindingString(masterTable);//上期追蹤事項
         txtTrackingItem.XDataBind = txtTrackingItem.GetBPMBindingString(masterTable);//本期追蹤事項
@@ -317,10 +310,7 @@
 
         </div>
         <style>
-            /*    .BorderedA {
-                border: 1px solid ;
-            }*/
-            /**/ .BorderedA {
+            .BorderedA {
                 border: 1px solid #b6b6b6;
             }
 
@@ -372,31 +362,6 @@
                 } else {
                     initMM(mon);
                 }
-
-                //if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff != null) {
-                //    if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff == false) {
-                //        $('#hidIsImportantDiff').find('input').val('0');
-                //    } else {
-                //        $('#hidIsImportantDiff').find('input').val('1');
-                //    }
-                //}
-                 
-                //測試區塊
-                //if (agent.FormTablesByName['FRM020'].Rows[0].DeptNo != null) {
-                //    //$('#atcDept').find($("input[id*='_txt_Value']")).val(agent.FormTablesByName['FRM020'].Rows[0].DeptNo)
-                //    $('#atcDept').find($("input[id*='_txt_Text']")).val(agent.FormTablesByName['FRM020'].Rows[0].DeptNo)
-                //}
-                //if (agent.FormTablesByName['FRM020'].Rows[0].ChargeEmp != null) {
-                //    //$('#atcChargeEmp').find($("input[id*='_txt_Value']")).val(agent.FormTablesByName['FRM020'].Rows[0].ChargeEmp)
-                //    $('#atcChargeEmp').find($("input[id*='_txt_Text']")).val(agent.FormTablesByName['FRM020'].Rows[0].ChargeEmp)
-                //}
-                
-                //$('#atcDept').find($("input[id*='_txt_Text']")).val(01510)
-                //測試區塊
-
-
-
-
 
             });
 
