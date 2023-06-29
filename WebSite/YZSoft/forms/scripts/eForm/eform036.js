@@ -295,7 +295,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
         if (source === 'Label') {
             if (systemsubid == '1')
                 result = $div.split(' ')[$div.split(' ').length - 1];
-            else if (systemsubid == '3') {
+            else if (systemsubid == '3' || systemsubid == '4') {
                 switch (val) {
                     case '1':
                         result = $div.split(' ')[$div.split(' ').length - 1];
@@ -312,7 +312,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
             }
             $(target).find('span').text(result);
         }
-        if (source === 'DropDownList' && systemsubid == '3') {
+        if (source === 'DropDownList' && (systemsubid == '3' || systemsubid == '4')) {
             if (val == '3' || val == '4' || val == '5') {
                 $(target).parent().find('#ddlOldWorkType').removeClass('d-none');
                 if (val == '5')
@@ -377,7 +377,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         $(target).parent().find('#ddlChangeData3').addClass('d-none');
         if (change === 'DropDownList') {
             GetReportNo(target, weekval);
-            if (systemsubid == '3') {
+            if (systemsubid == '3' || systemsubid == '4') {
                 $(target).find('select').empty();
                 if (val == '2') {
                     GetProjects(target, date);
@@ -427,7 +427,7 @@ function ReportClassValueChange(val, e, target) {
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
     if ($('#ddlSystemId select').val() === '3') {
         $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-        if (val === '1' || val === '3') {
+        if (val === '1' || val === '3' || val === '4') {
             $('#dtpReportDate').removeClass('d-none');
             $('#ddlWeek').addClass('d-none');
             $('#lblDateTitle').removeClass('d-none');
@@ -702,7 +702,7 @@ function addD1Row() {
         $("div[id=hidReportDesc]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').text());
         if (systemsubid === '2')
             $("div[id=hidOldWeekNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('weekno'));
-        else if (systemsubid === '3') {
+        else if (systemsubid === '3' || systemsubid === '4') {
             var $div = $("div[id=lblChangeInfo]").eq(length).find('span').text();
             var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
             var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
@@ -814,7 +814,7 @@ function SourceTextValueChange(val, e, target) {
     }
     else if (source === 'DropDownList') {
         //工作內容說明有選項過長進行縮短為...，所以必須撈取詳細的title
-        if (systemid === '3' && systemsubid === '3' && (changecolumntype === '6' || changecolumntype === '7')) {
+        if (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && (changecolumntype === '6' || changecolumntype === '7')) {
             if ($(target).parent().find('#ddlSourceData select option:selected').text().indexOf(validateMsg['ddlNoDataValue']) !== -1)
                 $(target).find('input').val('');
             else
@@ -856,8 +856,10 @@ function atcCostCentreOnChange(e, row, text) {
     }
 }
 //建越工程日誌取得資料
-function GetWorkItemData(val,sourcedata,oldjobtype,reportserino, target, labelsource) {
+function GetWorkItemData(val, sourcedata, oldjobtype, reportserino, target, labelsource) {
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var resultjobtype = new Set();
+    var resultworktype = new Set();
     var resultmemojob = new Set();
     var resultmemomate = new Set();
 
@@ -866,24 +868,36 @@ function GetWorkItemData(val,sourcedata,oldjobtype,reportserino, target, labelso
     var workdata = $(target).parent().parent().parent().parent().parent().find('#divdata').text();
     if (workdata != '')
         var data = JSON.parse(workdata);
+    else
+        return;
 
     $.each(data, function (k, v) {
         var workitemdata = v.JOB_TYPE + '-' + v.LAYER_DESC1;
+        var worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
         resultjobtype.add({ workitemdata : workitemdata , serino : v.SERINO , seq : v.SEQ });
         resultmemojob.add({ workmemojobdata: v.MEMO_JOB, serino: v.SERINO });
         resultmemomate.add({ workmemomatedata: v.MEMO_MATE, serino: v.SERINO });
+        resultworktype.add({ worktypedata: worktypedata, serino: v.SERINO, seq: v.SEQ });
     });
     if (val == '3' || val == '4' || val == '5') {
         $(target).removeClass('d-none');
         $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
-        resultjobtype.forEach(function (value) {
-            var resultworkitemdata = value.workitemdata.split('-');
-            $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(value.workitemdata).attr('serino',value.serino).attr('seq',value.seq));
-        });
-        if (oldjobtype === undefined || oldjobtype === '')
-            $(target).find('select').val('0');
-        else
-            $(target).find('select').val(oldjobtype);
+        if (systemsubid === '3') {
+            resultjobtype.forEach(function (value) {
+                var resultworkitemdata = value.workitemdata.split('-');
+                $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(value.workitemdata).attr('serino', value.serino).attr('seq', value.seq));
+            });
+            if (oldjobtype === undefined || oldjobtype === '')
+                $(target).find('select').val('0');
+            else
+                $(target).find('select').val(oldjobtype);
+        }
+        else {
+            resultworktype.forEach(function (value) {
+                var resultworktypedata = value.worktypedata.split('-');
+                $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(value.worktypedata).attr('serino', value.serino).attr('seq', value.seq));
+            });
+        }
     }         
     if (val == '6') {
         var size = resultmemojob.size;
@@ -1057,9 +1071,10 @@ function GetWorkItems(target,val) {
     });
 }
 //原始資料工作類別連動
-function SourceValueChange(val,worktype, e, target) {
+function SourceValueChange(val, worktype, e, target) {
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (val != '0' && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
+    if (val != '0' && systemsubid === '3' && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
         var workdata = $(target).parent().parent().parent().parent().parent().find('#divdata').text();
         if (workdata != '')
             var data = JSON.parse(workdata);
@@ -1081,6 +1096,7 @@ function SourceValueChange(val,worktype, e, target) {
 }
 //原始資料工時連動
 function SourceValueChange1(val, e, target) {
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '0' && changecolumntype == '5') {
         var workdata = $(target).parent().parent().parent().parent().parent().find('#divdata').text();
@@ -1089,8 +1105,14 @@ function SourceValueChange1(val, e, target) {
         var resultworkhour = new Set();
         $(target).find('select').empty();
         $.each(data, function (k, v) {
-            if (v.JOB_TYPE == val && val != '')
-                resultworkhour.add(v.WK_HOUR);
+            if (systemsubid === '3') {
+                if (v.JOB_TYPE == val && val != '')
+                    resultworkhour.add(v.WK_HOUR);
+            }
+            else {
+                if (v.WK_TYPE == val && val != '')
+                    resultworkhour.add(v.WK_HOUR);
+            }
             if (resultworkhour.has(undefined)) resultworkhour.delete(undefined);
         });
         resultworkhour.forEach(function (value) {
