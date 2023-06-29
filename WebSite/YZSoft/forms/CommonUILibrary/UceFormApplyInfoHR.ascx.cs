@@ -130,14 +130,32 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
             hidApplyDeptName.Text = lblApplyDeptName.Text;
             lblHireDate.Text = userInfo.HireDate.FormatString();
-            hidHireDate.Text = userInfo.HireDate;
+
+            try
+            {
+                hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
+            }
+            catch (Exception)
+            {
+
+            }
+            
             lblTitle.Text = userInfo.UserDutyScript;
             lblEStatusName.Text = userInfo.EstatusName;
             hidEStatus.Text = userInfo.Estatus;
             lblDclass.Text = userInfo.DclassName;
             hidDclass.Text = userInfo.Dclass;
             lblGHireDate.Text = userInfo.GHireDate;
-            hidGHireDate.Text = userInfo.GHireDate;
+
+            try
+            {
+                hidGHireDate.Text = userInfo.GHireDate.ToDatetime().ToString();
+            }
+            catch (Exception)
+            {
+                
+            }
+            
             lblWorkYears.Text = userInfo.WorkYears;
             hidCoCode.Text = userInfo.CoCode;
 
