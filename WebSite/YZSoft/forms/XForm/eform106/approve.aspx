@@ -405,34 +405,34 @@
         #region 多國語處理
         InitializeLang();
         lblFilerNo.Text= PageLangs.Get("EForm106_lblFilerNo", "立案人:");
-        lblTitl1_1B.Text= PageLangs.Get("EForm106_lblTitl1_1B", "每");
-        lblTitl2_1B.Text= PageLangs.Get("EForm106_lblTitl2_1B", "日");
+        lblTitl1_1B.Text= PageLangs.Get("EForm106_lblTitl1", "每");
+        lblTitl2_1B.Text= PageLangs.Get("EForm106_DAY", "日");
         lblTitl3_1B.Text= PageLangs.Get("EForm106_lblTitl3_1B", "累計上限");
-        lblTitl4_1B.Text= PageLangs.Get("EForm106_lblTitl4_1B", "以");
-        lblTitl5_1B.Text= PageLangs.Get("EForm106_lblTitl5_1B", "為上限");
-        lblTitl6_1A.Text= PageLangs.Get("EForm106_lblTitl6_1A", "以");
-        lblTitl7_1A.Text= PageLangs.Get("EForm106_lblTitl7_1A", "為上限");
-        lblUploadQuotation_1A.Text= PageLangs.Get("EForm106_UploadQuotation", "（上傳報價單和訂單）");
-        lblTitl8_1C.Text= PageLangs.Get("EForm106_lblTitl8_1C", "以");
-        lblTitl9_1C.Text= PageLangs.Get("EForm106_lblTitl9_1C", "為上限");
-        lblTitl10_2A.Text= PageLangs.Get("EForm106_lblTitl10_2A", "每日");
+        lblTitl4_1B.Text= PageLangs.Get("EForm106_lblTitl4by", "以");
+        lblTitl5_1B.Text= PageLangs.Get("EForm106_lblTitl5upper", "為上限");
+        lblTitl6_1A.Text= PageLangs.Get("EForm106_lblTitl4by", "以");
+        lblTitl7_1A.Text= PageLangs.Get("EForm106_lblTitl5upper", "為上限");
+        lblUploadQuotation_1A.Text= PageLangs.Get("EForm106_UploadQuotationOrders", "（上傳報價單和訂單）");
+        lblTitl8_1C.Text= PageLangs.Get("EForm106_lblTitl4by", "以");
+        lblTitl9_1C.Text= PageLangs.Get("EForm106_lblTitl5upper", "為上限");
+        lblTitl10_2A.Text= PageLangs.Get("EForm106_daily", "每日");
         XLabel16.Text= PageLangs.Get("EForm106_Exclusive", "獨家");
-        XLabel17.Text= PageLangs.Get("EForm106_IsCommAgencyOperateCompetitiveProd", "我方可否經營競爭性商品");
+        XLabel17.Text= PageLangs.Get("EForm106_IsCAOCP", "我方可否經營競爭性商品");
         XLabel19.Text= PageLangs.Get("EForm106_CommAgencyTaxComm", "「未稅」佣金=客戶");
-        XLabel19.Text= PageLangs.Get("EForm106_CommAgencyTaxOrderAmount", "訂單金額");
-        XLabel22.Text= PageLangs.Get("EForm106_PaymentTerms", "訂單金額");
+        XLabel19.Text= PageLangs.Get("EForm106_OrderAmount", "訂單金額");
+        XLabel22.Text= PageLangs.Get("EForm106_PaymentTerms", "付款條件");
         XLabel21.Text= PageLangs.Get("EForm106_CommAgencyEffect", "如對方隱匿客戶訂單，效果");
         XLabel11.Text= PageLangs.Get("EForm106_AuthorizedArea", "授權區域");
         XLabel15.Text= PageLangs.Get("EForm106_AuthorizedArea", "授權區域");
 
         XLabel26.Text= PageLangs.Get("Form106_DeliveryDate", "交期");
-        XLabel27.Text= PageLangs.Get("Form106_ProcurementOrOEMPrice", "價格");
+        XLabel27.Text= PageLangs.Get("Price", "價格");
         XLabel28.Text= PageLangs.Get("Form106_InternalConsMatters", "顧問事項");
         XLabel29.Text= PageLangs.Get("Form106_InternalConsFee", "顧問費");
         XLabel31.Text= PageLangs.Get("EForm106_PaymentTerms", "付款條件");
         XLabel32.Text= PageLangs.Get("EForm106_InternalConsStartDate", "期間，起");
         XLabel33.Text= PageLangs.Get("EForm106_ENDDate", "，迄");
-        XLabel10.Text= PageLangs.Get("EForm106_ProjectName", "計畫名稱");
+        XLabel10.Text= PageLangs.Get("EForm106_PlanName", "計畫名稱");
         XLabel37.Text= PageLangs.Get("EForm106_IndustryUnivCoopTotalCost", "「含稅」總費用");
         XLabel39.Text= PageLangs.Get("EForm106_PaymentTerms", "付款條件");
         XLabel40.Text= PageLangs.Get("EForm106_InternalConsStartDate", "期間，起");
@@ -440,11 +440,11 @@
         XLabel42.Text= PageLangs.Get("EForm106_IndustryUnivCoopIPRType", "成果的智財權");
         XLabel45.Text= PageLangs.Get("EForm106_ICreditBankLineofCredit", "授信額度");
         XLabel34.Text= PageLangs.Get("EForm106_CreditBankStartDate", "授信期間，起");
-        XLabel36.Text= PageLangs.Get("EForm106_CreditBankEndDate", "，迄");
+        XLabel36.Text= PageLangs.Get("EForm106_ENDDate", "，迄");
         XLabel43.Text= PageLangs.Get("EForm106_Guar", "擔保");
         XLabel46.Text= PageLangs.Get("EForm106_Upload5a", "[上傳報價單/商品提報單]");
-        lblTitl11_5A.Text= PageLangs.Get("EForm106_lblTitl11_5A", "以");
-        lblTitl12_5A.Text= PageLangs.Get("EForm106_lblTitl12_5A", "為上限");
+        lblTitl11_5A.Text= PageLangs.Get("EForm106_lblTitl4by", "以");
+        lblTitl12_5A.Text= PageLangs.Get("EForm106_lblTitl5upper", "為上限");
         lblUpload1_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
         #endregion
 
