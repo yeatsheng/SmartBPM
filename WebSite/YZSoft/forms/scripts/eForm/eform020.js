@@ -110,13 +110,13 @@ function initMM(mon) {
 //    return true;
 //}
 function IsImportantDiffValueChange(val, e, target) {
+
     if (val == "1" || val == true) {
         $(target).find('input').val('1');
         $("input[name = 'chkImportantDiff']").prop("checked", true);
-        $('#divIsImportantDiff').removeClass('d-none');
-    }
-    else {
-        $('#divIsImportantDiff').addClass('d-none');
+        $('#divImportantDiff').removeClass('d-none');
+    } else {
+        $('#divImportantDiff').addClass('d-none');
         $(target).find('input').val('0');
         $("input[name = 'chkImportantDiff']").prop("checked", false);
         $('#txtTrackingLastItem textarea').val('');
@@ -200,7 +200,8 @@ function checkPostRPTIsDiff() {
             }
             TOPCO.showLoading(false);
         } else {
-            $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8')));
+            $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8').text(validateMsg['NoProfitandLossDataValue'])));
+            //$('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8')));
             $('#trData').addClass('d-none');
             TOPCO.showLoading(false);
         }

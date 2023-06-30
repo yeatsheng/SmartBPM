@@ -263,7 +263,7 @@
                                 <aspxform:XTextBox ID="hidIsImportantDiff" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                        <div id="divIsImportantDiff" class="d-none">
+                        <div id="divImportantDiff" class="d-none">
                             <div class="row TBborder">
                                 <div class="col-2 Title bg-gray">
                                     <%=PageLangs.Get("EForm020_TrackingLastItem", "上期追蹤事項")%>
@@ -340,8 +340,8 @@
                     TopicValue: '<%= PageLangs.Get("eform020_validate_txtTopic","主旨為必填！") %>',
                     DeptNoValue: '<%= PageLangs.Get("eform020_validate_atcDeptNo","業務部門為必填！") %>',
                     ChargeEmpValue: '<%= PageLangs.Get("eform020_validate_atcChargeEmp","負責人員為必填！") %>',
+                    NoProfitandLossDataValue: '<%= PageLangs.Get("eform020_NoProfitandLossData","無損益數據資料") %>',
                 };
-
 
                 var now = new Date();
                 var year = now.getFullYear();
@@ -367,9 +367,9 @@
                     if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff == true) {
                         $('#hidIsImportantDiff').find('input').val('1');
                         $("input[name = 'chkImportantDiff']").prop("checked", true);
-                        $('#divIsImportantDiff').removeClass('d-none');
+                        $('#divImportantDiff').removeClass('d-none');
                     } else {
-                        $('#divIsImportantDiff').addClass('d-none');
+                        $('#divImportantDiff').addClass('d-none');
                         $('#hidIsImportantDiff').find('input').val('0');
                         $("input[name = 'chkImportantDiff']").prop("checked", false);
                         $('#txtTrackingLastItem textarea').val('');
@@ -381,7 +381,7 @@
                 if (agent.FormTablesByName['FRM020_D1'].Rows.length > 0) {
                     $('#trData').removeClass('d-none');
                 } else {
-                    $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8')));
+                    $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8').text('<%= PageLangs.Get("eform020_NoProfitandLossData","無損益數據資料") %>')));
                     $('#trData').addClass('d-none');
                 }
             });
