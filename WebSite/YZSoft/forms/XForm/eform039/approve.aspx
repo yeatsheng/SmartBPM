@@ -30,6 +30,7 @@
         hidItemType.XDataBind = hidItemType.GetBPMBindingString(d1Table);
         lblBeforeAssetNo.XDataBind = lblBeforeAssetNo.GetBPMBindingString(d1Table);
 
+        tableD1.SetGridAttr(d1Table, trCounts: 2);
 
         hidBpStation.Value = GetBPstation();
 
@@ -163,7 +164,7 @@
                         <input type="hidden" id="hidBpStation" runat="server">
                     </div>
                     <div class="mt-4 mb-4">
-                        <table id="tableD1" runat="server" class="table table-bordered" xdatasource="DataSource:BPMFORMDBConnString;TableName:FRM039_D1" dynamicarea="1,2">
+                        <table id="tableD1" runat="server" class="table table-bordered">
                             <thead class="table-secondary">
                                 <tr class="text-center">
                                     <%--<td>序號</td>--%>

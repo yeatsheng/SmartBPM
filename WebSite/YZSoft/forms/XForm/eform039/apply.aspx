@@ -39,7 +39,7 @@
         ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "5"), "上海"), "5"));
         ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "6"), "其他(大陸地區)"), "6"));
 
-        tableD1.SetGridAttr(d1Table);
+        tableD1.SetGridAttr(d1Table, trCounts: 2);
         ddlItemType.XDataBind = ddlItemType.GetBPMBindingString(d1Table);
         hidItemName.XDataBind = hidItemName.GetBPMBindingString(d1Table);
 
@@ -188,7 +188,7 @@
                                 <td class="table-secondary  text-center align-middle col-3">
                                     <span class="font-red">*</span>
                                     <aspxform:XLabel ID="lblOffAreaTitle" runat="server"></aspxform:XLabel>
-                                    
+
                                 </td>
                                 <td class="col-9 text-left">
                                     <aspxform:XDropDownList ID="ddlOffArea" runat="server" CssClass="w-25">
