@@ -81,7 +81,7 @@ public class FRM055Service
     {
         using (var ee = GetExecutionEngineByCococde(cocode))
         {
-            var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo2 as v_memo, a. suvisor, c.surank from frm055_employees a 
+            var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo1 as v_memo, a. suvisor, c.surank from frm055_employees a 
 inner join dmb005 b on a.cocode = b.cocode and a.empno = b.empno and a.year = b.year and a.helf = b.helf 
 inner join frm055_dept_group c on a.cocode = c.cocode and a.suvisor = c.supervisor and a.deptno = c.deptno and a.group_id = c.groupid
 where a.year = :year and a.helf = :helf and a.cocode = :cocode and a.deptno = :deptno and a.suvisor = :suvisor order by a.empno";
@@ -196,7 +196,7 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
         {
             var sqls = new List<string>();
             var target_value = Convert.ToInt16(target);
-            sqls.Add(@"select " + surank + " as surank, 0 as rank, cast('直屬主管' as nvarchar2(10)) as jobtitle, signuser01 as score, v_memo2 as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+            sqls.Add(@"select " + surank + " as surank, 0 as rank, cast('直屬主管' as nvarchar2(10)) as jobtitle, signuser01 as score, v_memo1 as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
             for (int i = 1; i <= target_value; i++)
             {
                 sqls.Add(@"select " + surank + " as surank, " + i + " as rank, (select jobtitle from frm055_title_setting where rank = '" + i + "' and groupid = :groupid and empno = :suvisor and year = :year and helf = :helf) as jobtitle, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
