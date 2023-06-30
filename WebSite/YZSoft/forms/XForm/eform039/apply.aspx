@@ -39,7 +39,8 @@
         ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "5"), "上海"), "5"));
         ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "6"), "其他(大陸地區)"), "6"));
 
-        tableD1.SetGridAttr(d1Table, trCounts: 2);
+        //tableD1.SetGridAttr(d1Table, trCounts: 2);
+        tableD1.SetGridAttr(d1Table, trCounts: 1);
         ddlItemType.XDataBind = ddlItemType.GetBPMBindingString(d1Table);
         hidItemName.XDataBind = hidItemName.GetBPMBindingString(d1Table);
 
