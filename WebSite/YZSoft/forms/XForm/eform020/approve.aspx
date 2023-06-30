@@ -156,31 +156,31 @@
                             </thead>
                             <tbody>
                                 <tr id="trData" class="BorderedA">
-                                    <td class="BorderedA text-left pl-0">
+                                    <td class="BorderedA text-left pl-0 align-middle">
                                         <aspxform:XTextBox ID="hidacct_attr_name" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblacct_attr_name" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="BorderedA text-right pr-0">
+                                    <td class="BorderedA text-right pr-0 align-middle">
                                         <aspxform:XTextBox ID="hidActual_Amt" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblActual_Amt" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="BorderedA text-right pr-0">
+                                    <td class="BorderedA text-right pr-0 align-middle">
                                         <aspxform:XTextBox ID="hidBG_Amt" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblBG_Amt" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="BorderedA text-right pr-0">
+                                    <td class="BorderedA text-right pr-0 align-middle">
                                         <aspxform:XTextBox ID="hidDiff_Amt" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblDiff_Amt" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="BorderedA text-right pr-0">
+                                    <td class="BorderedA text-right pr-0 align-middle">
                                         <aspxform:XTextBox ID="hidDiff_Rate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblDiff_Rate" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="BorderedA text-right pr-0">
+                                    <td class="BorderedA text-right pr-0 align-middle">
                                         <aspxform:XTextBox ID="hidAch_Rate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblAch_Rate" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="BorderedA text-left">
+                                    <td class="BorderedA text-left align-middle">
                                         <aspxform:XLabel ID="lblDifferenceDesc" runat="server"></aspxform:XLabel>
                                     </td>
 
