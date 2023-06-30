@@ -167,4 +167,48 @@ public class eForm010 : YZServiceHandler
 
         return tResultsum.ToString();
     }
+
+        /// <summary>
+    /// 檢核該合約表單是否為該「合約案號」的最新合約表單
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string ChecklatestContract(HttpContext context)
+    {
+
+        var coCode = context.Request.QueryString["cocode"];
+        var FormInstID = context.Request.QueryString["FormInstID"];
+        var ContractCode = context.Request.QueryString["ContractCode"];
+
+        DataTable BPMlatestContractDT =_frmSrv.CheckBPMlatestContract(coCode,FormInstID,ContractCode);
+
+        DataTable K2latestContractDT =_frmSrv.CheckK2latestContract(coCode,FormInstID,ContractCode);
+
+        DataTable EFlatestContractDT =_frmSrv.CheckEFlatestContract(coCode,FormInstID,ContractCode);
+
+       string tResult = "";
+
+        if (BPMlatestContractDT.Rows.Count > 0)
+        {
+            tResult = BPMlatestContractDT.Rows[0]["CNT"].ToString().Trim();
+        }
+
+        if(BPMlatestContractDT.Rows.Count ==0)
+        {
+            if (K2latestContractDT.Rows.Count > 0)
+            {
+                tResult = K2latestContractDT.Rows[0]["CNT"].ToString().Trim();
+            }
+        }
+
+        if(BPMlatestContractDT.Rows.Count==0 && K2latestContractDT.Rows.Count==0)
+        {
+            if (EFlatestContractDT.Rows.Count > 0)
+            {
+                tResult = EFlatestContractDT.Rows[0]["CNT"].ToString().Trim();
+            }
+        }
+
+        return tResult;
+    }
 }

@@ -162,7 +162,7 @@ public class FRM010Service
         }
     }
 
-    public DataTable CheckBPMlatestContract(string cocode, string AttachForm, string FormInstID)
+    public DataTable CheckBPMlatestContract(string cocode, string AttachForm, string ContractCode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -174,8 +174,43 @@ public class FRM010Service
                         and BPMInstTasks.State ='Approved'
                         and FRM106.CoCode ='{0}'
                         and FRM106.FormInstID ='{1}'
-                        and FRM106.FormInstID ='{2}' 
-                                     ", cocode, AttachForm, FormInstID);
+                        and FRM106.ContractCode ='{2}' 
+                                     ", cocode, AttachForm, ContractCode);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable CheckK2latestContract(string cocode, string AttachForm, string ContractCode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.K2DBConnString))
+        {
+            var sql = string.Format(@"
+                        select COUNT(*) AS CNT FROM FRM106
+                        where 1=1
+                        and FRM106.Status ='FILED'
+                        and FRM106.Action = 'FINISH'
+                        and FRM106.CoCode ='{0}'
+                        and FRM106.FormInstID ='{1}'
+                        and FRM106.ContractCode ='{2}' 
+                                     ", cocode, AttachForm, ContractCode);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable CheckEFlatestContract(string cocode, string AttachForm, string ContractCode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var sql = string.Format(@"
+                        select COUNT(*) AS CNT from odmga106,resda 
+
+                        where (cocode ='HXX' or cocode ='H01')
+                        and odmga106.odmga106001 = resda.resda001
+                        and odmga106.odmga106002 = resda.resda002
+                        and odmga106.odmga106002 ='{1}'
+                        and odmga106.contractcode ='{2}'
+                        and resda.resda021='2'
+                                     ", cocode, AttachForm, ContractCode);
             return ee.ExecuteDataTable(sql);
         }
     }
