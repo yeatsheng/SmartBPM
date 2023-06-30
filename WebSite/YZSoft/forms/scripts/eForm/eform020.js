@@ -63,14 +63,14 @@ function YYYYValueChange(val, e, target) {
         var mon = 12;
         initMM(mon);
     }
-    if (val != '') { checkPostRPTIsDiff1Test(); }
+    if (val != '') { checkPostRPTIsDiff(); }
     //console.log('yyyy:' + $(target).parent().find('select option:selected').text());
     return true;
 }
 function MMValueChange(val, e, target) {
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    if (val != '') { checkPostRPTIsDiff1Test(); }
+    if (val != '') { checkPostRPTIsDiff(); }
     //console.log('mm:' + $(target).parent().find('select option:selected').text());
     return true;
 }
@@ -132,7 +132,7 @@ function atcDempNoValueChange(e, row, text) {
         $('#hidGroupDeptName input').val(row.GROUPNAME);
         $('#hidLeader input').val(row.LEADER);
         $('#hidLeaderName input').val(row.LEADERNAME);
-        checkPostRPTIsDiff1Test();
+        checkPostRPTIsDiff();
     }
 }
 function atcChargeEmpValueChange(e, row, text) {
@@ -148,7 +148,7 @@ function GetFormatDate(val, stre, el) {
     return false;
 }
 //取得損益數據資料
-function checkPostRPTIsDiff1Test() {
+function checkPostRPTIsDiff() {
     $('#hidAchievementDate input').val($('#hidYYYY').find('input').val() + '-' + $('#hidMM').find('input').val() + '-' + '01');
     var strYM = $('#hidYYYY').find('input').val() + $('#hidMM').find('input').val();
     var deptno = $('#atcDept_txt_Value').val();

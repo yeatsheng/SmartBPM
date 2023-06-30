@@ -24,7 +24,6 @@
         lblDeptTitle.Text = PageLangs.Get("EForm020_Dept", "業務部門");
         lblChargeEmpTitle.Text = PageLangs.Get("EForm020_ChargeEmp", "負責人員");
         lblTopicTitle.Text = PageLangs.Get("EForm020_Topic", "主旨");
-
         ddlAchievementDateByYYYY.XDataBind = ddlAchievementDateByYYYY.GetBPMBindingString(masterTable);
         hidYYYY.XDataBind = hidYYYY.GetBPMBindingString(masterTable);
         hidYYYY.HiddenExpress = string.Format("javascript('YYYYValueChange',{0})", ddlAchievementDateByYYYY.XDataBind);
@@ -73,9 +72,9 @@
         hidBI_RPT_ID.XDataBind = hidBI_RPT_ID.GetBPMBindingString(d1Table);
         hidAcct_attr_id.XDataBind = hidAcct_attr_id.GetBPMBindingString(d1Table);
 
-        chkIsImportantDiff.XDataBind = chkIsImportantDiff.GetBPMBindingString(masterTable);
         hidIsImportantDiff.XDataBind = hidIsImportantDiff.GetBPMBindingString(masterTable);
-        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkIsImportantDiff.XDataBind);
+        chkImportantDiff.XDataBind = chkImportantDiff.GetBPMBindingString(masterTable);
+        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkImportantDiff.XDataBind);
 
         txtTrackingLastItem.XDataBind = txtTrackingLastItem.GetBPMBindingString(masterTable);//上期追蹤事項
         txtTrackingItem.XDataBind = txtTrackingItem.GetBPMBindingString(masterTable);//本期追蹤事項
@@ -85,7 +84,10 @@
         {
             hidBpStation.Value = GetBPstation();
         }
-
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+        }
         Bind(srv);//資料綁定autoComplete
     }
     /// <summary>
@@ -256,7 +258,7 @@
                                 <%=PageLangs.Get("EForm020_ImportantDiff", "重大差異")%>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XCheckBox ID="chkIsImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" />
                                 <span><%=PageLangs.Get("EForm020_chkImportantDiff", "有重大差異追蹤表")%> </span>
                                 <aspxform:XTextBox ID="hidIsImportantDiff" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -338,10 +340,8 @@
                     TopicValue: '<%= PageLangs.Get("eform020_validate_txtTopic","主旨為必填！") %>',
                     DeptNoValue: '<%= PageLangs.Get("eform020_validate_atcDeptNo","業務部門為必填！") %>',
                     ChargeEmpValue: '<%= PageLangs.Get("eform020_validate_atcChargeEmp","負責人員為必填！") %>',
-                    FileLengthValue: '<%= PageLangs.Get("eform020_validate_FileUploadError","請上傳相關附加檔案，謝謝！") %>',
                 };
-                $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8')));
-                $('#trData').addClass('d-none');
+
 
                 var now = new Date();
                 var year = now.getFullYear();
@@ -363,6 +363,27 @@
                     initMM(mon);
                 }
 
+                if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff != null) {
+                    if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff == true) {
+                        $('#hidIsImportantDiff').find('input').val('1');
+                        $("input[name = 'chkImportantDiff']").prop("checked", true);
+                        $('#divIsImportantDiff').removeClass('d-none');
+                    } else {
+                        $('#divIsImportantDiff').addClass('d-none');
+                        $('#hidIsImportantDiff').find('input').val('0');
+                        $("input[name = 'chkImportantDiff']").prop("checked", false);
+                        $('#txtTrackingLastItem textarea').val('');
+                        $('#txtTrackingItem textarea').val('');
+                        $('#txtImprovementContent textarea').val('');
+                    }
+                }
+
+                if (agent.FormTablesByName['FRM020_D1'].Rows.length > 0) {
+                    $('#trData').removeClass('d-none');
+                } else {
+                    $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8')));
+                    $('#trData').addClass('d-none');
+                }
             });
 
         </script>
