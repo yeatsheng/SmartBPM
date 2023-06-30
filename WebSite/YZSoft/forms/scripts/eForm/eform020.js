@@ -93,32 +93,12 @@ function initMM(mon) {
     }
 }
 
-//function IsImportantDiffValueChange(val, e, target) {
-//    if (val == "1") {
-//        $(target).find('input').val('1');
-//        $('#divIsImportantDiff').removeClass('d-none');
-//        //console.log('y:' + val);
-//    }
-//    else {
-//        $('#divIsImportantDiff').addClass('d-none');
-//        $(target).find('input').val('0');
-//        //console.log('n:' + val);
-//        $('#txtTrackingLastItem textarea').val('');
-//        $('#txtTrackingItem textarea').val('');
-//        $('#txtImprovementContent textarea').val('');
-//    }
-//    return true;
-//}
 function IsImportantDiffValueChange(val, e, target) {
 
-    if (val == "1" || val == true) {
-        $(target).find('input').val('1');
-        $("input[name = 'chkImportantDiff']").prop("checked", true);
+    if (val == "1") {
         $('#divImportantDiff').removeClass('d-none');
     } else {
         $('#divImportantDiff').addClass('d-none');
-        $(target).find('input').val('0');
-        $("input[name = 'chkImportantDiff']").prop("checked", false);
         $('#txtTrackingLastItem textarea').val('');
         $('#txtTrackingItem textarea').val('');
         $('#txtImprovementContent textarea').val('');

@@ -28,8 +28,10 @@
         hidAchievementDate.XDataBind = lblAchievementDate.GetBPMBindingString(masterTable);
         lblAchievementDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAchievementDate.XDataBind);
 
+        hidDeptNo.XDataBind = hidDeptNo.GetBPMBindingString(masterTable);
         lblDeptName.XDataBind = lblDeptName.GetBPMBindingString(masterTable);
 
+        hidChargeEmp.XDataBind = hidChargeEmp.GetBPMBindingString(masterTable);
         lblChargeEmpName.XDataBind = lblChargeEmpName.GetBPMBindingString(masterTable);
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
 
@@ -54,8 +56,7 @@
         lblDifferenceDesc.XDataBind = lblDifferenceDesc.GetBPMBindingString(d1Table);
 
         chkIsImportantDiff.XDataBind = chkIsImportantDiff.GetBPMBindingString(masterTable);
-        hidIsImportantDiff.XDataBind = hidIsImportantDiff.GetBPMBindingString(masterTable);
-        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkIsImportantDiff.XDataBind);
+        hidImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkIsImportantDiff.XDataBind);
 
 
         uctTrackingLastItem.XDataBind = uctTrackingLastItem.GetBPMBindingString(masterTable);
@@ -116,6 +117,7 @@
                                 <aspxform:XLabel ID="lblDeptTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-5 ContentB">
+                                <aspxform:XTextBox ID="hidDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblDeptName" runat="server"> </aspxform:XLabel>
                             </div>
                         </div>
@@ -124,6 +126,7 @@
                                 <aspxform:XLabel ID="lblChargeEmpTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-5 ContentB">
+                                <aspxform:XTextBox ID="hidChargeEmp" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblChargeEmpName" runat="server"> </aspxform:XLabel>
                             </div>
                         </div>
@@ -195,10 +198,10 @@
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <aspxform:XCheckBox ID="chkIsImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" Enabled="false" />
                                 <span class="text-center"><%=PageLangs.Get("EForm020_chkImportantDiff", "有重大差異追蹤表")%> </span>
-                                <aspxform:XTextBox ID="hidIsImportantDiff" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidImportantDiff" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                        <div id="divIsImportantDiff" class="d-none">
+                        <div id="divImportantDiff" class="d-none">
                             <div class="row TBborder">
                                 <div class="col-2 Title bg-gray">
                                     <%=PageLangs.Get("EForm020_TrackingLastItem", "上期追蹤事項")%>

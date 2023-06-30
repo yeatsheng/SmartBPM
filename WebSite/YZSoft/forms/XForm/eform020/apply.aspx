@@ -72,9 +72,9 @@
         hidBI_RPT_ID.XDataBind = hidBI_RPT_ID.GetBPMBindingString(d1Table);
         hidAcct_attr_id.XDataBind = hidAcct_attr_id.GetBPMBindingString(d1Table);
 
-        hidIsImportantDiff.XDataBind = hidIsImportantDiff.GetBPMBindingString(masterTable);
-        chkImportantDiff.XDataBind = chkImportantDiff.GetBPMBindingString(masterTable);
-        hidIsImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkImportantDiff.XDataBind);
+        chkIsImportantDiff.XDataBind = chkIsImportantDiff.GetBPMBindingString(masterTable);
+        hidImportantDiff.HiddenExpress = string.Format("javascript('IsImportantDiffValueChange',{0})", chkIsImportantDiff.XDataBind);
+
 
         txtTrackingLastItem.XDataBind = txtTrackingLastItem.GetBPMBindingString(masterTable);//上期追蹤事項
         txtTrackingItem.XDataBind = txtTrackingItem.GetBPMBindingString(masterTable);//本期追蹤事項
@@ -258,9 +258,9 @@
                                 <%=PageLangs.Get("EForm020_ImportantDiff", "重大差異")%>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XCheckBox ID="chkImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkIsImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" />
                                 <span><%=PageLangs.Get("EForm020_chkImportantDiff", "有重大差異追蹤表")%> </span>
-                                <aspxform:XTextBox ID="hidIsImportantDiff" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidImportantDiff" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div id="divImportantDiff" class="d-none">
@@ -362,22 +362,7 @@
                 } else {
                     initMM(mon);
                 }
-
-                if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff != null) {
-                    if (agent.FormTablesByName['FRM020'].Rows[0].IsImportantDiff == true) {
-                        $('#hidIsImportantDiff').find('input').val('1');
-                        $("input[name = 'chkImportantDiff']").prop("checked", true);
-                        $('#divImportantDiff').removeClass('d-none');
-                    } else {
-                        $('#divImportantDiff').addClass('d-none');
-                        $('#hidIsImportantDiff').find('input').val('0');
-                        $("input[name = 'chkImportantDiff']").prop("checked", false);
-                        $('#txtTrackingLastItem textarea').val('');
-                        $('#txtTrackingItem textarea').val('');
-                        $('#txtImprovementContent textarea').val('');
-                    }
-                }
-
+                 
                 if (agent.FormTablesByName['FRM020_D1'].Rows.length > 0) {
                     $('#trData').removeClass('d-none');
                 } else {
