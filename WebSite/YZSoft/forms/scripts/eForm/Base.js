@@ -495,7 +495,12 @@ TOPCO = {
         $acTableObj.find('input').val('');
         $result.remove();
         AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
-    }//清空自動完成舊資料來源選項(配合CacheName)
+    },//清空自動完成舊資料來源選項(配合CacheName)
+    clearUploadFiles: function () {
+        var $attAttachFiles = $('#uceFormFileUpload_attAttachFiles');
+        $attAttachFiles.find('input[type="text"]').val('');
+        $attAttachFiles.find('div[uploadid=""]').remove();
+    }//刪除所有附加檔案
 };
 
 try {
