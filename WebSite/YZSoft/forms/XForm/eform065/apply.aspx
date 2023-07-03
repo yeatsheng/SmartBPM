@@ -21,7 +21,7 @@
 
         var srv = new FRM065Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform065_FormName", "滿意度後續追蹤表");
-        
+
         dtpDate.XDataBind = dtpDate.GetBPMBindingString(masterTable, colName: "AcceptDate");
         atcAcceptorNo.XDataBindValue = atcAcceptorNo.GetBPMBindingString(masterTable, colName: "AcceptDeptName");
         txtCompany.XDataBind = txtCompany.GetBPMBindingString(masterTable);
@@ -284,6 +284,22 @@
             $('#hidAcceptDate input').val(formatedDate);
         });
         validateMsg = {
+            atcAcceptorNo: '<%= PageLangs.Get("eform065_validate_atcAcceptorNo","未選擇受理人") %>',
+            txtCompany: '<%= PageLangs.Get("eform065_validate_txtCompany","未輸入客戶公司") %>',
+            txtDepartment: '<%= PageLangs.Get("eform065_validate_txtDepartment","未輸入客戶部門") %>',
+            txtProduct: '<%= PageLangs.Get("eform065_validate_txtProduct","未輸入產品別") %>',
+            txtCustomer: '<%= PageLangs.Get("eform065_validate_txtCustomer","未輸入客戶姓名") %>',
+            rblSatisfy1: '<%= PageLangs.Get("eform065_validate_rblSatisfy1","未選擇客訴原因-人員素質") %>',
+            rblSatisfy2: '<%= PageLangs.Get("eform065_validate_rblSatisfy2","未選擇客訴原因-供貨環境") %>',
+            rblSatisfy3: '<%= PageLangs.Get("eform065_validate_rblSatisfy3","未選擇客訴原因-實體產品") %>',
+            rblSatisfy4: '<%= PageLangs.Get("eform065_validate_rblSatisfy4","未選擇客訴原因-銷售服務") %>',
+            rblSatisfy5: '<%= PageLangs.Get("eform065_validate_rblSatisfy5","未選擇客訴原因-資訊提供") %>',
+            txtSatisfy1_Other: '<%= PageLangs.Get("eform065_validate_txtSatisfy1_Other","未輸入客訴原因-人員素質-其他") %>',
+            txtSatisfy2_Other: '<%= PageLangs.Get("eform065_validate_txtSatisfy2_Other","未輸入客訴原因-供貨環境-其他") %>',
+            txtSatisfy3_Other: '<%= PageLangs.Get("eform065_validate_txtSatisfy3_Other","未輸入客訴原因-實體產品-其他") %>',
+            txtSatisfy4_Other: '<%= PageLangs.Get("eform065_validate_txtSatisfy4_Other","未輸入客訴原因-銷售服務-其他") %>',
+            txtSatisfy5_Other: '<%= PageLangs.Get("eform065_validate_txtSatisfy5_Other","未輸入客訴原因-資訊提供-其他") %>',
+            txtSuggest: '<%= PageLangs.Get("eform065_validate_txtSuggest","未輸入客戶具體建議") %>',
         };
         valueText = {
         };

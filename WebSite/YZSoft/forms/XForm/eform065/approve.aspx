@@ -19,6 +19,7 @@
     {
         var masterTable = "FRM065";
         var bpStation = GetBPstation();
+        hidBpStation.Value = bpStation;
         if (bpStation == "A")
         {
             lblMethod.Visible = false;
@@ -283,6 +284,7 @@
             $('input[name=rblSatisfy5]').attr("disabled", true);
         });
         validateMsg = {
+            txtMethod: '<%= PageLangs.Get("eform065_validate_txtMethod","未輸入") %>', 
         };
         valueText = {
         };
