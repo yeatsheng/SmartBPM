@@ -384,9 +384,10 @@
                                             }
 
                                             if (targetresult == '106' && ContractCodeJS != '' && ContractCodeJS != undefined) {
+                                                if (ContractuseTimes == '') { ContractuseTimes = '0' };
                                                 debugger
                                                 $('#divContractCode').show();
-                                                document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = ContractCodeJS;
+                                                document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = ContractCodeJS + '[' + ContractuseTimes + ']';
                                                 $('#hidContractCode input').val(ContractCodeJS)
                                                 var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
                                                 link.removeAttribute('disabled');

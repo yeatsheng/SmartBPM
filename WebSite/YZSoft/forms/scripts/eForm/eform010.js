@@ -1,8 +1,7 @@
 ﻿
 function DoTransaction(data) {
-   
     TOPCO.tempData = data;
-    
+   
     if (!validation(data)) return false;
 
     TOPCO.showLoading();
@@ -187,6 +186,8 @@ function lblIsGroupProjecttran(val, e, target) {
     }
     
 }
+
+
 
 
 

@@ -29,13 +29,15 @@
         chkIsAddOtherSeal.XDataBind = chkIsAddOtherSeal.GetBPMBindingString(masterTable);
         lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
         lblDocumentType_OtherDesc.XDataBind = lblDocumentType_OtherDesc.GetBPMBindingString(masterTable);
-        hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
+        linkContractCode.XDataBind = linkContractCode.GetBPMBindingString(masterTable);
+        lblContractCode.XDataBind = lblContractCode.GetBPMBindingString(masterTable);
         chkOrigDoc.XDataBind = chkOrigDoc.GetBPMBindingString(masterTable);
         #endregion
         
-        lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
-      
-     
+        lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);        
+        lblContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", lblContractCode.XDataBind);
+
+
 
     }
 
@@ -53,7 +55,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305121"></script>
+    <script src="../../scripts/eForm/eform010.js?202305122"></script>
 </head>
 <body>
     <form runat="server">
@@ -135,8 +137,8 @@
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                             <div class="col-10 tr-box AlignL">                                                                                                                      
-                               <aspxform:XHyperLink ID="linkContractCode" runat="server" Target="_blank"></aspxform:XHyperLink>
-                                <aspxform:XTextBox ID="hidContractCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                               <aspxform:XHyperLink ID="linkContractCode" runat="server" Target="_blank"></aspxform:XHyperLink>                               
+                                <aspxform:XLabel ID="lblContractCode" runat="server" for="test1"></aspxform:XLabel>                               
                              </div>                     
                         </div>                                     
                     </div>
@@ -184,6 +186,27 @@
             validateMsg = {
                 IsGroupProjectValueY: '<%= PageLangs.Get("EForm010_Msg_IsGroupProjectY","是") %>',
                 IsGroupProjectValueN: '<%= PageLangs.Get("EForm010_Msg_IsGroupProjectN","否") %>',
+            }
+
+            function linkContractCode(val, e, target) {
+
+                if (val != '') {
+                    $('#divContractCode').show();
+                    document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = val;
+                    var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
+                    link.removeAttribute('disabled');
+                    var coCode = YZSoft.LoginUser.CoCode;
+                    var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
+                    if (PreSiteURL != "" && PreSiteURL != undefined) {
+                        
+                        link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + val;
+                    }
+                }
+                else {
+
+                    $('#divContractCode').hide();
+                }
+
             }
         </script>
     </form>
