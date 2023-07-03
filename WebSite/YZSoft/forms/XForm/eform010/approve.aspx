@@ -29,7 +29,8 @@
         chkIsAddOtherSeal.XDataBind = chkIsAddOtherSeal.GetBPMBindingString(masterTable);
         lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
         lblDocumentType_OtherDesc.XDataBind = lblDocumentType_OtherDesc.GetBPMBindingString(masterTable);
-        
+        hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
+        chkOrigDoc.XDataBind = chkOrigDoc.GetBPMBindingString(masterTable);
         #endregion
         
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
@@ -126,6 +127,30 @@
                                 <aspxform:XLabel ID="lblDocumentType_OtherDesc" runat="server"></aspxform:XLabel>
                              </div>                     
                         </div>                                     
+                    </div>
+
+                    <div class="row TBborder" id="divContractCode">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_ContractCode", "合約案號")%>
+                        </div>
+                         <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-10 tr-box AlignL">                                                                                                                      
+                               <aspxform:XHyperLink ID="linkContractCode" runat="server" Target="_blank"></aspxform:XHyperLink>
+                                <aspxform:XTextBox ID="hidContractCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                             </div>                     
+                        </div>                                     
+                    </div>
+
+                     <div class="row TBborder"  >
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_OrigDoc", "正本繳回歸檔")%>
+                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XCheckBox ID="chkOrigDoc" runat="server" checkedValue="1" class="form-check-input" />
+                               
+                            </div>
+                        </div>
                     </div>
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>

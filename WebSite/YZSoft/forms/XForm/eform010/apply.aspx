@@ -45,8 +45,8 @@
         hidDocumentType.XDataBind = hidDocumentType.GetBPMBindingString(masterTable);
         txtDocumentType_OtherDesc.XDataBind = txtDocumentType_OtherDesc.GetBPMBindingString(masterTable);
         hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
-
-
+        chkOrigDoc.XDataBind = chkOrigDoc.GetBPMBindingString(masterTable);
+        
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -210,6 +210,18 @@
                         </div>                                     
                     </div>
 
+                     <div class="row TBborder" style="display:none" >
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_OrigDoc", "正本繳回歸檔")%>
+                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XCheckBox ID="chkOrigDoc" runat="server" checkedValue="1" class="form-check-input" />
+                               
+                            </div>
+                        </div>
+                    </div>
+
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -298,8 +310,7 @@
                         mutations.forEach(function (mutation) {
 
                             var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-                            document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = atcAttachForm;
-
+                            
                             // target = 'A.106.23.1234';
                             if (atcAttachForm != "" && atcAttachForm != undefined) {
 
@@ -349,51 +360,59 @@
                                         }
                                     });
                                 }
+                                if (ContractCodeJS != '') {
 
-                                if (parseInt(ContractuseTimes) > 0) {
+                                    if (parseInt(ContractuseTimes) > 0) {
 
-                                    alert(validateMsg['ContractUsageCountValue'] + '\n');
+                                        alert(validateMsg['ContractUsageCountValue'] + '\n');
+                                    }
+                                    else {
+
+                                        if (ChecklatestContract != "" && ChecklatestContract != undefined) {
+
+                                            var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
+
+                                            var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
+
+                                            if (isEnglishLetter) {
+                                                var result = atcAttachForm.replace(/^[^.]*\./, '');
+                                                targetresult = result.substring(0, 3);
+
+                                            } else {
+                                                targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
+
+                                            }
+
+                                            if (targetresult == '106' && ContractCodeJS != '' && ContractCodeJS != undefined) {
+                                                debugger
+                                                $('#divContractCode').show();
+                                                document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = ContractCodeJS;
+                                                $('#hidContractCode input').val(ContractCodeJS)
+                                                var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
+                                                link.removeAttribute('disabled');
+                                                var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
+                                                if (PreSiteURL != "" && PreSiteURL != undefined) {
+                                                    ////link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=J10&qsCode=2023020901';//測試
+                                                    link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + ContractCodeJS;
+                                                }
+                                            }
+                                            else {
+
+                                                $('#divContractCode').hide();
+                                            }
+                                        } else {
+
+                                            alert(validateMsg['ChecklatestContractValue'] + '\n');
+
+                                        }
+                                    }
                                 }
                                 else {
-
-                                    if (ChecklatestContract != "" && ChecklatestContract != undefined) {
-
-                                        var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
-
-                                        var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
-
-                                        if (isEnglishLetter) {
-                                            var result = atcAttachForm.replace(/^[^.]*\./, '');
-                                            targetresult = result.substring(0, 3);
-
-                                        } else {
-                                            targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
-
-                                        }
-
-                                        if (targetresult == '106') {
-                                            debugger
-                                            $('#divContractCode').show();
-
-
-
-                                            var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
-                                            link.removeAttribute('disabled');
-                                            var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
-                                            if (PreSiteURL != "" && PreSiteURL != undefined) {
-                                                ////link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=J10&qsCode=2023020901';//測試
-                                                link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + ContractCodeJS;
-                                            }
-                                        }
-                                        else {
-
-                                            $('#divContractCode').hide();
-                                        }
-                                    } else {
-
-                                        alert(validateMsg['ChecklatestContractValue'] + '\n');
-
-                                    }
+                                    alert('沒有合約案號');
+                                    debugger
+                                                                    
+                                        document.querySelector('.yz-xform-field-attachments-item').style.display = 'none';
+                                   
                                 }
                             }
                             else {
