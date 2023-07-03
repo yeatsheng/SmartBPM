@@ -252,11 +252,15 @@ function PlatValueChange(val, e, target) {
     return true;
 }
 function ChangeColumnTypeValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    if (val === '0')
+        $(target).find('input').val($(target).parent().find('#txtChangeColumnName input').val());
+    else
+        $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
 function ChangeColumnTypeValueChange1(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').attr('key'));
+    if (val !== '0')
+        $(target).find('input').val($(target).parent().find('select option:selected').attr('key'));
     return true;
 }
 function ControlTypeValueChange(val, e, target) {

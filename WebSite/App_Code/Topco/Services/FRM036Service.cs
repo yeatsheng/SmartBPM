@@ -861,7 +861,8 @@ public class FRM036Service
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkTypeName");
+        var APIName = cocode.Equals("Z") ? "GetZWorkTypeName" : "GetWorkTypeName";
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { CoCode = cocode, WorkTypeNo = worktypeno };
         try
         {
@@ -1021,7 +1022,7 @@ public class FRM036Service
         dt.Columns.Add("LAYER_DESC2");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("H") ? "GetWorkTypes" : "GetZWorkTypes";
+        var APIName = cocode.Equals("Z") ? "GetZWorkTypes" : "GetWorkTypes";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { };
         if (cocode.Equals("Z"))
