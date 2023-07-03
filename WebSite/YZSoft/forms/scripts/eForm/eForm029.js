@@ -510,6 +510,21 @@ function loadApproveData() {
             $("#divSetupUsagerTable").hide();
         }
     }
+
+    if (bpStation == "B") {
+        var misAdminID = TOPCO.getBPRoleUser(data.FRM029.MisAdminBpRoleId, YZSoft.LoginUser.coCode);
+        if (misAdminID.length != 0) {
+            if (misAdminID[0].userId != YZSoft.LoginUser.Account) {
+                $('#ccReceiver input').prop('readonly', true);
+                $('#btnAdd').prop('readonly', true);
+                console.log('關閉');
+            } else {
+                $('#ccReceiver input').prop('readonly', false);
+                $('#btnAdd').prop('readonly', false);
+                console.log('開啟');
+            }
+        }
+    }
 }
 
 //載入暫存資料
