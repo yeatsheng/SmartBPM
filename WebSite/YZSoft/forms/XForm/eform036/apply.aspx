@@ -391,8 +391,8 @@
                                                         <tr>
                                                             <td class="bg-yellow align-middle">
                                                                 <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                                            <td class="bg-yellow align-middle">
-                                                                <aspxform:XDropDownList ID="ddlChangeColumnType" runat="server" CssClass="pt-3"></aspxform:XDropDownList>
+                                                            <td class="bg-yellow">
+                                                                <aspxform:XDropDownList ID="ddlChangeColumnType" runat="server"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="txtChangeColumnName" runat="server" CssClass="w-100 pt-3 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeColumnKey" runat="server" HiddenInput="true"></aspxform:XTextBox>

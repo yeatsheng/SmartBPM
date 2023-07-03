@@ -1104,17 +1104,23 @@ function SourceValueChange(val, worktype, e, target) {
             resultworktype.add(worktypedata);
             if (resultworktype.has(undefined)) resultworktype.delete(undefined);
         });
-        $(target).before('<br>');
         resultworktype.forEach(function (value) {
             var resultworktypedata = value.split('-');
             $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(value));
         });
-        if (changecolumntype === '5')
-            $(target).after('<br><br>');
-        if (systemsubid === '3')
+        if (systemsubid === '3') {
+            $(target).before('<br>');
+            if (changecolumntype === '5') {
+                $(target).after('<br><br>');
+            }
             return false;
-        else
+        }
+        else {
+            if (changecolumntype === '5') {
+                $(target).after('<br>');
+            }
             return true;
+        }                  
     }        
     return true;
 }
