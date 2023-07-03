@@ -409,8 +409,8 @@
                                                                 </div>
                                                                 <aspxform:XDateTimePicker ID="dtpSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
 
-                                                                <br /><aspxform:XDropDownList ID="ddlOldWorkType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
-                                                                <br /><br /><aspxform:XDropDownList ID="ddlSourceData3" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                                                <aspxform:XDropDownList ID="ddlOldWorkType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                                                                <aspxform:XDropDownList ID="ddlSourceData3" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidSourceData1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidSourceData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidOldCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -442,7 +442,7 @@
                                                                 </div>
 
 
-                                                                <br /><aspxform:XDropDownList ID="ddlNewWorkType0" runat="server" CssClass="w-100" onchange="SetNewWTValue(this)"></aspxform:XDropDownList>
+                                                                <aspxform:XDropDownList ID="ddlNewWorkType0" runat="server" CssClass="w-100" onchange="SetNewWTValue(this)"></aspxform:XDropDownList>
                                                                 <aspxform:XTextBox ID="hidChangeData1" runat="server" HiddenInput="true" TextMode="MultiLine"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewCDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>

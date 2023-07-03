@@ -1076,6 +1076,7 @@ function GetWorkItems(target,val) {
 }
 //原始資料工作類別連動
 function SourceValueChange(val, worktype, e, target) {
+    $(target).parent().find('br').remove();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '0' && (systemsubid === '3' || systemsubid === '4') && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) {
@@ -1103,10 +1104,13 @@ function SourceValueChange(val, worktype, e, target) {
             resultworktype.add(worktypedata);
             if (resultworktype.has(undefined)) resultworktype.delete(undefined);
         });
+        $(target).before('<br>');
         resultworktype.forEach(function (value) {
             var resultworktypedata = value.split('-');
             $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(value));
         });
+        if (changecolumntype === '5')
+            $(target).after('<br><br>');
         if (systemsubid === '3')
             return false;
         else
@@ -1144,9 +1148,11 @@ function SourceValueChange1(val, e, target) {
 }
 //異動資料工作類別連動(異動資料工作項目控制)
 function ChangeValueChange(val, e, target) {
+    $(target).parent().find('br').remove();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (val != '' && val != '0' && changecolumntype == '3') {
         $(target).find('select').empty();
+        $(target).before('<br>');
         $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
         TOPCO.showLoading();
         GetWorkTypes(val, target);
