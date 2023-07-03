@@ -1,7 +1,7 @@
 ﻿
 function DoTransaction(data) {
     TOPCO.tempData = data;
-   
+
     if (!validation(data)) return false;
 
     TOPCO.showLoading();
@@ -11,9 +11,9 @@ function DoTransaction(data) {
         async: false,
         data: JSON.stringify(data['FormData']),
         success: function (result) {
-          
+
             try {
-                
+
                 var data = JSON.parse(result);
 
                 if (data.success !== undefined && !data.success) {
@@ -24,10 +24,10 @@ function DoTransaction(data) {
                 if (data.BpStation == "") {
                     TOPCO.setFormValue('FRM010', 'DestinationUserD', data.DestinationUserD);
                     TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
-                   
+
                 }
-               
-                
+
+
             } catch (e) {
                 return false;
             }
@@ -43,11 +43,11 @@ function DoTransaction(data) {
 }
 function validation(data) {
 
-   
+
     var msg = '';
     var result = true;
     var frm010 = data['FormData']['FRM010'];
-   
+
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     //有專案簽核時先檢核簽核類別再依序檢核各欄位
     if ($('#hidIsShowApproveType').val() == '') {
@@ -100,14 +100,14 @@ function validation(data) {
 
 
 function SealTypeChange(val, e, target) {
-    
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    
+
     var coCode = YZSoft.LoginUser.CoCode;
-      
+
     var DocumentTypelist = '';
     var GetDocumentTypeID = '';
-   
+
     if (coCode != "" && coCode != undefined) {
 
         $.ajax({
@@ -124,7 +124,7 @@ function SealTypeChange(val, e, target) {
         });
 
         GetDocumentTypeID = DocumentTypelist.split("§");
-     
+
         var DocumentTypeSelect = document.querySelector("#ddlDocumentTypeId select");
 
         var option = document.createElement("option");
@@ -144,11 +144,11 @@ function SealTypeChange(val, e, target) {
 
                 $('#hidDocumentType input').val(GetDocdetail[1])
             }
-            
+
         }
-          
+
     }
-    
+
     return true;
 }
 
@@ -184,16 +184,24 @@ function lblIsGroupProjecttran(val, e, target) {
 
         $('#lblIsGroupProject').text(IsGroupProjectValueY)
     }
-    
+
 }
 
 //附加表單的檔案下載資訊處理完後
 function afterShowUpFiles(files) {
 
+    var $btnUpload = $('#uceFormFileUpload_attAttachFiles input[type="file"]');
+    $btnUpload.removeAttr('disabled');//移除按鈕鎖定
+
     //選擇的附加表單沒有附加檔案或是有出現狀況時，什麼都不做
     if (files === undefined || files.length === 0) return;
 
-    TOPCO.clearUploadFiles();//清空當前表單的附加檔案
+    TOPCO.alert('所選的附加表單檔案已經帶入', function () {
+        TOPCO.clearUploadFiles();//清空當前表單的附加檔案
+        $btnUpload.attr('disabled', true);//加入按鈕鎖定
+    }, 'info');
+   
+    //TODO 其他事情
 }
 
 
