@@ -73,7 +73,7 @@ function fillD1Table() {
         let deptno = employees[i].querySelectorAll('div[name="deptinfo"]')[0].title;
         let deptname = employees[i].querySelectorAll('div[name="deptinfo"]')[0].innerHTML;
         let empno = employees[i].querySelectorAll('div[name="empinfo"]')[0].title;
-        let empname = employees[i].querySelectorAll('div[name="empinfo"]')[0].innerHTML;
+        let empname = employees[i].querySelectorAll('div[name="empinfo"] a')[0].innerHTML;
         let score = employees[i].querySelectorAll('input[title="inputScore"]')[0].value;
         let remark = employees[i].querySelectorAll('input[title="inputRemark"]')[0].value;
         let surank = employees[i].querySelectorAll('span[title="hdSurank"]')[0].innerHTML;
