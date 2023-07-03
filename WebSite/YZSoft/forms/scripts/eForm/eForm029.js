@@ -512,16 +512,14 @@ function loadApproveData() {
     }
 
     if (bpStation == "B") {
-        var misAdminID = TOPCO.getBPRoleUser(data.FRM029.MisAdminBpRoleId, YZSoft.LoginUser.coCode);
+        var misAdminID = TOPCO.getBPRoleUser(data.FRM029.MisAdminBpRoleId, data.FRM029.CoCode);
         if (misAdminID.length != 0) {
             if (misAdminID[0].userId != YZSoft.LoginUser.Account) {
                 $('#ccReceiver input').prop('readonly', true);
-                $('#btnAdd').prop('readonly', true);
-                console.log('關閉');
+                $('#btnAdd').prop('disabled', true);
             } else {
                 $('#ccReceiver input').prop('readonly', false);
-                $('#btnAdd').prop('readonly', false);
-                console.log('開啟');
+                $('#btnAdd').prop('disabled', false);
             }
         }
     }
