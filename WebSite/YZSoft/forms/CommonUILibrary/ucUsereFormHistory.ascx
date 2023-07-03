@@ -55,14 +55,24 @@
             async: true,
             data: JSON.stringify(postData),
             success: function (result) {
-                try {
 
+                function afterShowUpFilesFunc(data) {
+                    try {
+                        if (this['<%= AfterShowUpFiles %>'] !== undefined) this['<%= AfterShowUpFiles %>'](data);
+                    } catch (e) {
+
+                    }
+                }
+
+                try {
                     var $divFormAttach = $('#divUsereFormHistory #divFormAttach');
                     $divFormAttach.remove();
 
                     var data = TOPCO.jsonStringToObj(result);
                     if (data.success !== undefined && !data.success) {
                         alert(data.errorMessage);
+
+                        afterShowUpFilesFunc(undefined);
                         return;
                     }
 
@@ -77,6 +87,8 @@
 
                     $('#divUsereFormHistory div.ContentB').append($div);
 
+                    afterShowUpFilesFunc(data);
+
                 } catch (e) {
                     TOPCO.log(TOPCO.LogLevel.Information, e.stack);
                     return;
@@ -85,6 +97,7 @@
             error: function (jqXHR, textStatus, errorThrown) {
                 TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
                 returnData = null;
+                afterShowUpFilesFunc(undefined);
                 return;
             }
         });

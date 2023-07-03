@@ -188,6 +188,14 @@ function lblIsGroupProjecttran(val, e, target) {
     
 }
 
+//附加表單的檔案下載資訊處理完後
+function afterShowUpFiles(files) {
+
+    //選擇的附加表單沒有附加檔案或是有出現狀況時，什麼都不做
+    if (files === undefined || files.length === 0) return;
+
+    TOPCO.clearUploadFiles();//清空當前表單的附加檔案
+}
 
 
 
