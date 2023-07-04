@@ -115,7 +115,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform020.js?20230608003"></script>
+    <script src="../../scripts/eForm/eform020.js?20230608004"></script>
 </head>
 <body>
     <form runat="server">
@@ -362,10 +362,11 @@
                 } else {
                     initMM(mon);
                 }
-                 
+
                 if (agent.FormTablesByName['FRM020_D1'].Rows.length > 0) {
                     $('#trData').removeClass('d-none');
                 } else {
+                    agent.findGridFromTableName('', 'FRM020_D1').clearBlocks();
                     $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8').text('<%= PageLangs.Get("eform020_NoProfitandLossData","無損益數據資料") %>')));
                     $('#trData').addClass('d-none');
                 }
