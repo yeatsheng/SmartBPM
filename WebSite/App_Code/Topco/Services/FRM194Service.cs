@@ -68,7 +68,7 @@ ORDER BY SORTNO
         {
             string ttSql = string.Format(@"select replace(COCODE, 'XX', '') as cocode, RIGHT(GEM01, 5) as deptno, GEM02 as deptabbv
                                 from TT_GEM
-                                where replace(COCODE, 'XX', '') = '{0}' and GEM05 ='Y'
+                                where replace(COCODE, 'XX', '') = '{0}' 
                                 order by RIGHT(GEM01, 5)", coCode);
 
             dataTable = ee.ExecuteDataTable(ttSql);
