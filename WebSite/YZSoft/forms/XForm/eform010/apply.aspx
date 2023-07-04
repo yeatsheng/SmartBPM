@@ -1,6 +1,6 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3"%>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
@@ -88,7 +88,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305160"></script>
+    <script src="../../scripts/eForm/eform010.js?202305161"></script>
 </head>
 <body>
     <form runat="server">
@@ -309,6 +309,7 @@
                     var observer = new MutationObserver(function (mutations) {
                         mutations.forEach(function (mutation) {
 
+                            //alert('test');
                             var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
                             
                             // target = 'A.106.23.1234';
@@ -410,10 +411,7 @@
                                 }
                                 else {
                                     alert('沒有合約案號');
-                                    debugger
-                                                                    
-                                        document.querySelector('.yz-xform-field-attachments-item').style.display = 'none';
-                                   
+                                                                                                                                                                     
                                 }
                             }
                             else {
