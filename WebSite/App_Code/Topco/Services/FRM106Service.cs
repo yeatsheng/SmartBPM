@@ -53,6 +53,22 @@ public class FRM106Service
             return ee.ExecuteDataTable(sql);
         }
     }
+    //起始分機
+    public string GetExtNo(string empno)
+    {
+        var sql = string.Format(@"
+                        select d003.ext_no from dcd003$master d003　
+          where d003.empno='{0}'
+", empno);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result.ToString();
+        }
+
+    }
+
     //綁定立案人(撈取申請人所有下屬)
     public DataTable GetFiler(string empno, string cocode)
     {

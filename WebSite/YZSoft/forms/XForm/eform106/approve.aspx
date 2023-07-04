@@ -60,6 +60,7 @@
 
 
         #region BPM綁定主表資料欄位
+        lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
         chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
         hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
         txtOurSideItemDesc.XDataBind = txtOurSideItemDesc.GetBPMBindingString(masterTable);//企業共簽說明
@@ -576,8 +577,8 @@
             margin-top: 22px;
         }
         .lblContractUseTimestyle { /*次數*/
-            margin-left: 99px;
-            margin-top: -40px;
+            margin-left: 97px;
+            margin-top: -22px;
    
         }
 
@@ -880,7 +881,9 @@
                                 <div class="col-4">
                                     
                                     <a href="url2" runat="server" id="CaseNumber" style="width: 100px;"></a>
-                                    <a href="#" runat="server" id="cntContractUseTimes"></a>
+                                    <div>
+                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle top-0 start-0 " Text="" style="color: red;"></aspxform:XLabel>
+                    </div>
                                 </div>
                                 <div class="col-8"  runat="server" id="div_atcContractCode">
                                     <cc1:AutoComplete ID="atcContractCode" runat="server" Enabled="false" ValueField="Code" TextField="Code" SearchField="Code,Title" >

@@ -30,6 +30,8 @@
         var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode=" + cocode + "&qsCode=" + code;
         CaseNumber.HRef = url;
 
+        var extnoVal = srv.GetExtNo(LoginUser.UserID);
+        txtSalesmanExtNo.Text = extnoVal;
 
 
         if (bpStation.Equals("B"))
@@ -63,7 +65,7 @@
                 rblContractRequirementId.Enabled = false;
                 atcFilerNo.Enabled = false;
                 CaseNumber.Visible = true;
-                lblContractUseTimes.Visible = true;
+                txtContractUseTimes.Visible = true;
 
                 PageInit(srv);
             }
@@ -73,7 +75,7 @@
                 rblContractRequirementId.Enabled = false;
                 atcFilerNo.Enabled = false;
                 CaseNumber.Visible = false;
-                lblContractUseTimes.Visible = false;
+                txtContractUseTimes.Visible = false;
                 lblFilerNo.Visible = false;
                 atcFilerNo.Visible = false;
             }
@@ -82,7 +84,7 @@
         }
 
         #region BPM綁定主表資料欄位
-        lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
+        txtContractUseTimes.XDataBind = txtContractUseTimes.GetBPMBindingString(masterTable);//次數
         chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
         hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
         txtOurSideItemDesc.XDataBind = txtOurSideItemDesc.GetBPMBindingString(masterTable);//企業共簽說明
@@ -507,23 +509,7 @@
 
     }
 
-    protected void atcSalesmanEmpNoOnChange(FRM106Service srv)
-    {
-        //顯示既有合約代入內容
-        var formData = GetFormData<Form106Data>();
-        var cocode = formData.FRM106.CoCode;
-        var CaseNumberValue = formData.FRM106.ContractCode;
-        CaseNumber.InnerText = CaseNumberValue;
 
-       
-
-        var ContractName = formData.FRM106.ContractName;
-        txtContractName.Text = ContractName;
-
-        // 调用 GetCnt 方法并将返回值分配给 lblContractUseTimes.Text
-        //lblContractUseTimes.Text = srv.GetCnt(cocode, CaseNumberValue);
-
-    }
     /// <summary>
     /// 資料繫結
     /// </summary>
@@ -537,6 +523,7 @@
         atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID);
         atcSalesmanEmpNo.DataBind();
 
+        
         //立案人
         atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
         atcFilerNo.DataBind();
@@ -624,7 +611,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20230627005"></script>
+    <script src="../../scripts/eForm/eform106.js?20230628001"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
@@ -636,8 +623,8 @@
             margin-top: 22px;
         }
         .lblContractUseTimestyle { /*次數*/
-            margin-left: 99px;
-            margin-top: -40px;
+            margin-left: 97px;
+            margin-top: -45px;
    
         }
 
@@ -946,12 +933,12 @@
                                     </cc1:AutoComplete>
                                 </div>
                                 <div class="col-4">
-                          
                                     <a href="url2" runat="server" id="CaseNumber" CssClass="CaseNumberstyle" style="width: 100px;"></a>
-                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle" Text="" style="color: red;"></aspxform:XLabel>
-                    
+                                    <aspxform:XTextBox ID="txtContractUseTimes" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="lblContractUseTimestyle top-0 start-0 " style="color: red;"></aspxform:XTextBox>
+<%--                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle top-0 start-0 " Text="" style="color: red;"></aspxform:XLabel>--%>
+
                                </div>
-                                
+
                             </div>
                         </div>
                     </div>

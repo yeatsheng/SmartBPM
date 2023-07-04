@@ -1557,8 +1557,8 @@ function ContractRequirementIdValueChange(val, e, target) {//需求變動時
             document.getElementById("div_title1").style.display = "block";
             $('#CaseNumber input').attr('disabled', false);
             document.getElementById("CaseNumber").style.display = "block";
-            $('#lblContractUseTimes input').attr('disabled', false);
-            document.getElementById("lblContractUseTimes").style.display = "block";
+            //$('#lblContractUseTimes input').attr('disabled', false);
+            //document.getElementById("lblContractUseTimes").style.display = "block";
             
             document.getElementById("atcContractCode").style.display = "block";
             $('#rblContractTypeId_2 input').prop('checked', true);
@@ -1579,7 +1579,7 @@ function ContractRequirementIdValueChange(val, e, target) {//需求變動時
             document.getElementById("atcFilerNo").style.display = "none";
             document.getElementById("div_title1").style.display = "none";
             document.getElementById("CaseNumber").style.display = "none";
-            document.getElementById("lblContractUseTimes").style.display = "none";
+            //document.getElementById("lblContractUseTimes").style.display = "none";
                        
             document.getElementById("atcContractCode").style.display = "none";
             $('#txtContractTarget_OtherDesc input').attr('disabled', true);
@@ -1600,8 +1600,8 @@ function ContractRequirementIdValueChange(val, e, target) {//需求變動時
             var element = document.getElementById("CaseNumber");
             // 清空元素的内容
             element.innerHTML = "";
-            $('#lblContractUseTimes input').val('');
-            document.getElementById("lblContractUseTimes").innerHTML = '';
+            $('#txtContractUseTimes input').val('');
+            document.getElementById("txtContractUseTimes").innerHTML = '';
         }
         else {
 
@@ -1621,8 +1621,9 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             document.getElementById("div_title1").style.display = "block";
             $('#CaseNumber input').attr('disabled', false);
             document.getElementById("CaseNumber").style.display = "block";
-            $('#lblContractUseTimes input').attr('disabled', false);
-            document.getElementById("lblContractUseTimes").style.display = "block";
+
+            //$('#lblContractUseTimes input').attr('disabled', false);
+            //document.getElementById("lblContractUseTimes").style.display = "block";
             
             document.getElementById("atcContractCode").style.display = "block";
 
@@ -3114,12 +3115,18 @@ function atcContractCodeOnChange(e, row, text) {
     var SALESMANEMPNAME = row.SALESMANEMPNAME;
     var SALESMANEXTNO = row.SALESMANEXTNO;
 
+    if (COCODE == undefined) COCODE = YZSoft.LoginUser.CoCode;
+    else COCODE = row.COCODE;
+
     document.getElementById("CaseNumber").innerHTML = CODE;
     $('#txtContractName input').val(TITLE);
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNAME);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
 
-    var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + value1 + '&ContractCode=' + CODE;
+
+
+    var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + COCODE + '&ContractCode=' + CODE;
+    //TOPCO.ajax(url);
     //TOPCO.ajax(url, ajaxCallback);
     sendAjaxRequest(url, ajaxCallback);
     //TOPCO.ajax(url);
@@ -3136,7 +3143,7 @@ function atcContractCodeOnChange(e, row, text) {
 
 function ajaxCallback(response) {
     console.log(response); // 输出返回值到控制台
-    document.getElementById("lblContractUseTimes").innerHTML = response;
+    document.getElementById("txtContractUseTimes").innerHTML = response;
 }
 
 function sendAjaxRequest(url, callback) {
