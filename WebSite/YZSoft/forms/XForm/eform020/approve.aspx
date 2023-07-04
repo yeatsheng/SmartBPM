@@ -256,6 +256,11 @@
                 padding-left: 0px !important;
                 padding-right: 0px !important
             }
+
+            .BorderedLR {
+                border-left: 1px solid #b6b6b6;
+                border-right: 1px solid #b6b6b6;
+            }
         </style>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
@@ -271,6 +276,12 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
+                if (agent.FormTablesByName['FRM020_D1'].Rows.length > 0) {
+                    $('#trData').removeClass('d-none');
+                } else {
+                    $('#tableD1 tbody').append($('<tr></tr>').attr('id', 'trNoData').addClass('BorderedLR').append($('<td></td>').attr('colspan', '8').text('<%= PageLangs.Get("eform020_NoProfitandLossData","無損益數據資料") %>')));
+                    $('#trData').addClass('d-none');
+                }
             });
         </script>
     </form>
