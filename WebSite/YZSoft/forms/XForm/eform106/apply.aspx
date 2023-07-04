@@ -31,6 +31,7 @@
         CaseNumber.HRef = url;
 
 
+
         if (bpStation.Equals("B"))
         {
             atcLegalEmpNo.Visible = true;
@@ -135,8 +136,8 @@
         txtTransPattern1A_OtherDesc.XDataBind = txtTransPattern1A_OtherDesc.GetBPMBindingString(masterTable);
         txtProductName1A.XDataBind = txtProductName1A.GetBPMBindingString(masterTable);
         txtSupplier.XDataBind = txtSupplier.GetBPMBindingString(masterTable);
-        rblDeliveryDateAndPrice.XDataBind = rblDeliveryDateAndPrice.GetBPMBindingString(masterTable);
-        hidDeliveryDateAndPriceId.XDataBind = hidDeliveryDateAndPriceId.GetBPMBindingString(masterTable);
+        rblDeliveryDateAndPriceId.XDataBind = rblDeliveryDateAndPriceId.GetBPMBindingString(masterTable);
+        hidDeliveryDateAndPrice.XDataBind = hidDeliveryDateAndPrice.GetBPMBindingString(masterTable);
         txtDeliveryDateAndPriceExtaxPrice.XDataBind = txtDeliveryDateAndPriceExtaxPrice.GetBPMBindingString(masterTable);//未稅價格
         dtpDeliveryDateAndPriceDeliveryDate.XDataBind = dtpDeliveryDateAndPriceDeliveryDate.GetBPMBindingString(masterTable);//交貨日
         txtDeliveryDateAndPrice_OtherDesc.XDataBind = txtDeliveryDateAndPrice_OtherDesc.GetBPMBindingString(masterTable);
@@ -161,14 +162,12 @@
 
         hidTransPattern1A.Express = string.Format("javascript('TransPatternId1AValueChange',{0})", rblTransPatternId1A.XDataBind);//交易態樣
         hidTransPattern1A.HiddenExpress = string.Format("javascript('TransPatternId1AValueChange',{0})", rblTransPatternId1A.XDataBind);
-        hidDeliveryDateAndPriceId.HiddenExpress = string.Format("javascript('DeliveryDateAndPriceIdValueChange',{0})", rblDeliveryDateAndPrice.XDataBind);
+        hidDeliveryDateAndPrice.HiddenExpress = string.Format("javascript('DeliveryDateAndPriceIdValueChange',{0})", rblDeliveryDateAndPriceId.XDataBind);
         hidQualityBasis1A.Express = string.Format("javascript('QualityBasisId1AValueChange',{0})", chkQualityBasisId1A.XDataBind);
         hidQualityBasis1A.HiddenExpress = string.Format("javascript('QualityBasisId1AValueChange',{0})", chkQualityBasisId1A.XDataBind);
-        rblIsHasCustomerUsePeriod.Express = string.Format("javascript('IsHasCustomerUsePeriodValueChange',{0})", rblIsHasCustomerUsePeriod.XDataBind);
         rblIsHasCustomerUsePeriod.HiddenExpress = string.Format("javascript('IsHasCustomerUsePeriodValueChange',{0})", rblIsHasCustomerUsePeriod.XDataBind);
         hidOurResponsibilities1A.Express = string.Format("javascript('OurResponsibilitiesId1AValueChange',{0})", chkOurResponsibilitiesId1A.XDataBind);
         hidOurResponsibilities1A.HiddenExpress = string.Format("javascript('OurResponsibilitiesId1AValueChange',{0})", chkOurResponsibilitiesId1A.XDataBind);
-        rblIsSetLimitofOurTotalLiability1A.Express = string.Format("javascript('IsSetLimitofOurTotalLiability1AValueChange',{0})", rblIsSetLimitofOurTotalLiability1A.XDataBind);
         rblIsSetLimitofOurTotalLiability1A.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1AValueChange',{0})", rblIsSetLimitofOurTotalLiability1A.XDataBind);
 
 
@@ -221,7 +220,8 @@
         hidPerfBond.HiddenExpress = string.Format("javascript('PerfBondIdValueChange',{0})", chkPerfBondId.XDataBind);
         hidPerfBondProjectPeriodId.HiddenExpress = string.Format("javascript('PerfBondProjectPeriodIdValueChange',{0})", chkPerfBondProjectPeriod.XDataBind);
         hidPerfBondWarrantyId.HiddenExpress = string.Format("javascript('PerfBondWarrantyIdValueChange',{0})", chkPerfBondWarranty.XDataBind);
-        rblIsHasOwnerPaymentItem.HiddenExpress = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);
+        rblIsHasOwnerPaymentItem.HiddenExpress = string.Format("javascript('IsHasOwnerPaymentItemValueChange',{0})", rblIsHasOwnerPaymentItem.XDataBind);//1b-業主付款項目(有/無)
+        rblIsOwnerPaymentItemNotedInTheQuotation.HiddenExpress = string.Format("javascript('IsOwnerPaymentItemNotedInTheQuotationValueChange',{0})", rblIsOwnerPaymentItemNotedInTheQuotation.XDataBind);//(是/否)
         rblIsAgreeLiquidatedDamages.HiddenExpress = string.Format("javascript('IsAgreeLiquidatedDamagesValueChange',{0})", rblIsAgreeLiquidatedDamages.XDataBind);
         rblIsSetLimitofOurTotalLiability1B.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1BValueChange',{0})", rblIsSetLimitofOurTotalLiability1B.XDataBind);
 
@@ -230,12 +230,18 @@
         rblOurWorkContentId.XDataBind = rblOurWorkContentId.GetBPMBindingString(masterTable);//我方工作內容
         hidOurWorkContent.XDataBind = hidOurWorkContent.GetBPMBindingString(masterTable);
         txtOurWorkContent_OtherDesc.XDataBind = txtOurWorkContent_OtherDesc.GetBPMBindingString(masterTable);
+        txtOurWorkContentDeviceName.XDataBind = txtOurWorkContentDeviceName.GetBPMBindingString(masterTable);
+        txtOurWorkContentCaseFullName.XDataBind = txtOurWorkContentCaseFullName.GetBPMBindingString(masterTable);
+        txtOurWorkContentCapacity.XDataBind = txtOurWorkContentCapacity.GetBPMBindingString(masterTable);
+        txtOurWorkContentSite.XDataBind = txtOurWorkContentSite.GetBPMBindingString(masterTable);
+        txtOurWorkContentCorTreatmentPlant.XDataBind = txtOurWorkContentCorTreatmentPlant.GetBPMBindingString(masterTable);
 
         dtpStartDate1C.XDataBind = dtpStartDate1C.GetBPMBindingString(masterTable);//期間
         dtpEndDate1C.XDataBind = dtpEndDate1C.GetBPMBindingString(masterTable);//期間
         txtPaymentTerms1C.XDataBind = txtPaymentTerms1C.GetBPMBindingString(masterTable);//付款條件
         txtExtaxTotalPrice1C.XDataBind = txtExtaxTotalPrice1C.GetBPMBindingString(masterTable);//總價（未稅）
         rblIsSetLimitofOurTotalLiability1C.XDataBind = rblIsSetLimitofOurTotalLiability1C.GetBPMBindingString(masterTable);//總賠償責任上限
+        txtLimitofOurTotalLiabilityDesc1C.XDataBind = txtLimitofOurTotalLiabilityDesc1C.GetBPMBindingString(masterTable);
         txtOtherDesc1C.XDataBind = txtOtherDesc1C.GetBPMBindingString(masterTable);//其他說明事項
 
         hidOurWorkContent.Express = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
@@ -501,6 +507,23 @@
 
     }
 
+    protected void atcSalesmanEmpNoOnChange(FRM106Service srv)
+    {
+        //顯示既有合約代入內容
+        var formData = GetFormData<Form106Data>();
+        var cocode = formData.FRM106.CoCode;
+        var CaseNumberValue = formData.FRM106.ContractCode;
+        CaseNumber.InnerText = CaseNumberValue;
+
+       
+
+        var ContractName = formData.FRM106.ContractName;
+        txtContractName.Text = ContractName;
+
+        // 调用 GetCnt 方法并将返回值分配给 lblContractUseTimes.Text
+        //lblContractUseTimes.Text = srv.GetCnt(cocode, CaseNumberValue);
+
+    }
     /// <summary>
     /// 資料繫結
     /// </summary>
@@ -601,7 +624,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20230627002"></script>
+    <script src="../../scripts/eForm/eform106.js?20230627005"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
@@ -669,8 +692,15 @@
         }
         .txtOurResponsibilities1A_OtherDescStyle {
             margin-left: 320px;
+            margin-bottom: 6px;
+        }
+        .dtpOurResponsibilitiesStartDate1A {
+            margin-left: 450px;
             margin-bottom: 5px;
-
+        }
+        .dtpOurResponsibilitiesEndDate1A {
+            margin-left: 600px;
+            margin-bottom: 5px;
         }
         
         .txtPerfBondProjectPeriodQuotaStyle { /*1B履約擔保工程期間額度text*/
@@ -737,6 +767,65 @@
             padding: 0px;
             height: 22px;
         }
+
+        .txtOurWorkContentDeviceNameStyle { /*1C設備相關服務*/
+            margin-left: 210px;
+            /* margin-top: 1px;*/
+            margin-bottom: 0px;
+            padding: 0px;
+            height: 22px;
+        }
+        .lblOurWorkContentCaseFullNameStyle { /*案場全名lbl*/
+            margin-left: 151px;
+            margin-top: 22px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txtOurWorkContentCaseFullNameStyle { /*案場全名*/
+            margin-left: 220px;
+            margin-top: 23px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txtOurWorkContentCapacityStyle { /*容量*/
+            margin-left: 163px;
+            margin-top: 45px;
+            padding: 0px;
+            height: 22px;
+        }
+        .lblOurWorkContentCapacityStyle {  /*容量lbl*/
+            margin-left: 120px;
+            margin-top: 45px;
+            padding: 0px;
+            height: 22px;
+        }
+        
+        .txtOurWorkContentSiteStyle { /*場址*/
+            margin-left: 310px;
+            margin-top: 45px;
+            padding: 0px;
+            height: 22px;
+        }
+        .lblOurWorkContentSiteStyle { /*場址lbl*/
+            margin-left: 271px;
+            margin-top: 45px;
+            padding: 0px;
+            height: 22px;
+        }
+        .lblCorTreatmentPlantStyle { /*對應處理廠lbl*/
+            margin-left: 120px;
+            margin-top: 67px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txtCorTreatmentPlantStyle { /*對應處理廠txt*/
+            margin-left: 205px;
+            margin-top: 67px;
+            padding: 0px;
+            height: 22px;
+        }
+
+
         .txtLeaseSubjectMatterAddressStyle { /*3d租賃標的物：地址text*/
             /*margin-left: 190px;
             margin-bottom: 47px;
@@ -805,6 +894,7 @@
                     <!--主要欄位-->
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm106_SalesmanEmpNo", "負責業務")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -876,6 +966,7 @@
                         <div class="col-10 ContentB BrText">
                             <div class="col-12 tr-box">
                                 <div class="col-1 Title bg-gray">
+                                    <span class="font-red">*</span>
                                     <%=PageLangs.Get("EForm106_OUR", "我方")%>
                                 </div>
                                 <div class="col-3 ContentB BrText">
@@ -893,6 +984,7 @@
                             </div>
                             <div class="col-12 tr-box">
                                 <div class="col-1 Title bg-gray">
+                                    <span class="font-red">*</span>
                                     <%=PageLangs.Get("EForm106_otherside", "對方")%>
                                 </div>
                                 <div class="col-11 ContentB BrText">
@@ -1062,11 +1154,11 @@
                                 <%=PageLangs.Get("EForm106_DeliveryDateAndPrice", "交期、價格")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="hidDeliveryDateAndPriceId" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XRadioButtonList ID="rblDeliveryDateAndPrice" runat="server" RepeatDirection="Vertical">
-                                    <asp:ListItem Value="1" id="rblDeliveryDateAndPrice_1" type="radio" name="DeliveryDateAndPriceOptions" Text="長期合約，依各訂單"></asp:ListItem>
-                                    <asp:ListItem Value="2" id="rblDeliveryDateAndPrice_2" type="radio" name="DeliveryDateAndPriceOptions" Text="單次交易合約，交貨日"></asp:ListItem>
-                                    <asp:ListItem Value="3" id="rblDeliveryDateAndPrice_3" type="radio" name="DeliveryDateAndPriceOptions" Text="其他"></asp:ListItem>
+                                <aspxform:XTextBox ID="hidDeliveryDateAndPrice" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblDeliveryDateAndPriceId" runat="server" RepeatDirection="Vertical">
+                                    <asp:ListItem Value="1" id="rblDeliveryDateAndPriceId_1" type="radio" name="DeliveryDateAndPriceOptions" Text="長期合約，依各訂單"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblDeliveryDateAndPriceId_2" type="radio" name="DeliveryDateAndPriceOptions" Text="單次交易合約，交貨日"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblDeliveryDateAndPriceId_3" type="radio" name="DeliveryDateAndPriceOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
 
                                 <aspxform:XDateTimePicker ID="dtpDeliveryDateAndPriceDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 20px; height: 25px" />
@@ -1099,10 +1191,9 @@
                                     <asp:ListItem Text="保固期間" Value="3" />
                                     <asp:ListItem Text="其他" Value="4" />
                                 </aspxform:XCheckBoxList>
-                                <aspxform:XTextBox ID="txtOurResponsibilities1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurResponsibilities1A_OtherDescStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-
+                                <aspxform:XTextBox ID="txtOurResponsibilities1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurResponsibilities1A_OtherDescStyle position-absolute top-2 start-0"></aspxform:XTextBox>
+                                <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="dtpOurResponsibilitiesStartDate1A position-absolute top-2 start-0" />
+                                <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="dtpOurResponsibilitiesEndDate1A position-absolute top-2 start-0"/>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -1206,10 +1297,9 @@
                                     <asp:ListItem Text="材料採購 " Value="2" />
                                     <asp:ListItem Text="施工" Value="3" />
                                     <asp:ListItem Text="太陽能核備作業辦理" Value="4" />
-                                    <asp:ListItem Text="保固（期間" Value="5" />
+                                    <asp:ListItem Text="保固期間" Value="5" />
                                 </aspxform:XCheckBoxList>
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
-                                ~
                             <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
 
                             </div>
@@ -1299,7 +1389,7 @@
                                     <asp:ListItem Value="NO" id="rblIsHasOwnerPaymentItem_N" type="radio" name="IsHasOwnerPaymentItemOptions" Text="無"></asp:ListItem>
                                     <asp:ListItem Value="YES" id="rblIsHasOwnerPaymentItem_Y" type="radio" name="IsHasOwnerPaymentItemOptions" Text="有=>是否已註記在報價單中"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-
+         
                                 <aspxform:XRadioButtonList ID="rblIsOwnerPaymentItemNotedInTheQuotation" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="Y" id="rblIsOwnerPaymentItemNotedInTheQuotation_Y" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="是"></asp:ListItem>
                                     <asp:ListItem Value="N" id="rblIsOwnerPaymentItemNotedInTheQuotation_N" type="radio" name="IsOwnerPaymentItemNotedInTheQuotationOptions" Text="否，請說明業主付款項目"></asp:ListItem>
@@ -1412,7 +1502,7 @@
                             <div class="col-10 ContenC">
                                 <aspxform:XTextBox ID="hidOurWorkContent" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblOurWorkContentId" runat="server" RepeatDirection="Vertical">
-                                    <asp:ListItem Value="1" id="rblOurWorkContentId_1" type="radio" name="OurWorkContentIdOptions" Text="設備相關服務（設備名稱"></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblOurWorkContentId_1" type="radio" name="OurWorkContentIdOptions" Text="設備相關服務 設備名稱"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblOurWorkContentId_2" type="radio" name="OurWorkContentIdOptions" Text="環境評估、監測"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblOurWorkContentId_3" type="radio" name="OurWorkContentIdOptions" Text="太陽能維運"></asp:ListItem>
                                     <asp:ListItem Value="4" id="rblOurWorkContentId_4" type="radio" name="OurWorkContentIdOptions" Text="廢棄物清除"></asp:ListItem>
@@ -1420,6 +1510,18 @@
                                     <asp:ListItem Value="6" id="rblOurWorkContentId_6" type="radio" name="OurWorkContentIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="txtOurWorkContent_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOurWorkContentDeviceName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentDeviceNameStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="XLabel38" runat="server" Text="案場全名" CssClass="lblOurWorkContentCaseFullNameStyle position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="txtOurWorkContentCaseFullName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentCaseFullNameStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                
+                                
+                                <aspxform:XLabel ID="XLabel1" runat="server" Text="容量" CssClass="lblOurWorkContentCapacityStyle position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="txtOurWorkContentCapacity" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentCapacityStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="XLabel30" runat="server" Text="廠址" CssClass="lblOurWorkContentSiteStyle position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="txtOurWorkContentSite" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentSiteStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                               
+                                <aspxform:XLabel ID="XLabel35" runat="server" Text="對應處理廠" CssClass="lblCorTreatmentPlantStyle position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="txtOurWorkContentCorTreatmentPlant" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtCorTreatmentPlantStyle position-absolute top-0 start-0"></aspxform:XTextBox>                           
                             </div>
                         </div>
                         <div class="row TBborder">
