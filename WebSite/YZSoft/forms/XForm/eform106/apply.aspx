@@ -259,7 +259,8 @@
         chkSpotDistributionAuthAreaId.XDataBind = chkSpotDistributionAuthAreaId.GetBPMBindingString(masterTable);//授權區域
         hidSpotDistributionAuthArea.XDataBind = hidSpotDistributionAuthArea.GetBPMBindingString(masterTable);
         txtSpotDistributionAuthArea_OtherDesc.XDataBind = txtSpotDistributionAuthArea_OtherDesc.GetBPMBindingString(masterTable);
-        rblIsSpotDistributionExclusive.XDataBind = rblIsSpotDistributionExclusive.GetBPMBindingString(masterTable);//現品經銷獨家(Y/N)                                                                                                                 //hidIsSpotDistributionExclusive.XDataBind = hidIsSpotDistributionExclusive.GetBPMBindingString(masterTable);
+        rblIsSpotDistributionExclusive.XDataBind = rblIsSpotDistributionExclusive.GetBPMBindingString(masterTable);//現品經銷獨家(Y/N)
+        //hidIsSpotDistributionExclusive.XDataBind = hidIsSpotDistributionExclusive.GetBPMBindingString(masterTable);
         rblSpotDistributionExclusiveItemId.XDataBind = rblSpotDistributionExclusiveItemId.GetBPMBindingString(masterTable);//獨家項目代碼
         hidSpotDistributionExclusiveItem.XDataBind = hidSpotDistributionExclusiveItem.GetBPMBindingString(masterTable);//獨家項目名稱
         rblIsSpotDistributionOperateCompetProd.XDataBind = rblIsSpotDistributionOperateCompetProd.GetBPMBindingString(masterTable);

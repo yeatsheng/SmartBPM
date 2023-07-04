@@ -1357,8 +1357,9 @@ function IsSetLimitofOurTotalLiability1CValueChange(val, e, target) {//設定我
 //2A  
 function TransPatternId2AValueChange(val, e, target) {
     debugger;
-    if (val == "1") {
+    if (val == "1") {//現品經銷
         //佣金代理chkCommAgencyAuthorizedAreaId_0
+
         $('#chkCommAgencyAuthorizedAreaId_0 input').attr('disabled', true);
         $('#chkCommAgencyAuthorizedAreaId_2 input').attr('disabled', true);
         $('#chkCommAgencyAuthorizedAreaId_3 input').attr('disabled', true);
@@ -1366,13 +1367,16 @@ function TransPatternId2AValueChange(val, e, target) {
         $('#chkCommAgencyAuthorizedAreaId_5 input').attr('disabled', true);
         $('#chkCommAgencyAuthorizedAreaId_6 input').attr('disabled', true);
         $('#chkCommAgencyAuthorizedAreaId_1 input').attr('disabled', true);
-        $('#chkCommAgencyAuthorizedAreaId_0 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_1 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_2 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_3 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_4 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_5 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_6 input').prop('checked', false);
+        document.getElementById("chkCommAgencyAuthorizedAreaId_0").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_1").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_2").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_3").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_4").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_5").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_6").checked = false;
+        
+
+
         $('#txtCommAgencyAuthorizedArea_OtherDesc input').attr('disabled', true);
         $('#txtCommAgencyAuthorizedArea_OtherDesc input').val('');
         $('#rblIsCommAgencyExclusive_N input').attr('disabled', true);
@@ -1420,7 +1424,7 @@ function TransPatternId2AValueChange(val, e, target) {
         $('#rblProcurementOrOEMPriceItemId_1 input').prop('checked', false);
         $('#rblProcurementOrOEMPriceItemId_2 input').prop('checked', false);
     }
-    else if (val == "2") {
+    else if (val == "2") {//佣金代理	
         debugger;
         //// 選取 checkbox list 元素
         //var checkboxList = document.getElementById('chkSpotDistributionAuthAreaId');
@@ -1443,20 +1447,28 @@ function TransPatternId2AValueChange(val, e, target) {
         $('#chkSpotDistributionAuthAreaId_4 input').attr('disabled', true);
         $('#chkSpotDistributionAuthAreaId_5 input').attr('disabled', true);
         $('#chkSpotDistributionAuthAreaId_6 input').attr('disabled', true);
-        $('#chkSpotDistributionAuthAreaId_0 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_1 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_2 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_3 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_4 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_5 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_6 input').prop('checked', false);
+        //document.getElementById("chkSpotDistributionAuthAreaId_0").attr('disabled', true);
+        //document.getElementById("chkSpotDistributionAuthAreaId_1").attr('disabled', true);
+        //document.getElementById("chkSpotDistributionAuthAreaId_2").attr('disabled', true);
+        //document.getElementById("chkSpotDistributionAuthAreaId_3").attr('disabled', true);
+        //document.getElementById("chkSpotDistributionAuthAreaId_4").attr('disabled', true);
+        //document.getElementById("chkSpotDistributionAuthAreaId_5").attr('disabled', true);
+        //document.getElementById("chkSpotDistributionAuthAreaId_6").attr('disabled', true);
+
+        document.getElementById("chkSpotDistributionAuthAreaId_0").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_1").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_2").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_3").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_4").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_5").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_6").checked = false;
 
         $('#rblIsSpotDistributionExclusive_0 input').attr('disabled', true);
         $('#rblIsSpotDistributionExclusive_1 input').attr('disabled', true);
         $('#rblIsSpotDistributionExclusive_0 input').prop('checked', false);
         $('#rblIsSpotDistributionExclusive_1 input').prop('checked', false);
 
-        //佣金代理
+        //佣金代理 
         $('#chkCommAgencyAuthorizedAreaId_0 input').attr('disabled', false);
         $('#chkCommAgencyAuthorizedAreaId_1 input').attr('disabled', false);
         $('#chkCommAgencyAuthorizedAreaId_2 input').attr('disabled', false);
@@ -1464,14 +1476,15 @@ function TransPatternId2AValueChange(val, e, target) {
         $('#chkCommAgencyAuthorizedAreaId_4 input').attr('disabled', false);
         $('#chkCommAgencyAuthorizedAreaId_5 input').attr('disabled', false);
         $('#chkCommAgencyAuthorizedAreaId_6 input').attr('disabled', false);
-        $('#chkCommAgencyAuthorizedAreaId_0 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_1 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_2 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_3 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_4 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_5 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_6 input').prop('checked', false);
+        //document.getElementById("chkCommAgencyAuthorizedAreaId_0").checked = false;
+        //document.getElementById("chkCommAgencyAuthorizedAreaId_1").checked = false;
+        //document.getElementById("chkCommAgencyAuthorizedAreaId_2").checked = false;
+        //document.getElementById("chkCommAgencyAuthorizedAreaId_3").checked = false;
+        //document.getElementById("chkCommAgencyAuthorizedAreaId_4").checked = false;
+        //document.getElementById("chkCommAgencyAuthorizedAreaId_5").checked = false;
+        //document.getElementById("chkCommAgencyAuthorizedAreaId_6").checked = false;
 
+        
         
         $('#txtCommAgencyAuthorizedArea_OtherDesc input').attr('disabled', false);
         $('#rblIsCommAgencyExclusive_N input').attr('disabled', false);
@@ -1523,7 +1536,7 @@ function TransPatternId2AValueChange(val, e, target) {
         $('#rblProcurementOrOEMPriceItemId_2 input').prop('checked', false);
 
     }
-    else if (val == "3") {
+    else if (val == "3") {//代工
         //現品經銷
         $('#chkSpotDistributionAuthAreaId_0 input').attr('disabled', true);
         $('#chkSpotDistributionAuthAreaId_1 input').attr('disabled', true);
@@ -1535,13 +1548,14 @@ function TransPatternId2AValueChange(val, e, target) {
         $('#rblIsSpotDistributionExclusive_0 input').attr('disabled', true);
         $('#rblIsSpotDistributionExclusive_1 input').attr('disabled', true);
 
-        $('#chkSpotDistributionAuthAreaId_0 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_1 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_2 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_3 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_4 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_5 input').prop('checked', false);
-        $('#chkSpotDistributionAuthAreaId_6 input').prop('checked', false);
+        document.getElementById("chkSpotDistributionAuthAreaId_0").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_1").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_2").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_3").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_4").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_5").checked = false;
+        document.getElementById("chkSpotDistributionAuthAreaId_6").checked = false;
+
         $('#rblIsSpotDistributionExclusive_0 input').prop('checked', false);
         $('#rblIsSpotDistributionExclusive_1 input').prop('checked', false);
 
@@ -1553,13 +1567,15 @@ function TransPatternId2AValueChange(val, e, target) {
         $('#chkCommAgencyAuthorizedAreaId_5 input').attr('disabled', true);
         $('#chkCommAgencyAuthorizedAreaId_6 input').attr('disabled', true);
         $('#chkCommAgencyAuthorizedAreaId_1 input').attr('disabled', true);
-        $('#chkCommAgencyAuthorizedAreaId_0 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_1 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_2 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_3 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_4 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_5 input').prop('checked', false);
-        $('#chkCommAgencyAuthorizedAreaId_6 input').prop('checked', false);
+        document.getElementById("chkCommAgencyAuthorizedAreaId_0").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_1").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_2").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_3").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_4").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_5").checked = false;
+        document.getElementById("chkCommAgencyAuthorizedAreaId_6").checked = false;
+
+
         $('#txtCommAgencyAuthorizedArea_OtherDesc input').attr('disabled', true);
         $('#txtCommAgencyAuthorizedArea_OtherDesc input').val('');
         $('#rblIsCommAgencyExclusive_N input').attr('disabled', true);
@@ -1624,6 +1640,7 @@ function TransPatternId2AValueChange(val, e, target) {
 }
 function ContractRequirementIdValueChange(val, e, target) {//需求變動時
     debugger;
+
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '') {
         if (val == "2") {//既有合約
