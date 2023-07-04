@@ -393,7 +393,7 @@
                                                                 <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                                             <td class="bg-yellow">
                                                                 <aspxform:XDropDownList ID="ddlChangeColumnType" runat="server"></aspxform:XDropDownList>
-                                                                <aspxform:XTextBox ID="txtChangeColumnName" runat="server" CssClass="w-100 pt-3 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="txtChangeColumnName" runat="server" CssClass="w-100 d-none" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeColumnName(this)"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeColumnName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidChangeColumnKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
@@ -529,6 +529,7 @@
                 var d1length = agent.FormTablesByName.FRM036_D1.Rows.length;
                 var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
                 var changecolumn = [];
+                var changecolumnname = [];
                 var sourcedata1 = [];
                 var sourcedata2 = [];
                 var changedata1 = [];
@@ -565,6 +566,7 @@
                     for (var i = 0; i < d2length; i++) {
                         var row = agent.FormTablesByName.FRM036_D2.Rows[i];
                         changecolumn.push(row['ChangeColumnType']);
+                        changecolumnname.push(row['ChangeColumnName']);
                         sourcedata1.push(row['SourceData1']);
                         sourcedata2.push(row['SourceData2']);
                         changedata1.push(row['ChangeData1']);
@@ -577,7 +579,7 @@
                         newproj.push(row['NewProjectNo']);
                         reportserino.push(row['ReportSeriNo']);
                     }
-                    GetControl($('#tableD2'), changecolumn, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino);
+                    GetControl($('#tableD2'), changecolumn, changecolumnname, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino);
                 }
             });
             validateMsg = {

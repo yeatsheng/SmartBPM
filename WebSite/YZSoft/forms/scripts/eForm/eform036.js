@@ -110,11 +110,13 @@ function validation(data) {
                     }
                 }
 
-                if ($.trim($source.val()) === $.trim($change.val())) {
-                    msg += (validateMsg['SameValue'] + '\n');
-                    result = false;
-                    if (msg != '') alert(msg);
-                    return false;
+                if ($source.val() !== '' || $change.val() !== '') {
+                    if ($.trim($source.val()) === $.trim($change.val())) {
+                        msg += (validateMsg['SameValue'] + '\n');
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
                 }
 
 
@@ -125,7 +127,7 @@ function validation(data) {
                     return false;
                 }
 
-                if (systemid === '3' && systemsubid === '3') {
+                if (systemid === '3' && (systemsubid === '3' || systemsubid === '4')) {
                     if (changecolumntype === '3') {
                         if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype.val() === '0') {
                             msg += (validateMsg['ChooseDataValue'] + '\n');
@@ -252,10 +254,15 @@ function PlatValueChange(val, e, target) {
     return true;
 }
 function ChangeColumnTypeValueChange(val, e, target) {
-    if (val === '0')
-        $(target).find('input').val($(target).parent().find('#txtChangeColumnName input').val());
-    else
-        $(target).find('input').val($(target).parent().find('select option:selected').text());
+    if (val === '0') {
+        $(target).parent().find('#txtChangeColumnName').removeClass('d-none');
+        $(target).parent().find('#txtChangeColumnName').addClass('pt-3');
+    }
+    else {
+        $(target).parent().find('#txtChangeColumnName').addClass('d-none');
+        $(target).parent().find('#txtChangeColumnName').removeClass('pt-3');
+    }
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
 function ChangeColumnTypeValueChange1(val, e, target) {
@@ -526,7 +533,7 @@ function GetFormData(doctype) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo) {
+function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -581,7 +588,18 @@ function GetControl(obj, ChangeColumnType, SourceData1, SourceData2, ChangeData1
                     $.each(data, function (k, v) {
                         $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));
                     });
-                    $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
+                    var ChangeColumnTypeCount = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').children('option').length - 1;
+                    if (ChangeColumnTypeCount > 1) {
+                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').removeClass('d-none');
+                        $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').addClass('d-none');
+                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
+                    }
+                    else {
+                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').addClass('d-none');
+                        $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').removeClass('d-none');
+                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
+                        $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ') input').val(ChangeColumnName[i]);
+                    }
 
                     var source = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('source');
                     var change = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('change');
@@ -824,6 +842,8 @@ function SourceTextValueChange(val, e, target) {
             else
                 $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').attr('title'));
         }
+        else if (systemid === '3' && systemsubid === '4' && (changecolumntype === '4' || changecolumntype === '5'))
+            $(target).find('input').val('');
         else
             $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').text());    
     }
@@ -1198,6 +1218,8 @@ function OldWorkTypeValueChange(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (systemid === '3' && systemsubid === '3' && (changecolumntype === '3' || changecolumntype === '4' || changecolumntype === '5'))
         $(target).find('input').val($(target).parent().find('#ddlOldWorkType select option:selected').text());
+    else if (systemid === '3' && systemsubid === '4' && (changecolumntype === '4' || changecolumntype === '5'))
+        $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').text());
     else
         $(target).find('input').val('');
     return true;
@@ -1313,6 +1335,9 @@ function SetNewWTValue(target) {
         $(target).parent().find('#hidNewWorkType input').val('');
         $(target).parent().find('#hidChangeData2 input').val('');
     }
+}
+function SetChangeColumnName(target) {
+    $(target).parent().find('#hidChangeColumnName input').val($(target).find('input').val());
 }
 function SetSourceData(target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
