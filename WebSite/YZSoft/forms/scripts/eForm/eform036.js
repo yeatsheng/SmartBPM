@@ -42,7 +42,7 @@
         }
     }
 
-    return true;
+    return false;
 }
 function validation(data) {
     var msg = '';
@@ -89,6 +89,7 @@ function validation(data) {
                 var changecolumntype = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').val();
                 var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
                 var $source = $tr.find('#hidSourceData1 input');
+                var $source2 = $tr.find('#hidSourceData2 input');
                 var $change = $tr.find('#hidChangeData1 textarea');
                 var $worktype = $tr.find('#hidNewWorkType input');
                 var $oldworktype = $tr.find('#ddlOldWorkType select');
@@ -102,7 +103,7 @@ function validation(data) {
                 var rowd2Num = $tr.find('#gnoD2 span').html();
 
                 if ($sourcedata.find('option:selected').text().indexOf(validateMsg['ddlNoDataValue']) === -1 && $lblsource.text() !== '') {
-                    if ($source.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
+                    if ($source.val() == '' || $change.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
                         msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
                         result = false;
                         if (msg != '') alert(msg);
@@ -125,6 +126,24 @@ function validation(data) {
                     result = false;
                     if (msg != '') alert(msg);
                     return false;
+                }
+
+                if (systemid === '3' && systemsubid === '4' && changecolumntype === '4') {
+                    if ($.trim($source2.val()).indexOf('請選擇') != -1 || $.trim($change2.val()).indexOf('請選擇') != -1) {
+                        msg += (validateMsg['ChooseDataValue'] + '\n');
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
+                }
+
+                if (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && changecolumntype === '7') {
+                    if ($change.val() === '') {
+                        msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
                 }
 
                 if (systemid === '3' && (systemsubid === '3' || systemsubid === '4')) {
@@ -1352,7 +1371,7 @@ function SetChangeData(target) {
     var systemid = $('#ddlSystemId select').val();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (changecolumntype === '0' || (systemid === '3' && systemsubid === '3' && (changecolumntype === '6' || changecolumntype === '7'))) {
+    if (changecolumntype === '0' || (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && (changecolumntype === '6' || changecolumntype === '7'))) {
         $(target).parent().find('#hidChangeData1 textarea').val($(target).find('textarea').val());
     }
     else {

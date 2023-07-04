@@ -545,7 +545,7 @@ public class FRM036Service
                 sql = string.Format(@"with BPM_BASE as (
 	                  SELECT e.Cocode, e.FormInstID, e.Folio
 	                  FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
-	                  inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
+	                  left join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
 	                  WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State = N'Approved' ),
                       BPM as (
 	                  select distinct Left(REPLACE(FormInstID, Cocode + '.', ''), CHARINDEX('.', REPLACE(FormInstID, Cocode + '.', ''), 1) - 1) as eFormID
@@ -586,11 +586,11 @@ public class FRM036Service
             {
                 sql = string.Format(@"SELECT DISTINCT resdd.resdd001 as doc_type, resca.resca003 as doc_type_desc
                       FROM resdd
-                      INNER JOIN resda
+                      LEFT JOIN resda
                       ON resdd.resdd001 = resda.resda001 AND resdd.resdd002 = resda.resda002
-                      INNER JOIN resak
+                      LEFT JOIN resak
                       ON resda.resda016 = resak.resak001
-                      INNER JOIN resca
+                      LEFT JOIN resca
                       ON resdd.resdd001 = resca.resca001
                       WHERE 1 = 1
 	                  AND (resda.resda020 = 3 AND resda.resda021 = 2) 
