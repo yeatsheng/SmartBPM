@@ -23,7 +23,6 @@
         var formName = PageLangs.Get("EFormName_010", "用印申請單");
         Title = formName;
         uceFormHeader.FormName = formName;
-
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
         uctApproveType.EmpNo = LoginUser.UserID;
@@ -31,8 +30,7 @@
         {
             divApproveType.Visible = false;
             hidIsShowApproveType.Value = "false";
-        }
-
+        }       
         #region BPM綁定主表資料欄位
 
         uctApproveType.BindTable = masterTable;
@@ -46,7 +44,7 @@
         txtDocumentType_OtherDesc.XDataBind = txtDocumentType_OtherDesc.GetBPMBindingString(masterTable);
         hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
         chkOrigDoc.XDataBind = chkOrigDoc.GetBPMBindingString(masterTable);
-        
+
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -57,7 +55,7 @@
         //string fileLink = string.Format("<a href=https://www.google.com/ target=blank>{1}</a>", "", "tttt");
         //linkContractCode.Text = "測試";
         //linkContractCode.
-        
+
         Bind(srv);
     }
     /// <summary>
@@ -88,7 +86,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305161"></script>
+    <script src="../../scripts/eForm/eform010.js?202305162"></script>
 </head>
 <body>
     <form runat="server">
@@ -226,6 +224,8 @@
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" IsShowOptionFiles="true" AfterShowUpFiles="afterShowUpFiles"></uc3:ucUsereFormHistory>
+                    
+                    <%--<uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" IsShowOptionFiles='<%# Convert.ToBoolean(hidShowOptionCtrl.Value) %>' AfterShowUpFiles="afterShowUpFiles"></uc3:ucUsereFormHistory>--%>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -236,7 +236,8 @@
             </FOOTER>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
-                <input type="hidden" id="hidIsShowApproveType" runat="server" />
+                <input type="hidden" id="hidIsShowApproveType" runat="server" />                
+                <asp:HiddenField ID="hidShowOptionCtrl" runat="server" Value="true" />
             </div>
             <div>
             </div>
@@ -411,7 +412,7 @@
                                 }
                                 else {
                                     alert('沒有合約案號');
-                                                                                                                                                                     
+                                    document.getElementById('hidShowOptionCtrl').value = 'true';
                                 }
                             }
                             else {

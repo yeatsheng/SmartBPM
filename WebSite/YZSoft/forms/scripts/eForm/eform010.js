@@ -192,8 +192,10 @@ function afterShowUpFiles(files) {
 
     var $btnUpload = $('#uceFormFileUpload_attAttachFiles input[type="file"]');
     $btnUpload.removeAttr('disabled');//移除按鈕鎖定
-    alert('test');
-    alert($('#hidContractCode input').val());
+   
+    //var ContractCode = $('#hidContractCode input').val();
+    //if (ContractCode == '') { document.getElementById('hidShowOptionCtrl').value = 'true'; } else { document.getElementById('hidShowOptionCtrl').value = 'true'; }
+   
     //選擇的附加表單沒有附加檔案或是有出現狀況時，什麼都不做
     if (files === undefined || files.length === 0) return;
 

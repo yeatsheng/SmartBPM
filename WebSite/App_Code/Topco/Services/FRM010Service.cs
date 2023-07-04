@@ -133,7 +133,7 @@ public class FRM010Service
 
     public DataTable Getk2ContractUsageCount(string cocode, string AttachForm)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.K2DBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sql = string.Format(@"
                         
@@ -182,7 +182,7 @@ public class FRM010Service
 
     public DataTable CheckK2latestContract(string cocode, string AttachForm, string ContractCode)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.K2DBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sql = string.Format(@"
                         select COUNT(*) AS CNT FROM FRM106
