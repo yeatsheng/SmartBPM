@@ -36,7 +36,7 @@
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
         hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
-        lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
+        hidChangeInfo.XDataBind = hidChangeInfo.GetBPMBindingString(d1Table);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(d1Table);
         hidDocSeq.XDataBind = hidDocSeq.GetBPMBindingString(d1Table);
         tableD2.SetGridAttr(d2Table);
@@ -250,6 +250,7 @@
                                         <div id="divChangeInfo" class="row bg-yellow TitleTleft fw-bolder ml-0 mr-0">
                                             <div class="col-12 pt-2 pb-2">
                                                 <a><aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel></a>
+                                                <aspxform:XTextBox ID="hidChangeInfo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XLabel ID="lblPlatFormName" runat="server"></aspxform:XLabel>
                                                 <aspxform:XTextBox ID="hidDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>

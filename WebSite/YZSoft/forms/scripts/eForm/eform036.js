@@ -1396,9 +1396,12 @@ function ChangeDataValue(val, type, e, target) {
 }
 
 function UrlValue(val, e, target) {
+    var formname = $(target).parent().find('#hidChangeInfo input').val();
     if (val !== '') {
-        $(target).parent().find('a').attr('href', val).attr('target', '_blank');
-        $(target).parent().find('#lblChangeInfo span').css('text-decoration','underline');
+        $(target).parent().find('#lblChangeInfo span').append('<a target=blank href=' + val + '>' + formname + '</a>');
+    }
+    else {
+        $(target).parent().find('#lblChangeInfo span').text(formname);
     }
     return true;
 }
