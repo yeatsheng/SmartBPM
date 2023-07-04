@@ -57,8 +57,7 @@ public class FRM106Service
     public string GetExtNo(string empno)
     {
         var sql = string.Format(@"
-                        select d003.ext_no from dcd003$master d003　
-          where d003.empno='{0}'
+                        select d003.ext_no from dcd003$master d003 where d003.empno='{0}'
 ", empno);
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))

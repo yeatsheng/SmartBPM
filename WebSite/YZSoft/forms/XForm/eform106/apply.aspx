@@ -65,7 +65,7 @@
                 rblContractRequirementId.Enabled = false;
                 atcFilerNo.Enabled = false;
                 CaseNumber.Visible = true;
-                txtContractUseTimes.Visible = true;
+                lblContractUseTimes.Visible = true;
 
                 PageInit(srv);
             }
@@ -75,7 +75,7 @@
                 rblContractRequirementId.Enabled = false;
                 atcFilerNo.Enabled = false;
                 CaseNumber.Visible = false;
-                txtContractUseTimes.Visible = false;
+                lblContractUseTimes.Visible = false;
                 lblFilerNo.Visible = false;
                 atcFilerNo.Visible = false;
             }
@@ -84,7 +84,7 @@
         }
 
         #region BPM綁定主表資料欄位
-        txtContractUseTimes.XDataBind = txtContractUseTimes.GetBPMBindingString(masterTable);//次數
+        lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
         chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
         hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
         txtOurSideItemDesc.XDataBind = txtOurSideItemDesc.GetBPMBindingString(masterTable);//企業共簽說明
@@ -485,7 +485,7 @@
         lblTitl12_5A.Text= PageLangs.Get("EForm106_lblTitl5upper", "為上限");
         lblUpload1_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
         #endregion
-        
+
 
         Bind(srv);
     }
@@ -523,7 +523,7 @@
         atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID);
         atcSalesmanEmpNo.DataBind();
 
-        
+
         //立案人
         atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
         atcFilerNo.DataBind();
@@ -535,7 +535,7 @@
     /// 初始化多語系
     /// </summary>
     private void InitializeLang()
-    { 
+    {
         //2a
         foreach (ListItem listItem in rblProcurementOrOEMDeliveryDateId.Items)
         {
@@ -594,7 +594,7 @@
             listItem.Text = PageLangs.Get(string.Format("EForm106_Require_{0}", listItem.Value), listItem.Text);
         }
         chkQualityBasis2AId.Text = PageLangs.Get("EForm106_Require", "品質依據");
-    
+
     }
 
 </script>
@@ -748,6 +748,33 @@
             margin-top: 26px;
             width: 55px;
         }
+
+        .txtOtherSide1style { /*2a-對方責任事項*/
+            margin-left: -9px;
+            margin-top: 70px;
+            height: 22px;
+            width:10px;
+        }
+        .txtOtherSide2style { /*2a-對方責任事項*/
+            margin-left: -155px;
+            margin-top: 47px;
+            height: 22px;
+        }
+        .txtOtherDesc2a { /*2a-對方責任事項*/
+            margin-left: -79px;
+            margin-top: 96px;
+            height: 22px;
+        }
+        .lblOtherSide1style { /*2a-對方責任事項*/
+            margin-left: 0px;
+            margin-top: 47px;
+            height: 22px;
+        }
+        .lblOtherSide2style { /*2a-對方責任事項*/
+            margin-left: -20px;
+            margin-top: 69px;
+            height: 22px;
+        }
         .txtOurWorkContentStyle { /*1C我方工作內容使用text*/
             margin-left: 73px;
             margin-top: 115px;
@@ -895,8 +922,6 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtSalesmanExtNo" runat="server" Style="width: 90px" ReadOnly="true"></aspxform:XTextBox>
-
-
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -934,8 +959,8 @@
                                 </div>
                                 <div class="col-4">
                                     <a href="url2" runat="server" id="CaseNumber" CssClass="CaseNumberstyle" style="width: 100px;"></a>
-                                    <aspxform:XTextBox ID="txtContractUseTimes" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="lblContractUseTimestyle top-0 start-0 " style="color: red;"></aspxform:XTextBox>
-<%--                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle top-0 start-0 " Text="" style="color: red;"></aspxform:XLabel>--%>
+<%--                                    <aspxform:XTextBox ID="txtContractUseTimes" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="lblContractUseTimestyle top-0 start-0 " style="color: red;"></aspxform:XTextBox>--%>
+                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle top-0 start-0 " Text="" style="color: red;"></aspxform:XLabel>
 
                                </div>
 
@@ -1878,17 +1903,19 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidOtherSideResponsibilities" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XCheckBoxList ID="chkOtherSideResponsibilitiesId" runat="server" RepeatDirection="Horizontal">
+                                <aspxform:XCheckBoxList ID="chkOtherSideResponsibilitiesId" runat="server" RepeatDirection="Vertical">
                                     <asp:ListItem Text="交貨" Value="1" />
                                     <asp:ListItem Text="安裝" Value="2" />
-                                    <asp:ListItem Text="交貨___月內製造產品" Value="3" />
-                                    <asp:ListItem Text="保固 ，驗收後___個月" Value="4" />
+                                    <asp:ListItem Text="交貨" Value="3" />
+                                    <asp:ListItem Text="保固，驗收後" Value="4" />
                                     <asp:ListItem Text="其他" Value="5" />
                                 </aspxform:XCheckBoxList>
 
-                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesDeliveryMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Style="display: none;"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesAfterAcceptMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Style="display: none;"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtOtherSideResponsibilities_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesDeliveryMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server"  CssClass="txtOtherSide1style top-0 start-0 "></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesAfterAcceptMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server"  CssClass="txtOtherSide2style top-0 start-0 "></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherSideResponsibilities_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="txtOtherDesc2a top-0 start-0 "></aspxform:XTextBox>
+                                <aspxform:XLabel ID="XLabel44" runat="server" Text="月內製造產品" CssClass="lblOtherSide1style top-0 start-0 "></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel47" runat="server" Text="個月" CssClass="lblOtherSide2style top-0 start-0 "></aspxform:XLabel>
                             </div>
                         </div>
 

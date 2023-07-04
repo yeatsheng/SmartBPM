@@ -578,7 +578,7 @@
         }
         .lblContractUseTimestyle { /*次數*/
             margin-left: 97px;
-            margin-top: -22px;
+            margin-top: -45px;
    
         }
 
@@ -702,6 +702,33 @@
             margin-top: 26px;
             width: 55px;
         }
+
+        .txtOtherSide1style { /*2a-對方責任事項*/
+            margin-left: -9px;
+            margin-top: 70px;
+            height: 22px;
+            width:10px;
+        }
+        .txtOtherSide2style { /*2a-對方責任事項*/
+            margin-left: -155px;
+            margin-top: 47px;
+            height: 22px;
+        }
+        .txtOtherDesc2a { /*2a-對方責任事項*/
+            margin-left: -79px;
+            margin-top: 96px;
+            height: 22px;
+        }
+        .lblOtherSide1style { /*2a-對方責任事項*/
+            margin-left: 0px;
+            margin-top: 47px;
+            height: 22px;
+        }
+        .lblOtherSide2style { /*2a-對方責任事項*/
+            margin-left: -20px;
+            margin-top: 69px;
+            height: 22px;
+        }
         .txtOurWorkContentStyle { /*1C我方工作內容使用text*/
             margin-left: 73px;
             margin-top: 115px;
@@ -803,7 +830,6 @@
         }
         
     </style>
-
 </head>
 <body>
     <form runat="server">
@@ -1830,10 +1856,13 @@
                                     <asp:ListItem Text="保固 ，驗收後___個月" Value="4" />
                                     <asp:ListItem Text="其他" Value="5" />
                                 </aspxform:XCheckBoxList>
+                                
 
-                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesDeliveryMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" Style="display: none;"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesAfterAcceptMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" Style="display: none;"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtOtherSideResponsibilities_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesDeliveryMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txtOtherSide1style top-0 start-0 "></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherSideResponsibilitiesAfterAcceptMonth" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txtOtherSide2style top-0 start-0 "></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherSideResponsibilities_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txtOtherDesc2a top-0 start-0 "></aspxform:XTextBox>
+                                <aspxform:XLabel ID="XLabel44" runat="server" Text="月內製造產品" CssClass="lblOtherSide1style top-0 start-0 "></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel47" runat="server" Text="個月" CssClass="lblOtherSide2style top-0 start-0 "></aspxform:XLabel>
                             </div>
                         </div>
 
