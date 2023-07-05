@@ -104,28 +104,27 @@
                                             <div class="mt-2">
                                                 <span class="font-red">*</span>
                                                 <aspxform:XLabel ID="lblItemTitle" runat="server"></aspxform:XLabel>
-
                                             </div>
                                             <div class="mt-2">
                                                 <%=PageLangs.Get("eform039_ItemTypeEmail", "(新增:公用Email帳號)")%>
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="table-secondary align-middle row-2"><%=PageLangs.Get("eform039_BeforeAssetNo", "更換前財產編號")%></td>
-                                    <td class="table-secondary align-middle row-2 ">
-                                        <div class="col text-left">
+                                    <td class="table-secondary align-middle row-2 col-2"><%=PageLangs.Get("eform039_BeforeAssetNo", "更換前財產編號")%></td>
+                                    <td class="table-secondary align-middle row-2 col-2">
+                                        <div class="col text-left pl-3 pr-0">
                                             <div><%=PageLangs.Get("eform039_Type", "機器型號(Email)/序號")%></div>
                                             <div><%=PageLangs.Get("eform039_Seq", "(資訊填)")%></div>
                                         </div>
                                     </td>
-                                    <td class="table-secondary align-middle row-2">
-                                        <div class="col text-left">
+                                    <td class="table-secondary align-middle row-2 col-2">
+                                        <div class="col text-left pl-3 pr-0">
                                             <div><%=PageLangs.Get("eform039_RentNo", "租賃代碼/未稅金額")%></div>
                                             <div><%=PageLangs.Get("eform039_RentNoMemo", "(資訊填)")%></div>
                                         </div>
                                     </td>
-                                    <td class="table-secondary align-middle row-2">
-                                        <div class="col text-left">
+                                    <td class="table-secondary align-middle row-2 col-2">
+                                        <div class="col text-left pl-3 pr-0">
                                             <div><%=PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號")%></div>
                                             <div><%=PageLangs.Get("eform039_AfterAssetNoMemo", "(總務填)")%></div>
                                         </div>
@@ -140,34 +139,42 @@
                                             <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                         </div>
                                     </td>
-                                    <td rowspan="2" class="tg-0pky align-middle">
+                                    <td rowspan="2" class="align-middle col-2">
                                         <aspxform:XDropDownList ID="ddlItemType" runat="server">
                                         </aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidItemName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </td>
-                                    <td rowspan="2" class="tg-0pky align-middle">
+                                    <td rowspan="2" class="align-middle col-2">
                                         <aspxform:XTextBox ID="txtBeforeAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
-                                    <td class="tg-0pky align-middle">
-                                        <aspxform:XLabel ID="lblType" runat="server"></aspxform:XLabel>
+                                    <td class="col-2 p-0">
+                                        <div class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblType" runat="server"></aspxform:XLabel>
+                                        </div>
                                     </td>
-                                    <td class="tg-0pky align-middle">
-                                        <aspxform:XLabel ID="lblRentNo" runat="server"></aspxform:XLabel>
+                                    <td class="col-2 p-0">
+                                        <div class="text-center d-flex justify-content-center" runat="server">
+                                            <aspxform:XLabel ID="lblRentNo" runat="server"></aspxform:XLabel>
+                                        </div>
                                     </td>
-                                    <td rowspan="2" class="tg-0pky align-middle">
+                                    <td rowspan="2" class="align-middle col-2">
                                         <aspxform:XLabel ID="lblAfterAssetNo" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td rowspan="2" class="tg-0pky align-middle">
+                                    <td rowspan="2" class="align-middle col-1">
                                         <button id="btnDel" type="button" class="btn btn-link" onclick="delD1Row(this);"><%=PageLangs.Get("eform039_D1DelItem", "刪除")%></button>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="tg-0pky align-middle">
-                                        <aspxform:XLabel ID="lblSeq" runat="server"></aspxform:XLabel>
+                                     <td class="col-2 p-0 align-middle">
+                                        <div class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblSeq" runat="server"></aspxform:XLabel>
+                                        </div>
                                     </td>
-                                    <td class="tg-0pky align-middle">
-                                        <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
-                                        <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                   <td class="col-2 p-0 align-middle">
+                                        <div class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
+                                            <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        </div>
                                     </td>
                                 </tr>
 
