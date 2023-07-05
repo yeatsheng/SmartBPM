@@ -32,7 +32,7 @@
         CaseNumber.HRef = url;
         div_Legal.Visible = false;
 
-        atcSalesmanEmpNo.Enabled = false;
+        //atcSalesmanEmpNo.Enabled = false;
 
         var formData = GetFormData<Form106Data>();
         var ContractRequirementId = formData.FRM106.ContractRequirementId;
@@ -73,7 +73,7 @@
         rblOurSideIdentityId.XDataBind = rblOurSideIdentityId.GetBPMBindingString(masterTable);//對方身分
         hidOurSideIdentity.XDataBind = hidOurSideIdentity.GetBPMBindingString(masterTable);
         txtOurSideIdentity_OtherDesc.XDataBind = txtOurSideIdentity_OtherDesc.GetBPMBindingString(masterTable);
-
+        
         rblContractTypeId.XDataBind = rblContractTypeId.GetBPMBindingString(masterTable);//文件
         hidContractType.XDataBind = hidContractType.GetBPMBindingString(masterTable);
         txtContractName.XDataBind = txtContractName.GetBPMBindingString(masterTable);
@@ -89,10 +89,11 @@
 
 
         //負責業務
-        atcSalesmanEmpNo.XDataBindText = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpName");
-        atcSalesmanEmpNo.XDataBindValue = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpNo");
-        atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
-        atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+        lblSalesmanEmpName.XDataBind = lblSalesmanEmpName.GetBPMBindingString(masterTable);
+        //atcSalesmanEmpNo.XDataBindText = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpName");
+        //atcSalesmanEmpNo.XDataBindValue = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpNo");
+        //atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
+        //atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
         txtSalesmanExtNo.XDataBind = txtSalesmanExtNo.GetBPMBindingString(masterTable);
         //法務承辦 法務主管(B)關卡顯示
         atcLegalEmpNo.XDataBindText = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpName");
@@ -285,9 +286,7 @@
         hidSpotDistributionExclusiveItem.Express = string.Format("javascript('SpotDistributionExclusiveItemIdValueChange',{0})", rblSpotDistributionExclusiveItemId.XDataBind);
         hidSpotDistributionExclusiveItem.HiddenExpress = string.Format("javascript('SpotDistributionExclusiveItemIdValueChange',{0})", rblSpotDistributionExclusiveItemId.XDataBind);
         rblIsSpotDistributionOperateCompetProd.HiddenExpress = string.Format("javascript('IsSpotDistributionOperateCompetProdValueChange',{0})", rblIsSpotDistributionOperateCompetProd.XDataBind);
-        hidCommAgencyTaxComm.Express = string.Format("javascript('CommAgencyTaxCommIdValueChange',{0})", rblCommAgencyTaxCommId.XDataBind);//「未稅」佣金=客戶
         hidCommAgencyTaxComm.HiddenExpress = string.Format("javascript('CommAgencyTaxCommIdValueChange',{0})", rblCommAgencyTaxCommId.XDataBind);
-        hidCommAgencyPaymentTerm2A.Express = string.Format("javascript('CommAgencyPaymentTermId2AValueChange',{0})", rblCommAgencyPaymentTermId2A.XDataBind);//付款條件
         hidCommAgencyPaymentTerm2A.HiddenExpress = string.Format("javascript('CommAgencyPaymentTermId2AValueChange',{0})", rblCommAgencyPaymentTermId2A.XDataBind);
         hidProcurementOrOEMDelivery.Express = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);//佣金代理，交期
         hidProcurementOrOEMDelivery.HiddenExpress = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);
@@ -482,8 +481,8 @@
     {
         atcLegalEmpNo.DataSource = srv.GetLegal();
         atcLegalEmpNo.DataBind();//沒有sql，邏輯法務承辦人員的資料來源：崇越(A)法務室(部門代號00192)的所有在職同仁
-        atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID);
-        atcSalesmanEmpNo.DataBind();
+        //atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID);
+        //atcSalesmanEmpNo.DataBind();
         atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
         atcFilerNo.DataBind();
     }
@@ -492,7 +491,7 @@
     /// 初始化多語系
     /// </summary>
     private void InitializeLang()
-    { 
+    {
         //2a
         foreach (ListItem listItem in rblProcurementOrOEMDeliveryDateId.Items)
         {
@@ -551,7 +550,7 @@
             listItem.Text = PageLangs.Get(string.Format("EForm106_Require_{0}", listItem.Value), listItem.Text);
         }
         chkQualityBasis2AId.Text = PageLangs.Get("EForm106_Require", "品質依據");
-    
+
     }
 </script>
 <!DOCTYPE html>
@@ -723,11 +722,13 @@
             margin-left: 0px;
             margin-top: 47px;
             height: 22px;
+            color: gray;
         }
         .lblOtherSide2style { /*2a-對方責任事項*/
             margin-left: -20px;
             margin-top: 69px;
             height: 22px;
+            color: gray;
         }
         .txtOurWorkContentStyle { /*1C我方工作內容使用text*/
             margin-left: 73px;
@@ -866,8 +867,7 @@
                             <%=PageLangs.Get("EForm106_SalesmanEmpNo", "負責業務")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <cc1:AutoComplete ID="atcSalesmanEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" Enabled="false">
-                            </cc1:AutoComplete>
+                            <aspxform:XLabel ID="lblSalesmanEmpName" runat="server" Text="Label"></aspxform:XLabel>                      
                         </div>
 
 
@@ -1599,11 +1599,11 @@
                         </div>
 
                         <div class="row TBborder">
-                            <div class="col-2 Title bg-gray Border-right">
+                            <div class="col-2 Title bg-gray Border-right" id="div_SpotDistribution" style="display: none;">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_SpotDistribution", "如選 現品經銷")%>
                             </div>
-                            <div class="col-10">
+                            <div class="col-10" id="div_SpotDistribution2" style="display: none;">
                                 <div class="row TBNOborder">
                                     <div class="col-12 Border-right">
                                         <div class="row Border-bottom">
@@ -1662,7 +1662,7 @@
                                                         <asp:ListItem Value="Y" id="rblIsSpotDistributionOperateCompetProd_Y" type="radio" name="IsSpotDistributionOperateCompetProdOptions" Text="可"></asp:ListItem>
                                                         <asp:ListItem Value="N" id="rblIsSpotDistributionOperateCompetProd_N" type="radio" name="IsSpotDistributionOperateCompetProdOptions" Text="不可"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
-                                                    <aspxform:XLabel ID="XLabel14" runat="server" Text="，請說明同意受限 原因"></aspxform:XLabel>
+                                                    <aspxform:XLabel ID="XLabel14" runat="server" Text="，請說明同意受限 原因" style="color: gray;"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtSpotDistributionOperateCompetProdDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
                                                     <aspxform:XTextBox ID="hidIsSpotDistributionOperateCompetProd" runat="server" Enabled="false" HiddenInput="true" Style="visibility: hidden;"></aspxform:XTextBox>
                                                 </div>
@@ -1675,11 +1675,11 @@
                         </div>
 
                         <div class="row TBborder">
-                            <div class="col-2 Title bg-gray Border-right">
+                            <div class="col-2 Title bg-gray Border-right" id="div_brokerage" style="display: none;">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_brokerage", "如選 佣金代理")%>
                             </div>
-                            <div class="col-10">
+                            <div class="col-10" id="div_brokerage2" style="display: none;">
                                 <div class="row TBNOborder">
                                     <div class="col-12 Border-right">
                                         <div class="row Border-bottom">
@@ -1795,10 +1795,10 @@
                         </div>
 
                         <div class="row TBborder">
-                            <div class="col-2 Title bg-gray Border-right">
+                            <div class="col-2 Title bg-gray Border-right" id="div_PurchasingOEM" style="display: none;">
                                 <%=PageLangs.Get("EForm106_PurchasingOEM", "如選 採購或代工")%>
                             </div>
-                            <div class="col-10">
+                            <div class="col-10" id="div_PurchasingOEM2" style="display: none;">
                                 <div class="row TBNOborder">
                                     <div class="col-12 Border-right">
                                         <div class="row Border-bottom">
@@ -1849,11 +1849,11 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidOtherSideResponsibilities" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XCheckBoxList ID="chkOtherSideResponsibilitiesId" runat="server" Enabled="false" RepeatDirection="Horizontal">
+                                <aspxform:XCheckBoxList ID="chkOtherSideResponsibilitiesId" runat="server" Enabled="false" RepeatDirection="Vertical">
                                     <asp:ListItem Text="交貨" Value="1" />
                                     <asp:ListItem Text="安裝" Value="2" />
-                                    <asp:ListItem Text="交貨___月內製造產品" Value="3" />
-                                    <asp:ListItem Text="保固 ，驗收後___個月" Value="4" />
+                                    <asp:ListItem Text="交貨" Value="3" />
+                                    <asp:ListItem Text="保固，驗收後" Value="4" />
                                     <asp:ListItem Text="其他" Value="5" />
                                 </aspxform:XCheckBoxList>
                                 
@@ -2761,6 +2761,6 @@
             });
     </script>
 
-    <script src="../../scripts/eForm/eform106.js?202306260005"></script>
+    <script src="../../scripts/eForm/eform106.js?202300704001"></script>
 </body>
 </html>

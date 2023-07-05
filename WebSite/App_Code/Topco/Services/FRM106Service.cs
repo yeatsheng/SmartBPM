@@ -81,21 +81,6 @@ or d003.empno='{0}' and cocode='{1}'
 order by d003.empno
         ", empno, cocode);
 
-        //union select d003.empnamec, d003.empno from dcd003$master d003 where d003.empno = '{0}' and cocode = '{1}'
-
-        //var sql = string.Format(@"
-        //                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno  
-        //from dcd003$master d003　
-        //            inner join dcd002$master d002 on d002.status ='1'　
-        //            and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-        //          where d003.cocode in ('A','E','H','K','M','J07','L','J10') 
-        //				 and estatus = '1'　
-        //                 and dclass in ('05','06','07','08') 
-        //				 and quitdate is null 
-        //				 and empno <> '{0}'
-        //               order by d003.cocode,d003.deptno,d003.empno
-        //", empno);
-
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
@@ -172,7 +157,6 @@ order by d003.empno
     /// <returns></returns> 
     public string GetAllUsersInStationL(Form106Data formData)
     {
-        //if (formData.FRM106.ApplicationType != "1") return string.Empty;
 
         var bpChainId = "supers-6";//(部門主管)
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
@@ -188,14 +172,6 @@ order by d003.empno
     /// <returns>合約案號資料</returns>
     public DataTable GetFrom(string empno, string cocode)
     {
-
-        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        //{
-        //    var sql = string.Format(@"SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
-        //    var sqlParams = new { EmpNo = empno };
-        //    return ee.ExecuteDataTable(sql, sqlParams);
-        //}GetEmpData
-
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))//撈清單
         {
             //var sql = string.Format(@"SELECT* FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
@@ -215,30 +191,6 @@ GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.
 ");
 
 
-            //已經OK 語法有誤
-            //var sql = string.Format(@"SELECT Code,Title FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] 
-            // WHERE CoCode=@cocode AND(Code COLLATE Chinese_Taiwan_Stroke_CI_AS) IN
-            //(SELECT ContractCode FROM TOPCO_BPM.dbo.FRM106
-            //    WHERE CoCode=@cocode AND XUser=@EmpNo)
-            //    AND SignetStatus<> '0' and SignetStatus <> '4' 
-            //    ORDER BY CurrentVersion DESC
-            //");
-
-
-            //ai合併
-            //SELECT c.Code, c.Title AS MaxApplyDate, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
-            //FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] c
-            //INNER JOIN[TOPCO_BPM].[dbo].[FRM106] f ON(c.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) = f.ContractCode
-            //WHERE c.CoCode = @CoCode
-            //  AND f.CoCode = @CoCode
-            //  AND f.SUser = @SUser
-            //  AND c.SignetStatus <> '0'
-            //  AND c.SignetStatus <> '4'
-            //  AND f.ContractCode = @ContractCode
-            //  AND f.CoCode = @CoCode
-            //GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
-            //ORDER BY c.CurrentVersion DESC
-
 
             var sqlParams = new { EmpNo = empno, CoCode  = cocode};
             return ee.ExecuteDataTable(sql, sqlParams);
@@ -246,24 +198,6 @@ GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.
         
     }
 
-    //撈取對應合約資料
-    //public DataTable GetContractCodeData() {
-
-    //    var sql = @"
-    //        SELECT MAX(@ApplyDate), ContractName, SalesmanEmpNo, SalesmanEmpName, SalesmanExtNo, ContractCode, DestinationUserA
-    //        FROM FRM106 
-    //        WHERE ContractCode = @ContractCode AND CoCode = @CoCode
-    //        GROUP BY ContractCode, ContractName, SalesmanEmpName, DestinationUserA
-    //    ";
-
-
-
-
-
-    //    return GetFinalData(ee, sql, cocode);
-    //}
-
-    //計算合約使用次數
     public string GetCnt(string CoCode, string ContractCode)
     {
         var sql = @"
@@ -278,21 +212,6 @@ GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.
             return result.ToString();
         }
     }
-
-    //public DataTable GetCnt(string CoCode, string ContractCode)
-    //{
-    //    var sql = @"
-    //        select COUNT(*) AS CNT FROM FRM106
-    //        where CoCode=@CoCode AND ContractCode=@ContractCode
-    //    ";
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-
-    //        var sqlParams = new { CoCode = CoCode, ContractCode = ContractCode };
-    //        return ee.ExecuteDataTable(sql, sqlParams);
-    //    }
-    //}
 
     /// <summary>
     /// 取得分機號碼
@@ -311,7 +230,6 @@ GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.
         }
     }
 
-    //205
     public DataTable GetDeptList(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -324,40 +242,7 @@ GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
-    //205
-    public DataTable GetEmpnoList(string cocode)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            var sql = @"SELECT B.DEPTABBV as deptname, A.EMPNO, A.EMPNAMEC
-FROM DCD003$MASTER A, DCD002$MASTER B 
-WHERE A.COCODE = B.COCODE AND A.DEPTNO = B.DEPTNO AND A.COCODE=:COCODE
-AND A.QUITDATE IS NULL
-AND SUBSTR(EMPNO, 1,1) NOT IN  (' ', '!', '#', '*', '?', '@')
-AND A.ESTATUS <> 3
-ORDER BY A.EMPNO";
-            var sqlParams = new
-            {
-                cocode = cocode
-            };
 
-            return ee.ExecuteDataTable(sql, sqlParams); ;
-        }
-    }
-
-    //由登入人員取得幕僚單位=>改成撈取的案號
-    public IEnumerable<CoSignDialogSelectModel> GetCoSign(string cocode)
-    {
-        var sql = string.Format(@"select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec DisplayText, A.empno, A.empnamec as EmpName from dcd003$master A,dcd002$master B where B.cocode='A' and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and B.deptno in ('00230','00210','00192','00220','00180')");
-        if (cocode.Equals("T"))
-            sql = string.Format(@"select A.deptno||' '||B.deptabbv||' '||A.empno||' '||A.empnamec DisplayText, A.empno, A.empnamec as EmpName from dcd003$master A,dcd002$master B where B.cocode='T' and B.status='1' and B.cocode=A.cocode and B.leader=A.empno and A.quitdate is null and B.deptno in ('S3000','S2000','S3020','S2010')");
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            return ee.Query<CoSignDialogSelectModel>(sql);
-        }
-    }
-
-    //SharedService範例
     //法務主管(B)關卡且「合約案號」為空：送單後寫入合約資料
     public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
@@ -372,9 +257,7 @@ VALUES(@Title, @CurrentVersion, @CoCode, @ApplyDeptNo,
 @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime)
             
 ";
-            //select @Title as 'Title',@Object as 'Object', @CurrentVersion as 'CurrentVersion' ,@CoCode as 'CoCode' ,@ApplyDeptNo as 'ApplyDeptNo',
-            //@ApplyDeptName as 'ApplyDeptName', @ApplyUser as 'ApplyUser', @ApplyUserName as 'ApplyUserName', @LegalTaker as 'LegalTaker',@LegalTakerName as 'LegalTakerName',@ApplyDate as 'ApplyDate',@Type as 'Type',@Memo as 'Memo',@EscalationDate as 'EscalationDate',@EscalationPeriod as 'EscalationPeriod',
-            //@SignetStatus as 'SignetStatus',@XStatus as 'XStatus',@XUser as 'XUser',@XUserName as 'XUserName',@XDatetime as 'XDatetime',      
+             
             foreach (var detail in formData.FRM106_D1)
             {
                 var sqlParams = new
@@ -431,13 +314,6 @@ VALUES(@Title, @CurrentVersion, @CoCode, @ApplyDeptNo,
 
             var sqlParams = new
             {
-                //Title = formData.FRM106.ContractName,
-                //Code = formData.FRM106.ContractCode,
-                //CoCode = formData.APP_EFORM_COMMON.Cocode,
-                //SignetStatus = "4",    //@SignetStats：4或5           
-                //LegalTaker = "02099",
-                //LegalTakerName = "連偉伶TEST",
-
                 Title = formData.FRM106.ContractName,
                 Code = formData.FRM106.ContractCode,
                 CoCode = formData.APP_EFORM_COMMON.Cocode,

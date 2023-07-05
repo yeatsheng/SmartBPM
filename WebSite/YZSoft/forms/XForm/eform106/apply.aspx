@@ -316,9 +316,9 @@
         hidSpotDistributionExclusiveItem.Express = string.Format("javascript('SpotDistributionExclusiveItemIdValueChange',{0})", rblSpotDistributionExclusiveItemId.XDataBind);
         hidSpotDistributionExclusiveItem.HiddenExpress = string.Format("javascript('SpotDistributionExclusiveItemIdValueChange',{0})", rblSpotDistributionExclusiveItemId.XDataBind);
         rblIsSpotDistributionOperateCompetProd.HiddenExpress = string.Format("javascript('IsSpotDistributionOperateCompetProdValueChange',{0})", rblIsSpotDistributionOperateCompetProd.XDataBind);
-        hidCommAgencyTaxComm.Express = string.Format("javascript('CommAgencyTaxCommIdValueChange',{0})", rblCommAgencyTaxCommId.XDataBind);//「未稅」佣金=客戶
+        //hidCommAgencyTaxComm.Express = string.Format("javascript('CommAgencyTaxCommIdValueChange',{0})", rblCommAgencyTaxCommId.XDataBind);//「未稅」佣金=客戶
         hidCommAgencyTaxComm.HiddenExpress = string.Format("javascript('CommAgencyTaxCommIdValueChange',{0})", rblCommAgencyTaxCommId.XDataBind);
-        hidCommAgencyPaymentTerm2A.Express = string.Format("javascript('CommAgencyPaymentTermId2AValueChange',{0})", rblCommAgencyPaymentTermId2A.XDataBind);//付款條件
+        //hidCommAgencyPaymentTerm2A.Express = string.Format("javascript('CommAgencyPaymentTermId2AValueChange',{0})", rblCommAgencyPaymentTermId2A.XDataBind);//付款條件
         hidCommAgencyPaymentTerm2A.HiddenExpress = string.Format("javascript('CommAgencyPaymentTermId2AValueChange',{0})", rblCommAgencyPaymentTermId2A.XDataBind);
         hidProcurementOrOEMDelivery.Express = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);//佣金代理，交期
         hidProcurementOrOEMDelivery.HiddenExpress = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);
@@ -612,7 +612,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20230628001"></script>
+    <script src="../../scripts/eForm/eform106.js?202300704001"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
@@ -1653,12 +1653,13 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray Border-right">
+
+                        <div class="row TBborder" >
+                            <div class="col-2 Title bg-gray Border-right" id="div_SpotDistribution" style="display: none;">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_SpotDistribution", "如選 現品經銷")%>
                             </div>
-                            <div class="col-10">
+                            <div class="col-10" id="div_SpotDistribution2" style="display: none;">
                                 <div class="row TBNOborder">
                                     <div class="col-12 Border-right">
                                         <div class="row Border-bottom">
@@ -1677,7 +1678,7 @@
                                                         <asp:ListItem Text="日本" Value="6" />
                                                         <asp:ListItem Text="其他" Value="7" />
                                                     </aspxform:XCheckBoxList>
-                                                    <aspxform:XTextBox ID="txtSpotDistributionAuthArea_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionAuthArea_OtherDesc" runat="server"  BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -1729,12 +1730,12 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray Border-right">
+                        <div class="row TBborder" >
+                            <div class="col-2 Title bg-gray Border-right" id="div_brokerage" style="display: none;">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_brokerage", "如選 佣金代理")%>
                             </div>
-                            <div class="col-10">
+                            <div class="col-10" id="div_brokerage2" style="display: none;">
                                 <div class="row TBNOborder">
                                     <div class="col-12 Border-right">
                                         <div class="row Border-bottom">
@@ -1849,11 +1850,11 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray Border-right">
+                        <div class="row TBborder" >
+                            <div class="col-2 Title bg-gray Border-right" id="div_PurchasingOEM" style="display: none;">
                                 <%=PageLangs.Get("EForm106_PurchasingOEM", "如選 採購或代工")%>
                             </div>
-                            <div class="col-10">
+                            <div class="col-10" id="div_PurchasingOEM2" style="display: none;">
                                 <div class="row TBNOborder">
                                     <div class="col-12 Border-right">
                                         <div class="row Border-bottom">
@@ -1896,7 +1897,7 @@
                             </div>
                         </div>
 
-
+                        <br />
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
@@ -1944,6 +1945,7 @@
                             </div>
                         </div>
                     </div>
+          
 
                     <h2 class="SubTitle" style="display: none;">名細區塊（2 + B）區塊 
                     </h2>
