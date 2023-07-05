@@ -44,13 +44,16 @@
         txtDocumentType_OtherDesc.XDataBind = txtDocumentType_OtherDesc.GetBPMBindingString(masterTable);
         hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
         chkOrigDoc.XDataBind = chkOrigDoc.GetBPMBindingString(masterTable);
-
+        rdoSealUseMethodId.XDataBind = rdoSealUseMethodId.GetBPMBindingString(masterTable);
+        hidSealUseMethod.XDataBind = hidSealUseMethod.GetBPMBindingString(masterTable);               
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
         hidSealType.HiddenExpress = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
         hidDocumentType.Express = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
         hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
+        hidSealUseMethod.Express = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
+        hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
 
         //string fileLink = string.Format("<a href=https://www.google.com/ target=blank>{1}</a>", "", "tttt");
         //linkContractCode.Text = "測試";
@@ -70,6 +73,19 @@
 
         ddlDocumentTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
 
+    }
+
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+       
+        foreach (ListItem listItem in rdoSealUseMethodId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform010_SealUseMethod_{0}", listItem.Value), listItem.Text);
+        }
+        
     }
 
 </script>
@@ -220,6 +236,22 @@
                         </div>
                     </div>
 
+                     <div class="row TBborder">
+  <div class="col-2 Title bg-gray">
+                                                     
+                            <%= PageLangs.Get("eform010_SealUseMethod","用印方式") %>
+                        </div>
+                    <div class="col-4 ContentB BrText bg_yellw AlignL">
+                            <div class="col-12 tr-box">                                                                                                 
+                                   <aspxform:XRadioButtonList id="rdoSealUseMethodId" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Selected="True" Value="1">社內用印</asp:ListItem>
+                                    <asp:ListItem Value="2">社外借出</asp:ListItem>                                                                
+                                </aspxform:XRadioButtonList>
+                               <aspxform:XTextBox ID="hidSealUseMethod" runat="server" HiddenInput="true"></aspxform:XTextBox>                            
+                            </div>                         
+                        </div>                                             
+                        </div>
+
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -290,10 +322,12 @@
 
             validateMsg = {
                 uctApproveTypeValue: '<%= PageLangs.Get("eform010_validate_uctApproveType","請選擇簽核類別！") %>',
-                 uctProjValue: '<%= PageLangs.Get("eform010_validate_uctProj","請選擇專案案號！") %>',
+                uctProjValue: '<%= PageLangs.Get("eform010_validate_uctProj","請選擇專案案號！") %>',
                 ddlApplyTypeValue: '<%= PageLangs.Get("eform010_validate_ddlApplyType","類別為必填！") %>',
                 ContractUsageCountValue: '<%= PageLangs.Get("eform010_validate_ContractUsageCount","合約撰擬審閱單只能用一次!") %>',
                 ChecklatestContractValue: '<%= PageLangs.Get("eform010_validate_ChecklatestContract","該合約案號已有新歸檔的合約撰擬審閱單!") %>',
+                SealUseMethodValue1: '<%= PageLangs.Get("eform010_validate_SealUseMethod_1","社內用印") %>',
+                SealUseMethodValue2: '<%= PageLangs.Get("eform010_validate_SealUseMethod_2","社外借出") %>',
                 <%-- txtTopicValue: '<%= PageLangs.Get("eform005_validate_txtTopic","主旨為必填！") %>',
                  txtContextValue: '<%= PageLangs.Get("eform005_validate_txtContext","說明為必填！") %>',
                 rblIsReportToChairmanValue: '<%= PageLangs.Get("eform005_validate_rblIsReportToChairman","上呈集團董事長為必填！") %>',
@@ -301,7 +335,7 @@
                 ApplyType_3: '<%= PageLangs.Get("eform005_validate_applytype_3","類別為\"組織異動\"，請上傳相關附加檔案，謝謝!") %>',
                  ApplyType_4: '<%= PageLangs.Get("eform005_validate_applytype_4","類別為\"職務授權及代理人辦法\"，請上傳相關附加檔案，謝謝!") %>',--%>
             };
-           
+           //SealUseMethod
             document.addEventListener('DOMContentLoaded', function () {
                 var target = document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Value');
                 

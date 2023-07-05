@@ -186,6 +186,18 @@ function lblIsGroupProjecttran(val, e, target) {
     }
 
 }
+function SealUseMethodChange(val, e, target) {
+ 
+    if (val == '0') {
+
+        $('#hidSealUseMethod').text(validateMsg['SealUseMethodValue1'])
+    }
+    if (val == '1') {
+
+        $('#hidSealUseMethod').text(validateMsg['SealUseMethodValue2'])
+    }
+    $('#hidSealUseMethod').hide();
+}
 
 //附加表單的檔案下載資訊處理完後
 function afterShowUpFiles(files) {
