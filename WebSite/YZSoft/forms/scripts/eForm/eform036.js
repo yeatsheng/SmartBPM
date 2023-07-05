@@ -42,7 +42,7 @@
         }
     }
 
-    return false;
+    return true;
 }
 function validation(data) {
     var msg = '';
@@ -88,7 +88,7 @@ function validation(data) {
             for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
                 var changecolumntype = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').val();
                 var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
-                var $source = $tr.find('#hidSourceData1 input');
+                var $source = $tr.find('#hidSourceData1 textarea');
                 var $source2 = $tr.find('#hidSourceData2 input');
                 var $change = $tr.find('#hidChangeData1 textarea');
                 var $worktype = $tr.find('#hidNewWorkType input');
@@ -102,13 +102,12 @@ function validation(data) {
                 var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
                 var rowd2Num = $tr.find('#gnoD2 span').html();
 
-                if ($sourcedata.find('option:selected').text().indexOf(validateMsg['ddlNoDataValue']) === -1 && $lblsource.text() !== '') {
-                    if ($source.val() == '' || $change.val() == '' || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
-                        msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
-                        result = false;
-                        if (msg != '') alert(msg);
-                        return false;
-                    }
+                //統一判斷hidSourceData1和hidChangeData1(異動工時例外(工時在ddlChangeData3))是否為空
+                if ($source.val() == '' || ($change.val() == '' && changecolumntype !== '5') || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
+                    msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
+                    result = false;
+                    if (msg != '') alert(msg);
+                    return false;
                 }
 
                 if ($source.val() !== '' || $change.val() !== '') {
@@ -312,7 +311,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
     var $oldweekno = $(target).parent().parent().parent().parent().parent().find('#hidOldWeekNo input').val();
     var $oldprojectno = $(target).parent().parent().parent().parent().parent().find('#hidProjectNo input').val();
 
-    $(target).parent().find('#hidSourceData1 input').val('');
+    $(target).parent().find('#hidSourceData1 textarea').val('');
     $(target).parent().find('#hidSourceData2 input').val('');
     $(target).parent().find('#hidOldCDeptNo input').val('');
     $(target).parent().find('#hidOldCDeptAbbv input').val('');
@@ -571,25 +570,58 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
         url: '../../Handlers/eForm036.ashx?method=GetControl&CoCode=' + cocode + '&SystemId=' + systemid + '&SystemSubId=' + systemsubid,
         success: function (result) {
             var data = JSON.parse(result);
-
+            var length = data.length;
             $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').empty();
 
-            if (data.length > 1) {
+            if (length > 1) {
                 $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text(validateMsg['Choose']));
             }
-            else {
-                $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').addClass('d-none');
-                if (data[0]['ChangeColumnType'] === '0') {
-                    $(table).find('tr #txtChangeColumnName:eq(' + count + ')').removeClass('d-none');
-                    $(table).find('tr #txtSource:eq(' + count + ')').show();
-                    $(table).find('tr #txtChange:eq(' + count + ')').show();
-                }
-            }
 
+            //頁面初始資料
             $.each(data, function (k, v) {
-                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));                
+                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));
+                if (length <= 1) {
+                    if (v.ChangeColumnType === '0') {
+                        $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').addClass('d-none');
+                        $(table).find('tr #txtChangeColumnName:eq(' + count + ')').removeClass('d-none');
+                        $(table).find('tr #txtSource:eq(' + count + ')').show();
+                        $(table).find('tr #txtChange:eq(' + count + ')').show();
+                    }
+                    else {
+                        $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').removeClass('d-none');
+                        $(table).find('tr #txtChangeColumnName:eq(' + count + ')').addClass('d-none');
+                        var source = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')  select option:selected').attr('source');
+                        var change = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')  select option:selected').attr('change');
+                        var $div = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
+                        var date = $div.split(' ')[$div.split(' ').length - 1];
+                        var weekval = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').parent().parent().parent().parent().parent().find('#hidOldWeekNo input').val();
+                        if (source === 'Label') {
+                            $(table).find('tr #lblSource:eq(' + count + ')').show();
+                            if (v.ChangeColumnType === '1') {
+                                $(table).find('tr #lblSource:eq(' + count + ') span').text(date);
+                                $(table).find('tr #hidSourceData1:eq(' + count + ') textarea').val(date);
+                            }
+                            if (v.ChangeColumnType === '2') {
+                                $(table).find('tr #lblSource:eq(' + count + ') span').text($div);
+                                $(table).find('tr #hidSourceData1:eq(' + count + ') textarea').val($div);
+                            }
+                        }
+                        if (change === 'DropDownList') {
+                            $(table).find('tr #ddlChangeData:eq(' + count + ')').show();
+                            GetReportNo($(table).find('tr #ddlChangeData:eq(' + count + ')'), weekval);
+                        }
+                        if (change == 'CalendarPicker') {
+                            var now = new Date(); //當前日期
+                            var today = formatInputDate(now, 'Y');
+                            $(table).find('tr .DateElement:eq(' + count + ')').removeClass('d-none');
+                            $(table).find('tr #dtpChange:eq(' + count + ')').val(today);
+                            $(table).find('tr #hidChangeData1:eq(' + count + ') textarea').val(today);
+                        }
+                    }
+                }
             });
 
+            //暫存後顯示資料
             if (ChangeColumnType != undefined) {
                 $('#divD1').removeClass('d-none');
                 if (SystemId === '2' || SystemId === '4') {
@@ -614,8 +646,15 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
                     }
                     else {
-                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').addClass('d-none');
-                        $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').removeClass('d-none');
+                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') option[value=""]').remove();
+                        if (ChangeColumnType[i] === '0') {
+                            $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').addClass('d-none');
+                            $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').removeClass('d-none');
+                        }
+                        else {
+                            $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').removeClass('d-none');
+                            $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').addClass('d-none');
+                        }
                         $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
                         $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ') input').val(ChangeColumnName[i]);
                     }
@@ -648,7 +687,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
 
                         $('#tableD1').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val(SourceData1[i]);
                     }
-                    $('#tableD1').find('tr #hidSourceData1:eq(' + i + ') input').val(SourceData1[i]);
+                    $('#tableD1').find('tr #hidSourceData1:eq(' + i + ') textarea').val(SourceData1[i]);
                     $('#tableD1').find('tr #hidSourceData2:eq(' + i + ') input').val(SourceData2[i]);
                     $('#tableD1').find('tr #hidOldJobType:eq(' + i + ') input').val(OldJobType[i]);
 
@@ -888,7 +927,7 @@ function ChangeTextValueChange(val, e, target) {
 //明細內自動完成事件
 function atcCostCentreOnChange(e, row, text) {
     if (e.target.id.indexOf('Source') != -1) {
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidSourceData1 input').val(text);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidSourceData1 textarea').val(text);
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidOldCDeptNo input').val(row.DEPTNO);
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidOldCDeptAbbv input').val(row.DEPTABBV);
     }
@@ -1361,10 +1400,10 @@ function SetChangeColumnName(target) {
 function SetSourceData(target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (changecolumntype === '0') {
-        $(target).parent().find('#hidSourceData1 input').val($(target).find('textarea').val());
+        $(target).parent().find('#hidSourceData1 textarea').val($(target).find('textarea').val());
     }
     else {
-        $(target).parent().find('#hidSourceData1 input').val('');
+        $(target).parent().find('#hidSourceData1 textarea').val('');
     }
 }
 function SetChangeData(target) {
@@ -1464,6 +1503,10 @@ function ChangeReportData() {
     $('#btnChange').removeClass('btn-secondary');
     $('#btnChange').addClass('btn-light');
     TOPCO.showLoading(false);
+}
+function GetFormatDate(val, stre, el) {
+    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+    return false;
 }
 //簽核頁表單明細顯示隱藏(適用系統類別為電子表單、WEBERP、EF)
 function CheckIsSignUsers() {

@@ -31,7 +31,7 @@
         lblReceiveEmpName.XDataBind = lblReceiveEmpName.GetBPMBindingString(masterTable);
         lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
         hidSystemId.XDataBind = hidSystemId.GetBPMBindingString(masterTable);
-        lblFinishDate.XDataBind = lblFinishDate.GetBPMBindingString(masterTable);
+        hidFinishDate.XDataBind = hidFinishDate.GetBPMBindingString(masterTable);
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
         hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
@@ -53,6 +53,7 @@
         hidChangeColumnType.XDataBind = hidChangeColumnType.GetBPMBindingString(d2Table);
 
         lblPlatFormName.HiddenExpress = string.Format("javascript('PlagFormValue',{0})", hidPlatFormName.XDataBind);
+        lblFinishDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidFinishDate.XDataBind);
 
         hidSourceData2.HiddenExpress = string.Format("javascript('SourceDataValue',{0},{1})", hidSourceData2.XDataBind,hidChangeColumnType.XDataBind);
         hidSourceData3.HiddenExpress = string.Format("javascript('SourceDataValue',{0},{1})", hidSourceData3.XDataBind,hidChangeColumnType.XDataBind);
@@ -155,6 +156,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblFinishDate" runat="server"></aspxform:XLabel>
+                             <aspxform:XTextBox ID="hidFinishDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div id="divCStation" runat="server" visible="false">
