@@ -371,6 +371,7 @@
             validateMsg = {
                 ExecSucceed: '<%= PageLangs.Get("EForm036_Msg_34","執行成功！") %>',
                 ExecFailed: '<%= PageLangs.Get("EForm036_Msg_35","執行失敗！") %>',
+                atcReceiverValue: '<%= PageLangs.Get("eform031_validate_atcReceiver","接案人為必填！") %>',
              };
         </script>
     </form>

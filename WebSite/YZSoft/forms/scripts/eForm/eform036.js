@@ -186,6 +186,12 @@ function validation(data) {
             }
         }      
     }
+    if ($('#hidBpStation').val() == 'C' && $("#atcReceiver_txt_Value").val() === '') {
+        msg += (validateMsg['atcReceiverValue'] + '\n');
+        result = false;
+        if (msg != '') alert(msg);
+        return false;
+    }
 
     if (msg != '') alert(msg);
 
@@ -476,13 +482,14 @@ function ReportClassValueChange(val, e, target) {
 }
 //取得原資料(查詢鈕事件觸發)
 function GetFormData(doctype) {
-    $('#atcDocType_txt_Text').attr('disabled', false);
-    $('#atcDocType').css('background-color', '#fff');
-
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     var type = $('#ddlSystemId select').val();
-    if (doctype === undefined && type === '2')
-        grid.clearBlocks();
+    if (type === '2') {
+        $('#atcDocType_txt_Text').attr('disabled', true);
+        $('#atcDocType').css('background-color', '#e9ecef');
+    }
+    //if (doctype === undefined && type === '2')
+    //    grid.clearBlocks();
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
     var formid = "0";

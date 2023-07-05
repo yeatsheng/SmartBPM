@@ -545,7 +545,7 @@ public class FRM036Service
                 sql = string.Format(@"with BPM_BASE as (
 	                  SELECT e.Cocode, e.FormInstID, e.Folio
 	                  FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
-	                  left join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
+	                  inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
 	                  WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State = N'Approved' ),
                       BPM as (
 	                  select distinct Left(REPLACE(FormInstID, Cocode + '.', ''), CHARINDEX('.', REPLACE(FormInstID, Cocode + '.', ''), 1) - 1) as eFormID
@@ -560,11 +560,11 @@ public class FRM036Service
 	                  from [TOPCO_EFORM].[dbo].[APP_EFORM_HISTORY]
 	                  where Cocode = @Cocode and SUser = @SUser and eFormAction = N'START' and eFormStatus = N'FILED')
                       select distinct eFormID as doc_type, eFormName,eFormID+' '+eFormName as doc_type_desc
-                      from K2_BASE
-                      where rowNum = 1 and eFormID in (
+                      from K2_BASE a inner join (
 	                  select * from K2
- 	                  union
-	                  select * from BPM)
+	                  union
+	                  select * from BPM
+                      )b on rowNum = 1 and a.eFormID=b.formid
                       order by eFormID");
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
@@ -586,11 +586,11 @@ public class FRM036Service
             {
                 sql = string.Format(@"SELECT DISTINCT resdd.resdd001 as doc_type, resca.resca003 as doc_type_desc
                       FROM resdd
-                      LEFT JOIN resda
+                      INNER JOIN resda
                       ON resdd.resdd001 = resda.resda001 AND resdd.resdd002 = resda.resda002
-                      LEFT JOIN resak
+                      INNER JOIN resak
                       ON resda.resda016 = resak.resak001
-                      LEFT JOIN resca
+                      INNER JOIN resca
                       ON resdd.resdd001 = resca.resca001
                       WHERE 1 = 1
 	                  AND (resda.resda020 = 3 AND resda.resda021 = 2) 
