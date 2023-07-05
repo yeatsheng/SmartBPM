@@ -280,8 +280,6 @@
                     $('#trData').removeClass('d-none');
                     $('#tableD1').removeClass('d-none');
                 } else {
-                    agent.findGridFromTableName('', 'FRM020_D1').clearBlocks();
-                    $('#trData').addClass('d-none');
                     $('#tableD1').addClass('d-none');
                 }
             });
