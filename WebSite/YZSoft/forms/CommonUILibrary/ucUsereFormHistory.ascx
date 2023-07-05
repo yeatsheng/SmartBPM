@@ -16,10 +16,9 @@
 <script>
     function UsereFormHistoryOnChange(e, row, text) {
         $('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);
-        <% if (!string.IsNullOrEmpty(OnClientSelectedValueChanged))
-    { %>        
-            "<%= OnClientSelectedValueChanged %>(e, row, text)";
-        <% } %>
+
+        isShowOptionFiles = '<%= IsShowOptionFiles %>'.toLowerCase() == 'true';
+        if (window['<%= OnClientSelectedValueChanged %>'] !== undefined) window['<%= OnClientSelectedValueChanged %>'](e, row, text);
 
         showOptionFiles(e, row, text);
     }
@@ -41,8 +40,7 @@
     }
 
     function showOptionFiles(e, row, text) {
-        var isShowOptionFiles = '<%= IsShowOptionFiles %>'.toLowerCase() == 'true';
-
+        
         if (isShowOptionFiles !== true) return;
         if (row == null || row == undefined || row.ITEMCLIENT == '') return;
         var postData = {
