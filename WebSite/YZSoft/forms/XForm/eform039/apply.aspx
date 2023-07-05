@@ -39,8 +39,7 @@
         ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "5"), "上海"), "5"));
         ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "6"), "其他(大陸地區)"), "6"));
 
-        //tableD1.SetGridAttr(d1Table, trCounts: 2);
-        tableD1.SetGridAttr(d1Table, trCounts: 1);
+        tableD1.SetGridAttr(d1Table, trCounts: 2);
         ddlItemType.XDataBind = ddlItemType.GetBPMBindingString(d1Table);
         hidItemName.XDataBind = hidItemName.GetBPMBindingString(d1Table);
 
@@ -51,7 +50,8 @@
         lblType.XDataBind = lblType.GetBPMBindingString(d1Table);
         lblSeq.XDataBind = lblSeq.GetBPMBindingString(d1Table);
         lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
-        lblAmount.XDataBind = lblAmount.GetBPMBindingString(d1Table);
+        hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
+        lblAmount.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidAmount.XDataBind);
         lblAfterAssetNo.XDataBind = lblAfterAssetNo.GetBPMBindingString(d1Table);
 
         ddlOffArea.XDataBind = ddlOffArea.GetBPMBindingString(masterTable);
@@ -135,38 +135,39 @@
                             </thead>
                             <tbody>
                                 <tr id="rowD1" class="bg-white text-center">
-                                    <td class="d-none" style="width: 100px;">
+                                    <td rowspan="2" class="d-none" style="width: 100px;">
                                         <div class="Title RowStyle">
                                             <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                         </div>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td rowspan="2" class="tg-0pky align-middle">
                                         <aspxform:XDropDownList ID="ddlItemType" runat="server">
-                                            <%--  <asp:ListItem Value="-1" Text=""></asp:ListItem>
-                                            <asp:ListItem Value="1" Text="PC"></asp:ListItem>
-                                            <asp:ListItem Value="2" Text="LCD Monitor"></asp:ListItem>
-                                            <asp:ListItem Value="3" Text="NoteBook"></asp:ListItem>
-                                            <asp:ListItem Value="4" Text="電腦加裝週邊設備"></asp:ListItem>
-                                            <asp:ListItem Value="5" Text="公用 Email 帳號"></asp:ListItem>--%>
                                         </aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidItemName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td rowspan="2" class="tg-0pky align-middle">
                                         <aspxform:XTextBox ID="txtBeforeAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td class="tg-0pky align-middle">
                                         <aspxform:XLabel ID="lblType" runat="server"></aspxform:XLabel>
-                                        <aspxform:XLabel ID="lblSeq" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td class="tg-0pky align-middle">
                                         <aspxform:XLabel ID="lblRentNo" runat="server"></aspxform:XLabel>
-                                        <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td rowspan="2" class="tg-0pky align-middle">
                                         <aspxform:XLabel ID="lblAfterAssetNo" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td rowspan="2" class="tg-0pky align-middle">
                                         <button id="btnDel" type="button" class="btn btn-link" onclick="delD1Row(this);"><%=PageLangs.Get("eform039_D1DelItem", "刪除")%></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tg-0pky align-middle">
+                                        <aspxform:XLabel ID="lblSeq" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td class="tg-0pky align-middle">
+                                        <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
+                                        <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
                                 </tr>
 

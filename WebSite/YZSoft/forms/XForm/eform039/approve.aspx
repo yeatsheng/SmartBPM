@@ -64,15 +64,14 @@
             tbSupply.Visible = false;//預設隱藏
         }
 
+        divStationType.Visible = true;
+        divStationSeq.Visible = true;
+        divStationRentNo.Visible = true;
+        divStationAmount.Visible = true;
         if (Array.IndexOf(new string[] { "A", "H", "B" }, GetBPstation()) != -1)
         {
             divC_GStationTypeSeq.Visible = false;
             divC_GStationRentNoAmount.Visible = false;
-            divStationType.Visible = false;
-            divStationSeq.Visible = false;
-            divStationRentNo.Visible = false;
-            divStationAmount.Visible = false;
-
         }
         else if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
         {
@@ -98,14 +97,7 @@
         }
         else
         {
-            lblType.XDataBind = lblType.GetBPMBindingString(d1Table);
-            lblSeq.XDataBind = lblSeq.GetBPMBindingString(d1Table);
-            lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
 
-            hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
-            lblAmount.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidAmount.XDataBind);
-
-            lblSupply.XDataBind = lblSupply.GetBPMBindingString(masterTable);
             spaSupply.Visible = false;
             txtSupply.Visible = false;
             lblSupply.Visible = true;
@@ -113,14 +105,15 @@
 
             divC_GStationTypeSeq.Visible = false;
             divC_GStationRentNoAmount.Visible = false;
-
-
-            divStationType.Visible = true;
-            divStationSeq.Visible = true;
-            divStationRentNo.Visible = true;
-            divStationAmount.Visible = true;
         }
+        lblType.XDataBind = lblType.GetBPMBindingString(d1Table);
+        lblSeq.XDataBind = lblSeq.GetBPMBindingString(d1Table);
+        lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
 
+        hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
+        lblAmount.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidAmount.XDataBind);
+
+        lblSupply.XDataBind = lblSupply.GetBPMBindingString(masterTable);
         lblOffAreaName.XDataBind = lblOffAreaName.GetBPMBindingString(masterTable);
         lblUseAddress.XDataBind = lblUseAddress.GetBPMBindingString(masterTable);
         hidUseDate.XDataBind = hidUseDate.GetBPMBindingString(masterTable);

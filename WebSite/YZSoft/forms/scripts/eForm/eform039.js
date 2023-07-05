@@ -126,7 +126,7 @@ function validationD1(data) {
 }
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM039_D1');//取得BPM明細物件
-    grid.appendBlock(0);//增加一行明細
+    grid.appendBlock(1);//增加二行明細
 }
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
