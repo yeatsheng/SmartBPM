@@ -207,7 +207,11 @@ function afterShowUpFiles(files) {
     //TODO 其他事情
 }
 
+function formSelectedValueChanged(obj, selectedRow, selectedText) {
 
+    //isShowOptionFiles = false; <= 關閉檔案帶入
+    debugger;
+}
 
 
 
