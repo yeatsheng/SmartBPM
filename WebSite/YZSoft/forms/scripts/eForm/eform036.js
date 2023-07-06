@@ -844,7 +844,7 @@ function GetDocType(val, CoCode, str, el) {
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetDocType&CoCode=' + cocode + '&Empno=' + empno + '&SystemId=' + systemid,
+        url: '../../Handlers/eForm036.ashx?DateFormat=text&method=GetDocType&CoCode=' + cocode + '&Empno=' + empno + '&SystemId=' + systemid,
         success: function (result) {
             try {
                 if (result.indexOf('errorMessage') < 0) {
