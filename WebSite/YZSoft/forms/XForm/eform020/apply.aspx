@@ -359,6 +359,8 @@
                     }
                     $("#ddlAchievementDateByYYYY select option[value=" + tempYear + "]").attr("selected", "selected");
                     $("#ddlAchievementDateByMM select option[value=" + tempMM + "]").attr("selected", "selected");
+                    $('#hidYYYY').find('input').val(tempYear);
+                    $('#hidMM').find('input').val(tempMM);
                 } else {
                     initMM(mon);
                 }

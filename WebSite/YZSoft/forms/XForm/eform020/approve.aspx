@@ -138,7 +138,7 @@
                                 <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblTopic" runat="server"> </aspxform:XLabel>
+                                <aspxform:XLabel ID="lblTopic" CssClass="text-break" runat="server"> </aspxform:XLabel>
                             </div>
                         </div>
 
@@ -181,7 +181,7 @@
                                         <aspxform:XLabel ID="lblAch_Rate" runat="server"></aspxform:XLabel>
                                     </td>
                                     <td class="BorderedA text-left align-middle">
-                                        <aspxform:XLabel ID="lblDifferenceDesc" runat="server"></aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblDifferenceDesc" CssClass="text-break" runat="server"></aspxform:XLabel>
                                     </td>
 
 
