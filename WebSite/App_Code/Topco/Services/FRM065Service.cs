@@ -42,12 +42,8 @@ public class FRM065Service
     /// <returns></returns>
     public string GetAllUsersInStationC(Form065Data formData)
     {
-        var bpChainId = "supers-6";
-        if (formData.FRM065.AcceptCocode == "H")
-        {
-            //總經理層級
-            bpChainId = "supers-3";
-        }
+        //總經理層級
+        var bpChainId = "supers-3";
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM065.AcceptCocode, bpChainId, formData.FRM065.AcceptDeptNo, formData.FRM065.AcceptEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;

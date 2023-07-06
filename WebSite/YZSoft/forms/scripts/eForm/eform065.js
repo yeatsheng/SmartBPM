@@ -14,7 +14,6 @@ function applyDoTransaction(data) {
     }
     var resultData = TOPCO.ajax('../../Handlers/eForm065.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM065', 'DestinationUserB', resultData.DestinationUserB);
-    TOPCO.setFormValue('FRM065', 'DestinationUserC', resultData.DestinationUserC);
 
     return true;
 }
