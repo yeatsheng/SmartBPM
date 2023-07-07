@@ -21,9 +21,11 @@
         var srv = new FRM020Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform020_FormName", "差異分析表");
         hidFormName.Value = PageLangs.Get("eform005_FormName", "差異分析表");
+        lblAchievementDateTitle.Text = PageLangs.Get("EForm020_AchievementDate", "業績年月");
         lblDeptTitle.Text = PageLangs.Get("EForm020_Dept", "業務部門");
         lblChargeEmpTitle.Text = PageLangs.Get("EForm020_ChargeEmp", "負責人員");
         lblTopicTitle.Text = PageLangs.Get("EForm020_Topic", "主旨");
+        lblImportantDiffTitle.Text = PageLangs.Get("EForm020_ImportantDiff", "重大差異");
         ddlAchievementDateByYYYY.XDataBind = ddlAchievementDateByYYYY.GetBPMBindingString(masterTable);
         hidYYYY.XDataBind = hidYYYY.GetBPMBindingString(masterTable);
         hidYYYY.HiddenExpress = string.Format("javascript('YYYYValueChange',{0})", ddlAchievementDateByYYYY.XDataBind);
@@ -131,10 +133,10 @@
                     <div class="mt-4 mb-4">
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm020_AchievementDate", "業績年月")%>
+                                <aspxform:XLabel ID="lblAchievementDateTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
-                                <div class="col-2">
+                            <div class="col-10 ContentB ">
+                                <div class="col-2 d-flex justify-content-start p-0">
                                     <aspxform:XDropDownList ID="ddlAchievementDateByYYYY" runat="server" Width="100px"></aspxform:XDropDownList>
                                     <aspxform:XTextBox ID="hidYYYY" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
@@ -153,7 +155,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblDeptTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-5 ContentB ">
+                            <div class="col-5 ContentB d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcDept" TextField="newFiled" ValueField="deptno"
                                     runat="server" SearchField="deptno,deptabbv,leader,leadername" OnClientSelectedValueChanged="atcDempNoValueChange">
                                     <Columns>
@@ -175,7 +177,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblChargeEmpTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-5 ContentB">
+                            <div class="col-5 ContentB d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcChargeEmp" TextField="newFiled" ValueField="empno"
                                     runat="server" SearchField="deptabbv,empno,empnamec" OnClientSelectedValueChanged="atcChargeEmpValueChange">
                                     <Columns>
@@ -255,7 +257,7 @@
                         <div></div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray ">
-                                <%=PageLangs.Get("EForm020_ImportantDiff", "重大差異")%>
+                                <aspxform:XLabel ID="lblImportantDiffTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <aspxform:XCheckBox ID="chkIsImportantDiff" runat="server" ReadOnly="false" checkedValue="1" class="form-check-input" />
