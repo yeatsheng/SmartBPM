@@ -61,7 +61,7 @@
         hidChangeData3.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData3.XDataBind,hidChangeColumnType.XDataBind);
         hidFormUrl.HiddenExpress = string.Format("javascript('UrlValue',{0})", hidFormUrl.XDataBind);
 
-        //在集團董事長的前一個簽核者關卡，上呈集團董事長勾選不需要時，顯示上呈按鈕
+        //在集團董事長的前一個簽核者關卡，顯示上呈按鈕
         if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
         {
             uceFormApply.HasReportTo = true;
