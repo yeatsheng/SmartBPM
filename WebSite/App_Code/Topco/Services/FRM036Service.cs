@@ -91,7 +91,7 @@ public class FRM036Service
         var k2= new List<string>();
         var bpm = new List<string>();
         var result = new List<string>();
-        if (formData.FRM036_D1.Any())
+        if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x) && formData.FRM036_D1.Any())
         {
             foreach (var d1 in formData.FRM036_D1)
             {
