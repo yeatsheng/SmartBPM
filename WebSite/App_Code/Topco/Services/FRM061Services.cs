@@ -170,6 +170,9 @@ public class FRM061Service
             ee.Execute(sql, sqlParams);
         }
     }
+    public void UpdateHRM(string pass, string cert_date, string cocode, string empno)
+    {
+    }
     public string ReportToPreSigner(Form061Data formData)
     {
         var reporttopresigner = "";
