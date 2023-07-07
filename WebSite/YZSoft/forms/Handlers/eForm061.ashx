@@ -64,7 +64,7 @@ public class eForm061 : YZServiceHandler
                     break;
             }
 
-            var cert_date = formData.FRM061.HR_ExtendDate.Length > 0 ? formData.FRM061.HR_ExtendDate : "";
+            var cert_date = formData.FRM061.HR_ExtendDate.Length > 0 ? formData.FRM061.HR_ExtendDate : formData.FRM061.ExtendDate;
             var cocode = formData.FRM061.NewCocode;
             var deptname = formData.FRM061.NewDeptName;
             var empno = formData.FRM061.NewEmpNo;
@@ -114,7 +114,7 @@ public class eForm061 : YZServiceHandler
                     Category = "eForm061Reminder",
                     ExecDate = DateTime.Now,
                     Receiver = _processSrv.GetBPRoleUser(cocode, "HR_Assist_MBO"),
-                    Subject = string.Format("【通知】{0} {1}({2})新人試用考核結果", deptname, empname, empno),
+                    Subject = string.Format("(測試)【通知】{0} {1}({2})新人試用考核結果", deptname, empname, empno),
                     Body = string.Format("{0} {1}({2})新人試用考核結果為 {3}", deptname, empname, empno, passResult)
                 });
                 _logSrv.Log(LogLevel.Information, string.Format("FRM061 send mail to MBO undertaker: {0}, formId= {1}, cocode= {2}, empno= {3}",
