@@ -136,17 +136,17 @@
                                 <aspxform:XLabel ID="lblAchievementDateTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB ">
-                                <div class="col-2 d-flex justify-content-start p-0">
+                                <div class="col-2 d-flex align-items-center pl-0 pr-0">
                                     <aspxform:XDropDownList ID="ddlAchievementDateByYYYY" runat="server" Width="100px"></aspxform:XDropDownList>
                                     <aspxform:XTextBox ID="hidYYYY" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
-                                <span class="col-1 d-flex align-items-center pl-0 pr-0"><%=PageLangs.Get("Eorm020_AchievementDateByYYYY", "年份")%></span>
+                                <span class="col-1 d-flex align-items-center"><%=PageLangs.Get("Eorm020_AchievementDateByYYYY", "年份")%></span>
 
-                                <div class="col-2 pl-0">
+                                <div class="col-2 d-flex align-items-center pl-0 pr-0">
                                     <aspxform:XDropDownList ID="ddlAchievementDateByMM" runat="server" Width="100px"></aspxform:XDropDownList>
                                     <aspxform:XTextBox ID="hidMM" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
-                                <span class="col-1 d-flex align-items-center pl-0 pr-0"><%=PageLangs.Get("EForm020_AchievementDateByMM", "月份")%></span>
+                                <span class="col-1 d-flex align-items-center"><%=PageLangs.Get("EForm020_AchievementDateByMM", "月份")%></span>
                             </div>
                             <aspxform:XTextBox ID="hidAchievementDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
