@@ -21,7 +21,7 @@
         var d1Table = "FRM020_D1";
         var srv = new FRM020Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform020_FormName", "差異分析表");
-        hidFormName.Value = PageLangs.Get("eform005_FormName", "差異分析表");
+        hidFormName.Value = PageLangs.Get("eform020_FormName", "差異分析表");
         lblAchievementDateTitle.Text = PageLangs.Get("EForm020_AchievementDate", "業績年月");
         lblDeptTitle.Text = PageLangs.Get("EForm020_Dept", "業務部門");
         lblChargeEmpTitle.Text = PageLangs.Get("EForm020_ChargeEmp", "負責人員");
