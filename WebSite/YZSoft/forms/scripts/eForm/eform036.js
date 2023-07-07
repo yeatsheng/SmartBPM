@@ -483,13 +483,8 @@ function ReportClassValueChange(val, e, target) {
 //取得原資料(查詢鈕事件觸發)
 function GetFormData(doctype) {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
+    var length = grid.getBlockCountDom();//獲取當前明細表總行數
     var type = $('#ddlSystemId select').val();
-    if (type === '2') {
-        $('#atcDocType_txt_Text').attr('disabled', true);
-        $('#atcDocType').css('background-color', '#e9ecef');
-    }
-    //if (doctype === undefined && type === '2')
-    //    grid.clearBlocks();
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
     var formid = "0";
@@ -523,7 +518,7 @@ function GetFormData(doctype) {
         url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date + '&Systemsubid=' + systemsubid,
         success: function (result) {
             var data = JSON.parse(result);
-            if (data.success === false || data.length === 0) {
+            if ((data.success === false || data.length === 0) && length === 0) {
                 $('#divD1').addClass('d-none');
                 TOPCO.showLoading(false);
                 return;
@@ -584,7 +579,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                 $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val('').text(validateMsg['Choose']));
             }
 
-            //頁面初始資料
+            //頁面初始資料，為了處理異動欄位選項只有一筆時
             $.each(data, function (k, v) {
                 $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));
                 if (length <= 1) {
@@ -631,7 +626,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
             //暫存後顯示資料
             if (ChangeColumnType != undefined) {
                 $('#divD1').removeClass('d-none');
-                if (SystemId === '2' || SystemId === '4') {
+                if (systemid === '2' || systemid === '4') {
                     $('#atcDocType_txt_Text').attr('disabled', true);
                     $('#atcDocType').css('background-color', '#e9ecef');
                 }
