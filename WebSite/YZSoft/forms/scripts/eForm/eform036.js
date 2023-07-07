@@ -649,7 +649,10 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     var ChangeColumnTypeCount = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').children('option').length - 1;
                     if (ChangeColumnTypeCount > 1) {
                         $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').removeClass('d-none');
-                        $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').addClass('d-none');
+                        if (ChangeColumnType[i] !== '0')
+                            $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').addClass('d-none');
+                        else
+                            $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ') input').val(ChangeColumnName[i]);
                         $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
                     }
                     else {
