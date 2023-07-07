@@ -113,6 +113,9 @@ function atcDempNoValueChange(e, row, text) {
         $('#hidLeader input').val(row.LEADER);
         $('#hidLeaderName input').val(row.LEADERNAME);
         checkPostRPTIsDiff();
+        $('#loadingModal').on('hidden.bs.modal', function (e) {
+            $('#atcChargeEmp input').focus();
+        })
     }
 }
 function atcChargeEmpValueChange(e, row, text) {
