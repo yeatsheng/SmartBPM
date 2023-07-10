@@ -30,7 +30,7 @@
         {
             divApproveType.Visible = false;
             hidIsShowApproveType.Value = "false";
-        }       
+        }
         #region BPM綁定主表資料欄位
 
         uctApproveType.BindTable = masterTable;
@@ -43,23 +43,27 @@
         hidDocumentType.XDataBind = hidDocumentType.GetBPMBindingString(masterTable);
         txtDocumentType_OtherDesc.XDataBind = txtDocumentType_OtherDesc.GetBPMBindingString(masterTable);
         hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
-        chkOrigDoc.XDataBind = chkOrigDoc.GetBPMBindingString(masterTable);
+        hidReturnOriginalContractId.XDataBind = hidReturnOriginalContractId.GetBPMBindingString(masterTable);
+        hidReturnOriginalContract.XDataBind = hidReturnOriginalContract.GetBPMBindingString(masterTable);
         rdoSealUseMethodId.XDataBind = rdoSealUseMethodId.GetBPMBindingString(masterTable);
-        hidSealUseMethod.XDataBind = hidSealUseMethod.GetBPMBindingString(masterTable);               
+        hidSealUseMethod.XDataBind = hidSealUseMethod.GetBPMBindingString(masterTable);
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
         hidSealType.HiddenExpress = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
         hidDocumentType.Express = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
         hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
+       
+        //chkReturnOriginalContractIdItem2.Express = string.Format("javascript('OriginalContractChange',{0})", chkReturnOriginalContractIdItem2.XDataBind);
+        //chkReturnOriginalContractIdItem2.HiddenExpress = string.Format("javascript('OriginalContractChange',{0})", chkReturnOriginalContractIdItem2.XDataBind);
         hidSealUseMethod.Express = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
         hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
-
         //string fileLink = string.Format("<a href=https://www.google.com/ target=blank>{1}</a>", "", "tttt");
         //linkContractCode.Text = "測試";
         //linkContractCode.
 
         Bind(srv);
+        InitializeLang();
     }
     /// <summary>
     /// 資料繫結
@@ -80,12 +84,13 @@
     /// </summary>
     private void InitializeLang()
     {
-       
+
         foreach (ListItem listItem in rdoSealUseMethodId.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform010_SealUseMethod_{0}", listItem.Value), listItem.Text);
         }
-        
+        chkROCIdItem1.Text = PageLangs.Get("EForm010_ReturnOriginalContract_1", "掃描檔上傳本表單");
+        chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
     }
 
 </script>
@@ -116,7 +121,14 @@
                     <br />
                     
                     <!-- 各表單內容 -->
-
+                    <div style="display:none">
+                        <aspxform:XCheckBox ID="XCheckBox3" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox4" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox5" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox6" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox7" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox8" runat="server" />
+                        </div>
                    <div id="divApproveType" class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
@@ -224,17 +236,24 @@
                         </div>                                     
                     </div>
 
-                     <div class="row TBborder" style="display:none" >
+                   
+                    <div class="row TBborder" id="divchkROCId" >
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm010_OrigDoc", "正本繳回歸檔")%>
+                            <%=PageLangs.Get("EForm010_chkROCId", "正本繳回歸檔")%>
                         </div>
-                        <div class="col-10 ContentB BrText AlignL">
+                        
+                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkOrigDoc" runat="server" checkedValue="1" class="form-check-input" />
-                               
+                                <aspxform:XCheckBox ID="chkROCIdItem1" runat="server"  type="checkbox" checkedValue="1" />
+                                <aspxform:XCheckBox ID="chkROCIdItem2" runat="server"  type="checkbox" checkedValue="1"  />                                 
                             </div>
                         </div>
+
+                        <aspxform:XTextBox ID="hidReturnOriginalContractId" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidReturnOriginalContract" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
+
+                   
 
                      <div class="row TBborder">
   <div class="col-2 Title bg-gray">
@@ -247,9 +266,12 @@
                                     <asp:ListItem Selected="True" Value="1">社內用印</asp:ListItem>
                                     <asp:ListItem Value="2">社外借出</asp:ListItem>                                                                
                                 </aspxform:XRadioButtonList>
-                               <aspxform:XTextBox ID="hidSealUseMethod" runat="server" HiddenInput="true"></aspxform:XTextBox>                            
+                                                          
                             </div>                         
-                        </div>                                             
+                        </div>    
+                          <div class="col-4 ContentB BrText bg_yellw AlignL" id="divSealUseMethod">
+                               <aspxform:XTextBox ID="hidSealUseMethod" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                              </div>
                         </div>
 
 
@@ -269,7 +291,6 @@
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />                
-                <asp:HiddenField ID="hidShowOptionCtrl" runat="server" Value="true" />
             </div>
             <div>
             </div>
@@ -328,14 +349,11 @@
                 ChecklatestContractValue: '<%= PageLangs.Get("eform010_validate_ChecklatestContract","該合約案號已有新歸檔的合約撰擬審閱單!") %>',
                 SealUseMethodValue1: '<%= PageLangs.Get("eform010_validate_SealUseMethod_1","社內用印") %>',
                 SealUseMethodValue2: '<%= PageLangs.Get("eform010_validate_SealUseMethod_2","社外借出") %>',
-                <%-- txtTopicValue: '<%= PageLangs.Get("eform005_validate_txtTopic","主旨為必填！") %>',
-                 txtContextValue: '<%= PageLangs.Get("eform005_validate_txtContext","說明為必填！") %>',
-                rblIsReportToChairmanValue: '<%= PageLangs.Get("eform005_validate_rblIsReportToChairman","上呈集團董事長為必填！") %>',
-                CosignUserIndexOfValue: '<%= PageLangs.Get("eform005_validate_CosignUserIndexOf","會簽人員請勿填寫階層主管,以免重複簽核!") %>',
-                ApplyType_3: '<%= PageLangs.Get("eform005_validate_applytype_3","類別為\"組織異動\"，請上傳相關附加檔案，謝謝!") %>',
-                 ApplyType_4: '<%= PageLangs.Get("eform005_validate_applytype_4","類別為\"職務授權及代理人辦法\"，請上傳相關附加檔案，謝謝!") %>',--%>
+                NoContractNumValue: '<%= PageLangs.Get("eform010_validate_NoContractNum","此附加表單沒有合約案號!") %>',
+                AttachInValue: '<%= PageLangs.Get("eform010_validate_AttachIn","所選的附加表單檔案已經帶入!") %>',
+               
             };
-           //SealUseMethod
+        
             document.addEventListener('DOMContentLoaded', function () {
                 var target = document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Value');
                 
@@ -344,10 +362,8 @@
                     var observer = new MutationObserver(function (mutations) {
                         mutations.forEach(function (mutation) {
 
-                            //alert('test');
                             var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-                            
-                            // target = 'A.106.23.1234';
+                                                      
                             if (atcAttachForm != "" && atcAttachForm != undefined) {
 
                                 var coCode = YZSoft.LoginUser.CoCode;
@@ -369,19 +385,7 @@
                                         error: function (jqXHR, textStatus, errorThrown) {
                                         }
                                     });
-
-                                    $.ajax({
-                                        type: 'Get',
-                                        url: '../../Handlers/eForm010.ashx?method=GetContractCode&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
-                                        async: false,
-                                        success: function (result) {
-                                            var data = JSON.parse(result);
-                                            ContractCodeJS = data;
-                                            return data.success;
-                                        },
-                                        error: function (jqXHR, textStatus, errorThrown) {
-                                        }
-                                    });
+                                   
 
                                     $.ajax({
                                         type: 'Get',
@@ -396,6 +400,8 @@
                                         }
                                     });
                                 }
+
+                                ContractCodeJS = $('#hidContractCode input').val();
                                 if (ContractCodeJS != '') {
 
                                     if (parseInt(ContractuseTimes) > 0) {
@@ -424,7 +430,7 @@
                                                 debugger
                                                 $('#divContractCode').show();
                                                 document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = ContractCodeJS + '[' + ContractuseTimes + ']';
-                                                $('#hidContractCode input').val(ContractCodeJS)
+                                                
                                                 var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
                                                 link.removeAttribute('disabled');
                                                 var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
@@ -445,8 +451,7 @@
                                     }
                                 }
                                 else {
-                                    alert('沒有合約案號');
-                                    document.getElementById('hidShowOptionCtrl').value = 'true';
+                                                                     
                                 }
                             }
                             else {
@@ -464,7 +469,16 @@
                 }
             });
 
-           
+            //document.getElementById('chkROCIdItem1').addEventListener('change', function () {
+            //    if (this.checked) {
+            //        // Checkbox is checked..
+            //        $('#hidReturnOriginalContractId input').val('1');
+                   
+            //        alert('test');
+            //    } else {
+            //        // Checkbox is not checked..
+            //    }
+            //});
         </script>
     </form>
 </body>

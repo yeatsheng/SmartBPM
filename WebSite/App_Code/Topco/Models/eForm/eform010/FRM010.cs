@@ -15,6 +15,8 @@
     public string DocumentType { get; set; }
     public string DocumentType_OtherDesc { get; set; }
     public string ContractCode { get; set; }
+    public string ReturnOriginalContractId { get; set; }
+    public string ReturnOriginalContract { get; set; }
     public string SealUseMethodId { get; set; }
     public string SealUseMethod { get; set; }
     public string BorrowDate { get; set; }

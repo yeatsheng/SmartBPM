@@ -99,27 +99,21 @@ public class eForm010 : YZServiceHandler
 
         string tResult = "";
 
+
         if (BPMContractCodeDT.Rows.Count > 0)
         {
             tResult = BPMContractCodeDT.Rows[0]["ContractCode"].ToString().Trim();
         }
 
-        if(BPMContractCodeDT.Rows.Count ==0)
+        if (K2ContractCodeDT.Rows.Count > 0)
         {
-            if (K2ContractCodeDT.Rows.Count > 0)
-            {
-                tResult = K2ContractCodeDT.Rows[0]["ContractCode"].ToString().Trim();
-            }
+            tResult = K2ContractCodeDT.Rows[0]["ContractCode"].ToString().Trim();
         }
 
-        if(BPMContractCodeDT.Rows.Count==0 && K2ContractCodeDT.Rows.Count==0)
+        if (EFContractCodeDT.Rows.Count > 0)
         {
-            if (EFContractCodeDT.Rows.Count > 0)
-            {
-                tResult = EFContractCodeDT.Rows[0]["ContractCode"].ToString().Trim();
-            }
+            tResult = EFContractCodeDT.Rows[0]["ContractCode"].ToString().Trim();
         }
-
 
         return tResult;
     }
@@ -168,7 +162,7 @@ public class eForm010 : YZServiceHandler
         return tResultsum.ToString();
     }
 
-        /// <summary>
+    /// <summary>
     /// 檢核該合約表單是否為該「合約案號」的最新合約表單
     /// </summary>
     /// <param name="context"></param>
@@ -186,27 +180,59 @@ public class eForm010 : YZServiceHandler
 
         DataTable EFlatestContractDT =_frmSrv.CheckEFlatestContract(coCode,FormInstID,ContractCode);
 
-       string tResult = "";
+        string tResult = "";
 
         if (BPMlatestContractDT.Rows.Count > 0)
         {
             tResult = BPMlatestContractDT.Rows[0]["CNT"].ToString().Trim();
         }
 
-        if(BPMlatestContractDT.Rows.Count ==0)
+        if (K2latestContractDT.Rows.Count > 0)
         {
-            if (K2latestContractDT.Rows.Count > 0)
-            {
-                tResult = K2latestContractDT.Rows[0]["CNT"].ToString().Trim();
-            }
+            tResult = K2latestContractDT.Rows[0]["CNT"].ToString().Trim();
         }
 
-        if(BPMlatestContractDT.Rows.Count==0 && K2latestContractDT.Rows.Count==0)
+        if (EFlatestContractDT.Rows.Count > 0)
         {
-            if (EFlatestContractDT.Rows.Count > 0)
-            {
-                tResult = EFlatestContractDT.Rows[0]["CNT"].ToString().Trim();
-            }
+            tResult = EFlatestContractDT.Rows[0]["CNT"].ToString().Trim();
+        }
+
+        return tResult;
+    }
+
+
+        /// <summary>
+    /// 取得合約表單法務及業務人員
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string GetLegalSales(HttpContext context)
+    {
+
+        var coCode = context.Request.QueryString["cocode"];
+        var FormInstID = context.Request.QueryString["FormInstID"];     
+
+        DataTable BPMLegalSalesDT =_frmSrv.GetBPMLegalSales(coCode,FormInstID);
+
+        DataTable K2LegalSalesDT =_frmSrv.GetK2LegalSales(coCode,FormInstID);
+
+        DataTable EFLegalSalesDT =_frmSrv.GetEFLegalSales(coCode,FormInstID);
+
+        string tResult = "";
+
+        if (BPMLegalSalesDT.Rows.Count > 0)
+        {
+            tResult = BPMLegalSalesDT.Rows[0]["LSID"].ToString().Trim();
+        }
+
+        if (K2LegalSalesDT.Rows.Count > 0)
+        {
+            tResult = K2LegalSalesDT.Rows[0]["LSID"].ToString().Trim();
+        }
+
+        if (EFLegalSalesDT.Rows.Count > 0)
+        {
+            tResult = EFLegalSalesDT.Rows[0]["LSID"].ToString().Trim();
         }
 
         return tResult;
