@@ -35,7 +35,6 @@ public class FRM061
     public string HR_Result { get; set; }
     public string HR_ExtendDate { get; set; }
     public string HR_ExtendComment { get; set; }
-    public string HR_SendMBO { get; set; }
     public string NeedToEduTraining { get; set; }
     public string DestinationUserD { get; set; }
     public string XUserD { get; set; }
