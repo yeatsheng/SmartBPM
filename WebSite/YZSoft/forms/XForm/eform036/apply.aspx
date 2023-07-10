@@ -555,8 +555,9 @@
                             for (var i = 0; i < d1length; i++) {
                                 var row = agent.FormTablesByName.FRM036_D1.Rows[i];
                                 var $div = row['ChangeInfo'];
+                                var divlength = $div.split('-').length - 1;
                                 var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-                                var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+                                var projno = divlength === 1 ? $div.split('-')[0] : $div.split('-')[0] + '-' + $div.split('-')[1];
                                 GetWorkData(projdate, projno, $("div[id=divdata]").eq(i));
                             }           
                         }       

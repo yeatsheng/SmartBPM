@@ -88,9 +88,10 @@ function validation(data) {
             for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
                 var changecolumntype = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').val();
                 var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
-                var $source = $tr.find('#hidSourceData1 textarea');
+                var $source = (systemid === '3' && systemsubid === '4' && (changecolumntype === '4' || changecolumntype === '5')) ? $tr.find('#ddlOldWorkType select') : $tr.find('#hidSourceData1 textarea');
                 var $source2 = $tr.find('#hidSourceData2 input');
-                var $change = $tr.find('#hidChangeData1 textarea');
+                var $change = (systemid === '3' && systemsubid === '4' && changecolumntype === '4') ? $tr.find('#ddlNewWorkType1 select') : $tr.find('#hidChangeData1 textarea');
+                var $change2 = $tr.find('#hidChangeData2 input');
                 var $worktype = $tr.find('#hidNewWorkType input');
                 var $oldworktype = $tr.find('#ddlOldWorkType select');
                 var $newworktype = $tr.find('#ddlNewWorkType0 select');
@@ -321,10 +322,16 @@ function SourceControlTypeValueChange(val, type, e, target) {
     $(target).parent().find('#hidSourceData2 input').val('');
     $(target).parent().find('#hidOldCDeptNo input').val('');
     $(target).parent().find('#hidOldCDeptAbbv input').val('');
-    $(target).parent().find('#hidOldJobType input').val('');
-    $(target).parent().find('#hidOldWeek input').val('');
-    $(target).parent().find('#hidOldProjectNo input').val('');
-    $(target).parent().find('#ddlSourceData3 select').val('');
+    if (val !== '3' || val !== '4' || val !== '5') {
+        $(target).parent().find('#hidOldJobType input').val('');
+        $(target).parent().find('#ddlOldWorkType select').val('');
+    }
+    if (systemsubid !== '2')
+        $(target).parent().find('#hidOldWeek input').val('');
+    if (val !== '2')
+        $(target).parent().find('#hidOldProjectNo input').val('');
+    if (val !== '5')
+        $(target).parent().find('#ddlSourceData3 select').val('');
 
     if (source === type) {
         if (source === 'Label') {
@@ -397,6 +404,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
     var weekval = $(target).parent().parent().find('#hidOldWeek input').val();
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+    GetWorkHour($(target).parent().find('#ddlChangeData3'));
 
     $(target).parent().find('#hidChangeData1 textarea').val('');
     $(target).parent().find('#hidChangeData2 input').val('');
@@ -404,10 +412,13 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     $(target).parent().find('#hidNewCDeptAbbv input').val('');
     $(target).parent().find('#hidNewJobType input').val('');
     $(target).parent().find('#hidNewWorkType input').val('');
-    $(target).parent().find('#hidNewWeek input').val('');
-    $(target).parent().find('#hidNewProjectNo input').val('');
-    $(target).parent().find('#ddlChangeData3 select').val('');
-    GetWorkHour($(target).parent().find('#ddlChangeData3'));
+    if (systemsubid !== '2')
+        $(target).parent().find('#hidNewWeek input').val('');
+    if (val !== '2')
+        $(target).parent().find('#hidNewProjectNo input').val('');
+    if (val !== '5')
+        $(target).parent().find('#ddlChangeData3 select').val('');
+
     if (change === type) {
         $(target).parent().find('#ddlChangeData3').addClass('d-none');
         if (change === 'DropDownList') {
@@ -894,25 +905,25 @@ function SourceTextValueChange(val, e, target) {
     var hasdnone = $(target).parent().find('#ddlSourceData').is('.d-none');
     if (source === 'Label' || hasdnone === true) {
         if ($(target).parent().find('#lblSource span').text() === '')
-            $(target).find('input').val('');
+            $(target).find('textarea').val('');
         else
-            $(target).find('input').val($(target).parent().find('#lblSource span').text());
+            $(target).find('textarea').val($(target).parent().find('#lblSource span').text());
     }
     else if (source === 'DropDownList') {
         //工作內容說明有選項過長進行縮短為...，所以必須撈取詳細的title
         if (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && (changecolumntype === '6' || changecolumntype === '7')) {
             if ($(target).parent().find('#ddlSourceData select option:selected').text().indexOf(validateMsg['ddlNoDataValue']) !== -1)
-                $(target).find('input').val('');
+                $(target).find('textarea').val('');
             else
-                $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').attr('title'));
+                $(target).find('textarea').val($(target).parent().find('#ddlSourceData select option:selected').attr('title'));
         }
         else if (systemid === '3' && systemsubid === '4' && (changecolumntype === '4' || changecolumntype === '5'))
-            $(target).find('input').val('');
+            $(target).find('textarea').val('');
         else
-            $(target).find('input').val($(target).parent().find('#ddlSourceData select option:selected').text());    
+            $(target).find('textarea').val($(target).parent().find('#ddlSourceData select option:selected').text());    
     }
     else
-        $(target).find('input').val(val);
+        $(target).find('textarea').val(val);
 
     return true;
 }
@@ -1189,7 +1200,8 @@ function SourceValueChange(val, worktype, e, target) {
                         worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
                 }   
             }
-            resultworktype.add(worktypedata);
+            if (worktypedata !== '' && worktypedata !== undefined)
+                resultworktype.add(worktypedata);
             if (resultworktype.has(undefined)) resultworktype.delete(undefined);
         });
         resultworktype.forEach(function (value) {
