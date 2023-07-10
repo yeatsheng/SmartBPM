@@ -17,10 +17,12 @@ public class FRM001Service
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
     private const string FORM_ID = "001";
+    private readonly SharedService _shareSrv;
     public FRM001Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
+        _shareSrv = new SharedService();
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
@@ -49,49 +51,8 @@ public class FRM001Service
 
     public DataTable GetAttachForm028001(string empno, string cocode)
     {
-        var sql = string.Format(@"
-
-SELECT 
-    h.CoCode,
-    h.eFormInstID AS 'FormInstID',
-    CONVERT(varchar(20), h.SDateTime, 120) + ' ' + h.eFormInstFolio AS 'Folio',
-    h.SDateTime,
-    h.ItemClient + '?FormStatus=FILED&FormInstSN=' + h.eFormInstID + '&cocode=' + h.CoCode AS 'ItemClient',
-    f.Area,
-    f.SbookingDate,
-    f.EbookingDate
-FROM 
-    TOPCO_EFORM.dbo.APP_EFORM_HISTORY h
-JOIN 
-    [TOPCO_EFORM].[dbo].[FRM028] f ON h.eFormInstID = f.FormInstID
-WHERE 
-    h.eFormAction = 'START'
-    AND h.eFormStatus = 'FILED'
-    AND h.CoCode = '{0}'
-    AND h.SUser = '{1}'
-    AND h.eFormInstID LIKE '028%.%.%'
-
-
-
-
-
-
-        ", cocode, empno);
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
-        {
-            //var sqlParams = new
-            //{
-            //    empno = empno,
-            //    cocode = cocode
-            //};
-
-            //return ee.ExecuteDataTable(sql, sqlParams); ;
-            return ee.ExecuteDataTable(sql);
-        }
+        return _shareSrv.GetFormHistoryList(cocode, empno, new List<string> { "028" });
     }
-
-
 
     public DataTable GetPreworksByCocode(string cocode)
     {

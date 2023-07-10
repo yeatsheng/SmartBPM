@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
 <%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
@@ -66,10 +67,8 @@
         //atcAttachForm028.DataBind();
         //atcAttachForm028001.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
         //atcAttachForm028001.DataBind();
-        
-        atcAttachList.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
-        atcAttachList.DataBind();
 
+        ucUsereFormHistory.AssignForms = new List<string> { "028" };
     }
 
 </script>
@@ -88,31 +87,24 @@
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
 </head>
 <body>
-    
+
     <form runat="server">
         <div class="bpm-form" runat="server">
-            <HEADER class="header">
-                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
-            </HEADER>
-            <SECTION class="main-box">
+            <header class="header">
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
+            </header>
+            <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR1" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <br />
-                    
-                    
 
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
 
-                        <div class="col-12 ContentB BrText"> 
-        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" ></cc1:AutoComplete>
-        <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
-    </div>
-                    
-                    
-                    <div class="row TBborder" >
+                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm001_CarClass", "出差時間：")%>
                         </div>
-                        <div class="col-10 ContentB" >
+                        <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dptSBuisnessTripDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             <aspxform:XLabel ID="XLabel1" runat="server" Text="至"></aspxform:XLabel>
                             <aspxform:XDateTimePicker ID="dptEBuisnessTripDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -122,7 +114,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm001_CarClass", "出差地區：")%>
                         </div>
-                        <div class="col-4 ContentA AlignL"> 
+                        <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XRadioButtonList ID="rblAreaId" runat="server" RepeatDirection="Horizontal">
                                 <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="CarClassOptions" Text="國內" Selected="True"></asp:ListItem>
@@ -141,7 +133,7 @@
                             <%=PageLangs.Get("EForm001_CarType", "出差目的：")%>
                         </div>
                         <div class="col-10 ContentB">
-                              <aspxform:XTextBox ID="txtBuisnessTripPurpose" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtBuisnessTripPurpose" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
 
@@ -184,20 +176,20 @@
                     <div class="mt-4">
                         <!-- 各表單內容 -->
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
-                        
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                         <uc3:uceFormApply ID="uceFormApply" runat="server" />
                     </div>
                 </div>
-            </SECTION>
-            <FOOTER>
-            </FOOTER>
+            </section>
+            <footer>
+            </footer>
             <div>
                 <input type="hidden" id="Hidden2" runat="server">
-                 <input type="hidden" id="Hidden3" runat="server">
+                <input type="hidden" id="Hidden3" runat="server">
                 <input type="hidden" id="Hidden4" runat="server">
             </div>
 
@@ -211,14 +203,14 @@
             <div>
             </div>
         </div>
-        <uc3:loading id="Loading" runat="server"></uc3:loading>
-        
+        <uc3:loading ID="Loading" runat="server"></uc3:loading>
+
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-                
+
 
             };
 
