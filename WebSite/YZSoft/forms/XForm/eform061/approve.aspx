@@ -512,7 +512,6 @@
         }
 
         TOPCO.FnsReady.push(function () {
-            debugger;
             var bpStation = $("#hidBpStation").val();
 
             var tempData = $("#hfJsonFormData").val();
