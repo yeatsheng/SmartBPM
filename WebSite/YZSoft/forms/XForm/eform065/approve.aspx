@@ -284,7 +284,7 @@
             $('input[name=rblSatisfy5]').attr("disabled", true);
         });
         validateMsg = {
-            txtMethod: '<%= PageLangs.Get("eform065_validate_txtMethod","未輸入") %>', 
+            txtMethod: '<%= PageLangs.Get("eform065_validate_txtMethod","未輸入矯正與預防措施") %>', 
         };
         valueText = {
         };
