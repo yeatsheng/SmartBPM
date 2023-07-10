@@ -10,6 +10,11 @@
         <p class="TableText font-red"><%= UnderHint %></p>
     </div>
 </div>
+<style>
+    .yz-xform-field-cnt{
+        display: block;
+    }
+</style>
 <script>
     if (TOPCO.ShowUploaderInfo === undefined) TOPCO.ShowUploaderInfo = {};
 
