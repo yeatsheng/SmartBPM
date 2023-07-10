@@ -218,7 +218,13 @@
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-                
+                dptSBuisnessTripDateValue: '<%= PageLangs.Get("eform001_validate","請填出差日期") %>',
+                dptEBuisnessTripDateValue: '<%= PageLangs.Get("eform001_validate","請填出差日期") %>',
+                rblAreaIdValue: '<%= PageLangs.Get("eform001_validate","請選擇出差地區") %>',
+                txtBuisnessTripLocationValue: '<%= PageLangs.Get("eform001_validate","請填寫出差地點") %>',
+                txtBuisnessTripListValue: '<%= PageLangs.Get("eform001_validate","請填寫出差內容及建議事項") %>',
+                isOverValue: '<%= PageLangs.Get("eform001_validate","出差期間大於一周，請確認出差期間是否正確!") %>',
+                isWorkingDaysCONFIRMValue: '<%= PageLangs.Get("eform001_validate","出差啟程日期不可晚於出差回程日期!") %>',
 
             };
 

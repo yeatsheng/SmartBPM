@@ -66,10 +66,43 @@ function validation(data) {
     var msg = '';
     var frm001 = data['FormData']['FRM001'];
 
-      
-    
+    var isWorkingDaysCONFIRM = WorkingDaysCONFIRM(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
+    if (isWorkingDaysCONFIRM === false) {
+        msg += (validateMsg['isWorkingDaysCONFIRMValue'] + '\n');
+        result = false;
+    }
+
+    var isOverValue = isWorkingDaysGreaterThan5(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
+    if (isOverValue === true) {
+        msg += (validateMsg['isOverValue'] + '\n');
+        result = false;
+    }
 
 
+
+
+    if (frm001['SBuisnessTripDate'] == '') {
+        msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
+        result = false;
+    }
+
+    if (frm001['EBuisnessTripDate'] == '') {
+        msg += (validateMsg['dptEBuisnessTripDateValue'] + '\n');
+        result = false;
+    }
+    if (frm001['AreaId'] == '') {
+        msg += (validateMsg['rblAreaIdValue'] + '\n');
+        result = false;
+    }
+    if (frm001['BuisnessTripLocation'] == '') {
+        msg += (validateMsg['txtBuisnessTripLocationValue'] + '\n');
+        result = false;
+    }
+    if (frm001['BuisnessTripList'] == '') {
+        msg += (validateMsg['txtBuisnessTripListValue'] + '\n');
+        result = false;
+    }
+  
 
     if (msg != '') alert(msg);
 
@@ -78,13 +111,6 @@ function validation(data) {
 debugger;
 
 function genBuisnessTripDate(val, stre, el) {
-    //if (val == '') return false;
-    //var $eDate = $('#hidEBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
-
-
-    //$(el).parent().append($eDate);
-
-    //return true;
 
     var sDate = $('#hidSBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
     var eDate = $('#hidEBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
@@ -93,6 +119,42 @@ function genBuisnessTripDate(val, stre, el) {
 
     return true;
 }
+//檢查工作日
+function isWorkingDaysGreaterThan5(SBuisnessTripDate, EBuisnessTripDate) {
+    debugger;
+    var count = 0;
+    var currentDate = new Date(SBuisnessTripDate);
+    var targetDate = new Date(EBuisnessTripDate);
+    if (currentDate > targetDate) {
+        return false;
+    }
+
+    // 循環檢查每一天是否是工作日
+    while (currentDate <= targetDate) {
+        // 如果是工作日（星期一到星期五），增加計數器
+        if (currentDate.getDay() !== 0 && currentDate.getDay() !== 6) {
+            count++;
+        }
+
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
+
+    // 如果計數器大於等於5，表示工作日超過5天
+    return count > 5;
+
+}
+
+//檢查啟程日期大於出差回程日期
+function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
+    debugger;
+    var count = 0;
+    var currentDate = new Date(SBuisnessTripDate);
+    var targetDate = new Date(EBuisnessTripDate);
+    if (currentDate > targetDate) {
+        return false;
+    }
+}
+
 
 debugger;
 function UsereFormHistory028OnChange(e, row, text) {

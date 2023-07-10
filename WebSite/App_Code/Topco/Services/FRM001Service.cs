@@ -30,7 +30,32 @@ public class FRM001Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form001Data formData)
     {
-        var bpChainId = "supers-6";
+        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
+        var bpChainId = "";
+
+        if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "Z")
+        {
+            if (formData.FRM001.AreaId.Equals("1"))
+            {
+                bpChainId = "supers-3";
+            }
+            if (formData.FRM001.AreaId.Equals("2"))
+            {
+                bpChainId = "supers-1";
+            }
+        }
+        else if (formData.APP_EFORM_COMMON.Cocode == "M")
+        {
+                bpChainId = "supers-3";
+        }
+        else {
+                 bpChainId = "supers-1";
+
+        }
+
+
+
+        //var bpChainId = "supers-6";
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
