@@ -76,7 +76,7 @@ WHERE
 
 
 
-        ",  cocode,empno);
+        ", cocode, empno);
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
         {

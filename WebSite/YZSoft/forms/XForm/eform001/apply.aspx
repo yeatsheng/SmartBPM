@@ -13,7 +13,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform001/ucUsereFormHistory028.ascx" TagPrefix="uc3" TagName="ucUsereFormHistory028" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
-
+    private const string BindTable = "APP_EFORM_COMMON";
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM001";
@@ -27,7 +27,6 @@
 
 
         #region BPM綁定主表資料欄位
-        chkCheckItem1.XDataBind = chkCheckItem1.GetBPMBindingString(masterTable);
         dptSBuisnessTripDate.XDataBind = dptSBuisnessTripDate.GetBPMBindingString(masterTable);
         dptEBuisnessTripDate.XDataBind = dptEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
@@ -40,6 +39,8 @@
         #endregion
 
         hidArea.HiddenExpress = string.Format("javascript('AreaIdValueChange',{0})", rblAreaId.XDataBind);
+
+
         Bind(srv);
     }
 
@@ -57,8 +58,18 @@
     }
     private void Bind(FRM001Service srv)
     {
+        //atcAttachList.DataSource = srv.GetAttachList(LoginUser.UserID, LoginUser.CoCode);
+        //atcAttachList.DataBind();
+
+
+        //atcAttachForm028.DataSource = srv.GetAttachList(LoginUser.UserID, LoginUser.CoCode);
+        //atcAttachForm028.DataBind();
         //atcAttachForm028001.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
         //atcAttachForm028001.DataBind();
+        
+        atcAttachList.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
+        atcAttachList.DataBind();
+
     }
 
 </script>
@@ -87,14 +98,14 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR1" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <br />
-                    <aspxform:XCheckBox ID="chkCheckItem1" runat="server" class="form-check-input" Checked="true" type="checkbox" checkedValue="1" Text="附加出差申請單(註：附加出差申請單將帶入出差申請日期)" />
-                    <uc3:ucUsereFormHistory028 ID="ucUsereFormHistory028" runat="server" OnClientSelectedValueChanged="UsereFormHistory028OnChange"></uc3:ucUsereFormHistory028>
-                    <br />
+                    
+                    
 
-<%--                        <div class="col-12 ContentB BrText"> 
-        <cc1:AutoComplete ID="atcAttachForm028001" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="UsereFormHistory028001OnChange"></cc1:AutoComplete>
+
+                        <div class="col-12 ContentB BrText"> 
+        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" ></cc1:AutoComplete>
         <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
-    </div>--%>
+    </div>
                     
                     
                     <div class="row TBborder" >
@@ -103,7 +114,7 @@
                         </div>
                         <div class="col-10 ContentB" >
                             <aspxform:XDateTimePicker ID="dptSBuisnessTripDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <%=PageLangs.Get("EForm001_CarClass", "至")%>
+                            <aspxform:XLabel ID="XLabel1" runat="server" Text="至"></aspxform:XLabel>
                             <aspxform:XDateTimePicker ID="dptEBuisnessTripDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                         </div>
                     </div>
@@ -173,7 +184,8 @@
                     <div class="mt-4">
                         <!-- 各表單內容 -->
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"/>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
+                        
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
@@ -214,6 +226,6 @@
         });
 
     </script>
-    <script src="../../scripts/eForm/eform001.js?20230705003"></script>
+    <script src="../../scripts/eForm/eform001.js?20230705005"></script>
 </body>
 </html>

@@ -26,8 +26,8 @@
 
         #region BPM綁定主表資料欄位
         //chkCheckItem1.XDataBind = chkCheckItem1.GetBPMBindingString(masterTable);
-        dptSBuisnessTripDate.XDataBind = dptSBuisnessTripDate.GetBPMBindingString(masterTable);
-        dptEBuisnessTripDate.XDataBind = dptEBuisnessTripDate.GetBPMBindingString(masterTable);
+        //lblSBuisnessTripDate.XDataBind = lblSBuisnessTripDate.GetBPMBindingString(masterTable);
+        //lblEBuisnessTripDate.XDataBind = lblEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         rblAreaId.XDataBind = rblAreaId.GetBPMBindingString(masterTable);
         lblBuisnessTripLocation.XDataBind = lblBuisnessTripLocation.GetBPMBindingString(masterTable);
@@ -36,6 +36,10 @@
         lblVisitCustomer.XDataBind = lblVisitCustomer.GetBPMBindingString(masterTable);
         lblBuisnessTripList.XDataBind = lblBuisnessTripList.GetBPMBindingString(masterTable);
 
+        hidSBuisnessTripDate.XDataBind = hidSBuisnessTripDate.GetBPMBindingString(masterTable);
+        //hidSBuisnessTripDate.HiddenExpress = string.Format("javascript('genSBuisnessTripDate',{0})", hidSBuisnessTripDate.XDataBind);
+        hidEBuisnessTripDate.XDataBind = hidEBuisnessTripDate.GetBPMBindingString(masterTable);
+        hidEBuisnessTripDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEBuisnessTripDate.XDataBind);
 
         #endregion
 
@@ -87,7 +91,7 @@
             </HEADER>
             <SECTION class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
                     <%--<aspxform:XCheckBox ID="chkCheckItem1" runat="server" class="form-check-input" Checked="true" type="checkbox" checkedValue="1" Text="附加出差申請單(註：附加出差申請單將帶入出差申請日期)" />
                     <uc3:ucUsereFormHistory028 ID="ucUsereFormHistory028" runat="server" OnClientSelectedValueChanged="UsereFormHistory028OnChange"></uc3:ucUsereFormHistory028>--%>
@@ -96,9 +100,8 @@
                             <%=PageLangs.Get("EForm001_CarClass", "出差時間：")%>
                         </div>
                         <div class="col-10 ContentB" >
-                            <aspxform:XLabel ID="dptSBuisnessTripDate" runat="server"></aspxform:XLabel>
-                            <%=PageLangs.Get("EForm001_CarClass", "至")%>
-                            <aspxform:XLabel ID="dptEBuisnessTripDate" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidSBuisnessTripDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEBuisnessTripDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -214,6 +217,6 @@
         });
 
     </script>
-    <script src="../../scripts/eForm/eform001.js?20230705001"></script>
+    <script src="../../scripts/eForm/eform001.js?20230705004"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 ﻿var formId = "FRM001";
-
+debugger;
 $(document).ready(function () { 
     TOPCO.FnBeforeDraft = function (data) {
         //暫存前事件
@@ -75,6 +75,54 @@ function validation(data) {
 
     return msg == '';
 }
+debugger;
+
+function genBuisnessTripDate(val, stre, el) {
+    //if (val == '') return false;
+    //var $eDate = $('#hidEBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
+
+
+    //$(el).parent().append($eDate);
+
+    //return true;
+
+    var sDate = $('#hidSBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
+    var eDate = $('#hidEBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
+
+    $(el).parent().append(sDate + '~' + eDate);
+
+    return true;
+}
+
+debugger;
+function UsereFormHistory028OnChange(e, row, text) {
+    alert(row);
+    //$('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);
+    //    <% if (!string.IsNullOrEmpty(OnClientSelectedValueChanged)) { %>
+    //    "<%= OnClientSelectedValueChanged %>(e, row, text)";
+    //    <% } %>
+
+
+    }
+
+//附加表單出差申請
+function atcAttachListOnChange(obj, cols, val) {
+    debugger;
+    alert(cols);
+    //var cocode = row.COCODE;
+    //var EMPNAMEC = cols.EMPNAMEC;
+
+    //alert(EMPNAMEC);
+
+    //$('#txtFrom_txt_Text').val(data.EMPNAMEC);
+    //$("#txtFromName input").val(EMPNAMEC);
+
+    //網址的部分，需要在自動完成設定跟建立JS事件，當觸發時把所選的URL存到隱藏欄位去
+    atcAttachList_txt_Text_parameter.onClientSelectedValueChanged = atcAttachListOnChange;
+}
+//atcAttachList_txt_Text_parameter.onClientSelectedValueChanged = atcAttachListOnChange;
+
+
 
 
 
