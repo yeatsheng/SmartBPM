@@ -790,7 +790,8 @@ function addD1Row() {
         else if (systemsubid === '3' || systemsubid === '4') {
             var $div = $("div[id=lblChangeInfo]").eq(length).find('span').text();
             var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-            var projno = $div.split('-')[0] + '-' + $div.split('-')[1];
+            var divlength = $div.split('-').length - 1;
+            var projno = divlength === 1 ? $div.split('-')[0] : $div.split('-')[0] + '-' + $div.split('-')[1];
             $("div[id=hidProjectNo]").eq(length).find('input').val(projno); //專案編號
             $("div[id=hidOldDocDate]").eq(length).find('input').val(projdate); //原日報日期
             GetWorkData(projdate, projno, $("div[id=divdata]").eq(length));

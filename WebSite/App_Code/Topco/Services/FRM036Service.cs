@@ -880,7 +880,7 @@ public class FRM036Service
                         var resultData = JsonConvert.DeserializeObject<WorkType[]>(responsedata);
                         foreach (var item in resultData)
                         {
-                            result = item.LAYER_DESC2;
+                            result = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
                         }
                     }
                 }
@@ -1770,6 +1770,7 @@ class WorkItem
 class WorkType
 {
     public string LAYER_DESC2 { get; set; }
+    public string DSC { get; set; }
 }
 class Projects
 {
