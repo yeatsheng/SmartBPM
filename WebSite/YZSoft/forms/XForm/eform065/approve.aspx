@@ -234,8 +234,8 @@
                             <span class="font-red">*</span>
                             <span><%=PageLangs.Get("eform065_", "矯正與預防措施")%></span>
                         </div>
-                        <div class="col-10">
-                            <div class="row ContentB">
+                        <div class="col-10 ContentB">
+                            <div class="row">
                                 <div class="col-12">
                                     <aspxform:XLabel ID="lblMethod" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="txtMethod" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
