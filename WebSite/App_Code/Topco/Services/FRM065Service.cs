@@ -23,24 +23,11 @@ public class FRM065Service
         _procSrv = new ProcessService();
     }
     /// <summary>
-    /// 取得發件人階層主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
-    /// <returns></returns> 
-    public string GetAllUsersInStationB(Form065Data formData)
-    {
-        var bpChainId = "supers-6";
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
-    }
-    /// <summary>
     /// 取得受理人階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationC(Form065Data formData)
+    public string GetAllUsersInStationB(Form065Data formData)
     {
         //總經理層級
         var bpChainId = "supers-3";
