@@ -25,7 +25,7 @@ function DoTransaction(data) {
     TOPCO.setFormValue('FRM001', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM001', 'DestinationUserB', resultData.cosignusers);
 
-    
+
     //$.ajax({
     //    type: 'Post',
     //    url: '../../Handlers/eForm001.ashx?DateFormat=text&method=DoTransaction',
@@ -65,7 +65,7 @@ function validation(data) {
 
     var msg = '';
     var frm001 = data['FormData']['FRM001'];
-
+    debugger;
     if (frm001['AttachList'] == '') {
         msg += (validateMsg['AttachListValue'] + '\n');
         result = false;
@@ -161,15 +161,20 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 
 
 debugger;
-function UsereFormHistory028OnChange(e, row, text) {
-    alert(row);
+function atcAttachListOnChange(obj, cols, val) {
+    alert(cols);
     //$('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);
     //    <% if (!string.IsNullOrEmpty(OnClientSelectedValueChanged)) { %>
     //    "<%= OnClientSelectedValueChanged %>(e, row, text)";
     //    <% } %>
 
 
-    }
+}
+
+function AttachListValueChange(val, e, target) {
+
+
+}
 
 //附加表單出差申請
 function atcAttachListOnChange(obj, cols, val) {

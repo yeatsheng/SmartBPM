@@ -45,6 +45,9 @@
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 250 });
 
+
+        //hidAttachList.HiddenExpress = string.Format("javascript('AttachListValueChange',{0})", atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList"));
+        hidAttachList.HiddenExpress = string.Format("javascript('AttachListValueChange',{0})", atcAttachList.XDataBindValue);
         Bind(srv);
     }
 
@@ -104,7 +107,8 @@
                     
 
 
-                        <div class="col-12 ContentB BrText"> 
+                        <div class="col-12 ContentB BrText">
+                            <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
         <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" ></cc1:AutoComplete>
         <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
     </div>
@@ -186,7 +190,6 @@
                         <!-- 各表單內容 -->
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
-                        
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />

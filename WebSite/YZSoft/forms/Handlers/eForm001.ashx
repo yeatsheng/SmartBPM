@@ -85,6 +85,8 @@ public class eForm001 : YZServiceHandler
 
         HttpContext.Current.Session[cacheName] = dt;
     }
+
+
     public string CovertDayOfWeekToChinese(string dayOfWeek)
     {
         switch (dayOfWeek)
