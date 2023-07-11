@@ -90,7 +90,7 @@ function validation(data) {
                 var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
                 var $source = (systemid === '3' && systemsubid === '4' && (changecolumntype === '4' || changecolumntype === '5')) ? $tr.find('#ddlOldWorkType select') : $tr.find('#hidSourceData1 textarea');
                 var $source2 = $tr.find('#hidSourceData2 input');
-                var $change = (systemid === '3' && systemsubid === '4' && changecolumntype === '4') ? $tr.find('#ddlNewWorkType1 select') : $tr.find('#hidChangeData1 textarea');
+                var $change = (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && changecolumntype === '4') ? $tr.find('#ddlNewWorkType1 select') : $tr.find('#hidChangeData1 textarea');
                 var $change2 = $tr.find('#hidChangeData2 input');
                 var $worktype = $tr.find('#hidNewWorkType input');
                 var $oldworktype = $tr.find('#ddlOldWorkType select');
@@ -619,7 +619,10 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                             if (v.ChangeColumnType === '2') {
                                 $(table).find('tr #lblSource:eq(' + count + ') span').text($div);
                                 $(table).find('tr #hidSourceData1:eq(' + count + ') textarea').val($div);
+                                $(table).find('tr #hidOldWeek:eq(' + count + ') input').val(weekval);
                             }
+                            $(table).find('tr #hidChangeColumnName:eq(' + count + ') input').val(v.ChangeColumnName);
+                            $(table).find('tr #hidChangeColumnKey:eq(' + count + ') input').val(v.ChangeColumnKey);
                         }
                         if (change === 'DropDownList') {
                             $(table).find('tr #ddlChangeData:eq(' + count + ')').show();
@@ -630,7 +633,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                             var today = formatInputDate(now, 'Y');
                             $(table).find('tr .DateElement:eq(' + count + ')').removeClass('d-none');
                             $(table).find('tr #dtpChange:eq(' + count + ')').val(today);
-                            $(table).find('tr #hidChangeData1:eq(' + count + ') textarea').val(today);
+                            $(table).find('tr #hidChangeData1:eq(' + count + ') textarea').val(formatInputDate(now));
                         }
                     }
                 }
@@ -759,6 +762,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     $('#tableD1').find('tr #hidChangeData1:eq(' + i + ') textarea').val(ChangeData1[i]);
                     $('#tableD1').find('tr #hidNewJobType:eq(' + i + ') input').val(NewJobType[i]);
                     $('#tableD1').find('tr #hidNewProjectNo:eq(' + i + ') input').val(NewProj[i]);
+                    $('#tableD1').find('tr #hidNewWeek:eq(' + i + ') input').val(NewWeek[i]);
                 }
             }
 
