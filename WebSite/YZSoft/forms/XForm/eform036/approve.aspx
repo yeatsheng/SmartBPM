@@ -262,9 +262,9 @@
                                             <thead class="table-secondary">
                                                 <tr>
                                                     <td class="table-warning" style="width:5%;"></td>
-                                                    <td class="table-warning fw-bolder w-15"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                                    <td class="table-secondary fw-bolder" style="width:40%;"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                                    <td class="table-danger fw-bolder" style="width:40%;"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                    <td class="table-warning fw-bolder text-center w-15"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
+                                                    <td class="table-secondary fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
+                                                    <td class="table-danger fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -366,7 +366,18 @@
 		}
 
 		TOPCO.FnsReady.push(function () {
-            
+            var master = agent.FormTablesByName.FRM036.Rows[0];
+            var systemid = master['SystemId'];
+            var systemsubid = master['ReportClass'];
+            var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
+            if (systemid === '3' && systemsubid == '4') {
+                for (var i = 0; i < d2length; i++) {
+                    var row = agent.FormTablesByName.FRM036_D2.Rows[i];
+                    var changecolumntype = row['ChangeColumnType'];
+                    if (changecolumntype === '4' || changecolumntype === '5')
+                        $('#tableD1').find('tr #uctSourceData1_lblData:eq(' + i + ')').hide();
+                }
+            }
         });
             validateMsg = {
                 ExecSucceed: '<%= PageLangs.Get("EForm036_Msg_34","執行成功！") %>',
