@@ -41,7 +41,14 @@
 
         hidArea.HiddenExpress = string.Format("javascript('AreaIdValueChange',{0})", rblAreaId.XDataBind);
 
+        atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
+        //atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(BindTable, colName: "AttachList");
+        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
+        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 250 });
 
+
+        //hidAttachList.HiddenExpress = string.Format("javascript('AttachListValueChange',{0})", atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList"));
+        hidAttachList.HiddenExpress = string.Format("javascript('AttachListValueChange',{0})", atcAttachList.XDataBindValue);
         Bind(srv);
     }
 
@@ -50,12 +57,10 @@
     /// </summary>
     private void InitializeLang()
     {
-        //foreach (ListItem listItem in ddlApplicationType.Items)//dropdownlist申請種類
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("eform054_ApplicationType_{0}", listItem.Value), listItem.Text);
-        //}
-
-
+        foreach (ListItem listItem in rblAreaId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm001_AreaId_{0}", listItem.Value), listItem.Text);
+        }
     }
     private void Bind(FRM001Service srv)
     {
@@ -67,6 +72,9 @@
         //atcAttachForm028.DataBind();
         //atcAttachForm028001.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
         //atcAttachForm028001.DataBind();
+
+        atcAttachList.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
+        atcAttachList.DataBind();
 
         ucUsereFormHistory.AssignForms = new List<string> { "028" };
     }
@@ -98,11 +106,19 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR1" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <br />
 
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
 
+
+
+                    <div class="col-12 ContentB BrText">
+                        <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio"></cc1:AutoComplete>
+                        <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
+                    </div>
+
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarClass", "出差時間：")%>
+                            <%=PageLangs.Get("EForm001_TripDate", "出差時間：")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dptSBuisnessTripDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -112,7 +128,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarClass", "出差地區：")%>
+                            <%=PageLangs.Get("EForm001_Area", "出差地區：")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -122,7 +138,7 @@
                             </aspxform:XRadioButtonList>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarType", "出差地點：")%>
+                            <%=PageLangs.Get("EForm001_TripLocation", "出差地點：")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtBuisnessTripLocation" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -130,7 +146,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarType", "出差目的：")%>
+                            <%=PageLangs.Get("EForm001_TripPurpose", "出差目的：")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtBuisnessTripPurpose" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -140,35 +156,34 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("RequiredDate", "拜訪公司：")%>
+                            <%=PageLangs.Get("EForm001_VisitCompany", "拜訪公司：")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtVisitCompany" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarportType", "拜訪對象")%>
+                            <%=PageLangs.Get("EForm001_VisitCustomer", "拜訪對象")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtVisitCustomer" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
-
                     </div>
-                    <h2 class="SubTitle"><%=PageLangs.Get("EForm001_CarportType", "出差內容說明及建議事項")%></h2>
+                    <h2 class="SubTitle"><%=PageLangs.Get("EForm001_TripList", "出差內容說明及建議事項")%></h2>
                     <aspxform:XTextBox ID="txtBuisnessTripList" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
 
                     <div class="not007">
                         <h2 class="SubTitle" style="color: #831E16"><%=PageLangs.Get("EForm001_caption", "備註")%>
                         </h2>
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm054_caption_1", "1、國外出差者需於回國後一週內提出此報告書。")%>
+                            <%=PageLangs.Get("EForm001_caption_1", "1、國外出差者需於回國後一週內提出此報告書。")%>
                         </p>
 
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm054_caption_9", "2、需經部門主管，事業處主管簽核後，呈總經理核閱。")%>
+                            <%=PageLangs.Get("EForm001_caption_2", "2、需經部門主管，事業處主管簽核後，呈總經理核閱。")%>
                         </p>
 
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm054_caption_9", "3、檢附出差報告與出差憑證申報費用，送至財會處審核。")%>
+                            <%=PageLangs.Get("EForm001_caption_3", "3、檢附出差報告與出差憑證申報費用，送至財會處審核。")%>
                         </p>
                     </div>
 
@@ -177,7 +192,6 @@
                         <!-- 各表單內容 -->
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
-
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
@@ -210,7 +224,16 @@
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-
+                AttachListValue: '<%= PageLangs.Get("eform001_AttachLis","請附加出差申請表") %>',
+                dptSBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert1","請填出差開始日期") %>',
+                dptEBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert2","請填出差結束日期") %>',
+                rblAreaIdValue: '<%= PageLangs.Get("eform001_alert3","請選擇出差地區") %>',
+                txtBuisnessTripLocationValue: '<%= PageLangs.Get("eform001_alert4","請填寫出差地點") %>',
+                txtBuisnessTripListValue: '<%= PageLangs.Get("eform001_alert5","請填寫出差內容及建議事項") %>',
+                isOverValue: '<%= PageLangs.Get("eform001_alert6","出差期間大於一周，請確認出差期間是否正確!") %>',
+                isWorkingDaysCONFIRMValue: '<%= PageLangs.Get("eform001_alert7","出差啟程日期不可晚於出差回程日期!") %>',
+                starS: '<%= PageLangs.Get("eform001_starS","出差起始日：") %>',
+                starE: '<%= PageLangs.Get("eform001_starE","出差結束日：") %>',
 
             };
 
@@ -218,6 +241,6 @@
         });
 
     </script>
-    <script src="../../scripts/eForm/eform001.js?20230705005"></script>
+    <script src="../../scripts/eForm/eform001.js?20230706001"></script>
 </body>
 </html>

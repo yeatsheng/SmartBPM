@@ -16,13 +16,13 @@ public class FRM001Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly SharedService _sharedSrv;
     private const string FORM_ID = "001";
-    private readonly SharedService _shareSrv;
     public FRM001Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
-        _shareSrv = new SharedService();
+        _sharedSrv = new SharedService();
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
@@ -32,7 +32,32 @@ public class FRM001Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form001Data formData)
     {
-        var bpChainId = "supers-6";
+        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
+        var bpChainId = "";
+
+        if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "Z")
+        {
+            if (formData.FRM001.AreaId.Equals("1"))
+            {
+                bpChainId = "supers-3";
+            }
+            if (formData.FRM001.AreaId.Equals("2"))
+            {
+                bpChainId = "supers-1";
+            }
+        }
+        else if (formData.APP_EFORM_COMMON.Cocode == "M")
+        {
+                bpChainId = "supers-3";
+        }
+        else {
+                 bpChainId = "supers-1";
+
+        }
+
+
+
+        //var bpChainId = "supers-6";
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
@@ -51,8 +76,10 @@ public class FRM001Service
 
     public DataTable GetAttachForm028001(string empno, string cocode)
     {
-        return _shareSrv.GetFormHistoryList(cocode, empno, new List<string> { "028" });
+        return _sharedSrv.GetFormHistoryList(cocode, empno, new List<string> { "028" });
     }
+
+
 
     public DataTable GetPreworksByCocode(string cocode)
     {

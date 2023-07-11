@@ -43,7 +43,6 @@
 
         #endregion
 
-
     }
 
     /// <summary>
@@ -51,12 +50,10 @@
     /// </summary>
     private void InitializeLang()
     {
-        //foreach (ListItem listItem in ddlApplicationType.Items)//dropdownlist申請種類
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("eform054_ApplicationType_{0}", listItem.Value), listItem.Text);
-        //}
-
-
+        foreach (ListItem listItem in rblAreaId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm001_AreaId_{0}", listItem.Value), listItem.Text);
+        }
     }
 
 
@@ -97,7 +94,7 @@
                     <uc3:ucUsereFormHistory028 ID="ucUsereFormHistory028" runat="server" OnClientSelectedValueChanged="UsereFormHistory028OnChange"></uc3:ucUsereFormHistory028>--%>
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarClass", "出差時間：")%>
+                            <%=PageLangs.Get("EForm001_TripDate", "出差時間：")%>
                         </div>
                         <div class="col-10 ContentB" >
                             <aspxform:XTextBox ID="hidSBuisnessTripDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -106,7 +103,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarClass", "出差地區：")%>
+                            <%=PageLangs.Get("EForm001_Area", "出差地區：")%>
                         </div>
                         <div class="col-4 ContentA AlignL"> 
                             <div class="col-4 ContentA AlignL"> 
@@ -118,7 +115,7 @@
                         </div>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarType", "出差地點：")%>
+                            <%=PageLangs.Get("EForm001_TripLocation", "出差地點：")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblBuisnessTripLocation" runat="server"></aspxform:XLabel>
@@ -126,7 +123,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarType", "出差目的：")%>
+                            <%=PageLangs.Get("EForm001_TripPurpose", "出差目的：")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblBuisnessTripPurpose" runat="server"></aspxform:XLabel>
@@ -136,20 +133,20 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("RequiredDate", "拜訪公司：")%>
+                            <%=PageLangs.Get("EForm001_VisitCompany", "拜訪公司：")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblVisitCompany" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_CarportType", "拜訪對象")%>
+                            <%=PageLangs.Get("EForm001_VisitCustomer", "拜訪對象")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblVisitCustomer" runat="server"></aspxform:XLabel>
                         </div>
 
                     </div>
-                    <h2 class="SubTitle"><%=PageLangs.Get("EForm001_CarportType", "出差內容說明及建議事項")%></h2>
+                    <h2 class="SubTitle"><%=PageLangs.Get("EForm001_TripList", "出差內容說明及建議事項")%></h2>
                     <div class="col-12 ContentB">
                         <aspxform:XLabel ID="lblBuisnessTripList" runat="server" ></aspxform:XLabel>
                         </div>
@@ -159,15 +156,15 @@
                         <h2 class="SubTitle" style="color: #831E16"><%=PageLangs.Get("EForm001_caption", "備註")%>
                         </h2>
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm054_caption_1", "1、國外出差者需於回國後一週內提出此報告書。")%>
+                            <%=PageLangs.Get("EForm001_caption_1", "1、國外出差者需於回國後一週內提出此報告書。")%>
                         </p>
 
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm054_caption_9", "2、需經部門主管，事業處主管簽核後，呈總經理核閱。")%>
+                            <%=PageLangs.Get("EForm001_caption_2", "2、需經部門主管，事業處主管簽核後，呈總經理核閱。")%>
                         </p>
 
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm054_caption_9", "3、檢附出差報告與出差憑證申報費用，送至財會處審核。")%>
+                            <%=PageLangs.Get("EForm001_caption_3", "3、檢附出差報告與出差憑證申報費用，送至財會處審核。")%>
                         </p>
                     </div>
 
