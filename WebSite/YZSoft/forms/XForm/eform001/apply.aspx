@@ -48,7 +48,7 @@
 
 
         //hidAttachList.HiddenExpress = string.Format("javascript('AttachListValueChange',{0})", atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList"));
-        hidAttachList.HiddenExpress = string.Format("javascript('AttachListValueChange',{0})", atcAttachList.XDataBindValue);
+        //hidAttachList.HiddenExpress = string.Format("javascript('AttachListValueChange',{0})", atcAttachList.XDataBindValue);
         Bind(srv);
     }
 
@@ -111,7 +111,7 @@
 
                     <div class="col-12 ContentB BrText">
                         <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio"></cc1:AutoComplete>
+                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
                         <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
                     </div>
 

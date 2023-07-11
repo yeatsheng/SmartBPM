@@ -180,4 +180,27 @@ ORDER BY A.EMPNO";
         }
     }
 
+
+    public DataTable GetFiler(string cocode, string FORMINSTID)
+    {
+
+        var sql = string.Format(@"
+                                SELECT SbookingDate,EbookingDate,Area 
+FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
+
+        ", cocode, FORMINSTID);
+
+        //SELECT* FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = 'A' AND FormInstID = '028.11.347'
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                cocode = cocode,
+                FormInstID = FORMINSTID
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParams); ;
+            //return ee.ExecuteDataTable(sql);
+        }
+    }
 }

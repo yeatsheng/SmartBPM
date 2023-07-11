@@ -160,26 +160,15 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 }
 
 
-debugger;
-function atcAttachListOnChange(obj, cols, val) {
-    alert(cols);
-    //$('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);
-    //    <% if (!string.IsNullOrEmpty(OnClientSelectedValueChanged)) { %>
-    //    "<%= OnClientSelectedValueChanged %>(e, row, text)";
-    //    <% } %>
-
-
-}
-
 function AttachListValueChange(val, e, target) {
 
 
 }
 
 //附加表單出差申請
-function atcAttachListOnChange(obj, cols, val) {
+function atcAttachListOnChange(e, row, text) {
     debugger;
-    alert(cols);
+    alert(row);
     //var cocode = row.COCODE;
     //var EMPNAMEC = cols.EMPNAMEC;
 
@@ -189,7 +178,15 @@ function atcAttachListOnChange(obj, cols, val) {
     //$("#txtFromName input").val(EMPNAMEC);
 
     //網址的部分，需要在自動完成設定跟建立JS事件，當觸發時把所選的URL存到隱藏欄位去
-    atcAttachList_txt_Text_parameter.onClientSelectedValueChanged = atcAttachListOnChange;
+    //atcAttachList_txt_Text_parameter.onClientSelectedValueChanged = atcAttachListOnChange;
+
+    //var COCODE = 'A'
+    //var FORMINSTID = '028.11.347';
+
+    //var cacheName = atcAttachList_txt_Text_parameter.extraParams.cacheName;
+    //var url = '../../Handlers/eForm001.ashx?method=GetFiler&cacheName=' + cacheName + '&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID;
+    //TOPCO.ajax(url);
+    
 }
 //atcAttachList_txt_Text_parameter.onClientSelectedValueChanged = atcAttachListOnChange;
 
