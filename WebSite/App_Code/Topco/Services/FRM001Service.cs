@@ -74,45 +74,70 @@ public class FRM001Service
 
     public DataTable GetAttachForm028001(string empno, string cocode)
     {
+        //        var sql = string.Format(@"
+        //SELECT 
+        //    h.CoCode,
+        //    h.eFormInstID AS 'FormInstID',
+        //    CONVERT(varchar(20), h.SDateTime, 120) + ' ' + h.eFormInstFolio AS 'Folio',
+        //    h.SDateTime,
+        //    h.ItemClient + '?FormStatus=FILED&FormInstSN=' + h.eFormInstID + '&cocode=' + h.CoCode AS 'ItemClient',
+        //    f.Area,
+        //    f.SbookingDate,
+        //    f.EbookingDate
+        //FROM 
+        //    TOPCO_EFORM.dbo.APP_EFORM_HISTORY h
+        //JOIN 
+        //    [TOPCO_EFORM].[dbo].[FRM028] f ON h.eFormInstID = f.FormInstID
+        //WHERE 
+        //    h.eFormAction = 'START'
+        //    AND h.eFormStatus = 'FILED'
+        //    AND h.CoCode = '{0}'
+        //    AND h.SUser = '{1}'
+        //    AND h.eFormInstID LIKE '028%.%.%'
+        //        ", cocode, empno);
+
         var sql = string.Format(@"
+            with BPM_BASE as (
+	            SELECT e.TaskID,e.Cocode, e.FormInstID,CONVERT(varchar(20), SDateTime, 120) + ' ' + e.ApplyEmpName+':: '+ + e.Folio as Folio,SDateTime
+	            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+	            inner join BPMInstTasks t on t.TaskID = e.TaskID
+	            WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State=N'Approved' AND FormInstID LIKE '%028%'
+            ),
+            BPM_STEP as (
+	            select s.TaskID,max(s.StepID) as StepID
+	            from BPM_BASE
+	            inner join BPMInstProcSteps s on BPM_BASE.TaskID = s.TaskID
+	            group by s.TaskID
+            ),
+            BPM as (
+	            select BPM_BASE.Cocode as 'CoCode',BPM_BASE.FormInstID,BPM_BASE.Folio,BPM_BASE.SDateTime,'/BPM/yzsoft/forms/Read.aspx?tid=' + Convert(varchar,BPM_BASE.TaskID)  as 'ItemClient'
+	            from BPM_BASE
+	            inner join BPM_STEP on BPM_BASE.TaskID = BPM_STEP.TaskID
+            ),
+            K2 as (
+                SELECT CoCode, eFormInstID as 'FormInstID', CONVERT(varchar(20), SDateTime, 120) + ' ' + eFormInstFolio  AS 'Folio',SDateTime,ItemClient + '?FormStatus=FILED&FormInstSN=' + eFormInstID + '&cocode=' + CoCode as 'ItemClient'
+                FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+                WHERE eFormAction = 'START' AND eFormStatus = 'FILED' AND CoCode = @Cocode AND SUser = @SUser
+            AND eFormInstID LIKE '028%.%.%'
+            )
 
-SELECT 
-    h.CoCode,
-    h.eFormInstID AS 'FormInstID',
-    CONVERT(varchar(20), h.SDateTime, 120) + ' ' + h.eFormInstFolio AS 'Folio',
-    h.SDateTime,
-    h.ItemClient + '?FormStatus=FILED&FormInstSN=' + h.eFormInstID + '&cocode=' + h.CoCode AS 'ItemClient',
-    f.Area,
-    f.SbookingDate,
-    f.EbookingDate
-FROM 
-    TOPCO_EFORM.dbo.APP_EFORM_HISTORY h
-JOIN 
-    [TOPCO_EFORM].[dbo].[FRM028] f ON h.eFormInstID = f.FormInstID
-WHERE 
-    h.eFormAction = 'START'
-    AND h.eFormStatus = 'FILED'
-    AND h.CoCode = '{0}'
-    AND h.SUser = '{1}'
-    AND h.eFormInstID LIKE '028%.%.%'
 
-
-
-
-
-
+            select * from BPM
+            union
+            select * from K2
         ", cocode, empno);
+
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
         {
-            //var sqlParams = new
-            //{
-            //    empno = empno,
-            //    cocode = cocode
-            //};
+            var sqlParams = new
+            {
+                SUser = empno,
+                Cocode = cocode
+            };
 
-            //return ee.ExecuteDataTable(sql, sqlParams); ;
-            return ee.ExecuteDataTable(sql);
+            return ee.ExecuteDataTable(sql, sqlParams); ;
+            //return ee.ExecuteDataTable(sql);
         }
     }
 

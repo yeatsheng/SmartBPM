@@ -1,5 +1,5 @@
 ﻿var formId = "FRM001";
-debugger;
+
 $(document).ready(function () { 
     TOPCO.FnBeforeDraft = function (data) {
         //暫存前事件
@@ -62,9 +62,14 @@ function validation(data) {
    
     if (validateMsg === undefined) return true;
 
-    debugger;
+
     var msg = '';
     var frm001 = data['FormData']['FRM001'];
+
+    if (frm001['AttachList'] == '') {
+        msg += (validateMsg['AttachListValue'] + '\n');
+        result = false;
+    }
 
     var isWorkingDaysCONFIRM = WorkingDaysCONFIRM(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
     if (isWorkingDaysCONFIRM === false) {
@@ -74,12 +79,13 @@ function validation(data) {
 
     var isOverValue = isWorkingDaysGreaterThan5(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
     if (isOverValue === true) {
-        msg += (validateMsg['isOverValue'] + '\n');
+        var starS = frm001['SBuisnessTripDate'];
+        starS = starS.split(' ')[0];
+        var starE = frm001['EBuisnessTripDate'];
+        starE = starE.split(' ')[0];
+        msg += (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
         result = false;
     }
-
-
-
 
     if (frm001['SBuisnessTripDate'] == '') {
         msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
@@ -108,7 +114,6 @@ function validation(data) {
 
     return msg == '';
 }
-debugger;
 
 function genBuisnessTripDate(val, stre, el) {
 
@@ -146,7 +151,6 @@ function isWorkingDaysGreaterThan5(SBuisnessTripDate, EBuisnessTripDate) {
 
 //檢查啟程日期大於出差回程日期
 function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
-    debugger;
     var count = 0;
     var currentDate = new Date(SBuisnessTripDate);
     var targetDate = new Date(EBuisnessTripDate);

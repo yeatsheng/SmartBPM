@@ -40,6 +40,10 @@
 
         hidArea.HiddenExpress = string.Format("javascript('AreaIdValueChange',{0})", rblAreaId.XDataBind);
 
+        atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
+        //atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(BindTable, colName: "AttachList");
+        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
+        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 250 });
 
         Bind(srv);
     }
@@ -157,7 +161,6 @@
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtVisitCustomer" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
-
                     </div>
                     <h2 class="SubTitle"><%=PageLangs.Get("EForm001_TripList", "出差內容說明及建議事項")%></h2>
                     <aspxform:XTextBox ID="txtBuisnessTripList" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -216,6 +219,7 @@
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
+                AttachListValue: '<%= PageLangs.Get("eform001_AttachLis","請附加出差申請表") %>',
                 dptSBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert1","請填出差開始日期") %>',
                 dptEBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert2","請填出差結束日期") %>',
                 rblAreaIdValue: '<%= PageLangs.Get("eform001_alert3","請選擇出差地區") %>',
@@ -223,6 +227,8 @@
                 txtBuisnessTripListValue: '<%= PageLangs.Get("eform001_alert5","請填寫出差內容及建議事項") %>',
                 isOverValue: '<%= PageLangs.Get("eform001_alert6","出差期間大於一周，請確認出差期間是否正確!") %>',
                 isWorkingDaysCONFIRMValue: '<%= PageLangs.Get("eform001_alert7","出差啟程日期不可晚於出差回程日期!") %>',
+                starS: '<%= PageLangs.Get("eform001_starS","出差起始日：") %>',
+                starE: '<%= PageLangs.Get("eform001_starE","出差結束日：") %>',
 
             };
 
@@ -230,6 +236,6 @@
         });
 
     </script>
-    <script src="../../scripts/eForm/eform001.js?20230705005"></script>
+    <script src="../../scripts/eForm/eform001.js?20230706001"></script>
 </body>
 </html>
