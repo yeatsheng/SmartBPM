@@ -16,10 +16,7 @@
 <script>
     function UsereFormHistoryOnChange(e, row, text) {
         $('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);
-        <% if (!string.IsNullOrEmpty(OnClientSelectedValueChanged))
-    { %>        
-            "<%= OnClientSelectedValueChanged %>(e, row, text)";
-        <% } %>
+        if (window['<%= OnClientSelectedValueChanged %>'] !== undefined) window['<%= OnClientSelectedValueChanged %>'](e, row, text);
     }
 
     function setAttachLink(val, constructor, dom) {
