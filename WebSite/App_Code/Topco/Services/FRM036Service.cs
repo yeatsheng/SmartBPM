@@ -133,6 +133,7 @@ public class FRM036Service
     /// <returns></returns> 
     public string GetAllUsersInStationF(Form036Data formData)
     {
+        var leader = string.Empty;
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
@@ -141,7 +142,19 @@ public class FRM036Service
         var orisignusers = GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
         var orisupervisor = GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
         var newsignusers = orisignusers.Except(orisupervisor).ToList(); //過濾完階層主管的原簽核人
+        var employeequit = new List<string>();
         newsignusers.RemoveAll(x => x == chairman || x == masterChairman || x == ceo || x == groupChairman); //高階主管移到階層主管剩下的就是原簽核人
+
+        //取得原表單簽核人已離職的人員
+        foreach(var item in newsignusers)
+        {
+            if (_procSrv.IsEmployeeQuit(formData.APP_EFORM_COMMON.Cocode, item, out leader))
+            {
+                employeequit.Add(item);
+            }
+        }
+        //將離職人員移除
+        newsignusers = newsignusers.Except(employeequit).ToList();
 
         var nextUsers = string.Join(";", newsignusers.ToArray());
         nextUsers = GetWhereEmpNo(nextUsers);
