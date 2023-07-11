@@ -77,6 +77,7 @@
         hidFormDocNo.XDataBind = hidFormDocNo.GetBPMBindingString(d1Table);
         hidFormFolio.XDataBind = hidFormFolio.GetBPMBindingString(d1Table);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(d1Table);
+        hidProjectNo.XDataBind = hidProjectNo.GetBPMBindingString(d1Table);
         lblChangeInfo.XDataBind = lblChangeInfo.GetBPMBindingString(d1Table);
         hidOldDocDate.XDataBind = hidOldDocDate.GetBPMBindingString(d1Table);
         hidNewDocDate.XDataBind = hidNewDocDate.GetBPMBindingString(d1Table);
@@ -554,10 +555,8 @@
                         if (systemsubid == '3' || systemsubid == '4') {
                             for (var i = 0; i < d1length; i++) {
                                 var row = agent.FormTablesByName.FRM036_D1.Rows[i];
-                                var $div = row['ChangeInfo'];
-                                var divlength = $div.split('-').length - 1;
-                                var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-                                var projno = divlength === 1 ? $div.split('-')[0] : $div.split('-')[0] + '-' + $div.split('-')[1];
+                                var projdate = row['OldDocDate'];
+                                var projno = row['ProjectNo'];
                                 GetWorkData(projdate, projno, $("div[id=divdata]").eq(i));
                             }           
                         }       

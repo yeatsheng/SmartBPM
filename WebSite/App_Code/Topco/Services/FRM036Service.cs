@@ -742,9 +742,19 @@ public class FRM036Service
         dynamic sqlParams = new System.Dynamic.ExpandoObject();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
-            if (systemsubid.Equals("1") || systemsubid.Equals("3") || systemsubid.Equals("4"))
+            if (systemsubid.Equals("1"))
             {
                 sql = string.Format(@"select DAILY_NO as REPORT_NO, SOP_DESC_C, (SOP_DESC_C || ' ' || TO_CHAR(TO_DATE(DOC_DATE,'yyyyMMdd'),'YYYY/MM/DD')) as ORIDATA from tdr_master where cocode=:cocode and empno=:empno and  doc_date =:docdate and Status = 'N' and leave_hr is null and serino is null order by DAILY_NO asc");
+                sqlParams = new { docdate = date, cocode = cocode, empno = empno };
+            }
+            else if (systemsubid.Equals("3"))
+            {
+                sql = string.Format(@"select tdr_master.DAILY_NO as REPORT_NO,DPJ240.PROJNO as PROJNO , tdr_master.SOP_DESC_C, (tdr_master.SOP_DESC_C || ' ' || TO_CHAR(TO_DATE(tdr_master.DOC_DATE,'yyyyMMdd'),'YYYY/MM/DD')) as ORIDATA from tdr_master inner join DPJ240 on  tdr_master.COCODE = DPJ240.COCODE  and tdr_master.EMPNO = DPJ240.EMPNO and tdr_master.DOC_DATE = DPJ240.DOC_DATE and tdr_master.DAILY_NO = DPJ240.DAILY_NO where tdr_master.cocode=:cocode and tdr_master.empno=:empno and  tdr_master.doc_date =:docdate and tdr_master.Status = 'N' and tdr_master.leave_hr is null and tdr_master.serino is null and DPJ240.STATUS not in ('T', 'D') order by tdr_master.DAILY_NO asc");
+                sqlParams = new { docdate = date, cocode = cocode, empno = empno };
+            }
+            else if (systemsubid.Equals("4"))
+            {
+                sql = string.Format(@"select tdr_master.DAILY_NO as REPORT_NO,pjr_master.PROJNO as PROJNO , tdr_master.SOP_DESC_C, (tdr_master.SOP_DESC_C || ' ' || TO_CHAR(TO_DATE(tdr_master.DOC_DATE,'yyyyMMdd'),'YYYY/MM/DD')) as ORIDATA from tdr_master inner join pjr_master on  tdr_master.COCODE = pjr_master.COCODE  and tdr_master.EMPNO = pjr_master.EMPNO and tdr_master.DOC_DATE = pjr_master.DOC_DATE and tdr_master.DAILY_NO = pjr_master.DAILY_NO where tdr_master.cocode=:cocode and tdr_master.empno=:empno and  tdr_master.doc_date =:docdate and tdr_master.Status = 'N' and tdr_master.leave_hr is null and tdr_master.serino is null and pjr_master.STATUS not in ('T', 'D') order by tdr_master.DAILY_NO asc");
                 sqlParams = new { docdate = date, cocode = cocode, empno = empno };
             }
             else

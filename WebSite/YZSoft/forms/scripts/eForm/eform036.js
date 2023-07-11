@@ -520,6 +520,7 @@ function GetFormData(doctype) {
     var resultfolio = "";
     var resulturl = "";
     var resultweekno = "";
+    var resultprojno = "";
 
     if (doctype !== undefined) return;
 
@@ -550,10 +551,11 @@ function GetFormData(doctype) {
                 if (type === '3') {
                     resultforminstid = v.REPORT_NO;
                     formdata = v.ORIDATA;
+                    resultprojno = v.PROJNO;
                     if (systemsubid === '2')
                         resultweekno = v.WEEK_NO;
                 }
-                $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl).attr('weekno', resultweekno));
+                $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl).attr('weekno', resultweekno).attr('projno', resultprojno));
             });
             TOPCO.showLoading(false);
         },
@@ -801,8 +803,7 @@ function addD1Row() {
         else if (systemsubid === '3' || systemsubid === '4') {
             var $div = $("div[id=lblChangeInfo]").eq(length).find('span').text();
             var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-            var divlength = $div.split('-').length - 1;
-            var projno = divlength === 1 ? $div.split('-')[0] : $div.split('-')[0] + '-' + $div.split('-')[1];
+            var projno = $('#ddlFormInstID').find('select option:selected').attr('projno');
             $("div[id=hidProjectNo]").eq(length).find('input').val(projno); //專案編號
             $("div[id=hidOldDocDate]").eq(length).find('input').val(projdate); //原日報日期
             GetWorkData(projdate, projno, $("div[id=divdata]").eq(length));
