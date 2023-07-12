@@ -96,17 +96,19 @@ public class FRM005Service
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var appendUserId = "";
+        var appendUserIdList = new List<string>();
         var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
 
         //預設簽核至董事長
-        appendUserId = chairman;
+        appendUserIdList.Add(chairman);
 
         //上呈集團董事長勾選需要(Y)：加簽該集團董事長
         if (formData.FRM005.IsReportToChairman.Equals("Y"))
         {
-            appendUserId = groupChairman;
+            appendUserIdList.Add(groupChairman);
         }
+        appendUserId = string.Join(";", appendUserIdList.ToArray());
 
         //撈取原本要簽核的人
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
