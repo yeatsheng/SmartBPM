@@ -35,7 +35,7 @@
         hidMM.HiddenExpress = string.Format("javascript('MMValueChange',{0})", ddlAchievementDateByMM.XDataBind);
         hidAchievementDate.XDataBind = hidAchievementDate.GetBPMBindingString(masterTable);
 
-        atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
+        atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "FullDeptName");
         atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
         hidGroupDeptNo.XDataBind = hidGroupDeptNo.GetBPMBindingString(masterTable);

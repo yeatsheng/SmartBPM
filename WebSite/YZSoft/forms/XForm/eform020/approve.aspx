@@ -31,7 +31,7 @@
         lblAchievementDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAchievementDate.XDataBind);
 
         hidDeptNo.XDataBind = hidDeptNo.GetBPMBindingString(masterTable);
-        lblDeptName.XDataBind = lblDeptName.GetBPMBindingString(masterTable);
+        lblFullDeptName.XDataBind = lblFullDeptName.GetBPMBindingString(masterTable);
 
         hidChargeEmp.XDataBind = hidChargeEmp.GetBPMBindingString(masterTable);
         lblChargeEmpName.XDataBind = lblChargeEmpName.GetBPMBindingString(masterTable);
@@ -120,7 +120,7 @@
                             </div>
                             <div class="col-5 ContentB">
                                 <aspxform:XTextBox ID="hidDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblDeptName" runat="server"> </aspxform:XLabel>
+                                <aspxform:XLabel ID="lblFullDeptName" runat="server"> </aspxform:XLabel>
                             </div>
                         </div>
                         <div class="row TBborder">

@@ -19,7 +19,9 @@
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
         var yyyyMM = $('#hidYYYY').find('input').val() + '-' + $('#hidMM').find('input').val();
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', yyyyMM + ' ' + data.FormData.APP_EFORM_COMMON.ApplyDeptName + $('#hidFormName').val());
+        var DeptName = $('#atcDept input').val().split(' ')[3];
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', yyyyMM + ' ' + DeptName + $('#hidFormName').val());
+        TOPCO.setFormValue('FRM020', 'DeptName', DeptName);
         TOPCO.setFormValue('FRM020', 'DestinationUserB', resultData.DestinationUserB);
         TOPCO.setFormValue('FRM020', 'DestinationUserA', resultData.DestinationUserA);
     }
