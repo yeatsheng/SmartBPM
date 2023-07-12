@@ -1176,7 +1176,7 @@ public class FRM036Service
         var changecolumntype = new List<string>();
         var changecolumntypeseq=new List<int>();
 
-        if (formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3"}.Any(x => formData.FRM036.ReportClass == x))
+        if (formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3", "4" }.Any(x => formData.FRM036.ReportClass == x))
         {
             foreach (var d1 in formData.FRM036_D1)
             {
@@ -1218,20 +1218,20 @@ public class FRM036Service
                         switch (d2.ChangeColumnType)
                         {
                             case "1":
-                                editResult = ChangeReportDate(loginUser, reportno, Convert.ToDateTime(changedata1).ToString("yyyyMMdd"));
+                                editResult = ChangeReportDate(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, Convert.ToDateTime(changedata1).ToString("yyyyMMdd"));
                                 statisticResult = ChangeReportStatisticDate(loginUser, formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
                                 break;
                             case "2":
-                                editResult = ChangeReportProject(loginUser, reportno, newprojno);
+                                editResult = ChangeReportProject(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, newprojno);
                                 break;
                             case "3":
-                                editResult = ChangeReportItem(loginUser, docdate, serino, seq, newjobtype, newworktype, "");
+                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, newjobtype, newworktype, "");
                                 break;
                             case "4":
-                                editResult = ChangeReportItem(loginUser, docdate, serino, seq, "", newworktype, "");
+                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, "", newworktype, "");
                                 break;
                             case "5":
-                                editResult = ChangeReportItem(loginUser, docdate, serino, seq, "", "", changedata3);
+                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, "", "", changedata3);
                                 break;
                             case "6":
                                 editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
@@ -1343,12 +1343,12 @@ public class FRM036Service
 
     #region 日報、建越工程日誌、蘇州工程日誌異動資料API
     //異動日期API
-    private string ChangeReportDate(UserInfoModel loginUser, string reportno, string changedate)
+    private string ChangeReportDate(UserInfoModel loginUser,string cocode, string reportno, string changedate)
     {
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportDate" : "ChangeReportDate";
+        var APIName = cocode.Equals("Z") ? "ChangeZReportDate" : "ChangeReportDate";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { DailyNo = reportno, ChangedDate = changedate };
         try
@@ -1425,12 +1425,12 @@ public class FRM036Service
         return result;
     }
     //異動專案編號API
-    private string ChangeReportProject(UserInfoModel loginUser, string reportno, string projno)
+    private string ChangeReportProject(UserInfoModel loginUser,string cocode, string reportno, string projno)
     {
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportProject" : "ChangeReportProject";
+        var APIName = cocode.Equals("Z") ? "ChangeZReportProject" : "ChangeReportProject";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { DailyNo = reportno, ChangedProjectNo = projno };
         try
@@ -1467,12 +1467,12 @@ public class FRM036Service
         return result;
     }
     //異動工作項目、工作類別、工時API
-    private string ChangeReportItem(UserInfoModel loginUser, string docdate, string serino, string seq, string workitem, string worktype, string workhour)
+    private string ChangeReportItem(UserInfoModel loginUser,string cocode, string docdate, string serino, string seq, string workitem, string worktype, string workhour)
     {
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportItem" : "ChangeReportItem";
+        var APIName = cocode.Equals("Z") ? "ChangeZReportItem" : "ChangeReportItem";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedWorkType = worktype, ChangedWorkHour = workhour };
         try
@@ -1514,7 +1514,7 @@ public class FRM036Service
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportContent" : "ChangeReportContent";
+        var APIName = cocode.Equals("Z") ? "ChangeZReportContent" : "ChangeReportContent";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename="FRM036_D2" };
         try
@@ -1556,7 +1556,7 @@ public class FRM036Service
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var APIName = loginUser.CoCode.Equals("Z") ? "ChangeZReportSuggest" : "ChangeReportSuggest";
+        var APIName = cocode.Equals("Z") ? "ChangeZReportSuggest" : "ChangeReportSuggest";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename = "FRM036_D2" };
         try
