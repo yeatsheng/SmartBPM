@@ -93,6 +93,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+     <script src="../../scripts/eForm/eform001.js?20230706001"></script>
 </head>
 <body>
 
@@ -240,7 +241,6 @@
 
         });
 
-    </script>
-    <script src="../../scripts/eForm/eform001.js?20230706001"></script>
+    </script>   
 </body>
 </html>
