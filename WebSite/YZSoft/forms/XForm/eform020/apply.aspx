@@ -38,6 +38,7 @@
         atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "FullDeptName");
         atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
+        txtDeptName.XDataBind = txtDeptName.GetBPMBindingString(masterTable);
         hidGroupDeptNo.XDataBind = hidGroupDeptNo.GetBPMBindingString(masterTable);
         hidGroupDeptName.XDataBind = hidGroupDeptName.GetBPMBindingString(masterTable);
         hidLeader.XDataBind = hidLeader.GetBPMBindingString(masterTable);
@@ -166,7 +167,7 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="leadername" HorizontalAlign="Center" Width="100px" Title="主管名稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <aspxform:XTextBox ID="hiddeptabbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGroupDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGroupDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidLeader" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -367,7 +368,7 @@
                 } else {
                     initMM(mon);
                 }
-
+                
                 if (agent.FormTablesByName['FRM020_D1'].Rows.length > 0) {
                     $('#trData').removeClass('d-none');
                 } else {
