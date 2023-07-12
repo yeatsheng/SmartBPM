@@ -19,7 +19,7 @@
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
         var yyyyMM = $('#hidYYYY').find('input').val() + '-' + $('#hidMM').find('input').val();
-        var DeptName = $('#atcDept input').val().split(' ')[3];
+        var DeptName = $('#hiddeptabbv').val();
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', yyyyMM + ' ' + DeptName + $('#hidFormName').val());
         TOPCO.setFormValue('FRM020', 'DeptName', DeptName);
         TOPCO.setFormValue('FRM020', 'DestinationUserB', resultData.DestinationUserB);
@@ -114,6 +114,7 @@ function atcDempNoValueChange(e, row, text) {
         $('#hidGroupDeptName input').val(row.GROUPNAME);
         $('#hidLeader input').val(row.LEADER);
         $('#hidLeaderName input').val(row.LEADERNAME);
+        $('#hiddeptabbv').val(row.DEPTABBV);
         checkPostRPTIsDiff();
         $('#loadingModal').on('hidden.bs.modal', function (e) {
             $('#atcChargeEmp input').focus();
