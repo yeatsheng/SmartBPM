@@ -25,7 +25,14 @@
         // 多國語處理
         InitializeLang();
 
+        //var sDate = srv.GetSDate(LoginUser.CoCode,LoginUser.UserID);
+        //var sDate = DateTime.Now;
+        //string dateString = sDate.ToString();
+        //dptSBuisnessTripDate.Text = dateString;
 
+        //var eDate = DateTime.Now;
+        //string edateString = eDate.ToString();
+        //dptEBuisnessTripDate.Text = edateString;
 
         #region BPM綁定主表資料欄位
         dptSBuisnessTripDate.XDataBind = dptSBuisnessTripDate.GetBPMBindingString(masterTable);
@@ -64,6 +71,11 @@
     }
     private void Bind(FRM001Service srv)
     {
+        atcAttachList.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
+        atcAttachList.DataBind();
+
+        //ucUsereFormHistory.AssignForms = new List<string> { "028" };
+
         //atcAttachList.DataSource = srv.GetAttachList(LoginUser.UserID, LoginUser.CoCode);
         //atcAttachList.DataBind();
 
@@ -73,10 +85,9 @@
         //atcAttachForm028001.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
         //atcAttachForm028001.DataBind();
 
-        atcAttachList.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
-        atcAttachList.DataBind();
 
-        ucUsereFormHistory.AssignForms = new List<string> { "028" };
+
+
     }
 
 </script>
@@ -93,7 +104,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform001.js?20230706001"></script>
+     <script src="../../scripts/eForm/eform001.js?20230712001"></script>
 </head>
 <body>
 
@@ -107,16 +118,11 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR1" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <br />
 
-
-
-
                     <div class="col-12 ContentB BrText">
                         <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
                         <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
                     </div>
-
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm001_TripDate", "出差時間：")%>
@@ -134,8 +140,8 @@
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XRadioButtonList ID="rblAreaId" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="CarClassOptions" Text="國內" Selected="True"></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblAreaId_2" type="radio" name="CarClassOptions" Text="國外"></asp:ListItem>
+                                <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="AreaIdOptions" Text="國內" Selected="True"></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblAreaId_2" type="radio" name="AreaIdOptions" Text="國外"></asp:ListItem>
                             </aspxform:XRadioButtonList>
                         </div>
                         <div class="col-2 Title bg-gray">

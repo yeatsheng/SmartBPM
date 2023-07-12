@@ -17,7 +17,7 @@ TOPCO.FnsReady.push(function () {
 
 function DoTransaction(data) {
     TOPCO.tempData = data;
-
+    //setValue();
     if (!validation(data)) return false;
     
     //TOPCO.showLoading();
@@ -58,8 +58,7 @@ function DoTransaction(data) {
 
 function validation(data) {
 
-    var bpStation = $("#hfBpStation").val();
-   
+
     if (validateMsg === undefined) return true;
 
 
@@ -86,6 +85,7 @@ function validation(data) {
         msg += (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
         result = false;
     }
+    debugger;
 
     if (frm001['SBuisnessTripDate'] == '') {
         msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
@@ -168,29 +168,50 @@ function AttachListValueChange(val, e, target) {
 //附加表單出差申請
 function atcAttachListOnChange(e, row, text) {
     debugger;
-    alert(row);
-    //var cocode = row.COCODE;
-    //var EMPNAMEC = cols.EMPNAMEC;
+    TOPCO.tempData = e;
+    var COCODE = row.COCODE;
+    var FORMINSTID = row.FORMINSTID;
 
-    //alert(EMPNAMEC);
+    var cacheName = atcAttachList_txt_Text_parameter.extraParams.cacheName;
+    var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=GetSDate&cacheName=' + cacheName + '&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID, e['FormData']);
 
-    //$('#txtFrom_txt_Text').val(data.EMPNAMEC);
-    //$("#txtFromName input").val(EMPNAMEC);
+    if (resultData.Area == "國內") {
+        $('#rblAreaId_1 input').prop('checked', true);
+        $('#rblAreaId_2 input').prop('checked', false);
+    }
+    else {
+        $('#rblAreaId_2 input').prop('checked', true);
+        $('#rblAreaId_1 input').prop('checked', false);
+    }
+    var SBuisnessTripDateValue = resultData.SbookingDate;
+    var date = new Date(SBuisnessTripDateValue);
+    var year = date.getFullYear();
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var day = String(date.getDate()).padStart(2, '0');
+    var formatSDate = year + '-' + month + '-' + day;
+    $('#dptSBuisnessTripDate input').val(formatSDate);
 
-    //網址的部分，需要在自動完成設定跟建立JS事件，當觸發時把所選的URL存到隱藏欄位去
-    //atcAttachList_txt_Text_parameter.onClientSelectedValueChanged = atcAttachListOnChange;
+    var EBuisnessTripDateValue = resultData.EbookingDate;
+    var date = new Date(EBuisnessTripDateValue);
+    var year = date.getFullYear();
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var day = String(date.getDate()).padStart(2, '0');
+    var formatEDate = year + '-' + month + '-' + day;
+    $('#dptEBuisnessTripDate input').val(formatEDate);
+    $('#txtBuisnessTripLocation input').val(formatEDate);
 
-    //var COCODE = 'A'
-    //var FORMINSTID = '028.11.347';
-
-    //var cacheName = atcAttachList_txt_Text_parameter.extraParams.cacheName;
-    //var url = '../../Handlers/eForm001.ashx?method=GetFiler&cacheName=' + cacheName + '&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID;
-    //TOPCO.ajax(url);
-    
+    TOPCO.setFormValue('FRM001', 'SBuisnessTripDate', formatSDate);
+    TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', formatEDate);
+    TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', $('#dptEBuisnessTripDate input').val(formatEDate));
 }
-//atcAttachList_txt_Text_parameter.onClientSelectedValueChanged = atcAttachListOnChange;
 
 
+function setValue() {
+    debugger;
+    TOPCO.setFormValue('FRM001', 'SBuisnessTripDate', $('#SBuisnessTripDate input').val());
+    TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', $('#EBuisnessTripDate input').val());
+    TOPCO.setFormValue('FRM001', 'AreaId', $("[name = 'rblAreaId']:checked").val());
+}
 
 
 

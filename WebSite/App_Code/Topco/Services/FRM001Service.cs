@@ -203,4 +203,60 @@ FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
             //return ee.ExecuteDataTable(sql);
         }
     }
+
+
+    public string GetSDate(string cocode, string FORMINSTID)
+    {
+        var sql = string.Format(@"
+                                SELECT SbookingDate 
+FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
+
+        ", cocode, FORMINSTID);
+
+//        SELECT SbookingDate, EbookingDate, Area
+//FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result.ToString();
+        }
+
+    }
+    public string GetEDate(string cocode, string FORMINSTID)
+    {
+        var sql = string.Format(@"
+                                SELECT EbookingDate 
+FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
+
+        ", cocode, FORMINSTID);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result.ToString();
+        }
+
+    }
+    public string GetEArea(string cocode, string FORMINSTID)
+    {
+        var sql = string.Format(@"
+                                SELECT Area 
+FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
+
+        ", cocode, FORMINSTID);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result.ToString();
+        }
+
+    }
+
+
+    
 }

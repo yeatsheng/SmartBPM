@@ -66,13 +66,7 @@ public class eForm001 : YZServiceHandler
         var cocode = yz.GetString("newcocode");
         return _frmSrv.GetDeptList(cocode);
     }
-    class RespData
-    {
-        public bool success { get; set; }
-        public string DestinationUserA { get; set; }
-        public string cosignusers { get; set; }
-        //public string hiredatedayofweek { get; set; }
-    }
+
 
     public void SetAssistListCache(HttpContext context)
     {
@@ -85,7 +79,47 @@ public class eForm001 : YZServiceHandler
 
         HttpContext.Current.Session[cacheName] = dt;
     }
+    public object GetSDate(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var FORMINSTID = yzReq.GetString("FORMINSTID");
+        var cocode = yzReq.GetString("cocode");
+        //var cocode = "A";
+        //var dt = _frmSrv.GetFiler(cocode,FORMINSTID);
+        //HttpContext.Current.Session[cacheName] = dt;
+        return new BookingInfo
+        {
+            success = true,
+            SbookingDate = _frmSrv.GetSDate(cocode,FORMINSTID),
+            EbookingDate = _frmSrv.GetEDate(cocode,FORMINSTID),
+            Area = _frmSrv.GetEArea(cocode,FORMINSTID)
+        };
+    }
+    class RespData
+    {
+        public bool success { get; set; }
+        public string DestinationUserA { get; set; }
+        public string cosignusers { get; set; }
 
+    }
+    //public void GetSDate(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var cacheName = yzReq.GetString("cacheName", "");
+    //    var FORMINSTID = yzReq.GetString("FORMINSTID");
+    //    var cocode = yzReq.GetString("cocode");
+    //    var dt = _frmSrv.GetSDate(cocode,FORMINSTID);
+    //    HttpContext.Current.Session[cacheName] = dt;
+    //}
+
+    class BookingInfo
+    {
+        public bool success { get; set; }
+        public string SbookingDate { get; set; }
+        public string EbookingDate { get; set; }
+        public string Area { get; set; }
+    }
 
     public string CovertDayOfWeekToChinese(string dayOfWeek)
     {
