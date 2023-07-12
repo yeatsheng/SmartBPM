@@ -47,21 +47,33 @@
         hidReturnOriginalContract.XDataBind = hidReturnOriginalContract.GetBPMBindingString(masterTable);
         rdoSealUseMethodId.XDataBind = rdoSealUseMethodId.GetBPMBindingString(masterTable);
         hidSealUseMethod.XDataBind = hidSealUseMethod.GetBPMBindingString(masterTable);
+        dtpBorrowDate.XDataBind = dtpBorrowDate.GetBPMBindingString(masterTable);
+        dtpExpectedReturnDate.XDataBind = dtpExpectedReturnDate.GetBPMBindingString(masterTable);
+        dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(masterTable);
+        txtCustomerName.XDataBind = txtCustomerName.GetBPMBindingString(masterTable);
+        dtpInvoiceDate.XDataBind = dtpInvoiceDate.GetBPMBindingString(masterTable);
+        txtInvoiceNo.XDataBind = txtInvoiceNo.GetBPMBindingString(masterTable);
+        txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
+        txtSealType_OtherDesc.XDataBind = txtSealType_OtherDesc.GetBPMBindingString(masterTable);
+        txtAddOtherSealDesc.XDataBind = txtAddOtherSealDesc.GetBPMBindingString(masterTable);
+
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
         hidSealType.HiddenExpress = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
         hidDocumentType.Express = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
         hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
-       
+
         //chkReturnOriginalContractIdItem2.Express = string.Format("javascript('OriginalContractChange',{0})", chkReturnOriginalContractIdItem2.XDataBind);
         //chkReturnOriginalContractIdItem2.HiddenExpress = string.Format("javascript('OriginalContractChange',{0})", chkReturnOriginalContractIdItem2.XDataBind);
         hidSealUseMethod.Express = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
-        hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
+        hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);       
+        chkIsAddOtherSeal.HiddenExpress = string.Format("javascript('IsAddOtherSeal',{0})", chkIsAddOtherSeal.XDataBind);
+
         //string fileLink = string.Format("<a href=https://www.google.com/ target=blank>{1}</a>", "", "tttt");
         //linkContractCode.Text = "測試";
         //linkContractCode.
-
+        hidBpStation.Value = GetBPstation();
         Bind(srv);
         InitializeLang();
     }
@@ -107,7 +119,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305162"></script>
+    <script src="../../scripts/eForm/eform010.js?202305166"></script>
 </head>
 <body>
     <form runat="server">
@@ -166,17 +178,38 @@
                         </div>                                     
                     </div>
 
+                    <div class="row TBborder" id="divSealType_OtherDesc" >
+                        <div class="col-2 Title bg-gray">
+                           
+                            <%= PageLangs.Get("eform010_SealType_OtherDesc","其它用印種類說明") %>
+                        </div>
+                        <div class="col-10 ContentB">                            
+                            <aspxform:XTextBox ID="txtSealType_OtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                         </div>
+
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm010_IsGroupProject", "加簽章")%>
+                            <%=PageLangs.Get("EForm010_IsAddInvoiceSeal", "加蓋章")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                             <div class="col-10 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkIsAddInvoiceSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="1"  Text="加簽發票章"/>
+                                <aspxform:XCheckBox ID="chkIsAddInvoiceSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text="加簽發票章"/>
                              </div>
                              <div class="col-10 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkIsAddOtherSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="1"  Text="加簽其他章(請說明)"/>
+                                <aspxform:XCheckBox ID="chkIsAddOtherSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text="加簽其他章(請說明)"/>
                             </div>
+                        </div>                                     
+                    </div>
+          
+                    <div class="row TBborder" id="divAddOtherSealDesc" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_AddOtherSealDesc", "加蓋其他章種類說明")%>
+                        </div>
+                         <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-10 tr-box AlignL">                              
+                                <aspxform:XTextBox ID="txtAddOtherSealDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                             </div>                     
                         </div>                                     
                     </div>
 
@@ -218,8 +251,8 @@
                             <%=PageLangs.Get("EForm010_DocumentType_OtherDesc", "其他文件性質說明")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-10 tr-box AlignL">
-                               <aspxform:XTextBox ID="txtDocumentType_OtherDesc" style="height:30px" runat="server" CssClass="w-100" TextMode="SingleLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <div class="col-10 tr-box AlignL">                              
+                                <aspxform:XTextBox ID="txtDocumentType_OtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                              </div>                     
                         </div>                                     
                     </div>
@@ -237,7 +270,7 @@
                     </div>
 
                    
-                    <div class="row TBborder" id="divchkROCId" >
+                    <div class="row TBborder" id="divchkROCId" style="display:none">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_chkROCId", "正本繳回歸檔")%>
                         </div>
@@ -253,8 +286,7 @@
                         <aspxform:XTextBox ID="hidReturnOriginalContract" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
 
-                   
-
+                                 
                      <div class="row TBborder">
   <div class="col-2 Title bg-gray">
                                                      
@@ -274,9 +306,87 @@
                               </div>
                         </div>
 
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_BorrowDate", "借出日期")%>
+                        </div>
+                        
+                         <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XDateTimePicker ID="dtpBorrowDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>                                 
+                            </div>
+                        </div>                  
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_ExpectedReturnDate", "預計歸還日")%>
+                        </div>
+                        
+                         <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XDateTimePicker ID="dtpExpectedReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  Enabled="false" />                                 
+                            </div>
+                        </div>                  
+                    </div>
+
+                    <div class="row TBborder" id="divReturnDate" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_ReturnDate", "實際歸還日")%>
+                        </div>
+                        
+                         <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XDateTimePicker ID="dtpReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />                                 
+                            </div>
+                        </div>                  
+                    </div>
+
+                      <div class="row TBborder" id="divCustomerName">
+                        <div class="col-2 Title bg-gray">
+                           
+                            <%= PageLangs.Get("eform010_CustomerName","客戶名稱") %>
+                        </div>
+                        <div class="col-10 ContentB">                            
+                            <aspxform:XTextBox ID="txtCustomerName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                         </div>
+
+                    <div class="row TBborder" id="divInvoiceDate" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_InvoiceDate", "發票日期")%>
+                        </div>
+                        
+                         <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XDateTimePicker ID="dtpInvoiceDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />                                 
+                            </div>
+                        </div>                  
+                    </div>
+
+                    <div class="row TBborder" id="divInvoiceNo" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                           
+                            <%= PageLangs.Get("eform010_InvoiceNo","發票號碼") %>
+                        </div>
+                        <div class="col-10 ContentB">                            
+                            <aspxform:XTextBox ID="txtInvoiceNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                         </div>
+                    
+                    <div class="row TBborder" >
+                        <div class="col-2 Title bg-gray">
+                           
+                            <%= PageLangs.Get("eform010_Gist","主旨") %>
+                        </div>
+                        <div class="col-10 ContentB">                            
+                            <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                         </div>
+
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" IsShowOptionFiles="true" AfterShowUpFiles="afterShowUpFiles" OnClientSelectedValueChanged="formSelectedValueChanged"></uc3:ucUsereFormHistory>
                     
                     <%--<uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" IsShowOptionFiles='<%# Convert.ToBoolean(hidShowOptionCtrl.Value) %>' AfterShowUpFiles="afterShowUpFiles"></uc3:ucUsereFormHistory>--%>
@@ -351,7 +461,17 @@
                 SealUseMethodValue2: '<%= PageLangs.Get("eform010_validate_SealUseMethod_2","社外借出") %>',
                 NoContractNumValue: '<%= PageLangs.Get("eform010_validate_NoContractNum","此附加表單沒有合約案號!") %>',
                 AttachInValue: '<%= PageLangs.Get("eform010_validate_AttachIn","所選的附加表單檔案已經帶入!") %>',
-               
+                OriginalContractValue1: '<%= PageLangs.Get("eform010_validate_OriginalContract_1","掃描檔上傳本表單;") %>',
+                OriginalContractValue2: '<%= PageLangs.Get("eform010_validate_OriginalContract_2","正本繳回法務室;") %>',
+                BorrowDateValue: '<%= PageLangs.Get("eform010_validate_BorrowDate","請填寫借出日期!") %>',
+                ExpectedReturnDateValue: '<%= PageLangs.Get("eform010_validate_ExpectedReturnDate","請填寫預計歸還日!") %>',
+                CustomerNameValue: '<%= PageLangs.Get("eform010_validate_CustomerName","請填寫客戶名稱!") %>',
+                InvoiceDateValue: '<%= PageLangs.Get("eform010_validate_InvoiceDate","請填寫發票日期!") %>',
+                InvoiceNoValue: '<%= PageLangs.Get("eform010_validate_InvoiceNo","請填寫發票號碼!") %>',
+                GistValue: '<%= PageLangs.Get("eform010_validate_Gist","請填寫主旨!") %>',
+                SealType_OtherDescValue: '<%= PageLangs.Get("eform010_validate_SealType_OtherDesc","請填寫其它用印種類說明!") %>',
+                AddOtherSealDescValue: '<%= PageLangs.Get("eform010_validate_AddOtherSealDesc","請填寫加蓋其他章種類說明!") %>',
+                
             };
         
             document.addEventListener('DOMContentLoaded', function () {

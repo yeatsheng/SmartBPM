@@ -1,9 +1,8 @@
-﻿
-function DoTransaction(data) {
+﻿function DoTransaction(data) {
     TOPCO.tempData = data;
     if (!validation(data)) return false;
     TOPCO.showLoading();
-
+    
     $.ajax({
         type: 'Post',
         url: '../../Handlers/eForm010.ashx?DateFormat=text&method=DoTransaction',
@@ -47,24 +46,24 @@ function DoTransaction(data) {
     var OriginalContractIdJS = '';
     var OriginalContractJS = '';
 
-    if (ischkROCIdItem1Checked == 'true') {
-        OriginalContractIdJS = '1';
-        OriginalContractJS = '掃描檔上傳本表單';//掃描檔上傳本表單;正本繳回法務室
-        debugger
+    if (ischkROCIdItem1Checked) {
+        OriginalContractIdJS = '1;';
+        OriginalContractJS = validateMsg['OriginalContractValue1'];
+        
     }
-    if (ischkROCIdItem2Checked == true) {
-        OriginalContractIdJS += ';2';
-        OriginalContractJS += ';正本繳回法務室';
-        debugger
+    if (ischkROCIdItem2Checked) {
+        OriginalContractIdJS += '2;';
+        OriginalContractJS += validateMsg['OriginalContractValue2'];
     }
-    alert(OriginalContractIdJS)
-    $('#hidReturnOriginalContractId input').val(OriginalContractIdJS)
-    $('#hidReturnOriginalContract input').val(OriginalContractJS)
-    debugger
+    
+    TOPCO.setFormValue('FRM010', 'ReturnOriginalContractId', OriginalContractIdJS);
+    TOPCO.setFormValue('FRM010', 'ReturnOriginalContract', OriginalContractJS);
+
+    var frm010 = data['FormData']['FRM010'];
+   
     return true;
 }
 function validation(data) {
-
 
     var msg = '';
     var result = true;
@@ -73,17 +72,16 @@ function validation(data) {
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     //有專案簽核時先檢核簽核類別再依序檢核各欄位
     if ($('#hidIsShowApproveType').val() == '') {
-        debugger
+        
         //沒選擇簽核類別
         if (frm010['ApproveType'] == '') {
             msg += (validateMsg['uctApproveTypeValue'] + '\n');
             $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
             if (msg != '') {
-                result = false;
-                debugger
+                result = false;               
                 alert(msg);
             }
-            return result;
+         
         }
         //選擇專案但沒選專案編號
         else if (frm010['ApproveType'] == 'PRJ' && frm010['ProjNo'] == '') {
@@ -93,7 +91,7 @@ function validation(data) {
                 result = false;
                 alert(msg);
             }
-            return result;
+      
         }
         //簽核類別後欄位依序檢核
         else {
@@ -101,8 +99,7 @@ function validation(data) {
             //if (validationD1(data) != '') {
             //    result = false;
             //    alert(validationD1(data));
-            //}
-            return result;
+            //}     
         }
     }
     //無專案簽核時依序檢核各欄位
@@ -111,8 +108,79 @@ function validation(data) {
         //    result = false;
         //    alert(validationD1(data));
         //}
-        return result;
+      //  return result;
     }
+    var SealUseMethodIdItem = frm010.SealUseMethodId;
+    
+        
+    if (SealUseMethodIdItem == '2') {
+        
+        if ($('#dtpBorrowDate input').val() == "") {
+
+            msg += (validateMsg['BorrowDateValue'] + '\n');
+            result = false;
+        }
+
+        if ($('#dtpExpectedReturnDate input').val() == "") {
+
+            msg += (validateMsg['ExpectedReturnDateValue'] + '\n');
+            result = false;
+        }
+
+    } else {
+
+    }
+  
+
+    if ($('#ddlDocumentTypeId select').val() == '7') {
+        
+        if ($('#txtCustomerName input').val() == '') {
+
+            msg += (validateMsg['CustomerNameValue'] + '\n');
+            result = false;
+        }
+
+        if($('#divInvoiceDate input').val() == "") {
+
+            msg += (validateMsg['InvoiceDateValue'] + '\n');
+            result = false;
+        }
+
+        if ($('#divInvoiceNo input').val() == "") {
+
+            msg += (validateMsg['InvoiceNoValue'] + '\n');
+            result = false;
+        }
+    }
+
+    if ($('#ddlSealTypeId select').val() == '7') {
+
+        if ($('#txtSealType_OtherDesc input').val() == '') {
+
+            msg += (validateMsg['SealType_OtherDescValue'] + '\n');
+            result = false;
+        }
+    }
+
+    if ($('#txtGist input').val() == '') {
+
+        msg += (validateMsg['GistValue'] + '\n');
+        result = false;
+    }
+
+    var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
+    var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;
+
+    if (ischkIsAddOtherSealChecked) {
+
+        if ($('#txtAddOtherSealDesc input').val() == '') {
+
+            msg += (validateMsg['AddOtherSealDescValue'] + '\n');
+            result = false;
+        }
+    }
+    
+    
 
     if (msg != '') alert(msg);
 
@@ -171,11 +239,33 @@ function SealTypeChange(val, e, target) {
 
     }
 
+    if ($('#ddlSealTypeId select').val() == '7') {
+
+        $('#divSealType_OtherDesc').show();
+    }
+    else {
+
+        $('#divSealType_OtherDesc').hide();
+    }
+
+    if ($('#ddlDocumentTypeId select').val() == '7') {
+       
+        $('#divCustomerName').show();
+        $('#divInvoiceDate').show();
+        $('#divInvoiceNo').show();
+    }
+    else {
+
+        $('#divCustomerName').hide();
+        $('#divInvoiceDate').hide();
+        $('#divInvoiceNo').hide();
+    }
     return true;
 }
 
 function DocumentTypeChange(val, e, target) {
 
+    var bpStation = $("#hidBpStation").val();
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     if (val == '14') {
 
@@ -185,6 +275,20 @@ function DocumentTypeChange(val, e, target) {
 
         $('#divOtherDesc').hide();
     }
+
+    if (val == '7') {
+
+        $('#divCustomerName').show();
+        $('#divInvoiceDate').show();
+        $('#divInvoiceNo').show();
+    }
+    else {
+
+        $('#divCustomerName').hide();
+        $('#divInvoiceDate').hide();
+        $('#divInvoiceNo').hide();
+    }
+
     return true;
 }
 
@@ -210,14 +314,29 @@ function lblIsGroupProjecttran(val, e, target) {
 }
 function SealUseMethodChange(val, e, target) {
 
+    $('#dtpBorrowDate input').val('');
+    $('#dtpExpectedReturnDate input').val('');
+
+    var dtpBorrowDate = document.getElementById("dtpBorrowDate");
+    var dtpExpectedReturnDate = document.getElementById("dtpExpectedReturnDate");
+
     if (val == '1') {
 
         $('#hidSealUseMethod input').val(validateMsg['SealUseMethodValue1'])
+        
+        
+        dtpBorrowDate.classList.add('yz-xform-field-disabled');
+        dtpExpectedReturnDate.classList.add('yz-xform-field-disabled');
     }
     if (val == '2') {
 
         $('#hidSealUseMethod input').val(validateMsg['SealUseMethodValue2'])
+     
+        dtpBorrowDate.classList.remove('yz-xform-field-disabled');
+        dtpExpectedReturnDate.classList.remove('yz-xform-field-disabled');
+    
     }
+    debugger
     $('#divSealUseMethod').hide();
 }
 
@@ -299,7 +418,207 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
         TOPCO.appendCosignUsers("" + LSID +"");
        
     }
-    debugger;
+   
+}
+
+function BorrowDateformat(val, e, target) {
+
+    if (val != '') {
+        $('#divBorrowDate').show();
+        var lblBorrowDateElement = document.getElementById('lblBorrowDate');
+
+        if (lblBorrowDateElement) {
+            var originalValueElement = lblBorrowDateElement.querySelector('.yz-xform-field-ele.yz-xform-field-label');
+            var originalValue = originalValueElement.textContent;
+            if (originalValue != '') {
+                var date = new Date(originalValue);
+
+                var year = date.getFullYear();
+                var month = ('0' + (date.getMonth() + 1)).slice(-2);
+                var day = ('0' + date.getDate()).slice(-2);
+
+                var formattedValue = year + '/' + month + '/' + day;
+
+                originalValueElement.textContent = formattedValue;
+            }
+        } else {
+            console.log('Value not found.');
+
+        }
+    } else {
+
+        $('#divBorrowDate').hide();
+    }
+  
+}
+
+function ExpectedReturnDateformat(val, e, target) {
+
+    if (val != '') {
+        $('#divExpectedReturnDate').show();
+        var lblExpectedReturnDateElement = document.getElementById('lblExpectedReturnDate');
+
+        if (lblExpectedReturnDateElement) {
+            var originalValueElement = lblExpectedReturnDateElement.querySelector('.yz-xform-field-ele.yz-xform-field-label');
+            var originalValue = originalValueElement.textContent;
+            if (originalValue != '') {
+                debugger
+                var date = new Date(originalValue);
+
+                var year = date.getFullYear();
+                var month = ('0' + (date.getMonth() + 1)).slice(-2);
+                var day = ('0' + date.getDate()).slice(-2);
+
+                var formattedValue = year + '/' + month + '/' + day;
+
+                originalValueElement.textContent = formattedValue;
+            }
+        } else {
+            
+            console.log('Value not found.');
+           
+        }
+    }
+    else {
+        $('#divExpectedReturnDate').hide();
+    }
+}
+
+function ReturnDateformat(val, e, target) {
+
+    if (val != '') {
+        $('#divReturnDate').show();
+        var returnDateElement = document.getElementById('lblReturnDate');
+
+        if (returnDateElement) {
+            var originalValueElement = returnDateElement.querySelector('.yz-xform-field-ele.yz-xform-field-label');
+            var originalValue = originalValueElement.textContent;
+            if (originalValue != '') {
+                var date = new Date(originalValue);
+
+                var year = date.getFullYear();
+                var month = ('0' + (date.getMonth() + 1)).slice(-2);
+                var day = ('0' + date.getDate()).slice(-2);
+
+                var formattedValue = year + '/' + month + '/' + day;
+
+                originalValueElement.textContent = formattedValue;
+            }
+        } else {
+            console.log('Value not found.');
+            
+        }
+    } else {
+        $('#divReturnDate').hide();
+    }
+
+}
+function DocumentType_OtherDesc(val, e, target) {
+    
+    if (val != '') {
+
+        $('#divOtherDesc').show();
+    }
+    else {
+
+        $('#divOtherDesc').hide();
+    }
+    
+}
+function CustomerName(val, e, target) {
+    
+    if (val != '') {
+
+        $('#divCustomerName').show();
+    }
+    else {
+
+        $('#divCustomerName').hide();
+    }
+    
+}
+
+function InvoiceDateformat(val, e, target) {
+
+    if (val != '') {
+        $('#divInvoiceDate').show();
+        var returnDateElement = document.getElementById('lblInvoiceDate');
+
+        if (returnDateElement) {
+            var originalValueElement = returnDateElement.querySelector('.yz-xform-field-ele.yz-xform-field-label');
+            var originalValue = originalValueElement.textContent;
+            if (originalValue != '') {
+                var date = new Date(originalValue);
+
+                var year = date.getFullYear();
+                var month = ('0' + (date.getMonth() + 1)).slice(-2);
+                var day = ('0' + date.getDate()).slice(-2);
+
+                var formattedValue = year + '/' + month + '/' + day;
+
+                originalValueElement.textContent = formattedValue;
+            }
+        } else {
+            console.log('Value not found.');
+
+        }
+    } else {
+        $('#divInvoiceDate').hide();
+    }
+
+}
+
+function InvoiceNo(val, e, target) {
+
+    if (val != '') {
+
+        $('#divInvoiceNo').show();
+    }
+    else {
+
+        $('#divInvoiceNo').hide();
+    }
+    
+}
+
+function SealType_OtherDesc(val, e, target) {
+
+    if (val != '') {
+
+        $('#divSealType_OtherDesc').show();
+    }
+    else {
+
+        $('#divSealType_OtherDesc').hide();
+    }
+    
+}
+
+function AddOtherSealDesc(val, e, target) {
+
+    if (val != '') {
+
+        $('#divAddOtherSealDesc').show();
+    }
+    else {
+
+        $('#divAddOtherSealDesc').hide();
+    }
+    
+}
+
+function IsAddOtherSeal(val, e, target) {
+
+    var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
+    var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;
+
+    if (ischkIsAddOtherSealChecked) {
+        $('#divAddOtherSealDesc').show();
+    }
+    else {
+        $('#divAddOtherSealDesc').hide();
+    }
+   
 }
 
 
