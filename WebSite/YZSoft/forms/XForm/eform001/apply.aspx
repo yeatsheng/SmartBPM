@@ -20,12 +20,27 @@
         var formName = PageLangs.Get("EFormName_001", "出差報告書");
         Title = formName;
         uceFormHeader.FormName = formName;
+        var bpStation = GetBPstation();
+        hidBpStation.Value = bpStation;
         // 多國語處理
         InitializeLang();
 
+        if (Request["tid"] != null)
+        {
+
+            dtpSBuisnessTripDate.Enabled = true;
+            dtpEBuisnessTripDate.Enabled = true;
+            rblAreaId.Enabled = false;
+            txtBuisnessTripLocation.Enabled = false;
+            txtBuisnessTripPurpose.Enabled = false;
+            txtVisitCompany.Enabled = false;
+            txtVisitCustomer.Enabled = false;
+            txtBuisnessTripList.Enabled = false;
+        }
+
         #region BPM綁定主表資料欄位
-        dptSBuisnessTripDate.XDataBind = dptSBuisnessTripDate.GetBPMBindingString(masterTable);
-        dptEBuisnessTripDate.XDataBind = dptEBuisnessTripDate.GetBPMBindingString(masterTable);
+        dtpSBuisnessTripDate.XDataBind = dtpSBuisnessTripDate.GetBPMBindingString(masterTable);
+        dtpEBuisnessTripDate.XDataBind = dtpEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         rblAreaId.XDataBind = rblAreaId.GetBPMBindingString(masterTable);
         txtBuisnessTripLocation.XDataBind = txtBuisnessTripLocation.GetBPMBindingString(masterTable);
@@ -105,9 +120,9 @@
                             <%=PageLangs.Get("EForm001_TripDate", "出差時間：")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDateTimePicker ID="dptSBuisnessTripDate" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XDateTimePicker>
+                            <aspxform:XDateTimePicker ID="dtpSBuisnessTripDate" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
                             <aspxform:XLabel ID="XLabel1" runat="server" Text="至"></aspxform:XLabel>
-                            <aspxform:XDateTimePicker ID="dptEBuisnessTripDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XDateTimePicker ID="dtpEBuisnessTripDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -184,9 +199,7 @@
             <footer>
             </footer>
             <div>
-                <input type="hidden" id="Hidden2" runat="server">
-                <input type="hidden" id="Hidden3" runat="server">
-                <input type="hidden" id="Hidden4" runat="server">
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
 
             <div>
@@ -204,13 +217,23 @@
     </form>
     <script type="text/javascript">
         TOPCO.FnsReady.push(function () {
-            TOPCO.lockRejectForm();
+            debugger;
+            //TOPCO.lockRejectForm();
+
+            //$('#dtpSBuisnessTripDate input').attr('disabled', false);
+            //$('#dtpEBuisnessTripDate input').attr('disabled', true);
+            
+            //$('#txtBuisnessTripLocation input').attr('disabled', false);
+            
+            //var bpStation = $("#hidBpStation").val();
+            //alert(bpStation);
         });
+
         //必填欄位
         validateMsg = {
             AttachListValue: '<%= PageLangs.Get("eform001_AttachLis","請附加出差申請表") %>',
-                dptSBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert1","請填出差開始日期") %>',
-                dptEBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert2","請填出差結束日期") %>',
+                dtpSBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert1","請填出差開始日期") %>',
+                dtpEBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert2","請填出差結束日期") %>',
                 rblAreaIdValue: '<%= PageLangs.Get("eform001_alert3","請選擇出差地區") %>',
                 txtBuisnessTripLocationValue: '<%= PageLangs.Get("eform001_alert4","請填寫出差地點") %>',
                 txtBuisnessTripListValue: '<%= PageLangs.Get("eform001_alert5","請填寫出差內容及建議事項") %>',

@@ -18,7 +18,12 @@ $(document).ready(function () {
 function DoTransaction(data) {
     TOPCO.tempData = data;
 
+    debugger;
+    var bpStation = $("#hidBpStation").val();
+    alert(bpStation);
+
     if (!validation(data)) return false;
+
     
     //TOPCO.showLoading();
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=DoTransaction', data['FormData']);
@@ -63,7 +68,7 @@ function validation(data) {
     }
 
     if (frm001['EBuisnessTripDate'] == '') {
-        msg += (validateMsg['dptEBuisnessTripDateValue'] + '\n');
+        msg += (validateMsg['dtpEBuisnessTripDateValue'] + '\n');
         result = false;
     }
     if (frm001['AreaId'] == '') {
@@ -160,8 +165,8 @@ function atcAttachListOnChange(e, row, text) {
     var formatSDate = formatTripDate(SBuisnessTripDateValue);
     var formatEDate = formatTripDate(EBuisnessTripDateValue);
 
-    $('#dptSBuisnessTripDate input').val(formatSDate);
-    $('#dptEBuisnessTripDate input').val(formatEDate);
+    $('#dtpSBuisnessTripDate input').val(formatSDate);
+    $('#dtpEBuisnessTripDate input').val(formatEDate);
 
     //isWorkingDaysGreaterThan5(formatSDate, formatEDate);
 }

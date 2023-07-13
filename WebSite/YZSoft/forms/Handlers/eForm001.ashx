@@ -40,6 +40,11 @@ public class eForm001 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form001Data>();
+        var result = new FRM001DestinationUser();
+        var bpStation = GetBPstation();
+        result.BpStation = bpStation;
+
+
 
         return new RespData
         {
