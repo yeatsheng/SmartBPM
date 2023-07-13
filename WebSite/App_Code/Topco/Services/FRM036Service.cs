@@ -1362,7 +1362,8 @@ public class FRM036Service
                     }
                     else
                     {
-                        result = data["ResponseData"].ToString();
+                        result = data["ResponseNa"].ToString();
+                        _logSrv.Log(LogLevel.Information, result);
                     }
                 }
             }
@@ -1402,7 +1403,8 @@ public class FRM036Service
                     }
                     else
                     {
-                        result = data["ResponseData"].ToString();
+                        result = data["ResponseNa"].ToString();
+                        _logSrv.Log(LogLevel.Information, result);
                     }
                 }
             }
@@ -1444,7 +1446,8 @@ public class FRM036Service
                     }
                     else
                     {
-                        result = data["ResponseData"].ToString();
+                        result = data["ResponseNa"].ToString();
+                        _logSrv.Log(LogLevel.Information, result);
                     }
                 }
             }
@@ -1486,7 +1489,8 @@ public class FRM036Service
                     }
                     else
                     {
-                        result = data["ResponseData"].ToString();
+                        result = data["ResponseNa"].ToString();
+                        _logSrv.Log(LogLevel.Information, result);
                     }
                 }
             }
@@ -1528,7 +1532,8 @@ public class FRM036Service
                     }
                     else
                     {
-                        result = data["ResponseData"].ToString();
+                        result = data["ResponseNa"].ToString();
+                        _logSrv.Log(LogLevel.Information, result);
                     }
                 }
             }
@@ -1570,7 +1575,8 @@ public class FRM036Service
                     }
                     else
                     {
-                        result = data["ResponseData"].ToString();
+                        result = data["ResponseNa"].ToString();
+                        _logSrv.Log(LogLevel.Information, result);
                     }
                 }
             }
