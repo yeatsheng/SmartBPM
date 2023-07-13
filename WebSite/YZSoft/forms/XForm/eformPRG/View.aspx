@@ -1,26 +1,24 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
 
-<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
-
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
+
     protected void Page_Load(object sender, EventArgs e)
     {
-        var req = new YZRequest(Context);
-        var cocode = req.GetString("cocode", string.Empty);
-        var forminstid = req.GetString("FormInstSN", string.Empty);
-        var fromWebGUI = req.GetString("fromWebGUI", string.Empty);
+        uceFormHeader.FormName = PageLangs.Get("eformRGP_FormName", "庶務請購單");
     }
+
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -34,7 +32,7 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
 </head>
 <body>
     <form runat="server">
@@ -44,18 +42,15 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
-
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
-                    <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
-                    <uc3:uceFormComment ID="uceFormComment" runat="server" />
-
-                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
-                    <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                    <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
             </section>
             <footer>
@@ -63,20 +58,26 @@
             <div>
             </div>
         </div>
-        <uc3:loading ID="ucLoading" runat="server" />
+        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
+        <script type="text/javascript">
+            TOPCO.FnBeforeDraft = function (data) {
+                //暫存前事件
+            }
+
+            TOPCO.FnBeforeSubmit = function (data) {
+                //送件前事件
+            }
+
+            TOPCO.FnsReady.push(function () {
+                var data = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0];
+                var params = {
+                    cocode: data.Cocode,
+                    forminstid: data.FormInstID,
+                    docType: data.DocType,
+                };
+                //表單載入後事件
+            });
+        </script>
     </form>
-    <script type="text/javascript">
-        TOPCO.FnBeforeDraft = function (data) {
-            //暫存前事件
-        }
-
-        TOPCO.FnBeforeSubmit = function (data) {
-            //送件前事件
-        }
-
-        TOPCO.FnsReady.push(function () {
-            //表單載入後事件
-        });
-    </script>
 </body>
 </html>
