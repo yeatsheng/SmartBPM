@@ -549,7 +549,10 @@
                     GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode);
                     GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
 
-
+                    if (systemid === '2' || systemid === '4') {
+                        $('#atcDocType_txt_Text').attr('disabled', true);
+                        $('#atcDocType').css('background-color', '#e9ecef');
+                    }
 
                     if (systemid === '3') {
                         if (systemsubid == '3' || systemsubid == '4') {

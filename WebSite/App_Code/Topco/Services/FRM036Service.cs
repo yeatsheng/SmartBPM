@@ -9,6 +9,7 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Runtime.ConstrainedExecution;
+using System.Security.Policy;
 using System.Text;
 using System.Web;
 using System.Web.UI.Design.WebControls;
@@ -60,7 +61,7 @@ public class FRM036Service
                     if (url.Split('=')[0].Contains("tid"))
                         result = GetBPMFormHistoryUsers(url.Split('=')[1]).ToList();
                     else
-                        result = GeteFormHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.FormInstID).ToList();
+                        result = GeteFormHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.FormDocNo).ToList();
                 }
                 if (formData.FRM036.SystemId.Equals("1"))
                 {
@@ -91,35 +92,29 @@ public class FRM036Service
         var k2= new List<string>();
         var bpm = new List<string>();
         var result = new List<string>();
-        if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x) && formData.FRM036_D1.Any())
+        if (formData.FRM036_D1.Any())
         {
             foreach (var d1 in formData.FRM036_D1)
             {
-                var url = d1.FormUrl;
-                if (url.Split('=')[0].Contains("tid"))
-                    taskids.Add(url.Split('=')[1]);
-                else
-                    eforminstids.Add(d1.FormDocNo);
+                if (formData.FRM036.SystemId.Equals("2"))
+                {
+                    var url = d1.FormUrl;
+                    if (url.Split('=')[0].Contains("tid"))
+                        bpm = bpm.Union(GetBPMFormHistoryUsers(url.Split('=')[1])).ToList();
+                    else
+                        k2 = k2.Union(GeteFormHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.FormDocNo)).ToList();                        
+                    result = k2.Union(bpm).ToList();
+                }
+                if (formData.FRM036.SystemId.Equals("1"))
+                {
+                    result = result.Union(GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo)).ToList();
+                }
+                if (formData.FRM036.SystemId.Equals("4"))
+                {
+                    result = result.Union(GeteEasyFlowHistoryUsers(d1.DocType, d1.FormDocNo, formData.APP_EFORM_COMMON.ApplyEmpNo)).ToList();
+                }
             }
-        }
-        if (formData.FRM036.SystemId.Equals("2"))
-        {
-            if (eforminstids.Count() > 0)
-                k2 = k2.Union(GeteFormHistoryUsers(formData.APP_EFORM_COMMON.Cocode, string.Join(",", eforminstids.Select(x => "" + x + "")))).ToList();
-            if (taskids.Count() > 0)
-                bpm = bpm.Union(GetBPMFormHistoryUsers(string.Join(",", taskids.Select(x => "" + x + "")))).ToList();
-            result = k2.Union(bpm).ToList();
-        }
-        if (formData.FRM036.SystemId.Equals("1"))
-        {
-            foreach (var d1 in formData.FRM036_D1)
-                result = result.Union(GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo)).ToList();
-        }
-        if (formData.FRM036.SystemId.Equals("4"))
-        {
-            foreach (var d1 in formData.FRM036_D1)
-                result = result.Union(GeteEasyFlowHistoryUsers(d1.DocType, d1.FormDocNo, formData.APP_EFORM_COMMON.ApplyEmpNo)).ToList();
-        }
+        }        
 
         result.RemoveAll(x => x == applyempno);
         var nextUsers = string.Join(";", result.ToArray());
