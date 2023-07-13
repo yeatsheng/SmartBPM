@@ -11,10 +11,8 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform001/ucUsereFormHistory028.ascx" TagPrefix="uc3" TagName="ucUsereFormHistory028" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
-    private const string BindTable = "APP_EFORM_COMMON";
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM001";
@@ -25,17 +23,7 @@
         // 多國語處理
         InitializeLang();
 
-        //var sDate = srv.GetSDate(LoginUser.CoCode,LoginUser.UserID);
-        //var sDate = DateTime.Now;
-        //string dateString = sDate.ToString();
-        //dptSBuisnessTripDate.Text = dateString;
-
-        //var eDate = DateTime.Now;
-        //string edateString = eDate.ToString();
-        //dptEBuisnessTripDate.Text = edateString;
-
         #region BPM綁定主表資料欄位
-
         dptSBuisnessTripDate.XDataBind = dptSBuisnessTripDate.GetBPMBindingString(masterTable);
         dptEBuisnessTripDate.XDataBind = dptEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
@@ -48,15 +36,10 @@
         #endregion
 
         hidArea.HiddenExpress = string.Format("javascript('AreaIdValueChange',{0})", rblAreaId.XDataBind);
-
+        atcAttachList.XDataBindText = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
         atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
-        //atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(BindTable, colName: "AttachList");
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 250 });
-
-
-        //hidAttachList.HiddenExpress = string.Format("javascript('AttachListValueChange',{0})", atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList"));
-        //hidAttachList.HiddenExpress = string.Format("javascript('AttachListValueChange',{0})", atcAttachList.XDataBindValue);
         Bind(srv);
     }
 
@@ -72,23 +55,8 @@
     }
     private void Bind(FRM001Service srv)
     {
-        atcAttachList.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
+        atcAttachList.DataSource = srv.GetAttachForm028(LoginUser.UserID, LoginUser.CoCode);
         atcAttachList.DataBind();
-
-        //ucUsereFormHistory.AssignForms = new List<string> { "028" };
-
-        //atcAttachList.DataSource = srv.GetAttachList(LoginUser.UserID, LoginUser.CoCode);
-        //atcAttachList.DataBind();
-
-
-        //atcAttachForm028.DataSource = srv.GetAttachList(LoginUser.UserID, LoginUser.CoCode);
-        //atcAttachForm028.DataBind();
-        //atcAttachForm028001.DataSource = srv.GetAttachForm028001(LoginUser.UserID, LoginUser.CoCode);
-        //atcAttachForm028001.DataBind();
-
-
-
-
     }
 
 </script>
@@ -105,7 +73,15 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform001.js?20230712002"></script>
+     <script src="../../scripts/eForm/eform001.js?20230712003"></script>
+<style>
+
+.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+</style>
 </head>
 <body>
 
@@ -160,8 +136,6 @@
                             <aspxform:XTextBox ID="txtBuisnessTripPurpose" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
-
-
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm001_VisitCompany", "拜訪公司：")%>
@@ -229,10 +203,12 @@
 
     </form>
     <script type="text/javascript">
-        $(document).ready(function () {
-            //必填欄位
-            validateMsg = {
-                AttachListValue: '<%= PageLangs.Get("eform001_AttachLis","請附加出差申請表") %>',
+        TOPCO.FnsReady.push(function () {
+            TOPCO.lockRejectForm();
+        });
+        //必填欄位
+        validateMsg = {
+            AttachListValue: '<%= PageLangs.Get("eform001_AttachLis","請附加出差申請表") %>',
                 dptSBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert1","請填出差開始日期") %>',
                 dptEBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert2","請填出差結束日期") %>',
                 rblAreaIdValue: '<%= PageLangs.Get("eform001_alert3","請選擇出差地區") %>',
@@ -244,9 +220,6 @@
                 starE: '<%= PageLangs.Get("eform001_starE","出差結束日：") %>',
 
             };
-
-
-        });
 
     </script>   
 </body>

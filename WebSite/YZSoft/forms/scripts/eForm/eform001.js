@@ -11,13 +11,13 @@ $(document).ready(function () {
         return DoTransaction(data);
     }
 });
-TOPCO.FnsReady.push(function () {
-    TOPCO.lockRejectForm();
-});
+//TOPCO.FnsReady.push(function () {
+//    TOPCO.lockRejectForm();
+//});
 
 function DoTransaction(data) {
     TOPCO.tempData = data;
-    //setValue();
+
     if (!validation(data)) return false;
     
     //TOPCO.showLoading();
@@ -25,45 +25,13 @@ function DoTransaction(data) {
     TOPCO.setFormValue('FRM001', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM001', 'DestinationUserB', resultData.cosignusers);
 
-    //TOPCO.setFormValue('FRM001', 'SBuisnessTripDate', $('#SBuisnessTripDate input').val());
-    //TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', $('#EBuisnessTripDate input').val());
-    //TOPCO.setFormValue('FRM001', 'AreaId', $("[name = 'rblAreaId']:checked").val());
-
-    //$.ajax({
-    //    type: 'Post',
-    //    url: '../../Handlers/eForm001.ashx?DateFormat=text&method=DoTransaction',
-    //    async: false,
-    //    data: JSON.stringify(data['FormData']),
-    //    success: function (result) {
-
-    //        try {
-    //            var data = JSON.parse(result);
-    //            //將要寫入的資料補充進去
-
-    //            var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=DoTransaction', data['FormData']);
-    //            TOPCO.setFormValue('FRM001', 'DestinationUserA', resultData.DestinationUserA);
-    //            TOPCO.setFormValue('FRM001', 'DestinationUserB', resultData.cosignusers);
-
-    //        } catch (e) {
-    //            return false;
-    //        }
-
-    //        TOPCO.showLoading(false);
-    //    },
-    //    error: function (jqXHR, textStatus, errorThrown) {
-    //        TOPCO.showLoading(false);
-    //        return false;
-    //    }
-    //});
     return true;
 }
 
 
 function validation(data) {
 
-
     if (validateMsg === undefined) return true;
-
 
     var msg = '';
     var frm001 = data['FormData']['FRM001'];
@@ -88,7 +56,6 @@ function validation(data) {
         msg += (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
         result = false;
     }
-    debugger;
 
     if (frm001['SBuisnessTripDate'] == '') {
         msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
@@ -137,22 +104,27 @@ function isWorkingDaysGreaterThan5(SBuisnessTripDate, EBuisnessTripDate) {
         return false;
     }
 
-    // 循環檢查每一天是否是工作日
+
     while (currentDate <= targetDate) {
-        // 如果是工作日（星期一到星期五），增加計數器
         if (currentDate.getDay() !== 0 && currentDate.getDay() !== 6) {
             count++;
         }
 
         currentDate.setDate(currentDate.getDate() + 1);
     }
-
-    // 如果計數器大於等於5，表示工作日超過5天
     return count > 5;
 
 }
 
 //檢查啟程日期大於出差回程日期
+//function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
+//    var count = 0;
+//    var currentDate = new Date(SBuisnessTripDate);
+//    var targetDate = new Date(EBuisnessTripDate);
+//    if (currentDate > targetDate) {
+//        return false;
+//    }
+//}
 function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
     var count = 0;
     var currentDate = new Date(SBuisnessTripDate);
@@ -160,13 +132,10 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
     if (currentDate > targetDate) {
         return false;
     }
+
+    return true;
 }
 
-
-function AttachListValueChange(val, e, target) {
-
-
-}
 
 //附加表單出差申請
 function atcAttachListOnChange(e, row, text) {
@@ -178,37 +147,32 @@ function atcAttachListOnChange(e, row, text) {
     var cacheName = atcAttachList_txt_Text_parameter.extraParams.cacheName;
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=GetSDate&cacheName=' + cacheName + '&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID, e['FormData']);
 
-    if (resultData.Area == "國內") {
-        $('#rblAreaId_1 input').prop('checked', true);
-        $('#rblAreaId_2 input').prop('checked', false);
-    }
-    else {
-        $('#rblAreaId_2 input').prop('checked', true);
-        $('#rblAreaId_1 input').prop('checked', false);
-    }
-    debugger;
+    var isDomestic = resultData.Area == "國內";
+    $('#rblAreaId_1 input').prop('checked', isDomestic);
+    $('#rblAreaId_2 input').prop('checked', !isDomestic);
+
+    $('#rblAreaId_1 input').prop('disabled', true).parent().addClass('disabled');
+    $('#rblAreaId_2 input').prop('disabled', true).parent().addClass('disabled');
+
     var SBuisnessTripDateValue = resultData.SbookingDate;
-    var date = new Date(SBuisnessTripDateValue);
-    var year = date.getFullYear();
-    var month = String(date.getMonth() + 1).padStart(2, '0');
-    var day = String(date.getDate()).padStart(2, '0');
-    var formatSDate = year + '/' + month + '/' + day;
-    $('#dptSBuisnessTripDate input').val(formatSDate);
-
     var EBuisnessTripDateValue = resultData.EbookingDate;
-    var date = new Date(EBuisnessTripDateValue);
-    var year = date.getFullYear();
-    var month = String(date.getMonth() + 1).padStart(2, '0');
-    var day = String(date.getDate()).padStart(2, '0');
-    var formatEDate = year + '/' + month + '/' + day;
-    $('#dptEBuisnessTripDate input').val(formatEDate);
-    $('#txtBuisnessTripLocation input').val(formatEDate);
 
-    //TOPCO.setFormValue('FRM001', 'SBuisnessTripDate', formatSDate);
-    //TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', formatEDate);
-    //TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', $('#dptEBuisnessTripDate input').val(formatEDate));
+    var formatSDate = formatTripDate(SBuisnessTripDateValue);
+    var formatEDate = formatTripDate(EBuisnessTripDateValue);
+
+    $('#dptSBuisnessTripDate input').val(formatSDate);
+    $('#dptEBuisnessTripDate input').val(formatEDate);
+
+    //isWorkingDaysGreaterThan5(formatSDate, formatEDate);
 }
 
+function formatTripDate(dateValue) {
+    var date = new Date(dateValue);
+    var year = date.getFullYear();
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var day = String(date.getDate()).padStart(2, '0');
+    return year + '/' + month + '/' + day;
+}
 
 function setValue() {
     debugger;
@@ -216,9 +180,6 @@ function setValue() {
     TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', $('#EBuisnessTripDate input').val());
     TOPCO.setFormValue('FRM001', 'AreaId', $("[name = 'rblAreaId']:checked").val());
 }
-
-
-
 
 //格式化日期字串為yyyy-MM-dd
 function formatInputDate(date) {
@@ -231,18 +192,6 @@ function formatInputDate(date) {
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
-}
-
-debugger;
-function UsereFormHistory028001OnChange(e, row, text) {
-
-    alert('JS001');
-    var rblAreaId = row.Area;
-    var SbookingDate = row.SbookingDate;
-    var EbookingDate = row.EbookingDate;
-
-    $('#dptSBuisnessTripDate input').val(SbookingDate);
-    $('#dptEBuisnessTripDate input').val(EbookingDate);
 }
 
 function AreaIdValueChange(val, e, target) {

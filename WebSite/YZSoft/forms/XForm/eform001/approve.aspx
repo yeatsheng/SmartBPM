@@ -10,7 +10,6 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform001/ucUsereFormHistory028.ascx" TagPrefix="uc3" TagName="ucUsereFormHistory028" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
 
@@ -25,9 +24,7 @@
         InitializeLang();
 
         #region BPM綁定主表資料欄位
-        //chkCheckItem1.XDataBind = chkCheckItem1.GetBPMBindingString(masterTable);
-        //lblSBuisnessTripDate.XDataBind = lblSBuisnessTripDate.GetBPMBindingString(masterTable);
-        //lblEBuisnessTripDate.XDataBind = lblEBuisnessTripDate.GetBPMBindingString(masterTable);
+        
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         rblAreaId.XDataBind = rblAreaId.GetBPMBindingString(masterTable);
         lblBuisnessTripLocation.XDataBind = lblBuisnessTripLocation.GetBPMBindingString(masterTable);
@@ -35,9 +32,7 @@
         lblVisitCompany.XDataBind = lblVisitCompany.GetBPMBindingString(masterTable);
         lblVisitCustomer.XDataBind = lblVisitCustomer.GetBPMBindingString(masterTable);
         lblBuisnessTripList.XDataBind = lblBuisnessTripList.GetBPMBindingString(masterTable);
-
         hidSBuisnessTripDate.XDataBind = hidSBuisnessTripDate.GetBPMBindingString(masterTable);
-        //hidSBuisnessTripDate.HiddenExpress = string.Format("javascript('genSBuisnessTripDate',{0})", hidSBuisnessTripDate.XDataBind);
         hidEBuisnessTripDate.XDataBind = hidEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEBuisnessTripDate.XDataBind);
 
@@ -71,13 +66,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-
-    <style>
- /*       #lblBuisnessTripList {
-    text-align: left;
-}*/
-
-        </style>
+    <script src="../../scripts/eForm/eform001.js?20230705004"></script>
 </head>
     
 <body>
@@ -90,8 +79,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
-                    <%--<aspxform:XCheckBox ID="chkCheckItem1" runat="server" class="form-check-input" Checked="true" type="checkbox" checkedValue="1" Text="附加出差申請單(註：附加出差申請單將帶入出差申請日期)" />
-                    <uc3:ucUsereFormHistory028 ID="ucUsereFormHistory028" runat="server" OnClientSelectedValueChanged="UsereFormHistory028OnChange"></uc3:ucUsereFormHistory028>--%>
+
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm001_TripDate", "出差時間：")%>
@@ -129,8 +117,6 @@
                             <aspxform:XLabel ID="lblBuisnessTripPurpose" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-
-
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm001_VisitCompany", "拜訪公司：")%>
@@ -144,13 +130,11 @@
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblVisitCustomer" runat="server"></aspxform:XLabel>
                         </div>
-
                     </div>
                     <h2 class="SubTitle"><%=PageLangs.Get("EForm001_TripList", "出差內容說明及建議事項")%></h2>
                     <div class="col-12 ContentB">
                         <aspxform:XLabel ID="lblBuisnessTripList" runat="server" ></aspxform:XLabel>
                         </div>
-                    
 
                     <div class="not007">
                         <h2 class="SubTitle" style="color: #831E16"><%=PageLangs.Get("EForm001_caption", "備註")%>
@@ -203,17 +187,12 @@
     </form>
 
     <script type="text/javascript">
-        $(document).ready(function () {
-            //必填欄位
-            validateMsg = {
+        //必填欄位
+        validateMsg = {
 
 
-            };
-
-
-        });
-
+        };
     </script>
-    <script src="../../scripts/eForm/eform001.js?20230705004"></script>
+    
 </body>
 </html>
