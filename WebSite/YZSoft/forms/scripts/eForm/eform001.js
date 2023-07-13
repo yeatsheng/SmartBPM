@@ -25,6 +25,9 @@ function DoTransaction(data) {
     TOPCO.setFormValue('FRM001', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM001', 'DestinationUserB', resultData.cosignusers);
 
+    //TOPCO.setFormValue('FRM001', 'SBuisnessTripDate', $('#SBuisnessTripDate input').val());
+    //TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', $('#EBuisnessTripDate input').val());
+    //TOPCO.setFormValue('FRM001', 'AreaId', $("[name = 'rblAreaId']:checked").val());
 
     //$.ajax({
     //    type: 'Post',
@@ -183,12 +186,13 @@ function atcAttachListOnChange(e, row, text) {
         $('#rblAreaId_2 input').prop('checked', true);
         $('#rblAreaId_1 input').prop('checked', false);
     }
+    debugger;
     var SBuisnessTripDateValue = resultData.SbookingDate;
     var date = new Date(SBuisnessTripDateValue);
     var year = date.getFullYear();
     var month = String(date.getMonth() + 1).padStart(2, '0');
     var day = String(date.getDate()).padStart(2, '0');
-    var formatSDate = year + '-' + month + '-' + day;
+    var formatSDate = year + '/' + month + '/' + day;
     $('#dptSBuisnessTripDate input').val(formatSDate);
 
     var EBuisnessTripDateValue = resultData.EbookingDate;
@@ -196,13 +200,13 @@ function atcAttachListOnChange(e, row, text) {
     var year = date.getFullYear();
     var month = String(date.getMonth() + 1).padStart(2, '0');
     var day = String(date.getDate()).padStart(2, '0');
-    var formatEDate = year + '-' + month + '-' + day;
+    var formatEDate = year + '/' + month + '/' + day;
     $('#dptEBuisnessTripDate input').val(formatEDate);
     $('#txtBuisnessTripLocation input').val(formatEDate);
 
-    TOPCO.setFormValue('FRM001', 'SBuisnessTripDate', formatSDate);
-    TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', formatEDate);
-    TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', $('#dptEBuisnessTripDate input').val(formatEDate));
+    //TOPCO.setFormValue('FRM001', 'SBuisnessTripDate', formatSDate);
+    //TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', formatEDate);
+    //TOPCO.setFormValue('FRM001', 'EBuisnessTripDate', $('#dptEBuisnessTripDate input').val(formatEDate));
 }
 
 

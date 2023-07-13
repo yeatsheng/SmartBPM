@@ -183,39 +183,44 @@ ORDER BY A.EMPNO";
 
     public DataTable GetFiler(string cocode, string FORMINSTID)
     {
-
         var sql = string.Format(@"
-                                SELECT SbookingDate,EbookingDate,Area 
-FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
-
+                                SELECT SbookingDate,EbookingDate,Area FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
         ", cocode, FORMINSTID);
-
-        //SELECT* FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = 'A' AND FormInstID = '028.11.347'
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            var sqlParams = new
-            {
-                cocode = cocode,
-                FormInstID = FORMINSTID
-            };
-
+            var sqlParams = new {cocode = cocode, FormInstID = FORMINSTID};
             return ee.ExecuteDataTable(sql, sqlParams); ;
             //return ee.ExecuteDataTable(sql);
+        }
+    }
+    //sql為空執行sql2
+    public string GetALLDate(string cocode, string FORMINSTID)
+    {
+        var sql = string.Format(@"SELECT SbookingDate FROM [TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'",
+                                 cocode, FORMINSTID);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            if (result == null) // 判断结果是否为空 || result == DBNull.Value
+            {
+                var sql2 = string.Format(@"SELECT SbookingDate FROM [TOPCO_BPM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'",
+                                 cocode, FORMINSTID);
+                var result2 = ee.ExecuteScalar(sql2, sqlParams);
+                return result2.ToString();
+            }
+
+            return result.ToString();
         }
     }
 
 
     public string GetSDate(string cocode, string FORMINSTID)
     {
-        var sql = string.Format(@"
-                                SELECT SbookingDate 
-FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
-
+        var sql = string.Format(@" SELECT SbookingDate FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
         ", cocode, FORMINSTID);
-
-//        SELECT SbookingDate, EbookingDate, Area
-//FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
-
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
@@ -226,12 +231,8 @@ FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
     }
     public string GetEDate(string cocode, string FORMINSTID)
     {
-        var sql = string.Format(@"
-                                SELECT EbookingDate 
-FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
-
+        var sql = string.Format(@" SELECT EbookingDate FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
         ", cocode, FORMINSTID);
-
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
@@ -242,10 +243,7 @@ FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
     }
     public string GetEArea(string cocode, string FORMINSTID)
     {
-        var sql = string.Format(@"
-                                SELECT Area 
-FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
-
+        var sql = string.Format(@" SELECT Area FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
         ", cocode, FORMINSTID);
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
@@ -254,7 +252,6 @@ FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
             var result = ee.ExecuteScalar(sql, sqlParams);
             return result.ToString();
         }
-
     }
 
 
