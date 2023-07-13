@@ -14,23 +14,29 @@
     }
 
     //將要寫入的資料補充進去
-    if ($('#hidBpStation').val() == '') {
+    if (resultData.DestinationUserE !== null)
         TOPCO.setFormValue('FRM036', 'DestinationUserE', resultData.DestinationUserE);
+    if (resultData.DestinationUserF !== null)
         TOPCO.setFormValue('FRM036', 'DestinationUserF', resultData.DestinationUserF);
+    if (resultData.DestinationUserA !== null)
         TOPCO.setFormValue('FRM036', 'DestinationUserA', resultData.DestinationUserA);
+    if (resultData.MisAdminBpRoleId !== null)
         TOPCO.setFormValue('FRM036', 'MisAdminBpRoleId', resultData.MisAdminBpRoleId);
+    if (resultData.OriSignUsers !== null)
         TOPCO.setFormValue('FRM036', 'OriSignUsers', resultData.OriSignUsers);
+    if (resultData.OriSignUsersD !== null)
         TOPCO.setFormValue('FRM036', 'OriSignUsersD', resultData.OriSignUsersD);
+    if (resultData.OriSupervisor !== null)
         TOPCO.setFormValue('FRM036', 'OriSupervisor', resultData.OriSupervisor);
-    }
+
     if ($('#hidBpStation').val() == 'C') {
         TOPCO.setFormValue('FRM036', 'ReceiveEmpNo', $("#atcReceiver_txt_Value").val());
         TOPCO.setFormValue('FRM036', 'ReceiveEmpName', $("#atcReceiver_txt_Text").val());
     }
 
     //為了不要上呈後，將階層主管簽核資料蓋掉，需要加上判斷
-    if ($('#hidBpStation').val() == '' || ($('#hidBpStation').val() == 'A' && YZSoft.LoginUser.Account != $('#hidGroupChairman').val()))
-        TOPCO.setFormValue('FRM036', 'DestinationUserA', resultData.DestinationUserA);
+    //if ($('#hidBpStation').val() == '' || ($('#hidBpStation').val() == 'A' && YZSoft.LoginUser.Account != $('#hidGroupChairman').val()))
+    //    TOPCO.setFormValue('FRM036', 'DestinationUserA', resultData.DestinationUserA);
 
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {

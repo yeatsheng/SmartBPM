@@ -134,8 +134,8 @@ public class FRM036Service
         var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
-        var orisignusers = GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
-        var orisupervisor = GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
+        var orisignusers = formData.FRM036.OriSignUsers.Split(';').ToList(); //原本原簽核人
+        var orisupervisor = formData.FRM036.OriSupervisor.Split(';').ToList(); //原本階層主管
         var newsignusers = orisignusers.Except(orisupervisor).ToList(); //過濾完階層主管的原簽核人
         var employeequit = new List<string>();
         newsignusers.RemoveAll(x => x == chairman || x == masterChairman || x == ceo || x == groupChairman); //高階主管移到階層主管剩下的就是原簽核人

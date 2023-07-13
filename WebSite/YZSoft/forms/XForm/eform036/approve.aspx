@@ -35,6 +35,8 @@
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
         hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
+        hidOriSignUsers.XDataBind = hidOriSignUsers.GetBPMBindingString(masterTable);
+        hidOriSupervisor.XDataBind = hidOriSupervisor.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
         hidChangeInfo.XDataBind = hidChangeInfo.GetBPMBindingString(d1Table);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(d1Table);
@@ -239,6 +241,8 @@
                                             <div class="col-12">
                                                 <span class="fw-bolder"><%=PageLangs.Get("EForm036_ChangeData", "異動資料")%></span>
                                                 <span id="weberpexp" class="d-none"><%=PageLangs.Get("EForm036_ChangeDataInfo", "(成本中心異動, 將提報原始及異動後之單位主管簽核)")%></span>
+                                                <aspxform:XTextBox ID="hidOriSignUsers" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidOriSupervisor" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                     </td>
