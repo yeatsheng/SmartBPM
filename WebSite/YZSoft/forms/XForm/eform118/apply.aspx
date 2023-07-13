@@ -49,6 +49,7 @@
         lblPersonalUseTitle.Text = PageLangs.Get("eform118_PersonalUse", "帳號使用性質");
         lblRemarksTitle.Text = PageLangs.Get("eform118_Remarks", "備註");
 
+        lblWorkScopeItemIDTitle.Text = PageLangs.Get("eform118_WorkScopeItemID", "窗口申請執行之作業範圍(可複選)");
 
         //lblApplyTypeTip.HiddenExpress = string.Format("javascript('ApplyTypeValueChange',{0})", ddlApplyType.XDataBind);
 
@@ -221,18 +222,34 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-5 ContentB">
+                                <aspxform:XLabel ID="XLabel4" runat="server"></aspxform:XLabel>
                                 <aspxform:XRadioButtonList ID="XRadioButtonList2" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="1" Text="帳號 / 密碼管理"></asp:ListItem>
                                     <asp:ListItem Value="2" Text="報價 / 議價/ 投標"></asp:ListItem>
                                     <asp:ListItem Value="3" Text="訂單"></asp:ListItem>
-                                    <asp:ListItem Value="4" Text="個人使用"></asp:ListItem>
-                                    <asp:ListItem Value="5" Text="個人使用"></asp:ListItem>
-                                    <asp:ListItem Value="6" Text="個人使用"></asp:ListItem>
-                                    <asp:ListItem Value="7" Text="個人使用"></asp:ListItem>
-                                    <asp:ListItem Value="8" Text="個人使用"></asp:ListItem>
-                                    <asp:ListItem Value="9" Text="個人使用"></asp:ListItem>
-                                    <asp:ListItem Value="10" Text="個人使用"></asp:ListItem>
+                                    <asp:ListItem Value="4" Text="交期 / 出貨"></asp:ListItem>
+                                    <asp:ListItem Value="5" Text="發票 / 貨款"></asp:ListItem>
+                                    <asp:ListItem Value="6" Text="庫存"></asp:ListItem>
+                                    <asp:ListItem Value="7" Text="品管"></asp:ListItem>
+                                    <asp:ListItem Value="8" Text="客訴"></asp:ListItem>
+                                    <asp:ListItem Value="9" Text="技術 / 研發"></asp:ListItem>
+                                    <asp:ListItem Value="10" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                            </div>
+                            <div class="col-5 ContentB">
+                                <aspxform:XLabel ID="XLabel5" runat="server"></aspxform:XLabel>
+                                <aspxform:XRadioButtonList ID="XRadioButtonList3" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" Text="帳號 / 密碼管理"></asp:ListItem>
+                                    <asp:ListItem Value="2" Text="報價 / 議價/ 投標"></asp:ListItem>
+                                    <asp:ListItem Value="3" Text="訂單"></asp:ListItem>
+                                    <asp:ListItem Value="4" Text="交期 / 出貨"></asp:ListItem>
+                                    <asp:ListItem Value="5" Text="發票 / 貨款"></asp:ListItem>
+                                    <asp:ListItem Value="6" Text="庫存"></asp:ListItem>
+                                    <asp:ListItem Value="7" Text="品管"></asp:ListItem>
+                                    <asp:ListItem Value="8" Text="客訴"></asp:ListItem>
+                                    <asp:ListItem Value="9" Text="技術 / 研發"></asp:ListItem>
+                                    <asp:ListItem Value="10" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                             </div>
                         </div>
