@@ -39,6 +39,7 @@ public class eForm207 : YZServiceHandler
         var bpStation = GetBPstation();
         switch (bpStation)
         {
+            default:
             case "A":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationA(formData);
                 break;
@@ -57,8 +58,6 @@ public class eForm207 : YZServiceHandler
                         ee.Rollback();
                     }
                 }
-                break;
-            default:
                 break;
         }
 
