@@ -123,6 +123,8 @@ function atcChargeEmpValueChange(e, row, text) {
     if (row != null) {
         $('#hidChargeEmp input').val(row.EMPNO);
         $('#hidChargeEmpName input').val(row.EMPNAMEC);
+        $('#hidChargeDeptNo input').val(row.DEPTNO);
+        $('#hidChargeDeptName input').val(row.DEPTABBV);
     }
 
 }

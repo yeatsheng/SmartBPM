@@ -46,7 +46,10 @@
 
         atcChargeEmp.XDataBindText = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "ChargeEmpName");
         atcChargeEmp.XDataBindValue = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "ChargeEmp");
+        hidChargeDeptNo.XDataBind = hidChargeDeptNo.GetBPMBindingString(masterTable);
+        hidChargeDeptName.XDataBind = hidChargeDeptName.GetBPMBindingString(masterTable);
 
+        
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);//主旨
 
         tableD1.SetGridAttr(d1Table);
@@ -118,7 +121,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform020.js?20230608004"></script>
+    <script src="../../scripts/eForm/eform020.js?20230608005"></script>
 </head>
 <body>
     <form runat="server">
@@ -188,6 +191,8 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px" Title="員工姓名" />
                                     </Columns>
                                 </cc1:AutoComplete>
+                                <aspxform:XTextBox ID="hidChargeDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidChargeDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>

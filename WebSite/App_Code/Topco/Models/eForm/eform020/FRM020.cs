@@ -7,6 +7,8 @@
 		public string IsImportantDiff { get; set; }
 		public string DeptNo { get; set; }
 		public string ym { get; set; }
+		public string ChargeDeptNo { get; set; }
     
+
 }
 
