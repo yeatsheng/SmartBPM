@@ -91,9 +91,12 @@ public class eForm036 : YZServiceHandler
         var SystemSubId=yz.GetString("SystemSubId");
 
         var dt = _frmSrv.GetControl(Cocode, SystemId, SystemSubId);
+        DataColumn dc = new DataColumn();
+        dc.ColumnName = "ChangeColumnNameN";
+        dt.Columns.Add(dc);
         foreach (DataRow row in dt.Rows)
         {
-            row["ChangeColumnName"] = PageLangs.Get(row["ChangeColumnKey"].ToString(), row["ChangeColumnName"].ToString());
+            row["ChangeColumnNameN"] = PageLangs.Get(row["ChangeColumnKey"].ToString(), row["ChangeColumnName"].ToString());
         }
 
         return dt;
