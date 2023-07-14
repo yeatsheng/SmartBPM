@@ -588,7 +588,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
 
             //頁面初始資料，為了處理異動欄位選項只有一筆時
             $.each(data, function (k, v) {
-                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));
+                $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(validateMsg[v.ChangeColumnKey]).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));
                 if (length <= 1) {
                     if (v.ChangeColumnType === '0') {
                         $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').addClass('d-none');
@@ -649,7 +649,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').empty();
                     $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val('').text(validateMsg['Choose']));
                     $.each(data, function (k, v) {
-                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnName).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));
+                        $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').append($('<option>').val(v.ChangeColumnType).text(validateMsg[v.ChangeColumnKey]).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));
                     });
                     var ChangeColumnTypeCount = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').children('option').length - 1;
                     if (ChangeColumnTypeCount > 1) {
