@@ -1851,13 +1851,13 @@ input[type=date]::-webkit-clear-button {
 
 .FBtn {
     position: fixed;
-    top: 45px;
+    top: 120px;
     right: 0;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 768px) {
     .FBtn {
-        top: 120px;
+        display: none;
     }
 }
 
