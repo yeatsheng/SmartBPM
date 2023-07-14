@@ -115,7 +115,7 @@
     /// </summary>
     private void InitializeLang()
     {
-        uceFormHeader.FormName = PageLangs.Get("eform036_FormName", "資料異動申請單");
+        uceFormHeader.FormName = PageLangs.Get("EFormName_036", "資料異動申請單");
         ucSelectCoSign.DialogBtnText = PageLangs.Get("EForm005_staff unit", "會簽幕僚單位");
     }
 </script>
@@ -267,8 +267,8 @@
                                                 <tr>
                                                     <td class="table-warning" style="width:5%;"></td>
                                                     <td class="table-warning fw-bolder text-center w-15"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                                    <td class="table-secondary fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                                    <td class="table-danger fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                    <td class="table-secondary fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_OriginalData", "原始資料")%></td>
+                                                    <td class="table-danger fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_ChangeData", "異動資料")%></td>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -331,16 +331,16 @@
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <div class="col-12">
-                            <h2 class="SubTitle"><%=PageLangs.Get("eform036_Desc", "注意事項")%>：
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform011_Des", "注意事項")%>：
                             </h2>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("EForm036_Remark_1", "1.原因說明欄請詳填修改理由。")%>
+                                <%=PageLangs.Get("EForm036_Remark_A", "1.原因說明欄請詳填修改理由。")%>
                             </p>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("EForm036_Remark_2", "2.選取表單異動時，")%><span class="fw-bolder"><%=PageLangs.Get("EForm036_Remark_3", "僅能異動自己發起且已歸檔的表單")%></span><%=PageLangs.Get("EForm036_Remark_4", "，可透過查詢功能查詢欲異動的表單，並選擇為異動資料。")%>
+                                <%=PageLangs.Get("EForm036_Remark_B", "2.選取表單異動時，")%><span class="fw-bolder"><%=PageLangs.Get("EForm036_Remark_C", "僅能異動自己發起且已歸檔的表單")%></span><%=PageLangs.Get("EForm036_Remark_D", "，可透過查詢功能查詢欲異動的表單，並選擇為異動資料。")%>
                             </p>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("EForm036_Remark_5", "3.選取表單異動時，此資料異動申請除原應簽核人員外，另將送至原表單的簽核人員進行簽核。")%>
+                                <%=PageLangs.Get("EForm036_Remark_E", "3.選取表單異動時，此資料異動申請除原應簽核人員外，另將送至原表單的簽核人員進行簽核。")%>
                             </p>
                         </div>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>

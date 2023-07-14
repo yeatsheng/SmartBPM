@@ -165,21 +165,21 @@
     /// </summary>
     private void InitializeLang()
     {
-        uceFormHeader.FormName = PageLangs.Get("eform036_FormName", "資料異動申請單");
+        uceFormHeader.FormName = PageLangs.Get("EFormName_036", "資料異動申請單");
         lblSystemTitle.Text = PageLangs.Get("EForm031_SysClass", "系統類別");
         lblGistTitle.Text = PageLangs.Get("EForm031_Gist", "主旨");
         lblRemarkTitle.Text = PageLangs.Get("EForm036_Remark", "原因說明");
-        lblDateTitle.Text = PageLangs.Get("EForm036_ReportDate", "欲調整日期");
-        lblWeekTitle.Text = PageLangs.Get("EForm036_ReportWeek", "欲調整週數");
+        lblDateTitle.Text = PageLangs.Get("EForm036_ChangeDate", "欲調整日期");
+        lblWeekTitle.Text = PageLangs.Get("EForm036_ChangeWeek", "欲調整週數");
         ucSelectCoSign.DialogBtnText = PageLangs.Get("EForm005_staff unit", "會簽幕僚單位");
         btnAddD2.Text = PageLangs.Get("EForm036_AddApply", "加入異動資料");
         foreach (ListItem listItem in ddlSystemId.Items)
         {
-            listItem.Text = PageLangs.Get(string.Format("eform036_System_{0}", listItem.Value), listItem.Text);
+            listItem.Text = PageLangs.Get(string.Format("EForm036_SysClass_{0}", listItem.Value), listItem.Text);
         }
         foreach (ListItem listItem in rblReportClass.Items)
         {
-            listItem.Text = PageLangs.Get(string.Format("eform036_ReportClass_{0}", listItem.Value), listItem.Text);
+            listItem.Text = PageLangs.Get(string.Format("EForm036_Report_{0}", listItem.Value), listItem.Text);
         }
     }
 </script>
@@ -216,7 +216,7 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-12 ContentB bg-gray fw-bolder">
-                            <%=PageLangs.Get("EForm036_Step1", "Step 1. 依需求選取系統類別")%>
+                            <%=PageLangs.Get("EForm036_StepA", "Step 1. 依需求選取系統類別")%>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -239,7 +239,7 @@
                     </div>
                     <div class="row TBborder mt-4">
                         <div class="col-12 ContentB bg-gray fw-bolder">
-                            <%=PageLangs.Get("EForm036_Step2", "Step 2. 填寫異動主旨與說明")%>
+                            <%=PageLangs.Get("EForm036_StepB", "Step 2. 填寫異動主旨與說明")%>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -262,13 +262,13 @@
                     </div>
                     <div id="divStep3" class="row TBborder mt-4 d-none">
                         <div class="col-12 ContentB bg-gray fw-bolder">
-                            <%=PageLangs.Get("EForm036_Step3", "Step 3. 填寫異動內容")%>
+                            <%=PageLangs.Get("EForm036_StepC", "Step 3. 填寫異動內容")%>
                         </div>
                     </div>
                     <div>
                         <div class="row TBborder EForm d-none">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm036_EFormClass", "表單類別")%>
+                                <%=PageLangs.Get("EForm036_EFormID", "表單類別")%>
                             </div>
                             <div class="col-10 ContentB" id="divAtcDocType">
                                 <uc3:UcAtcDocType runat="server" ID="UcAtcDocType" />
@@ -276,24 +276,24 @@
                         </div>
                         <div class="row TBborder EForm d-none">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm036_Step2", "表單編號")%>
+                                <%=PageLangs.Get("EForm036_EF_DocID", "表單編號")%>
                             </div>
                             <div class="col-2 ContentB">
                                 <aspxform:XTextBox ID="txtFormInstID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm036_Step2", "表單發起日")%>
+                                <%=PageLangs.Get("EFormApplyDate", "表單發起日")%>
                             </div>
                             <div class="col-6 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <div class="symbol">&nbsp;~&nbsp;</div>
                                 <aspxform:XDateTimePicker ID="dtpEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
+                                <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("Query", "查詢")%></button>
                             </div>
                         </div>
                         <div class="row TBborder Report d-none">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("eform036_Report", "日/週報")%>
+                                <%=PageLangs.Get("EForm036_ReportClass", "日/週報")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblReportClass" runat="server" RepeatDirection="Horizontal">
@@ -311,12 +311,12 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpReportDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-50 d-none"></aspxform:XDropDownList>
-                                <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("EForm036_Select", "查詢")%></button>
+                                <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("Query", "查詢")%></button>
                             </div>
                         </div>
                         <div class="row TBborder ERPTT d-none">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm036_PlatFormName", "系統名稱")%>
+                                <%=PageLangs.Get("EForm029_SystemName", "系統名稱")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlPlatFormId" DataValueField="PlatFormId" DataTextField="PlatFormName" runat="server" CssClass="w-50"></aspxform:XDropDownList>
@@ -335,7 +335,7 @@
                                         <tr>
                                             <td>
                                                 <aspxform:XDropDownList ID="ddlFormInstID" runat="server" CssClass="w-75"></aspxform:XDropDownList>
-                                                <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_AddApply", "選擇")%></button>
+                                                <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_Choose", "選擇")%></button>
                                             </td>
                                         </tr>
                                 </table>
@@ -347,8 +347,8 @@
                                                 <div class="row">
                                                     <div class="col-12">
                                                         <span class="font-red">*</span>
-                                                        <span class="fw-bolder"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></span>
-                                                        <span id="weberpexp" class="d-none"><%=PageLangs.Get("EForm036_WebERPExp", "(成本中心異動, 將提報原始及異動後之單位主管簽核)")%></span>
+                                                        <span class="fw-bolder"><%=PageLangs.Get("EForm036_ChangeData", "異動資料")%></span>
+                                                        <span id="weberpexp" class="d-none"><%=PageLangs.Get("EForm036_ChangeDataInfo", "(成本中心異動, 將提報原始及異動後之單位主管簽核)")%></span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -361,7 +361,7 @@
                                             <td style="padding:0px 0px 0px 0px;">
                                                 <div id="divChangeInfo" class="row bg-yellow" style="margin-left:2px;margin-right:2px;">
                                                     <div class="col-12 pt-2 pb-2">
-                                                        <button class="btn btn-danger" style="height: 38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_DelApply", "移除")%></button>
+                                                        <button class="btn btn-danger" style="height: 38px;" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("EForm036_Remove", "移除")%></button>
                                                         <aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel>
                                                         <aspxform:XTextBox ID="hidOldDocDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidNewDocDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -382,9 +382,9 @@
                                                     <thead class="table-secondary">
                                                         <tr>
                                                             <td class="table-warning" style="width:4%;"></td>
-                                                            <td class="table-warning fw-bolder text-center w-15"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
-                                                            <td class="table-secondary fw-bolder text-center" style="width:38%;"><%=PageLangs.Get("EForm036_ApproveType", "原始資料")%></td>
-                                                            <td class="table-danger fw-bolder text-center" style="width:38%;"><%=PageLangs.Get("EForm036_ApproveType", "異動資料")%></td>
+                                                            <td class="table-warning fw-bolder text-center w-15"><%=PageLangs.Get("EForm036_ChangeColumn", "異動欄位")%></td>
+                                                            <td class="table-secondary fw-bolder text-center" style="width:38%;"><%=PageLangs.Get("EForm036_OriginalData", "原始資料")%></td>
+                                                            <td class="table-danger fw-bolder text-center" style="width:38%;"><%=PageLangs.Get("EForm036_ChangeData", "異動資料")%></td>
                                                             <td></td>
                                                         </tr>
                                                     </thead>
@@ -484,16 +484,16 @@
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <div class="col-12">
-                            <h2 class="SubTitle"><%=PageLangs.Get("eform036_Desc", "注意事項")%>：
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform011_Desc", "注意事項")%>：
                             </h2>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("EForm036_Remark_1", "1.原因說明欄請詳填修改理由。")%>
+                                <%=PageLangs.Get("EForm036_Remark_A", "1.原因說明欄請詳填修改理由。")%>
                             </p>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("EForm036_Remark_2", "2.選取表單異動時，")%><span class="fw-bolder"><%=PageLangs.Get("EForm036_Remark_3", "僅能異動自己發起且已歸檔的表單")%></span><%=PageLangs.Get("EForm036_Remark_4", "，可透過查詢功能查詢欲異動的表單，並選擇為異動資料。")%>
+                                <%=PageLangs.Get("EForm036_Remark_B", "2.選取表單異動時，")%><span class="fw-bolder"><%=PageLangs.Get("EForm036_Remark_C", "僅能異動自己發起且已歸檔的表單")%></span><%=PageLangs.Get("EForm036_Remark_D", "，可透過查詢功能查詢欲異動的表單，並選擇為異動資料。")%>
                             </p>
                             <p class="ListText font-red">
-                                <%=PageLangs.Get("EForm036_Remark_5", "3.選取表單異動時，此資料異動申請除原應簽核人員外，另將送至原表單的簽核人員進行簽核。")%>
+                                <%=PageLangs.Get("EForm036_Remark_E", "3.選取表單異動時，此資料異動申請除原應簽核人員外，另將送至原表單的簽核人員進行簽核。")%>
                             </p>
                         </div>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -592,14 +592,14 @@
                 txtGistValue: '<%= PageLangs.Get("EForm036_Msg_37","主旨為必填！") %>',
                 txtRemarkValue: '<%= PageLangs.Get("EForm036_Msg_38","原因說明為必填！") %>',
                 SameValue: '<%= PageLangs.Get("EForm036_validate_Same","異動前與異動後資料不可相同！") %>',
-                ChooseDataValue: '<%= PageLangs.Get("EForm036_validate_Same","請選擇異動資料！") %>',
+                ChooseDataValue: '<%= PageLangs.Get("EForm036_validate_Choose","請選擇異動資料！") %>',
                 NoChooseDataValue: '<%= PageLangs.Get("eform036_validate_NoChooseData","請選擇要異動的資料！") %>',
                 Choose: '<%= PageLangs.Get("EForm_Msg_PleaseSelect","請選擇...") %>',
                 NoChoose: '<%= PageLangs.Get("EForm036_validate_NoChoose","請選擇表單！") %>',
                 the: '<%= PageLangs.Get("the","第") %>',
                 Number: '<%= PageLangs.Get("EForm036_validate_Number","組編號") %>',
                 CompletedValue: '<%= PageLangs.Get("EForm036_validate_Completed","原始資料與異動資料必須填寫完整！") %>',
-                ddlNoDataValue: '<%= PageLangs.Get("EForm036_NoData","無資料！") %>',
+                ddlNoDataValue: '<%= PageLangs.Get("eform039_validate_NoData","無資料！") %>',
             };
         </script>
     </form>
