@@ -27,7 +27,7 @@
 
         if (Request["tid"] != null)
         {
-
+            atcAttachList.Enabled = false;
             dtpSBuisnessTripDate.Enabled = true;
             dtpEBuisnessTripDate.Enabled = true;
             rblAreaId.Enabled = false;

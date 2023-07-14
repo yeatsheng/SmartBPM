@@ -24,7 +24,6 @@
         InitializeLang();
 
         #region BPM綁定主表資料欄位
-        
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         rblAreaId.XDataBind = rblAreaId.GetBPMBindingString(masterTable);
         lblBuisnessTripLocation.XDataBind = lblBuisnessTripLocation.GetBPMBindingString(masterTable);
@@ -35,9 +34,13 @@
         hidSBuisnessTripDate.XDataBind = hidSBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.XDataBind = hidEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEBuisnessTripDate.XDataBind);
-
         #endregion
 
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        //if (Request["pid"] == null)
+        //{
+        //    uceFormComment.Visible = false;
+        //}
     }
 
     /// <summary>
@@ -66,7 +69,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform001.js?20230705004"></script>
+    <script src="../../scripts/eForm/eform001.js?20230714001"></script>
 </head>
     
 <body>
@@ -155,7 +158,7 @@
 
                     <div class="mt-4">
                         <!-- 各表單內容 -->
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />

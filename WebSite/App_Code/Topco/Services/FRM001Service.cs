@@ -35,7 +35,7 @@ public class FRM001Service
         var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
         var bpChainId = "";
 
-        if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "Z")
+        if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "Z" || formData.APP_EFORM_COMMON.Cocode == "P")
         {
             if (formData.FRM001.AreaId.Equals("1"))
             {
