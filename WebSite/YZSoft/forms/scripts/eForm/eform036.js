@@ -335,7 +335,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                         result = $div.split(' ')[$div.split(' ').length - 1];
                         break;
                     case '2':
-                        result = $div.replace($div.split(' ')[$div.split(' ').length - 1], '').replace($div.split(' ')[0], '');
+                        result = $.trim($div.replace($div.split(' ')[$div.split(' ').length - 1], '').replace($div.split(' ')[0], ''));
                         $(target).parent().find('#hidOldProjectNo input').val($oldprojectno);
                         break;
                 }
