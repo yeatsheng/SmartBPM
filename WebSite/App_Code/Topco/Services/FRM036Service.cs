@@ -782,7 +782,7 @@ public class FRM036Service
     /// <param name="projno"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns>
-    public DataTable GetWorkData(string cocode,string empno,string date,string projno, UserInfoModel loginUser)
+    public DataTable GetWorkData(string cocode,string empno,string date,string projno,string reportno, UserInfoModel loginUser)
     {
         var sql = "";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
@@ -791,17 +791,17 @@ public class FRM036Service
             {
                 sql = string.Format(@"select DPJ245.DOC_DATE, DPJ245.SERINO, DPJ245.SEQ, DPJ245.JOB_TYPE, DPJ245.WK_TYPE, DPJ245.WK_HOUR, DPJ240.MEMO_JOB, DPJ240.MEMO_MATE from DPJ245 
                       inner join DPJ240 on DPJ245.COCODE = DPJ240.COCODE and DPJ245.SERINO = DPJ240.SERINO and DPJ245.DOC_DATE = DPJ240.DOC_DATE 
-		              where DPJ245.COCODE = :cocode and DPJ240.EMPNO = :empno and DPJ245.DOC_DATE = :docdate and DPJ245.PROJNO= :projno
+		              where DPJ245.COCODE = :cocode and DPJ240.EMPNO = :empno and DPJ245.DOC_DATE = :docdate and DPJ245.PROJNO= :projno and DPJ240.DAILY_NO= :reportno
                       and DPJ240.STATUS not in ('T', 'D') order by DPJ245.SERINO, DPJ245.SEQ asc");
             }
             else
             {
                 sql = string.Format(@"select pjr_detail.DOC_DATE, pjr_detail.SERINO, pjr_detail.SEQ, pjr_detail.JOB_TYPE, pjr_detail.WK_TYPE, pjr_detail.WK_HOUR, pjr_master.MEMO_JOB, pjr_master.MEMO_MATE from pjr_detail 
                       inner join pjr_master on pjr_detail.COCODE = pjr_master.COCODE and pjr_detail.SERINO = pjr_master.SERINO and pjr_detail.DOC_DATE = pjr_master.DOC_DATE 
-		              where pjr_detail.COCODE = :cocode and pjr_master.EMPNO = :empno and pjr_detail.DOC_DATE = :docdate and pjr_detail.PROJNO= :projno
+		              where pjr_detail.COCODE = :cocode and pjr_master.EMPNO = :empno and pjr_detail.DOC_DATE = :docdate and pjr_detail.PROJNO= :projno and pjr_master.DAILY_NO= :reportno
                       and pjr_master.STATUS not in ('T', 'D') order by pjr_detail.SERINO, pjr_detail.SEQ asc");
             }
-            var sqlParams = new { cocode = cocode, empno = empno, docdate = date, projno = projno };
+            var sqlParams = new { cocode = cocode, empno = empno, docdate = date, projno = projno, reportno = reportno };
             var result = ee.ExecuteDataTable(sql, sqlParams);
             DataColumn dc = new DataColumn();
             DataColumn dd = new DataColumn();

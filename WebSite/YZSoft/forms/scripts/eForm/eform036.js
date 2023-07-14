@@ -14,29 +14,18 @@
     }
 
     //將要寫入的資料補充進去
-    if (resultData.DestinationUserE !== null)
-        TOPCO.setFormValue('FRM036', 'DestinationUserE', resultData.DestinationUserE);
-    if (resultData.DestinationUserF !== null)
-        TOPCO.setFormValue('FRM036', 'DestinationUserF', resultData.DestinationUserF);
-    if (resultData.DestinationUserA !== null)
-        TOPCO.setFormValue('FRM036', 'DestinationUserA', resultData.DestinationUserA);
-    if (resultData.MisAdminBpRoleId !== null)
-        TOPCO.setFormValue('FRM036', 'MisAdminBpRoleId', resultData.MisAdminBpRoleId);
-    if (resultData.OriSignUsers !== null)
-        TOPCO.setFormValue('FRM036', 'OriSignUsers', resultData.OriSignUsers);
-    if (resultData.OriSignUsersD !== null)
-        TOPCO.setFormValue('FRM036', 'OriSignUsersD', resultData.OriSignUsersD);
-    if (resultData.OriSupervisor !== null)
-        TOPCO.setFormValue('FRM036', 'OriSupervisor', resultData.OriSupervisor);
+    for (var i = 0; i < Object.keys(resultData).length; i++) {
+        var key = Object.keys(resultData)[i];
+        var val = resultData[key];
+
+        if (val !== null)
+            TOPCO.setFormValue('FRM036', key, val);
+    }
 
     if ($('#hidBpStation').val() == 'C') {
         TOPCO.setFormValue('FRM036', 'ReceiveEmpNo', $("#atcReceiver_txt_Value").val());
         TOPCO.setFormValue('FRM036', 'ReceiveEmpName', $("#atcReceiver_txt_Text").val());
     }
-
-    //為了不要上呈後，將階層主管簽核資料蓋掉，需要加上判斷
-    //if ($('#hidBpStation').val() == '' || ($('#hidBpStation').val() == 'A' && YZSoft.LoginUser.Account != $('#hidGroupChairman').val()))
-    //    TOPCO.setFormValue('FRM036', 'DestinationUserA', resultData.DestinationUserA);
 
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
@@ -309,10 +298,7 @@ function ControlTypeValueChange(val, e, target) {
     return true;
 }
 function SerinoSeqValueGet(val, type, e, target) {
-    if (type === 'seq')
-        $(target).find('input').val($(target).parent().find('select option:selected').attr(type));
-    else
-        $(target).find('input').val(val);
+    $(target).find('input').val($(target).parent().find('select option:selected').attr(type));
     return true;
 }
 //異動欄位切換帶出原始資料控件
@@ -349,7 +335,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                         result = $div.split(' ')[$div.split(' ').length - 1];
                         break;
                     case '2':
-                        result = $div.replace($div.split(' ')[$div.split(' ').length - 1], '');
+                        result = $div.replace($div.split(' ')[$div.split(' ').length - 1], '').replace($div.split(' ')[0], '');
                         $(target).parent().find('#hidOldProjectNo input').val($oldprojectno);
                         break;
                 }
@@ -560,6 +546,8 @@ function GetFormData(doctype) {
                     resultprojno = v.PROJNO;
                     if (systemsubid === '2')
                         resultweekno = v.WEEK_NO;
+                    else if (systemsubid === '3' || systemsubid === '4')
+                        formdata = '(' + v.REPORT_NO + ') ' + v.ORIDATA;
                 }
                 $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl).attr('weekno', resultweekno).attr('projno', resultprojno));
             });
@@ -816,7 +804,7 @@ function addD1Row() {
             var projno = $('#ddlFormInstID').find('select option:selected').attr('projno');
             $("div[id=hidProjectNo]").eq(length).find('input').val(projno); //專案編號
             $("div[id=hidOldDocDate]").eq(length).find('input').val(projdate); //原日報日期
-            GetWorkData(projdate, projno, $("div[id=divdata]").eq(length));
+            GetWorkData(projdate, projno, $("div[id=divdata]").eq(length), $('#ddlFormInstID').find('select option:selected').val());
         }
     }
 
@@ -1025,7 +1013,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
                     datatext = resultmemojobdata;
                 else
                     datatext = '(' + value.serino + ') ' + validateMsg['ddlNoDataValue'];
-                $(target).find('select').append($('<option>').val(value.serino).text(datatext));
+                $(target).find('select').append($('<option>').val(value.serino).text(datatext).attr('serino', value.serino));
             });
             if (reportserino === undefined || reportserino === '')
                 $(target).find('select').val('0');
@@ -1045,7 +1033,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
             }
             else
                 $(labelsource).find('span').text(sourcedata);
-            $(target).find('select').append($('<option>').val(resultmemojob.values().next().value.serino).text(resultmemojob.values().next().value.workmemojobdata));
+            $(target).find('select').append($('<option>').val(resultmemojob.values().next().value.serino).text(resultmemojob.values().next().value.workmemojobdata).attr('serino', resultmemojob.values().next().value.serino));
         }
     }
     if (val == '7') {
@@ -1061,7 +1049,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
                     datatext = resultmemomatedata;
                 else
                     datatext = '(' + value.serino + ') ' + validateMsg['ddlNoDataValue'];
-                $(target).find('select').append($('<option>').val(value.serino).text(datatext));
+                $(target).find('select').append($('<option>').val(value.serino).text(datatext).attr('serino', value.serino));
             });
             if (reportserino === undefined || reportserino === '')
                 $(target).find('select').val('0');
@@ -1081,7 +1069,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
             }
             else
                 $(labelsource).find('span').text(sourcedata);
-            $(target).find('select').append($('<option>').val(resultmemomate.values().next().value.serino).text(resultmemomate.values().next().value.workmemomatedata));
+            $(target).find('select').append($('<option>').val(resultmemomate.values().next().value.serino).text(resultmemomate.values().next().value.workmemomatedata).attr('serino', resultmemomate.values().next().value.serino));
         }
     }   
 }
@@ -1108,11 +1096,11 @@ function GetReportNo(target,val) {
     });
 }
 //取得工作資料
-function GetWorkData(date, projno, target) {
+function GetWorkData(date, projno, target,reportno) {
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
     TOPCO.showLoading();
-    var params = { CoCode: cocode, EmpNo: empno, DocDate: date, ProjNo: projno };
+    var params = { CoCode: cocode, EmpNo: empno, DocDate: date, ProjNo: projno, ReportNo: reportno };
     $.ajax({
         type: 'POST',
         url: '../../Handlers/eForm036.ashx?method=GetWorkData',

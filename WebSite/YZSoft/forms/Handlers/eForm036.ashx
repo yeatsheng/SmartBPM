@@ -52,6 +52,13 @@ public class eForm036 : YZServiceHandler
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
+            case "E":
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                break;
+            case "F":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                break;
             default:
                 break;
         }
@@ -147,7 +154,8 @@ public class eForm036 : YZServiceHandler
         var empno = data.EmpNo;
         var docdate = data.DocDate;
         var projno = data.ProjNo;
-        var dt = _frmSrv.GetWorkData(cocode, empno, docdate, projno, LoginUser);
+        var reportno = data.ReportNo;
+        var dt = _frmSrv.GetWorkData(cocode, empno, docdate, projno, reportno, LoginUser);
         return dt;
     }
     public object GetProjects(HttpContext context)
@@ -196,6 +204,8 @@ public class PostData
     public string DocDate { get; set; }
 
     public string ProjNo { get; set; }
+
+    public string ReportNo { get; set; }
 }
 public class CheckIsSignUsers
 {
