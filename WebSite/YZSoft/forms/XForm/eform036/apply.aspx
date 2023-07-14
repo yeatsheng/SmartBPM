@@ -23,9 +23,6 @@
         var d2Table = "FRM036_D2";
         var srv = new FRM036Service(_dbSrv);
 
-        // 多國語處理
-        InitializeLang();
-
         ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
         ddlSystemId.DataBind();
         ddlSystemId.Items.Insert(0, "");
@@ -51,6 +48,9 @@
         {
             rblReportClass.Items.Add(new ListItem("蘇州工程日誌", "4"));
         }
+
+        // 多國語處理
+        InitializeLang();
 
         ddlSystemId.XDataBind = ddlSystemId.GetBPMBindingString(masterTable);
         hidSystemName.XDataBind = hidSystemName.GetBPMBindingString(masterTable);

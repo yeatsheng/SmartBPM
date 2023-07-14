@@ -266,7 +266,7 @@
                                             <thead class="table-secondary">
                                                 <tr>
                                                     <td class="table-warning" style="width:5%;"></td>
-                                                    <td class="table-warning fw-bolder text-center w-15"><%=PageLangs.Get("EForm036_ApproveType", "異動欄位")%></td>
+                                                    <td class="table-warning fw-bolder text-center w-15"><%=PageLangs.Get("EForm036_ChangeColumn", "異動欄位")%></td>
                                                     <td class="table-secondary fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_OriginalData", "原始資料")%></td>
                                                     <td class="table-danger fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_ChangeData", "異動資料")%></td>
                                                 </tr>
