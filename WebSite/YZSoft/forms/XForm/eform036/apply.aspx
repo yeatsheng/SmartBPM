@@ -181,6 +181,11 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm036_Report_{0}", listItem.Value), listItem.Text);
         }
+        foreach (ListItem listItem in ddlChangeColumnType.Items)
+        {
+            if (!string.IsNullOrEmpty(listItem.Attributes["key"]))
+                listItem.Text = PageLangs.Get(listItem.Attributes["key"], listItem.Text);
+        }
     }
 </script>
 <!DOCTYPE html>
