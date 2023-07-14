@@ -600,17 +600,6 @@
                 Number: '<%= PageLangs.Get("EForm036_validate_Number","組編號") %>',
                 CompletedValue: '<%= PageLangs.Get("EForm036_validate_Completed","原始資料與異動資料必須填寫完整！") %>',
                 ddlNoDataValue: '<%= PageLangs.Get("eform039_validate_NoData","無資料！") %>',
-                Eform036_ ColumnTitleType _0: '<%= PageLangs.Get("Eform036_ ColumnTitleType _0","其他") %>',
-                Eform036_ ColumnTitleType _1: '<%= PageLangs.Get("Eform036_ ColumnTitleType _1","成本中心") %>',
-                Eform036_ ColumnTitleType _3_1: '<%= PageLangs.Get("Eform036_ ColumnTitleType _3_1","日期") %>',
-                Eform036_ ColumnTitleType _3_2: '<%= PageLangs.Get("Eform036_ ColumnTitleType _3_2","週數") %>',
-                Eform036_ ColumnTitleType _3_3_1: '<%= PageLangs.Get("Eform036_ ColumnTitleType _3_3_1","日期") %>',
-                Eform036_ ColumnTitleType _3_3_2: '<%= PageLangs.Get("Eform036_ ColumnTitleType _3_3_2","專案編號") %>',
-                Eform036_ ColumnTitleType _3_3_3: '<%= PageLangs.Get("Eform036_ ColumnTitleType _3_3_3","工作項目") %>',
-                Eform036_ ColumnTitleType _3_3_4: '<%= PageLangs.Get("Eform036_ ColumnTitleType _3_3_4","工作類別") %>',
-                Eform036_ ColumnTitleType _3_3_5: '<%= PageLangs.Get("Eform036_ ColumnTitleType _3_3_5","工時") %>',
-                Eform036_ ColumnTitleType _3_3_6: '<%= PageLangs.Get("Eform036_ ColumnTitleType _3_3_6","工作內容說明") %>',
-                Eform036_ ColumnTitleType _3_3_7: '<%= PageLangs.Get("Eform036_ ColumnTitleType _3_3_7","建議或改善事項說明") %>',
             };
         </script>
     </form>
