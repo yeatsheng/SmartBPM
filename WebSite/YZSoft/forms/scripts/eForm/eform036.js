@@ -2,6 +2,7 @@
     var frm036 = data['FormData']['FRM036'];
     frm036['DocType'] = $('input[id*=atcDocType_txt_Value]').val();
     frm036['DocTypeName'] = $('input[id*=atcDocType_txt_Text]').val();
+    frm036['ReceiveEmpNo'] = $("#atcReceiver_txt_Value").val();
 
     TOPCO.tempData = data;
 
