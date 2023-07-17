@@ -117,6 +117,11 @@
     {
         uceFormHeader.FormName = PageLangs.Get("EFormName_036", "資料異動申請單");
         ucSelectCoSign.DialogBtnText = PageLangs.Get("EForm005_staff unit", "會簽幕僚單位");
+
+        foreach (AutoCompleteColumn column in atcReceiver.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("eform036_Receiver_{0}", column.BaseFieldName), column.Title);
+        }
     }
 </script>
 <!DOCTYPE html>
