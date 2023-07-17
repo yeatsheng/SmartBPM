@@ -42,19 +42,19 @@
     }
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
-        TOPCO.setFormValue('FRM005', 'DestinationUserB', resultData.DestinationUserB);
-        TOPCO.setFormValue('FRM005', 'DestinationUserP', resultData.DestinationUserP);
-        TOPCO.setFormValue('FRM005', 'DestinationUserF', resultData.DestinationUserF);
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.APP_EFORM_COMMON.CoAbbv + $('#hidFormName').val() + ' ' + data.FormData.FRM005.Topic);
         if (frm005['ApplyType'] == '3' || frm005['ApplyType'] == '4')
             TOPCO.setFormValue('FRM005', 'MailReceiver', resultData.MailReceiver);
-
-
     }
 
-    //為了不要上呈後，將階層主管簽核資料蓋掉，需要加上判斷
-    if ($('#hidBpStation').val() == '' || ($('#hidBpStation').val() == 'A' && YZSoft.LoginUser.Account != $('#hidGroupChairman').val()))
-        TOPCO.setFormValue('FRM005', 'DestinationUserA', resultData.DestinationUserA);
+    //更新各節點簽核人員
+    for (let i = 0; i < Object.keys(resultData).length; i++) {
+        var key = Object.keys(resultData)[i];
+        var val = resultData[key];
+        if (val != null) {
+            TOPCO.setFormValue('FRM039', key, val);
+        }
+    }
 
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {

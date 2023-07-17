@@ -35,17 +35,28 @@ public class eForm021 : YZServiceHandler
         result.BpStation = bpStation;
         switch (bpStation)
         {
-            case "P":
-            case "H":
-            case "A":
-            case "Finish":
-                break;
-            default:
+            case "":
                 result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.AccountingLeader = _frmSrv.GetAccountingLeader();
                 result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
+                break;
+            case "P":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.AccountingLeader = _frmSrv.GetAccountingLeader();
+                //FINISH3-財務承辦
+                //result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
+                break;
+            case "H":
+            case "A":
+                result.AccountingLeader = _frmSrv.GetAccountingLeader();
+                //FINISH3-財務承辦
+                break;
+            case "C":
+                //FINISH3-財務承辦
+                break;
+            case "Finish":
                 break;
         }
 
