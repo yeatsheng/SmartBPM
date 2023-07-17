@@ -74,7 +74,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform065.js?20230617017"></script>
+    <script src="../../scripts/eForm/eform065.js?20230706001"></script>
 </head>
 <body>
     <form runat="server">
@@ -89,14 +89,14 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "受理日期")%></span>
+                            <span><%=PageLangs.Get("eform065_AcceptDate", "受理日期")%></span>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblAcceptDate" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "受理人")%></span>
+                            <span><%=PageLangs.Get("eform065_Acceptor", "受理人")%></span>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblAcceptDeptNo" runat="server"></aspxform:XLabel>
@@ -108,14 +108,14 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "客戶公司")%></span>
+                            <span><%=PageLangs.Get("eform065_Customer_Company", "客戶公司")%></span>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblCompany" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "客戶部門")%></span>
+                            <span><%=PageLangs.Get("eform065_Customer_Depart", "客戶部門")%></span>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblDepartment" runat="server"></aspxform:XLabel>
@@ -124,14 +124,14 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "產品別")%></span>
+                            <span><%=PageLangs.Get("eform065_Product", "產品別")%></span>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblProduct" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "客戶姓名")%></span>
+                            <span><%=PageLangs.Get("eform065_Customer", "客戶姓名")%></span>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblCustomer" runat="server"></aspxform:XLabel>
@@ -139,12 +139,12 @@
                     </div>
                     <br />
                     <div class="row TBborder Title bg-gray">
-                        <span><%=PageLangs.Get("eform065_", "客訴原因")%></span>
+                        <span><%=PageLangs.Get("eform065_Reason", "客訴原因")%></span>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "人員素質")%></span>
+                            <span><%=PageLangs.Get("eform065_Satisfy1", "人員素質")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblSatisfy1" runat="server" RepeatDirection="Horizontal">
@@ -161,7 +161,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "供貨環境")%></span>
+                            <span><%=PageLangs.Get("eform065_Satisfy2", "供貨環境")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblSatisfy2" runat="server" RepeatDirection="Horizontal">
@@ -176,7 +176,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "實體產品")%></span>
+                            <span><%=PageLangs.Get("eform065_Satisfy3", "實體產品")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblSatisfy3" runat="server" RepeatDirection="Horizontal">
@@ -191,7 +191,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "銷售服務")%></span>
+                            <span><%=PageLangs.Get("eform065_Satisfy4", "銷售服務")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblSatisfy4" runat="server" RepeatDirection="Horizontal">
@@ -207,7 +207,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "資訊提供")%></span>
+                            <span><%=PageLangs.Get("eform065_Satisfy5", "資訊提供")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XRadioButtonList ID="rblSatisfy5" runat="server" RepeatDirection="Horizontal">
@@ -223,7 +223,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "客戶具體建議")%></span>
+                            <span><%=PageLangs.Get("eform065_Suggest", "客戶具體建議")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblSuggest" runat="server"></aspxform:XLabel>
@@ -232,10 +232,10 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform065_", "矯正與預防措施")%></span>
+                            <span><%=PageLangs.Get("eform065_Method", "矯正與預防措施")%></span>
                         </div>
-                        <div class="col-10">
-                            <div class="row ContentB">
+                        <div class="col-10 ContentB">
+                            <div class="row">
                                 <div class="col-12">
                                     <aspxform:XLabel ID="lblMethod" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="txtMethod" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
@@ -284,7 +284,7 @@
             $('input[name=rblSatisfy5]').attr("disabled", true);
         });
         validateMsg = {
-            txtMethod: '<%= PageLangs.Get("eform065_validate_txtMethod","未輸入") %>', 
+            txtMethod: '<%= PageLangs.Get("eform065_validate_txtMethod","未輸入矯正與預防措施") %>', 
         };
         valueText = {
         };

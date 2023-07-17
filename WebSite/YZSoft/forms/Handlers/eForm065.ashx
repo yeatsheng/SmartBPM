@@ -43,7 +43,6 @@ public class eForm065 : YZServiceHandler
         result.BpStation = bpStation;
 
         result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-        result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
 
         return result;
     }
