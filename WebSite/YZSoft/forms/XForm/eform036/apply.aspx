@@ -594,7 +594,7 @@
                 SameValue: '<%= PageLangs.Get("EForm036_validate_Same","異動前與異動後資料不可相同！") %>',
                 ChooseDataValue: '<%= PageLangs.Get("EForm036_validate_Choose","請選擇異動資料！") %>',
                 NoChooseDataValue: '<%= PageLangs.Get("eform036_validate_NoChooseData","請選擇要異動的資料！") %>',
-                Choose: '<%= PageLangs.Get("EForm_Msg_PleaseSelect","請選擇...") %>',
+                Choose: '<%= PageLangs.Get("EForm_Msg_PleaseSelect1","請選擇...") %>',
                 NoChoose: '<%= PageLangs.Get("EForm036_validate_NoChoose","請選擇表單！") %>',
                 the: '<%= PageLangs.Get("the","第") %>',
                 Number: '<%= PageLangs.Get("EForm036_validate_Number","組編號") %>',
