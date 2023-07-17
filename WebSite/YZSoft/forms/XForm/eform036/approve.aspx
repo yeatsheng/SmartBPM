@@ -120,7 +120,7 @@
 
         foreach (AutoCompleteColumn column in atcReceiver.Columns)
         {
-            column.Title = PageLangs.Get(string.Format("eform036_Receiver_{0}", column.BaseFieldName), column.Title);
+            column.Title = PageLangs.Get(string.Format("eform036_{0}", column.BaseFieldName), column.Title);
         }
     }
 </script>
