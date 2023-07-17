@@ -73,15 +73,15 @@
         rblOurSideIdentityId.XDataBind = rblOurSideIdentityId.GetBPMBindingString(masterTable);//對方身分
         hidOurSideIdentity.XDataBind = hidOurSideIdentity.GetBPMBindingString(masterTable);
         txtOurSideIdentity_OtherDesc.XDataBind = txtOurSideIdentity_OtherDesc.GetBPMBindingString(masterTable);
-        
+
         rblContractTypeId.XDataBind = rblContractTypeId.GetBPMBindingString(masterTable);//文件
         hidContractType.XDataBind = hidContractType.GetBPMBindingString(masterTable);
         txtContractName.XDataBind = txtContractName.GetBPMBindingString(masterTable);
 
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
-        hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
-        hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
+        //hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
+        //hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
         hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
@@ -566,6 +566,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform106.js?20230714001"></script>
     <style>
         .divFilerNoStyle { /*立案人div*/
             margin-left: 316px;
@@ -2761,6 +2762,6 @@
             });
     </script>
 
-    <script src="../../scripts/eForm/eform106.js?202300704001"></script>
+    
 </body>
 </html>

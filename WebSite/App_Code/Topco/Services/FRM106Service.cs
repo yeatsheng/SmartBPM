@@ -176,20 +176,48 @@ order by d003.empno
         {
             //var sql = string.Format(@"SELECT* FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
 
-            var sql = string.Format(@"SELECT c.Code, c.Title AS Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
-FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] c
-INNER JOIN [TOPCO_BPM].[dbo].[FRM106] f ON (c.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) = f.ContractCode
-WHERE XUser=@EmpNo
-  AND c.CoCode =@cocode 
-  AND f.CoCode =@cocode
-  AND c.SignetStatus <> '0' 
-  AND c.SignetStatus <> '4'
-  
-GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
+            //            var sql = string.Format(@"SELECT c.Code, c.Title AS Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
+            //FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] c
+            //INNER JOIN [TOPCO_BPM].[dbo].[FRM106] f ON (c.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) = f.ContractCode
+            //WHERE XUser=@EmpNo
+            //  AND c.CoCode =@cocode 
+            //  AND f.CoCode =@cocode
+            //  AND c.SignetStatus <> '0' 
+            //  AND c.SignetStatus <> '4'
 
+            //GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
 
-");
+            //");
 
+            var sql = string.Format(@"SELECT C.Code, MAX(C.Title) AS Title, MAX(F.ContractName) AS ContractName,
+                                        MAX(F.SalesmanEmpNo) AS SalesmanEmpNo, MAX(F.SalesmanEmpName) AS SalesmanEmpName,
+                                        MAX(F.SalesmanExtNo) AS SalesmanExtNo, MAX(F.DestinationUserA) AS DestinationUserA
+
+                                        FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
+                                        INNER JOIN TOPCO_BPM.dbo.FRM106 F ON C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS = F.ContractCode
+                                        WHERE C.CoCode = @CoCode
+                                        AND F.CoCode = @CoCode
+                                        AND C.XUser = @EmpNo
+                                        AND C.SignetStatus <> '0'
+                                        AND C.SignetStatus <> '4'
+                                        GROUP BY C.Code
+                                        ORDER BY MAX(C.CurrentVersion) DESC
+                                        ");
+
+            //同樣Code只顯示一筆
+            //(SignetStatus= 4(審核中))、5(已審核尚未用印)
+            //SELECT C.Code, MAX(C.Title) AS Title, MAX(F.ContractName) AS ContractName,
+            //           MAX(F.SalesmanEmpNo) AS SalesmanEmpNo, MAX(F.SalesmanEmpName) AS SalesmanEmpName,
+            //           MAX(F.SalesmanExtNo) AS SalesmanExtNo, MAX(F.DestinationUserA) AS DestinationUserA
+            //    FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
+            //    INNER JOIN TOPCO_BPM.dbo.FRM106 F ON C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS = F.ContractCode
+            //    WHERE C.CoCode = @CoCode
+            //        AND F.CoCode = @CoCode
+            //        AND C.XUser = @EmpNo
+            //        AND C.SignetStatus <> '0'
+            //        AND C.SignetStatus <> '4'
+            //    GROUP BY C.Code
+            //    ORDER BY MAX(C.CurrentVersion) DESC
 
 
             var sqlParams = new { EmpNo = empno, CoCode  = cocode};
@@ -280,7 +308,7 @@ VALUES(@Title, @CurrentVersion, @CoCode, @ApplyDeptNo,
                     SignetStatus = "4",
                     XStatus = "0",
 
-                    XUser = loginUser.UserID,
+                    XUser = loginUser.UserID,//規格說明寫入目前簽核人，但insert只會發生在關卡b，所以只會寫入01302，導致後續新單撈取案號為空
                     XUserName = loginUser.UserName,
                     XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
 

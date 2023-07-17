@@ -1512,8 +1512,8 @@ function ContractRequirementIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+debugger;
 function ContractRequirementIdValue(val, e, target) {//需求載入時
-    debugger;
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '' ) {
         if (val == "2") {//既有合約

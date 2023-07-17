@@ -944,7 +944,8 @@
                                     <aspxform:XLabel ID="lblFilerNo" runat="server" Style="width: 100px;"></aspxform:XLabel>
                                 </div>
                                 <div class="col-8">
-                                    <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcSelectEmpnoOnChange">
+                                    <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" 
+                                        OnClientSelectedValueChanged="atcSelectEmpnoOnChange">
                                     </cc1:AutoComplete>
                                     <input type="hidden" id="hfAcSelectEmpnoCacheName" runat="server" />
                                 </div>
