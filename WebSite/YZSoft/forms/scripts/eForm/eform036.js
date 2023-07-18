@@ -1,4 +1,4 @@
-﻿function applyDoTransaction(data) {
+﻿function applyDoTransaction(data, action) {
     var frm036 = data['FormData']['FRM036'];
     frm036['DocType'] = $('input[id*=atcDocType_txt_Value]').val();
     frm036['DocTypeName'] = $('input[id*=atcDocType_txt_Text]').val();
@@ -31,7 +31,7 @@
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
         var groupChairman = $('#hidGroupChairman').val();
-        var destinationuserA = resultData.DestinationUserA;
+        var destinationuserA = $('#hidDestinationUserA input').val();
         if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0) {
             destinationuserA = destinationuserA.replace(';' + groupChairman, '');
             TOPCO.setFormValue('FRM036', 'DestinationUserA', destinationuserA);
