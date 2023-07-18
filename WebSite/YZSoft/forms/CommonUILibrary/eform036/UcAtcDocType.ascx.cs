@@ -19,18 +19,12 @@ public partial class YZSoft_forms_CommonUILibrary_eform036_UcAtcDocType : BaseUs
 
     public override void DataBind()
     {
-        base.DataBind();
         initControlData();
     }
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        initControlData();
-
-        foreach (AutoCompleteColumn column in atcDocType.Columns)
-        {
-            column.Title = PageLangs.Get(string.Format("eform036_DocType_{0}", column.BaseFieldName), column.Title);
-        }
+        initControlData();      
     }
 
     private void initControlData()
@@ -40,5 +34,9 @@ public partial class YZSoft_forms_CommonUILibrary_eform036_UcAtcDocType : BaseUs
         atcDocType.XDataBindValue = atcDocType.GetBPMBindingString(tableName: masterTable, colName: "DocType");
         atcDocType.DataSource = _srv.GetDocType(CoCode,Empno, SystemId);
         atcDocType.DataBind();
+        foreach (AutoCompleteColumn column in atcDocType.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("eform036_DocType_{0}", column.BaseFieldName), column.Title);
+        }
     }
 }

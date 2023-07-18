@@ -124,7 +124,6 @@ public class eForm036 : YZServiceHandler
         {
             ucAtcDocType.RenderControl(myWriter);//輸出控件html格式
             html = myTextWriter.ToString();
-            html = html.Replace("atcDocType_txt_Text_parameter.columnsTitle = '表單類別';", "atcDocType_txt_Text_parameter.columnsTitle = '" + PageLangs.Get("eform036_DocType_doc_type_desc", "表單類別") + "';");
         }
 
         return html;

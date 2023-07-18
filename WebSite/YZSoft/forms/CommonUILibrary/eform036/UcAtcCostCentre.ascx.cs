@@ -17,7 +17,6 @@ public partial class YZSoft_forms_CommonUILibrary_eform036_UcAtcCostCentre : Bas
 
     public override void DataBind()
     {
-        base.DataBind();
         initControlData();
     }
 
