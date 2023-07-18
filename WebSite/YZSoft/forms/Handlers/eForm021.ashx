@@ -45,16 +45,15 @@ public class eForm021 : YZServiceHandler
             case "P":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.AccountingLeader = _frmSrv.GetAccountingLeader();
-                //FINISH3-財務承辦
                 //result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
                 break;
             case "H":
             case "A":
                 result.AccountingLeader = _frmSrv.GetAccountingLeader();
-                //FINISH3-財務承辦
+                result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
                 break;
             case "C":
-                //FINISH3-財務承辦
+                result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
                 break;
             case "Finish":
                 break;
