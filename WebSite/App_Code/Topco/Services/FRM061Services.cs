@@ -244,4 +244,8 @@ public class FRM061Service
         }
         return ds;
     }
+    public List<string> GetCocodeUseHRM()
+    {
+        return new string[] { "A", "A01", "J08", "003", "M", "P", "K", "J09", "J13", "H", "H01", "J07", "J10", "J13" }.ToList();
+    }
 }
