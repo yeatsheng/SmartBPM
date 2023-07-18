@@ -29,7 +29,7 @@
 
         ddlPlatFormId.DataSource = srv.GetPlatForm(LoginUser.CoCode);
         ddlPlatFormId.DataBind();
-        ddlPlatFormId.Items.Insert(0, "請選擇...");
+        ddlPlatFormId.Items.Insert(0, PageLangs.Get("EForm_Msg_PleaseSelect1","請選擇..."));
 
 
         UcAtcSource.CoCode = LoginUser.CoCode;
@@ -176,6 +176,10 @@
         foreach (ListItem listItem in ddlSystemId.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm036_SysClass_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlPlatFormId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm036_PlatForm_{0}", listItem.Value), listItem.Text);
         }
         foreach (ListItem listItem in rblReportClass.Items)
         {
