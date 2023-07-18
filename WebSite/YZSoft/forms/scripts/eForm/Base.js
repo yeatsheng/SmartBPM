@@ -536,7 +536,7 @@ agent.on({
 
             //有EIP外框
             if (window.parent.parent.location.href != window.parent.location.href) {
-                var eipPrint = window.parent.parent.document.getElementById('panelicon');
+                var eipPrint = window.parent.parent.parent.document.getElementById('panelicon');
                 if (eipPrint !== null) {
                     eipPrint.style.display = "none";
                 }
@@ -721,7 +721,7 @@ $(document).keydown(function (e) {
 });
 
 $(window).bind('beforeunload', function (e) {
-    var eipPrint = window.parent.parent.document.getElementById('panelicon');
+    var eipPrint = window.parent.parent.parent.document.getElementById('panelicon');
     if (eipPrint === null || eipPrint === undefined) return;
     eipPrint.style.removeProperty('display');
 });
