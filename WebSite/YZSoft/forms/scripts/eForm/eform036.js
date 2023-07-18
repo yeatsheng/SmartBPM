@@ -494,7 +494,7 @@ function GetFormData(doctype) {
     var formid = "0";
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     if (type !== '3') {
-        formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val();
+        formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val() != '' ? $('input[id*=atcDocType_txt_Value]').val() : '0';
         systemsubid = '0';
     }
     var start = $('#dtpStartDate input').val();
