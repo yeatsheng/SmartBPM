@@ -633,11 +633,13 @@ public class FRM036Service
         sqlParams.FormInstID = forminstid;
         var dt = new DataTable();
         var forminstidstr = "";
+        var k2forminstidstr = "";
         if (type.Equals("2"))
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
                 forminstidstr = !forminstid.Equals("0") ? " and e.FormInstID = @FormInstID " : "";
+                k2forminstidstr = !forminstid.Equals("0") ? " and eFormInstID = @FormInstID " : "";
                 sql = string.Format(@"with BPM as (
                       SELECT e.Cocode as CoCode, e.FormInstID, (e.ApplyEmpName + '::' + e.Folio) as Folio,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), t.TaskID) as FormUrl
                       FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
@@ -653,10 +655,10 @@ public class FRM036Service
 		              and Cocode = @CoCode and SUser = @SUser and DocID = @FormId
 		              and Convert(nvarchar(12), SDateTime, 111) >= @StartDate
 		              and Convert(nvarchar(12), SDateTime, 111) <= @EndDate
-		              {0})
+		              {1})
                       select * from BPM
                       union
-                      select * from K2", forminstidstr);
+                      select * from K2", forminstidstr, k2forminstidstr);
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
