@@ -554,7 +554,7 @@ public class FRM036Service
 	                  SELECT e.Cocode, e.FormInstID, e.Folio
 	                  FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
 	                  inner join BPMDB.dbo.BPMInstTasks t on t.TaskID = e.TaskID
-	                  WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State = N'Approved' ),
+	                  WHERE e.Cocode = '{0}' and e.SUser = '{1}' and t.State = N'Approved' ),
                       BPM as (
 	                  select distinct Left(REPLACE(FormInstID, Cocode + '.', ''), CHARINDEX('.', REPLACE(FormInstID, Cocode + '.', ''), 1) - 1) as eFormID
 	                  from BPM_BASE
@@ -562,18 +562,18 @@ public class FRM036Service
                       K2_BASE as (
 	                  select ROW_NUMBER() over (partition by eFormID order by len(eFormName) asc) as rowNum, *
 	                  from [TOPCO_EFORM].[dbo].[APP_EFORM]
-	                  where Status = '1' and Cocode = @Cocode),
+	                  where Status = '1' and Cocode = '{0}'),
                       K2 as (
 	                  select distinct DocID as formid
 	                  from [TOPCO_EFORM].[dbo].[APP_EFORM_HISTORY]
-	                  where Cocode = @Cocode and SUser = @SUser and eFormAction = N'START' and eFormStatus = N'FILED')
+	                  where Cocode = '{0}' and SUser = '{1}' and eFormAction = N'START' and eFormStatus = N'FILED')
                       select distinct eFormID as doc_type, eFormName,eFormID+' '+eFormName as doc_type_desc
                       from K2_BASE a inner join (
 	                  select * from K2
 	                  union
 	                  select * from BPM
                       )b on rowNum = 1 and a.eFormID=b.formid
-                      order by eFormID");
+                      order by eFormID", cocode, suser);
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
