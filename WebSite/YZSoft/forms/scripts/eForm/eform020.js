@@ -20,8 +20,15 @@
     if ($('#hidBpStation').val() == '') {
         var yyyyMM = $('#hidYYYY').find('input').val() + '-' + $('#hidMM').find('input').val(); 
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', yyyyMM + ' ' + data['FormData']['FRM020'].DeptName + $('#hidFormName').val()); 
-        TOPCO.setFormValue('FRM020', 'DestinationUserB', resultData.DestinationUserB);
-        TOPCO.setFormValue('FRM020', 'DestinationUserA', resultData.DestinationUserA);
+    }
+
+    //更新各節點簽核人員
+    for (let i = 0; i < Object.keys(resultData).length; i++) {
+        var key = Object.keys(resultData)[i];
+        var val = resultData[key];
+        if (val != null) {
+            TOPCO.setFormValue('FRM020', key, val);
+        }
     }
 
     return true;
