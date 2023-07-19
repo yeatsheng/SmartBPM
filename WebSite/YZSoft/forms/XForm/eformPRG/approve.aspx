@@ -17,6 +17,8 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         uceFormHeader.FormName = PageLangs.Get("eformRGP_FormName", "庶務請購單");
+
+        uceFormApply.Visible = string.IsNullOrEmpty(this.did);
     }
 
 </script>
@@ -33,6 +35,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eformPRG.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -43,7 +46,10 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <br />
                     <!-- 各表單內容 -->
+                    <div id="divResult"></div>
+                    <br />
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
@@ -61,21 +67,40 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
-                //暫存前事件
+                return DoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
-                //送件前事件
+                return DoTransaction(data);
             }
 
             TOPCO.FnsReady.push(function () {
+                //表單載入後事件
+                debugger;
                 var data = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0];
                 var params = {
                     cocode: data.Cocode,
                     forminstid: data.FormInstID,
                     docType: data.DocType,
                 };
-                //表單載入後事件
+                TOPCO.showLoading(true);
+                $.ajax({
+                    type: 'Get',
+                    url: '../../Handlers/eFormPRG.ashx?DateFormat=text&method=View',
+                    async: true,
+                    data: params,
+                    success: function (data) {
+                        var $target = $('div#divResult');
+                        $target.html('');
+                        $target.html($(TOPCO.convertToHTML(data)));
+                        TOPCO.showLoading(false);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        console.log(errorThrown);
+                        TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
+                        TOPCO.showLoading(false);
+                    }
+                });
             });
         </script>
     </form>

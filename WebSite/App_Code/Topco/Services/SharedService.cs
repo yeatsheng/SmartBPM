@@ -1,10 +1,12 @@
 ﻿using BPM.Client;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.UI;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
@@ -353,5 +355,41 @@ public class SharedService
         {
             return ee.Query<AttachFileModel>(sql, sqlParams);
         }
+    }
+    /// <summary>
+    /// 將指定使用者控件轉換輸出成html格式
+    /// </summary>
+    /// <param name="ctrlPath"></param>
+    /// <param name="ctrlProps"></param>
+    /// <param name="ctrlPrefixPath"></param>
+    /// <returns></returns>
+    public string ConvertUserCtrlToHtml(string ctrlPath, object ctrlProps = null, string ctrlPrefixPath = "~/YZSoft/forms/CommonUILibrary")
+    {
+        var uc = new UserControl();
+        var fullPath = ctrlPrefixPath + ctrlPath;
+        var ctrl = uc.LoadControl(fullPath);//載入對應的控件
+        var html = string.Empty;
+
+        if (ctrlProps != null)
+        {
+            var ctrlType = ctrl.GetType();
+            var props = ctrlProps.GetType().GetProperties();
+            foreach (var prop in props)
+            {
+                var name = prop.Name;
+                var value = prop.GetValue(ctrlProps, null);
+                ctrlType.GetProperty(prop.Name).SetValue(ctrl, value, null);
+            }
+        }
+
+        ctrl.DataBind();
+        using (var myTextWriter = new StringWriter(new StringBuilder()))
+        using (var myWriter = new HtmlTextWriter(myTextWriter))
+        {
+            ctrl.RenderControl(myWriter);//輸出控件html格式
+            html = myTextWriter.ToString();
+        }
+
+        return html;
     }
 }

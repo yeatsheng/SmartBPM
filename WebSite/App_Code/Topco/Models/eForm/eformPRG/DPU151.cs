@@ -33,8 +33,8 @@
 		public string CUNO { get; set; }
 		public string LST_CUNO { get; set; }
 		public string LST_ADRSEQ { get; set; }
-		public double? CURRAMT1 { get; set; }
-		public double? AMT1 { get; set; }
+		public decimal? CURRAMT1 { get; set; }
+		public decimal? AMT1 { get; set; }
 		public string MEMO { get; set; }
 		public string PAYMT1 { get; set; }
 		public string PAYMT2 { get; set; }
