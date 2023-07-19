@@ -174,6 +174,36 @@ order by d003.empno
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))//撈清單
         {
+
+            //錯誤
+            //            var sql = string.Format(@"SELECT C.Code, MAX(C.Title) AS Title, MAX(F.ContractName) AS ContractName,
+            //       MAX(F.SalesmanEmpNo) AS SalesmanEmpNo, MAX(F.SalesmanEmpName) AS SalesmanEmpName,
+            //       MAX(F.SalesmanExtNo) AS SalesmanExtNo, MAX(F.DestinationUserA) AS DestinationUserA
+            //FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
+            //INNER JOIN [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] A ON A.Cocode = C.CoCode AND A.FormInstID = C.FormInstID AND A.TaskID = C.TaskID
+            //INNER JOIN [TOPCO_BPM].[dbo].[FRM106] F ON C.Code = F.ContractCode
+            //WHERE C.CoCode = @CoCode
+            //AND A.ApplyEmpno = @EmpNo
+            //AND C.SignetStatus <> '0'
+            //AND C.SignetStatus <> '4'
+            //GROUP BY C.Code, F.ContractName, F.SalesmanEmpNo, F.SalesmanEmpName, F.SalesmanExtNo, F.DestinationUserA
+            //ORDER BY MAX(C.CurrentVersion) DESC
+
+
+            //                                        ");
+
+            //規格 錯誤
+            //            var sql = string.Format(@"SELECT C.Code, C.Title AS Title, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, M.SalesmanExtNo, M.DestinationUserA
+            //FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
+            //WHERE C.CoCode=@cocode AND (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) IN 
+            //(SELECT M.ContractCode FROM [TOPCO_BPM].[dbo].[FRM106] M
+            //INNER JOIN [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] A 
+            //ON A.Cocode=M.CoCode AND A.FormInstID=M.FormInstID AND A.TaskID=M.TaskID
+            //WHERE M.CoCode=@cocode AND A.ApplyEmpno=@EmpNo) 
+            //AND C.SignetStatus <> '0' and C.SignetStatus <> '4' 
+            //ORDER BY C.CurrentVersion DESC
+            //                                        ");
+
             //var sql = string.Format(@"SELECT* FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
 
             //            var sql = string.Format(@"SELECT c.Code, c.Title AS Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
@@ -189,6 +219,7 @@ order by d003.empno
 
             //");
 
+            //可使用GIT
             var sql = string.Format(@"SELECT C.Code, MAX(C.Title) AS Title, MAX(F.ContractName) AS ContractName,
                                         MAX(F.SalesmanEmpNo) AS SalesmanEmpNo, MAX(F.SalesmanEmpName) AS SalesmanEmpName,
                                         MAX(F.SalesmanExtNo) AS SalesmanExtNo, MAX(F.DestinationUserA) AS DestinationUserA
@@ -246,7 +277,7 @@ order by d003.empno
     /// </summary>
     /// <param name="empno">工號</param>
     /// <returns></returns>
-    public string GetExtNo(string cocode,string empno)//049
+    public string GetExtNo(string cocode,string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {

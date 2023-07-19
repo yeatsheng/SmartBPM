@@ -34,7 +34,6 @@ public class eForm106 : YZServiceHandler
         _frmSrv = new FRM106Service(_dbSrv);
         _processSrv = new ProcessService();
     }
-    //054
     public object DoTransaction(HttpContext context)//控制流程，另一檔案FRM106DestinationUser裡控制
     {
         var yzReq = new YZRequest(context);
