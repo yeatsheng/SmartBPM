@@ -62,7 +62,7 @@ public class eForm056 : YZServiceHandler
         public bool success { get; set; }
         public string DestinationUserA { get; set; }
         public string cosignusers { get; set; }
-        public string hiredatedayofweek { get; set; }
+        
     }
 
     public void SetAssistListCache(HttpContext context)

@@ -1,20 +1,28 @@
 ﻿var formId = "FRM056";
-debugger;
+$(document).ready(function () {
+    TOPCO.FnBeforeDraft = function (data) {
+        return applyDoTransaction(data);
+    }
+
+    TOPCO.FnBeforeSubmit = function (data) {
+        return applyDoTransaction(data);
+    }
+});
+
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
-    fillD1Table(data);
-
+    debugger;
     if (!validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM056', 'DestinationUserA', resultData.DestinationUserA);
-    TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.cosignusers);
+    //TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.cosignusers);
 
     return true;
 }
 function approveDoTransaction(data) {
-    UpdateD1Table(data);
+
 
     TOPCO.tempData = data;
 
@@ -35,16 +43,19 @@ function atcApplyProveEmpNoOnChange(e, row, text) {
     var EMPNAMEC = row.EMPNAMEC;
     var HIREDATE = row.HIREDATE;
 
-    var birthdayTW = formatDateToTaiwanese(BIRTHDAY);
+    var birthdayAD = formatDateToAD(BIRTHDAY);
     var HIREDATETW = formatDateToTaiwanese(HIREDATE) + '~現在';
+    var HIREDATEAD = formatDateToAD(HIREDATE);
 
     $('#txtNAame input').val(EMPNAMEC);
-    $('#txtBirthDate input').val(birthdayTW);
+    //$('#lblBirthDate input').val(birthdayTW);
+    $('#txtBirthDate input').val(birthdayAD);
     $('#txtBirthPlace input').val(BIRTHPLACE);
     $('#txtIDCard input').val(EMPID);
     $('#txtServiceUnit input').val(DEPTABBV);
     $('#txtJobTitle input').val(DUTYSCRIPT);
-    $('#txtStartServiceDate input').val(HIREDATETW);
+    $('#tempStartServiceDate input').val(HIREDATETW);
+    $('#txtStartServiceDate input').val(HIREDATEAD);
 }
 
 function formatDateToTaiwanese(dateString) {
@@ -55,11 +66,17 @@ function formatDateToTaiwanese(dateString) {
     const year = parseInt(dateString.substr(0, 4), 10);
     const month = parseInt(dateString.substr(4, 2), 10);
     const day = parseInt(dateString.substr(6, 2), 10);
-    const taiwaneseYear = year - 1911; // 西元年份转换为民国年份
-
+    const taiwaneseYear = year - 1911; // 西元年份轉民國年份
     return '民國' + taiwaneseYear + '年' + month + '月' + day + '日';
 }
-
+function formatDateToAD(dateString) {
+    debugger;
+    const year = dateString.substring(0, 4);
+    const month = dateString.substring(4, 6);
+    const day = dateString.substring(6, 8);
+    const ADdayVal = year + '-' + month + '-' + day + ' 00:00:00.000'; 
+    return ADdayVal;
+}
 
 
 function GetDatetimeNow() {
@@ -96,6 +113,7 @@ function formatInputDate(date) {
 
 function ApplyProveEmpStatusChange(val, e, target) { //切換離職、在職人員
     debugger;
+    var empnoVal = $('#atcExcludeDept').find('input');
     //var empnoVal = $('#atcApplyProveEmpNo$txt_Value input');
     //alert(empnoVal);
     //var empnoVal = $('#atcContractCode_txt_Text input');
