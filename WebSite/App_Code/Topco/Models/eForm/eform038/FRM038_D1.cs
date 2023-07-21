@@ -1,9 +1,17 @@
 public class FRM038_D1
 {
-    public string TaskID { get; set; }
-    public string SN { get; set; }
-    public string Item { get; set; }
-    public string ItemName { get; set; }
-    public string Score { get; set; }
-    public string XUser { get; set; }
+    public string Cocode { get; set; }
+    public string FormInstId { get; set; }
+    public int Doc_seq { get; set; }
+    public string Face { get; set; }
+    public string Obj_des { get; set; }
+    public string KPI_no { get; set; }
+    public string KPI_des { get; set; }
+    public string obj_type { get; set; }
+    public string cal_type { get; set; }
+    public int s_weight { get; set; }
+    public string standa_a { get; set; }
+    public string standa_b { get; set; }
+    public string standa_c { get; set; }
+    public string plan_memo { get; set; }
 }

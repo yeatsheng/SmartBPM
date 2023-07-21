@@ -24,7 +24,18 @@
         var srv = new FRM038Service(_dbSrv);
 
         hfJsonFormData.Value = GetJsonFormData<Form038Data>();
-        hfCocode.Value = _tamSrv.LoginUser.CoCode;  
+        hfCocode.Value = _tamSrv.LoginUser.CoCode;
+
+        tableD1.SetGridAttr(d1Table);
+        txtFace.XDataBind = txtFace.GetBPMBindingString(d1Table);
+        txtObj_des.XDataBind = txtObj_des.GetBPMBindingString(d1Table);
+        txtKPI_no.XDataBind = txtKPI_no.GetBPMBindingString(d1Table);
+        txtKPI_des.XDataBind = txtKPI_des.GetBPMBindingString(d1Table);
+        txtS_weight.XDataBind = txtS_weight.GetBPMBindingString(d1Table);
+        txtStanda_a.XDataBind = txtStanda_a.GetBPMBindingString(d1Table);
+        txtStanda_b.XDataBind = txtStanda_b.GetBPMBindingString(d1Table);
+        txtStanda_c.XDataBind = txtStanda_c.GetBPMBindingString(d1Table);
+        txtPlan_memo.XDataBind = txtPlan_memo.GetBPMBindingString(d1Table);
 
         uceFormHeader.FormName = PageLangs.Get("eform038_FormName", "目標管理卡");
     }
@@ -43,7 +54,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform038.js?20230721001"></script>
+    <script src="../../scripts/eForm/eform038.js?20230721002"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -66,7 +77,7 @@
                         <a href="#box_aims" class="tab_aims"><b>A</b>目標70%</a> <a href="#box_mode" class="tab_mode">
                             <b>B</b>行為30%</a> <a href="#box_plan" class="tab_plan"><b>P</b>未來發展計劃</a>
                     </div>
-                    <div>                            
+                    <div>
                         <h3>
                             <b>A</b><span>目標達成</span><input name="txtWT_Face1" type="text" value="0" maxlength="2" readonly="readonly" id="txtWT_Face1" style="width: 30px; padding-left: 4px; color: #cc0000">%<span id="Label6">(目前)</span>
                             <span>預設</span>
@@ -75,8 +86,8 @@
                         </h3>
                     </div>
                     <div class="row TBborder">
-                        <div class="col-1"><span>項目</span></div>                        
-                        <div class="col-11">                     
+                        <div class="col-1"><span>項目</span></div>
+                        <div class="col-11">
                             <div class="row">
                                 <div class="col-5"><span>成果責任</span></div>
                                 <div class="col-5"><span>KPI 目標</span></div>
@@ -93,7 +104,7 @@
                         <input type="button" name="btnAddGoalItem" value="+新增項目" id="btnAddGoalItem" onclick="addMBOItem('A');">
                     </div>
                     <div style="height: 1rem;"></div>
-                    <div>                  
+                    <div>
                         <h3>
                             <b>B</b><span>行為表現</span><input name="txtWT_Face2" type="text" value="22" maxlength="2" readonly="readonly" id="txtWT_Face2" style="width: 30px; padding-left: 4px; color: #cc0000">%<span id="lblCurrentWT_Face2">(目前)</span>
                             <span>預設</span>
@@ -102,8 +113,8 @@
                         </h3>
                     </div>
                     <div class="row TBborder">
-                        <div class="col-1"><span>項目</span></div>                        
-                        <div class="col-11">                     
+                        <div class="col-1"><span>項目</span></div>
+                        <div class="col-11">
                             <div class="row">
                                 <div class="col-5"><span>改善目標</span></div>
                                 <div class="col-5"><span>行為表現目標</span></div>
@@ -119,14 +130,15 @@
                         <input type="button" name="btnActionView" value="預覽" id="btnActionView" />
                         <input type="button" name="btnAddActionItem" value="+新增項目" id="btnAddActionItem" onclick="addMBOItem('B');" />
                     </div>
-                    <div style="height: 1rem;"></div>                        
+                    <div style="height: 1rem;"></div>
                     <div class="row TBborder">
-                        <div class="col-1"><span>項目</span></div>                        
+                        <div class="col-1"><span>項目</span></div>
                         <div class="col-11"><span>回顧與展望</span></div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-1"><span>內容</span></div>
-                        <div class="col-11"><aspxform:XTextBox ID="txtFuture" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox></div>
+                        <div class="col-11">
+                            <aspxform:XTextBox ID="txtFuture" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox></div>
                     </div>
                     <div style="height: 1rem;"></div>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
@@ -135,9 +147,9 @@
                     <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="True"></uc3:uceFormApply>
                     <div style="display: block;">
                         <input class="hidden" id="hidFaceACurrentIndex" />
-                        <input class="hidden" id="hidFaceBCurrentIndex" />       
-                        <input type="hidden" id="hfJsonFormData" runat="server">                 
-                        <input type="hidden" id="hfCocode" runat="server">                 
+                        <input class="hidden" id="hidFaceBCurrentIndex" />
+                        <input type="hidden" id="hfJsonFormData" runat="server">
+                        <input type="hidden" id="hfCocode" runat="server">
                         <table id="tableD1" runat="server" class="w-100">
                             <tbody>
                                 <tr>
@@ -201,12 +213,12 @@
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
-                return doTemporarySave(data);
+                return applyDoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
-                return doTransaction(data);
+                return applyDoTransaction(data);
             }
             TOPCO.FnsReady.push(function () {
                 $('#hidFaceACurrentIndex').val('1');

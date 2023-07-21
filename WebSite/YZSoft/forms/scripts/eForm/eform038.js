@@ -1,49 +1,11 @@
-﻿function addD1Row(face) {
-    var grid = agent.findGridFromTableName('', 'FRM038_D1');//取得BPM明細物件
-    var length = agent.findGridFromTableName('', 'FRM038_D1').getBlockCountDom();//獲取當前明細表總行數
+﻿function applyDoTransaction(data) {
+    TOPCO.tempData = data;
 
-    //    grid.insertBlockAbove(0, 1);//在第一行前面添加一行
-    //    $("div[id=lblExpfinishDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpExpfinishDate input').val())));
-    //    $("div[id=hidExpfinishDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpExpfinishDate input').val())));
-    //    $("div[id=lblExpfinishHourD]").eq(0).find('span').text($('#txtExpfinishHour input').val());
-    //    if ($('#dtpActfinishDate input').val() != '') {
-    //        $("div[id=lblActfinishDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpActfinishDate input').val())));
-    //        $("div[id=hidActfinishDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpActfinishDate input').val())));
-    //    }
-    //    if ($('#dtpDeliveryDate input').val() != '') {
-    //        $("div[id=lblDeliveryDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpDeliveryDate input').val())));
-    //        $("div[id=hidDeliveryDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpDeliveryDate input').val())));
-    //    }
+    //if (!validation(data)) return false;
 
-    //    var $uctUpdateList_hidData = $("div[id=uctUpdateList_hidData]").eq(0).find('textarea');
-    //    $uctUpdateList_hidData.val($('#txtUpdateList textarea').val());
-    //    XFormOnChange(document.getElementById('uctUpdateList_hidData'));
+    var resultData = TOPCO.ajax('../../Handlers/eForm038.ashx?method=DoTransaction', data['FormData']);
 
-    //    $("div[id=lblExpfinishDateD]").eq(0).find('span').addClass('text-primary');
-    //    $("div[id=lblExpfinishHourD]").eq(0).find('span').addClass('text-primary');
-    //    $("div[id=lblActfinishDateD]").eq(0).find('span').addClass('text-primary');
-    //    $("div[id=lblDeliveryDateD]").eq(0).find('span').addClass('text-primary');
-    //    $("div[id=lblUpdateList]").eq(0).find('span').addClass('text-primary');
-    //    $("div[id=uctUpdateList_lblData]").eq(0).addClass('text-primary');
-    //    $("div[id=lblXDateTime]").eq(0).find('span').text(today);
-    //    $("div[id=hidXDateTime]").eq(0).find('input').val(today);
-    //    $("div[id=hidDocSeq]").eq(0).find('input').val($('#hidDataTid').val() + '_' + length);
-    //    for (var i = 1; i < grid.Blocks.length; i++) {
-    //        $("div[id=lblExpfinishDateD]").eq(i).find('span').removeClass('text-primary');
-    //        $("div[id=lblExpfinishHourD]").eq(i).find('span').removeClass('text-primary');
-    //        $("div[id=lblActfinishDateD]").eq(i).find('span').removeClass('text-primary');
-    //        $("div[id=lblDeliveryDateD]").eq(i).find('span').removeClass('text-primary');
-    //        $("div[id=lblUpdateList]").eq(i).find('span').removeClass('text-primary');
-    //        $("div[id=uctUpdateList_lblData]").eq(i).removeClass('text-primary');
-    //    }
-    //    //$('#dtpExpfinishDate input').val('');
-    //    //$('#txtExpfinishHour input').val('');
-    //    //$('#dtpActfinishDate input').val('');
-    //    //$('#dtpDeliveryDate input').val('');
-    //    $('#txtUpdateList textarea').val('');
-
-    //    PostSave(this, false);
-    //}
+    return false;
 }
 
 function addMBOItem(face, defMBOs) {
@@ -191,6 +153,17 @@ function getAppendMBOItemFaceBHtml(itemSeq) {
 }
 function saveMBOItem() {
     let totalCount = $('div[name=MBOItem]').length;
+
+    var grid = agent.findGridFromTableName('', 'FRM038_D1');//取得BPM明細物件
+    var domCount = grid.getBlockCountDom();
+
+    if (totalCount != domCount) {
+        agent.findGridFromTableName('', 'FRM038_D1').clearBlocks();
+        for (var i = 0; i <= parseInt(totalCount) - 1; i++) {
+            grid.appendBlock(0);
+        }
+    }
+
     for (var i = 0; i < totalCount; i++) {
         let face = $('div[name=MBOItem]').eq(i).parent().eq(0).attr('id').replace('mboFace', '').replace('Table', '')
         let objDesc = $('div[name=MBOItem]').eq(i).find('textarea[name=objDes]').val();
@@ -203,10 +176,22 @@ function saveMBOItem() {
         let standaC = $('div[name=MBOItem]').eq(i).find('input[name=standaC]').val();
 
         console.log('index=' + (i + 1) + ', face=' + face + ', objDesc=' + objDesc + ', kpiNo=' + kpiNo + ', kpiDes=' + kpiDes + ', sWeight=' + sWeight + ', planMemo=' + planMemo + ', standaA=' + standaA + ', standaB=' + standaB + ', standaC=' + standaC);
+
+
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[1].setValue(face);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[2].setValue(objDesc);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[3].setValue(kpiNo);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[4].setValue(kpiDes);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[5].setValue(sWeight);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[6].setValue(standaA);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[7].setValue(standaB);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[8].setValue(standaC);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[9].setValue(planMemo);
     }
 }
 
 function getDefaultMBOItems(data) {
+    debugger;
     var frm038 = data.FRM038;
     var resultData = TOPCO.ajax('../../Handlers/eForm038.ashx?method=GetDefaultMBO&cocode=' + frm038.Cocode + '&obj_year=' + frm038.Obj_year + '&obj_ver=' + frm038.Obj_ver + '&role_no=' + frm038.Role_no);
 
@@ -224,7 +209,7 @@ function getDefaultAppendMBOItemFaceAHtml(itemSeq, mboItem) {
     mboHtml += '            <div class="row">';
     mboHtml += '                <div class="col-5"><textarea name="objDes" readonly>' + mboItem.OBJ_DES + '</textarea></div>';
     mboHtml += '                <div class="col-5"><textarea name="kpiDes" readonly>' + mboItem.KPI_DES + '</textarea></div>';
-    mboHtml += '                <div class="col-5"><select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_NO + '"></option></select><textarea name="kpiDes" readonly>' + mboItem.KPI_DES + '</textarea></div>';    mboHtml += '                <div class="col-1"></div>';
+    mboHtml += '                <div class="col-5"><select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_NO + '"></option></select><textarea name="kpiDes" readonly>' + mboItem.KPI_DES + '</textarea></div>'; mboHtml += '                <div class="col-1"></div>';
     mboHtml += '            </div>';
     mboHtml += '            <div class="row">';
     mboHtml += '                <div class="col-5"><span>行動計畫</span></div>';
@@ -308,10 +293,9 @@ function ddlKPINoChange(kpiOption) {
     } else {
         $(kpiOption).next().hide();
         $(kpiOption).next().val(kpiDes);
-    }    
+    }
 }
 function sWeightChange(face) {
-    debugger;
     let sWeights = $("#mboFace" + face + "Table").find('input[name=sWeight]');
     let tWeight = 0;
     for (var i = 0; i < sWeights.length; i++) {

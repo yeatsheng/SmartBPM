@@ -42,6 +42,14 @@ public class eForm038 : YZServiceHandler
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
 
+        //送出 & 同意
+        //1. 存入dbg611 dbg612
+        //2. 更新考核平台EVALUATION_FORMID_MAPPING
+        //3. 傳回下一關主管
+
+        //上呈
+        //1. 傳回下一關主管
+
         //result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
 
         return result;
