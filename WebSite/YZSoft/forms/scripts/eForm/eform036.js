@@ -243,6 +243,7 @@ function SystemValueChange(val, e, target) {
     }
     //ERP、TT、POS系統
     if (val === '0' || val === '6') {
+        $('#ddlPlatFormId select').val('');
         $('.ERPTT').removeClass('d-none');
         $('#divD1').removeClass('d-none');
         $('#tableData').addClass('d-none');
@@ -451,7 +452,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     else if (change === 'CalendarPicker') {
         var now = new Date(); //當前日期
         var today = formatInputDate(now,'Y');
-        $(target).parent().find('#dtpChange').val(today);
+        //$(target).parent().find('#dtpChange').val(today);
         $(target).parent().find('#ddlChangeData3').addClass('d-none');
         $(target).parent().find('.DateElement').removeClass('d-none');
     }
@@ -627,7 +628,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                             var now = new Date(); //當前日期
                             var today = formatInputDate(now, 'Y');
                             $(table).find('tr .DateElement:eq(' + count + ')').removeClass('d-none');
-                            $(table).find('tr #dtpChange:eq(' + count + ')').val(today);
+                            //$(table).find('tr #dtpChange:eq(' + count + ')').val(today);
                             $(table).find('tr #hidChangeData1:eq(' + count + ') textarea').val(formatInputDate(now));
                         }
                     }
