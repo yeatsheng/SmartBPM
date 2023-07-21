@@ -30,10 +30,53 @@ public class FRM056Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form056Data formData)
     {
-        var bpChainId = "supers-6";
+        //var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
+        //var bpChainId = "";
+        ////var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+
+        //if (formData.APP_EFORM_COMMON.Cocode == "H")
+        //{
+        //    bpChainId = "supers-3";
+        //}
+        //else if (formData.APP_EFORM_COMMON.Cocode != "X" || formData.APP_EFORM_COMMON.Cocode != "T" || formData.APP_EFORM_COMMON.Cocode != "Z" || formData.APP_EFORM_COMMON.Cocode != "G")
+        //{
+
+
+        //    //申請人職等<6 ，且 下一位簽核者為集董：跳過集董
+        //}
+        //else {
+        //    bpChainId = "supers-1";
+        //}
+
+        //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        //if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        //return nextUsers;
+
+        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
+        var bpChainId = "";
+
+        if (formData.APP_EFORM_COMMON.Cocode == "H")
+        {
+            bpChainId = "supers-1";
+        }
+        else if (formData.APP_EFORM_COMMON.Cocode != "X" || formData.APP_EFORM_COMMON.Cocode != "T" || formData.APP_EFORM_COMMON.Cocode != "Z" || formData.APP_EFORM_COMMON.Cocode != "G")
+        {
+            bpChainId = "supers-3";
+            //申請人職等<6 ，且 下一位簽核者為集董：跳過集董
+        }
+        else
+        {
+            bpChainId = "supers-1";
+
+        }
+
+
+
+        //var bpChainId = "supers-6";
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
+
     }
     /// <summary>
     /// 取得相關會簽人員的簽核資訊
@@ -56,10 +99,86 @@ public class FRM056Service
                        order by d003.cocode,d003.deptno,d003.empno
         ", empno);
 
-
+        //where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate is null 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             return ee.ExecuteDataTable(sql);
+        }
+    }
+    //public DataTable GetEndServiceDate1(string empno)//撈離職日
+    //{
+    //    var sql = string.Format(@"
+    //                    select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
+    //                    from dcd003$master d003　
+    //                      inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+    //                          where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate <> ''
+    //                   order by d003.cocode,d003.deptno,d003.empno
+    //    ", empno);
+
+
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        return ee.ExecuteDataTable(sql);
+    //    }
+
+    //}
+    public string GetEndServiceDate(string empno)//撈離職日
+    {
+        var sql = string.Format(@"
+                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
+                        from dcd003$master d003　
+                          inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+                              where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate <> ''
+                       order by d003.cocode,d003.deptno,d003.empno
+        ", empno);
+
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result.ToString();
+        }
+
+    }
+    public DataTable GetHRDEPT11(string empno)
+    {
+        var sql = string.Format(@"
+                        SELECT empno, empnamec 
+                        from dcd003$master d003　
+                          WHERE cocode IN ('A') 
+                              AND deptno LIKE '0023_'
+                       AND empno = '{0}' 
+        ", empno);
+
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+
+
+            //return !(DT == null || DT.Rows.Count.Equals(0));
+
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+    public bool GetHRDEPT(string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"
+                        SELECT empno, empnamec 
+                        from dcd003$master d003　
+                          WHERE cocode IN ('A') 
+                              AND deptno LIKE '0023_'
+                       AND empno = '{0}' 
+        ", empno);
+
+            //var sqlParams = new
+            //{
+            //    cocode = cocode,
+            //    deptno = deptno,
+            //    empno = empno
+            //};
+            return ee.ExecuteDataTable(sql).Rows.Count > 0;
         }
     }
     //起始籍貫
@@ -89,6 +208,8 @@ public class FRM056Service
         }
 
     }
+
+    
 
     public DataTable GetCorporation(List<string> cocodes)
     {
@@ -130,17 +251,35 @@ public class FRM056Service
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
+    public DataTable GetStartServiceEmpnoList(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @"select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
+                        from dcd003$master d003　
+                          inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+                              where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate IS NULL
+                       order by d003.cocode,d003.deptno,d003.empno";
+
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParams); ;
+        }
+    }
     public DataTable GetEmpnoList(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sql = @"SELECT B.DEPTABBV as deptname, A.EMPNO, A.EMPNAMEC
-FROM DCD003$MASTER A, DCD002$MASTER B 
-WHERE A.COCODE = B.COCODE AND A.DEPTNO = B.DEPTNO AND A.COCODE=:COCODE
-AND A.QUITDATE IS NULL
-AND SUBSTR(EMPNO, 1,1) NOT IN  (' ', '!', '#', '*', '?', '@')
-AND A.ESTATUS <> 3
-ORDER BY A.EMPNO";
+
+            var sql = @"select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
+                        from dcd003$master d003　
+                          inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+                              where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate IS NOT NULL
+                       order by d003.cocode,d003.deptno,d003.empno";
+
             var sqlParams = new
             {
                 cocode = cocode

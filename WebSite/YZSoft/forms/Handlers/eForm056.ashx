@@ -64,16 +64,41 @@ public class eForm056 : YZServiceHandler
         public string cosignusers { get; set; }
         
     }
+    public object GetEndServiceDate(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var ApplyProveEmpNo = yzReq.GetString("ApplyProveEmpNo");
+        //var cocode = yzReq.GetString("cocode");
+
+        return new QUITDATEInfo
+        {
+            success = true,
+            EndServiceDate = _frmSrv.GetEndServiceDate(ApplyProveEmpNo),
+
+        };
+    }
+    class QUITDATEInfo
+    {
+        public bool success { get; set; }
+        public string EndServiceDate { get; set; }
+
+    }
 
     public void SetAssistListCache(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var cacheName = yzReq.GetString("cacheName", "");
         var cocode = yzReq.GetString("newcocode");
-
-        //TODO 依照傳遞過來的參數抓出對應的資料
         var dt = _frmSrv.GetEmpnoList(cocode);
-
+        HttpContext.Current.Session[cacheName] = dt;
+    }
+    public void SetStartServiceDateCache(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var cocode = yzReq.GetString("newcocode");
+        var dt = _frmSrv.GetStartServiceEmpnoList(cocode);
         HttpContext.Current.Session[cacheName] = dt;
     }
 

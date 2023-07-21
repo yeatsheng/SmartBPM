@@ -21,6 +21,11 @@
 
         var srv = new FRM056Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform056_FormName", "服務證明單");
+        if (!srv.GetHRDEPT(LoginUser.UserID)) {
+            //沒東西
+            div_ApplyProve.Visible = false;
+        }
+
         cocode = LoginUser.CoCode;
         txtNAame.Text = LoginUser.UserName;
 
@@ -36,12 +41,31 @@
         txtJobTitle.Text = LoginUser.UserDutyScript;//職稱
         txtServiceUnit.Text = LoginUser.UserDeptName;//服務單位
 
-        var StartServiceDatVal = LoginUser.HireDate;
+        var StartServiceDatVal = LoginUser.HireDate;//到職  QUITDATE
         var StartServiceDatTW = ConvertToTaiwaneseDate(StartServiceDatVal);
+        //var EndServiceDateVal = srv.GetEndServiceDate(LoginUser.UserID);//離職日
         tempStartServiceDate.Text = StartServiceDatTW + "~現在";//任職期間
+                                                              //離職人不會發起表單故不需寫在pageload
+
+        //var formData = GetFormData<Form056Data>();
+        //var ApplyProveEmpStatusIdVal = formData.FRM056.ApplyProveEmpStatusId;
+        //if (ApplyProveEmpStatusIdVal == "N") {
+        //    rblApplyProveEmpStatusId_SelectedIndexChanged(srv);
+        //}
 
 
-        var hireDateStr = LoginUser.HireDate; 
+        //if (EndServiceDateVal == "")
+        //{
+
+        //    txtEndServiceDate.Text = "現在";
+        //}
+        //else {
+        //    tempStartServiceDate.Text = StartServiceDatTW + EndServiceDateVal;
+        //    txtEndServiceDate.Text = EndServiceDateVal;
+        //}
+
+
+        var hireDateStr = LoginUser.HireDate;
         DateTime hireDate = DateTime.ParseExact(hireDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
         var formattedDate = hireDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
         txtStartServiceDate.Text = formattedDate;
@@ -53,7 +77,9 @@
         txtServiceUnit.XDataBind = txtServiceUnit.GetBPMBindingString(masterTable);
         txtJobTitle.XDataBind = txtJobTitle.GetBPMBindingString(masterTable);
         txtStartServiceDate.XDataBind = txtStartServiceDate.GetBPMBindingString(masterTable);
+        txtEndServiceDate.XDataBind = txtEndServiceDate.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
+        txtEndServiceDate.XDataBind = txtEndServiceDate.GetBPMBindingString(masterTable);
 
         atcApplyProveEmpNo.XDataBindText = atcApplyProveEmpNo.GetBPMBindingString(tableName: masterTable, colName: "ApplyProveEmpName");
         atcApplyProveEmpNo.XDataBindValue = atcApplyProveEmpNo.GetBPMBindingString(tableName: masterTable, colName: "ApplyProveEmpNo");
@@ -61,6 +87,9 @@
         atcApplyProveEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號") });
         atcApplyProveEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
+        atcApplyProveEmpNo.XDataBindText = atcApplyProveEmpNo.GetBPMBindingString(masterTable, colName: "ApplyProveEmpName");
+        atcApplyProveEmpNo.XDataBindValue = atcApplyProveEmpNo.GetBPMBindingString(masterTable, colName: "ApplyProveEmpNo");
+        
 
         //foreach (ListItem listItem in rblGender.Items)
         //{
@@ -82,6 +111,8 @@
         //atcApplyProveEmpNo.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
 
     }
+
+   
 
     public static string ConvertToTaiwaneseDate(string inputDate)
     {
@@ -113,7 +144,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform056.js?20230719003"></script>
+    <script src="../../scripts/eForm/eform056.js?20230719005"></script>
     <style>
         #txtStartServiceDate {
             display: none;
@@ -138,7 +169,7 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="B" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <br />
 
-                    <div class="row TBborder">
+                    <div class="row TBborder" runat="server" id="div_ApplyProve">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm056_Delegate", "查詢員工工號")%>                           
                         </div>
@@ -148,7 +179,7 @@
                             </cc1:AutoComplete>
                             </div>
                             <div class="col-6 ContentA AlignL">
-                            <span runat="server" id="quitSpan">
+                            <span  >
                                 <aspxform:XTextBox ID="hidApplyProveEmpStatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblApplyProveEmpStatusId" runat="server" RepeatDirection="Horizontal" Width="166px">
                                     <asp:ListItem Value="Y" id="rblApplyProveEmpStatusId_Y" type="radio" name="ApplyProveEmpStatusIdOptions" Text="在職員工" Selected="True"></asp:ListItem>
@@ -211,6 +242,9 @@
                             <aspxform:XTextBox ID="tempStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="tempQuitdate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
+
+                            <aspxform:XTextBox ID="tempEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">

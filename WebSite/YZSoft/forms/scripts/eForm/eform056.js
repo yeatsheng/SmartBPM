@@ -33,7 +33,7 @@ function approveDoTransaction(data) {
 function atcApplyProveEmpNoOnChange(e, row, text) {
     debugger;
     //切換人員塞入值
-
+    var EMPNO = row.EMPNO;
     var EMPNAMEC = row.EMPNAMEC;
     var BIRTHDAY = row.BIRTHDAY;
     var BIRTHPLACE = row.BIRTHPLACE;
@@ -45,7 +45,21 @@ function atcApplyProveEmpNoOnChange(e, row, text) {
 
     var birthdayAD = formatDateToAD(BIRTHDAY);
     var HIREDATETW = formatDateToTaiwanese(HIREDATE) + '~現在';
+    var HIREDATETW1 = formatDateToTaiwanese(HIREDATE) + '~';//離職用
     var HIREDATEAD = formatDateToAD(HIREDATE);
+
+    var QUITDATE = row.QUITDATE;
+    
+
+    if (QUITDATE != '') {//已離職
+        var QUITDATETW = formatDateToTaiwanese(QUITDATE);
+        var QUITDATEAD = formatDateToAD(QUITDATE);
+        $('#tempEndServiceDate input').val(QUITDATEAD);
+        $('#tempStartServiceDate input').val(HIREDATETW1);
+    }
+    else {
+        $('#tempStartServiceDate input').val(HIREDATETW);
+    }
 
     $('#txtNAame input').val(EMPNAMEC);
     //$('#lblBirthDate input').val(birthdayTW);
@@ -54,12 +68,14 @@ function atcApplyProveEmpNoOnChange(e, row, text) {
     $('#txtIDCard input').val(EMPID);
     $('#txtServiceUnit input').val(DEPTABBV);
     $('#txtJobTitle input').val(DUTYSCRIPT);
-    $('#tempStartServiceDate input').val(HIREDATETW);
+    
     $('#txtStartServiceDate input').val(HIREDATEAD);
+    $('#tempEndServiceDate input').val(QUITDATETW);
+
+    
 }
 
 function formatDateToTaiwanese(dateString) {
-    debugger;
     if (dateString.length !== 8) {
         throw new Error("Invalid date format. The input should be in the format 'YYYYMMDD'.");
     }
@@ -70,7 +86,6 @@ function formatDateToTaiwanese(dateString) {
     return '民國' + taiwaneseYear + '年' + month + '月' + day + '日';
 }
 function formatDateToAD(dateString) {
-    debugger;
     const year = dateString.substring(0, 4);
     const month = dateString.substring(4, 6);
     const day = dateString.substring(6, 8);
@@ -113,17 +128,23 @@ function formatInputDate(date) {
 
 function ApplyProveEmpStatusChange(val, e, target) { //切換離職、在職人員
     debugger;
-    var empnoVal = $('#atcExcludeDept').find('input');
-    //var empnoVal = $('#atcApplyProveEmpNo$txt_Value input');
-    //alert(empnoVal);
-    //var empnoVal = $('#atcContractCode_txt_Text input');
-    //alert(empnoVal);
+    $('#atcApplyProveEmpNo input').val('');
+
     if (val == 'N')//離職
     {
-        //要去檢查有沒有離職日quitdate
+        var cocode = "A";
+        var assistCacheName = atcApplyProveEmpNo_txt_Text_parameter.extraParams.cacheName;
+        TOPCO.clearAutoComplete($('#atcApplyProveEmpNo'));
+        TOPCO.ajax('../../Handlers/eForm056.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
+    }
+    if (val == 'Y')//在職重撈
+    {
+        var cocode = "A";
+        var assistCacheName = atcApplyProveEmpNo_txt_Text_parameter.extraParams.cacheName;
+        TOPCO.clearAutoComplete($('#atcApplyProveEmpNo'));
+        TOPCO.ajax('../../Handlers/eForm056.ashx?method=SetStartServiceDateCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
     }
 
-    //$(target).find('input').val($(target).parent().find('select option:selected').text());
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
