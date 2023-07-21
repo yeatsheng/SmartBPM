@@ -1851,8 +1851,8 @@ input[type=date]::-webkit-clear-button {
 
 .FBtn {
     position: fixed;
-    top: 120px;
-    right: 0;
+    top: 1%;
+    right: 1%;
 }
 
 @media (max-width: 768px) {
