@@ -18,10 +18,17 @@
 
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
-        var yyyyMM = $('#hidYYYY').find('input').val() + '-' + $('#hidMM').find('input').val();
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', yyyyMM + ' ' + data.FormData.APP_EFORM_COMMON.ApplyDeptName + $('#hidFormName').val());
-        TOPCO.setFormValue('FRM020', 'DestinationUserB', resultData.DestinationUserB);
-        TOPCO.setFormValue('FRM020', 'DestinationUserA', resultData.DestinationUserA);
+        var yyyyMM = $('#hidYYYY').find('input').val() + '-' + $('#hidMM').find('input').val(); 
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', yyyyMM + ' ' + data['FormData']['FRM020'].DeptName + $('#hidFormName').val()); 
+    }
+
+    //更新各節點簽核人員
+    for (let i = 0; i < Object.keys(resultData).length; i++) {
+        var key = Object.keys(resultData)[i];
+        var val = resultData[key];
+        if (val != null) {
+            TOPCO.setFormValue('FRM020', key, val);
+        }
     }
 
     return true;
@@ -112,6 +119,7 @@ function atcDempNoValueChange(e, row, text) {
         $('#hidGroupDeptName input').val(row.GROUPNAME);
         $('#hidLeader input').val(row.LEADER);
         $('#hidLeaderName input').val(row.LEADERNAME);
+        $('#txtDeptName input').val(row.DEPTABBV);
         checkPostRPTIsDiff();
         $('#loadingModal').on('hidden.bs.modal', function (e) {
             $('#atcChargeEmp input').focus();
@@ -122,6 +130,8 @@ function atcChargeEmpValueChange(e, row, text) {
     if (row != null) {
         $('#hidChargeEmp input').val(row.EMPNO);
         $('#hidChargeEmpName input').val(row.EMPNAMEC);
+        $('#hidChargeDeptNo input').val(row.DEPTNO);
+        $('#hidChargeDeptName input').val(row.DEPTABBV);
     }
 
 }
