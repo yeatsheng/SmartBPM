@@ -64,7 +64,7 @@ public class FRM020Service
         {
             bpChainId = "supers-1"; //supers-1 簽到執行長等級
         }
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.FRM020.DeptNo, formData.FRM020.ChargeEmp);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.FRM020.ChargeDeptNo, formData.FRM020.ChargeEmp);
         var nextUsersList = nextUsers.Split(';').ToList();
         nextUsersList.Remove(ChargeEmpNo);
         nextUsersList.Insert(0, ChargeEmpNo);
@@ -99,6 +99,7 @@ public class FRM020Service
                              )a left join TOPCO_BPM.dbo.FRM020_D1 b on a.TaskID=b.TaskID
                           )b on a.Acct_Attr_id=b.acct_attr_id
                           where CoCode=@CoCode and DeptNo=@DeptNo and YM=@YM
+                          order by a.Acct_Attr_id
 
                                 ");
 
