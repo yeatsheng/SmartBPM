@@ -37,6 +37,8 @@
         txtStanda_c.XDataBind = txtStanda_c.GetBPMBindingString(d1Table);
         txtPlan_memo.XDataBind = txtPlan_memo.GetBPMBindingString(d1Table);
 
+        hfBPStation.Value = GetBPstation();
+
         uceFormHeader.FormName = PageLangs.Get("eform038_FormName", "目標管理卡");
     }
 </script>
@@ -54,12 +56,13 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform038.js?20230721002"></script>
+    <script src="../../scripts/eForm/eform038.js?20230724002"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
             display: none;
         }
+
     </style>
 </head>
 <body>
@@ -73,22 +76,22 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div align="left" id="priority"></div>
                     <%--頁籤--%>
-                    <div class="maintab" style="margin-top: 6px;">
+                    <div align="left" class="maintab">
                         <a href="#box_aims" class="tab_aims"><b>A</b>目標70%</a> <a href="#box_mode" class="tab_mode">
                             <b>B</b>行為30%</a> <a href="#box_plan" class="tab_plan"><b>P</b>未來發展計劃</a>
                     </div>
                     <div>
-                        <h3>
+                        <h3 align="left">
                             <b>A</b><span>目標達成</span><input name="txtWT_Face1" type="text" value="0" maxlength="2" readonly="readonly" id="txtWT_Face1" style="width: 30px; padding-left: 4px; color: #cc0000">%<span id="Label6">(目前)</span>
                             <span>預設</span>
                             <span>70</span>
                             <span>%</span>
                         </h3>
                     </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder headerFaceA">
                         <div class="col-1"><span>項目</span></div>
                         <div class="col-11">
-                            <div class="row">
+                            <div class="row TBNOborder">
                                 <div class="col-5"><span>成果責任</span></div>
                                 <div class="col-5"><span>KPI 目標</span></div>
                                 <div class="col-1"><span>權重</span></div>
@@ -96,7 +99,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="mboFaceATable">
+                    <div id="mboFaceATable" class="bodyFaceA">
                     </div>
                     <div style="height: 1rem;"></div>
                     <div class="add_aims">
@@ -105,17 +108,17 @@
                     </div>
                     <div style="height: 1rem;"></div>
                     <div>
-                        <h3>
+                        <h3 align="left">
                             <b>B</b><span>行為表現</span><input name="txtWT_Face2" type="text" value="22" maxlength="2" readonly="readonly" id="txtWT_Face2" style="width: 30px; padding-left: 4px; color: #cc0000">%<span id="lblCurrentWT_Face2">(目前)</span>
                             <span>預設</span>
                             <span>30</span>
                             <span>%</span>
                         </h3>
                     </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder headerFaceB">
                         <div class="col-1"><span>項目</span></div>
                         <div class="col-11">
-                            <div class="row">
+                            <div class="row TBNOborder">
                                 <div class="col-5"><span>改善目標</span></div>
                                 <div class="col-5"><span>行為表現目標</span></div>
                                 <div class="col-1"><span>權重</span></div>
@@ -123,7 +126,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="mboFaceBTable">
+                    <div id="mboFaceBTable" class="bodyFaceB">
                     </div>
                     <div style="height: 1rem;"></div>
                     <div class="add_mode">
@@ -148,6 +151,7 @@
                     <div style="display: block;">
                         <input class="hidden" id="hidFaceACurrentIndex" />
                         <input class="hidden" id="hidFaceBCurrentIndex" />
+                        <input class="hidden" id="hfBPStation" runat="server" />
                         <input type="hidden" id="hfJsonFormData" runat="server">
                         <input type="hidden" id="hfCocode" runat="server">
                         <table id="tableD1" runat="server" class="w-100">
@@ -227,6 +231,11 @@
                 var tempData = $("#hfJsonFormData").val();
                 var loadedData = Ext.decode(tempData);
                 getDefaultMBOItems(loadedData);
+
+                if ($('#hfBPStation').val() == 'A') {
+                    $('#Custom_Approve_XButton').removeClass('d-none');
+                    $('#Custom_Agree_XButton').hide();
+                }
 
             });
             resultMsg = {

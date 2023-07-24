@@ -36,6 +36,7 @@ function appendMBOItem(selectedTable, face, defMBOs) {
 }
 
 function deleteMBOItem(face, itemSeq) {
+    debugger;
     if (face == 'A') {
         let indexA = $('#hidFaceACurrentIndex').val();
         $("#mboFaceATable #mboItemA_" + itemSeq).remove();
@@ -45,7 +46,7 @@ function deleteMBOItem(face, itemSeq) {
     }
     else if (face == 'B') {
         let indexB = $('#hidFaceBCurrentIndex').val();
-        $("#mboFaceATable #mboItemB_" + itemSeq).remove();
+        $("#mboFaceBTable #mboItemB_" + itemSeq).remove();
         $('#hidFaceBCurrentIndex').val(parseInt(indexB) - 1);
         refreshIndex($("#mboFaceBTable"), 'B');
     }
@@ -71,7 +72,7 @@ function getAppendMBOItemFaceAHtml(itemSeq) {
     ddlKPINo += '</select>';
 
     mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItemA_' + itemSeq + '">';
-    mboHtml += '        <div class="col-1" name="docSeq">' + itemSeq + '</div>';
+    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '</div>';
     mboHtml += '        <div class="col-11">';
     mboHtml += '            <div class="row">';
     mboHtml += '                <div class="col-5"><textarea name="objDes"></textarea></div>';
@@ -80,8 +81,8 @@ function getAppendMBOItemFaceAHtml(itemSeq) {
     mboHtml += '                <div class="col-1"><a href="#" name="delMBO" onclick="deleteMBOItem(' + "'A'" + ', ' + itemSeq + ')">✗</a></div>';
     mboHtml += '            </div>';
     mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><span>行動計畫</span></div>';
-    mboHtml += '                <div class="col-5"><span>評量標準</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>行動計畫</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>評量標準</span></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '            </div>';
@@ -89,15 +90,15 @@ function getAppendMBOItemFaceAHtml(itemSeq) {
     mboHtml += '                <div class="col-5"><textarea name="planMemo"></textarea></div>';
     mboHtml += '                <div class="col-5">';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">挑戰(100)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">挑戰(100)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaA"/></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">達成(80)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">達成(80)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaB" /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">切腹(60)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">切腹(60)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaC" /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                </div>';
@@ -113,17 +114,17 @@ function getAppendMBOItemFaceBHtml(itemSeq) {
     var mboHtml = "";
 
     mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItemB_' + itemSeq + '">';
-    mboHtml += '        <div class="col-1" name="docSeq">' + itemSeq + '</div>';
+    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '</div>';
     mboHtml += '        <div class="col-11">';
     mboHtml += '            <div class="row">';
     mboHtml += '                <div class="col-5"><textarea name="objDes"></textarea></div>';
     mboHtml += '                <div class="col-5"><textarea name="kpiDes"></textarea></div>';
-    mboHtml += '                <div class="col-1"><input name="sWeight" style="width:50px" onkeyup="sWeightChange("A");" /></div>';
+    mboHtml += '                <div class="col-1"><input name="sWeight" style="width:50px" onkeyup="sWeightChange("B");" /></div>';
     mboHtml += '                <div class="col-1"><a href="#" name="delMBO" onclick="deleteMBOItem(' + "'B'" + ', ' + itemSeq + ')">✗</a></div>';
     mboHtml += '            </div>';
     mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><span>行動計畫</span></div>';
-    mboHtml += '                <div class="col-5"><span>評量標準</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>行動計畫</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>評量標準</span></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '            </div>';
@@ -131,15 +132,15 @@ function getAppendMBOItemFaceBHtml(itemSeq) {
     mboHtml += '                <div class="col-5"><textarea name="planMemo"></textarea></div>';
     mboHtml += '                <div class="col-5">';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">挑戰(100)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">挑戰(100)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaA"/></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">達成(80)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">達成(80)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaB" /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">切腹(60)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">切腹(60)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaC" /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                </div>';
@@ -191,7 +192,6 @@ function saveMBOItem() {
 }
 
 function getDefaultMBOItems(data) {
-    debugger;
     var frm038 = data.FRM038;
     var resultData = TOPCO.ajax('../../Handlers/eForm038.ashx?method=GetDefaultMBO&cocode=' + frm038.Cocode + '&obj_year=' + frm038.Obj_year + '&obj_ver=' + frm038.Obj_ver + '&role_no=' + frm038.Role_no);
 
@@ -204,7 +204,7 @@ function getDefaultAppendMBOItemFaceAHtml(itemSeq, mboItem) {
     var mboHtml = "";
 
     mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItemA_' + itemSeq + '">';
-    mboHtml += '        <div class="col-1" name="docSeq">' + itemSeq + '</div>';
+    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '</div>';
     mboHtml += '        <div class="col-11">';
     mboHtml += '            <div class="row">';
     mboHtml += '                <div class="col-5"><textarea name="objDes" readonly>' + mboItem.OBJ_DES + '</textarea></div>';
@@ -212,8 +212,8 @@ function getDefaultAppendMBOItemFaceAHtml(itemSeq, mboItem) {
     mboHtml += '                <div class="col-5"><select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_NO + '"></option></select><textarea name="kpiDes" readonly>' + mboItem.KPI_DES + '</textarea></div>'; mboHtml += '                <div class="col-1"></div>';
     mboHtml += '            </div>';
     mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><span>行動計畫</span></div>';
-    mboHtml += '                <div class="col-5"><span>評量標準</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>行動計畫</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>評量標準</span></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '            </div>';
@@ -221,15 +221,15 @@ function getDefaultAppendMBOItemFaceAHtml(itemSeq, mboItem) {
     mboHtml += '                <div class="col-5"><textarea name="planMemo"></textarea></div>';
     mboHtml += '                <div class="col-5">';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">挑戰(100)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">挑戰(100)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaA" value="' + mboItem.STANDA_A + '" readonly /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">達成(80)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">達成(80)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaB" value="' + mboItem.STANDA_B + '" readonly /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">切腹(60)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">切腹(60)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaC" value="' + mboItem.STANDA_C + '" readonly /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                </div>';
@@ -245,17 +245,17 @@ function getDefaultAppendMBOItemFaceBHtml(itemSeq, mboItem) {
     var mboHtml = "";
 
     mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItemA_' + itemSeq + '">';
-    mboHtml += '        <div class="col-1" name="docSeq">' + itemSeq + '</div>';
+    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '</div>';
     mboHtml += '        <div class="col-11">';
     mboHtml += '            <div class="row">';
     mboHtml += '                <div class="col-5"><textarea name="objDes" readonly>' + mboItem.OBJ_DES + '</textarea></div>';
     mboHtml += '                <div class="col-5"><select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_NO + '"></option></select><textarea name="kpiDes" readonly>' + mboItem.KPI_DES + '</textarea></div>';
-    mboHtml += '                <div class="col-1"><input name="sWeight" style="width:50px" value="' + mboItem.S_WEIGHT + '" readonly /></div>';
+    mboHtml += '                <div class="col-1"><input name="sWeight" style="width:50px" value="' + mboItem.S_WEIGHT + '" readonly />%</div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '            </div>';
     mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><span>行動計畫</span></div>';
-    mboHtml += '                <div class="col-5"><span>評量標準</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>行動計畫</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>評量標準</span></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '            </div>';
@@ -263,15 +263,15 @@ function getDefaultAppendMBOItemFaceBHtml(itemSeq, mboItem) {
     mboHtml += '                <div class="col-5"><textarea name="planMemo"></textarea></div>';
     mboHtml += '                <div class="col-5">';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">挑戰(100)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">挑戰(100)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaA" value="' + mboItem.STANDA_A + '" readonly /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">達成(80)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">達成(80)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaB" value="' + mboItem.STANDA_B + '" readonly /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6">切腹(60)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">切腹(60)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaC" value="' + mboItem.STANDA_C + '" readonly /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                </div>';
