@@ -81,6 +81,7 @@
         if (Request["tid"] != null)
         {
             hidBpStation.Value = GetBPstation();
+            hidDestinationUserA.Value = formData.FRM005.DestinationUserA;
         }
 
         //除了收件匣，其他匣開啟表單隱藏意見欄
@@ -196,6 +197,7 @@
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsReportToChairman" runat="server">
+                <input type="hidden" id="hidDestinationUserA" runat="server">
                 <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
         </div>

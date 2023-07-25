@@ -17,10 +17,9 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        IsContractForm = true;
         var masterTable = "FRM005";
         var srv = new FRM005Service(_dbSrv);
-        var _procSrv = new ProcessService();
-        var formData = GetFormData<Form005Data>();
         uceFormHeader.FormName = PageLangs.Get("eform005_FormName", "簽呈");
         lblApplyTypeTitle.Text = PageLangs.Get("eform005_ApplyType", "類別");
         lblTopicTitle.Text = PageLangs.Get("eform005_Topic", "主旨");
@@ -78,8 +77,6 @@
         {
             hidBpStation.Value = GetBPstation();
         }
-        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        hidGroupChairman.Value = groupChairman;
 
         ucSelectCoSign.DialogBtnText = PageLangs.Get("EForm005_staff unit", "會簽幕僚單位");
         ucSelectCoSign.DialogSource = srv.GetCoSign(LoginUser.CoCode);
@@ -199,7 +196,6 @@
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
-                <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
