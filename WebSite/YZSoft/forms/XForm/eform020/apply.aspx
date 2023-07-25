@@ -20,7 +20,7 @@
         var d1Table = "FRM020_D1";
         var srv = new FRM020Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform020_FormName", "差異分析表");
-        hidFormName.Value = PageLangs.Get("eform005_FormName", "差異分析表");
+        hidFormName.Value = PageLangs.Get("eform020_FormName", "差異分析表");
         lblAchievementDateTitle.Text = PageLangs.Get("EForm020_AchievementDate", "業績年月");
         lblDeptTitle.Text = PageLangs.Get("EForm020_Dept", "業務部門");
         lblChargeEmpTitle.Text = PageLangs.Get("EForm020_ChargeEmp", "負責人員");
@@ -35,9 +35,10 @@
         hidMM.HiddenExpress = string.Format("javascript('MMValueChange',{0})", ddlAchievementDateByMM.XDataBind);
         hidAchievementDate.XDataBind = hidAchievementDate.GetBPMBindingString(masterTable);
 
-        atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
+        atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "FullDeptName");
         atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
+        txtDeptName.XDataBind = txtDeptName.GetBPMBindingString(masterTable);
         hidGroupDeptNo.XDataBind = hidGroupDeptNo.GetBPMBindingString(masterTable);
         hidGroupDeptName.XDataBind = hidGroupDeptName.GetBPMBindingString(masterTable);
         hidLeader.XDataBind = hidLeader.GetBPMBindingString(masterTable);
@@ -45,7 +46,10 @@
 
         atcChargeEmp.XDataBindText = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "ChargeEmpName");
         atcChargeEmp.XDataBindValue = atcChargeEmp.GetBPMBindingString(tableName: masterTable, colName: "ChargeEmp");
+        hidChargeDeptNo.XDataBind = hidChargeDeptNo.GetBPMBindingString(masterTable);
+        hidChargeDeptName.XDataBind = hidChargeDeptName.GetBPMBindingString(masterTable);
 
+        
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);//主旨
 
         tableD1.SetGridAttr(d1Table);
@@ -117,7 +121,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform020.js?20230608004"></script>
+    <script src="../../scripts/eForm/eform020.js?20230608005"></script>
 </head>
 <body>
     <form runat="server">
@@ -140,7 +144,7 @@
                                     <aspxform:XDropDownList ID="ddlAchievementDateByYYYY" runat="server" Width="100px"></aspxform:XDropDownList>
                                     <aspxform:XTextBox ID="hidYYYY" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
-                                <span class="col-1 d-flex align-items-center"><%=PageLangs.Get("Eorm020_AchievementDateByYYYY", "年份")%></span>
+                                <span class="col-1 d-flex align-items-center"><%=PageLangs.Get("EForm020_AchievementDateByYYYY", "年份")%></span>
 
                                 <div class="col-2 d-flex align-items-center pl-0 pr-0">
                                     <aspxform:XDropDownList ID="ddlAchievementDateByMM" runat="server" Width="100px"></aspxform:XDropDownList>
@@ -166,6 +170,7 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="leadername" HorizontalAlign="Center" Width="100px" Title="主管名稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
+                                <aspxform:XTextBox ID="txtDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGroupDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGroupDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidLeader" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -186,6 +191,8 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px" Title="員工姓名" />
                                     </Columns>
                                 </cc1:AutoComplete>
+                                <aspxform:XTextBox ID="hidChargeDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidChargeDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>
@@ -366,7 +373,7 @@
                 } else {
                     initMM(mon);
                 }
-
+                
                 if (agent.FormTablesByName['FRM020_D1'].Rows.length > 0) {
                     $('#trData').removeClass('d-none');
                 } else {
