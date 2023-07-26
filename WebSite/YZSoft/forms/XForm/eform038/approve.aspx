@@ -225,6 +225,11 @@
                     </asp:Repeater>
                     <div style="height: 1rem;"></div>
                     <div style="height: 1rem;"></div>
+                    <div>
+                        <h3 align="left">
+                             <b>P</b><span><%=PageLangs.Get("eform038_future_plan", "未來發展計劃")%></span>
+                        </h3>
+                    </div>
                     <div class="row TBborder">
                         <div class="col-1"><span><%=PageLangs.Get("eform038_item", "項目")%></span></div>
                         <div class="col-11"><span><%=PageLangs.Get("eform038_review_and_future", "回顧與展望")%></span></div>
