@@ -6,7 +6,6 @@ public class FRM038
     public string Obj_no { get; set; }
     public string Obj_year { get; set; }
     public string Obj_ver { get; set; }
-    public string Supervisor { get; set; }
     public double T_weight { get; set; }
     public double Wt_face1 { get; set; }
     public double Wt_face2 { get; set; }

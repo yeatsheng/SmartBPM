@@ -1,55 +1,108 @@
-﻿function applyDoTransaction(data) {
+﻿function tempDoTransaction(data) {
     TOPCO.tempData = data;
+
+    sWeightChange();
+    saveMBOItem(data);
 
     //if (!validation(data)) return false;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm038.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm038.ashx?method=DoTransactionTempSave', data['FormData']);
 
-    return false;
+    return true;
+}
+function applyDoTransaction(data) {
+    TOPCO.tempData = data;
+
+    sWeightChange();
+    saveMBOItem(data);
+
+    if (!validation(data)) return false;
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm038.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM038', 'DestinationUserB', resultData.DestinationUserB);
+
+    return true;
+}
+function approveDoTransaction(data) {
+    TOPCO.tempData = data;
+    let bpStation = $('#hfBPStation').val();
+    if (bpStation == 'FINISH') {
+
+    }
+
+    return true;
+}
+
+function validation(data) {
+    let msg = '';
+    let frm038 = data['FormData']['FRM038'];
+    let frm038d1s = data['FormData']['FRM038_D1'];
+
+    for (var i = 0; i < frm038d1s.length; i++) {
+        let frm038d1 = frm038d1s[i];
+        let face = frm038d1['Face'];
+        let faceText = face == 'A' ? CommonMsg["FaceA"] : CommonMsg["FaceB"];
+
+        if (frm038d1['KPI_no'] == undefined || frm038d1['KPI_no'] == '' || frm038d1['KPI_no'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtKPI_no"] + '\r\n';
+        }
+        if (frm038d1['KPI_des'] == '' || frm038d1['KPI_des'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtKPI_des"] + '\r\n';
+        }
+        if (frm038d1['plan_memo'] == '' || frm038d1['plan_memo'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtplan_memo"] + '\r\n';
+        }
+        if (frm038d1['s_weight'] == '' || frm038d1['s_weight'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txts_weight"] + '\r\n';
+        }
+        if (frm038d1['standa_a'] == '' || frm038d1['standa_a'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtstanda_a"] + '\r\n';
+        }
+        if (frm038d1['standa_b'] == '' || frm038d1['standa_b'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtstanda_b"] + '\r\n';
+        }
+        if (frm038d1['standa_c'] == '' || frm038d1['standa_c'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtstanda_c"] + '\r\n';
+        }
+    }
+    if ($('#tbWeight_FaceA').val() != 70) {
+        msg += validateMsg["txtweight_faceA"] + '\r\n';
+    }
+    if ($('#tbWeight_FaceB').val() != 30) {
+        msg += validateMsg["txtweight_faceB"] + '\r\n';
+    }
+
+    if (msg.length > 0) {
+        alert(msg);
+        return false;
+    }
+
+    return true;
 }
 
 function addMBOItem(face, defMBOs) {
     appendMBOItem($("#mboFace" + face + "Table"), face, defMBOs);
+    saveMBOItem();
 }
 
 function appendMBOItem(selectedTable, face, defMBOs) {
-    if (face == 'A') {
-        let indexA = $('#hidFaceACurrentIndex').val();
+    let index = $('#hidFace' + face + 'CurrentIndex').val();
 
-        if (defMBOs != undefined) {
-            selectedTable.append(getDefaultAppendMBOItemFaceAHtml(indexA, defMBOs));
-        } else {
-            selectedTable.append(getAppendMBOItemFaceAHtml(indexA));
-        }
+    if (defMBOs != undefined) {
+        selectedTable.append(getAppendMBOItemHtmlWithMBOData(face, index, defMBOs));
+    } else {
+        selectedTable.append(getAppendMBOItemHtml(face, index));
+    }
 
-        $('#hidFaceACurrentIndex').val(parseInt(indexA) + 1);
-    }
-    else if (face == 'B') {
-        let indexB = $('#hidFaceBCurrentIndex').val();
-        if (defMBOs != undefined) {
-            selectedTable.append(getDefaultAppendMBOItemFaceBHtml(indexB, defMBOs));
-        } else {
-            selectedTable.append(getAppendMBOItemFaceBHtml(indexB));
-        }
-        $('#hidFaceBCurrentIndex').val(parseInt(indexB) + 1);
-    }
+    $('#hidFace' + face + 'CurrentIndex').val(parseInt(index) + 1);
 }
 
 function deleteMBOItem(face, itemSeq) {
-    debugger;
-    if (face == 'A') {
-        let indexA = $('#hidFaceACurrentIndex').val();
-        $("#mboFaceATable #mboItemA_" + itemSeq).remove();
-        $('#hidFaceACurrentIndex').val(parseInt(indexA) - 1);
-        refreshIndex($("#mboFaceATable"), 'A');
-
-    }
-    else if (face == 'B') {
-        let indexB = $('#hidFaceBCurrentIndex').val();
-        $("#mboFaceBTable #mboItemB_" + itemSeq).remove();
-        $('#hidFaceBCurrentIndex').val(parseInt(indexB) - 1);
-        refreshIndex($("#mboFaceBTable"), 'B');
-    }
+    let index = $('#hidFace' + face + 'CurrentIndex').val();
+    $('#mboFace' + face + 'Table #mboItem' + face + '_' + itemSeq).remove();
+    $('#hidFace' + face + 'CurrentIndex').val(parseInt(index) - 1);
+    refreshIndex($('#mboFace' + face + 'Table'), face);
+    saveMBOItem();
 }
 
 function refreshIndex(table, face) {
@@ -61,28 +114,38 @@ function refreshIndex(table, face) {
     }
 }
 
-function getAppendMBOItemFaceAHtml(itemSeq) {
+function getAppendMBOItemHtml(face, itemSeq) {
     var mboHtml = "";
-    let kpiOptions = TOPCO.ajax('../../Handlers/eForm038.ashx?method=GetKPIOptions&cocode=' + $('#hfCocode').val());
-    let ddlKPINo = '<select name="kpiNo" onchange="ddlKPINoChange(this);">';
-    ddlKPINo += '<option value=""></option>';
-    for (var i = 0; i < kpiOptions.length; i++) {
-        ddlKPINo += '<option value="' + kpiOptions[i].KPI_NO + '">' + kpiOptions[i].KPI_DES + '</option>';
+    let ddlKPINo = '';
+    let txtKPIdes = '';
+
+    if (face == 'A') {
+        let kpiOptions = TOPCO.ajax('../../Handlers/eForm038.ashx?method=GetKPIOptions&cocode=' + $('#hfCocode').val());
+        ddlKPINo = '<select name="kpiNo" onchange="ddlKPINoChange(this);">';
+        ddlKPINo += '<option value=""></option>';
+        for (var i = 0; i < kpiOptions.length; i++) {
+            ddlKPINo += '<option value="' + kpiOptions[i].KPI_NO + '">' + kpiOptions[i].KPI_DES + '</option>';
+        }
+        ddlKPINo += '</select>';
+        txtKPIdes = '<textarea name="kpiDes" class="hidden"></textarea>';
     }
-    ddlKPINo += '</select>';
+    else if (face == 'B') {
+        ddlKPINo = '<select name="kpiNo" class="hidden"><option value="1"></option></select>'
+        txtKPIdes = '<textarea name="kpiDes"></textarea>';
+    }
 
-    mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItemA_' + itemSeq + '">';
-    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '</div>';
+    mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItem' + face + '_' + itemSeq + '">';
+    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '<span class="hidden" name="objType">0</span></div>';
     mboHtml += '        <div class="col-11">';
     mboHtml += '            <div class="row">';
     mboHtml += '                <div class="col-5"><textarea name="objDes"></textarea></div>';
-    mboHtml += '                <div class="col-5">' + ddlKPINo + '<textarea name="kpiDes" class="hidden"></textarea></div>';
-    mboHtml += '                <div class="col-1"><input name="sWeight" style="width:50px" onkeyup="sWeightChange(' + "'A'" + ');" /></div>';
-    mboHtml += '                <div class="col-1"><a href="#" name="delMBO" onclick="deleteMBOItem(' + "'A'" + ', ' + itemSeq + ')">✗</a></div>';
+    mboHtml += '                <div class="col-5">' + ddlKPINo + txtKPIdes + '</div>';
+    mboHtml += '                <div class="col-1"><input name="sWeight" style="width:50px" onkeyup="sWeightChange();" /></div>';
+    mboHtml += '                <div class="col-1"><a href="#" name="delMBO" onclick="deleteMBOItem(' + "'" + face + "'" + ', ' + itemSeq + ')">✗</a></div>';
     mboHtml += '            </div>';
     mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5 subHeader"><span>行動計畫</span></div>';
-    mboHtml += '                <div class="col-5 subHeader"><span>評量標準</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>' + CommonMsg["titleObjDes"] + '</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>' + CommonMsg["titleKPI"] + '</span></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '            </div>';
@@ -90,15 +153,15 @@ function getAppendMBOItemFaceAHtml(itemSeq) {
     mboHtml += '                <div class="col-5"><textarea name="planMemo"></textarea></div>';
     mboHtml += '                <div class="col-5">';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">挑戰(100)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">' + CommonMsg["titleStandaA"] + '(100)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaA"/></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">達成(80)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">' + CommonMsg["titleStandaB"] + '(80)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaB" /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">切腹(60)</div>';
+    mboHtml += '                        <div class="col-6 standaHeader">' + CommonMsg["titleStandaC"] + '(60)</div>';
     mboHtml += '                        <div class="col-6"><input name="standaC" /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                </div>';
@@ -110,38 +173,57 @@ function getAppendMBOItemFaceAHtml(itemSeq) {
 
     return mboHtml;
 }
-function getAppendMBOItemFaceBHtml(itemSeq) {
+function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     var mboHtml = "";
+    let delButton = mboItem.obj_type == '0' ? '<a href="#" name="delMBO" onclick="deleteMBOItem(' + "'" + face + "'" + ', ' + itemSeq + ')">✗</a>' : '';
+    let isReadonly = mboItem.obj_type == '0' ? '' : 'readonly';
+    let ddlKPINo = '';
+    let txtKPIdes = '';
 
-    mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItemB_' + itemSeq + '">';
-    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '</div>';
+    if (face == 'A') {
+        let kpiOptions = TOPCO.ajax('../../Handlers/eForm038.ashx?method=GetKPIOptions&cocode=' + $('#hfCocode').val());
+        ddlKPINo = '<select name="kpiNo" onchange="ddlKPINoChange(this);">';
+        ddlKPINo += '<option value=""></option>';
+        for (var i = 0; i < kpiOptions.length; i++) {
+            ddlKPINo += '<option value="' + kpiOptions[i].KPI_NO + '" ' + (kpiOptions[i].KPI_NO == mboItem.KPI_no ? "selected" : "") + '>' + kpiOptions[i].KPI_DES + '</option>';
+        }
+        ddlKPINo += '</select>';
+        txtKPIdes = '<textarea name="kpiDes" ' + (mboItem.KPI_no == '1' ? " " : "class=\"hidden\" ") + isReadonly + '>' + mboItem.KPI_des + '</textarea>';
+    }
+    else if (face == 'B') {
+        ddlKPINo = '<select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_no + '"></option></select>'
+        txtKPIdes = '<textarea name="kpiDes"' + isReadonly + ' >' + mboItem.KPI_des + '</textarea>';
+    }
+
+    mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItem' + face + '_' + itemSeq + '">';
+    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '<span class="hidden" name="objType">' + mboItem.obj_type + '</span></div>';
     mboHtml += '        <div class="col-11">';
     mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><textarea name="objDes"></textarea></div>';
-    mboHtml += '                <div class="col-5"><textarea name="kpiDes"></textarea></div>';
-    mboHtml += '                <div class="col-1"><input name="sWeight" style="width:50px" onkeyup="sWeightChange("B");" /></div>';
-    mboHtml += '                <div class="col-1"><a href="#" name="delMBO" onclick="deleteMBOItem(' + "'B'" + ', ' + itemSeq + ')">✗</a></div>';
+    mboHtml += '                <div class="col-5"><textarea name="objDes" ' + isReadonly + '>' + mboItem.Obj_des + '</textarea></div>';
+    mboHtml += '                <div class="col-5">' + ddlKPINo + txtKPIdes + '</div>';
+    mboHtml += '                <div class="col-1"><input name="sWeight" style="width:50px" value="' + mboItem.s_weight + '" ' + isReadonly + ' />%</div>';
+    mboHtml += '                <div class="col-1">' + delButton + '</div>';
     mboHtml += '            </div>';
     mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5 subHeader"><span>行動計畫</span></div>';
-    mboHtml += '                <div class="col-5 subHeader"><span>評量標準</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>' + CommonMsg["titleObjDes"] + '</span></div>';
+    mboHtml += '                <div class="col-5 subHeader"><span>' + CommonMsg["titleKPI"] + '</span></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '                <div class="col-1"></div>';
     mboHtml += '            </div>';
     mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><textarea name="planMemo"></textarea></div>';
+    mboHtml += '                <div class="col-5"><textarea name="planMemo">' + mboItem.plan_memo + '</textarea></div>';
     mboHtml += '                <div class="col-5">';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">挑戰(100)</div>';
-    mboHtml += '                        <div class="col-6"><input name="standaA"/></div>';
+    mboHtml += '                        <div class="col-6 standaHeader">' + CommonMsg["titleStandaA"] + '(100)</div>';
+    mboHtml += '                        <div class="col-6"><input name="standaA" value="' + mboItem.standa_a + '" ' + isReadonly + ' /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">達成(80)</div>';
-    mboHtml += '                        <div class="col-6"><input name="standaB" /></div>';
+    mboHtml += '                        <div class="col-6 standaHeader">' + CommonMsg["titleStandaB"] + '(80)</div>';
+    mboHtml += '                        <div class="col-6"><input name="standaB" value="' + mboItem.standa_b + '" ' + isReadonly + ' /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">切腹(60)</div>';
-    mboHtml += '                        <div class="col-6"><input name="standaC" /></div>';
+    mboHtml += '                        <div class="col-6 standaHeader">' + CommonMsg["titleStandaC"] + '(60)</div>';
+    mboHtml += '                        <div class="col-6"><input name="standaC" value="' + mboItem.standa_c + '" ' + isReadonly + ' /></div>';
     mboHtml += '                    </div>';
     mboHtml += '                </div>';
     mboHtml += '                <div class="col-1"></div>';
@@ -152,7 +234,7 @@ function getAppendMBOItemFaceBHtml(itemSeq) {
 
     return mboHtml;
 }
-function saveMBOItem() {
+function saveMBOItem(data) {
     let totalCount = $('div[name=MBOItem]').length;
 
     var grid = agent.findGridFromTableName('', 'FRM038_D1');//取得BPM明細物件
@@ -171,13 +253,14 @@ function saveMBOItem() {
         let kpiNo = $('div[name=MBOItem]').eq(i).find('select[name=kpiNo] :selected').val();
         let kpiDes = $('div[name=MBOItem]').eq(i).find('textarea[name=kpiDes]').val();
         let sWeight = $('div[name=MBOItem]').eq(i).find('input[name=sWeight]').val();
-        let planMemo = $('div[name=MBOItem]').eq(i).find('textarea[name=planMemo]').val();
         let standaA = $('div[name=MBOItem]').eq(i).find('input[name=standaA]').val();
         let standaB = $('div[name=MBOItem]').eq(i).find('input[name=standaB]').val();
         let standaC = $('div[name=MBOItem]').eq(i).find('input[name=standaC]').val();
+        let planMemo = $('div[name=MBOItem]').eq(i).find('textarea[name=planMemo]').val();
+        let objType = $('div[name=MBOItem]').eq(i).find('span[name=objType]').html();
+        let calType = objType == '1' ? 'Y' : 'N';
 
         console.log('index=' + (i + 1) + ', face=' + face + ', objDesc=' + objDesc + ', kpiNo=' + kpiNo + ', kpiDes=' + kpiDes + ', sWeight=' + sWeight + ', planMemo=' + planMemo + ', standaA=' + standaA + ', standaB=' + standaB + ', standaC=' + standaC);
-
 
         agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[1].setValue(face);
         agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[2].setValue(objDesc);
@@ -188,6 +271,23 @@ function saveMBOItem() {
         agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[7].setValue(standaB);
         agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[8].setValue(standaC);
         agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[9].setValue(planMemo);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[10].setValue(objType);
+        agent.findGridFromTableName('', 'FRM038_D1').Blocks[i].Eles[11].setValue(calType);
+
+        if (data != undefined) {
+            data['FormData']['FRM038_D1'][i].Doc_seq = i + 1;
+            data['FormData']['FRM038_D1'][i].Face = face;
+            data['FormData']['FRM038_D1'][i].Obj_des = objDesc;
+            data['FormData']['FRM038_D1'][i].KPI_no = kpiNo;
+            data['FormData']['FRM038_D1'][i].KPI_des = kpiDes;
+            data['FormData']['FRM038_D1'][i].s_weight = sWeight;
+            data['FormData']['FRM038_D1'][i].standa_a = standaA;
+            data['FormData']['FRM038_D1'][i].standa_b = standaB;
+            data['FormData']['FRM038_D1'][i].standa_c = standaC;
+            data['FormData']['FRM038_D1'][i].plan_memo = planMemo;
+            data['FormData']['FRM038_D1'][i].obj_type = objType;
+            data['FormData']['FRM038_D1'][i].cal_type = calType;
+        }
     }
 }
 
@@ -196,95 +296,12 @@ function getDefaultMBOItems(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm038.ashx?method=GetDefaultMBO&cocode=' + frm038.Cocode + '&obj_year=' + frm038.Obj_year + '&obj_ver=' + frm038.Obj_ver + '&role_no=' + frm038.Role_no);
 
     for (var i = 0; i < resultData.length; i++) {
-        addMBOItem(resultData[i].FACE, resultData[i]);
+        addMBOItem(resultData[i].Face, resultData[i]);
     }
 }
 
-function getDefaultAppendMBOItemFaceAHtml(itemSeq, mboItem) {
-    var mboHtml = "";
-
-    mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItemA_' + itemSeq + '">';
-    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '</div>';
-    mboHtml += '        <div class="col-11">';
-    mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><textarea name="objDes" readonly>' + mboItem.OBJ_DES + '</textarea></div>';
-    mboHtml += '                <div class="col-5"><textarea name="kpiDes" readonly>' + mboItem.KPI_DES + '</textarea></div>';
-    mboHtml += '                <div class="col-5"><select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_NO + '"></option></select><textarea name="kpiDes" readonly>' + mboItem.KPI_DES + '</textarea></div>'; mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '            </div>';
-    mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5 subHeader"><span>行動計畫</span></div>';
-    mboHtml += '                <div class="col-5 subHeader"><span>評量標準</span></div>';
-    mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '            </div>';
-    mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><textarea name="planMemo"></textarea></div>';
-    mboHtml += '                <div class="col-5">';
-    mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">挑戰(100)</div>';
-    mboHtml += '                        <div class="col-6"><input name="standaA" value="' + mboItem.STANDA_A + '" readonly /></div>';
-    mboHtml += '                    </div>';
-    mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">達成(80)</div>';
-    mboHtml += '                        <div class="col-6"><input name="standaB" value="' + mboItem.STANDA_B + '" readonly /></div>';
-    mboHtml += '                    </div>';
-    mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">切腹(60)</div>';
-    mboHtml += '                        <div class="col-6"><input name="standaC" value="' + mboItem.STANDA_C + '" readonly /></div>';
-    mboHtml += '                    </div>';
-    mboHtml += '                </div>';
-    mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '            </div>';
-    mboHtml += '        </div>';
-    mboHtml += '</div>';
-
-    return mboHtml;
-}
-function getDefaultAppendMBOItemFaceBHtml(itemSeq, mboItem) {
-    var mboHtml = "";
-
-    mboHtml += '<div class="row TBborder" name="MBOItem" id="mboItemA_' + itemSeq + '">';
-    mboHtml += '        <div class="col-1 subHeader" name="docSeq">' + itemSeq + '</div>';
-    mboHtml += '        <div class="col-11">';
-    mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><textarea name="objDes" readonly>' + mboItem.OBJ_DES + '</textarea></div>';
-    mboHtml += '                <div class="col-5"><select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_NO + '"></option></select><textarea name="kpiDes" readonly>' + mboItem.KPI_DES + '</textarea></div>';
-    mboHtml += '                <div class="col-1"><input name="sWeight" style="width:50px" value="' + mboItem.S_WEIGHT + '" readonly />%</div>';
-    mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '            </div>';
-    mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5 subHeader"><span>行動計畫</span></div>';
-    mboHtml += '                <div class="col-5 subHeader"><span>評量標準</span></div>';
-    mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '            </div>';
-    mboHtml += '            <div class="row">';
-    mboHtml += '                <div class="col-5"><textarea name="planMemo"></textarea></div>';
-    mboHtml += '                <div class="col-5">';
-    mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">挑戰(100)</div>';
-    mboHtml += '                        <div class="col-6"><input name="standaA" value="' + mboItem.STANDA_A + '" readonly /></div>';
-    mboHtml += '                    </div>';
-    mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">達成(80)</div>';
-    mboHtml += '                        <div class="col-6"><input name="standaB" value="' + mboItem.STANDA_B + '" readonly /></div>';
-    mboHtml += '                    </div>';
-    mboHtml += '                    <div class="row">';
-    mboHtml += '                        <div class="col-6 standaHeader">切腹(60)</div>';
-    mboHtml += '                        <div class="col-6"><input name="standaC" value="' + mboItem.STANDA_C + '" readonly /></div>';
-    mboHtml += '                    </div>';
-    mboHtml += '                </div>';
-    mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '                <div class="col-1"></div>';
-    mboHtml += '            </div>';
-    mboHtml += '        </div>';
-    mboHtml += '</div>';
-
-    return mboHtml;
-}
-
 function ddlKPINoChange(kpiOption) {
+    debugger;
     let kpiNo = kpiOption.selectedOptions[0].value;
     let kpiDes = kpiOption.selectedOptions[0].text;
     if (kpiNo == '1') {
@@ -295,10 +312,25 @@ function ddlKPINoChange(kpiOption) {
         $(kpiOption).next().val(kpiDes);
     }
 }
-function sWeightChange(face) {
-    let sWeights = $("#mboFace" + face + "Table").find('input[name=sWeight]');
+function sWeightChange() {
     let tWeight = 0;
-    for (var i = 0; i < sWeights.length; i++) {
-        tWeight += parseInt($(sWeights[i]).val());
+    let faces = ['A', 'B']
+    for (var f = 0; f < faces.length; f++) {
+        let face = faces[f]
+        let sWeights = $("#mboFace" + face + "Table").find('input[name=sWeight]');
+        let Weight = 0;
+        for (var i = 0; i < sWeights.length; i++) {
+            Weight += parseInt($(sWeights[i]).val());
+            tWeight += parseInt($(sWeights[i]).val());
+        }
+        $("#tbWeight_Face" + face).val(Weight);
+    }
+    $('#lblTweight').html(tWeight)
+}
+
+function generateMBOItemsByTempData(data) {
+    for (var i = 0; i < data.length; i++) {
+        let frm038d1 = data[i];
+        addMBOItem(frm038d1.Face, frm038d1);
     }
 }

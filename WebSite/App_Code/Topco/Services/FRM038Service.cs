@@ -37,18 +37,26 @@ public class FRM038Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationA(Form038Data formData)
+    public string GetAllUsersInStationB(Form038Data formData)
     {
-        var bpChainId = "supers-6";
+        var bpChainId = "supers-1";
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    /// <summary>
+    /// 取得MBO預設項目
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="year"></param>
+    /// <param name="helf"></param>
+    /// <param name="role_no"></param>
+    /// <returns></returns>
     public IEnumerable<MBOItem> GetDefaultMBOItems(string cocode, string year, string helf, string role_no)
     {
         using (var ee = GetExecutionEngineByCococde(cocode))
         {
-            var sql = "select b.OBJ_DES, b.FACE, a.KPI_NO, b.KPI_DES, a.S_WEIGHT, a.STANDA_A, a.STANDA_B, a.STANDA_C from dmb004 a inner join dbg601 b on a.kpi_no = b.kpi_no and a.year = :year and a.helf = :helf and a.cocode = :cocode and a.role_no = :role_no";
+            var sql = "select b.OBJ_DES, b.FACE, a.KPI_NO, b.KPI_DES, a.S_WEIGHT, a.STANDA_A, a.STANDA_B, a.STANDA_C, '1' as OBJ_TYPE, 'Y' as CAL_TYPE from dmb004 a inner join dbg601 b on a.kpi_no = b.kpi_no and a.year = :year and a.helf = :helf and a.cocode = :cocode and a.role_no = :role_no";
 
             var sqlParas = new
             {
@@ -61,6 +69,11 @@ public class FRM038Service
             return ee.Query<MBOItem>(sql, sqlParas);
         }
     }
+    /// <summary>
+    /// 取得KPI項目(下拉選單)
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
     public IEnumerable<KPI_Option> GetKPIOptions(string cocode)
     {
         using (var ee = GetExecutionEngineByCococde(cocode))
@@ -68,6 +81,19 @@ public class FRM038Service
             var sql = "select cocode, kpi_no, kpi_des from dbg601 where face = 'A'";
 
             return ee.Query<KPI_Option>(sql);
+        }
+    }
+    public DataTable GetSentMBOItems(string taskId, string face)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = "select * from FRM038_D1 where TaskID = @taskId and Face = @face";
+            var sqlParams = new
+            {
+                taskId = taskId,
+                face = face
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
 }

@@ -26,6 +26,17 @@
         hfJsonFormData.Value = GetJsonFormData<Form038Data>();
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
 
+        txtCocode.XDataBind = txtCocode.GetBPMBindingString(masterTable);
+        txtObj_no.XDataBind = txtObj_no.GetBPMBindingString(masterTable);
+        txtObj_year.XDataBind = txtObj_year.GetBPMBindingString(masterTable);
+        txtObj_ver.XDataBind = txtObj_ver.GetBPMBindingString(masterTable);
+        txtSupervisor.XDataBind = txtSupervisor.GetBPMBindingString(masterTable);
+        txtT_weight.XDataBind = txtT_weight.GetBPMBindingString(masterTable);
+        txtWt_face1.XDataBind = txtWt_face1.GetBPMBindingString(masterTable);
+        txtWt_face2.XDataBind = txtWt_face2.GetBPMBindingString(masterTable);
+        txtFuture.XDataBind = txtFuture.GetBPMBindingString(masterTable);
+        txtRole_no.XDataBind = txtRole_no.GetBPMBindingString(masterTable);
+
         tableD1.SetGridAttr(d1Table);
         txtFace.XDataBind = txtFace.GetBPMBindingString(d1Table);
         txtObj_des.XDataBind = txtObj_des.GetBPMBindingString(d1Table);
@@ -36,6 +47,8 @@
         txtStanda_b.XDataBind = txtStanda_b.GetBPMBindingString(d1Table);
         txtStanda_c.XDataBind = txtStanda_c.GetBPMBindingString(d1Table);
         txtPlan_memo.XDataBind = txtPlan_memo.GetBPMBindingString(d1Table);
+        txtObj_type.XDataBind = txtObj_type.GetBPMBindingString(d1Table);
+        txtCal_type.XDataBind = txtCal_type.GetBPMBindingString(d1Table);
 
         hfBPStation.Value = GetBPstation();
 
@@ -55,7 +68,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform038.js?20230724002"></script>
+    <script src="../../scripts/eForm/eform038.js?20230725004"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -76,24 +89,24 @@
                     <div align="left" id="priority"></div>
                     <%--頁籤--%>
                     <div align="left" class="maintab">
-                        <a href="#box_aims" class="tab_aims"><b>A</b>目標70%</a> <a href="#box_mode" class="tab_mode">
-                            <b>B</b>行為30%</a> <a href="#box_plan" class="tab_plan"><b>P</b>未來發展計劃</a>
+                        <a href="#box_aims" class="tab_aims">
+                            <b>A</b><%=PageLangs.Get("eform038_target", "目標")%>70%</a> <a href="#box_mode" class="tab_mode">
+                            <b>B</b><%=PageLangs.Get("eform038_behavior", "行為")%>30%</a> <a href="#box_plan" class="tab_plan">
+                            <b>P</b><%=PageLangs.Get("eform038_future_plan", "未來發展計劃")%>
+                        </a>
                     </div>
                     <div>
                         <h3 align="left">
-                            <b>A</b><span>目標達成</span><input name="txtWT_Face1" type="text" value="0" maxlength="2" readonly="readonly" id="txtWT_Face1" style="width: 30px; padding-left: 4px; color: #cc0000">%<span id="Label6">(目前)</span>
-                            <span>預設</span>
-                            <span>70</span>
-                            <span>%</span>
+                            <b>A</b><span><%=PageLangs.Get("eform038_target_achieve", "目標達成")%></span><input type="text" readonly="readonly" id="tbWeight_FaceA" style="width: 50px; padding-left: 4px; color: #cc0000">%<span>(<%=PageLangs.Get("eform038_target", "目標")%>) <%=PageLangs.Get("eform038_default", "預設")%>預設70%</span>
                         </h3>
                     </div>
                     <div class="row TBborder headerFaceA">
-                        <div class="col-1"><span>項目</span></div>
+                        <div class="col-1"><span><%=PageLangs.Get("eform038_item", "項目")%></span></div>
                         <div class="col-11">
                             <div class="row TBNOborder">
-                                <div class="col-5"><span>成果責任</span></div>
-                                <div class="col-5"><span>KPI 目標</span></div>
-                                <div class="col-1"><span>權重</span></div>
+                                <div class="col-5"><span><%=PageLangs.Get("eform038_result_resp", "成果責任")%></span></div>
+                                <div class="col-5"><span>KPI <%=PageLangs.Get("eform038_target", "目標")%></span></div>
+                                <div class="col-1"><span><%=PageLangs.Get("eform038_weight", "權重")%></span></div>
                                 <div class="col-1"><span>✗</span></div>
                             </div>
                         </div>
@@ -102,25 +115,22 @@
                     </div>
                     <div style="height: 1rem;"></div>
                     <div class="add_aims">
-                        <input type="button" name="btnGoalView" value="預覽" id="btnGoalView" onclick="saveMBOItem();">
-                        <input type="button" name="btnAddGoalItem" value="+新增項目" id="btnAddGoalItem" onclick="addMBOItem('A');">
+                        <input type="button" name="btnGoalView" value="<%=PageLangs.Get("eform038_preview", "預覽")%>" id="btnGoalView" onclick="saveMBOItem();">
+                        <input type="button" name="btnAddGoalItem" value="+<%=PageLangs.Get("eform038_add_item", "新增項目")%>" id="btnAddGoalItem" onclick="addMBOItem('A');">
                     </div>
                     <div style="height: 1rem;"></div>
                     <div>
                         <h3 align="left">
-                            <b>B</b><span>行為表現</span><input name="txtWT_Face2" type="text" value="22" maxlength="2" readonly="readonly" id="txtWT_Face2" style="width: 30px; padding-left: 4px; color: #cc0000">%<span id="lblCurrentWT_Face2">(目前)</span>
-                            <span>預設</span>
-                            <span>30</span>
-                            <span>%</span>
+                            <b>B</b><span><%=PageLangs.Get("eform038_behavior_perf", "行為表現")%></span><input type="text" readonly="readonly" id="tbWeight_FaceB" style="width: 50px; padding-left: 4px; color: #cc0000">%<span>(<%=PageLangs.Get("eform038_target", "目標")%>) <%=PageLangs.Get("eform038_default", "預設")%>30%</span>
                         </h3>
                     </div>
                     <div class="row TBborder headerFaceB">
-                        <div class="col-1"><span>項目</span></div>
+                        <div class="col-1"><span><%=PageLangs.Get("eform038_item", "項目")%></span></div>
                         <div class="col-11">
                             <div class="row TBNOborder">
-                                <div class="col-5"><span>改善目標</span></div>
-                                <div class="col-5"><span>行為表現目標</span></div>
-                                <div class="col-1"><span>權重</span></div>
+                                <div class="col-5"><span><%=PageLangs.Get("eform038_improve_target", "改善目標")%></span></div>
+                                <div class="col-5"><span><%=PageLangs.Get("eform038_behavior_perf_target", "行為表現目標")%></span></div>
+                                <div class="col-1"><span><%=PageLangs.Get("eform038_weight", "權重")%></span></div>
                                 <div class="col-1"><span>✗</span></div>
                             </div>
                         </div>
@@ -129,19 +139,21 @@
                     </div>
                     <div style="height: 1rem;"></div>
                     <div class="add_mode">
-                        <input type="button" name="btnActionView" value="預覽" id="btnActionView" />
-                        <input type="button" name="btnAddActionItem" value="+新增項目" id="btnAddActionItem" onclick="addMBOItem('B');" />
+                        <input type="button" name="btnActionView" value="<%=PageLangs.Get("eform038_preview", "預覽")%>" id="btnActionView" />
+                        <input type="button" name="btnAddActionItem" value="+<%=PageLangs.Get("eform038_add_item", "新增項目")%>" id="btnAddActionItem" onclick="addMBOItem('B');" />
                     </div>
                     <div style="height: 1rem;"></div>
                     <div class="row TBborder">
-                        <div class="col-1"><span>項目</span></div>
-                        <div class="col-11"><span>回顧與展望</span></div>
+                        <div class="col-1"><span><%=PageLangs.Get("eform038_item", "項目")%></span></div>
+                        <div class="col-11"><span><%=PageLangs.Get("eform038_review_and_future", "回顧與展望")%></span></div>
                     </div>
                     <div class="row TBborder">
-                        <div class="col-1"><span>內容</span></div>
+                        <div class="col-1"><span><%=PageLangs.Get("eform038_content", "內容")%></span></div>
                         <div class="col-11">
                             <aspxform:XTextBox ID="txtFuture" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox></div>
                     </div>
+                    <div style="height: 1rem;"></div>
+                    <p class="total"><%=PageLangs.Get("eform038_total_weight", "總百分比")%><b><span id="lblTweight">0</span></b>%</p>
                     <div style="height: 1rem;"></div>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <%--<uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>--%>
@@ -153,11 +165,20 @@
                         <input class="hidden" id="hfBPStation" runat="server" />
                         <input type="hidden" id="hfJsonFormData" runat="server">
                         <input type="hidden" id="hfCocode" runat="server">
+                        <aspxform:XTextBox ID="txtCocode" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtObj_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtObj_year" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtObj_ver" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtSupervisor" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtT_weight" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtWt_face1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtWt_face2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtRole_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         <table id="tableD1" runat="server" class="w-100">
                             <tbody>
                                 <tr>
                                     <th style="background: #f6f6f6;">#</th>
-                                    <th style="background: #f6f6f6;">位面</th>
+                                    <th style="background: #f6f6f6;">構面</th>
                                     <th style="background: #f6f6f6;">改善目標</th>
                                     <th style="background: #f6f6f6;">表現目標</th>
                                     <th style="background: #f6f6f6;">表現目標說明</th>
@@ -198,6 +219,12 @@
                                     <td>
                                         <aspxform:XTextBox ID="txtPlan_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                     </td>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtObj_type" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </td>
+                                    <td>
+                                        <aspxform:XTextBox ID="txtCal_type" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </td>
                                 </tr>
                             </tbody>
                             <tfoot>
@@ -216,7 +243,7 @@
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
-                return applyDoTransaction(data);
+                return tempDoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
@@ -229,7 +256,15 @@
                 //表單載入後事件
                 var tempData = $("#hfJsonFormData").val();
                 var loadedData = Ext.decode(tempData);
-                getDefaultMBOItems(loadedData);
+
+                if (loadedData.FRM038_D1.length == 0) {
+                    getDefaultMBOItems(loadedData);
+                }
+                else {
+                    generateMBOItemsByTempData(loadedData.FRM038_D1);
+                }
+                saveMBOItem();
+                sWeightChange();
 
                 if ($('#hfBPStation').val() == 'A') {
                     $('#Custom_Approve_XButton').removeClass('d-none');
@@ -237,10 +272,28 @@
                 }
 
             });
-            resultMsg = {
-                DMB005Success:'<%= PageLangs.Get("eform038_update_dmb005_success","儲存成功!") %>',
-                DMB005Failed:'<%= PageLangs.Get("eform038_update_dmb005_failed","儲存失敗!") %>',
-            };
+            validateMsg = {
+                txtKPI_no: '<%= PageLangs.Get("eform038_validate_txtKPI_no","未選擇KPI/行為表現目標") %>',
+                txtKPI_des: '<%= PageLangs.Get("eform038_validate_txtKPI_des","未填寫KPI/行為表現目標") %>',
+                txtplan_memo: '<%= PageLangs.Get("eform038_validate_txtplan_memo","未填寫行動計劃") %>',
+                txts_weight: '<%= PageLangs.Get("eform038_validate_txts_weight","未填寫權重") %>',
+                txtstanda_a: '<%= PageLangs.Get("eform038_validate_txtstanda_a","未填寫評量標準-挑戰(100)") %>',
+                txtstanda_b: '<%= PageLangs.Get("eform038_validate_txtstanda_b","未填寫評量標準-達成(80)") %>',
+                txtstanda_c: '<%= PageLangs.Get("eform038_validate_txtstanda_c","未填寫評量標準-切腹(60)") %>',
+                txtweight_faceA: '<%= PageLangs.Get("eform038_validate_txtweight_faceA","目標達成總權重需為70%") %>',
+                txtweight_faceB: '<%= PageLangs.Get("eform038_validate_txtweight_faceB","行為表現總權重需為30%") %>',
+             };
+             CommonMsg = {
+                 FaceA:'<%= PageLangs.Get("eform038_faceA","目標達成") %>',
+                 FaceB:'<%= PageLangs.Get("eform038_faceB","行為表現") %>',
+                 SeqTitle:'<%= PageLangs.Get("eform038_seqTitle","第") %>',
+                 SeqUnit:'<%= PageLangs.Get("eform038_seqUnit","項") %>',
+                 titleObjDes:'<%= PageLangs.Get("eform038_titleObjDes","行動計畫") %>',
+                 titleKPI:'<%= PageLangs.Get("eform038_titleKPI","評量標準") %>',
+                 titleStandaA:'<%= PageLangs.Get("eform038_titleStanda_A","挑戰") %>',
+                 titleStandaB:'<%= PageLangs.Get("eform038_titleStanda_B","達成") %>',
+                 titleStandaC: '<%= PageLangs.Get("eform038_titleStanda_C","切腹") %>',
+             };
         </script>
     </form>
 </body>
