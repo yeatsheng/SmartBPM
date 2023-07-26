@@ -88,6 +88,7 @@
                     <!-- 各表單內容 -->
                     <div class="mt-4 mb-4">
                         <%--XLabel--%>
+                        <%--公司/網域名稱--%>
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
@@ -97,7 +98,7 @@
                                 <aspxform:XTextBox ID="txtB2BName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
-
+                        <%--B2B網址--%>
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
@@ -107,7 +108,7 @@
                                 <aspxform:XTextBox ID="txtB2BUrl" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
-
+                        <%--帳號總號--%> 
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
@@ -116,6 +117,7 @@
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
+                            <%--個別帳號--%>
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblSubAccountNameTitle" runat="server"></aspxform:XLabel>
@@ -124,7 +126,7 @@
                                 <aspxform:XTextBox ID="txtSubAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
-
+                        <%--窗口人員--%>  
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
@@ -133,6 +135,7 @@
                             <div class="col-4 ContentB">
                                 <%--<aspxform:XTextBox ID="XTextBox2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
+                            <%--窗口Email--%>
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblContactEmailTitle" runat="server"></aspxform:XLabel>
@@ -141,7 +144,7 @@
                                 <aspxform:XLabel ID="lblContactEmail" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
-
+                        <%--密碼能變更--%>
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
@@ -155,7 +158,7 @@
                                 <%--<aspxform:XTextBox ID="XTextBox2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
                         </div>
-
+                        <%--密碼長度--%> 
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
@@ -165,6 +168,7 @@
                                 <aspxform:XTextBox ID="txtPassLength" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-2"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblPassLengthSubTitle" runat="server"></aspxform:XLabel>
                             </div>
+                            <%--密碼更新頻率--%>
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblPassUpdateFreqTitle" runat="server"></aspxform:XLabel>
@@ -182,6 +186,7 @@
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtPassFormat" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-2"></aspxform:XTextBox>
                             </div>
+                            <%--現有密碼--%>
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblNowPasswordTitle" runat="server"></aspxform:XLabel>
@@ -222,6 +227,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
                             </div>
+                            <%--一、接收、確認/回覆資訊--%>
                             <div class="col-5 ContentB">
                                 <aspxform:XLabel ID="XLabel4" runat="server"></aspxform:XLabel>
                                 <aspxform:XRadioButtonList ID="XRadioButtonList2" runat="server" RepeatDirection="Horizontal">
@@ -237,6 +243,7 @@
                                     <asp:ListItem Value="10" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                             </div>
+                            <%--二、查詢資訊”--%>
                             <div class="col-5 ContentB">
                                 <aspxform:XLabel ID="XLabel5" runat="server"></aspxform:XLabel>
                                 <aspxform:XRadioButtonList ID="XRadioButtonList3" runat="server" RepeatDirection="Horizontal">
