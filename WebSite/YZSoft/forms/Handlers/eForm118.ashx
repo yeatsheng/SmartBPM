@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
-
+using System.Data;
 public class eForm118 : YZServiceHandler
 {
     private readonly IDbService _dbSrv;
@@ -34,34 +34,35 @@ public class eForm118 : YZServiceHandler
         var bpStation = GetBPstation();
         switch (bpStation)
         {
-            case "B":
+            case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
-            case "P":
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
+            case "B":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "A":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
-                result.MailReceiver = _frmSrv.GetMailReceiver();
-                break;
-            case "F":
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
-                break;
-            case "Finish":
-                break;
-            default:
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
-                result.MailReceiver = _frmSrv.GetMailReceiver();
                 break;
         }
 
         return result;
     }
+    #region UI Data
+    //取得窗口人員
+    public DataTable GetContact(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        dt = _frmSrv.GetContact(yzReq.GetString("coCode"));
+        return dt;
+    }
+    //取得窗口申請執行之作業範圍
+    public DataTable GetWorkScope(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        dt = _frmSrv.GetWorkScope("1", "118");
+        return dt;
+    }
+    #endregion
 }

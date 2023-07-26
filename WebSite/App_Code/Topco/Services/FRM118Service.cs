@@ -37,9 +37,30 @@ public class FRM118Service
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
+
     /// <summary>
-    /// 取得專案簽核的簽核資訊
+    /// 取得負責人員階層主管資料
     /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationA(Form118Data formData)
+    {
+        var bpChainId = "supers-5";//supers-5 簽到協理等級
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (string.IsNullOrEmpty(string.Join(";", nextUsers))) return string.Empty;
+        return nextUsers;
+    }
+
+
+
+
+
+
+
+
+    /// <summary>
+    /// 取得階層主管簽核資訊
+    /// </summary>supers-5
     /// <param name="formData"></param>
     /// <returns></returns>
     public string GetAllUsersInStationP(Form118Data formData, UserInfoModel loginUser)
@@ -48,7 +69,7 @@ public class FRM118Service
         List<string> applylist = new List<string>();
         List<string> projempnolist = new List<string>();
         applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
-        
+
         if (!string.IsNullOrEmpty(formData.FRM118.ProjNo))
         {
             string projData = GetProjectData(formData, loginUser);
@@ -61,7 +82,7 @@ public class FRM118Service
                 {
                     return "API_" + projDataMSG;
                 }
-                else 
+                else
                 {
                     projempnolist = projDataEmpnoList.Split(';').ToList(); //專案簽核人員資料
                 }
@@ -69,7 +90,7 @@ public class FRM118Service
 
             projempnolist = projData.Split(';').ToList(); //專案簽核人員資料
 
-            List<string> stationASigners = GetAllUsersInStationA(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
+            List<string> stationASigners = GetAllUsersInStationAA(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
             var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
             projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
             var projempno = string.Join(";", projlist);
@@ -86,12 +107,12 @@ public class FRM118Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationA(Form118Data formData, UserInfoModel loginUser)
+    public string GetAllUsersInStationAA(Form118Data formData, UserInfoModel loginUser)
     {
         var nextUser = "";
         var nextUsers = "";
-        var nextUsersList= new List<string>();
-        var bpChainId = "supers-1";
+        var nextUsersList = new List<string>();
+        var bpChainId = "supers-5";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -126,9 +147,9 @@ public class FRM118Service
         nextUser = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, bpchainnextuser, masterChairman, groupChairman);
         nextUsersList.Add(nextUser);
         for (var i = 0; i < foodchainuserlist.Count(); i++)
-        {           
+        {
             //原本簽核人非最後一位簽核人，假設有ABC三個簽核人，就是要跑AB、再跑BC，一個是現在簽核人currentuser，另一個是下一位簽核人bpchainnextuser
-            if(!i.Equals(foodchainuserlist.Count()-1))
+            if (!i.Equals(foodchainuserlist.Count() - 1))
             {
                 currentUser = foodchainuserlist[i];
                 bpchainnextuser = foodchainuserlist[i + 1];
@@ -156,13 +177,13 @@ public class FRM118Service
                     //加簽集團董事長
                     if (nextUsersList.Contains(chairman) && !chairman.Equals(masterChairman) && !chairman.Equals(groupChairman))
                     {
-                        if(new List<string> { "J07","J10","L","J16","J17","J19","A01","J18","M","P","H","H01" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))                        
+                        if (new List<string> { "J07", "J10", "L", "J16", "J17", "J19", "A01", "J18", "M", "P", "H", "H01" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))
                             nextUsersList.Add(groupChairman);
                         //否則加簽崇越董事長
                         else
                             nextUsersList.Add(masterChairman);
                     }
-                   
+
                     //若目前簽核人為崇越董事長(表示簽核人list有包含崇越董事長) 且 崇越董事長 <> 集團董事長，則加簽集團董事長
                     if (nextUsersList.Contains(masterChairman) && !masterChairman.Equals(groupChairman))
                     {
@@ -184,7 +205,7 @@ public class FRM118Service
                 nextUsersList.Add(groupChairman);
             }
         }
-        
+
         //然後將簽核人list做重複過濾
         nextUsersList = nextUsersList.Distinct().ToList();
         //再將列表做重新排序，集董一定要在最後一個
@@ -227,7 +248,7 @@ public class FRM118Service
         var erpmis = _procSrv.GetBPRoleUser("A", "ERP_MIS");
         var webmis = _procSrv.GetBPRoleUser("A", "Web_MIS");
         var MailList = new List<string>() { hradmin, erpmis, webmis };
-        MailList= MailList.Distinct().ToList();
+        MailList = MailList.Distinct().ToList();
         var MailUsers = string.Join(";", MailList.ToArray());
         return MailUsers;
     }
@@ -297,7 +318,7 @@ public class FRM118Service
     {
         var reporttopresigner = "";
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        List<string> stationASigners = GetAllUsersInStationA(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
+        List<string> stationASigners = GetAllUsersInStationAA(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
         for (var i = 0; i < stationASigners.Count; i++)
         {
             if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
@@ -306,6 +327,71 @@ public class FRM118Service
         return reporttopresigner;
     }
     #region UI Data
+
+    /// <summary>
+    /// 取得窗口人員
+    /// </summary>
+    /// <param name="CoCode"></param>
+    /// <returns></returns>
+    public DataTable GetContact(string cocode)
+    {
+        DataTable dtResult = new DataTable();
+        // 取得窗口人員
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sqlParams = new { CoCode = cocode };
+            var sql = "";
+            if (cocode == "A")
+            {
+                sql = string.Format(@"
+                                        select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
+                                        from dcd003$master A, dcd002$master B 
+                                        where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode=:CoCode
+                                        and A.quitdate is null and A.estatus in ('1','2') 
+                                        order by A.deptno,A.empno
+                                    ");
+            }
+            else
+            {
+                sql = string.Format(@"
+                                        select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
+                                        from dcd003$master A, dcd002$master B 
+                                        where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode =:CoCode 
+                                              and A.quitdate is null and A.estatus in ('1','2','3') 
+                                        order by A.estatus,A.deptno,A.empno
+
+                                    ");
+            }
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    ///取得窗口申請執行之作業範圍
+    /// </summary>
+    /// <param name="CoCode"></param>
+    /// <returns></returns>
+    public DataTable GetWorkScope(string workscopeid, string eformid)
+    {
+        DataTable dtResult = new DataTable();
+        //取得窗口申請執行之作業範圍
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParamsCoCodeList = new { WorkScopeID = workscopeid, eFormID = eformid };
+            var sqlCoCodeList = string.Format(@"
+                                                select * from FRM118_R6 
+                                                where WorkScopeID = @WorkScopeID and eFormID = @eFormID
+                                            ");
+            dtResult = ee.ExecuteDataTable(sqlCoCodeList, sqlParamsCoCodeList);
+        }
+
+        return dtResult;
+    }
+
+
+
     /// <summary>
     /// 取得類別
     /// </summary>
@@ -352,5 +438,7 @@ public class FRM118Service
             return ee.Query<CoSignDialogSelectModel>(sql);
         }
     }
+
+
     #endregion
 }
