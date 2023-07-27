@@ -297,6 +297,9 @@
 
     function beforeApprove(obj) {
 
+        var isShowChairmanFonfirm = '<%= IsShowGroupManConfirm %>'.toLowerCase() == true.toLocaleString();
+        
+        if (!isShowChairmanFonfirm) return Approve(obj);
         if ($('#Custom_ReportTo_XButton').length === 0 || $('#Custom_ReportTo_XButton').hasClass('d-none') === true) return Approve(obj);
 
         TOPCO.Approve = obj;
