@@ -97,7 +97,7 @@
                     </div>
                     <div>
                         <h3 align="left">
-                            <b>A</b><span><%=PageLangs.Get("eform038_target_achieve", "目標達成")%></span><input type="text" readonly="readonly" id="tbWeight_FaceA" style="width: 50px; padding-left: 4px; color: #cc0000">%<span>(<%=PageLangs.Get("eform038_target", "目標")%>) <%=PageLangs.Get("eform038_default", "預設")%>預設70%</span>
+                            <b>A</b><span><%=PageLangs.Get("eform038_target_achieve", "目標達成")%></span><input type="text" readonly="readonly" id="tbWeight_FaceA" style="width: 50px; padding-left: 4px; color: #cc0000">%<span>(<%=PageLangs.Get("eform038_target", "目標")%>) <%=PageLangs.Get("eform038_default", "預設")%>70%</span>
                         </h3>
                     </div>
                     <div class="row TBborder headerFaceA">
