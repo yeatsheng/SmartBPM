@@ -74,6 +74,10 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
         });
+		
+		TOPCO.FnAfterPost = function (data) {
+			//送件提交後事件              
+        });
     </script>
 </body>
 </html>

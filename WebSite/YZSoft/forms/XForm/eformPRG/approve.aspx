@@ -34,7 +34,7 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/Base.js"></script>
     <script src="../../scripts/eForm/eformPRG.js"></script>
 </head>
 <body>
@@ -67,16 +67,20 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
+                debugger;
                 return DoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
+                debugger;
                 return DoTransaction(data);
             }
 
+            TOPCO.FnAfterPost = function (data) {
+                debugger;
+            }         
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                debugger;
                 var data = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0];
                 var params = {
                     cocode: data.Cocode,
@@ -102,6 +106,7 @@
                     }
                 });
             });
+
         </script>
     </form>
 </body>
