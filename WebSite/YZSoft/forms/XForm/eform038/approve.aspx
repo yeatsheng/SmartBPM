@@ -271,7 +271,7 @@
                         <span id="Label6">3. <%=PageLangs.Get("eform038_", "如果表單被退件，請直接修改後，再按【同意】即可重新送出，請勿刪除表單。")%></span>
                     </div>
                     <div style="height: 1rem;"></div>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server" IsShowGroupManConfirm="false"></uc3:uceFormApply>
                     <div style="display: none;">
                         <input class="hidden" id="hidFaceACurrentIndex" />
                         <input class="hidden" id="hidFaceBCurrentIndex" />
