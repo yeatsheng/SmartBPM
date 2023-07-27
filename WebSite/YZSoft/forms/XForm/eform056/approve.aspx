@@ -19,33 +19,10 @@
 
         var srv = new FRM056Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform056_FormName", "服務證明單");
-       
+
         cocode = LoginUser.CoCode;
-        txtNAame.Text = LoginUser.UserName;
 
-        var BirthDateStr = LoginUser.Birthday;
-        DateTime BirthDate = DateTime.ParseExact(BirthDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
-        var formatBirthDate = BirthDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
-        txtBirthDate.Text = formatBirthDate;
-
-        var BirthPlaceVal = srv.GetBirthPlace(LoginUser.UserID);
-        txtBirthPlace.Text = BirthPlaceVal;//籍貫
-        //var EMPIDVal = srv.GetEMPID(LoginUser.UserID); ;
-        //txtIDCard.Text = EMPIDVal; //身分證
-        txtJobTitle.Text = LoginUser.UserDutyScript;//職稱
-        txtServiceUnit.Text = LoginUser.UserDeptName;//服務單位
-
-        var StartServiceDatVal = LoginUser.HireDate;
-        var StartServiceDatTW = ConvertToTaiwaneseDate(StartServiceDatVal);
-        tempStartServiceDate.Text = StartServiceDatTW + "~現在";//任職期間
-
-
-        var hireDateStr = LoginUser.HireDate;
-        DateTime hireDate = DateTime.ParseExact(hireDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
-        var formattedDate = hireDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
-        txtStartServiceDate.Text = formattedDate;
-
-        txtNAame.XDataBind = txtNAame.GetBPMBindingString(masterTable);
+        lblApplyProveEmpName.XDataBind = lblApplyProveEmpName.GetBPMBindingString(masterTable);
         txtBirthDate.XDataBind = txtBirthDate.GetBPMBindingString(masterTable);
         txtBirthPlace.XDataBind = txtBirthPlace.GetBPMBindingString(masterTable);
         txtIDCard.XDataBind = txtIDCard.GetBPMBindingString(masterTable);
@@ -53,9 +30,13 @@
         txtJobTitle.XDataBind = txtJobTitle.GetBPMBindingString(masterTable);
         txtStartServiceDate.XDataBind = txtStartServiceDate.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
+        txtEndServiceDate.XDataBind = txtEndServiceDate.GetBPMBindingString(masterTable);
+       
 
+        hidStartServiceDate.Express = string.Format("javascript('toTaiwaneseDate',{0})", txtStartServiceDate.XDataBind);
+        hidEndServiceDate.Express = string.Format("javascript('toTaiwaneseEDate',{0})", txtEndServiceDate.XDataBind);
 
-        Bind(srv);
+        //Bind(srv);
     }
     private void Bind(FRM056Service srv)
     {
@@ -67,16 +48,19 @@
 
     public static string ConvertToTaiwaneseDate(string inputDate)
     {
-        if (inputDate.Length != 8)
-        {
-            throw new ArgumentException("Input date should be in the format 'yyyyMMdd'.");
-        }
+        //if (inputDate.Length != 8)
+        //{
+        //    throw new ArgumentException("Input date should be in the format 'yyyyMMdd'.");
+        //}
         int year = int.Parse(inputDate.Substring(0, 4));
-        int month = int.Parse(inputDate.Substring(4, 2));
-        int day = int.Parse(inputDate.Substring(6, 2));
+        int month = int.Parse(inputDate.Substring(5, 2));
+        int day = int.Parse(inputDate.Substring(8, 2));
         int taiwaneseYear = year - 1911;
         string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
         return formattedDate;
+
+
+
     }
 
 
@@ -94,6 +78,24 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform056.js?20230726002"></script>
+    <style>
+        #txtStartServiceDate {
+            display: none;
+        }
+        #txtEndServiceDate {
+            display: none;
+        }
+        #txtBirthDate {
+            display: none;
+        }
+        #txtBirthPlace {
+            display: none;
+        }
+        #txtIDCard {
+            display: none;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
@@ -109,13 +111,14 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "姓名")%>
+                            <%=PageLangs.Get("EForm056_NAame", "姓名")%>
                         </div>
                         <div class="col-4 ContentB ">
-                            <aspxform:XTextBox ID="txtNAame" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblApplyProveEmpName" runat="server" Text=""></aspxform:XLabel>
+                            
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <%=PageLangs.Get("EForm056_ExpressCompany", "出生日期")%>
+                            <%=PageLangs.Get("EForm056_BirthDate", "出生日期")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="XLabel1" runat=server text="民國 ** 年 ** 月 ** 日"></aspxform:XLabel>
@@ -125,7 +128,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "籍貫")%>
+                            <%=PageLangs.Get("EForm056_BirthPlace", "籍貫")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="XLabel2" runat=server text="******"></aspxform:XLabel>
@@ -141,13 +144,13 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "服務單位")%>
+                            <%=PageLangs.Get("EForm056_ServiceUnit", "服務單位")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtServiceUnit" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <%=PageLangs.Get("EForm056_ExpressCompany", "職稱")%>
+                           <%=PageLangs.Get("EForm056_JobTitle", "職稱")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtJobTitle" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
@@ -155,26 +158,28 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "任職期間")%>
+                            <%=PageLangs.Get("EForm056_ServiceDate", "任職期間")%>
                         </div>
                         <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="hidStartServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="tempStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="tempQuitdate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="tempEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidEndServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "用途說明")%>
+                            <%=PageLangs.Get("EForm056_Description", "用途說明")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                     </div>
 
                     <br />
                     <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>

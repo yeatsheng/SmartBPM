@@ -17,9 +17,20 @@ function applyDoTransaction(data) {
 
     var resultData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM056', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.DestinationUserB);
     //TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.cosignusers);
 
+    //var frm056 = data['FormData']['FRM056'];
+    //if (frm056['ApplyProveEmpName'] == '') {
+
+    //    TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', $('#txtNAame input').val());
+    //}
+
+    setValue();
+
+
     return true;
+
 }
 function approveDoTransaction(data) {
 
@@ -56,6 +67,8 @@ function atcApplyProveEmpNoOnChange(e, row, text) {
         var QUITDATEAD = formatDateToAD(QUITDATE);
         $('#tempEndServiceDate input').val(QUITDATEAD);
         $('#tempStartServiceDate input').val(HIREDATETW1);
+
+        $('#txtEndServiceDate input').val(QUITDATEAD);
     }
     else {
         $('#tempStartServiceDate input').val(HIREDATETW);
@@ -71,7 +84,7 @@ function atcApplyProveEmpNoOnChange(e, row, text) {
     
     $('#txtStartServiceDate input').val(HIREDATEAD);
     $('#tempEndServiceDate input').val(QUITDATETW);
-
+    
     
 }
 
@@ -91,6 +104,44 @@ function formatDateToAD(dateString) {
     const day = dateString.substring(6, 8);
     const ADdayVal = year + '-' + month + '-' + day + ' 00:00:00.000'; 
     return ADdayVal;
+}
+
+
+function approveToTaiwanese(dateString) {
+    debugger;
+    //if (dateString.length !== 8) {
+    //    throw new Error("Invalid date format. The input should be in the format 'YYYYMMDD'.");
+    //}
+    const year = parseInt(dateString.substr(0, 4), 10);
+    const month = parseInt(dateString.substr(6, 2), 10);
+    const day = parseInt(dateString.substr(8, 2), 10);
+    const taiwaneseYear = year - 1911; // 西元年份轉民國年份
+    return '民國' + taiwaneseYear + '年' + month + '月' + day + '日';
+}
+function toTaiwaneseDate(adDate) {
+    debugger;
+    var dateObj = new Date(adDate);
+    var year = dateObj.getFullYear() - 1911;
+    var month = ('0' + (dateObj.getMonth() + 1)).slice(-2);
+    var day = ('0' + dateObj.getDate()).slice(-2);
+    var starVal = '民國' + year + '年' + month + '月' + day + '日';
+    $('#tempStartServiceDate input').val(starVal);
+
+    return starVal;
+}
+function toTaiwaneseEDate(adDate) {
+    debugger
+    if (!adDate) {
+        $('#tempEndServiceDate input').val("~現在");
+        return "~現在";
+    }
+    var dateObj = new Date(adDate);
+    var year = dateObj.getFullYear() - 1911;
+    var month = ('0' + (dateObj.getMonth() + 1)).slice(-2);
+    var day = ('0' + dateObj.getDate()).slice(-2);
+    var starVal = '民國' + year + '年' + month + '月' + day + '日';
+    $('#tempEndServiceDate input').val(starVal);
+    return starVal;
 }
 
 
@@ -147,4 +198,8 @@ function ApplyProveEmpStatusChange(val, e, target) { //切換離職、在職人�
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
+}
+function setValue() {
+    TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', $('#txtNAame input').val());
+
 }

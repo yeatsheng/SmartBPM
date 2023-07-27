@@ -46,7 +46,7 @@ public class eForm056 : YZServiceHandler
         {
             success = true,
             DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            cosignusers = _frmSrv.GetAllUsersInStationB(formData),
+            DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
             //hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
     }
@@ -61,7 +61,7 @@ public class eForm056 : YZServiceHandler
     {
         public bool success { get; set; }
         public string DestinationUserA { get; set; }
-        public string cosignusers { get; set; }
+        public string DestinationUserB { get; set; }
         
     }
     public object GetEndServiceDate(HttpContext context)

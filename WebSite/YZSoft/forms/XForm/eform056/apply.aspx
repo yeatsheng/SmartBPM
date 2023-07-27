@@ -22,12 +22,17 @@
         var srv = new FRM056Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform056_FormName", "服務證明單");
         if (!srv.GetHRDEPT(LoginUser.UserID)) {
-            //沒東西
+            //沒東西 非人事
             div_ApplyProve.Visible = false;
+            if (atcApplyProveEmpNo.Text == "") {
+                atcApplyProveEmpNo.Text = txtNAame.Text;
+            }
         }
 
         cocode = LoginUser.CoCode;
         txtNAame.Text = LoginUser.UserName;
+
+
 
         var BirthDateStr = LoginUser.Birthday;
         DateTime BirthDate = DateTime.ParseExact(BirthDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
@@ -36,8 +41,8 @@
 
         var BirthPlaceVal = srv.GetBirthPlace(LoginUser.UserID);
         txtBirthPlace.Text = BirthPlaceVal;//籍貫
-        //var EMPIDVal = srv.GetEMPID(LoginUser.UserID); ;
-        //txtIDCard.Text = EMPIDVal; //身分證
+        var EMPIDVal = srv.GetEMPID(LoginUser.UserID); ;
+        txtIDCard.Text = EMPIDVal; //身分證
         txtJobTitle.Text = LoginUser.UserDutyScript;//職稱
         txtServiceUnit.Text = LoginUser.UserDeptName;//服務單位
 
@@ -45,32 +50,13 @@
         var StartServiceDatTW = ConvertToTaiwaneseDate(StartServiceDatVal);
         //var EndServiceDateVal = srv.GetEndServiceDate(LoginUser.UserID);//離職日
         tempStartServiceDate.Text = StartServiceDatTW + "~現在";//任職期間
-                                                              //離職人不會發起表單故不需寫在pageload
-
-        //var formData = GetFormData<Form056Data>();
-        //var ApplyProveEmpStatusIdVal = formData.FRM056.ApplyProveEmpStatusId;
-        //if (ApplyProveEmpStatusIdVal == "N") {
-        //    rblApplyProveEmpStatusId_SelectedIndexChanged(srv);
-        //}
-
-
-        //if (EndServiceDateVal == "")
-        //{
-
-        //    txtEndServiceDate.Text = "現在";
-        //}
-        //else {
-        //    tempStartServiceDate.Text = StartServiceDatTW + EndServiceDateVal;
-        //    txtEndServiceDate.Text = EndServiceDateVal;
-        //}
-
+        //離職人不會發起表單故不需寫在pageload
 
         var hireDateStr = LoginUser.HireDate;
         DateTime hireDate = DateTime.ParseExact(hireDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
         var formattedDate = hireDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
         txtStartServiceDate.Text = formattedDate;
 
-        txtNAame.XDataBind = txtNAame.GetBPMBindingString(masterTable);
         txtBirthDate.XDataBind = txtBirthDate.GetBPMBindingString(masterTable);
         txtBirthPlace.XDataBind = txtBirthPlace.GetBPMBindingString(masterTable);
         txtIDCard.XDataBind = txtIDCard.GetBPMBindingString(masterTable);
@@ -79,17 +65,15 @@
         txtStartServiceDate.XDataBind = txtStartServiceDate.GetBPMBindingString(masterTable);
         txtEndServiceDate.XDataBind = txtEndServiceDate.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
-        txtEndServiceDate.XDataBind = txtEndServiceDate.GetBPMBindingString(masterTable);
 
         atcApplyProveEmpNo.XDataBindText = atcApplyProveEmpNo.GetBPMBindingString(tableName: masterTable, colName: "ApplyProveEmpName");
         atcApplyProveEmpNo.XDataBindValue = atcApplyProveEmpNo.GetBPMBindingString(tableName: masterTable, colName: "ApplyProveEmpNo");
-        //atcApplyProveEmpNo.XDataBindValue = atcApplyProveEmpNo.GetBPMBindingString(tableName: masterTable, colName: "ApplyProveEmpNo");
         atcApplyProveEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號") });
         atcApplyProveEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
         atcApplyProveEmpNo.XDataBindText = atcApplyProveEmpNo.GetBPMBindingString(masterTable, colName: "ApplyProveEmpName");
         atcApplyProveEmpNo.XDataBindValue = atcApplyProveEmpNo.GetBPMBindingString(masterTable, colName: "ApplyProveEmpNo");
-        
+
 
         //foreach (ListItem listItem in rblGender.Items)
         //{
@@ -100,6 +84,7 @@
         rblApplyProveEmpStatusId.XDataBind = rblApplyProveEmpStatusId.GetBPMBindingString(masterTable);
         hidApplyProveEmpStatus.HiddenExpress = string.Format("javascript('ApplyProveEmpStatusChange',{0})", rblApplyProveEmpStatusId.XDataBind);
         Bind(srv);
+
     }
     private void Bind(FRM056Service srv)
     {
@@ -112,7 +97,7 @@
 
     }
 
-   
+
 
     public static string ConvertToTaiwaneseDate(string inputDate)
     {
@@ -144,7 +129,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform056.js?20230719005"></script>
+    <script src="../../scripts/eForm/eform056.js?20230726001"></script>
     <style>
         #txtStartServiceDate {
             display: none;
@@ -155,7 +140,15 @@
         #txtBirthPlace {
             display: none;
         }
+        #txtEndServiceDate {
+            display: none;
+        }
+        #txtIDCard {
+            display: none;
+        }
 
+
+        
     </style>
 </head>
 <body>
@@ -171,7 +164,7 @@
 
                     <div class="row TBborder" runat="server" id="div_ApplyProve">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_Delegate", "查詢員工工號")%>                           
+                            <%=PageLangs.Get("EForm056_ApplyProve", "查詢員工工號")%>                           
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcApplyProveEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec"
@@ -179,7 +172,7 @@
                             </cc1:AutoComplete>
                             </div>
                             <div class="col-6 ContentA AlignL">
-                            <span  >
+                            <span>
                                 <aspxform:XTextBox ID="hidApplyProveEmpStatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblApplyProveEmpStatusId" runat="server" RepeatDirection="Horizontal" Width="166px">
                                     <asp:ListItem Value="Y" id="rblApplyProveEmpStatusId_Y" type="radio" name="ApplyProveEmpStatusIdOptions" Text="在職員工" Selected="True"></asp:ListItem>
@@ -190,13 +183,13 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "姓名")%>
+                            <%=PageLangs.Get("EForm056_NAame", "姓名")%>
                         </div>
                         <div class="col-4 ContentB ">
                             <aspxform:XTextBox ID="txtNAame" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <%=PageLangs.Get("EForm056_ExpressCompany", "出生日期")%>
+                            <%=PageLangs.Get("EForm056_BirthDate", "出生日期")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="XLabel1" runat=server text="民國 ** 年 ** 月 ** 日"></aspxform:XLabel>
@@ -206,7 +199,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "籍貫")%>
+                            <%=PageLangs.Get("EForm056_BirthPlace", "籍貫")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="XLabel2" runat=server text="******"></aspxform:XLabel>
@@ -222,13 +215,13 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "服務單位")%>
+                            <%=PageLangs.Get("EForm056_ServiceUnit", "服務單位")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtServiceUnit" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <%=PageLangs.Get("EForm056_ExpressCompany", "職稱")%>
+                            <%=PageLangs.Get("EForm056_JobTitle", "職稱")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtJobTitle" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
@@ -236,7 +229,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "任職期間")%>
+                            <%=PageLangs.Get("EForm056_ServiceDate", "任職期間")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="tempStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
@@ -249,7 +242,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm056_MailNumber", "用途說明")%>
+                            <%=PageLangs.Get("EForm056_Description", "用途說明")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
