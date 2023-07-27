@@ -21,22 +21,40 @@
     {
         var masterTable = "FRM038";
         var srv = new FRM038Service(_dbSrv);
+        var formData = GetFormData<Form038Data>();
+        var bpStation = GetBPstation();
+
+        var _procSrv = new ProcessService();
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //集董
 
         hfJsonFormData.Value = GetJsonFormData<Form038Data>();
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
-                
+
         lblFuture.XDataBind = lblFuture.GetBPMBindingString(masterTable);
 
         hfBPStation.Value = GetBPstation();
 
         uceFormHeader.FormName = PageLangs.Get("eform038_FormName", "目標管理卡");
 
-        PageInit(srv);
-    }
-    protected void PageInit(FRM038Service srv)
-    {
-        var formData = GetFormData<Form038Data>();
+        PageInit(srv, formData);
 
+        var destinationUserBs = formData.FRM038.DestinationUserB != null ? formData.FRM038.DestinationUserB.Split(';') : new string[] { "" };
+        //在集團董事長的前一個簽核者關卡顯示上呈按鈕
+        if (formData.FRM038.DestinationUserB != null)
+        {
+            if ((bpStation.Equals("B") && (LoginUser.UserID.Equals(chairman) ||LoginUser.UserID.Equals(groupChairman))))
+            {
+                uceFormApply.HasReportTo = false;
+            }
+            else
+            {
+                uceFormApply.HasReportTo = true;
+            }
+        }
+    }
+    protected void PageInit(FRM038Service srv, Form038Data formData)
+    {
         System.Data.DataTable dtMBOFaceA = srv.GetSentMBOItems(formData.FRM038.TaskID.ToString(), "A");
         rptMBOItemA.DataSource = dtMBOFaceA;
         rptMBOItemA.DataBind();
@@ -253,7 +271,7 @@
                         <span id="Label6">3. <%=PageLangs.Get("eform038_", "如果表單被退件，請直接修改後，再按【同意】即可重新送出，請勿刪除表單。")%></span>
                     </div>
                     <div style="height: 1rem;"></div>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="True"></uc3:uceFormApply>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     <div style="display: none;">
                         <input class="hidden" id="hidFaceACurrentIndex" />
                         <input class="hidden" id="hidFaceBCurrentIndex" />
