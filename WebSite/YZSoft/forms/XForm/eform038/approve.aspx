@@ -40,16 +40,19 @@
         PageInit(srv, formData);
 
         var destinationUserBs = formData.FRM038.DestinationUserB != null ? formData.FRM038.DestinationUserB.Split(';') : new string[] { "" };
-        //在集團董事長的前一個簽核者關卡顯示上呈按鈕
+        //集團董事長 or 董事長不顯示上呈按紐
         if (formData.FRM038.DestinationUserB != null)
         {
-            if ((bpStation.Equals("B") && (LoginUser.UserID.Equals(chairman) ||LoginUser.UserID.Equals(groupChairman))))
+            if (bpStation.Equals("B"))
             {
-                uceFormApply.HasReportTo = false;
-            }
-            else
-            {
-                uceFormApply.HasReportTo = true;
+                if (LoginUser.UserID.Equals(chairman) || LoginUser.UserID.Equals(groupChairman))
+                {
+                    uceFormApply.HasReportTo = false;
+                }
+                else
+                {
+                    uceFormApply.HasReportTo = true;
+                }
             }
         }
     }
