@@ -70,6 +70,28 @@ public class FRM038Service
         }
     }
     /// <summary>
+    /// 取得已送出過的MBO項目
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="year"></param>
+    /// <param name="helf"></param>
+    /// <param name="role_no"></param>
+    /// <returns></returns>
+    public IEnumerable<MBOItem> GetSentMBOItemsFromDbg(string cocode, string obj_no)
+    {
+        using (var ee = GetExecutionEngineByCococde(cocode))
+        {
+            var sql = "select obj_des, face, kpi_no, kpi_des, s_weight, standa_a, standa_b, standa_c, obj_type, cal_type, plan_memo from dbg612 where obj_no = :obj_no";
+
+            var sqlParas = new
+            {
+                obj_no = obj_no
+            };
+
+            return ee.Query<MBOItem>(sql, sqlParas);
+        }
+    }
+    /// <summary>
     /// 取得KPI項目(下拉選單)
     /// </summary>
     /// <param name="cocode"></param>

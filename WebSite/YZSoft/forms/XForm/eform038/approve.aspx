@@ -146,7 +146,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-5">
-                                            <span>asdf</span>
+                                            <span><%#Eval("plan_memo") %></span>
                                         </div>
                                         <div class="col-5">
                                             <div class="row">
@@ -216,7 +216,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-5">
-                                            <span>asdf</span>
+                                            <span><%#Eval("plan_memo") %></span>
                                         </div>
                                         <div class="col-5">
                                             <div class="row">

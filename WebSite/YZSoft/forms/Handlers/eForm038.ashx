@@ -134,6 +134,15 @@ public class eForm038 : YZServiceHandler
 
         return result;
     }
+    public object GetSentMBO(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cocode = yzReq.GetString("cocode");
+        var obj_no = yzReq.GetString("obj_no");
+        var result = _frmSrv.GetSentMBOItemsFromDbg(cocode, obj_no);
+
+        return result;
+    }
     public object GetKPIOptions(HttpContext context)
     {
         var yzReq = new YZRequest(context);

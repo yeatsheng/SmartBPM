@@ -68,7 +68,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform038.js?20230725004"></script>
+    <script src="../../scripts/eForm/eform038.js?20230727001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -261,12 +261,19 @@
                 //表單載入後事件
                 var tempData = $("#hfJsonFormData").val();
                 var loadedData = Ext.decode(tempData);
+                var existedDbg = TOPCO.ajax('../../Handlers/eForm038.ashx?method=GetSentMBO&cocode=' + loadedData.FRM038.Cocode + '&Obj_no=' + loadedData.FRM038.Obj_no);
 
-                if (loadedData.FRM038_D1.length == 0) {
-                    getDefaultMBOItems(loadedData);
-                }
-                else {
-                    generateMBOItemsByTempData(loadedData.FRM038_D1);
+                //若已填寫過MBO, 則抓進來當預設項目(重填)
+                if (existedDbg.length > 0) {
+                    generateMBOItemsByTempData(existedDbg);
+                } else {
+                    //若有暫存表單資料
+                    if (loadedData.FRM038_D1.length > 0) {
+                        generateMBOItemsByTempData(loadedData.FRM038_D1);
+                    }
+                    else {
+                        getDefaultMBOItems(loadedData);
+                    }
                 }
                 saveMBOItem();
                 sWeightChange();
