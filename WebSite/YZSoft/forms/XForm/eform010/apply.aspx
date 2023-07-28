@@ -56,7 +56,8 @@
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtSealType_OtherDesc.XDataBind = txtSealType_OtherDesc.GetBPMBindingString(masterTable);
         txtAddOtherSealDesc.XDataBind = txtAddOtherSealDesc.GetBPMBindingString(masterTable);
-
+        txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
+        
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -67,15 +68,30 @@
         //chkReturnOriginalContractIdItem2.Express = string.Format("javascript('OriginalContractChange',{0})", chkReturnOriginalContractIdItem2.XDataBind);
         //chkReturnOriginalContractIdItem2.HiddenExpress = string.Format("javascript('OriginalContractChange',{0})", chkReturnOriginalContractIdItem2.XDataBind);
         hidSealUseMethod.Express = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
-        hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);       
+        hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
         chkIsAddOtherSeal.HiddenExpress = string.Format("javascript('IsAddOtherSeal',{0})", chkIsAddOtherSeal.XDataBind);
 
         //string fileLink = string.Format("<a href=https://www.google.com/ target=blank>{1}</a>", "", "tttt");
         //linkContractCode.Text = "測試";
         //linkContractCode.
         hidBpStation.Value = GetBPstation();
+
+
         Bind(srv);
         InitializeLang();
+      
+
+        if (LoginUser.CoCode != "T" && LoginUser.CoCode != "B" && LoginUser.CoCode != "T03")
+        {
+            this.divFirstCaption.Visible = true;
+            this.divSecondCaption.Visible = false;
+        }
+        else
+        {
+            this.divFirstCaption.Visible = false;
+            this.divSecondCaption.Visible = true;
+        }
+
     }
     /// <summary>
     /// 資料繫結
@@ -225,6 +241,7 @@
                                 <aspxform:XTextBox ID="hidDocumentType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             
                         </div>
+                             
                              <p class="ListText font-red" style="color:red">
                             <%=PageLangs.Get("EForm010_caption_0", "請慎選文件性質，避免誤選重送致延誤用印時程。")%>
                         </p>
@@ -242,7 +259,7 @@
                         </p>
                               <p class="ListText font-red" style="color:red">
                             <%=PageLangs.Get("EForm010_caption_5", "5.產品物質保證，包括: 化學物質成份確認、REACH/ROHS調查、化學品管理符合性、環保要求確認等。")%>
-                        </p>
+                        </p>                          
                         </div>                                     
                     </div>
 
@@ -384,16 +401,59 @@
                             </div>
                          </div>
 
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                            <%=PageLangs.Get("eform010_Description", "說明")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                           <aspxform:XTextBox ID="txtDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <br />
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
+                    <%--<uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>--%>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" IsShowOptionFiles="true" AfterShowUpFiles="afterShowUpFiles" OnClientSelectedValueChanged="formSelectedValueChanged"></uc3:ucUsereFormHistory>
-                    
+                    <div id="divFirstCaption" runat="server">
+                    <p class="ListText font-red" style="color:red" >
+                            <%=PageLangs.Get("EForm010_ApplyFirstCaption_0", "1.用印申請流程回到發起人後，請按「送件」至下一節點：印章保管人。並準備欲用印文件，至印章保管人處用印。無須印出【用印申請單】。")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_ApplyFirstCaption_1", "2.若欲用印文件與原用印申請說明不符，印章保管人將回退此流程，請發起人重起簽核流程。")%>                            
+                        </p>
+                             <p class="ListText font-red" style="color:red">                      
+                            <%=PageLangs.Get("EForm010_ApplyFirstCaption_2", "3.管理規章第八章第五項<a href='http://eip.topco-global.com/tw/Pages/KM.aspx' target='_blank'>「印章管理」</a>，請直接點選該連結路徑：eKM>規章制度>高科技>崇越科技>經營管理>管理規章")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_ApplyFirstCaption_3", "4.<a href='http://eip.topco-global.com/tw/Pages/KM.aspx' target='_blank'>用印暨工程專用章刻製說明</a>，請直接點選該連結路徑：文件中心>崇越科技>稽核室公告>公告說明>用印暨工程專用章刻製說明")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_ApplyFirstCaption_4", "5.若申請人部門與用印文件所屬部門不同時，請會簽「用印文件所屬部門主管」，謝謝。")%>
+                        </p>
+                    </div>
+                    <div id="divSecondCaption" runat="server">
+                    <p class="ListText font-red" style="color:red" >
+                            <%=PageLangs.Get("EForm010_Secondcaption_0", "請慎選文件性質，避免誤選重送致延誤用印行程")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_Secondcaption_1", "1.大額行政合同：超過20萬人民幣。大額業務合同：超過100萬人民幣。")%>                            
+                        </p>
+                             <p class="ListText font-red" style="color:red">                      
+                            <%=PageLangs.Get("EForm010_Secondcaption_2", "2.當銀行往來，需會簽總公司財務主管。")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_Secondcaption_3", "3.若申請人部門與用印文件所屬部門不同時，請會簽「用印文件所屬部門主管」，謝謝。")%>
+                        </p>
+                             
+                    </div>   
                     <%--<uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" IsShowOptionFiles='<%# Convert.ToBoolean(hidShowOptionCtrl.Value) %>' AfterShowUpFiles="afterShowUpFiles"></uc3:ucUsereFormHistory>--%>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+
+                    
                 </div>
             </SECTION>
             <FOOTER>
@@ -471,6 +531,11 @@
                 GistValue: '<%= PageLangs.Get("eform010_validate_Gist","請填寫主旨!") %>',
                 SealType_OtherDescValue: '<%= PageLangs.Get("eform010_validate_SealType_OtherDesc","請填寫其它用印種類說明!") %>',
                 AddOtherSealDescValue: '<%= PageLangs.Get("eform010_validate_AddOtherSealDesc","請填寫加蓋其他章種類說明!") %>',
+                CompareDatesValue: '<%= PageLangs.Get("eform010_validate_CompareDates","預計歸還日不能早於借出日期！") %>',
+                PromptInfValue: '<%= PageLangs.Get("eform010_validate_PromptInf_1","附件表單為合約撰擬審閱單時，文件性質必須為【合約簽訂、背書保證合約、行政庶務性非業務性質合約 或 「合約、法律文件/業務類合同或協議/關係企業間背書保證」】!") %>',
+                PromptInfValue2: '<%= PageLangs.Get("eform010_validate_PromptInf_2","文件性質選擇【合約簽訂、背書保證合約、行政庶務性非業務性質合約 或 「合約、法律文件/業務類合同或協議/關係企業間背書保證」】時，應附加合約撰擬及審閱單，才能送件!") %>',
+                NoAdditionalValue: '<%= PageLangs.Get("eform010_validate_NoAdditional","無上傳附加檔案，該合約撰擬及審閱單不能申請用印！") %>',
+                EGContractValue: '<%= PageLangs.Get("eform010_validate_EGContract","文件性質選擇背書保證合約時，用印種類須選擇公章或法人章！") %>',
                 
             };
         
@@ -588,7 +653,7 @@
                     console.error('Cannot find the target element.');
                 }
             });
-
+         
             //document.getElementById('chkROCIdItem1').addEventListener('change', function () {
             //    if (this.checked) {
             //        // Checkbox is checked..

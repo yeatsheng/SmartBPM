@@ -32,6 +32,7 @@
     public string ApproveType { get; set; }
     public string ProjNo { get; set; }
     public string ProjName { get; set; }
+    public string IsReportToChairman { get; set; }
     public string DestinationUserB { get; set; }
     public string DestinationUserP { get; set; }
     public string DestinationUserD { get; set; }

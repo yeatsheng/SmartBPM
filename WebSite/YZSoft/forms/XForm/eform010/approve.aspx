@@ -21,6 +21,7 @@
         var formName = PageLangs.Get("EFormName_010", "用印申請單");
         Title = formName;
         uceFormHeader.FormName = formName;
+         var bpStation = GetBPstation();
 
         #region BPM綁定主表資料欄位
         lblIsGroupProject.XDataBind = lblIsGroupProject.GetBPMBindingString(masterTable);
@@ -44,6 +45,8 @@
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         lblSealType_OtherDesc.XDataBind = lblSealType_OtherDesc.GetBPMBindingString(masterTable);
         lblAddOtherSealDesc.XDataBind = lblAddOtherSealDesc.GetBPMBindingString(masterTable);
+        uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
+        rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
         #endregion
 
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
@@ -59,7 +62,15 @@
         lblInvoiceNo.HiddenExpress = string.Format("javascript('InvoiceNo',{0})", lblInvoiceNo.XDataBind);
         lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);
         lblAddOtherSealDesc.HiddenExpress = string.Format("javascript('AddOtherSealDesc',{0})", lblAddOtherSealDesc.XDataBind);
-        hidBpStation.Value = GetBPstation();
+        hidBpStation.Value = bpStation;
+
+
+        //在集團董事長的前一個簽核者關卡，上呈集團董事長勾選不需要時，顯示上呈按鈕
+        if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && formData.FRM010.IsReportToChairman.Equals("N"))
+        {
+            uceFormApply.HasReportTo = true;
+            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+        }
     }
 
 </script>
@@ -301,9 +312,47 @@
                             </div>
                          </div>
 
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                            <%=PageLangs.Get("eform010_Description", "說明")%>
+                        </div>
+                        <div class="col-10 ContentB">                          
+                            <uc3:ucHtmlText ID="uctDescription" runat="server" />
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("eform010_IsReportToChairman", "上呈集團董事長")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                    <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
+                                    <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                            </div>
+                        </div>
+                    <br />
+
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"  IsShowUploader="true"></uc3:uceFormFileUpload>
+                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true"></uc3:uceFormFileUpload>
+                    <%--<uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" ReadOnly="true" IsShowUploader="true"></uc3:uceFormFileUpload>--%>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="true"></uc3:ucUsereFormHistory>
+
+                    <div id="divFirstCaption" runat="server">
+                    <p class="ListText font-red" style="color:red" >
+                            <%=PageLangs.Get("EForm010_ApproveCaption_0", "1.用印申請流程回到發起人後，請按「送件」至下一節點：印章保管人。並準備欲用印文件，至印章保管人處用印。無須印出【用印申請單】。")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_ApproveCaption_1", "2.若欲用印文件與原用印申請說明不符，印章保管人將回退此流程，請發起人重起簽核流程。")%>                            
+                        </p>
+                             <p class="ListText font-red" style="color:red">                      
+                            <%=PageLangs.Get("EForm010_ApproveCaption_2", "3.若申請人部門與用印文件所屬部門不同時，請會簽「用印文件所屬部門主管」，謝謝。")%>
+                        </p>
+                              <p class="ListText font-red" style="color:red">
+                            <%=PageLangs.Get("EForm010_ApproveCaption_3", "4.本表單屬機密性文件，表單之申請人及其階層主管方可列印/複製內容/附檔，會簽人員等需列印或複製本表單者，敬請 提報[機密文件複製申請表]申請，感謝配合。")%>
+                        </p>                             
+                    </div>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -313,7 +362,9 @@
             <FOOTER>
                 <div>
                 <input type="hidden" id="hidBpStation" runat="server">
-                <input type="hidden" id="hidIsShowApproveType" runat="server" />                
+                <input type="hidden" id="hidIsShowApproveType" runat="server" />
+                <input type="hidden" id="hidIsReportToChairman" runat="server" />
+                    
             </div>
             </FOOTER>
             <div>
@@ -333,6 +384,11 @@
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+
+            if ($('#rblIsReportToChairman_0').is(':checked')) {
+                $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red fw-bolder');
+            }
+            $('#rblIsReportToChairman_0').parent().parent().parent().parent().parent().removeClass('yz-xform-field-disabled');
             return DoTransaction(data);
         });
 

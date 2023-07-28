@@ -127,9 +127,15 @@ function validation(data) {
             result = false;
         }
 
-    } else {
+        var borrowDate = new Date($('#dtpBorrowDate input').val());
+        var expectedReturnDate = new Date($('#dtpExpectedReturnDate input').val());
 
-    }
+        if (expectedReturnDate < borrowDate) {          
+            msg += (validateMsg['CompareDatesValue'] + '\n');
+            result = false;
+        }
+
+    } 
   
 
     if ($('#ddlDocumentTypeId select').val() == '7') {
@@ -179,8 +185,86 @@ function validation(data) {
             result = false;
         }
     }
+
+    var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+    var coCode = YZSoft.LoginUser.CoCode;
+    if (atcAttachForm != "" && atcAttachForm != undefined) {
+      
+        var GetContractCode = $('#hidContractCode input').val();
+
+        var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
+
+        var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
+
+        if (isEnglishLetter) {
+            var result = atcAttachForm.replace(/^[^.]*\./, '');
+            targetresult = result.substring(0, 3);
+
+        } else {
+            targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
+
+        }
+     
+    }
+
+    if (targetresult == '106') {
+
+        if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+
+            var FormFileUploadlen = data.FormData.APP_EFORM_COMMON.AttachFiles.split(';').length;
+
+            if (FormFileUploadlen < 1) {
+
+                msg += (validateMsg['NoAdditionalValue'] + '\n');
+            }
+
+        } else {
+
+            msg += (validateMsg['PromptInfValue'] + '\n');
+            result = false;
+        }
+
+        if (GetContractCode != '') {
+
+            $.ajax({
+                type: 'Get',
+                url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode,
+                async: false,
+                success: function (result) {
+                    var data = JSON.parse(result);
+                    return data.success;
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                }
+            });
+        }
+    }
+    else {
+
+        if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+
+            msg += (validateMsg['PromptInfValue2'] + '\n');
+            result = false;
+        
+        }
+        
+    }
+
+    if (coCode == 'T01' || coCode == 'T02' || coCode == 'Z') {
+
+        if ($('#ddlDocumentTypeId select').val() == 'Z.2') {
+
+            if ($('#ddlSealTypeId select').val() == 'Z1' || $('#ddlSealTypeId select').val() == 'Z2') {
+             
+            }
+            else {
+                msg += (validateMsg['EGContractValue'] + '\n');
+                result = false;
+            }
+        }
+    }
     
-    
+   
 
     if (msg != '') alert(msg);
 

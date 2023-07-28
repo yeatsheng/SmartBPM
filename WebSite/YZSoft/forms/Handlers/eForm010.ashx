@@ -201,7 +201,7 @@ public class eForm010 : YZServiceHandler
     }
 
 
-        /// <summary>
+    /// <summary>
     /// 取得合約表單法務及業務人員
     /// </summary>
     /// <param name="context"></param>
@@ -210,7 +210,7 @@ public class eForm010 : YZServiceHandler
     {
 
         var coCode = context.Request.QueryString["cocode"];
-        var FormInstID = context.Request.QueryString["FormInstID"];     
+        var FormInstID = context.Request.QueryString["FormInstID"];
 
         DataTable BPMLegalSalesDT =_frmSrv.GetBPMLegalSales(coCode,FormInstID);
 
@@ -233,6 +233,26 @@ public class eForm010 : YZServiceHandler
         if (EFLegalSalesDT.Rows.Count > 0)
         {
             tResult = EFLegalSalesDT.Rows[0]["LSID"].ToString().Trim();
+        }
+
+        return tResult;
+    }
+
+    /// <summary>
+    /// 更新合約的用印狀態
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string UpDateConTract(HttpContext context)
+    {
+        var coCode = context.Request.QueryString["cocode"];
+        var ContractCode = context.Request.QueryString["ContractCode"];
+        string tResult = "";
+
+        DataTable UpDateConTractDT =_frmSrv.UpDateConTract(coCode,ContractCode);
+        if (UpDateConTractDT.Rows.Count > 0)
+        {
+            tResult = "UpdateCompleted";
         }
 
         return tResult;
