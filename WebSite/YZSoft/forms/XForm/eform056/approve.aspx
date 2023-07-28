@@ -78,7 +78,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform056.js?20230726002"></script>
+    <script src="../../scripts/eForm/eform056.js?20230728001"></script>
     <style>
         #txtStartServiceDate {
             display: none;
@@ -95,6 +95,7 @@
         #txtIDCard {
             display: none;
         }
+        
     </style>
 </head>
 <body>
@@ -162,7 +163,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidStartServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="tempStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="tempStartServiceDate" runat="server" style='width: 40%' ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="tempEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>

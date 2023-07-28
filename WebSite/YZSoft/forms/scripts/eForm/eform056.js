@@ -9,6 +9,7 @@ $(document).ready(function () {
     }
 });
 
+
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
@@ -16,6 +17,7 @@ function applyDoTransaction(data) {
     if (!validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=DoTransaction', data['FormData']);
+    var frm056 = data['FormData']['FRM056'];
     TOPCO.setFormValue('FRM056', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.DestinationUserB);
    
@@ -136,7 +138,7 @@ function toTaiwaneseEDate(adDate) {
     var year = dateObj.getFullYear() - 1911;
     var month = ('0' + (dateObj.getMonth() + 1)).slice(-2);
     var day = ('0' + dateObj.getDate()).slice(-2);
-    var starVal = '民國' + year + '年' + month + '月' + day + '日';
+    var starVal = '~民國' + year + '年' + month + '月' + day + '日';
     $('#tempEndServiceDate input').val(starVal);
     return starVal;
 }
@@ -197,6 +199,7 @@ function ApplyProveEmpStatusChange(val, e, target) { //切換離職、在職人�
     return true;
 }
 function setValue() {
+    debugger;
     TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', $('#txtNAame input').val());
 
 }

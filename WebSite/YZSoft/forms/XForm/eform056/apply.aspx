@@ -24,11 +24,11 @@
         if (!srv.GetHRDEPT(LoginUser.UserID)) {
             //沒東西 非人事
             div_ApplyProve.Visible = false;
-            if (atcApplyProveEmpNo.Text == "") {
-                atcApplyProveEmpNo.Text = txtNAame.Text;
-            }
+            //if (atcApplyProveEmpNo.Text == "")
+            //{
+            //    atcApplyProveEmpNo.Text = txtNAame.Text;
+            //}
         }
-
         cocode = LoginUser.CoCode;
         txtNAame.Text = LoginUser.UserName;
 
@@ -50,12 +50,13 @@
         var StartServiceDatTW = ConvertToTaiwaneseDate(StartServiceDatVal);
         //var EndServiceDateVal = srv.GetEndServiceDate(LoginUser.UserID);//離職日
         tempStartServiceDate.Text = StartServiceDatTW + "~現在";//任職期間
-        //離職人不會發起表單故不需寫在pageload
+                                                              //離職人不會發起表單故不需寫在pageload
 
         var hireDateStr = LoginUser.HireDate;
         DateTime hireDate = DateTime.ParseExact(hireDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
         var formattedDate = hireDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
         txtStartServiceDate.Text = formattedDate;
+
 
         txtBirthDate.XDataBind = txtBirthDate.GetBPMBindingString(masterTable);
         txtBirthPlace.XDataBind = txtBirthPlace.GetBPMBindingString(masterTable);
@@ -74,16 +75,20 @@
         atcApplyProveEmpNo.XDataBindText = atcApplyProveEmpNo.GetBPMBindingString(masterTable, colName: "ApplyProveEmpName");
         atcApplyProveEmpNo.XDataBindValue = atcApplyProveEmpNo.GetBPMBindingString(masterTable, colName: "ApplyProveEmpNo");
 
-
-        //foreach (ListItem listItem in rblGender.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("EForm205_Gender_{0}", listItem.Value), listItem.Text);
-        //}
-
+        lblApplyProveEmpName.XDataBind = lblApplyProveEmpName.GetBPMBindingString(masterTable);
         hidApplyProveEmpStatus.XDataBind = hidApplyProveEmpStatus.GetBPMBindingString(masterTable);
         rblApplyProveEmpStatusId.XDataBind = rblApplyProveEmpStatusId.GetBPMBindingString(masterTable);
         hidApplyProveEmpStatus.HiddenExpress = string.Format("javascript('ApplyProveEmpStatusChange',{0})", rblApplyProveEmpStatusId.XDataBind);
         Bind(srv);
+
+        if (Request["tid"] != null) {
+            div_ApplyProve.Visible = false;
+            txtNAame.Visible = false;
+            lblApplyProveEmpName.Style["display"] = "block";
+
+            hidStartServiceDate.Express = string.Format("javascript('toTaiwaneseDate',{0})", txtStartServiceDate.XDataBind);
+            hidEndServiceDate.Express = string.Format("javascript('toTaiwaneseEDate',{0})", txtEndServiceDate.XDataBind);
+        }
 
     }
     private void Bind(FRM056Service srv)
@@ -112,6 +117,16 @@
         string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
         return formattedDate;
     }
+    public static string ConvertToTaiwaneseDateReturns(string inputDate)
+    {
+
+        int year = int.Parse(inputDate.Substring(0, 4));
+        int month = int.Parse(inputDate.Substring(5, 2));
+        int day = int.Parse(inputDate.Substring(8, 2));
+        int taiwaneseYear = year - 1911;
+        string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
+        return formattedDate;
+    }
 
 
 
@@ -129,7 +144,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform056.js?20230726001"></script>
+    <script src="../../scripts/eForm/eform056.js?20230728001"></script>
     <style>
         #txtStartServiceDate {
             display: none;
@@ -187,6 +202,7 @@
                         </div>
                         <div class="col-4 ContentB ">
                             <aspxform:XTextBox ID="txtNAame" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                        <aspxform:XLabel ID="lblApplyProveEmpName" runat="server" Text="" style='display: none;'></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <%=PageLangs.Get("EForm056_BirthDate", "出生日期")%>
@@ -232,12 +248,14 @@
                             <%=PageLangs.Get("EForm056_ServiceDate", "任職期間")%>
                         </div>
                         <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="hidStartServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="tempStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="tempQuitdate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
 
                             <aspxform:XTextBox ID="tempEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEndServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -260,47 +278,7 @@
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                         <uc3:uceFormApply ID="uceFormApply" runat="server" />
                     </div>
-                    <div style="display: none;">
-                        <input id="listCount" runat="server" />
-                        <table id="tableD1" runat="server" class="w-100">
-                            <tbody>
-                                <tr>
-                                    <th style="background: #f6f6f6;">#</th>
-                                    <th style="background: #f6f6f6;">Job</th>
-                                    <th style="background: #f6f6f6;">Undertaker</th>
-                                    <th style="background: #f6f6f6;">Result</th>
-                                    <th style="background: #f6f6f6;">SUser</th>
-                                    <th style="background: #f6f6f6;">XUser</th>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtJob" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtUndertaker" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtResult" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtSUser" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtSDatetime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtXUser" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                    <td>
-                                        <aspxform:XTextBox ID="txtXDatetime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+
                 </div>
             </section>
             <footer>
@@ -313,12 +291,14 @@
     </form>
     <script type="text/javascript">
 
-
+        
         TOPCO.FnsReady.push(function () {
+            debugger;
             //表單載入後事件
-            TOPCO.lockRejectForm();
-
+            TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
+            
         });
+
         validateMsg = {
             txtTopicValue: '<%= PageLangs.Get("eform205_validate_txtTopic","請填寫主旨") %>',
 
