@@ -117,16 +117,16 @@
         string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
         return formattedDate;
     }
-    public static string ConvertToTaiwaneseDateReturns(string inputDate)
-    {
+    //public static string ConvertToTaiwaneseDateReturns(string inputDate)
+    //{
 
-        int year = int.Parse(inputDate.Substring(0, 4));
-        int month = int.Parse(inputDate.Substring(5, 2));
-        int day = int.Parse(inputDate.Substring(8, 2));
-        int taiwaneseYear = year - 1911;
-        string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
-        return formattedDate;
-    }
+    //    int year = int.Parse(inputDate.Substring(0, 4));
+    //    int month = int.Parse(inputDate.Substring(5, 2));
+    //    int day = int.Parse(inputDate.Substring(8, 2));
+    //    int taiwaneseYear = year - 1911;
+    //    string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
+    //    return formattedDate;
+    //}
 
 
 
