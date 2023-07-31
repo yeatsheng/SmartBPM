@@ -120,10 +120,11 @@
         },
         afterSave: function (actioName, result) {
 
-            if (TOPCO.isSimulationMode() === true) return true;
+            var isGoToInBoxAfterSave = '<%= IsGoToInBoxAfterSave %>'.toLowerCase() == true.toLocaleString();
+
+            if (TOPCO.isSimulationMode() === true || isGoToInBoxAfterSave === false) return true;
 
             var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
-
             if (result.success === true && (TOPCO.isDoneToInBox === undefined || TOPCO.isDoneToInBox === true)) {
                 TOPCO.showLoading();
                 TOPCO.gotoInBox(inboxType);

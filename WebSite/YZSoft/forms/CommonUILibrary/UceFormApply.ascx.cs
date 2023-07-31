@@ -11,6 +11,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     private bool _hasPrint = true;
     private bool _isManualPrint = false;
     private bool _isShowGroupManConfirm = true;
+    private bool _isGoToInBoxAfterSave = true;
     /// <summary>
     /// 是否顯示上呈按鈕
     /// </summary>
@@ -54,6 +55,14 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     {
         get { return _isShowGroupManConfirm; }
         set { _isShowGroupManConfirm = value; }
+    }
+    /// <summary>
+    /// 暫存後是否轉向回收件匣
+    /// </summary>
+    public bool IsGoToInBoxAfterSave
+    {
+        get { return _isGoToInBoxAfterSave; }
+        set { _isGoToInBoxAfterSave = value; }
     }
 
     protected void Page_Load(object sender, EventArgs e)
