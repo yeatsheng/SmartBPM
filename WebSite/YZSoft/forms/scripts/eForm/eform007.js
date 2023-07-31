@@ -112,7 +112,8 @@ function showMoney() {
     for (var i = 0; i < d1length; i++) {
         var Qty = agent.FormTablesByName.FRM007_D1.Rows[i].Qty;
         var Amount = agent.FormTablesByName.FRM007_D1.Rows[i].Amount;
-        var money = Qty * Amount;
+        var money = Math.round((Qty * Amount + Number.EPSILON) * 10) / 10;
+        
         Total = Total.add(money);
         $("div[id=lblQty]").eq(i).find('span')[0].innerText = Thousands(Qty);
         $("div[id=lblAmount]").eq(i).find('span')[0].innerText = Thousands(Amount);
