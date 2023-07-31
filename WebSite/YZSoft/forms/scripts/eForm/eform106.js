@@ -28,7 +28,6 @@ function applyDoTransaction(data) {
         }
     }
     for (var i = 0; i < frm106d1row; i++) {
-        debugger;
         var frm106D1 = data['FormData']['FRM106_D1'][i];
         var OtherSideFullNameValue = frm106D1['OtherSideFullName']
     }
@@ -137,7 +136,7 @@ function delD1Row(obj) {
 }
 
 function validation(data) {
-    debugger;
+
     if (validateMsg === undefined) return true;
     var msg = '';
 
@@ -220,8 +219,7 @@ function validation(data) {
             msg += (validateMsg['allPaymentTermsValue'] + '\n');
             result = false;
         }
-        if (frm106['DeliveryDateAndPrice'] == '2') {//單次交易合約
-            debugger;
+        if (frm106['DeliveryDateAndPriceId'] == '2') {//單次交易合約
             if (frm106['DeliveryDateAndPriceDeliveryDate'] == '') {//交貨日
                 msg += (validateMsg['dtpDeliveryDateAndPriceDeliveryDateValue'] + '\n');
                 result = false;
@@ -339,7 +337,7 @@ function validation(data) {
         }
         if (frm106['IsHasOwnerPaymentItem'] == 'YES') {
             if (frm106['IsOwnerPaymentItemNotedInTheQuotation'] == 'N') {
-                if (frm106['txtOwnerPaymentItemDesc'] == '') {
+                if (frm106['OwnerPaymentItemDesc'] == '') {
                     msg += (validateMsg['txtOwnerPaymentItemDescValue'] + '\n');
                     result = false;
                 }
@@ -382,7 +380,6 @@ function validation(data) {
                 result = false;
             }
         }
-        debugger;
         if (attachmentCount < 2) {
             msg += (validateMsg['AttachFilesValue_1B'] + '\n');
             result = false;
@@ -435,7 +432,6 @@ function validation(data) {
 
     //2a
     else if (frm106['OurSideIdentityId'] == '2' && frm106['ContractTargetId'] == 'A') {
-        debugger;
         if (frm106['TransPatternId2A'] == '') {
             msg += (validateMsg['rblTransPatternId2AValue'] + '\n');
             result = false;
@@ -912,7 +908,6 @@ function validation(data) {
     }
 
     for (var i = 0; i < frm106d1row; i++) {
-        debugger;
         var frm106D1 = data['FormData']['FRM106_D1'][i];
 
         if (frm106D1['OtherSideCompilation'] == '') {
@@ -946,7 +941,6 @@ function TransPatternId1AValueChange(val, e, target) {
     return true;
 }
 function DeliveryDateAndPriceIdValueChange(val, e, target) {
-    debugger;
     if (val == "2") {
         $('#dtpDeliveryDateAndPriceDeliveryDate input').attr('disabled', false);
         $('#txtDeliveryDateAndPriceExtaxPrice input').attr('disabled', false);
@@ -1131,7 +1125,6 @@ function IsHasOwnerPaymentItemValueChange(val, e, target) {
 }
 
 function IsOwnerPaymentItemNotedInTheQuotationValueChange(val, e, target) {
-    debugger;
     if (val == "N") {
         $('#txtOwnerPaymentItemDesc input').attr('disabled', false);
     }
@@ -1142,7 +1135,21 @@ function IsOwnerPaymentItemNotedInTheQuotationValueChange(val, e, target) {
 }
 
 function IsAgreeLiquidatedDamagesValueChange(val, e, target) {
-    if (val == "N") {
+    if (val == "Y") {
+        $('#txtAgreeLiquidatedDamagesDays input').attr('disabled', false);
+        $('#txtAgreeLiquidatedDamagesDaysPerth input').attr('disabled', false);
+        $('#txtAgreeLiquidatedDamagesCumUpperLimitPerth input').attr('disabled', false);
+        document.getElementById("txtAgreeLiquidatedDamagesDays").style.display = "block";
+        document.getElementById("txtAgreeLiquidatedDamagesDaysPerth").style.display = "block";
+        document.getElementById("txtAgreeLiquidatedDamagesCumUpperLimitPerth").style.display = "block";
+
+        document.getElementById("lblTitl1_1B").style.display = "block";
+        document.getElementById("lblTitl2_1B").style.display = "block";
+        document.getElementById("XLabel9").style.display = "block";
+        document.getElementById("lblTitl3_1B").style.display = "block";
+        document.getElementById("XLabel7").style.display = "block";
+    }
+    else {
         $('#txtAgreeLiquidatedDamagesDays input').attr('disabled', true);
         $('#txtAgreeLiquidatedDamagesDaysPerth input').attr('disabled', true);
         $('#txtAgreeLiquidatedDamagesCumUpperLimitPerth input').attr('disabled', true);
@@ -1158,50 +1165,47 @@ function IsAgreeLiquidatedDamagesValueChange(val, e, target) {
         document.getElementById("XLabel9").style.display = "none";
         document.getElementById("lblTitl3_1B").style.display = "none";
         document.getElementById("XLabel7").style.display = "none";
+    }
         
-    }
-    else {
-        $('#txtAgreeLiquidatedDamagesDays input').attr('disabled', false);
-        $('#txtAgreeLiquidatedDamagesDaysPerth input').attr('disabled', false);
-        $('#txtAgreeLiquidatedDamagesCumUpperLimitPerth input').attr('disabled', false);
-        document.getElementById("txtAgreeLiquidatedDamagesDays").style.display = "block";
-        document.getElementById("txtAgreeLiquidatedDamagesDaysPerth").style.display = "block";
-        document.getElementById("txtAgreeLiquidatedDamagesCumUpperLimitPerth").style.display = "block";
-
-        document.getElementById("lblTitl1_1B").style.display = "block";
-        document.getElementById("lblTitl2_1B").style.display = "block";
-        document.getElementById("XLabel9").style.display = "block";
-        document.getElementById("lblTitl3_1B").style.display = "block";
-        document.getElementById("XLabel7").style.display = "block";
-    }
-    
 } 
 function IsSetLimitofOurTotalLiability1BValueChange(val, e, target) {
-    if (val == "N") {
+    if (val == "Y") {
+        $('#txtLimitofOurTotalLiabilityDesc1B input').attr('disabled', false);
+        document.getElementById("txtLimitofOurTotalLiabilityDesc1B").style.display = "block";
+        document.getElementById("lblTitl4_1B").style.display = "block";
+        document.getElementById("lblTitl5_1B").style.display = "block";
+    }
+    else {
         $('#txtLimitofOurTotalLiabilityDesc1B input').attr('disabled', true);
         document.getElementById("txtLimitofOurTotalLiabilityDesc1B").style.display = "none";
         $('#txtLimitofOurTotalLiabilityDesc1B input').val('');
         document.getElementById("lblTitl4_1B").style.display = "none";
         document.getElementById("lblTitl5_1B").style.display = "none";
-    }
-    else {
-
-        $('#txtLimitofOurTotalLiabilityDesc1B input').attr('disabled', false);
-        document.getElementById("txtLimitofOurTotalLiabilityDesc1B").style.display = "block";
-        document.getElementById("lblTitl4_1B").style.display = "block";
-        document.getElementById("lblTitl5_1B").style.display = "block";
      }
 }
 
 function PerfBondIdValueChange(val, e, target) {
+
     if (val.includes("3")) {
         $('#txtPerfBond_OtherDesc input').attr('disabled', false);
-    }
-    else {
+    } else {
         $('#txtPerfBond_OtherDesc input').attr('disabled', true);
         $('#txtPerfBond_OtherDesc input').val('');
     }
 
+    if (val.includes("2")) {
+        $('#txtPerfBondWarrantyQuota input').attr('disabled', false);
+    } else {
+        $('#txtPerfBondWarrantyQuota input').attr('disabled', true);
+        $('#txtPerfBondWarrantyQuota input').val('');
+    }
+
+    if (val.includes("1")) {
+        $('#txtPerfBondProjectPeriodQuota input').attr('disabled', false);
+    } else {
+        $('#txtPerfBondProjectPeriodQuota input').attr('disabled', true);
+        $('#txtPerfBondProjectPeriodQuota input').val('');
+    }
     var selectedValues = [];
     $(target).parent().find(':checked').each(function () {
         selectedValues.push($(this).next('label:first').html());
@@ -1338,25 +1342,23 @@ function OurWorkContentIdValueChange(val, e, target) {
 }
 function IsSetLimitofOurTotalLiability1CValueChange(val, e, target) {
     if (val == "N") {
+        $('#txtLimitofOurTotalLiabilityDesc1C input').attr('disabled', false);
+        document.getElementById("txtLimitofOurTotalLiabilityDesc1C").style.display = "block";
+        document.getElementById("lblTitl8_1C").style.display = "block";
+        document.getElementById("lblTitl9_1C").style.display = "block";
+    }
+    else {     
         $('#txtLimitofOurTotalLiabilityDesc1C input').attr('disabled', true);
         document.getElementById("txtLimitofOurTotalLiabilityDesc1C").style.display = "none";
         $('#txtLimitofOurTotalLiabilityDesc1C input').val('');
         document.getElementById("lblTitl8_1C").style.display = "none";
         document.getElementById("lblTitl9_1C").style.display = "none";
     }
-    else {
-
-        $('#txtLimitofOurTotalLiabilityDesc1C input').attr('disabled', false);
-        document.getElementById("txtLimitofOurTotalLiabilityDesc1C").style.display = "block";
-        document.getElementById("lblTitl8_1C").style.display = "block";
-        document.getElementById("lblTitl9_1C").style.display = "block";
-    }
 }
 
 
 //2A  
 function TransPatternId2AValueChange(val, e, target) {
-    debugger;
     if (val == "1") {//現品經銷
         document.getElementById("div_SpotDistribution").style.display = "block";
         document.getElementById("div_SpotDistribution2").style.display = "block";
@@ -1417,6 +1419,8 @@ function TransPatternId2AValueChange(val, e, target) {
     else if (val == "4") {
         document.getElementById("div_brokerage").style.display = "none";
         document.getElementById("div_brokerage2").style.display = "none";
+        document.getElementById("div_PurchasingOEM").style.display = "none";
+        document.getElementById("div_PurchasingOEM2").style.display = "none";
         document.getElementById("div_SpotDistribution").style.display = "none";
         document.getElementById("div_SpotDistribution2").style.display = "none";
         document.getElementById("div_brokerage").style.display = "none";
@@ -1450,8 +1454,6 @@ function TransPatternId2AValueChange(val, e, target) {
     return true;
 }
 function ContractRequirementIdValueChange(val, e, target) {
-    debugger;
-
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '') {
         if (val == "2") {
@@ -1512,7 +1514,6 @@ function ContractRequirementIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
-debugger;
 function ContractRequirementIdValue(val, e, target) {//需求載入時
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '' ) {
@@ -1599,7 +1600,7 @@ function OurSideItemIdValueChange(val, e, target) {
 }
 function OurSideIdentityIdValueChange(val, e, target) {
     var $hidContractTargetValue = $('#hidContractTarget input').val();
-    debugger;
+
     if ($hidContractTargetValue == "產品、材料、設備") {//A
         if (val == "1") {
             document.getElementById("div_all").style.display = "none";
@@ -1852,7 +1853,6 @@ function ContractTypeIdValueChange(val, e, target) {
         document.getElementById("div_16k").style.display = "none";
     }
     else if (val == "K") {
-        debugger;
         $('#rblContractTargetId_1 input').attr('disabled', true);
         $('#rblContractTargetId_2 input').attr('disabled', true);
         $('#rblContractTargetId_3 input').attr('disabled', true);
@@ -1932,7 +1932,7 @@ function ContractTypeIdValue(val, e, target) {
         document.getElementById("div_16k").style.display = "none";
     }
     else if (val == "K") {
-        debugger;
+
         $('#rblContractTargetId_1 input').attr('disabled', true);
         $('#rblContractTargetId_2 input').attr('disabled', true);
         $('#rblContractTargetId_3 input').attr('disabled', true);
@@ -2411,25 +2411,27 @@ function ProcurementOrOEMPriceItemIdValueChange(val, e, target) {
     return true;
 }
 function OtherSideResponsibilitiesIdValueChange(val, e, target) {
-    if (val.includes("5")) {
-        $('#txtOtherSideResponsibilities_OtherDesc input').attr('disabled', false);
-    }
-    else if (val.includes("4")) {
-        $('#txtOtherSideResponsibilitiesDeliveryMonth input').attr('disabled', false);
-    }
-    else if (val.includes("3")) {
-        $('#txtOtherSideResponsibilitiesAfterAcceptMonth input').attr('disabled', false);   
-    }
-    else {
-        $('#txtOtherSideResponsibilities_OtherDesc input').attr('disabled', true);
-        $('#txtOtherSideResponsibilities_OtherDesc input').val('');
 
-        $('#txtOtherSideResponsibilitiesDeliveryMonth input').attr('disabled', true);
-        $('#txtOtherSideResponsibilitiesDeliveryMonth input').val('');
+    if (val.includes("3")) {
+        $('#txtOtherSideResponsibilitiesAfterAcceptMonth input').attr('disabled', false);   
+    } else {
         $('#txtOtherSideResponsibilitiesAfterAcceptMonth input').attr('disabled', true);
         $('#txtOtherSideResponsibilitiesAfterAcceptMonth input').val('');
-         }
+    }
 
+    if (val.includes("4")) {
+        $('#txtOtherSideResponsibilitiesDeliveryMonth input').attr('disabled', false);
+    } else {
+        $('#txtOtherSideResponsibilitiesDeliveryMonth input').attr('disabled', true);
+        $('#txtOtherSideResponsibilitiesDeliveryMonth input').val('');
+    }
+
+    if (val.includes("5")) {
+        $('#txtOtherSideResponsibilities_OtherDesc input').attr('disabled', false);
+    } else {
+        $('#txtOtherSideResponsibilities_OtherDesc input').attr('disabled', true);
+        $('#txtOtherSideResponsibilities_OtherDesc input').val('');
+    }
 
 
     var selectedValues = [];
@@ -2441,20 +2443,19 @@ function OtherSideResponsibilitiesIdValueChange(val, e, target) {
 }
 
 function IsSetLiquidatedDamagesValueChange(val, e, target) {
-    if (val == "N") {
+    if (val == "Y") {
+        $('#txtLiquidatedDamagesDailyPercent input').attr('disabled', false);
+        document.getElementById("txtLiquidatedDamagesDailyPercent").style.display = "block";
+        document.getElementById("lblTitl10_2A").style.display = "block";
+        document.getElementById("XLabel8").style.display = "block";
+    }
+    else {
         $('#txtLiquidatedDamagesDailyPercent input').attr('disabled', true);
         $('#txtLiquidatedDamagesDailyPercent input').val('');
         document.getElementById("txtLiquidatedDamagesDailyPercent").style.display = "none";
         document.getElementById("lblTitl10_2A").style.display = "none";
         document.getElementById("XLabel8").style.display = "none";
     }
-    else {
-        $('#txtLiquidatedDamagesDailyPercent input').attr('disabled', false);
-        document.getElementById("txtLiquidatedDamagesDailyPercent").style.display = "block";
-        document.getElementById("lblTitl10_2A").style.display = "block";
-        document.getElementById("XLabel8").style.display = "block";
-    }
-
 } 
 
 //2c
@@ -2754,25 +2755,27 @@ function IndustryUnivCoopIPRIdValueChange(val, e, target) {
 }
 //3d
 function LeaseSubjectMatterIdValueChange(val, e, target) {
+    debugger;
+    const $txtLeaseSubjectMatterAddress = $('#txtLeaseSubjectMatterAddress input');
+    const $txtLeaseSubjectMatter_OtherDesc = $('#txtLeaseSubjectMatter_OtherDesc input');
+    const $rblLeasePurposeInputs = $('[id^="rblLeasePurposeId_"] input');
+
+    $txtLeaseSubjectMatterAddress.attr('disabled', val == "1" ? false : true);
+    $txtLeaseSubjectMatterAddress.val(val != "3" ? '' : '');
+
+    $txtLeaseSubjectMatter_OtherDesc.attr('disabled', val == "1" ? false : true);
+
+    $rblLeasePurposeInputs.prop('checked', false).attr('disabled', true);
+
+    //租賃標的選擇不動產(1)，底下承租目的($rblLeasePurposeInputs_1、2、3..)不開放點選
     if (val == "1") {
-        $('#txtLeaseSubjectMatterAddress input').attr('disabled', false);
-        $('#txtLeaseSubjectMatter_OtherDesc input').val('');
-    }
-    else if (val == "3") {
-        $('#txtLeaseSubjectMatterAddress input').attr('disabled', true);
-        $('#txtLeaseSubjectMatterAddress input').val('');
-        $('#txtLeaseSubjectMatter_OtherDesc input').attr('disabled', false);
-    }
-    else {
-        $('#txtLeaseSubjectMatterAddress input').attr('disabled', true);
-        $('#txtLeaseSubjectMatter_OtherDesc input').attr('disabled', true);
-        $('#txtLeaseSubjectMatterAddress input').val('');
-        $('#txtLeaseSubjectMatter_OtherDesc input').val('');
+        $rblLeasePurposeInputs.attr('disabled', false);
     }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+
 function LeasePurposeIdValueChange(val, e, target) {
     if (val == "5") {
         $('#txtLeasePurpose_OtherDesc input').attr('disabled', false);
@@ -2785,15 +2788,17 @@ function LeasePurposeIdValueChange(val, e, target) {
     return true;
 }
 //4e
+
 function TypeId4EValueChange(val, e, target) {
+    debugger;
     if (val == "1") {
         $('#txtCreditBankLineofCredit input').attr('disabled', false);
         $('#dtpCreditBankStartDate input').attr('disabled', false);
         $('#dtpCreditBankEndDate input').attr('disabled', false);
-        $('#chkCreditBankGuarId_1 input').attr('disabled', false);
-        $('#chkCreditBankGuarId_2 input').attr('disabled', false);
-        $('#chkCreditBankGuarId_3 input').attr('disabled', false);
-        $('#chkCreditBankGuarId_4 input').attr('disabled', false);
+        document.getElementById('chkCreditBankGuarId_0').disabled = false;
+        document.getElementById('chkCreditBankGuarId_1').disabled = false;
+        document.getElementById('chkCreditBankGuarId_2').disabled = false;
+        document.getElementById('chkCreditBankGuarId_3').disabled = false;
         $('#txtCreditBankGuar_OtherDesc input').attr('disabled', false);
 
         $('#txtNonAccreditedBankDesc textarea').attr('disabled', true);
@@ -2809,12 +2814,19 @@ function TypeId4EValueChange(val, e, target) {
 
         $('#hidCreditBankGuar').attr('disabled', true);
         $('#hidCreditBankGuar input').attr('disabled', true);
-        $('#chkCreditBankGuarId_0 input').attr('disabled', true);
-        $('#chkCreditBankGuarId_1 input').attr('disabled', true);
-        $('#chkCreditBankGuarId_2 input').attr('disabled', true);
-        $('#chkCreditBankGuarId_3 input').attr('disabled', true);
-        $('#chkCreditBankGuarId_4 input').attr('disabled', true);
+
         $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
+
+
+
+        document.getElementById("chkCreditBankGuarId_0").checked = false;
+        document.getElementById("chkCreditBankGuarId_1").checked = false;
+        document.getElementById("chkCreditBankGuarId_2").checked = false;
+        document.getElementById("chkCreditBankGuarId_3").checked = false;
+        document.getElementById('chkCreditBankGuarId_0').disabled = true;
+        document.getElementById('chkCreditBankGuarId_1').disabled = true;
+        document.getElementById('chkCreditBankGuarId_2').disabled = true;
+        document.getElementById('chkCreditBankGuarId_3').disabled = true;
 
         $('#txtNonAccreditedBankDesc textarea').attr('disabled', false);
         $('#txtInvestmentRelatedDesc textarea').attr('disabled', true);
@@ -2834,11 +2846,16 @@ function TypeId4EValueChange(val, e, target) {
         $('#txtCreditBankLineofCredit input').attr('disabled', true);
         $('#dtpCreditBankStartDate input').attr('disabled', true);
         $('#dtpCreditBankEndDate input').attr('disabled', true);
-        $('#chkCreditBankGuarId_1 input').attr('disabled', true);
-        $('#chkCreditBankGuarId_2 input').attr('disabled', true);
-        $('#chkCreditBankGuarId_3 input').attr('disabled', true);
-        $('#chkCreditBankGuarId_4 input').attr('disabled', true);
         $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
+
+        document.getElementById("chkCreditBankGuarId_0").checked = false;
+        document.getElementById("chkCreditBankGuarId_1").checked = false;
+        document.getElementById("chkCreditBankGuarId_2").checked = false;
+        document.getElementById("chkCreditBankGuarId_3").checked = false;
+        document.getElementById('chkCreditBankGuarId_0').disabled = true;
+        document.getElementById('chkCreditBankGuarId_1').disabled = true;
+        document.getElementById('chkCreditBankGuarId_2').disabled = true;
+        document.getElementById('chkCreditBankGuarId_3').disabled = true;
 
         $('#txtNonAccreditedBankDesc textarea').attr('disabled', true);
         $('#txtInvestmentRelatedDesc textarea').attr('disabled', false);
@@ -2899,11 +2916,8 @@ function AccessTypeIdValueChange(val, e, target) {
     return true;
 }
 function OurInvoiceObjectIdValueChange(val, e, target) {
-    if (val == "3") {
-        $('#txtOurInvoiceObject_OtherDesc input').attr('disabled', false);
-    }
-    else {
-        $('#txtOurInvoiceObject_OtherDesc input').attr('disabled', true);
+    $('#txtOurInvoiceObject_OtherDesc input').attr('disabled', val !== "3");
+    if (val !== "3") {
         $('#txtOurInvoiceObject_OtherDesc input').val('');
     }
 
@@ -2912,22 +2926,17 @@ function OurInvoiceObjectIdValueChange(val, e, target) {
 }
 
 function IsSetLimitofOurTotalLiability5AValueChange(val, e, target) {
-    if (val == "N") {
-        $('#txtLimitofOurTotalLiabilityDesc5A input').attr('disabled', true);
-        document.getElementById("txtLimitofOurTotalLiabilityDesc5A").style.display = "none";
-        $('#txtLimitofOurTotalLiabilityDesc5A input').val('');
-        document.getElementById("lblTitl11_5A").style.display = "none";
-        document.getElementById("lblTitl12_5A").style.display = "none";
-    }
-    else {
+    const enableInput = val === "Y";
+    const displayElement = enableInput ? "block" : "none";
 
-        $('#txtLimitofOurTotalLiabilityDesc5A input').attr('disabled', false);
-        document.getElementById("txtLimitofOurTotalLiabilityDesc5A").style.display = "block";                      
-        document.getElementById("lblTitl11_5A").style.display = "block";
-        document.getElementById("lblTitl12_5A").style.display = "block";
+    $('#txtLimitofOurTotalLiabilityDesc5A input').prop('disabled', !enableInput);
+    $('#txtLimitofOurTotalLiabilityDesc5A').css('display', displayElement);
+    $('#lblTitl11_5A, #lblTitl12_5A').css('display', displayElement);
+
+    if (!enableInput) {
+        $('#txtLimitofOurTotalLiabilityDesc5A input').val('');
     }
 }
-
 //格式化日期字串為yyyy-MM-dd
 function formatInputDate(date) {
     var year = date.getFullYear();

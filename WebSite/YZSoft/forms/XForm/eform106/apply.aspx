@@ -193,6 +193,7 @@
         txtPaymentTerms1B.XDataBind = txtPaymentTerms1B.GetBPMBindingString(masterTable);//付款條件
         rblIsHasOwnerPaymentItem.XDataBind = rblIsHasOwnerPaymentItem.GetBPMBindingString(masterTable);//業主付款項目(無/有)
         rblIsOwnerPaymentItemNotedInTheQuotation.XDataBind = rblIsOwnerPaymentItemNotedInTheQuotation.GetBPMBindingString(masterTable);//業主付款項目(是/否)
+        txtOwnerPaymentItemDesc.XDataBind = txtOwnerPaymentItemDesc.GetBPMBindingString(masterTable);
 
         chkPerfBondId.XDataBind = chkPerfBondId.GetBPMBindingString(masterTable);//履約擔保
         hidPerfBond.XDataBind = hidPerfBond.GetBPMBindingString(masterTable);
@@ -246,7 +247,7 @@
         txtLimitofOurTotalLiabilityDesc1C.XDataBind = txtLimitofOurTotalLiabilityDesc1C.GetBPMBindingString(masterTable);
         txtOtherDesc1C.XDataBind = txtOtherDesc1C.GetBPMBindingString(masterTable);//其他說明事項
 
-        hidOurWorkContent.Express = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
+        //hidOurWorkContent.Express = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
         hidOurWorkContent.HiddenExpress = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
         rblIsSetLimitofOurTotalLiability1C.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1CValueChange',{0})", rblIsSetLimitofOurTotalLiability1C.XDataBind);
 
@@ -323,7 +324,7 @@
         hidProcurementOrOEMDelivery.Express = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);//佣金代理，交期
         hidProcurementOrOEMDelivery.HiddenExpress = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);
         hidProcurementOrOEMPriceItem.HiddenExpress = string.Format("javascript('ProcurementOrOEMPriceItemIdValueChange',{0})", rblProcurementOrOEMPriceItemId.XDataBind);
-        hidOtherSideResponsibilities.Express = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);//佣金代理，交期
+        //hidOtherSideResponsibilities.Express = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);//佣金代理，交期
         hidOtherSideResponsibilities.HiddenExpress = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);
         rblIsSetLiquidatedDamages.HiddenExpress = string.Format("javascript('IsSetLiquidatedDamagesValueChange',{0})", rblIsSetLiquidatedDamages.XDataBind);
         txtTransPattern2A_OtherDesc.XDataBind = txtTransPattern2A_OtherDesc.GetBPMBindingString(masterTable);
@@ -391,6 +392,7 @@
         dtpCreditBankStartDate.XDataBind = dtpCreditBankStartDate.GetBPMBindingString(masterTable);
         dtpCreditBankEndDate.XDataBind = dtpCreditBankEndDate.GetBPMBindingString(masterTable);
         chkCreditBankGuarId.XDataBind = chkCreditBankGuarId.GetBPMBindingString(masterTable);//銀行 授信銀行擔保、連帶保證人、本票、無、其他
+        txtCreditBankGuar_OtherDesc.XDataBind = txtCreditBankGuar_OtherDesc.GetBPMBindingString(masterTable);
         hidCreditBankGuar.XDataBind = hidCreditBankGuar.GetBPMBindingString(masterTable);
         txtNonAccreditedBankDesc.XDataBind = txtNonAccreditedBankDesc.GetBPMBindingString(masterTable);
         txtInvestmentRelatedDesc.XDataBind = txtInvestmentRelatedDesc.GetBPMBindingString(masterTable);
@@ -612,7 +614,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202300704001"></script>
+    <script src="../../scripts/eForm/eform106.js?202300704002"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
@@ -1004,7 +1006,7 @@
                                 <div class="col-11 ContentB BrText">
                                     <div class="col-12 tr-box">
                                         <div class="col-7 Title bg-gray">
-                                            <%=PageLangs.Get("EForm106_Compilation", "統編統一社會信用代碼/身分證")%>
+                                            <%=PageLangs.Get("EForm106_Compilation", "統編/統一社會信用代碼/身分證")%>
                                         </div>
                                         <div class="col-5 Title bg-gray">
                                             <%=PageLangs.Get("EForm106_identity", "對方身分")%>
@@ -1018,7 +1020,7 @@
                                                     <thead class="table-secondary">
                                                         <tr>
                                                             <th class="tg-0pky table-warning" style="padding: 10px"><%= PageLangs.Get("EForm106_DocSeq","序號") %></th>
-                                                            <th class="tg-0pky table-warning"><%= PageLangs.Get("EForm106_Compilation","統編統一社會信用代碼 身分證") %></th>
+                                                            <th class="tg-0pky table-warning"><%= PageLangs.Get("EForm106_Compilation","統編/統一社會信用代碼 身分證") %></th>
                                                             <th class="tg-0pky table-danger"><%= PageLangs.Get("EFORM106_FullName","全名") %></th>
                                                         </tr>
                                                     </thead>
@@ -2176,7 +2178,7 @@
                                 <div class="col-12 ContentA AlignL">
                                     <div>
                                         <span class="TableText font-red">*</span>
-                                        <%=PageLangs.Get("EForm106_OurOrderContent", "發包內容")%>
+                                        <%=PageLangs.Get("EForm106_OurOrderContent", "其他發包內容")%>
                                     </div>
                                     <div class="col-10 ContentA AlignL">
                                         <aspxform:XTextBox ID="txtOtherContent" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -2251,7 +2253,7 @@
                                                     <aspxform:XTextBox ID="txtMonthlyRent" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                 </div>
                                                 <div class="col-6 ContentA AlignL">
-                                                    <%=PageLangs.Get("EForm106_Notice2c", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%>
+                                                     <p style="color: #831E16"><%=PageLangs.Get("EForm106_REMARK2C", "（請填「含」營業稅、代扣繳所得稅 二代健保費的金額）")%></p>
                                                 </div>
                                             </div>
                                             <div class="col-12 ContentA AlignL">
@@ -2431,7 +2433,7 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidTransPattern5A" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblTransPatternId5A" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="1" id="rblTransPatternId5A_1" type="radio" name="TransPatternId5AOptions" Text="現品銷售"></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblTransPatternId5A_1" type="radio" name="TransPatternId5AOptions" Text="現品銷售(賣斷)"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblTransPatternId5A_2" type="radio" name="TransPatternId5AOptions" Text="寄賣"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblTransPatternId5A_3" type="radio" name="TransPatternId5AOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
@@ -2817,7 +2819,6 @@
                     //all
                     txtBackgroundFactDescValue: '<%= PageLangs.Get("EForm106_BackgroundFactDescValue","請填寫背景事實說明") %>',
                     txtTwowayCooperationModelValue: '<%= PageLangs.Get("EForm106_TwowayCooperationModelValue","請填寫雙方合作模式") %>',                 
-                    rblLeaseSubjectMatterIdValue: '<%= PageLangs.Get("EForm106_ TEST12345 Value","請選擇123") %>',
 
 
                     //d1表
