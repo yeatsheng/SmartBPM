@@ -109,7 +109,7 @@ public class FRM038Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = "select * from FRM038_D1 where TaskID = @taskId and Face = @face";
+            var sql = "select row_number() over (order by Doc_seq asc) as Doc_seq, Face, Obj_des, KPI_no, KPI_des, obj_type, cal_type, s_weight, standa_a, standa_b, standa_c, plan_memo from FRM038_D1 where TaskID = @taskId and Face = @face";
             var sqlParams = new
             {
                 taskId = taskId,
