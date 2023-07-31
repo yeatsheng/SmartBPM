@@ -98,6 +98,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div align="left" id="priority"></div>
+
                     <%--頁籤--%>
                     <div align="left" class="maintab">
                         <a href="#box_aims" class="tab_aims">

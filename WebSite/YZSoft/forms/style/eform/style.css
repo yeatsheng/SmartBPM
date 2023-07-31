@@ -73,7 +73,6 @@ body {
     text-align: center;
     text-justify: auto;
     display: block;
-    margin: 0;
 }
 
 /**/
@@ -178,7 +177,7 @@ body {
         -webkit-box-pack: justify;
         -ms-flex-pack: justify;
         justify-content: space-between;
-        background-image: url(../../images/eForm/form_header.jpg);
+        background-image: url(../images/eForm/form_header.jpg);
         background-size: 100%;
         background-repeat: no-repeat;
         -webkit-box-align: end;
@@ -222,6 +221,38 @@ body {
     }
 }
 
+.bpm-form .NoneTitle {
+    text-align: left;
+    font-size: 18px;
+    font-weight: normal;
+    margin: 2% 0 1%;
+    background-image: none;
+    background-repeat: no-repeat;
+    background-position: center center;
+    position: relative;
+}
+
+    .bpm-form .NoneTitle a {
+        text-decoration: none;
+        color: #666;
+    }
+
+.bpm-form .IconTitle {
+    text-align: left;
+    font-size: 18px;
+    font-weight: normal;
+    margin: 1% 0 3%;
+    background-image: none;
+    background-repeat: no-repeat;
+    background-position: center center;
+    position: relative;
+}
+
+    .bpm-form .IconTitle a {
+        text-decoration: none;
+        color: #666;
+    }
+
 .bpm-form .SubTitle {
     text-align: left;
     font-size: 18px;
@@ -256,7 +287,15 @@ body {
 .bpm-form .LeftTitle {
     text-align: left;
     font-size: 18px;
-    margin: 10px 0;
+    margin: 0;
+    padding: 0;
+}
+
+.bpm-form .RightTitle {
+    text-align: right;
+    font-size: 18px;
+    margin: 0;
+    padding: 0;
 }
 
 .bpm-form input {
@@ -311,6 +350,17 @@ body {
 
 .bpm-form .BPMelementA {
     padding: .375rem 0rem;
+}
+
+.bpm-form .TitleInput {
+    padding: 0.375rem 0rem;
+    border: 1px solid #ced4da;
+    width: 50px;
+    padding-right: 5px;
+    text-align: right;
+    margin: 0 5px;
+    color: #666666;
+    border-radius: 5px;
 }
 
 
@@ -414,21 +464,6 @@ body {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    overflow: auto;
-}
-
-    .bpm-form .TBContent table {
-        min-width: 99%;
-    }
-
-
-@media print {
-    .bpm-form .TBContent {
-        overflow: initial;
-    }
-    .bpm-form .TBContent table {
-        width: 100% !important;
-    }
 }
 
 .bpm-form .ContentB {
@@ -1018,7 +1053,7 @@ body {
     }
 
 .yz-xform-field-repeater-item-wrap > input:checked[type=radio] {
-    background-image: url(../../images/eForm/radio_img.svg);
+    background-image: url(../images/eForm/radio_img.svg);
 }
 
 .yz-xform-field-repeater-item-wrap > input:checked {
@@ -1031,7 +1066,7 @@ body {
 }
 
 .yz-xform-field-repeater-item-wrap > input:checked[type=checkbox] {
-    background-image: url(../../images/eForm/check_img.svg);
+    background-image: url(../images/eForm/check_img.svg);
     border-radius: 0.25em;
 }
 
@@ -1245,7 +1280,7 @@ select {
     .yz-xform-field-trigger-date::before {
         font-family: "Font Awesome 5 Free";
         font-weight: 900;
-        content: url('icon/calendar_icon_24.png');
+        content: url(https://microservice.topco-global.com/project/BPM/css/icon/calendar_icon_24.png);
         font-size: 14px;
         position: absolute;
         right: 4px;
@@ -1297,10 +1332,6 @@ div#XDateTimePicker1, div#XTextBox1 {
     .time .time-box {
         width: 95%;
     }
-
-    .yz-xform-datetime-cnt, .yz-xform-datetime-cnt-triggeronly {
-        width: 125px !important;
-    }
 }
 
 @media (max-width: 768px) {
@@ -1309,8 +1340,7 @@ div#XDateTimePicker1, div#XTextBox1 {
     }
 
     .bpm-form {
-        /*max-width: 100%;*/
-        overflow-x: scroll;
+        max-width: 95%;
     }
 
         .bpm-form .BrText {
@@ -1345,20 +1375,14 @@ div#XDateTimePicker1, div#XTextBox1 {
         position: relative;
         top: 0;
     }
-
-    textarea {
-        display: block;
-    }
 }
 
 @media (max-width: 425px) {
     .bpm-form {
-        /*max-width: 768px;*/
-        /*margin: 3% 1%;*/
+        margin: 3% 1%;
         display: -webkit-inline-box;
         display: -ms-inline-flexbox;
         display: inline-flex;
-        overflow-x: scroll;
     }
 
         .bpm-form .time .time-box {
@@ -1384,15 +1408,15 @@ div#XDateTimePicker1, div#XTextBox1 {
         .bpm-form .steps-bar .step-item {
             width: 30%;
         }
-
-    input:not([type=checkbox]):not([type=radio]), textarea {
-        min-width: 100px !important;
-    }
 }
 
 /*控件對應 end*/
 /*# sourceMappingURL=style.css.map */
 /*yamai start*/
+.FS20 {
+    font-size: 20px;
+}
+
 .buttons {
     display: grid;
 }
@@ -1432,6 +1456,14 @@ div#XDateTimePicker1, div#XTextBox1 {
 
 .font-black {
     color: #000;
+}
+
+.font-LBlue {
+    color: #61bad8;
+}
+
+.font-orange {
+    color: #f1b431;
 }
 
 .DownText {
@@ -1504,6 +1536,54 @@ div#XDateTimePicker1, div#XTextBox1 {
 
 .TR {
     text-align: right;
+}
+
+.TitleRcolorLBlue {
+    background: #61bad8;
+    border-radius: 20px;
+    color: #FFF;
+    padding: 8px 12px;
+}
+
+.bg-min-Lblue {
+    background: #61bad8 !important;
+    color: #FFF;
+}
+
+.bg-Lblue {
+    background: #ddf7ff !important;
+}
+
+.TitleRcolorOrange {
+    background: #f1b431;
+    border-radius: 20px;
+    color: #FFF;
+    padding: 8px 12px;
+}
+
+.bg-min-Orange {
+    background: #f1b431 !important;
+    color: #FFF;
+}
+
+.bg-Orange {
+    background: #ffeec8 !important;
+}
+
+.TitleRcolorRed {
+    background: #e95266;
+    border-radius: 20px;
+    color: #FFF;
+    padding: 8px 12px;
+}
+
+.bg-min-Red {
+    background: #e95266 !important;
+    color: #FFF;
+}
+
+.bg-Red {
+    background: #ffdce1 !important;
 }
 
 .AlignC {
@@ -1808,6 +1888,42 @@ input[type=date]::-webkit-clear-button {
         color: #333;
     }
 
+.Btns .Bbtn {
+    border: 1px solid #FFF;
+    background: #61bad8; /* Old browsers */
+    padding: 5px 15px 5px 20px !important;
+    border-radius: 6px !important;
+    margin: 0 0 5px !important;
+    font-size: 18px;
+    color: #FFF;
+    font-style: oblique;
+    box-shadow: 2px 2px 3px 1px rgba(144, 144, 144, 0.15);
+    font-weight: bold;
+    margin-right: 15px !important;
+}
+
+    .Btns .Bbtn:hover {
+        background: #2494ba; /* Old browsers */
+    }
+
+.Btns .Obtn {
+    border: 1px solid #FFF;
+    background: #f1b431; /* Old browsers */
+    padding: 5px 15px 5px 20px !important;
+    border-radius: 6px !important;
+    margin: 0 0 5px !important;
+    font-size: 18px;
+    color: #FFF;
+    font-style: oblique;
+    box-shadow: 2px 2px 3px 1px rgba(144, 144, 144, 0.15);
+    font-weight: bold;
+    margin-right: 15px !important;
+}
+
+    .Btns .Obtn:hover {
+        background: #db9a0f; /* Old browsers */
+    }
+
 .form-check-input:disabled ~ .form-check-label, .form-check-input[disabled] ~ .form-check-label {
     opacity: 1 !important;
     color: #404040 !important;
@@ -1855,13 +1971,6 @@ input[type=date]::-webkit-clear-button {
     right: 1%;
 }
 
-@media (max-width: 768px) {
-    .FBtn {
-        display: none;
-    }
-}
-
-
     .FBtn .btnPrint {
         border: 1px solid #b3c300;
         ;
@@ -1898,27 +2007,13 @@ input[type=date]::-webkit-clear-button {
 }
 
 .Tb-middle {
-    vertical-align: middle;
+    vertical-align: middle !important;
 }
 
 .yz-xform-field-repeater-cnt td, .yz-xform-field-radiobuttonlist-cnt td {
     border: 0 !important;
 }
 
-.yz-xform-field-disabled span.yz-xform-field-ele, .yz-xform-field-notaviliable span.yz-xform-field-ele {
-    opacity: 1;
-}
-
-.yz-xform-field-attachments-item {
-    background: #EFF9D7;
-    margin-bottom: -1px;
-    border: 1px solid #BCCB96;
-    box-sizing: border-box;
-    line-height: 33px;
-    height: 35px;
-    position: relative;
-    overflow: hidden;
-}
 
 @media print {
     body {
@@ -1943,24 +2038,4 @@ input[type=date]::-webkit-clear-button {
         padding: 5px 7px 5px 7px !important;
         font-size: 14px;
     }
-}
-
-.no-select {
-    user-select: none !important;
-    -webkit-touch-callout: none !important;
-    -webkit-user-select: none !important;
-    -moz-user-select: none !important;
-    -ms-user-select: none !important;
-}
-
-span.uploader {
-    background: #CFE1A2;
-    color: #3F5014;
-    padding: 5px;
-    border-radius: 7px;
-    margin-left: 10px;
-}
-
-.yz-xform-field-attachments-item a {
-    background: no-repeat 7px 7px;
 }
