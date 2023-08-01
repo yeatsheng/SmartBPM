@@ -1,0 +1,12 @@
+public class FRM147
+{
+    public string TaskID { get; set; }
+    public string CoCode { get; set; }
+    public string FormInstID { get; set; }
+
+}
+//public class CosignUser
+//{
+//    public string EmpNo { get; set; }
+//    public string EmpName { get; set; }
+//}

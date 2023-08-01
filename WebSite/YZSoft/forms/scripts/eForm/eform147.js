@@ -1,0 +1,211 @@
+﻿var formId = "FRM147";
+function applyDoTransaction(data) {
+    TOPCO.tempData = data;
+
+    fillD1Table(data);
+
+    if (!validation(data)) return false;
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm147.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM147', 'DestinationUserB', resultData.cosignusers);
+    TOPCO.setFormValue('FRM147', 'HireDateDayOfWeek', resultData.hiredatedayofweek);
+
+    return true;
+}
+function approveDoTransaction(data) {
+    UpdateD1Table(data);
+
+    TOPCO.tempData = data;
+
+    return true;
+}
+function fillD1Table(data) {
+    let jobs = document.getElementsByName("jobtype");
+    for (let i = 0; i < jobs.length; i++) {
+        let job = jobs[i].querySelector('div:first-child').title;
+        let undertaker = jobs[i].querySelector('div:nth-child(2)').title;
+        let result = jobs[i].querySelector('div:nth-child(3) input:checked').value
+
+        agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[1].setValue(job);
+        agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[2].setValue(undertaker);
+        agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[3].setValue(result);
+        agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[4].setValue(YZSoft.LoginUser.Account);
+        agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[5].setValue(GetDatetimeNow());
+        agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[6].setValue(YZSoft.LoginUser.Account);
+        agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[7].setValue(GetDatetimeNow());
+
+        data['FormData']['FRM147_D1'][i].Job = job;
+        data['FormData']['FRM147_D1'][i].Undertaker = undertaker
+        data['FormData']['FRM147_D1'][i].Result = result;
+        data['FormData']['FRM147_D1'][i].SUser = YZSoft.LoginUser.Account;
+        data['FormData']['FRM147_D1'][i].SDatetime = GetDatetimeNow();
+        data['FormData']['FRM147_D1'][i].XUser = YZSoft.LoginUser.Account;
+        data['FormData']['FRM147_D1'][i].XDatetime = GetDatetimeNow();
+    }
+}
+function UpdateD1Table(data) {
+    let jobs = document.getElementsByName("jobtype");
+    for (let i = 0; i < jobs.length; i++) {
+        let result = jobs[i].querySelector('div:nth-child(3) input:checked').value
+
+        if (!jobs[i].querySelector('div:nth-child(3) input:checked').disabled) {
+            agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[3].setValue(result);
+            agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[4].setValue(YZSoft.LoginUser.Account);
+            agent.findGridFromTableName('', 'FRM147_D1').Blocks[i].Eles[5].setValue(GetDatetimeNow());
+
+            data['FormData']['FRM147_D1'][i].Result = result;
+            data['FormData']['FRM147_D1'][i].XUser = YZSoft.LoginUser.Account;
+            data['FormData']['FRM147_D1'][i].XDatetime = GetDatetimeNow();
+        }
+    }
+}
+function GetDatetimeNow() {
+    var now = new Date();
+
+    var year = now.getFullYear();
+    var month = String(now.getMonth() + 1).padStart(2, '0');
+    var day = String(now.getDate()).padStart(2, '0');
+    var hours = String(now.getHours()).padStart(2, '0');
+    var minutes = String(now.getMinutes()).padStart(2, '0');
+    var seconds = String(now.getSeconds()).padStart(2, '0');
+
+    return year + '/' + month + '/' + day + ' ' + hours + ':' + minutes + ':' + seconds;
+
+}
+function fillCosignUsers() {
+    let result = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetDefaultCosignUsers');
+    TOPCO.appendCosignUsers(result.cosignusers);
+}
+
+function validation(data) {
+    var msg = '';
+    if (data.FormData.FRM147.DeptNo == '')
+        data.FormData.FRM147.DeptName = $('#txtDeptName input').val();
+    else
+        data.FormData.FRM147.DeptName = $('#hidDeptName input').val();
+    if (data.FormData.FRM147.Leader == '')
+        data.FormData.FRM147.LeaderName = $('#txtLeaderName input').val();
+    else
+        data.FormData.FRM147.LeaderName = $('#atcLeaderList_txt_Text').val();
+    if (data.FormData.FRM147.Assist == '')
+        data.FormData.FRM147.AssistName = $('#txtAssistName input').val();
+    else
+        data.FormData.FRM147.AssistName = $('#atcAssistList_txt_Text').val();
+    if (data.FormData.FRM147.NewCocode == undefined || data.FormData.FRM147.NewCocode.length == 0) msg += validateMsg["txtCocodeValue"] + '\r\n';
+    if (data.FormData.FRM147.EmpNameC == undefined || data.FormData.FRM147.EmpNameC.length == 0) msg += validateMsg["txtEmpNameCValue"] + '\r\n';
+    if (data.FormData.FRM147.EmpNameE == undefined || data.FormData.FRM147.EmpNameE.length == 0) msg += validateMsg["txtEmpNameEValue"] + '\r\n';
+    if (data.FormData.FRM147.EmpNo == undefined || data.FormData.FRM147.EmpNo.length == 0) msg += validateMsg["txtEmpNoValue"] + '\r\n';
+    if (data.FormData.FRM147.Gender == undefined || data.FormData.FRM147.Gender.length == 0) msg += validateMsg["txtGenderValue"] + '\r\n';
+    if (data.FormData.FRM147.DutyScript == undefined || data.FormData.FRM147.DutyScript.length == 0) msg += validateMsg["txtDutyScriptValue"] + '\r\n';
+    if (data.FormData.FRM147.DeptName == undefined || data.FormData.FRM147.DeptName.length == 0) msg += validateMsg["txtDeptValue"] + '\r\n';
+    if (data.FormData.FRM147.Location == undefined || data.FormData.FRM147.Location.length == 0) msg += validateMsg["txtLocationValue"] + '\r\n';
+    if (data.FormData.FRM147.LeaderName == undefined || data.FormData.FRM147.LeaderName.length == 0) msg += validateMsg["txtLeaderValue"] + '\r\n';
+    if (data.FormData.FRM147.AssistName == undefined || data.FormData.FRM147.AssistName.length == 0) msg += validateMsg["txtAssistValue"] + '\r\n';
+    if (data.FormData.FRM147.MobilePhone == undefined || data.FormData.FRM147.MobilePhone.length == 0) msg += validateMsg["txtMobileValue"] + '\r\n';
+    if (data.FormData.FRM147.MailRequire == undefined || data.FormData.FRM147.MailRequire.length == 0) msg += validateMsg["txtMailRequireValue"] + '\r\n';
+
+
+    let jobs = document.getElementsByName("jobtype");
+    for (let i = 0; i < jobs.length; i++) {
+        let job = jobs[i].querySelector('div:first-child').title;
+        let result = jobs[i].querySelector('div:nth-child(3) input:checked').value
+        if (job == 'CardType' && result == '1') {
+            if (data.FormData.FRM147.CardVersion == undefined || data.FormData.FRM147.CardVersion.length == 0) msg += validateMsg["txtCardVersionValue"] + '\r\n';
+            if (data.FormData.FRM147.CardEmpName == undefined || data.FormData.FRM147.CardEmpName.length == 0) msg += validateMsg["txtCardEmpNameValue"] + '\r\n';
+            if (data.FormData.FRM147.CardDeptName == undefined || data.FormData.FRM147.CardDeptName.length == 0) msg += validateMsg["txtCardDeptValue"] + '\r\n';
+            if (data.FormData.FRM147.CardDutyScript == undefined || data.FormData.FRM147.CardDutyScript.length == 0) msg += validateMsg["txtCardDutyScriptValue"] + '\r\n';
+            if (data.FormData.FRM147.CardExtNumber == undefined || data.FormData.FRM147.CardExtNumber.length == 0) msg += validateMsg["txtCardExtNumberValue"] + '\r\n';
+            if (data.FormData.FRM147.CardMobile == undefined || data.FormData.FRM147.CardMobile.length == 0) msg += validateMsg["txtMobileValue"] + '\r\n';
+        }
+    }
+
+    if (msg != '') alert(msg);
+
+    return msg == '';
+}
+//格式化日期字串為yyyy/MM/dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+function CocodeValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+
+    let cocode = val;
+    if (cocode == '') return;
+    let optionsHTML = '';
+    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetDeptList&&newcocode=' + cocode);
+    $('#ddlDeptNo select').empty();
+    $('#ddlDeptNo select').append($('<option>').val('').text(''));
+    for (var i = 0; i < options.length; i++) {
+        $('#ddlDeptNo select').append($('<option>').val(options[i].DEPTNO).text(options[i].DEPTABBV));
+    }
+
+    var leaderCacheName = atcLeaderList_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.clearAutoComplete($('#atcLeaderList'));
+    TOPCO.ajax('../../Handlers/eForm147.ashx?method=SetAssistListCache&cacheName=' + leaderCacheName + '&newcocode=' + cocode);
+
+    var assistCacheName = atcAssistList_txt_Text_parameter.extraParams.cacheName;
+    TOPCO.clearAutoComplete($('#atcAssistList'));
+    TOPCO.ajax('../../Handlers/eForm147.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
+
+    return true;
+}
+function SelectValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+
+    return true;
+}
+function DateValueChange(val, e, target) {
+    $(target).find('input').val($('#dtpDate input').val());
+
+    return true;
+}
+function GenderValueChange(val, e, target) {
+    if (val == 'M')
+        $(target).find('input').val(valueText["MaleText"]);
+    else
+        $(target).find('input').val(valueText["FemaleText"]);
+    return true;
+}
+function MailRequireValueChange(val, e, target) {
+    if (val == 'Y')
+        $(target).find('input').val(valueText["NeedText"]);
+    else
+        $(target).find('input').val(valueText["NotNeedText"]);
+    return true;
+}
+function OtherValueChange(val,type, e, target) {
+    if (val == '1') {
+        $(target).find('input').attr('disabled', false);
+        $(target).css('background-color', '#fff');
+        if (type == 'DropDownList') {
+            $(target).parent().parent().find('select').parent().parent().parent().parent().css('background-color', '#e9ecef');
+            $(target).parent().parent().find('select').attr('disabled', true);
+            $(target).parent().parent().find('select').val('');
+        }
+        else {
+            $(target).parent().parent().find('table input').parent().parent().parent().parent().css('background-color', '#e9ecef');
+            $(target).parent().parent().find('table input').attr('disabled', true);
+            $(target).parent().parent().find('table input').val('');
+        }
+    }
+    else {
+        $(target).find('input').attr('disabled', true);
+        $(target).find('input').val('');
+        $(target).css('background-color', '#e9ecef');
+        if (type == 'DropDownList') {
+            $(target).parent().parent().find('select').parent().parent().parent().parent().css('background-color', '#fff');
+            $(target).parent().parent().find('select').attr('disabled', false);
+        }
+        else {
+            $(target).parent().parent().find('table input').parent().parent().parent().parent().css('background-color', '#fff');
+            $(target).parent().parent().find('table input').attr('disabled', false);
+        }
+    }
+    return false;
+}
