@@ -153,7 +153,7 @@ function getAppendMBOItemHtml(face, itemSeq) {
     mboHtml += '                   <th class="tg-0pky" style="width:5%;">項目</th>';
     mboHtml += '                   <th class="tg-0pky">' + objDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle +'</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:7%;">權重</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:8%;">權重</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:5%;">狀態</td>';
     mboHtml += '               </tr>';
     mboHtml += '          </thead>';
@@ -236,7 +236,7 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     mboHtml += '                   <th class="tg-0pky" style="width:5%;">項目</th>';
     mboHtml += '                   <th class="tg-0pky">' + objDesTitle +'</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle +'</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:7%;">權重</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:8%;">權重</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:5%;">狀態</td>';
     mboHtml += '               </tr>';
     mboHtml += '          </thead>';
