@@ -208,7 +208,7 @@ public class eForm038 : YZServiceHandler
             wt_face2 = formData.FRM038.Wt_face2,
             future = formData.FRM038.Future,
             serino = formData.APP_EFORM_COMMON.FormInstID,
-            status = "A",
+            status = "N",
             xuser = empno,
             xdate = DateTime.Now.ToString("yyyyMMdd"),
             xtime = DateTime.Now.ToString("HH:mm:ss")
@@ -238,7 +238,7 @@ public class eForm038 : YZServiceHandler
                 empno = empno,
                 deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
                 serino = formData.APP_EFORM_COMMON.FormInstID,
-                status = "A",
+                status = "N",
                 xuser = empno,
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
                 xtime = DateTime.Now.ToString("HH:mm:ss")
