@@ -71,6 +71,9 @@ function validation(data) {
     if ($('#tbWeight_FaceB').val() != 30) {
         msg += validateMsg["txtweight_faceB"] + '\r\n';
     }
+    if (frm038['Future'] == '' || frm038['Future'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+        msg += validateMsg["txtfuture"] + '\r\n';
+    }
 
     if (msg.length > 0) {
         alert(msg);
@@ -106,7 +109,6 @@ function deleteMBOItem(face, itemSeq) {
 }
 
 function refreshIndex(table, face) {
-    debugger;
     for (var i = 0; i < table.find('div[name=MBOItem]').length; i++) {
         let newIdx = parseInt(i) + 1;
         table.find('div[name=MBOItem]').eq(i).attr('id', 'mboItem' + face + '_' + newIdx);

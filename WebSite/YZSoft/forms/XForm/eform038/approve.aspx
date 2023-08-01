@@ -31,6 +31,10 @@
 
         hfJsonFormData.Value = GetJsonFormData<Form038Data>();
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
+        
+        txtObj_no.XDataBind = txtObj_no.GetBPMBindingString(masterTable);
+        txtObj_year.XDataBind = txtObj_year.GetBPMBindingString(masterTable);
+        txtObj_ver.XDataBind = txtObj_ver.GetBPMBindingString(masterTable);
 
         uctFuture.XDataBind = uctFuture.GetBPMBindingString(masterTable);
 
@@ -81,7 +85,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform038.js?20230725004"></script>
+    <script src="../../scripts/eForm/eform038.js?20230801001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {

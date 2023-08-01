@@ -258,7 +258,7 @@ public class eForm038 : YZServiceHandler
         var objVer = formData.FRM038.Obj_ver;
         var objNo = formData.FRM038.Obj_no;
 
-        var sql = @"update dbg611 set status = 'P', xdate = to_char(sysdate, 'yyyyMMdd'), xtime = to_char(sysdate, 'hh24:mi:ss') where year = :obj_year and helf = :obj_ver and obj_no = :obj_no";
+        var sql = @"update dbg611 set status = 'P', xdate = to_char(sysdate, 'yyyyMMdd'), xtime = to_char(sysdate, 'hh24:mi:ss') where obj_year = :obj_year and obj_ver = :obj_ver and obj_no = :obj_no";
         var sqlParams = new
         {
             obj_year = objYear,
@@ -268,7 +268,7 @@ public class eForm038 : YZServiceHandler
         ee.Execute(sql, sqlParams);
         _logSrv.Log(LogLevel.Information, string.Format("FRM038 update DBG611; SQL= {0}, PARAMS= {1}", sql, sqlParams));
 
-        sql = @"update dbg612 set status = 'P', xdate = to_char(sysdate, 'yyyyMMdd'), xtime = to_char(sysdate, 'hh24:mi:ss') where year = :obj_year and helf = :obj_ver and obj_no = :obj_no";
+        sql = @"update dbg612 set status = 'P', xdate = to_char(sysdate, 'yyyyMMdd'), xtime = to_char(sysdate, 'hh24:mi:ss') where obj_no = :obj_no";
         ee.Execute(sql, sqlParams);
         _logSrv.Log(LogLevel.Information, string.Format("FRM038 update DBG612; SQL= {0}, PARAMS= {1}", sql, sqlParams));
     }
