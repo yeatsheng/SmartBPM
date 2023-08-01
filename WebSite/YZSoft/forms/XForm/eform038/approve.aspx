@@ -95,6 +95,12 @@
         .planMemo {
             white-space: break-spaces;
         }
+        .tdPlanMemo {
+            width: 50%;
+        }
+        .table{
+            table-layout: fixed;
+        }
     </style>
 </head>
 <body>
@@ -143,7 +149,7 @@
                                                 <table class="table table-bordered">
                                                     <tbody>
                                                         <tr class="bg-Lblue">
-                                                            <td class="tg-0pky"><%=PageLangs.Get("eform038_titleObjDes", "行動計劃")%></td>
+                                                            <td class="tg-0pky tdPlanMemo"><%=PageLangs.Get("eform038_titleObjDes", "行動計劃")%></td>
                                                             <td class="tg-0pky" colspan="2"><%=PageLangs.Get("eform038_titleKPI", "評量標準")%></td>
                                                         </tr>
                                                         <tr>
@@ -194,7 +200,7 @@
                                                 <table class="table table-bordered">
                                                     <tbody>
                                                         <tr class="bg-Orange">
-                                                            <td class="tg-0pky"><%=PageLangs.Get("eform038_titleObjDes", "行動計劃")%></td>
+                                                            <td class="tg-0pky tdPlanMemo"><%=PageLangs.Get("eform038_titleObjDes", "行動計劃")%></td>
                                                             <td class="tg-0pky" colspan="2"><%=PageLangs.Get("eform038_titleKPI", "評量標準")%></td>
                                                         </tr>
                                                         <tr>

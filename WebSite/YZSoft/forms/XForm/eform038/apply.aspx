@@ -74,6 +74,12 @@
         .hidden {
             display: none;
         }
+        .tdPlanMemo {
+            width: 50%;
+        }
+        .table{
+            table-layout: fixed;
+        }
 
     </style>
 </head>

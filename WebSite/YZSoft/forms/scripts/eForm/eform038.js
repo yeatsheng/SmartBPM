@@ -140,7 +140,7 @@ function getAppendMBOItemHtml(face, itemSeq) {
     }
     else if (face == 'B') {
         ddlKPINo = '<select name="kpiNo" class="hidden"><option value="1"></option></select>'
-        txtKPIdes = '<textarea name="kpiDes"></textarea>';
+        txtKPIdes = '<textarea rows="3" cols="20" name="kpiDes"></textarea>';
         colorClass = 'Orange';
         objDesTitle = '改善目標';
         kpiDesTitle = '行為表現目標';
@@ -151,7 +151,7 @@ function getAppendMBOItemHtml(face, itemSeq) {
     mboHtml += '          <thead>';
     mboHtml += '               <tr class="bg-min-' + colorClass + '">';
     mboHtml += '                   <th class="tg-0pky" style="width:5%;">項目</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:45%;">' + objDesTitle + '</th>';
+    mboHtml += '                   <th class="tg-0pky">' + objDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle +'</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:7%;">權重</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:5%;">狀態</td>';
@@ -170,7 +170,7 @@ function getAppendMBOItemHtml(face, itemSeq) {
     mboHtml += '                         <table class="table table-bordered">';
     mboHtml += '                         <tbody>';
     mboHtml += '                              <tr class="bg-' + colorClass + '">';
-    mboHtml += '                                   <td class="tg-0pky">' + CommonMsg["titleObjDes"] + '</td>';
+    mboHtml += '                                   <td class="tg-0pky tdPlanMemo">' + CommonMsg["titleObjDes"] + '</td>';
     mboHtml += '                                   <td class="tg-0pky" colspan="2">' + CommonMsg["titleKPI"] + '</td>';
     mboHtml += '                                   </tr>';
     mboHtml += '                              <tr>';
@@ -223,7 +223,7 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     }
     else if (face == 'B') {
         ddlKPINo = '<select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_no + '"></option></select>'
-        txtKPIdes = '<textarea name="kpiDes"' + isReadonly + ' >' + (mboItem.KPI_des != null ? mboItem.KPI_des : "") + '</textarea>';
+        txtKPIdes = '<textarea rows="3" cols= name="kpiDes"' + isReadonly + ' >' + (mboItem.KPI_des != null ? mboItem.KPI_des : "") + '</textarea>';
         colorClass = 'Orange';
         objDesTitle = '改善目標';
         kpiDesTitle = '行為表現目標';
@@ -234,7 +234,7 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     mboHtml += '          <thead>';
     mboHtml += '               <tr class="bg-min-' + colorClass + '">';
     mboHtml += '                   <th class="tg-0pky" style="width:5%;">項目</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:45%;">' + objDesTitle +'</th>';
+    mboHtml += '                   <th class="tg-0pky">' + objDesTitle +'</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle +'</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:7%;">權重</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:5%;">狀態</td>';
@@ -253,7 +253,7 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     mboHtml += '                         <table class="table table-bordered">';
     mboHtml += '                         <tbody>';
     mboHtml += '                              <tr class="bg-' + colorClass + '">';
-    mboHtml += '                                   <td class="tg-0pky">' + CommonMsg["titleObjDes"] + '</td>';
+    mboHtml += '                                   <td class="tg-0pky tdPlanMemo">' + CommonMsg["titleObjDes"] + '</td>';
     mboHtml += '                                   <td class="tg-0pky" colspan="2">' + CommonMsg["titleKPI"] + '</td>';
     mboHtml += '                              </tr>';
     mboHtml += '                              <tr>';
