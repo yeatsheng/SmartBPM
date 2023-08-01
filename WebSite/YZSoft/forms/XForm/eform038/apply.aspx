@@ -80,7 +80,6 @@
         .table{
             table-layout: fixed;
         }
-
     </style>
 </head>
 <body>
@@ -113,21 +112,7 @@
                         <span>70</span>
                         <span>%</span>
                     </h2>
-                    <div class="table-responsive-sm MB15" id="mboFaceATable">
-                        <%--<table class="table table-bordered">
-                            <thead>                                    
-                                <tr class="bg-min-Lblue">
-                                    <td class="tg-0pky" style="width:5%;"><%=PageLangs.Get("eform038_item", "項目")%></td>
-                                    <td class="tg-0pky"><%=PageLangs.Get("eform038_result_resp", "成果責任")%></td>
-                                    <td class="tg-0pky">KPI <%=PageLangs.Get("eform038_target", "目標")%></td>
-                                    <td class="tg-0pky" style="width:7%;"><%=PageLangs.Get("eform038_weight", "權重")%></td>
-                                    <td class="tg-0pky" style="width:5%;"></td>
-                                </tr>
-                            </thead>
-                            <tbody name="mboItems">                            
-                            </tbody>
-                        </table>--%>
-                    </div>
+                    <div class="table-responsive-sm MB15" id="mboFaceATable"></div>
 
                     <div class="row">
                         <div class="col-12">
@@ -159,20 +144,7 @@
                         <span>%</span>
                     </h2>
 
-                    <div class="table-responsive-sm MB15" id="mboFaceBTable">
-                        <%--<table class="table table-bordered">
-                            <thead>
-                                <tr class="bg-min-Orange">
-                                    <td class="tg-0pky" style="width:5%;"><%=PageLangs.Get("eform038_item", "項目")%></td>
-                                    <td class="tg-0pky"><%=PageLangs.Get("eform038_improve_target", "改善目標")%></td>
-                                    <td class="tg-0pky"><%=PageLangs.Get("eform038_behavior_perf_target", "行為表現目標")%></td>
-                                    <td class="tg-0pky" style="width:7%;"><%=PageLangs.Get("eform038_weight", "權重")%></td>
-                                    <td class="tg-0pky" style="width:5%;"></td>
-                                </tr>
-                            </thead>
-                            <tbody name="mboItems"></tbody>
-                        </table>--%>
-                    </div>
+                    <div class="table-responsive-sm MB15" id="mboFaceBTable"></div>
                     <div class="row">
                         <div class="col-12">
                             <div class="Btns">
@@ -219,7 +191,7 @@
                             </table>
                         </div>
                     </div>
-                    <p class="total"><%=PageLangs.Get("eform038_total_weight", "總百分比")%><b><span id="lblTweight">0</span></b>%</p>
+                    <h2 class="CenterTitle font-black"><%=PageLangs.Get("eform038_total_weight", "總百分比")%> : <span id="lblTweight" class="font-red FS30">0</span> % </h2>
                     <div style="height: 1rem;"></div>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <%--<uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>--%>
