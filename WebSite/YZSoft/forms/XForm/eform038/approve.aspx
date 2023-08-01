@@ -32,7 +32,7 @@
         hfJsonFormData.Value = GetJsonFormData<Form038Data>();
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
 
-        lblFuture.XDataBind = lblFuture.GetBPMBindingString(masterTable);
+        uctFuture.XDataBind = uctFuture.GetBPMBindingString(masterTable);
 
         hfBPStation.Value = GetBPstation();
 
@@ -87,6 +87,9 @@
         .hidden {
             display: none;
         }
+        .planMemo {
+            white-space: break-spaces;
+        }
     </style>
 </head>
 <body>
@@ -131,8 +134,8 @@
                                         <tbody>
                                             <tr class="bg-white">
                                                 <td class="tg-0pky bg-Lblue Tb-middle" rowspan="2"><%#Eval("Doc_seq") %></td>
-                                                <td class="tg-0pky"><%#Eval("Obj_des") %></textarea></td>
-                                                <td class="tg-0pky"><%#Eval("KPI_des") %></td>
+                                                <td align="left" class="tg-0pky"><%#Eval("Obj_des") %></textarea></td>
+                                                <td align="left" class="tg-0pky"><%#Eval("KPI_des") %></td>
                                                 <td class="tg-0pky Tb-middle" rowspan="2"><span class="font-LBlue FS20"><%#Eval("s_weight") %></span> %</td>
                                             </tr>
                                             <tr>
@@ -144,17 +147,17 @@
                                                                 <td class="tg-0pky" colspan="2"><%=PageLangs.Get("eform038_titleKPI", "評量標準")%></td>
                                                             </tr>
                                                             <tr>
-                                                                <td class="tg-0pky" rowspan="3"><%#Eval("plan_memo") %></td>
+                                                                <td align="left" class="tg-0pky planMemo" rowspan="3"><%#Eval("plan_memo") %></td>
                                                                 <td class="tg-0pky bg-min-gray Tb-middle" style="width: 12%;"><%=PageLangs.Get("eform038_titleStanda_A", "挑戰")%>(100)</td>
-                                                                <td class="tg-0pky" style="width: 29%;"><%#Eval("standa_a") %></td>
+                                                                <td align="left" class="tg-0pky" style="width: 29%;"><%#Eval("standa_a") %></td>
                                                             </tr>
                                                             <tr>
                                                                 <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_B", "達成")%>(80)</td>
-                                                                <td class="tg-0pky"><%#Eval("standa_b") %></td>
+                                                                <td align="left" class="tg-0pky"><%#Eval("standa_b") %></td>
                                                             </tr>
                                                             <tr>
                                                                 <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_C", "切腹")%>(60)</td>
-                                                                <td class="tg-0pky"><%#Eval("standa_c") %></td>
+                                                                <td align="left" class="tg-0pky"><%#Eval("standa_c") %></td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -185,8 +188,8 @@
                                     <ItemTemplate>
                                         <tr class="bg-white">
                                             <td class="tg-0pky bg-Orange Tb-middle" rowspan="2"><%#Eval("Doc_seq") %></td>
-                                            <td class="tg-0pky"><%#Eval("Obj_des") %></textarea></td>
-                                            <td class="tg-0pky"><%#Eval("KPI_des") %></td>
+                                            <td align="left" class="tg-0pky"><%#Eval("Obj_des") %></textarea></td>
+                                            <td align="left" class="tg-0pky"><%#Eval("KPI_des") %></td>
                                             <td class="tg-0pky Tb-middle" rowspan="2"><span class="font-orange FS20"><%#Eval("s_weight") %></span> %</td>
                                         </tr>
                                         <tr>
@@ -198,17 +201,17 @@
                                                             <td class="tg-0pky" colspan="2"><%=PageLangs.Get("eform038_titleKPI", "評量標準")%></td>
                                                         </tr>
                                                         <tr>
-                                                            <td class="tg-0pky" rowspan="3"><%#Eval("plan_memo") %></td>
+                                                            <td align="left" class="tg-0pky planMemo" rowspan="3"><%#Eval("plan_memo") %></td>
                                                             <td class="tg-0pky bg-min-gray Tb-middle" style="width: 12%;"><%=PageLangs.Get("eform038_titleStanda_A", "挑戰")%>(100)</td>
-                                                            <td class="tg-0pky" style="width: 29%;"><%#Eval("standa_a") %></td>
+                                                            <td align="left" class="tg-0pky" style="width: 29%;"><%#Eval("standa_a") %></td>
                                                         </tr>
                                                         <tr>
                                                             <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_B", "達成")%>(80)</td>
-                                                            <td class="tg-0pky"><%#Eval("standa_b") %></td>
+                                                            <td align="left" class="tg-0pky"><%#Eval("standa_b") %></td>
                                                         </tr>
                                                         <tr>
                                                             <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_C", "切腹")%>(60)</td>
-                                                            <td class="tg-0pky"><%#Eval("standa_c") %></td>
+                                                            <td align="left" class="tg-0pky"><%#Eval("standa_c") %></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -228,7 +231,7 @@
                             <table class="table table-bordered">
                                 <thead>
                                     <tr class="bg-min-Red">
-                                        <td class="tg-0pky" style="width: 5%;"><%=PageLangs.Get("eform038_item", "項目")%></td>
+                                        <td class="tg-0pky" style="width: 7%;"><%=PageLangs.Get("eform038_item", "項目")%></td>
                                         <td class="tg-0pky"><%=PageLangs.Get("eform038_review_and_future", "回顧與展望")%></td>
                                     </tr>
                                 </thead>
@@ -236,7 +239,7 @@
                                     <!--項目1-->
                                     <tr class="bg-white">
                                         <td class="tg-0pky bg-Red Tb-middle" rowspan="2"><%=PageLangs.Get("eform038_content", "內容")%></td>
-                                        <td class="tg-0pky"><aspxform:XLabel ID="lblFuture" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky"><uc3:ucHtmlText ID="uctFuture" runat="server" /></td>
                                     </tr>
 
                                 </tbody>
@@ -251,10 +254,10 @@
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <div align="left">
-                        <span id="Label3">■<%=PageLangs.Get("eform038_", "輔助說明")%></span><br />
-                        <span id="Label4">1. <%=PageLangs.Get("eform038_", "如果您已同意本表單進行歸檔，請按下【同意】按鈕。")%></span><br />
-                        <span id="Label5">2. <%=PageLangs.Get("eform038_", "如果本表單還需上呈給您的主管，請按下【上呈】按鈕，進行上呈。")%></span><br />
-                        <span id="Label6">3. <%=PageLangs.Get("eform038_", "如果表單被退件，請直接修改後，再按【同意】即可重新送出，請勿刪除表單。")%></span>
+                        <span>■<%=PageLangs.Get("eform038_assist_direction_title", "輔助說明")%></span><br />
+                        <span>1. <%=PageLangs.Get("eform038_assist_direction_line_1", "如果您已同意本表單進行歸檔，請按下【同意】按鈕。")%></span><br />
+                        <span>2. <%=PageLangs.Get("eform038_assist_direction_line_2", "如果本表單還需上呈給您的主管，請按下【上呈】按鈕，進行上呈。")%></span><br />
+                        <span>3. <%=PageLangs.Get("eform038_assist_direction_line_3", "如果表單被退件，請直接修改後，再按【同意】即可重新送出，請勿刪除表單。")%></span>
                     </div>
                     <div style="height: 1rem;"></div>
                     <uc3:uceFormApply ID="uceFormApply" runat="server" IsShowGroupManConfirm="false"></uc3:uceFormApply>

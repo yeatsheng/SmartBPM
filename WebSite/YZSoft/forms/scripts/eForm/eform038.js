@@ -27,7 +27,7 @@ function approveDoTransaction(data) {
     TOPCO.tempData = data;
     let bpStation = $('#hfBPStation').val();
     if (bpStation == 'FINISH') {
-
+        var resultData = TOPCO.ajax('../../Handlers/eForm038.ashx?method=DoTransaction', data['FormData']);
     }
 
     return true;
