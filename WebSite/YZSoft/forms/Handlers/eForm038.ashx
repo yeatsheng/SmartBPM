@@ -67,7 +67,7 @@ public class eForm038 : YZServiceHandler
                 {
                     DeleteDBG(ee, formData);
                     InsertDBG(ee, formData);
-                    UpdateDMB005(ee, formData);
+                    UpdateDMB005_StartDate(ee, formData);
                     ee.Commit();
                 }
                 catch (Exception ex)
@@ -92,6 +92,7 @@ public class eForm038 : YZServiceHandler
                 try
                 {
                     UpdateDBG(ee, formData);
+                    UpdateDMB005_Status(ee, formData);
                     ee.Commit();
                 }
                 catch (Exception ex)
@@ -277,7 +278,7 @@ public class eForm038 : YZServiceHandler
     /// </summary>
     /// <param name="ee"></param>
     /// <param name="formData"></param>
-    private void UpdateDMB005(IExecutionEngine ee, Form038Data formData)
+    private void UpdateDMB005_StartDate(IExecutionEngine ee, Form038Data formData)
     {
         var objYear = formData.FRM038.Obj_year;
         var objVer = formData.FRM038.Obj_ver;
@@ -313,6 +314,29 @@ public class eForm038 : YZServiceHandler
         };
         ee.Execute(sql, sqlParams);
         _logSrv.Log(LogLevel.Information, string.Format("FRM038 Update EVALUATION_FORMID_MAPPING; SQL= {0}, PARAMS= {1}", sql, sqlParams));
+    }
+    /// <summary>
+    /// 歸檔更新dmb005表單狀態
+    /// </summary>
+    /// <param name="ee"></param>
+    /// <param name="formData"></param>
+    private void UpdateDMB005_Status(IExecutionEngine ee, Form038Data formData)
+    {
+        var objYear = formData.FRM038.Obj_year;
+        var objVer = formData.FRM038.Obj_ver;
+        var objNo = formData.FRM038.Obj_no;
+        var empno = formData.APP_EFORM_COMMON.ApplyEmpNo;
+
+        var sql = @"update dmb005 set status = 'P' where year = :obj_year and helf = :obj_ver and obj_no = :obj_no and empno = :empno ";
+        var sqlParams = new
+        {
+            obj_year = objYear,
+            obj_ver = objVer,
+            obj_no = objNo,
+            empno = empno
+        };
+        ee.Execute(sql, sqlParams);
+        _logSrv.Log(LogLevel.Information, string.Format("FRM038 update DMB005; SQL= {0}, PARAMS= {1}", sql, sqlParams));
     }
 }
 

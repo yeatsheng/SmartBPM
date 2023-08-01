@@ -31,7 +31,7 @@
 
         hfJsonFormData.Value = GetJsonFormData<Form038Data>();
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
-        
+
         txtObj_no.XDataBind = txtObj_no.GetBPMBindingString(masterTable);
         txtObj_year.XDataBind = txtObj_year.GetBPMBindingString(masterTable);
         txtObj_ver.XDataBind = txtObj_ver.GetBPMBindingString(masterTable);
@@ -91,6 +91,7 @@
         .hidden {
             display: none;
         }
+
         .planMemo {
             white-space: break-spaces;
         }
@@ -121,75 +122,67 @@
                         <span><%=PageLangs.Get("eform038_target_achieve", "目標達成")%></span>
                     </h2>
                     <div class="table-responsive-sm MB15">
-                        <div class="TBContent">
-                            <table class="table table-bordered">
-                                <asp:Repeater ID="rptMBOItemA" runat="server">
-                                    <HeaderTemplate>
-                                        <thead>
-                                            <tr class="bg-min-Lblue">
-                                                <td class="tg-0pky" style="width: 7%;"><%=PageLangs.Get("eform038_item", "項目")%></td>
-                                                <td class="tg-0pky"><%=PageLangs.Get("eform038_result_resp", "成果責任")%></td>
-                                                <td class="tg-0pky">KPI <%=PageLangs.Get("eform038_target", "目標")%></td>
-                                                <td class="tg-0pky" style="width: 10%;"><%=PageLangs.Get("eform038_weight", "權重")%></td>
-                                            </tr>
-                                        </thead>
-                                    </HeaderTemplate>
-                                    <ItemTemplate>
-                                        <tbody>
-                                            <tr class="bg-white">
-                                                <td class="tg-0pky bg-Lblue Tb-middle" rowspan="2"><%#Eval("Doc_seq") %></td>
-                                                <td align="left" class="tg-0pky"><%#Eval("Obj_des") %></textarea></td>
-                                                <td align="left" class="tg-0pky"><%#Eval("KPI_des") %></td>
-                                                <td class="tg-0pky Tb-middle" rowspan="2"><span class="font-LBlue FS20"><%#Eval("s_weight") %></span> %</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="tg-0pky" colspan="2">
-                                                    <table class="table table-bordered">
-                                                        <tbody>
-                                                            <tr class="bg-Lblue">
-                                                                <td class="tg-0pky"><%=PageLangs.Get("eform038_titleObjDes", "行動計劃")%></td>
-                                                                <td class="tg-0pky" colspan="2"><%=PageLangs.Get("eform038_titleKPI", "評量標準")%></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td align="left" class="tg-0pky planMemo" rowspan="3"><%#Eval("plan_memo") %></td>
-                                                                <td class="tg-0pky bg-min-gray Tb-middle" style="width: 12%;"><%=PageLangs.Get("eform038_titleStanda_A", "挑戰")%>(100)</td>
-                                                                <td align="left" class="tg-0pky" style="width: 29%;"><%#Eval("standa_a") %></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_B", "達成")%>(80)</td>
-                                                                <td align="left" class="tg-0pky"><%#Eval("standa_b") %></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_C", "切腹")%>(60)</td>
-                                                                <td align="left" class="tg-0pky"><%#Eval("standa_c") %></td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </ItemTemplate>
-                                </asp:Repeater>
-                            </table>
-                        </div>
+                        <asp:Repeater ID="rptMBOItemA" runat="server">
+                            <ItemTemplate>
+                                <div class="TBContent">
+                                    <table class="table table-bordered">
+                                        <tr class="bg-min-Lblue">
+                                            <td class="tg-0pky" style="width: 7%;"><%=PageLangs.Get("eform038_item", "項目")%></td>
+                                            <td class="tg-0pky"><%=PageLangs.Get("eform038_result_resp", "成果責任")%></td>
+                                            <td class="tg-0pky">KPI <%=PageLangs.Get("eform038_target", "目標")%></td>
+                                            <td class="tg-0pky" style="width: 10%;"><%=PageLangs.Get("eform038_weight", "權重")%></td>
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td class="tg-0pky bg-Lblue Tb-middle" rowspan="2"><%#Eval("Doc_seq") %></td>
+                                            <td align="left" class="tg-0pky"><%#Eval("Obj_des") %></textarea></td>
+                                            <td align="left" class="tg-0pky"><%#Eval("KPI_des") %></td>
+                                            <td class="tg-0pky Tb-middle" rowspan="2"><span class="font-LBlue FS20"><%#Eval("s_weight") %></span> %</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tg-0pky" colspan="2">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+                                                        <tr class="bg-Lblue">
+                                                            <td class="tg-0pky"><%=PageLangs.Get("eform038_titleObjDes", "行動計劃")%></td>
+                                                            <td class="tg-0pky" colspan="2"><%=PageLangs.Get("eform038_titleKPI", "評量標準")%></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td align="left" class="tg-0pky planMemo" rowspan="3"><%#Eval("plan_memo") %></td>
+                                                            <td class="tg-0pky bg-min-gray Tb-middle" style="width: 12%;"><%=PageLangs.Get("eform038_titleStanda_A", "挑戰")%>(100)</td>
+                                                            <td align="left" class="tg-0pky" style="width: 29%;"><%#Eval("standa_a") %></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_B", "達成")%>(80)</td>
+                                                            <td align="left" class="tg-0pky"><%#Eval("standa_b") %></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_C", "切腹")%>(60)</td>
+                                                            <td align="left" class="tg-0pky"><%#Eval("standa_c") %></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </ItemTemplate>
+                        </asp:Repeater>
                     </div>
                     <h2 class="NoneTitle" id="titleFaceB">
                         <b class="TitleRcolorOrange">B</b>
                         <span><%=PageLangs.Get("eform038_behavior_perf", "行為表現")%></span>
                     </h2>
                     <div class="table-responsive-sm MB15">
-                        <div class="TBContent">
-                            <table class="table table-bordered">
-                                <asp:Repeater ID="rptMBOItemB" runat="server">
-                                    <HeaderTemplate>
+                        <asp:Repeater ID="rptMBOItemB" runat="server">
+                            <ItemTemplate>
+                                <div class="TBContent">
+                                    <table class="table table-bordered">
                                         <tr class="bg-min-Orange">
                                             <td class="tg-0pky" style="width: 7%;"><%=PageLangs.Get("eform038_item", "項目")%></td>
                                             <td class="tg-0pky"><%=PageLangs.Get("eform038_improve_target", "改善目標")%></td>
                                             <td class="tg-0pky"><%=PageLangs.Get("eform038_behavior_perf_target", "行為表現目標")%></td>
                                             <td class="tg-0pky" style="width: 10%;"><%=PageLangs.Get("eform038_weight", "權重")%></td>
                                         </tr>
-                                    </HeaderTemplate>
-                                    <ItemTemplate>
                                         <tr class="bg-white">
                                             <td class="tg-0pky bg-Orange Tb-middle" rowspan="2"><%#Eval("Doc_seq") %></td>
                                             <td align="left" class="tg-0pky"><%#Eval("Obj_des") %></textarea></td>
@@ -221,10 +214,10 @@
                                                 </table>
                                             </td>
                                         </tr>
-                                    </ItemTemplate>
-                                </asp:Repeater>
-                            </table>
-                        </div>
+                                    </table>
+                                </div>
+                            </ItemTemplate>
+                        </asp:Repeater>
                     </div>
                     <h2 class="NoneTitle" id="titleFaceP">
                         <b class="TitleRcolorRed">Ｐ</b>
@@ -243,7 +236,9 @@
                                     <!--項目1-->
                                     <tr class="bg-white">
                                         <td class="tg-0pky bg-Red Tb-middle" rowspan="2"><%=PageLangs.Get("eform038_content", "內容")%></td>
-                                        <td class="tg-0pky"><uc3:ucHtmlText ID="uctFuture" runat="server" /></td>
+                                        <td class="tg-0pky">
+                                            <uc3:ucHtmlText ID="uctFuture" runat="server" />
+                                        </td>
                                     </tr>
 
                                 </tbody>
