@@ -177,7 +177,7 @@ body {
         -webkit-box-pack: justify;
         -ms-flex-pack: justify;
         justify-content: space-between;
-        background-image: url(../images/eForm/form_header.jpg);
+        background-image: url(../../images/eForm/form_header.jpg);
         background-size: 100%;
         background-repeat: no-repeat;
         -webkit-box-align: end;
@@ -349,13 +349,13 @@ body {
 }
 
 .bpm-form .BPMelementA {
-    padding: .375rem 0rem;
+    padding: .375rem 0rem .375rem 0.5rem;
 }
 
 .bpm-form .TitleInput {
     padding: 0.375rem 0rem;
     border: 1px solid #ced4da;
-    width: 50px;
+    width: 40px;
     padding-right: 5px;
     text-align: right;
     margin: 0 5px;
@@ -1415,6 +1415,10 @@ div#XDateTimePicker1, div#XTextBox1 {
 /*yamai start*/
 .FS20 {
     font-size: 20px;
+}
+
+.FS30 {
+    font-size: 30px;
 }
 
 .buttons {
