@@ -253,7 +253,7 @@
                     </div>
 
                     <div style="height: 1rem;"></div>
-                    <p class="total"><%=PageLangs.Get("eform038_total_weight", "總百分比")%><b><span>100</span></b>%</p>
+                    <h2 class="CenterTitle font-black"><%=PageLangs.Get("eform038_total_weight", "總百分比")%> : <span id="lblTweight" class="font-red FS30">100</span> % </h2>
                     <div style="height: 1rem;"></div>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
