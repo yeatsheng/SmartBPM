@@ -399,4 +399,51 @@ public class BPMService
         }
         return string.Empty;
     }
+    /// <summary>
+    /// 將剛發出的流程回朔至指定流程
+    /// </summary>
+    /// <param name="taskid">流程編號</param>
+    /// <param name="stepid">當前關卡編號</param>
+    /// <returns></returns>
+    public bool ProcessRollBack(int taskid, int stepid)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            try
+            {
+                var sqlParams = new
+                {
+                    taskid = taskid,
+                    stepid = stepid
+                };
+
+                ee.BeginTransaction();
+
+                //刪除後續流程資料(非同關卡)
+                ee.Execute(@"
+                    delete BPMDB.dbo.BPMInstProcSteps
+                    where TaskID = @taskid and StepID > @stepid and NodeName not in (select NodeName from BPMDB.dbo.BPMInstProcSteps where StepID=@stepid and TaskID = @taskid)
+                ", sqlParams);
+                //刪除後續加簽資料
+                ee.Execute(@"
+                    delete BPMDB.dbo.BPMInstProcSteps 
+                    where TaskID = @taskid and BelongConsignID in (select RisedConsignID from BPMDB.dbo.BPMInstProcSteps where StepID=@stepid and TaskID = @taskid and StepID=@stepid and RisedConsignID is not null)
+                ", sqlParams);
+                //回朔原關卡資訊
+                ee.Execute(@"
+                    update BPMDB.dbo.BPMInstProcSteps  set FinishAt=null,SelAction=null,HandlerAccount=null
+                    where TaskID = @taskid and StepID = @stepid
+                ", sqlParams);
+
+                ee.Commit();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("回朔流程失敗,TaskID:{0},StepID:{1}", taskid, stepid));
+                return false;
+            }
+        }
+    }
 }
