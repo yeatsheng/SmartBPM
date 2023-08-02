@@ -64,5 +64,15 @@ public class eForm118 : YZServiceHandler
         dt = _frmSrv.GetWorkScope("1", "118");
         return dt;
     }
+    //取得窗口申請執行之作業範圍
+    public DataTable CheckAccountInfo(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form118Data>();
+        dt = _frmSrv.CheckAccountInfo(formData.FRM118.Url,formData.FRM118.Account,formData.FRM118.SubAccount);
+        return dt;
+    }
+
     #endregion
 }
