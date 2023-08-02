@@ -32,8 +32,8 @@
         txtObj_ver.XDataBind = txtObj_ver.GetBPMBindingString(masterTable);
         txtSupervisor.XDataBind = txtSupervisor.GetBPMBindingString(masterTable);
         txtT_weight.XDataBind = txtT_weight.GetBPMBindingString(masterTable);
-        txtWt_face1.XDataBind = txtWt_face1.GetBPMBindingString(masterTable);
-        txtWt_face2.XDataBind = txtWt_face2.GetBPMBindingString(masterTable);
+        lblWt_face1.XDataBind = lblWt_face1.GetBPMBindingString(masterTable);
+        lblWt_face2.XDataBind = lblWt_face2.GetBPMBindingString(masterTable);
         txtFuture.XDataBind = txtFuture.GetBPMBindingString(masterTable);
         txtRole_no.XDataBind = txtRole_no.GetBPMBindingString(masterTable);
 
@@ -80,6 +80,9 @@
         .table{
             table-layout: fixed;
         }
+        .faceWeight{
+            padding-bottom: 5px;
+        }
     </style>
 </head>
 <body>
@@ -95,11 +98,11 @@
 
                     <h2 class="row IconTitle">
                         <div class="col LeftTitle">
-                            <a href="#titleFaceA" class="tab_aims"><b class="TitleRcolorLBlue">A</b> <%=PageLangs.Get("eform038_target", "目標")%>70%</a>
-                            <a href="#titleFaceB" class="tab_aims"><b class="TitleRcolorOrange">B</b> <%=PageLangs.Get("eform038_behavior", "行為")%>30%</a>
+                            <a href="#titleFaceA" class="tab_aims"><b class="TitleRcolorLBlue">A <%=PageLangs.Get("eform038_target", "目標")%><aspxform:XLabel ID="lblWt_face1" runat="server" CssClass="faceWeight"></aspxform:XLabel>%</b></a>
+                            <a href="#titleFaceB" class="tab_aims"><b class="TitleRcolorOrange">B <%=PageLangs.Get("eform038_behavior", "行為")%><aspxform:XLabel ID="lblWt_face2" runat="server" CssClass="faceWeight"></aspxform:XLabel>%</b></a>
                         </div>
                         <div class="col RightTitle">
-                            <a href="#titleFaceP" class="tab_aims"><b class="TitleRcolorRed">Ｐ</b> <%=PageLangs.Get("eform038_future_plan", "未來發展計劃")%></a>
+                            <a href="#titleFaceP" class="tab_aims"><b class="TitleRcolorRed">P <%=PageLangs.Get("eform038_future_plan", "未來發展計劃")%></b></a>
                         </div>
                     </h2>
 
@@ -165,7 +168,7 @@
                         </div>
                     </div>
 
-                    <!-----未來發轉計畫------>
+                    <!-----未來發展計劃------>
                     <h2 class="NoneTitle" id="titleFaceP">
                         <b class="TitleRcolorRed">Ｐ</b>
                         <span><%=PageLangs.Get("eform038_future_plan", "未來發展計劃")%></span>
@@ -197,7 +200,7 @@
                     <%--<uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>--%>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="True" IsGoToInBoxAfterSave="false"></uc3:uceFormApply>
-                    <div style="display: none;">
+                    <div style="display: block;">
                         <input class="hidden" id="hidFaceACurrentIndex" />
                         <input class="hidden" id="hidFaceBCurrentIndex" />
                         <input class="hidden" id="hfBPStation" runat="server" />
@@ -209,8 +212,6 @@
                         <aspxform:XTextBox ID="txtObj_ver" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="txtSupervisor" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="txtT_weight" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtWt_face1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtWt_face2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="txtRole_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         <table id="tableD1" runat="server" class="w-100">
                             <tbody>
@@ -347,11 +348,18 @@
                  FaceB:'<%= PageLangs.Get("eform038_faceB","行為表現") %>',
                  SeqTitle:'<%= PageLangs.Get("eform038_seqTitle","第") %>',
                  SeqUnit:'<%= PageLangs.Get("eform038_seqUnit","項") %>',
-                 titleObjDes:'<%= PageLangs.Get("eform038_titleObjDes","行動計畫") %>',
+                 titlePlanMemo:'<%= PageLangs.Get("eform038_titlePlanMemo","行動計畫") %>',
                  titleKPI:'<%= PageLangs.Get("eform038_titleKPI","評量標準") %>',
                  titleStandaA:'<%= PageLangs.Get("eform038_titleStanda_A","挑戰") %>',
                  titleStandaB:'<%= PageLangs.Get("eform038_titleStanda_B","達成") %>',
                  titleStandaC: '<%= PageLangs.Get("eform038_titleStanda_C","切腹") %>',
+                 titleObjDes_A: '<%= PageLangs.Get("eform038_titleObjDes_A","成果責任") %>',
+                 titleObjDes_B: '<%= PageLangs.Get("eform038_titleObjDes_B","改善目標") %>',
+                 titleKPIDes_A: '<%= PageLangs.Get("eform038_titleKPIDes_A","KPI目標") %>',
+                 titleKPIDes_B: '<%= PageLangs.Get("eform038_titleKPIDes_B","行為表現目標") %>',
+                 titleItem: '<%= PageLangs.Get("eform038_item","項目") %>',
+                 titleSweight: '<%= PageLangs.Get("eform038_sweight","權重") %>',
+                 titleStatus: '<%= PageLangs.Get("eform038_status","狀態") %>',
              };
         </script>
     </form>

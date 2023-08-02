@@ -35,6 +35,9 @@
         txtObj_no.XDataBind = txtObj_no.GetBPMBindingString(masterTable);
         txtObj_year.XDataBind = txtObj_year.GetBPMBindingString(masterTable);
         txtObj_ver.XDataBind = txtObj_ver.GetBPMBindingString(masterTable);
+        lblT_weight.XDataBind = lblT_weight.GetBPMBindingString(masterTable);
+        lblWt_face1.XDataBind = lblWt_face1.GetBPMBindingString(masterTable);
+        lblWt_face2.XDataBind = lblWt_face2.GetBPMBindingString(masterTable);
 
         uctFuture.XDataBind = uctFuture.GetBPMBindingString(masterTable);
 
@@ -101,6 +104,9 @@
         .table{
             table-layout: fixed;
         }
+        .faceWeight{
+            padding-bottom: 5px;
+        }
     </style>
 </head>
 <body>
@@ -113,14 +119,14 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <div align="left" id="priority"></div>
-
+                    
                     <h2 class="row IconTitle">
                         <div class="col LeftTitle">
-                            <a href="#titleFaceA" class="tab_aims"><b class="TitleRcolorLBlue">A</b> <%=PageLangs.Get("eform038_target", "目標")%>70%</a>
-                            <a href="#titleFaceB" class="tab_aims"><b class="TitleRcolorOrange">B</b> <%=PageLangs.Get("eform038_behavior", "行為")%>30%</a>
+                            <a href="#titleFaceA" class="tab_aims"><b class="TitleRcolorLBlue">A <%=PageLangs.Get("eform038_target", "目標")%><aspxform:XLabel ID="lblWt_face1" runat="server" CssClass="faceWeight"></aspxform:XLabel>%</b></a>
+                            <a href="#titleFaceB" class="tab_aims"><b class="TitleRcolorOrange">B <%=PageLangs.Get("eform038_behavior", "行為")%><aspxform:XLabel ID="lblWt_face2" runat="server" CssClass="faceWeight"></aspxform:XLabel>%</b></a>
                         </div>
                         <div class="col RightTitle">
-                            <a href="#titleFaceP" class="tab_aims"><b class="TitleRcolorRed">Ｐ</b> <%=PageLangs.Get("eform038_future_plan", "未來發展計劃")%></a>
+                            <a href="#titleFaceP" class="tab_aims"><b class="TitleRcolorRed">P <%=PageLangs.Get("eform038_future_plan", "未來發展計劃")%></b></a>
                         </div>
                     </h2>
                     <h2 class="NoneTitle" id="titleFaceA">
@@ -253,7 +259,7 @@
                     </div>
 
                     <div style="height: 1rem;"></div>
-                    <h2 class="CenterTitle font-black"><%=PageLangs.Get("eform038_total_weight", "總百分比")%> : <span id="lblTweight" class="font-red FS30">100</span> % </h2>
+                    <h2 class="CenterTitle font-black"><%=PageLangs.Get("eform038_total_weight", "總百分比")%> : <aspxform:XLabel ID="lblT_weight" runat="server" Font-Size="30px" CssClass="font-red FS30 faceWeight"></aspxform:XLabel> % </h2>
                     <div style="height: 1rem;"></div>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>

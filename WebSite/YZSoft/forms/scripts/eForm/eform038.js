@@ -163,26 +163,26 @@ function getAppendMBOItemHtml(face, itemSeq) {
         ddlKPINo += '</select>';
         txtKPIdes = '<textarea name="kpiDes" class="hidden" maxLength="40"></textarea>';
         colorClass = 'Lblue';
-        objDesTitle = '成果責任';
-        kpiDesTitle = 'KPI目標';
+        objDesTitle = CommonMsg["titleObjDes_A"];
+        kpiDesTitle = CommonMsg["titleKPIDes_A"];
     }
     else if (face == 'B') {
         ddlKPINo = '<select name="kpiNo" class="hidden"><option value="1"></option></select>'
         txtKPIdes = '<textarea rows="3" cols="20" name="kpiDes" maxLength="40"></textarea>';
         colorClass = 'Orange';
-        objDesTitle = '改善目標';
-        kpiDesTitle = '行為表現目標';
+        objDesTitle = CommonMsg["titleObjDes_B"];
+        kpiDesTitle = CommonMsg["titleKPIDes_B"];
     }
 
     mboHtml += '<div class="TBContent" name="MBOItem" id="mboItem' + face + '_' + itemSeq + '">';
     mboHtml += '     <table class="table table-bordered">';
     mboHtml += '          <thead>';
     mboHtml += '               <tr class="bg-min-' + colorClass + '">';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">項目</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleItem"] +'</th>';
     mboHtml += '                   <th class="tg-0pky">' + objDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle + '</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:8%;">權重</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">狀態</td>';
+    mboHtml += '                   <th class="tg-0pky" style="width:8%;">' + CommonMsg["titleSweight"] +'</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleStatus"] +'</td>';
     mboHtml += '               </tr>';
     mboHtml += '          </thead>';
     mboHtml += '          <tbody>';
@@ -198,21 +198,21 @@ function getAppendMBOItemHtml(face, itemSeq) {
     mboHtml += '                         <table class="table table-bordered">';
     mboHtml += '                         <tbody>';
     mboHtml += '                              <tr class="bg-' + colorClass + '">';
-    mboHtml += '                                   <td class="tg-0pky tdPlanMemo">' + CommonMsg["titleObjDes"] + '</td>';
+    mboHtml += '                                   <td class="tg-0pky tdPlanMemo">' + CommonMsg["titlePlanMemo"] + '</td>';
     mboHtml += '                                   <td class="tg-0pky" colspan="2">' + CommonMsg["titleKPI"] + '</td>';
     mboHtml += '                                   </tr>';
     mboHtml += '                              <tr>';
     mboHtml += '                              <td class="tg-0pky" rowspan="3"><textarea rows="6" cols="20" name="planMemo" maxLength="2000"></textarea></td>';
     mboHtml += '                              <td class="tg-0pky bg-min-gray Tb-middle" style="width:12%;">' + CommonMsg["titleStandaA"] + '(100)</td>';
-    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><input name="standaA" class="form-control BPMelementA" maxLength="200" /></td>';
+    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><textarea name="standaA" class="form-control BPMelementA" maxLength="200"></textarea></td>';
     mboHtml += '                              </tr>';
     mboHtml += '                              <tr>';
     mboHtml += '                              <td class="tg-0pky bg-min-gray Tb-middle">' + CommonMsg["titleStandaB"] + '(80)</td>';
-    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><input name="standaB" class="form-control BPMelementA" maxLength="200" /></td>';
+    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><textarea name="standaB" class="form-control BPMelementA" maxLength="200"></textarea></td>';
     mboHtml += '                              </tr>';
     mboHtml += '                              <tr>';
     mboHtml += '                              <td class="tg-0pky bg-min-gray Tb-middle">' + CommonMsg["titleStandaC"] + '(60)</td>';
-    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><input name="standaC" class="form-control BPMelementA" maxLength="200" /></td>';
+    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><textarea name="standaC" class="form-control BPMelementA" maxLength="200"></textarea></td>';
     mboHtml += '                              </tr>';
     mboHtml += '                         </tbody>';
     mboHtml += '                         </table>';
@@ -246,26 +246,26 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
         ddlKPINo += '</select>';
         txtKPIdes = '<textarea name="kpiDes" ' + (mboItem.KPI_no == '1' ? " " : "class=\"hidden\" maxLength=\"40\"") + isReadonly + '>' + (mboItem.KPI_des != null ? mboItem.KPI_des : "") + '</textarea>';
         colorClass = 'Lblue';
-        objDesTitle = '成果責任';
-        kpiDesTitle = 'KPI目標';
+        objDesTitle = CommonMsg["titleObjDes_A"];
+        kpiDesTitle = CommonMsg["titleKPIDes_A"];
     }
     else if (face == 'B') {
         ddlKPINo = '<select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_no + '"></option></select>'
         txtKPIdes = '<textarea rows="3" cols="20" name="kpiDes"' + isReadonly + ' maxLength="40">' + (mboItem.KPI_des != null ? mboItem.KPI_des : "") + '</textarea>';
         colorClass = 'Orange';
-        objDesTitle = '改善目標';
-        kpiDesTitle = '行為表現目標';
+        objDesTitle = CommonMsg["titleObjDes_B"];
+        kpiDesTitle = CommonMsg["titleKPIDes_B"];
     }
 
     mboHtml += '<div class="TBContent" name="MBOItem" id="mboItem' + face + '_' + itemSeq + '">';
     mboHtml += '     <table class="table table-bordered">';
     mboHtml += '          <thead>';
     mboHtml += '               <tr class="bg-min-' + colorClass + '">';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">項目</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleItem"] +'</th>';
     mboHtml += '                   <th class="tg-0pky">' + objDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle + '</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:8%;">權重</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">狀態</td>';
+    mboHtml += '                   <th class="tg-0pky" style="width:8%;">' + CommonMsg["titleSweight"] +'</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleStatus"] +'</td>';
     mboHtml += '               </tr>';
     mboHtml += '          </thead>';
     mboHtml += '          <tbody>';
@@ -281,21 +281,21 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     mboHtml += '                         <table class="table table-bordered">';
     mboHtml += '                         <tbody>';
     mboHtml += '                              <tr class="bg-' + colorClass + '">';
-    mboHtml += '                                   <td class="tg-0pky tdPlanMemo">' + CommonMsg["titleObjDes"] + '</td>';
+    mboHtml += '                                   <td class="tg-0pky tdPlanMemo">' + CommonMsg["titlePlanMemo"] + '</td>';
     mboHtml += '                                   <td class="tg-0pky" colspan="2">' + CommonMsg["titleKPI"] + '</td>';
     mboHtml += '                              </tr>';
     mboHtml += '                              <tr>';
     mboHtml += '                              <td class="tg-0pky" rowspan="3"><textarea rows="6" cols="20" name="planMemo" maxLength="2000">' + (mboItem.plan_memo != null ? mboItem.plan_memo : "") + '</textarea></td>';
     mboHtml += '                              <td class="tg-0pky bg-min-gray Tb-middle" style="width:12%;">' + CommonMsg["titleStandaA"] + '(100)</td>';
-    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><input name="standaA" class="form-control BPMelementA" value="' + (mboItem.standa_a != null ? mboItem.standa_a : "") + '" ' + isReadonly + ' maxLength="200" /></td>';
+    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><textarea name="standaA" class="form-control BPMelementA" ' + isReadonly + ' maxLength="200">' + (mboItem.standa_a != null ? mboItem.standa_a : "") + '</textarea></td>';
     mboHtml += '                              </tr>';
     mboHtml += '                              <tr>';
     mboHtml += '                              <td class="tg-0pky bg-min-gray Tb-middle">' + CommonMsg["titleStandaB"] + '(80)</td>';
-    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><input name="standaB" class="form-control BPMelementA" value="' + (mboItem.standa_b != null ? mboItem.standa_b : "") + '" ' + isReadonly + ' maxLength="200" /></td>';
+    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><textarea name="standaB" class="form-control BPMelementA" ' + isReadonly + ' maxLength="200">' + (mboItem.standa_b != null ? mboItem.standa_b : "") + '</textarea></td>';
     mboHtml += '                              </tr>';
     mboHtml += '                              <tr>';
     mboHtml += '                              <td class="tg-0pky bg-min-gray Tb-middle">' + CommonMsg["titleStandaC"] + '(60)</td>';
-    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><input name="standaC" class="form-control BPMelementA" value="' + (mboItem.standa_c != null ? mboItem.standa_c : "") + '" ' + isReadonly + ' maxLength="200" /></td>';
+    mboHtml += '                              <td class="tg-0pky" style="width:29%;"><textarea name="standaC" class="form-control BPMelementA" ' + isReadonly + ' maxLength="200">' + (mboItem.standa_c != null ? mboItem.standa_c : "") + '</textarea></td>';
     mboHtml += '                              </tr>';
     mboHtml += '                         </tbody>';
     mboHtml += '                         </table>';
@@ -326,9 +326,9 @@ function saveMBOItem(data) {
         let kpiNo = $('div[name=MBOItem]').eq(i).find('select[name=kpiNo] :selected').val();
         let kpiDes = $('div[name=MBOItem]').eq(i).find('textarea[name=kpiDes]').val();
         let sWeight = $('div[name=MBOItem]').eq(i).find('input[name=sWeight]').val();
-        let standaA = $('div[name=MBOItem]').eq(i).find('input[name=standaA]').val();
-        let standaB = $('div[name=MBOItem]').eq(i).find('input[name=standaB]').val();
-        let standaC = $('div[name=MBOItem]').eq(i).find('input[name=standaC]').val();
+        let standaA = $('div[name=MBOItem]').eq(i).find('textarea[name=standaA]').val();
+        let standaB = $('div[name=MBOItem]').eq(i).find('textarea[name=standaB]').val();
+        let standaC = $('div[name=MBOItem]').eq(i).find('textarea[name=standaC]').val();
         let planMemo = $('div[name=MBOItem]').eq(i).find('textarea[name=planMemo]').val();
         let objType = $('div[name=MBOItem]').eq(i).find('span[name=objType]').html();
         let calType = objType == '1' ? 'Y' : 'N';
