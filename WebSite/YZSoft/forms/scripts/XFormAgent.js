@@ -3485,6 +3485,8 @@ YZSoft.TOPCO.Custom_RecedeRestart_Function = function (btn_ele) {
                     },
                     success: function (action) {
 
+                        if (action.result.success && TOPCO.FnAfterRecedeRestart !== undefined && !TOPCO.FnAfterRecedeRestart()) return;
+                       
                         if (YZSoft.TOPCO.HiddenPostResultMessage) {
                             me.fireEventExt('modified', 'RecedeRestart');
                             me.fireEventExt('afterRecedeRestart');
@@ -3561,7 +3563,7 @@ YZSoft.TOPCO.Custom_RecedeBack_Function = function (btn_ele) {
                         start: 0
                     },
                     success: function (action) {
-
+                        debugger;
                         if (YZSoft.TOPCO.HiddenPostResultMessage) {
                             me.fireEventExt('modified', 'RecedeBack');
                             me.fireEventExt('afterRecedeBack');
