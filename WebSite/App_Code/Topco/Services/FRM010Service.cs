@@ -42,7 +42,7 @@ public class FRM010Service
     /// <param name = "formData" ></ param >
     /// < param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationD(Form010Data formData)
+    public string GetAllUsersInStationD(Form010Data formData, UserInfoModel loginUser)
     {
         var nextUser = "";
         var nextUsers = "";
@@ -84,7 +84,7 @@ public class FRM010Service
                 bpChainId = "supers-1";
 
                 //文件信質: 法律檔合同、經銷代理合同(v2.1.a)關係企業間背書保證(v2.1.f)訴訟文書(v2.7)
-                if (formData.FRM010.DocumentTypeId == "v2.1.a"|| formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
+                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
                 {
                     bpChainId = "supers-1";
                 }
@@ -94,9 +94,35 @@ public class FRM010Service
                     bpChainId = "supers-3";
                 }
                 //文件性質：非業務類合同RMB 1萬（含）以下(v2.1.e)報關報檢委託書(v2.6)
-                if (formData.FRM010.DocumentTypeId == "v2.1.e" || formData.FRM010.DocumentTypeId == "v2.6" )
+                if (formData.FRM010.DocumentTypeId == "v2.1.e" || formData.FRM010.DocumentTypeId == "v2.6")
                 {
                     bpChainId = "supers-4";
+                }
+                //文件性質：銀行往來合同(v2.1.b)外匯收入確認書(v2.4)
+                if (formData.FRM010.DocumentTypeId == "v2.1.b" || formData.FRM010.DocumentTypeId == "v2.4")
+                {
+                    bpChainId = "supers-5";
+                }
+                //文件性質：報關文件(v2.5)
+                if (formData.FRM010.DocumentTypeId == "v2.5")
+                {
+                    bpChainId = "supers-6";
+                }
+            }
+
+            if (formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode == "Z")
+            {
+                bpChainId = "supers-3";
+
+                //文件性質：財會稅務 - 本票及匯票退回申請(Z.4)財會稅務 - 開具外經證相關文件(Z.5)財會稅務 - 項目登記、發票開立相關文件(Z.6)進出口報關用(Z.9)
+                if (formData.FRM010.DocumentTypeId == "Z.4" || formData.FRM010.DocumentTypeId == "Z.5" || formData.FRM010.DocumentTypeId == "Z.6" || formData.FRM010.DocumentTypeId == "Z.9")
+                {
+                    bpChainId = "supers-6";
+                }
+                //文件性質：合約(Z.1)銀行往來用(Z.7)登錄註冊用(Z.8)對外行文用(Z.10)訴訟文書(Z.13)
+                if (formData.FRM010.DocumentTypeId == "Z.1" || formData.FRM010.DocumentTypeId == "Z.7" || formData.FRM010.DocumentTypeId == "Z.8" || formData.FRM010.DocumentTypeId == "Z.10" || formData.FRM010.DocumentTypeId == "Z.13")
+                {
+                    bpChainId = "supers-1";
                 }
             }
         }
@@ -136,6 +162,9 @@ public class FRM010Service
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
 
+        var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
+
         //文件信質為以下條件增加該公司董事長
         if (formData.FRM010.CoCode == "P" || formData.FRM010.CoCode == "J10" || formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03" || formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02")
         {
@@ -150,9 +179,16 @@ public class FRM010Service
                     foodchainuserlist.Add(originalChairman);
                 }
             }
-            if (formData.FRM010.CoCode == "T")
+            if (formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03")
             {
-
+                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
+                {
+                    foodchainuserlist.Add(originalChairman);
+                }
+                else
+                {
+                    
+                }
             }
         }
         else
@@ -250,44 +286,67 @@ public class FRM010Service
         //再將列表做重新排序，集董一定要在最後一個
         if (nextUsersList.Contains(groupChairman))
         {
-            nextUsersList.RemoveAll(x => x == groupChairman);
-            nextUsersList.Add(groupChairman);
-        }
+            
+            // 安永除了直屬郭董的同仁外，一律不給郭董簽核
+            if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))
+            {
+                if (foodchainuserleaderlist[0].Contains(groupChairman))
+                {
+                    nextUsersList.RemoveAll(x => x == groupChairman);
+                    nextUsersList.Add(groupChairman);
+                }
+                else
+                {
+                    nextUsersList.RemoveAll(x => x == groupChairman);
+                }
+            }
+            else
+            {
+                nextUsersList.RemoveAll(x => x == groupChairman);
+                nextUsersList.Add(groupChairman);
+            }
+        }      
+               
         //再將過濾完的簽核人list加上分號並組成字串，就是階層主管簽核人的資料
         nextUsers = string.Join(";", nextUsersList.ToArray());
+        
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
 
-
-
-        //  var bpChainId = "supers-6";//(部門主管)
-        //  var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
         return nextUsers;
 
     }
 
-    ///// <summary>
-    ///// 取得集董前一個簽核人
-    ///// </summary>
-    ///// <param name="formData"></param>
-    ///// <returns></returns> 
-    //public string ReportToPreSigner(Form005Data formData, UserInfoModel loginUser)
-    //{
-    //    var reporttopresigner = "";
-    //    var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-    //    List<string> stationASigners = GetAllUsersInStationD(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
-    //    for (var i = 0; i < stationASigners.Count; i++)
-    //    {
-    //        if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
-    //            reporttopresigner = stationASigners[i - 1];
-    //    }
-    //    return reporttopresigner;
-    //}
+    /// <summary>
+    /// 取得集董前一個簽核人
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string ReportToPreSigner(Form010Data formData, UserInfoModel loginUser)
+    {
+        var reporttopresigner = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        List<string> stationASigners = GetAllUsersInStationD(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
+        for (var i = 0; i < stationASigners.Count; i++)
+        {
+            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationASigners[i - 1];
+        }
+        return reporttopresigner;
+    }
 
 
     public DataTable GetSealType(string cocode) 
     {
+        if(cocode =="A" || cocode == "P" || cocode == "L" || cocode == "T" || cocode == "B" || cocode == "T03" || cocode == "T01" || cocode == "T02" )
+        {
+
+        }
+        else
+        {
+            cocode = "*";
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -302,6 +361,14 @@ public class FRM010Service
     
     public DataTable GetDocumentType(string cocode,string SealTypeId)
     {
+        if (cocode == "A" || cocode == "P" || cocode == "L" || cocode == "T" || cocode == "B" || cocode == "T03" || cocode == "T01" || cocode == "T02")
+        {
+
+        }
+        else
+        {
+            cocode = "*";
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -490,6 +557,18 @@ public class FRM010Service
                         WHERE Code='{1}' AND COCODE='{0}'
  
                                      ", cocode, ContractCode);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable Checklegal(string cocode, string EMPNO)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"
+                        select DEPTNO
+                             from dcd003$master where EMPNO ='{0}' and COCODE='{1}'
+                                     ", EMPNO, cocode);
             return ee.ExecuteDataTable(sql);
         }
     }

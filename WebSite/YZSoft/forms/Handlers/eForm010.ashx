@@ -34,14 +34,17 @@ public class eForm010 : YZServiceHandler
         result.BpStation = bpStation;
         switch (bpStation)
         {
-            case "A":
-                //     result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+            case "B":
+                     result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                break;
+            case "D":
+                     result.DestinationUserB = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 break;
             case "Finish":
                 break;
             default:
-                //result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                //    result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
         }
 
@@ -253,6 +256,27 @@ public class eForm010 : YZServiceHandler
         if (UpDateConTractDT.Rows.Count > 0)
         {
             tResult = "UpdateCompleted";
+        }
+
+        return tResult;
+    }
+
+        /// <summary>
+    /// 檢查是否為法務人員
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string Checklegal(HttpContext context)
+    {
+        var coCode = context.Request.QueryString["cocode"];
+        var EMPNO = context.Request.QueryString["EMPNO"];
+        string tResult = "";
+
+        DataTable ChecklegalDT =_frmSrv.Checklegal(coCode,EMPNO);
+
+        if (ChecklegalDT.Rows.Count > 0)
+        {
+            tResult = "islegal";
         }
 
         return tResult;

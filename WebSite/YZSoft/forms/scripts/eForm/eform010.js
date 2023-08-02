@@ -1,8 +1,9 @@
 ﻿function DoTransaction(data) {
+
     TOPCO.tempData = data;
     if (!validation(data)) return false;
     TOPCO.showLoading();
-    
+    debugger
     $.ajax({
         type: 'Post',
         url: '../../Handlers/eForm010.ashx?DateFormat=text&method=DoTransaction',
@@ -64,10 +65,10 @@
     return true;
 }
 function validation(data) {
-
     var msg = '';
     var result = true;
     var frm010 = data['FormData']['FRM010'];
+    var bpStation = $("#hidBpStation").val();
 
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     //有專案簽核時先檢核簽核類別再依序檢核各欄位
@@ -188,6 +189,7 @@ function validation(data) {
 
     var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
     var coCode = YZSoft.LoginUser.CoCode;
+    var targresultJS = '';
     if (atcAttachForm != "" && atcAttachForm != undefined) {
       
         var GetContractCode = $('#hidContractCode input').val();
@@ -198,73 +200,90 @@ function validation(data) {
 
         if (isEnglishLetter) {
             var result = atcAttachForm.replace(/^[^.]*\./, '');
-            targetresult = result.substring(0, 3);
+            targresultJS = result.substring(0, 3);
 
         } else {
-            targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
+            targresultJS = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
 
         }
      
     }
+    if (bpStation == '') {
+        if (targresultJS == '106') {
 
-    if (targetresult == '106') {
+            if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
 
-        if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+                var FormFileUploadlen = data.FormData.APP_EFORM_COMMON.AttachFiles.split(';').length;
 
-            var FormFileUploadlen = data.FormData.APP_EFORM_COMMON.AttachFiles.split(';').length;
+                if (FormFileUploadlen < 1) {
 
-            if (FormFileUploadlen < 1) {
-
-                msg += (validateMsg['NoAdditionalValue'] + '\n');
-            }
-
-        } else {
-
-            msg += (validateMsg['PromptInfValue'] + '\n');
-            result = false;
-        }
-
-        if (GetContractCode != '') {
-
-            $.ajax({
-                type: 'Get',
-                url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode,
-                async: false,
-                success: function (result) {
-                    var data = JSON.parse(result);
-                    return data.success;
-                },
-                error: function (jqXHR, textStatus, errorThrown) {
+                    msg += (validateMsg['NoAdditionalValue'] + '\n');
                 }
-            });
-        }
-    }
-    else {
 
-        if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+            } else {
 
-            msg += (validateMsg['PromptInfValue2'] + '\n');
-            result = false;
-        
-        }
-        
-    }
-
-    if (coCode == 'T01' || coCode == 'T02' || coCode == 'Z') {
-
-        if ($('#ddlDocumentTypeId select').val() == 'Z.2') {
-
-            if ($('#ddlSealTypeId select').val() == 'Z1' || $('#ddlSealTypeId select').val() == 'Z2') {
-             
+                msg += (validateMsg['PromptInfValue'] + '\n');
+                result = false;
             }
-            else {
-                msg += (validateMsg['EGContractValue'] + '\n');
+
+            if (GetContractCode != '') {
+
+                if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+
+                    $.ajax({
+                        type: 'Get',
+                        url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode,
+                        async: false,
+                        success: function (result) {
+                            var data = JSON.parse(result);
+                            return data.success;
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                        }
+                    });
+                }
+            }
+        }
+        else {
+
+            if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+
+                msg += (validateMsg['PromptInfValue2'] + '\n');
+                result = false;
+
+            }
+
+        }
+    }
+
+    if (bpStation == '') {
+
+        if (coCode == 'T01' || coCode == 'T02' || coCode == 'Z') {
+
+            if ($('#ddlDocumentTypeId select').val() == 'Z.2') {
+
+                if ($('#ddlSealTypeId select').val() == 'Z1' || $('#ddlSealTypeId select').val() == 'Z2') {
+
+                }
+                else {
+                    msg += (validateMsg['EGContractValue'] + '\n');
+                    result = false;
+                }
+            }
+        }
+
+        if ($('#ddlDocumentTypeId select').val() == '14'){
+
+            if (confirm(validateMsg['ConFirmContractValue']) == true) {
+                
+            } else {
+
                 result = false;
             }
         }
     }
-    
-   
+
+      
 
     if (msg != '') alert(msg);
 
@@ -274,7 +293,7 @@ function validation(data) {
 
 
 function SealTypeChange(val, e, target) {
-
+    
     $(target).find('input').val($(target).parent().find('select option:selected').text());
 
     var coCode = YZSoft.LoginUser.CoCode;
@@ -704,7 +723,10 @@ function IsAddOtherSeal(val, e, target) {
     }
    
 }
+function showchkROCId() {
 
+    $('#divchkROCId').show();
+}
 
 
 

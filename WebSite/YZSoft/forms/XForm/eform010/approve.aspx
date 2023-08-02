@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload"  TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -46,7 +47,7 @@
         lblSealType_OtherDesc.XDataBind = lblSealType_OtherDesc.GetBPMBindingString(masterTable);
         lblAddOtherSealDesc.XDataBind = lblAddOtherSealDesc.GetBPMBindingString(masterTable);
         uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
-        rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+        //rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
         #endregion
 
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
@@ -65,14 +66,28 @@
         hidBpStation.Value = bpStation;
 
 
-        //在集團董事長的前一個簽核者關卡，上呈集團董事長勾選不需要時，顯示上呈按鈕
-        if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && formData.FRM010.IsReportToChairman.Equals("N"))
+        //在集團董事長的前一個簽核者關卡，顯示上呈按鈕
+        if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
         }
-    }
 
+        InitializeLang();
+    }
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+
+        foreach (ListItem listItem in rdoSealUseMethodId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform010_SealUseMethod_{0}", listItem.Value), listItem.Text);
+        }
+        chkROCIdItem1.Text = PageLangs.Get("EForm010_ReturnOriginalContract_1", "掃描檔上傳本表單");
+        chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
+    }
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -321,7 +336,7 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder">
+<%--                    <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("eform010_IsReportToChairman", "上呈集團董事長")%>
                             </div>
@@ -331,7 +346,7 @@
                                     <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                             </div>
-                        </div>
+                        </div>--%>
                     <br />
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
@@ -383,12 +398,12 @@
 		}
 		
 		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
-
-            if ($('#rblIsReportToChairman_0').is(':checked')) {
-                $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red fw-bolder');
-            }
-            $('#rblIsReportToChairman_0').parent().parent().parent().parent().parent().removeClass('yz-xform-field-disabled');
+            //表單載入後事件
+            showchkROCId();
+            //if ($('#rblIsReportToChairman_0').is(':checked')) {
+            //    $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red fw-bolder');
+            //}
+            //$('#rblIsReportToChairman_0').parent().parent().parent().parent().parent().removeClass('yz-xform-field-disabled');
             return DoTransaction(data);
         });
 
