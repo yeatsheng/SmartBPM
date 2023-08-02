@@ -184,7 +184,7 @@
                                     <!--項目1-->
                                     <tr class="bg-white">
                                         <td class="tg-0pky bg-Red Tb-middle" rowspan="2"><%=PageLangs.Get("eform038_content", "內容")%></td>
-                                        <td class="tg-0pky"><aspxform:XTextBox ID="txtFuture" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox></td>
+                                        <td class="tg-0pky"><aspxform:XTextBox ID="txtFuture" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" Rows="10" TextMode="MultiLine"></aspxform:XTextBox></td>
                                     </tr>
 
                                 </tbody>
