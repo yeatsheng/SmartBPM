@@ -134,7 +134,7 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
                         select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
                         from dcd003$master d003　
                           inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                              where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate <> ''
+                              where estatus = '1' and quitdate <> ''
                        order by d003.cocode,d003.deptno,d003.empno
         ", empno);
 
