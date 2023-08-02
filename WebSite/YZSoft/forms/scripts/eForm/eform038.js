@@ -38,6 +38,8 @@ function validation(data) {
     let msg = '';
     let frm038 = data['FormData']['FRM038'];
     let frm038d1s = data['FormData']['FRM038_D1'];
+    let faceARequire = $('#hfWTFace1').val();
+    let faceBRequire = $('#hfWTFace2').val();
 
     for (var i = 0; i < frm038d1s.length; i++) {
         let frm038d1 = frm038d1s[i];
@@ -93,11 +95,11 @@ function validation(data) {
             msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["checkLengthstanda_c"] + ',' + validateMsg["wordsCountLimit"] + '200\r\n';
         }
     }
-    if ($('#tbWeight_FaceA').val() != 70) {
-        msg += validateMsg["txtweight_faceA"] + '\r\n';
+    if ($('#tbWeight_FaceA').val() != faceARequire) {
+        msg += validateMsg["txtweight_faceA"] + ' ' + faceARequire + '%\r\n';
     }
-    if ($('#tbWeight_FaceB').val() != 30) {
-        msg += validateMsg["txtweight_faceB"] + '\r\n';
+    if ($('#tbWeight_FaceB').val() != faceBRequire) {
+        msg += validateMsg["txtweight_faceB"] + ' ' + faceBRequire + '%\r\n';
     }
     if (frm038['Future'] == '' || frm038['Future'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
         msg += validateMsg["txtfuture"] + '\r\n';

@@ -232,7 +232,7 @@
                         </asp:Repeater>
                     </div>
                     <h2 class="NoneTitle" id="titleFaceP">
-                        <b class="TitleRcolorRed">Ｐ</b>
+                        <b class="TitleRcolorRed">P</b>
                         <span><%=PageLangs.Get("eform038_future_plan", "未來發展計劃")%></span>
                     </h2>
                     <div class="table-responsive-sm MB15">

@@ -22,6 +22,7 @@
         var masterTable = "FRM038";
         var d1Table = "FRM038_D1";
         var srv = new FRM038Service(_dbSrv);
+        var formData = GetFormData<Form038Data>();
 
         hfJsonFormData.Value = GetJsonFormData<Form038Data>();
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
@@ -51,6 +52,10 @@
         txtCal_type.XDataBind = txtCal_type.GetBPMBindingString(d1Table);
 
         hfBPStation.Value = GetBPstation();
+        hfWTFace1.Value = formData.FRM038.Wt_face1.ToString("F0");
+        hfWTFace2.Value = formData.FRM038.Wt_face2.ToString("F0");
+        titleFaceAWeight.InnerHtml = formData.FRM038.Wt_face1.ToString("F0");
+        titleFaceBWeight.InnerHtml = formData.FRM038.Wt_face2.ToString("F0");
 
         uceFormHeader.FormName = PageLangs.Get("eform038_FormName", "目標管理卡");
     }
@@ -110,9 +115,8 @@
                     <h2 class="NoneTitle" id="titleFaceA">
                         <b class="TitleRcolorLBlue">A</b>
                         <span><%=PageLangs.Get("eform038_target_achieve", "目標達成")%></span><input class="TitleInput" id="tbWeight_FaceA" type="text" value="0" maxlength="2" readonly="readonly">%
-                        <span>(<%=PageLangs.Get("eform038_current", "目前")%>)</span>
-                        <span><%=PageLangs.Get("eform038_default", "預設")%></span>
-                        <span>70</span>
+                        <span>/</span>
+                        <span id="titleFaceAWeight" runat="server"></span>
                         <span>%</span>
                     </h2>
                     <div class="table-responsive-sm MB15" id="mboFaceATable"></div>
@@ -141,9 +145,8 @@
                     <h2 class="NoneTitle" id="titleFaceB">
                         <b class="TitleRcolorOrange">B</b>
                         <span><%=PageLangs.Get("eform038_behavior_perf", "行為表現")%></span><input class="TitleInput" id="tbWeight_FaceB" type="text" value="0" maxlength="2" readonly="readonly">%
-                        <span>(<%=PageLangs.Get("eform038_current", "目前")%>)</span>
-                        <span><%=PageLangs.Get("eform038_default", "預設")%></span>
-                        <span>30</span>
+                        <span>/</span>
+                        <span id="titleFaceBWeight" runat="server"></span>
                         <span>%</span>
                     </h2>
 
@@ -170,7 +173,7 @@
 
                     <!-----未來發展計劃------>
                     <h2 class="NoneTitle" id="titleFaceP">
-                        <b class="TitleRcolorRed">Ｐ</b>
+                        <b class="TitleRcolorRed">P</b>
                         <span><%=PageLangs.Get("eform038_future_plan", "未來發展計劃")%></span>
                     </h2>
                     
@@ -206,6 +209,8 @@
                         <input class="hidden" id="hfBPStation" runat="server" />
                         <input type="hidden" id="hfJsonFormData" runat="server">
                         <input type="hidden" id="hfCocode" runat="server">
+                        <input type="hidden" id="hfWTFace1" runat="server">
+                        <input type="hidden" id="hfWTFace2" runat="server">
                         <aspxform:XTextBox ID="txtCocode" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="txtObj_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="txtObj_year" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -329,8 +334,8 @@
                 txtstanda_a: '<%= PageLangs.Get("eform038_validate_txtstanda_a","未填寫評量標準-挑戰(100)") %>',
                 txtstanda_b: '<%= PageLangs.Get("eform038_validate_txtstanda_b","未填寫評量標準-達成(80)") %>',
                 txtstanda_c: '<%= PageLangs.Get("eform038_validate_txtstanda_c","未填寫評量標準-切腹(60)") %>',
-                txtweight_faceA: '<%= PageLangs.Get("eform038_validate_txtweight_faceA","目標達成總權重需為70%") %>',
-                txtweight_faceB: '<%= PageLangs.Get("eform038_validate_txtweight_faceB","行為表現總權重需為30%") %>',
+                txtweight_faceA: '<%= PageLangs.Get("eform038_validate_txtweight_faceA","目標達成總權重需為") %>',
+                txtweight_faceB: '<%= PageLangs.Get("eform038_validate_txtweight_faceB","行為表現總權重需為") %>',
                 txtfuture: '<%= PageLangs.Get("eform038_validate_txtfuture","未填寫未來發展計劃") %>',
                 checkLengthObj_des_A: '<%= PageLangs.Get("eform038_checkLength_Obj_des","成果責任字數超出上限") %>',
                 checkLengthObj_des_B: '<%= PageLangs.Get("eform038_checkLength_Obj_des","改善目標字數超出上限") %>',
