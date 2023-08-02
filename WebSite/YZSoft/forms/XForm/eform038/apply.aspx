@@ -318,8 +318,11 @@
 
             });
             validateMsg = {
-                txtKPI_no: '<%= PageLangs.Get("eform038_validate_txtKPI_no","未選擇KPI/行為表現目標") %>',
-                txtKPI_des: '<%= PageLangs.Get("eform038_validate_txtKPI_des","未填寫KPI/行為表現目標") %>',
+                txtObj_des_A: '<%= PageLangs.Get("eform038_validate_txtObj_des_A","未填寫成果責任") %>',
+                txtObj_des_B: '<%= PageLangs.Get("eform038_validate_txtObj_des_B","未填寫改善目標") %>',
+                txtKPI_no: '<%= PageLangs.Get("eform038_validate_txtKPI_no","未選擇KPI目標") %>',
+                txtKPI_des_A: '<%= PageLangs.Get("eform038_validate_txtKPI_des_A","未填寫KPI目標") %>',
+                txtKPI_des_B: '<%= PageLangs.Get("eform038_validate_txtKPI_des_B","未填寫行為表現目標") %>',
                 txtplan_memo: '<%= PageLangs.Get("eform038_validate_txtplan_memo","未填寫行動計劃") %>',
                 txts_weight: '<%= PageLangs.Get("eform038_validate_txts_weight","未填寫權重") %>',
                 txtstanda_a: '<%= PageLangs.Get("eform038_validate_txtstanda_a","未填寫評量標準-挑戰(100)") %>',
@@ -328,6 +331,16 @@
                 txtweight_faceA: '<%= PageLangs.Get("eform038_validate_txtweight_faceA","目標達成總權重需為70%") %>',
                 txtweight_faceB: '<%= PageLangs.Get("eform038_validate_txtweight_faceB","行為表現總權重需為30%") %>',
                 txtfuture: '<%= PageLangs.Get("eform038_validate_txtfuture","未填寫未來發展計劃") %>',
+                checkLengthObj_des_A: '<%= PageLangs.Get("eform038_checkLength_Obj_des","成果責任字數超出上限") %>',
+                checkLengthObj_des_B: '<%= PageLangs.Get("eform038_checkLength_Obj_des","改善目標字數超出上限") %>',
+                checkLengthKPI_des_A: '<%= PageLangs.Get("eform038_checkLength_KPI_des","KPI目標字數超出上限") %>',
+                checkLengthKPI_des_B: '<%= PageLangs.Get("eform038_checkLength_KPI_des","行為表現目標字數超出上限") %>',
+                checkLengthplan_memo: '<%= PageLangs.Get("eform038_checkLength_plan_memo","行動計劃字數超出上限") %>',
+                checkLengthstanda_a: '<%= PageLangs.Get("eform038_checkLength_standa_a","評量標準-挑戰(100)字數超出上限") %>',
+                checkLengthstanda_b: '<%= PageLangs.Get("eform038_checkLength_standa_b","評量標準-達成(80)字數超出上限") %>',
+                checkLengthstanda_c: '<%= PageLangs.Get("eform038_checkLength_standa_c","評量標準-切腹(60)字數超出上限") %>',
+                checkLengthfuture: '<%= PageLangs.Get("eform038_checkLength_future","未來發展計劃字數超出上限") %>',
+                wordsCountLimit: '<%= PageLangs.Get("eform038_words_count_limit","字數上限:") %>',
              };
              CommonMsg = {
                  FaceA:'<%= PageLangs.Get("eform038_faceA","目標達成") %>',
