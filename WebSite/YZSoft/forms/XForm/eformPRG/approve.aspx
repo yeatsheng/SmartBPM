@@ -65,20 +65,7 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
-        <script type="text/javascript">
-            TOPCO.FnBeforeDraft = function (data) {
-                debugger;
-                return DoTransaction(data);
-            }
-
-            TOPCO.FnBeforeSubmit = function (data) {
-                debugger;
-                return DoTransaction(data);
-            }
-
-            TOPCO.FnAfterPost = function (data) {
-                debugger;
-            }         
+        <script type="text/javascript">            
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 var data = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0];
@@ -106,7 +93,17 @@
                     }
                 });
             });
-
+            TOPCO.FnAfterPost = function (data) {
+                //送件提交後事件              
+            };
+            TOPCO.FnAfterRecedeApply = function (data) {
+                //退件給申請人事件
+                return RecedeTXN(true);
+            };
+            TOPCO.FnAfterRecedeOther = function (data) {
+                //退件給非申請人事件
+                return RecedeTXN(false);
+            };
         </script>
     </form>
 </body>

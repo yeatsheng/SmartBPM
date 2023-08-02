@@ -405,7 +405,7 @@ public class BPMService
     /// <param name="taskid">流程編號</param>
     /// <param name="stepid">當前關卡編號</param>
     /// <returns></returns>
-    public bool ProcessRollBack(int taskid, int stepid)
+    public bool StepRollBack(int taskid, int stepid)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
         {

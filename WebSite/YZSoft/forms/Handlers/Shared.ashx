@@ -263,4 +263,37 @@ public class Shared : YZServiceHandler
         }
         return null;
     }
+    /// <summary>
+    /// 將剛發出的流程回朔至指定流程
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object StepRollBack(HttpContext context)
+    {
+        var taskId = string.Empty;
+        var stepId = string.Empty;
+        var result = new Result
+        {
+            success = false,
+            msg = PageLangs.Get("StepRollBackException", "流程處理失敗，請通知資訊單位人員")
+        };
+
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<TaskInfoModel>();
+
+            taskId = Convert.ToString(data.TaskID.Value);
+            stepId = Convert.ToString(data.StepID.Value);
+
+            if (_bpmSrv.StepRollBack(data.TaskID.Value, data.StepID.Value)) return new Result { success = true };
+
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Warning, ex, string.Format("TaskID={0},StepID={1}", taskId, stepId));
+        }
+
+        return result;
+    }
 }
