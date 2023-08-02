@@ -30,7 +30,9 @@ public class FRM056Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form056Data formData)
     {
+        var nextUsers = "";
         var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
+
         var ApplyDeptNOVal = formData.APP_EFORM_COMMON.ApplyDeptNO;
         string dclass_str = formData.APP_EFORM_COMMON.Dclass;
         int dclass_int = int.Parse(dclass_str);
@@ -51,9 +53,18 @@ public class FRM056Service
         }
 
         //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
-        
-        if (ccodeValue != "X" && ccodeValue != "T" && ccodeValue != "Z" && ccodeValue != "G") {
+        //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
+        if (deptno == "00231" || deptno == "00232")
+        {
+            //nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", deptno, empno);
+            if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+            return nextUsers;
+        }
+
+        nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
+        if (ccodeValue != "X" && ccodeValue != "T" && ccodeValue != "Z" && ccodeValue != "G")
+        {
             if (dclass_int < 6)
             {
                 var directLeader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
@@ -64,17 +75,9 @@ public class FRM056Service
                 {
                     nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
                 }
-                
-            }
-        }
 
-        if (deptno == "00231") {
-            if (!string.IsNullOrEmpty(nextUsers))
-            {
-                nextUsers = HRAssist1 + ";" + nextUsers;
             }
         }
-        
         return nextUsers;
     }
 
@@ -101,16 +104,23 @@ public class FRM056Service
         return string.Empty;
 
     }
-    public DataTable GetApplyProve(string empno)
+    public DataTable GetApplyProve()
     {
+        //var sql = string.Format(@"
+        //                select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
+        //                from dcd003$master d003　
+        //                  inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+        //                      where d003.cocode in ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19')  and estatus = '1' and quitdate is null 
+        //               order by d003.cocode,d003.deptno,d003.empno
+        //", empno);
+
         var sql = string.Format(@"
                         select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
-                        from dcd003$master d003　
-                          inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                              where d003.cocode in ('A','E','H','K','M','J07','L','J10','J18')  and estatus = '1' and quitdate is null 
+                        from dcd003$master d003
+inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno
+                              where estatus = '1' and quitdate is null 
                        order by d003.cocode,d003.deptno,d003.empno
-        ", empno);
-
+        ");
         //where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate is null 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
@@ -242,10 +252,16 @@ public class FRM056Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
+            //var sql = @"select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
+            //            from dcd003$master d003　
+            //              inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+            //                  where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate IS NULL
+            //           order by d003.cocode,d003.deptno,d003.empno";
+
             var sql = @"select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
                         from dcd003$master d003　
                           inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                              where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate IS NULL
+                              where estatus = '1' and quitdate IS NULL
                        order by d003.cocode,d003.deptno,d003.empno";
 
             var sqlParams = new

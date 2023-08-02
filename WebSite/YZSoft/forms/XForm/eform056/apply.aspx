@@ -95,7 +95,8 @@
     {
         LoginUser.CoCode = "";
 
-        atcApplyProveEmpNo.DataSource = srv.GetApplyProve(LoginUser.UserID);
+        //atcApplyProveEmpNo.DataSource = srv.GetApplyProve(LoginUser.UserID);
+        atcApplyProveEmpNo.DataSource = srv.GetApplyProve();
         atcApplyProveEmpNo.DataBind();
 
         //atcApplyProveEmpNo.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
