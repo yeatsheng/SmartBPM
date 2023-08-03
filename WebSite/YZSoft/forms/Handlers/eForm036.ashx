@@ -15,17 +15,13 @@ using System.Data;
 
 public class eForm036 : YZServiceHandler
 {
-    private readonly IDbService _dbSrv;
     private readonly FRM036Service _frmSrv;
     private readonly IMsgService _msgSrv;
-    private readonly ILogService _logSrv;
 
     public eForm036()
     {
-        _dbSrv = new DbService();
         _frmSrv = new FRM036Service(_dbSrv);
         _msgSrv = new MsgService();
-        _logSrv = new LogService();
     }
 
     public object DoTransaction(HttpContext context)
