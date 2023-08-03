@@ -81,21 +81,25 @@
         cbxWorkScope2.XDataBind = cbxWorkScope2.GetBPMBindingString(d1Table);
         cbxWorkScope1.HiddenExpress = string.Format("javascript('GetCheckBoxList',{0})", cbxWorkScope1.XDataBind);
         cbxWorkScope2.HiddenExpress = string.Format("javascript('GetCheckBoxList',{0})", cbxWorkScope2.XDataBind);
-         
+
+        txtWorkScopeItemName1.XDataBind = txtWorkScopeItemName1.GetBPMBindingString(d1Table);
+        txtWorkScopeItemName2.XDataBind = txtWorkScopeItemName2.GetBPMBindingString(d1Table);
+        //txtWorkScopeItemName1.HiddenExpress = string.Format("javascript('blurWorkScopeItemName',{0})", txtWorkScopeItemName1.XDataBind);
+        //txtWorkScopeItemName2.HiddenExpress = string.Format("javascript('blurWorkScopeItemName',{0})", txtWorkScopeItemName2.XDataBind);
+
         hidWorkScopeID1.Text = "1";
         lblWorkScopeName1.Value = PageLangs.Get("eform118_WorkScopeItemID", "一、接收、確認/回覆資訊");
         hidWorkScopeID2.Text = "2";
-        lblWorkScopeName1.Value =  PageLangs.Get("eform118_WorkScopeItemID", "二、查詢資訊");
+        lblWorkScopeName1.Value = PageLangs.Get("eform118_WorkScopeItemID", "二、查詢資訊");
 
-        //測試區塊
+        //綁定明細表
         tableD1.SetGridAttr(d1Table);
         hidWorkScopeID.XDataBind = hidWorkScopeID.GetBPMBindingString(d1Table);
         hidWorkScopeName.XDataBind = hidWorkScopeName.GetBPMBindingString(d1Table);
         hidWorkScopeItemID.XDataBind = hidWorkScopeItemID.GetBPMBindingString(d1Table);
         hidWorkScopeItemName.XDataBind = hidWorkScopeItemName.GetBPMBindingString(d1Table);
+        //綁定明細表End
 
-
-        //測試區塊End
         if (Request["tid"] != null)
         {
             hidBpStation.Value = GetBPstation();
@@ -116,6 +120,7 @@
         atcContact.DataSource = srv.GetContact(LoginUser.CoCode);
         atcContact.DataBind();
 
+        ///取得窗口申請執行之作業範圍
         string workScopeID1 = hidWorkScopeID1.Text;
         cbxWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
         cbxWorkScope1.DataBind();
@@ -151,7 +156,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-                    <div class="mt-4 mb-4">
+                    <%--    <div class="mt-4 mb-4">
                         <label>測試區塊</label>
                         <div></div>
                         <input type="button" id="getContact" value="取得窗口人員" name="取得窗口人員" onclick="GetContact()" />
@@ -166,7 +171,7 @@
                         <input type="button" id="getBCCC" value="checkURL" name="" onclick="checkURL();" />
                         <div></div>
                         <label>測試區塊End</label>
-                    </div>
+                    </div>--%>
 
                     <div class="mt-4 mb-4">
                         <%--XLabel--%>
@@ -335,19 +340,24 @@
                                 <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <%--一、接收、確認/回覆資訊--%>
-                            <div class="col-3 ContentB">
-                                <div class="text-left">
-                                <aspxform:XTextBox ID="hidWorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
+                            <div class="col-5 ContentB">
+                                <div class="text-left ">
+                                    <aspxform:XTextBox ID="hidWorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
                                     <aspxform:XLabel ID="lblWorkScopeName1" runat="server">一、接收、確認/回覆資訊</aspxform:XLabel>
-                                    <aspxform:XCheckBoxList ID="cbxWorkScope1" runat="server" DataTextField="WorkScopeItemName" DataValueField="WorkScopeItemID"></aspxform:XCheckBoxList>
+                                        <aspxform:XCheckBoxList ID="cbxWorkScope1" runat="server" DataTextField="WorkScopeItemName" DataValueField="WorkScopeItemID"></aspxform:XCheckBoxList>
+                                    <div class="form-inline">
+                                        <aspxform:XTextBox ID="txtWorkScopeItemName1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    </div>
+
                                 </div>
                             </div>
                             <%--二、查詢資訊”--%>
-                            <div class="col-3 ContentB">
+                            <div class="col-5 ContentB">
                                 <div class="text-left">
-                                <aspxform:XTextBox ID="hidWorkScopeID2" runat="server" HiddenInput="true">2</aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="hidWorkScopeID2" runat="server" HiddenInput="true">2</aspxform:XTextBox>
                                     <aspxform:XLabel ID="lblWorkScopeName2" runat="server">二、查詢資訊</aspxform:XLabel>
                                     <aspxform:XCheckBoxList ID="cbxWorkScope2" runat="server" DataTextField="WorkScopeItemName" DataValueField="WorkScopeItemID"></aspxform:XCheckBoxList>
+                                    <aspxform:XTextBox   ID="txtWorkScopeItemName2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                 </div>
                             </div>
                         </div>
@@ -406,8 +416,6 @@
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
-                GetCheckBoxList();//測試區塊
-
                 return applyDoTransaction(data);
             }
 
@@ -438,23 +446,42 @@
                     rblPersonalUseValue: '<%= PageLangs.Get("eform118_validate_rblPersonalUse","帳號使用性質為必填！") %>',
 
                     cb1WorkScopeIDValue: '<%= PageLangs.Get("eform118_validate_ddlApplyType","窗口申請執行之作業範圍(可複選)為必填！") %>',
+                    cb1WorkScopeNameValue: '<%= PageLangs.Get("eform118_validate_cb1WorkScopeNameValue","請填寫其他選項欄位") %>',
 
 
-                    ////////txtTopicValue: '<%= PageLangs.Get("eform118_validate_txtTopic","該用戶已經存在，不用再發起申請！") %>',
+                    accountError: '<%= PageLangs.Get("eform118_validate_accountError","該用戶已經存在，不用再發起申請！") %>',
                     IsNaNValue: '<%= PageLangs.Get("eform118_validate_IsNaNValue","密碼長度需為數字！") %>',
                     txtB2BUrlRegexValue: '<%= PageLangs.Get("eform118_validate_txtB2BUrlRegexValue","B2B網址格式不正確") %>',
 
                 };
-                if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
-                    checkedIs(agent['FormTablesByName']['FRM118_D1'].Rows);
-                }
-                function checkedIs(data) {
-                    for (var i = 0; i < data.length; i++) {
-                        if (data[i].WorkScopeID == '1') $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
-                        if (data[i].WorkScopeID == '2') $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
-                    }
+                ////UI 控制
+                //$('#txtWorkScopeItemName1 input').attr('disabled', true);
+                //$('#txtWorkScopeItemName2 input').attr('disabled', true);
+                //if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
+                //    initWorkScopeCheckBoxData(agent['FormTablesByName']['FRM118_D1'].Rows);
+                //}
+                //function initWorkScopeCheckBoxData(data) {
+                //    for (var i = 0; i < data.length; i++) {
+                //        if (data[i].WorkScopeID == '1') {
+                //            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
+                //            if (data[i].WorkScopeItemID == '10') {
+                //                $('#txtWorkScopeItemName1 input').removeAttr('disabled');
+                //                $('#txtWorkScopeItemName1 input').val(data[i].WorkScopeItemName);
+                //            }
 
-                }
+                //        }
+                //        if (data[i].WorkScopeID == '2') {
+                //            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
+                //            if (data[i].WorkScopeItemID == '10') {
+                //                $('#txtWorkScopeItemName2 input').removeAttr('disabled');
+                //                $('#txtWorkScopeItemName2 input').val(data[i].WorkScopeItemName);
+                //            }
+                //        }
+
+                //    }
+                //    GetCheckBoxList();//依照勾選資料產生FRM118_D1
+                //}
+
 
             });
         </script>
