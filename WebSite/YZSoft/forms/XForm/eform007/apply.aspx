@@ -177,7 +177,7 @@
 
             $("#dtpUseDate input").val(Today);
             
-            getPCList(YZSoft.LoginUser.Account, YZSoft.LoginUser.CoCode);
+            
             TOPCO.lockRejectForm();
         });
             validateMsg = {
