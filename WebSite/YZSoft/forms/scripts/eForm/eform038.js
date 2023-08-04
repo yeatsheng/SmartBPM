@@ -135,6 +135,7 @@ function deleteMBOItem(face, itemSeq) {
     $('#hidFace' + face + 'CurrentIndex').val(parseInt(index) - 1);
     refreshIndex($('#mboFace' + face + 'Table'), face);
     saveMBOItem();
+    sWeightChange();
 }
 
 function refreshIndex(table, face) {
