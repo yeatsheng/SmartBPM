@@ -192,7 +192,7 @@ function getAppendMBOItemHtml(face, itemSeq) {
     mboHtml += '                    <td class="tg-0pky"><textarea rows="3" cols="20" name="objDes" maxLength="40"></textarea></td>';
     mboHtml += '                    <td class="tg-0pky">' + ddlKPINo + txtKPIdes + '</td>';
     mboHtml += '                    <td class="tg-0pky Tb-middle" rowspan="2"><input class="TitleInput" name="sWeight" onkeyup="checkInt(this);sWeightChange();" />%</td>';
-    mboHtml += '                    <td class="tg-0pky Tb-middle" rowspan="2"><a onclick="deleteMBOItem(' + "'" + face + "'" + ', ' + itemSeq + ')" style="cursor: pointer;"><img src="../../style/eForm/icon/trash.gif" style="border-width: 0px;"></a></td>';
+    mboHtml += '                    <td class="tg-0pky Tb-middle" rowspan="2"><a onclick="deleteMBOItem(' + "'" + face + "'" + ', ' + itemSeq + ')" name="delMBO" style="cursor: pointer;"><img src="../../style/eForm/icon/trash.gif" style="border-width: 0px;"></a></td>';
     mboHtml += '               </tr>';
     mboHtml += '               <tr>';
     mboHtml += '                    <td class="tg-0pky" colspan="2">';
@@ -229,7 +229,7 @@ function getAppendMBOItemHtml(face, itemSeq) {
 }
 function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     var mboHtml = "";
-    let delButton = mboItem.obj_type == '0' ? '<a onclick="deleteMBOItem(' + "'" + face + "'" + ', ' + itemSeq + ')" style="cursor: pointer;"><img src="../../style/eForm/icon/trash.gif" style="border-width: 0px;"></a>' : '';
+    let delButton = mboItem.obj_type == '0' ? '<a onclick="deleteMBOItem(' + "'" + face + "'" + ', ' + itemSeq + ')" name="delMBO" style="cursor: pointer;"><img src="../../style/eForm/icon/trash.gif" style="border-width: 0px;"></a>' : '';
     let isReadonly = mboItem.obj_type == '0' ? '' : 'readonly';
     let ddlKPINo = '';
     let txtKPIdes = '';
