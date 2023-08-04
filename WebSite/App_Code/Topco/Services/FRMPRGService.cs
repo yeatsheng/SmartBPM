@@ -10,7 +10,7 @@ using Topco.Utility.Services;
 /// <summary>
 /// FRMPRGService 的摘要描述
 /// </summary>
-public class FRMPRGService
+public class FRMPRGService : TriggerEvent
 {
     private readonly ILogService _logSrv;
     private readonly IDbService _dbSrv;
@@ -63,5 +63,10 @@ public class FRMPRGService
             _logSrv.Log(LogLevel.Warning, ex, string.Format("退件ERP資料異動處置失敗,{0}", JsonConvert.SerializeObject(model)));
         }
         return false;
+    }
+
+    public override void AfterFormDelete(int taskID)
+    {
+        throw new NotImplementedException();
     }
 }

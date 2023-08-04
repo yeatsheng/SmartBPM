@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
@@ -17,10 +18,12 @@ public class SharedService
 {
     private readonly IDbService _dbSrv;
     private readonly ILogService _logSrv;
+    private readonly BPMService _bpmSrv;
     public SharedService()
     {
         _dbSrv = new DbService();
         _logSrv = new LogService();
+        _bpmSrv = new BPMService(_dbSrv);
     }
 
     /// <summary>
@@ -391,5 +394,47 @@ public class SharedService
         }
 
         return html;
+    }
+    /// <summary>
+    /// 針對特定表單刪除後資料同步處理
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <exception cref="MissingMethodException"></exception>
+    public void DoExtAfterFormDelete(int taskId)
+    {
+        var className = string.Empty;
+        try
+        {
+            var procName = _bpmSrv.GetProcessNameByTaskId(taskId);
+            className = string.Format("{0}Service", procName.Replace("eform", "FRM"));
+            var type = Type.GetType(className);
+
+            if (type == null) return;
+
+            var methodInfo = type.GetMethod("AfterFormDelete");
+
+            if (methodInfo == null) return;
+
+            var methodParams = methodInfo.GetParameters();
+
+            if (methodParams.Length == 0) throw new Exception("方法參數不符合規範");
+
+            if (methodParams.FirstOrDefault().ParameterType != typeof(int)) throw new Exception("方法參數不符合規範");
+
+            var instance = Activator.CreateInstance(type);
+            var parameters = new List<object>();
+
+            parameters.Add(taskId);
+
+            methodInfo.Invoke(instance, parameters.ToArray());
+        }
+        catch (MissingMethodException mmex)
+        {
+            throw new MissingMethodException(string.Format("表單刪除後資料同步處理失敗({0})：{1}", className, mmex.Message));
+        }
+        catch (NotImplementedException)
+        {
+
+        }
     }
 }

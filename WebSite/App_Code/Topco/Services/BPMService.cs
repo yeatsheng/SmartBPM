@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Security;
@@ -444,6 +445,60 @@ public class BPMService
                 _logSrv.Log(LogLevel.Warning, ex, string.Format("回朔流程失敗,TaskID:{0},StepID:{1}", taskid, stepid));
                 return false;
             }
+        }
+    }
+    /// <summary>
+    /// 取消表單刪除
+    /// </summary>
+    /// <param name="taskId">流程編號</param>
+    /// <returns></returns>
+    public bool CancelDelete(int taskId)
+    {
+        var stepId = -1;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            try
+            {
+                var data = ee.ExecuteScalar("select max(StepID) from BPMDB.dbo.BPMInstProcSteps where TaskID = @TaskId group by TaskID", new { TaskId = taskId });
+
+                if (!int.TryParse(Convert.ToString(data), out stepId)) return false;
+
+                var sqlParams = new { StepId = stepId };
+
+                ee.BeginTransaction();
+
+                ee.Execute(@"
+                    update t set t.State = s.Memo,t.OptUser = null,t.OptAt = null,t.OptMemo=null
+                    from BPMDB.dbo.BPMInstProcSteps s
+                    inner join BPMDB.dbo.BPMInstTasks t on s.TaskID = t.TaskID
+                    where s.StepID = @StepId and s.SelAction = 'sysDelete'
+                ", sqlParams);
+
+                ee.Execute("delete BPMDB.dbo.BPMInstProcSteps where StepID = @StepId  and SelAction = 'sysDelete'", sqlParams);
+
+                ee.Commit();
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("取消表單刪除失敗,TaskID:{0},StepID:{1}", taskId, stepId));
+            }
+            return false;
+        }
+    }
+    /// <summary>
+    /// 取得流程號碼
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <returns></returns>
+    public string GetProcessNameByTaskId(int taskId)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var data = ee.ExecuteScalar("select ProcessName from BPMDB.dbo.BPMInstTasks where TaskID =@TaskID", new { TaskID = taskId });
+            return Convert.ToString(data);
         }
     }
 }
