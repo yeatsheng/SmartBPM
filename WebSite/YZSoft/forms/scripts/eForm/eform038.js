@@ -11,7 +11,6 @@
     return true;
 }
 function applyDoTransaction(data) {
-    debugger;
     TOPCO.tempData = data;
 
     sWeightChange();
@@ -400,8 +399,14 @@ function sWeightChange() {
         let sWeights = $("#mboFace" + face + "Table").find('input[name=sWeight]');
         let Weight = 0;
         for (var i = 0; i < sWeights.length; i++) {
-            Weight += parseInt($(sWeights[i]).val());
-            tWeight += parseInt($(sWeights[i]).val());
+            if ($(sWeights[i]).val() == '') {
+                Weight += 0;
+                tWeight += 0;
+            }
+            else {
+                Weight += parseInt($(sWeights[i]).val());
+                tWeight += parseInt($(sWeights[i]).val());
+            }
         }
         if (!isNaN(Weight)) {
             $("#tbWeight_Face" + face).val(Weight);
