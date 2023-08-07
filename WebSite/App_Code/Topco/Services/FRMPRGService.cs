@@ -68,6 +68,11 @@ public class FRMPRGService : TriggerEvent
 
     public override void AfterFormDelete(int taskID)
     {
+        UpdateDPUStatus(taskID, ERPStatus.Reject);
+    }
+
+    public void UpdateDPUStatus(int taskID, string status)
+    {
         var cocode = string.Empty;
         var forminstid = string.Empty;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
@@ -82,7 +87,7 @@ public class FRMPRGService : TriggerEvent
         {
             var sqlParams = new
             {
-                status = ERPStatus.Delete,
+                status = status,
                 cocode = cocode,
                 forminstid = forminstid,
             };

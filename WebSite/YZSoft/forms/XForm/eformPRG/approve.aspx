@@ -94,6 +94,9 @@
                 });
             });
             TOPCO.FnAfterPost = function (data) {
+                if (agent.StepName.split('-')[0] === 'E') {
+                    return FinishHandle(data.TaskID);
+                }
                 //送件提交後事件              
             };
             TOPCO.FnAfterRecedeApply = function (data) {

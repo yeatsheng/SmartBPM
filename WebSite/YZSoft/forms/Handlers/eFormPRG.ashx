@@ -50,4 +50,18 @@ public class eFormPRG : YZServiceHandler
             success = _frmSrv.RecedeTransaction(postData)
         };
     }
+    /// <summary>
+    /// 歸檔資料處理
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object FinishHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var postData = yzReq.GetFromPostData<HandleFormModel>();
+
+        _frmSrv.UpdateDPUStatus(postData.taskid.Value, ERPStatus.Finish);
+
+        return null;
+    }
 }

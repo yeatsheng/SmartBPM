@@ -14,3 +14,13 @@ function RecedeTXN(isToApply) {
    
     return data.success === true;
 }
+
+function FinishHandle(taskid) {
+    var url = '../../Handlers/eFormPRG.ashx?method=FinishHandle';
+    var postData = {
+        taskid: taskid
+    };
+    var data = TOPCO.ajax(url, postData);
+
+    return data.success === true;
+}
