@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
@@ -67,6 +68,31 @@ public class FRMPRGService : TriggerEvent
 
     public override void AfterFormDelete(int taskID)
     {
-        throw new NotImplementedException();
+        var cocode = string.Empty;
+        var forminstid = string.Empty;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var data = ee.Query<APP_EFORM_COMMON>("select * from TOPCO_BPM.dbo.APP_EFORM_COMMON where TaskID =@TaskID", new { TaskID = taskID });
+
+            cocode = data.FirstOrDefault().Cocode;
+            forminstid = data.FirstOrDefault().FormInstID;
+        }
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            var sqlParams = new
+            {
+                status = ERPStatus.Delete,
+                cocode = cocode,
+                forminstid = forminstid,
+            };
+
+            ee.BeginTransaction();
+
+            ee.Execute("update DPU151 set STATUS =:status where cocode =:cocode and req_serino =:forminstid", sqlParams);
+            ee.Execute("update DPU152 set STATUS =:status where cocode =:cocode and req_serino =:forminstid", sqlParams);
+
+            ee.Commit();
+        }
     }
 }
