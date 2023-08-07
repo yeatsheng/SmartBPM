@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Windows.Forms;
 using Topco.Utility.Extends;
 
 //TODO:邏輯處理改成呼叫Topco.Utility.Extends裡的函式
@@ -27,6 +28,22 @@ public static class DateTimeExt
             return FormatString(t.Value);
 
         return string.Empty;
+    }
+    /// <summary>
+    /// 日期轉字串
+    /// </summary>
+    /// <param name="t"></param>
+    /// <returns></returns>
+    public static string FormatString(this string t)
+    {
+        try
+        {
+            return t.ToDatetime().FormatString();
+        }
+        catch (Exception)
+        {
+            return string.Empty;
+        }
     }
 
     /// <summary>

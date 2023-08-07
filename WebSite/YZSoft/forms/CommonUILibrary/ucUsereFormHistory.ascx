@@ -3,7 +3,7 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 
 
-<div class="row TBborder" id="divUsereFormHistory">
+<div class="row TBborder divUsereFormHistory" id="divUsereFormHistory">
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_EFormHistory", "附加表單")%>
     </div>
@@ -13,6 +13,11 @@
     </div>
     <aspxform:XTextBox ID="hidAttachFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
 </div>
+<style>
+    .divUsereFormHistory table.tbAuto{
+        display: block !important;
+    }
+</style>
 <script>
     function UsereFormHistoryOnChange(e, row, text) {
         $('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);

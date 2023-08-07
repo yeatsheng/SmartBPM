@@ -69,6 +69,15 @@
                     $actionCell.html('<%=PageLangs.Get("EForm_Action_AGREE", "同意")%>');
                 }
             }
+          
+            if ($actionCell.hasClass('reject')
+                && action == $($trHistory[i + 1]).find('td.ActionCell').html()
+                && stepName == $($trHistory[i + 1]).find('td.StepNameCell').html()
+                && signDate == $($trHistory[i + 1]).find('td.DateCell').html()) {
+               
+                if ($signCell.find('span.Owner').length > 0) $($trHistory[i]).hide();
+                if ($($trHistory[i + 1]).find('td.SignCell').find('span.Owner').length > 0) $($trHistory[i + 1]).hide();
+            }
 
             //代理資訊調整
             if (user.indexOf('Owner') >= 0) {
@@ -77,17 +86,6 @@
                 user = user.replace(target, newTarget);
                 $signCell.html(user);
                 user = user.replace('<span class="Owner">', '').replace('</span>', '');
-            }
-
-            if ($actionCell.hasClass('reject')
-                && action == $($trHistory[i + 1]).find('td.ActionCell').html()
-                && stepName == $($trHistory[i + 1]).find('td.StepNameCell').html()
-                && signDate == $($trHistory[i + 1]).find('td.DateCell').html()) {
-
-                var $hideTR = $($trHistory[i + 1]);
-                if (user != $($trHistory[i + 1]).find('td.SignCell').html() && $signCell.find('span.Owner').length > 0) $hideTR = $($trHistory[i]);
-
-                $hideTR.hide();
             }
         }
 

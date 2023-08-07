@@ -104,7 +104,7 @@ TOPCO = {
             var fileid = $(el).attr('fileid');
             var filename = $(el).attr('filename');
             if (fileid === undefined) return;
-
+          
             filesInfo.push({
                 fileid: fileid,
                 filename: filename,
@@ -525,214 +525,213 @@ try {
     console.log(e);
 }
 
-if (typeof (agent) != 'undefined') {
-    agent.on({
-        ready: function () {
+agent.on({
+    ready: function () {
+
+        try {
+            TOPCO.isExecDatePickerOnChange = true;
+            //表單送件時轉址位置設定
+            parent.yzfuncbuffer_windowclose = TOPCO.gotoInBox;
 
             try {
-                TOPCO.isExecDatePickerOnChange = true;
-                //表單送件時轉址位置設定
-                parent.yzfuncbuffer_windowclose = TOPCO.gotoInBox;
-
-                try {
-                    loadingModalEL = document.getElementById('loadingModal');
-                    if (loadingModalEL != null) {
-                        loadingModal = new bootstrap.Modal(loadingModalEL);
-                        loadingModalEL.addEventListener('shown.bs.modal', function (event) {
-                            if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
-                        })
-                    }
-                } catch (e) {
-
-                }
-
-                if (TOPCO.getUrlParams().did !== undefined) {
-                    $('#uceFormApplyInfoHR_lblFormInstID span').html(TOPCO.getUrlParams().did);
-                }
-
-                //有EIP外框
-                if (window.parent.parent.location.href != window.parent.location.href) {
-                    var eipPrint = window.parent.parent.document.getElementById('panelicon');
-                    if (eipPrint !== null) {
-                        eipPrint.style.display = "none";
-                    }
-                }
-
-                TOPCO.FnsReady.forEach(function (f) {
-                    f();
-                });
-
-                if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
-
-                if (/(iPhone|iPad)/i.test(navigator.userAgent)) {
-                    console.log('is iphone');
-                }
-
-                intervalId = window.setInterval(function () {
-                    var parentBody = window.parent.document.getElementsByTagName('body')[0];
-                    if (parentBody.className === '') {
-                        window.clearInterval(intervalId);
-                        return;
-                    }
-
-                    console.log('remove all class');
-
-                    var targetDiv = window.parent.document.getElementsByClassName('yz-border-t')[0];
-                    var body = document.getElementsByTagName('body')[0];
-                    parentBody.className = '';
-                    body.className = '';
-
-                    if (targetDiv === undefined) {
-                        window.clearInterval(intervalId);
-                        return;
-                    }
-
-                    targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
-                }, 10);
-
-                //將附加表單開放給簽核人員檢視
-                if (TOPCO.getUrlParams().pid != undefined
-                    && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
-                    && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
-                    var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
-                    var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
-                    if (!isNaN(taskId)) {
-                        var postData = {
-                            TaskIDs: []
-                        };
-                        postData.TaskIDs.push(taskId);
-                        TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
-                    }
+                loadingModalEL = document.getElementById('loadingModal');
+                if (loadingModalEL != null) {
+                    loadingModal = new bootstrap.Modal(loadingModalEL);
+                    loadingModalEL.addEventListener('shown.bs.modal', function (event) {
+                        if (TOPCO.isShowLoading === false) loadingModal.hide(loadingModalEL);
+                    })
                 }
             } catch (e) {
-                TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
+
             }
 
-            function handlerPermission() {
-
-                var postData = {
-                    CoCode: YZSoft.LoginUser.CoCode,
-                    Formid: YZSoft.TOPCO.FORMID,
-                    Empno: YZSoft.LoginUser.Account,
-                    Detpno: YZSoft.LoginUser.DeptNo
-                };
-
-                if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Cocode !== undefined) postData.AssignFormCoCode = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Cocode;
-                if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID !== undefined) postData.AssignFormInstID = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID;
-
-                $.ajax({
-                    type: 'Post',
-                    url: '../../Handlers/Shared.ashx?method=GetPermission',
-                    data: JSON.stringify(postData),
-                    success: function (result) {
-                        try {
-                            var data = TOPCO.jsonStringToObj(result);
-                            if (data.success !== undefined && !data.success) {
-                                alert(data.errorMessage);
-                                return;
-                            }
-
-                            YZSoft.TOPCO.AllowCopy = data.AllowCopy;
-                            YZSoft.TOPCO.AllowPrint = data.AllowPrint;
-                            YZSoft.TOPCO.AllowReadFiles = data.AllowReadFiles;
-                            YZSoft.TOPCO.AllowReadForm = data.AllowReadForm;
-
-                            if (YZSoft.TOPCO.AllowCopy != 'Y') TOPCO.allowFormCopy();
-                            if (YZSoft.TOPCO.AllowReadFiles != 'Y') TOPCO.allowFormReadFiles();
-                            if (YZSoft.TOPCO.AllowPrint != 'Y') TOPCO.allowFormPrint();
-                            if (YZSoft.TOPCO.AllowReadForm != 'Y') TOPCO.allowFormReadForm();
-
-                            if (TOPCO.IsContractForm === true) {
-                                $.getScript('/BPM/YZSoft/forms/scripts/eForm/ExtraFormPermission.js', function () {
-                                    handleContractForm();
-                                });
-                            }
-
-                        } catch (e) {
-                            return;
-                        }
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        return;
-                    }
-                });
+            if (TOPCO.getUrlParams().did !== undefined) {
+                $('#uceFormApplyInfoHR_lblFormInstID span').html(TOPCO.getUrlParams().did);
             }
-        },
-        Submit: function (event, action, validationGroup, data, params_data, params) {
-            var result = true;
 
-            try {
-
-                var filesInfo = TOPCO.getUploadFiles();
-                var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
-                for (var i = 0; i < notReadyFiles.length; i++) {
-                    alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
-                    TOPCO.showLoading(false);
-                    return false;
+            //有EIP外框
+            if (window.parent.parent.location.href != window.parent.location.href) {
+                var eipPrint = window.parent.parent.parent.document.getElementById('panelicon');
+                if (eipPrint !== null) {
+                    eipPrint.style.display = "none";
                 }
-
-                if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
-            } catch (e) {
-                TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
-                return false;
             }
 
-            TOPCO.showLoading(false);
-            return result;
-        },
-        Save: function (event, data) {
-            var result = true;
+            TOPCO.FnsReady.forEach(function (f) {
+                f();
+            });
 
-            if (!(TOPCO.isFromPostSave === true)) return result;
+            if (!isNaN(TOPCO.getUrlParams().tid)) handlerPermission();
 
-            TOPCO.isFromPostSave = undefined;
-
-            try {
-
-                var filesInfo = TOPCO.getUploadFiles();
-                var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
-                for (var i = 0; i < notReadyFiles.length; i++) {
-                    alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
-                    TOPCO.showLoading(false);
-                    return false;
-                }
-
-                if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
-            } catch (e) {
-                TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
-                return false;
+            if (/(iPhone|iPad)/i.test(navigator.userAgent)) {
+                console.log('is iphone');
             }
 
-            TOPCO.showLoading(false);
-            return result;
-        },
-        afterSubmit: function (proc, info) {
-            if (info.success != true) TOPCO.showLoading(false);
-
-            var urlParams = TOPCO.getUrlParams();
-            var postData = {
-                TaskID: info.TaskID,
-                StepID: parseInt(urlParams.pid),
-                HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
-            };
-
-            if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
-
-            try {
-                if (TOPCO.FnAfterPost !== undefined && TOPCO.FnAfterPost(info) === false) {
-                    TOPCO.stepRollBack();
+            intervalId = window.setInterval(function () {
+                var parentBody = window.parent.document.getElementsByTagName('body')[0];
+                if (parentBody.className === '') {
+                    window.clearInterval(intervalId);
                     return;
                 }
-            } catch (e) {
-                TOPCO.stepRollBack();
-                throw e;
+
+                console.log('remove all class');
+
+                var targetDiv = window.parent.document.getElementsByClassName('yz-border-t')[0];
+                var body = document.getElementsByTagName('body')[0];
+                parentBody.className = '';
+                body.className = '';
+
+                if (targetDiv === undefined) {
+                    window.clearInterval(intervalId);
+                    return;
+                }
+
+                targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
+            }, 10);
+
+            //將附加表單開放給簽核人員檢視
+            if (TOPCO.getUrlParams().pid != undefined
+                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
+                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
+                var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
+                var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
+                if (!isNaN(taskId)) {
+                    var postData = {
+                        TaskIDs: []
+                    };
+                    postData.TaskIDs.push(taskId);
+                    TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
+                }
             }
-        },
-        afterSave: function (actioName, result) {
-            if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
+        } catch (e) {
+            TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }
-    });
-}
+
+        function handlerPermission() {
+
+            var postData = {
+                CoCode: YZSoft.LoginUser.CoCode,
+                Formid: YZSoft.TOPCO.FORMID,
+                Empno: YZSoft.LoginUser.Account,
+                Detpno: YZSoft.LoginUser.DeptNo
+            };
+
+            if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Cocode !== undefined) postData.AssignFormCoCode = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Cocode;
+            if (agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID !== undefined) postData.AssignFormInstID = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID;
+
+            $.ajax({
+                type: 'Post',
+                url: '../../Handlers/Shared.ashx?method=GetPermission',
+                data: JSON.stringify(postData),
+                success: function (result) {
+                    try {
+                        var data = TOPCO.jsonStringToObj(result);
+                        if (data.success !== undefined && !data.success) {
+                            alert(data.errorMessage);
+                            return;
+                        }
+
+                        YZSoft.TOPCO.AllowCopy = data.AllowCopy;
+                        YZSoft.TOPCO.AllowPrint = data.AllowPrint;
+                        YZSoft.TOPCO.AllowReadFiles = data.AllowReadFiles;
+                        YZSoft.TOPCO.AllowReadForm = data.AllowReadForm;
+
+                        if (YZSoft.TOPCO.AllowCopy != 'Y') TOPCO.allowFormCopy();
+                        if (YZSoft.TOPCO.AllowReadFiles != 'Y') TOPCO.allowFormReadFiles();
+                        if (YZSoft.TOPCO.AllowPrint != 'Y') TOPCO.allowFormPrint();
+                        if (YZSoft.TOPCO.AllowReadForm != 'Y') TOPCO.allowFormReadForm();
+
+                        if (TOPCO.IsContractForm === true) {
+                            $.getScript('/BPM/YZSoft/forms/scripts/eForm/ExtraFormPermission.js', function () {
+                                handleContractForm();
+                            });
+                        }
+
+                    } catch (e) {
+                        return;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    return;
+                }
+            });
+        }
+    },
+    Submit: function (event, action, validationGroup, data, params_data, params) {
+        var result = true;
+
+        try {
+
+            var filesInfo = TOPCO.getUploadFiles();
+            var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
+            for (var i = 0; i < notReadyFiles.length; i++) {
+                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                TOPCO.showLoading(false);
+                return false;
+            }
+
+            if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+        } catch (e) {
+            TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
+            return false;
+        }
+
+        TOPCO.showLoading(false);
+        return result;
+    },
+    Save: function (event, data) {
+        var result = true;
+
+        if (!(TOPCO.isFromPostSave === true)) return result;
+
+        TOPCO.isFromPostSave = undefined;
+
+        try {
+
+            var filesInfo = TOPCO.getUploadFiles();
+            var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
+            for (var i = 0; i < notReadyFiles.length; i++) {
+                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                TOPCO.showLoading(false);
+                return false;
+            }
+
+            if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+        } catch (e) {
+            TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
+            return false;
+        }
+
+        TOPCO.showLoading(false);
+        return result;
+    },
+    afterSubmit: function (proc, info) {
+        if (info.success != true) TOPCO.showLoading(false);
+
+        var urlParams = TOPCO.getUrlParams();
+        var postData = {
+            TaskID: info.TaskID,
+            StepID: parseInt(urlParams.pid),
+            HasReportTo: !$('#Custom_ReportTo_XButton').hasClass('d-none')
+        };
+
+        if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
+
+        try {
+            if (TOPCO.FnAfterPost !== undefined && TOPCO.FnAfterPost(info) === false) {
+                TOPCO.stepRollBack();
+                return;
+            }
+        } catch (e) {
+            TOPCO.stepRollBack();
+            throw e;
+        }
+    },
+    afterSave: function (actioName, result) {
+        if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
+    }
+});
+
 
 $(document).keydown(function (e) {
     var key = e.keyCode;
@@ -745,7 +744,7 @@ $(document).keydown(function (e) {
 });
 
 $(window).bind('beforeunload', function (e) {
-    var eipPrint = window.parent.parent.document.getElementById('panelicon');
+    var eipPrint = window.parent.parent.parent.document.getElementById('panelicon');
     if (eipPrint === null || eipPrint === undefined) return;
     eipPrint.style.removeProperty('display');
 });

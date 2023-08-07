@@ -1855,6 +1855,13 @@ input[type=date]::-webkit-clear-button {
     right: 1%;
 }
 
+@media (max-width: 768px) {
+    .FBtn {
+        display: none;
+    }
+}
+
+
     .FBtn .btnPrint {
         border: 1px solid #b3c300;
         ;
