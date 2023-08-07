@@ -52,6 +52,13 @@ public class eForm147 : YZServiceHandler
             //hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
     }
+    class RespData
+    {
+        public bool success { get; set; }
+        public string DestinationUserA { get; set; }
+        public string cosignusers { get; set; }
+        public string hiredatedayofweek { get; set; }
+    }
     public object GetDefaultCosignUsers(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -68,13 +75,43 @@ public class eForm147 : YZServiceHandler
         var cocode = yz.GetString("newcocode");
         return _frmSrv.GetDeptList(cocode);
     }
-    class RespData
-    {
-        public bool success { get; set; }
-        public string DestinationUserA { get; set; }
-        public string cosignusers { get; set; }
-        public string hiredatedayofweek { get; set; }
-    }
+
+
+
+
+
+    //public void GetR2ProvideMaterial(HttpContext context)
+    //{
+    //    context.Response.ContentType = "text/plain";
+
+    //    DataTable dataTable = _frmSrv.GetR2ProvideMaterial(); // 获取数据，srv 是你的服务对象
+
+    //    if (dataTable.Rows.Count > 0)
+    //    {
+    //        context.Response.Write("Data binding started.\n");
+
+    //        // 将数据绑定到复选框列表控件
+    //        // 这里需要确保你的控件 ID 正确
+    //        XCheckBoxList chkPerfBondWarranty = new XCheckBoxList();
+    //        chkPerfBondWarranty.DataTextField = "ProvideMaterial"; // 用于显示的字段名
+    //        chkPerfBondWarranty.DataValueField = "ProvideMaterialId"; // 用于值的字段名
+    //        chkPerfBondWarranty.DataSource = dataTable;
+    //        chkPerfBondWarranty.DataBind();
+
+    //        context.Response.Write("Data binding completed.\n");
+    //    }
+    //    else
+    //    {
+    //        context.Response.Write("No data available.\n");
+    //    }
+    //}
+
+    //public bool IsReusable
+    //{
+    //    get { return false; }
+    //}
+
+
 
     public void SetAssistListCache(HttpContext context)
     {

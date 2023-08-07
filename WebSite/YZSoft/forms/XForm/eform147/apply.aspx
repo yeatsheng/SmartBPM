@@ -44,10 +44,21 @@
         hidFormNeedId.XDataBind = hidFormNeedId.GetBPMBindingString(masterTable);
         txtProofreader.XDataBind = txtProofreader.GetBPMBindingString(masterTable);//校稿人員
         txtOtherDesc.XDataBind = txtOtherDesc.GetBPMBindingString(masterTable);
-
+        chkProvideMaterial.XDataBind = chkProvideMaterial.GetBPMBindingString(masterTable);//已提供素材
+        hidPerfBondWarrantyId.XDataBind = hidPerfBondWarrantyId.GetBPMBindingString(masterTable);//已提供素材
 
         hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+        hidPerfBondWarrantyId.HiddenExpress = string.Format("javascript('PerfBondWarrantyValueChange',{0})", chkProvideMaterial.XDataBind);
         //hidFormNeed.HiddenExpress = string.Format("javascript('setButtonAndRemarks',{0})", rblFormNeedId.XDataBind);
+
+        
+        //已提供素材R2
+        //chkPerfBondWarranty.DataSource = srv.GetR2ProvideMaterial();
+        //chkPerfBondWarranty.DataBind();
+
+        System.Data.DataTable dtCom = srv.GetR2ProvideMaterial();
+        chkProvideMaterial.DataSource = dtCom;
+        chkProvideMaterial.DataBind();
 
 
         #region BPM綁定明細表資料欄位
@@ -71,8 +82,8 @@
 
         //ddlRequiredType.DataSource = srv.GetRequirements();//明細需求找R3
         ddlRequiredType.DataSource = srv.GetR3TYPE(valww);//明細需求找R3
-        //ddlRequiredType.DataSource = DTRequiredType;//明細需求找R3
-        
+                                                          //ddlRequiredType.DataSource = DTRequiredType;//明細需求找R3
+
         ddlRequiredType.DataBind();
 
 
@@ -80,6 +91,9 @@
         ddlFormNeed.DataSource = srv.GetFormNeed();//類別R1
         ddlFormNeed.DataBind();
         ddlFormNeed.Items.Insert(0, new ListItem("", ""));
+
+
+
     }
     static DateTime CalculateWorkdays(DateTime startDate, int workDays)
     {
@@ -254,7 +268,7 @@
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
                                 <aspxform:XTextBox ID="hidPerfBondWarrantyId" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XCheckBoxList ID="chkPerfBondWarranty" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondWarrantyIdStyle position-absolute top-0 start-0 ">
+                                <aspxform:XCheckBoxList ID="chkProvideMaterial" runat="server" RepeatDirection="Horizontal" DataTextField="ProvideMaterial" DataValueField="ProvideMaterialId" >
                                 
                                 </aspxform:XCheckBoxList>
                             </div>

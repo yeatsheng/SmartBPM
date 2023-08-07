@@ -126,6 +126,13 @@ function FormNeedIdValueChange(val, e, target) {
     return true;
 }
 
+function PerfBondWarrantyValueChange(val, e, target) {
+    debugger;
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+
+
 
 function addD1Row() {
     debugger;

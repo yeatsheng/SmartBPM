@@ -46,6 +46,22 @@ public class FRM147Service
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
+    public DataTable GetR2ProvideMaterial()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select * from FRM147_R2 where Status = 'Y' 
+        ");
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+
+
+
     public DataTable GetPreworksByCocode(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
