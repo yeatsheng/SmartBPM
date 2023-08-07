@@ -22,14 +22,38 @@
 
         var srv = new FRM147Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform147_FormName", "行銷設計攝影需求申請單");
+        var bpStation = GetBPstation();
+        hidBpStation.Value = bpStation;
         cocode = LoginUser.CoCode;
 
-        dtpDate.XDataBind = dtpDate.GetBPMBindingString(masterTable);
+        //var UserName = LoginUser.UserName;
+        //var UserNo = LoginUser.UserID;
+        //var txtProofreader = "";
+        //txtProofreader = UserName + "(" + UserNo + ")";
+
+        DateTime today = DateTime.Today;
+        int workDaysToAdd = cocode == "J17" ? 6 : 10;
+        DateTime estimatedDeadline = CalculateWorkdays(today, workDaysToAdd);
+        txtEstimatedDeadline.Text = estimatedDeadline.ToString("yyyy/MM/dd");
+
+        rblFormNeedId.XDataBind = rblFormNeedId.GetBPMBindingString(masterTable);//表單需求
+        hidFormNeed.XDataBind = hidFormNeed.GetBPMBindingString(masterTable);
+        txtEstimatedDeadline.XDataBind = txtEstimatedDeadline.GetBPMBindingString(masterTable);
+        txtCaseName.XDataBind = txtCaseName.GetBPMBindingString(masterTable);//案件名稱
+        ddlFormNeed.XDataBind = ddlFormNeed.GetBPMBindingString(masterTable);//類別
+        hidFormNeedId.XDataBind = hidFormNeedId.GetBPMBindingString(masterTable);
+        txtProofreader.XDataBind = txtProofreader.GetBPMBindingString(masterTable);//校稿人員
+        txtOtherDesc.XDataBind = txtOtherDesc.GetBPMBindingString(masterTable);
+
+
+        hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+        //hidFormNeed.HiddenExpress = string.Format("javascript('setButtonAndRemarks',{0})", rblFormNeedId.XDataBind);
 
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
 
+        ddlRequiredType.XDataBind = ddlRequiredType.GetBPMBindingString(d1Table);
         txtPlacement.XDataBind = txtPlacement.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
         txtRequiredQty.XDataBind = txtRequiredQty.GetBPMBindingString(d1Table);//數量
         txtRequiredDescription.XDataBind = txtRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
@@ -40,18 +64,36 @@
     }
     private void Bind(FRM147Service srv)
     {
-        ddlRequiredName.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
+        ddlRequiredType.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         var valww = "1";
         //要去抓取比單需求的值，傳到GetRequirements去撈1或2
         //取得需求明細
-        ddlRequiredName.DataSource = srv.GetRequirements();//明細需求找R3
-        ddlRequiredName.DataBind();
+
+        //ddlRequiredType.DataSource = srv.GetRequirements();//明細需求找R3
+        ddlRequiredType.DataSource = srv.GetR3TYPE(valww);//明細需求找R3
+        //ddlRequiredType.DataSource = DTRequiredType;//明細需求找R3
+        
+        ddlRequiredType.DataBind();
 
 
 
         ddlFormNeed.DataSource = srv.GetFormNeed();//類別R1
         ddlFormNeed.DataBind();
         ddlFormNeed.Items.Insert(0, new ListItem("", ""));
+    }
+    static DateTime CalculateWorkdays(DateTime startDate, int workDays)
+    {
+        DateTime currentDate = startDate;
+        int daysToAdd = 1;
+        while (workDays > 0)
+        {
+            currentDate = currentDate.AddDays(1);
+            if (currentDate.DayOfWeek != DayOfWeek.Saturday && currentDate.DayOfWeek != DayOfWeek.Sunday)
+            {
+                workDays--;
+            }
+        }
+        return currentDate;
     }
 
 
@@ -68,7 +110,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-
+    <script src="../../scripts/eForm/eform147.js?20230804003"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -100,11 +142,11 @@
                             <span><%=PageLangs.Get("eform147_Gender", "表單需求")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XRadioButtonList ID="rblGender" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" Text="申請設計"></asp:ListItem>
-                                <asp:ListItem Value="2" Text="申請攝影"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            <aspxform:XTextBox ID="hidGenderText" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblFormNeedId" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" id="rblFormNeedId_1" type="radio" name="FormNeedIdOptions" Text="申請設計" selected="true"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblFormNeedId_2" type="radio" name="FormNeedIdOptions" Text="申請攝影"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -112,8 +154,8 @@
                             <span><%=PageLangs.Get("eform147_HireDate", "預估交稿日期")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <aspxform:XTextBox ID="hidHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtEstimatedDeadline" runat=server ReadOnly="true"></aspxform:XTextBox>
+
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -122,7 +164,7 @@
                             <span><%=PageLangs.Get("eform147_EmpNameC", "案件名稱")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="XTextBox1" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtCaseName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -141,8 +183,13 @@
                             <span><%=PageLangs.Get("eform147_CoCode", "校稿人員")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="XDropDownList1" DataValueField="cocode" DataTextField="coabbv" runat="server" CssClass="w-25"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="XTextBox2" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtProofreader" runat="server" ReadOnly="true"></aspxform:XTextBox>
+
+                            <%--<aspxform:XLabel ID="lblApplyEmpName" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblApplyEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblApplyEmpNo" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblApplyEmpNo_Right" runat="server" Text=")"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidApplyEmpNo" runat="server" HiddenInput="true" Visible="false"></aspxform:XTextBox>--%>
                         </div>
                     </div>
              
@@ -150,7 +197,7 @@
                     <div class="row TBborder" >
                         <div class="col-10 ContentB">
                             <div class="col-2 tr-box" id ="divAddedRevisions" >
-                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增設計需求") %></button>
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd" disabled  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增設計需求") %></button>
                             </div>
                                 </div>
                      <div class="col-2 tr-box">
@@ -168,7 +215,7 @@
                             <tr>
                                 <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_ToName","設計") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_ToName","數量") %></th>
+                                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform194_ToName","數量") %></th>
                                 <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform194_ToAddress","擺放位置") %></th>
                                 <th class="tg-0pky table-danger"><%= PageLangs.Get("eform194_Remark","說明/用途/對象") %></th>
                                 
@@ -179,7 +226,7 @@
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XDropDownList ID="ddlRequiredName" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredName"></aspxform:XDropDownList>                               
+                                    <aspxform:XDropDownList ID="ddlRequiredType" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredName"></aspxform:XDropDownList>                               
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XTextBox ID="txtRequiredQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
@@ -218,25 +265,17 @@
                             <%=PageLangs.Get("EForm012_remark", "其他說明")%>
                         </div>
                         <div class="col-10 ContentB">
-                           <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                           <aspxform:XTextBox ID="txtOtherDesc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
 
               
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform147_Mobile", "已提供素材")%></span>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtMobilePhone" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
+
               
 
                     <br />
 
-                    <div class="not007" id="DesignRemark">
+                    <div class="not007" id="DesignRemark" style="display: none;">
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm054_caption", "設計申請流程說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
@@ -256,7 +295,7 @@
                         </p>
                     </div>
 
-                    <div class="not007" id="photographyRemark">
+                    <div class="not007" id="photographyRemark" style="display: none;">
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm054_caption", "攝影需求申請流程說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
@@ -305,6 +344,8 @@
 
         TOPCO.FnsReady.push(function () {
             //表單載入後事件
+
+
             var grid = agent.findGridFromTableName('', 'FRM147_D1');
             var $count = $('#listCount').val();
             var domCount = grid.getBlockCountDom();
@@ -370,6 +411,7 @@
 
             }
         });
+
         validateMsg = {
             txtTopicValue: '<%= PageLangs.Get("eform147_validate_txtTopic","請填寫主旨") %>',
             

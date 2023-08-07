@@ -1,4 +1,5 @@
 ﻿var formId = "FRM147";
+debugger;
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
@@ -20,6 +21,154 @@ function approveDoTransaction(data) {
 
     return true;
 }
+function FormNeedIdValueChange(val, e, target) {
+    
+
+    debugger;
+    ///更新d1
+    
+    let FormNeedIdVal = val;
+    if (FormNeedIdVal == '') return;
+    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
+    $('#ddlRequiredType select').empty();
+    $('#ddlRequiredType select').append($('<option>').val('').text(''));
+    for (var i = 0; i < options.length; i++) {
+        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+    }
+
+
+    //var FormNeedIdCacheName = $("input:radio[name='rblFormNeedId']:checked");
+    //TOPCO.clearAutoComplete($('#rblFormNeedId'));
+    //var resultData = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetNeedIdValueCache&cacheName=' + FormNeedIdCacheName + '&newcocode=' + val, e['FormData']);
+    
+    //var ddlRequiredType = document.getElementById("ddlRequiredType");
+    //ddlRequiredType.innerHTML = ""; // 清空下拉選單
+
+    //if (resultData.DTRequiredType && resultData.DTRequiredType.length > 0) {
+    //    for (var i = 0; i < resultData.DTRequiredType.length; i++) {
+    //        var option = document.createElement("option");
+    //        option.value = resultData.DTRequiredType[i].RequiredName;
+    //        option.text = resultData.DTRequiredType[i].RequiredName;
+    //        ddlRequiredType.appendChild(option);
+    //    }
+    //} else {
+    //    console.log("resultData.DTRequiredType is undefined or empty.");
+    //}
+
+
+    //畫面欄位變動
+    if (val === "2") {
+        var buttonElement = document.getElementById("btnAdd");
+        if (buttonElement) {
+            buttonElement.innerHTML = "新增攝影需求";
+        }
+        document.getElementById("DesignRemark").style.display = "none";
+        document.getElementById("photographyRemark").style.display = "block";
+
+        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
+        thElements.forEach(function (element) {
+            element.style.display = 'none';
+
+        });
+
+        var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
+
+        // 隐藏找到的元素及其父级<td>元素
+        txtPlacementElements.forEach(function (txtelement) {
+            // 找到父级<td>元素并隐藏
+            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+            if (tdElement) {
+                tdElement.style.display = 'none';
+            }
+
+            // 隐藏元素自身
+            txtelement.style.display = 'none';
+        });
+    }
+    if (val === "1") {
+        var buttonElement = document.getElementById("btnAdd");
+        if (buttonElement) {
+            buttonElement.innerHTML = "新增設計需求";
+        }
+        document.getElementById("DesignRemark").style.display = "block";
+        document.getElementById("photographyRemark").style.display = "none";
+
+
+        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
+        thElements.forEach(function (element) {
+            element.style.display = 'block';
+
+        });
+
+        var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
+
+        // 隐藏找到的元素及其父级<td>元素
+        txtPlacementElements.forEach(function (txtelement) {
+            // 找到父级<td>元素并隐藏
+            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+            if (tdElement) {
+                tdElement.style.display = 'block';
+            }
+
+            // 隐藏元素自身
+            txtelement.style.display = 'block';
+        });
+    }
+
+    if (buttonElement) {
+        if (val === "1" || val === "2") {
+            buttonElement.disabled = false;
+        } else {
+            buttonElement.disabled = true;
+        }
+    }
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+
+
+function addD1Row() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
+    grid.appendBlock(0);//增加一行明細
+
+}
+
+function addD1Row() {
+    var grid = agent.findGridFromTableName('', 'FRM147_D1'); // 获取BPM明细物件
+    //var newRow = grid.appendBlock(0); // 增加一行明细
+    grid.appendBlock(0);//增加一行明細
+
+    var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
+
+    // 隐藏找到的元素及其父级<td>元素
+    txtPlacementElements.forEach(function (txtelement) {
+        // 找到父级<td>元素并隐藏
+        var tdElement = txtelement.closest('td.tg-0pky.table-light');
+        if (tdElement) {
+            tdElement.style.display = 'none';
+        }
+
+        // 隐藏元素自身
+        txtelement.style.display = 'none';
+    });
+}
+
+
+
+
+
+
+
+
+function delD1Row(obj) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
+    var $btn = $(obj);//取得所按下的刪除按鈕物件
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
+    grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+}
+
 function fillD1Table(data) {
     let jobs = document.getElementsByName("jobtype");
     for (let i = 0; i < jobs.length; i++) {
@@ -79,46 +228,97 @@ function fillCosignUsers() {
 }
 
 function validation(data) {
+
+    var bpStation = $("#hfBpStation").val();
+
+
+
+
+    if (validateMsg === undefined) return true;
+
     var msg = '';
-    if (data.FormData.FRM147.DeptNo == '')
-        data.FormData.FRM147.DeptName = $('#txtDeptName input').val();
-    else
-        data.FormData.FRM147.DeptName = $('#hidDeptName input').val();
-    if (data.FormData.FRM147.Leader == '')
-        data.FormData.FRM147.LeaderName = $('#txtLeaderName input').val();
-    else
-        data.FormData.FRM147.LeaderName = $('#atcLeaderList_txt_Text').val();
-    if (data.FormData.FRM147.Assist == '')
-        data.FormData.FRM147.AssistName = $('#txtAssistName input').val();
-    else
-        data.FormData.FRM147.AssistName = $('#atcAssistList_txt_Text').val();
-    if (data.FormData.FRM147.NewCocode == undefined || data.FormData.FRM147.NewCocode.length == 0) msg += validateMsg["txtCocodeValue"] + '\r\n';
-    if (data.FormData.FRM147.EmpNameC == undefined || data.FormData.FRM147.EmpNameC.length == 0) msg += validateMsg["txtEmpNameCValue"] + '\r\n';
-    if (data.FormData.FRM147.EmpNameE == undefined || data.FormData.FRM147.EmpNameE.length == 0) msg += validateMsg["txtEmpNameEValue"] + '\r\n';
-    if (data.FormData.FRM147.EmpNo == undefined || data.FormData.FRM147.EmpNo.length == 0) msg += validateMsg["txtEmpNoValue"] + '\r\n';
-    if (data.FormData.FRM147.Gender == undefined || data.FormData.FRM147.Gender.length == 0) msg += validateMsg["txtGenderValue"] + '\r\n';
-    if (data.FormData.FRM147.DutyScript == undefined || data.FormData.FRM147.DutyScript.length == 0) msg += validateMsg["txtDutyScriptValue"] + '\r\n';
-    if (data.FormData.FRM147.DeptName == undefined || data.FormData.FRM147.DeptName.length == 0) msg += validateMsg["txtDeptValue"] + '\r\n';
-    if (data.FormData.FRM147.Location == undefined || data.FormData.FRM147.Location.length == 0) msg += validateMsg["txtLocationValue"] + '\r\n';
-    if (data.FormData.FRM147.LeaderName == undefined || data.FormData.FRM147.LeaderName.length == 0) msg += validateMsg["txtLeaderValue"] + '\r\n';
-    if (data.FormData.FRM147.AssistName == undefined || data.FormData.FRM147.AssistName.length == 0) msg += validateMsg["txtAssistValue"] + '\r\n';
-    if (data.FormData.FRM147.MobilePhone == undefined || data.FormData.FRM147.MobilePhone.length == 0) msg += validateMsg["txtMobileValue"] + '\r\n';
-    if (data.FormData.FRM147.MailRequire == undefined || data.FormData.FRM147.MailRequire.length == 0) msg += validateMsg["txtMailRequireValue"] + '\r\n';
+    var frm147 = data['FormData']['FRM147'];
+
+    //if (frm147['MailTypeID'] == '') {
+    //    msg += (validateMsg['ddlMailTypeIDValue'] + '\n');
+    //    result = false;
+    //}
 
 
-    let jobs = document.getElementsByName("jobtype");
-    for (let i = 0; i < jobs.length; i++) {
-        let job = jobs[i].querySelector('div:first-child').title;
-        let result = jobs[i].querySelector('div:nth-child(3) input:checked').value
-        if (job == 'CardType' && result == '1') {
-            if (data.FormData.FRM147.CardVersion == undefined || data.FormData.FRM147.CardVersion.length == 0) msg += validateMsg["txtCardVersionValue"] + '\r\n';
-            if (data.FormData.FRM147.CardEmpName == undefined || data.FormData.FRM147.CardEmpName.length == 0) msg += validateMsg["txtCardEmpNameValue"] + '\r\n';
-            if (data.FormData.FRM147.CardDeptName == undefined || data.FormData.FRM147.CardDeptName.length == 0) msg += validateMsg["txtCardDeptValue"] + '\r\n';
-            if (data.FormData.FRM147.CardDutyScript == undefined || data.FormData.FRM147.CardDutyScript.length == 0) msg += validateMsg["txtCardDutyScriptValue"] + '\r\n';
-            if (data.FormData.FRM147.CardExtNumber == undefined || data.FormData.FRM147.CardExtNumber.length == 0) msg += validateMsg["txtCardExtNumberValue"] + '\r\n';
-            if (data.FormData.FRM147.CardMobile == undefined || data.FormData.FRM147.CardMobile.length == 0) msg += validateMsg["txtMobileValue"] + '\r\n';
+    debugger;
+    var Today = new Date();
+    var year = time.getFullYear();
+    var mon = time.getMonth() + 1;
+    var date = time.getDate();
+    var gettoday = year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (date < 10 ? ('0' + date) : date) + " 00:00:00";
+
+    if (time.getHours() >= 15) {//改成超過三點控卡不能發起今天日期
+        if (frm194['AcceptDate'] == gettoday) {
+            msg += (validateMsg['overTimeMsg'] + '\n');
+            result = false;
+        }
+
+    }
+    //if (time.getHours() >= 15) {//改成超過三點控卡不能發起今天日期
+    //    msg += (validateMsg['overTimeMsg'] + '\n');
+    //    result = false;
+
+    //}
+
+    var frm147d1row = '';
+    for (var i = 0; i < 1000; i++) {
+
+        var frm147D1b = data['FormData']['FRM147_D1'][i];
+        if (frm147D1b != undefined) {
+            frm147d1row = frm147D1b['RelationRowGuid'];
         }
     }
+
+    for (var i = 0; i < frm147d1row; i++) {
+
+        var frm147D1 = data['FormData']['FRM147_D1'][i];
+
+        if (frm147D1['RequiredType'] == '') {//需求種類
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredTypeValue'] + '\n');
+            result = false;
+        }
+        if (frm147D1['RequiredQty'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredQtyValue'] + '\n');
+            result = false;
+        }
+        if (frm147D1['RequiredDescription'] == '') {//說明/用途/對象
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredDescriptionValue'] + '\n');
+            result = false;
+        }
+        if (frm147D1['Placement'] == '') {//擺放位置(申請設計有)
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['PlacementValue'] + '\n');
+            result = false;
+        }
+    }
+
+    for (var i = 0; i < frm147d1row; i++) {
+        debugger;
+        var frm147D1 = data['FormData']['FRM147_D1'][i];
+
+        if (frm147D1['MailNumber'] == '') {//郵件號碼
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailNumberValue'] + '\n');
+            result = false;
+        }
+        if (frm147D1['SendDate'] == '') {//寄件日期
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['SendDateValue'] + '\n');
+            result = false;
+        }
+        if (frm147D1['MailMoney'] != "0") { //金額
+            if (frm147D1['MailMoney'] == "") {
+                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailMoneyValue'] + '\n');
+                result = false;
+            }
+
+        }
+    }
+
+
+
 
     if (msg != '') alert(msg);
 

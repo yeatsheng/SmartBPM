@@ -82,29 +82,20 @@ public class FRM147Service
         //    return ee.ExecuteDataTable(sql, sqlParas);
         //}
     }
-    public List<string> GetFRM147_R3(string cocode, string deptno, string empno)
+    public DataTable GetR3TYPE(string RequiredTypeVal)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = "select * from FRM147_R3 where cocode = @cocode and DeptNo = @deptno and EmpNo is null union select * from FRM147_R3 where cocode = @cocode and DeptNo is null and EmpNo = @empno";
-            var sqlParams = new
-            {
-                cocode = cocode,
-                deptno = deptno,
-                empno = empno
-            };
-            var listStr = new List<string>();
-            DataTable dt = ee.ExecuteDataTable(sql, sqlParams);
-            if (dt.Rows.Count > 0)
-            {
-                foreach (DataRow dr in dt.Rows)
-                {
-                    listStr.Add(dr["NewCocode"].ToString());
-                }
-            }
-            return listStr;
+            var sql = string.Format(@"
+                                select * from FRM147_R3 where Status = 'Y' and RequiredType = '{0}'
+        ", RequiredTypeVal);
+
+            return ee.ExecuteDataTable(sql);
+
         }
+        
     }
+
 
     public DataTable GetComputers(string cocode)
     {
@@ -149,47 +140,34 @@ ORDER BY A.EMPNO";
             return ee.ExecuteDataTable(sql, sqlParams); ;
         }
     }
-    public string GetDefaultCosignUsers(string cocode)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var dfCosignUsers = "";
-            var sql = @"select distinct EmpNo, EmpName from FRM147_R2 where Cocode in (@cocode)";
-            var sqlParams = new
-            {
-                cocode = cocode
-            };
-            IEnumerable<CosignUser> cosignUsers = ee.Query<CosignUser>(sql, sqlParams);
-            //若特定公司沒有就去抓基本設定
-            if (cosignUsers.Count() == 0)
-            {
-                sql = @"select distinct EmpNo, EmpName from FRM147_R2 where Cocode in ('*')";
-                cosignUsers = ee.Query<CosignUser>(sql);
-            }
+    //public string GetDefaultCosignUsers(string cocode)
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        var dfCosignUsers = "";
+    //        var sql = @"select distinct EmpNo, EmpName from FRM147_R2 where Cocode in (@cocode)";
+    //        var sqlParams = new
+    //        {
+    //            cocode = cocode
+    //        };
+    //        IEnumerable<CosignUser> cosignUsers = ee.Query<CosignUser>(sql, sqlParams);
+    //        //若特定公司沒有就去抓基本設定
+    //        if (cosignUsers.Count() == 0)
+    //        {
+    //            sql = @"select distinct EmpNo, EmpName from FRM147_R2 where Cocode in ('*')";
+    //            cosignUsers = ee.Query<CosignUser>(sql);
+    //        }
 
-            List<string> lstUsers = new List<string>();
-            foreach (var cosignUser in cosignUsers)
-            {
-                lstUsers.Add(cosignUser.EmpNo);
-            }
-            dfCosignUsers = string.Join(",", lstUsers);
-            return dfCosignUsers;
-        }
-    }
-    public bool CheckUserHasPermission(string cocode, string deptno, string empno)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = @"select * from FRM147_R3 where cocode = @cocode and deptno = @deptno union select * from FRM147_R3 where cocode = @cocode and empno = @empno";
-            var sqlParams = new
-            {
-                cocode = cocode,
-                deptno = deptno, 
-                empno = empno
-            };
-            return ee.ExecuteDataTable(sql, sqlParams).Rows.Count > 0;
-        }
-    }
+    //        List<string> lstUsers = new List<string>();
+    //        foreach (var cosignUser in cosignUsers)
+    //        {
+    //            lstUsers.Add(cosignUser.EmpNo);
+    //        }
+    //        dfCosignUsers = string.Join(",", lstUsers);
+    //        return dfCosignUsers;
+    //    }
+    //}
+    
     public DataTable GetFormNeed() //類別r1
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
