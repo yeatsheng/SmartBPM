@@ -4,6 +4,10 @@ public class FRM147
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
 
+    public string FormNeedId { get; set; }
+
+    public string FormNeed { get; set; }
+
 }
 //public class CosignUser
 //{

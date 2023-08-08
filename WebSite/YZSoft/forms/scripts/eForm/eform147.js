@@ -3,14 +3,15 @@ debugger;
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
-    fillD1Table(data);
+    //addD1Row(data);
+    //fillD1Table(data);
 
     if (!validation(data)) return false;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm147.ashx?method=DoTransaction', data['FormData']);
-    TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
-    TOPCO.setFormValue('FRM147', 'DestinationUserB', resultData.cosignusers);
-    TOPCO.setFormValue('FRM147', 'HireDateDayOfWeek', resultData.hiredatedayofweek);
+    //var resultData = TOPCO.ajax('../../Handlers/eForm147.ashx?method=DoTransaction', data['FormData']);
+    //TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
+    //TOPCO.setFormValue('FRM147', 'DestinationUserB', resultData.cosignusers);
+    //TOPCO.setFormValue('FRM147', 'HireDateDayOfWeek', resultData.hiredatedayofweek);
 
     return true;
 }
@@ -22,11 +23,8 @@ function approveDoTransaction(data) {
     return true;
 }
 function FormNeedIdValueChange(val, e, target) {
-    
-
     debugger;
     ///更新d1
-    
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
@@ -36,28 +34,9 @@ function FormNeedIdValueChange(val, e, target) {
         $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
     }
 
-
-    //var FormNeedIdCacheName = $("input:radio[name='rblFormNeedId']:checked");
-    //TOPCO.clearAutoComplete($('#rblFormNeedId'));
-    //var resultData = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetNeedIdValueCache&cacheName=' + FormNeedIdCacheName + '&newcocode=' + val, e['FormData']);
-    
-    //var ddlRequiredType = document.getElementById("ddlRequiredType");
-    //ddlRequiredType.innerHTML = ""; // 清空下拉選單
-
-    //if (resultData.DTRequiredType && resultData.DTRequiredType.length > 0) {
-    //    for (var i = 0; i < resultData.DTRequiredType.length; i++) {
-    //        var option = document.createElement("option");
-    //        option.value = resultData.DTRequiredType[i].RequiredName;
-    //        option.text = resultData.DTRequiredType[i].RequiredName;
-    //        ddlRequiredType.appendChild(option);
-    //    }
-    //} else {
-    //    console.log("resultData.DTRequiredType is undefined or empty.");
-    //}
-
-
     //畫面欄位變動
     if (val === "2") {
+        clearTableInputs();
         var buttonElement = document.getElementById("btnAdd");
         if (buttonElement) {
             buttonElement.innerHTML = "新增攝影需求";
@@ -86,6 +65,7 @@ function FormNeedIdValueChange(val, e, target) {
         });
     }
     if (val === "1") {
+        clearTableInputs();
         var buttonElement = document.getElementById("btnAdd");
         if (buttonElement) {
             buttonElement.innerHTML = "新增設計需求";
@@ -126,6 +106,21 @@ function FormNeedIdValueChange(val, e, target) {
     return true;
 }
 
+function clearTableInputs() {//清空d1
+    var tableRows = document.querySelectorAll('tbody tr');
+    tableRows.forEach(function (row) {
+        var inputElements = row.querySelectorAll('input, select, textarea');
+
+        inputElements.forEach(function (input) {
+            if (input.type === 'text' || input.tagName === 'TEXTAREA') {
+                input.value = '';
+            } else if (input.tagName === 'SELECT') {
+                input.selectedIndex = 0; // 将下拉框重置为第一个选项
+            }
+        });
+    });
+}
+
 function PerfBondWarrantyValueChange(val, e, target) {
     debugger;
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
@@ -133,33 +128,124 @@ function PerfBondWarrantyValueChange(val, e, target) {
 }
 
 
-
 function addD1Row() {
     debugger;
-    var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
-    grid.appendBlock(0);//增加一行明細
 
-}
-
-function addD1Row() {
-    var grid = agent.findGridFromTableName('', 'FRM147_D1'); // 获取BPM明细物件
-    //var newRow = grid.appendBlock(0); // 增加一行明细
-    grid.appendBlock(0);//增加一行明細
+    var grid = agent.findGridFromTableName('', 'FRM147_D1');
+    grid.appendBlock(0);
 
     var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
+    var radioButtonList = document.querySelectorAll('input[name="rblFormNeedId"]');
+    var selectedValue = '';
 
-    // 隐藏找到的元素及其父级<td>元素
-    txtPlacementElements.forEach(function (txtelement) {
-        // 找到父级<td>元素并隐藏
-        var tdElement = txtelement.closest('td.tg-0pky.table-light');
-        if (tdElement) {
-            tdElement.style.display = 'none';
+    radioButtonList.forEach(function (radioButton) {
+        if (radioButton.checked) {
+            selectedValue = radioButton.value;
         }
+    });
 
-        // 隐藏元素自身
-        txtelement.style.display = 'none';
+    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + selectedValue);
+    var ddlRequiredType = document.getElementById('ddlRequiredType');
+    var selectedOptionValue = ddlRequiredType.value;
+
+    //$('#ddlRequiredType select').empty();
+    //$('#ddlRequiredType select').append($('<option>').val('').text(''));
+    for (var i = 0; i < options.length; i++) {
+        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+    }
+
+    if (selectedOptionValue) {
+        ddlRequiredType.value = selectedOptionValue;
+    }
+
+    txtPlacementElements.forEach(function (txtelement) {
+        var tdElement = txtelement.closest('td.tg-0pky.table-light');
+        if (selectedValue === "1") {
+            // 这里可以添加其他逻辑，如果需要的话
+        } else if (selectedValue === "2") {
+            if (tdElement) {
+                tdElement.style.display = 'none';
+            }
+            txtelement.style.display = 'none';
+        }
     });
 }
+
+
+
+//function addD1Row() {
+//    debugger;
+
+//    var grid = agent.findGridFromTableName('', 'FRM147_D1'); // 获取BPM明细物件
+//    //var newRow = grid.appendBlock(0); // 增加一行明细
+//    grid.appendBlock(0);//增加一行明細
+
+    
+
+//    //隱藏不需要欄位
+//    var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
+//    // 获取单选按钮列表
+//    var radioButtonList = document.querySelectorAll('input[name="rblFormNeedId"]');
+//    // 遍历单选按钮列表，找到被选中的按钮
+//    var selectedValue = '';
+//    radioButtonList.forEach(function (radioButton) {
+//        if (radioButton.checked) {
+//            selectedValue = radioButton.value;
+//        }
+//    });
+
+//    // 获取已选中的选项值
+//    var ddlRequiredType = document.getElementById('ddlRequiredType');
+//    var selectedOptionValue = ddlRequiredType.value;
+
+//    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + selectedValue);
+//    // 重新设置下拉框的选项值
+//    //$('#ddlRequiredType select').empty();
+//    //$('#ddlRequiredType select').append($('<option>').val('').text(''));
+//    for (var i = 0; i < options.length; i++) {
+//        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+//    }
+//    // 重新设置之前选中的选项
+//    if (selectedOptionValue) {
+//        ddlRequiredType.value = selectedOptionValue;
+//    }
+
+
+//    if (selectedValue === "1") {
+//        //var daVal = '1';
+//        //FormNeedIdValueChange(daVal);
+//        // 隐藏找到的元素及其父级<td>元素
+//        txtPlacementElements.forEach(function (txtelement) {
+//            // 找到父级<td>元素并隐藏
+//            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+//            if (tdElement) {
+//                //tdElement.style.display = 'none';
+//            }
+
+//            // 隐藏元素自身
+//            //txtelement.style.display = 'none';
+
+//        });
+        
+//    }
+//    if (selectedValue === "2") {
+//        //var daVal = '2';
+//        //FormNeedIdValueChange(daVal);
+//        // 隐藏找到的元素
+//        txtPlacementElements.forEach(function (txtelement) {
+//            //隱藏td
+//            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+//            if (tdElement) {
+//                tdElement.style.display = 'none';
+//            }
+//            // 隐藏元素自身
+//            txtelement.style.display = 'none';
+            
+//        });
+//    }
+ 
+
+//}
 
 
 

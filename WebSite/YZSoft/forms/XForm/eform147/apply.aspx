@@ -47,15 +47,11 @@
         chkProvideMaterial.XDataBind = chkProvideMaterial.GetBPMBindingString(masterTable);//已提供素材
         hidPerfBondWarrantyId.XDataBind = hidPerfBondWarrantyId.GetBPMBindingString(masterTable);//已提供素材
 
+        hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         hidPerfBondWarrantyId.HiddenExpress = string.Format("javascript('PerfBondWarrantyValueChange',{0})", chkProvideMaterial.XDataBind);
-        //hidFormNeed.HiddenExpress = string.Format("javascript('setButtonAndRemarks',{0})", rblFormNeedId.XDataBind);
-
-        
+       
         //已提供素材R2
-        //chkPerfBondWarranty.DataSource = srv.GetR2ProvideMaterial();
-        //chkPerfBondWarranty.DataBind();
-
         System.Data.DataTable dtCom = srv.GetR2ProvideMaterial();
         chkProvideMaterial.DataSource = dtCom;
         chkProvideMaterial.DataBind();
@@ -76,15 +72,17 @@
     private void Bind(FRM147Service srv)
     {
         ddlRequiredType.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
-        var valww = "1";
+        var d1Val = "";
         //要去抓取比單需求的值，傳到GetRequirements去撈1或2
         //取得需求明細
 
         //ddlRequiredType.DataSource = srv.GetRequirements();//明細需求找R3
-        ddlRequiredType.DataSource = srv.GetR3TYPE(valww);//明細需求找R3
-                                                          //ddlRequiredType.DataSource = DTRequiredType;//明細需求找R3
+        ddlRequiredType.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
+        //ddlRequiredType.DataSource = DTRequiredType;//明細需求找R3
+
 
         ddlRequiredType.DataBind();
+
 
 
 
@@ -124,7 +122,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform147.js?20230804003"></script>
+    <script src="../../scripts/eForm/eform147.js?20230804004"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -208,7 +206,7 @@
                     </div>
              
 
-                    <div class="row TBborder" >
+                    <div class="row TBborder" id="div_tableD1"  runat="server">
                         <div class="col-10 ContentB">
                             <div class="col-2 tr-box" id ="divAddedRevisions" >
                                 <button class="btn btn-secondary text-start" runat="server" id="btnAdd" disabled  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增設計需求") %></button>
@@ -269,7 +267,6 @@
                             <div class="col-12 tr-box AlignL">
                                 <aspxform:XTextBox ID="hidPerfBondWarrantyId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XCheckBoxList ID="chkProvideMaterial" runat="server" RepeatDirection="Horizontal" DataTextField="ProvideMaterial" DataValueField="ProvideMaterialId" >
-                                
                                 </aspxform:XCheckBoxList>
                             </div>
                         </div>
