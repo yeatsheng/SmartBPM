@@ -16,7 +16,7 @@
 <script runat="server">
     private string year;
     private string helf;
-    private string supervisorRank;
+    private string cocode;
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM055";
@@ -33,9 +33,9 @@
 
         year = formData.FRM055.Year;
         helf = formData.FRM055.Helf;
-        supervisorRank = srv.GetSupervisorInfo(year, helf, formData.FRM055.LeaderNo).Rows[0]["user_role"].ToString();
+        cocode = formData.FRM055.CoCode;
 
-        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(year, helf, formData.FRM055.LeaderNo);
+        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(cocode, year, helf, formData.FRM055.LeaderNo);
         var groups = new List<string>();
         foreach (System.Data.DataRow dr in dt.Rows)
         {
@@ -44,7 +44,7 @@
                 groups.Add(dr["groupid"].ToString());
             }
         }
-        var count = srv.GetEmployeesCountUnderSupervisor(year, helf, formData.FRM055.LeaderNo, groups);
+        var count = srv.GetEmployeesCountUnderSupervisor(cocode, year, helf, formData.FRM055.LeaderNo, groups);
 
         rptTab.DataSource = dt;
         rptTab.DataBind();
@@ -67,7 +67,7 @@
             Repeater rptDept = e.Item.FindControl("rptDept") as Repeater;
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var group = rowv["groupid"];
-            System.Data.DataTable dt = srv.GetDeptUnderSupervisoByGroup(year, helf, formData.FRM055.LeaderNo, group.ToString());
+            System.Data.DataTable dt = srv.GetDeptUnderSupervisoByGroup(cocode, year, helf, formData.FRM055.LeaderNo, group.ToString());
             if (dt.Rows.Count > 0)
             {
                 rptDept.DataSource = dt;
@@ -75,7 +75,7 @@
             }
 
             Repeater rptLeaderJobTitle = e.Item.FindControl("rptLeaderJobTitle") as Repeater;
-            dt = srv.GetApproveSettingByEmpNo(year, helf, formData.FRM055.LeaderNo, group.ToString());
+            dt = srv.GetApproveSettingByEmpNo(cocode, year, helf, formData.FRM055.LeaderNo, group.ToString());
             if (dt.Rows.Count > 0)
             {
                 rptLeaderJobTitle.DataSource = dt;
@@ -119,15 +119,16 @@
             var empno = rowv["empno"];
             var groupid = rowv["group_id"].ToString();
             var suvisor = rowv["suvisor"].ToString();
-            var target = srv.GetApproveCountByGroupId(year, helf, formData.FRM055.LeaderNo, groupid);
+            var surank = rowv["surank"].ToString();
+            var target = srv.GetApproveCountByGroupId(cocode, year, helf, formData.FRM055.LeaderNo, groupid);
             var hasRemark = false;
-            System.Data.DataTable dt = srv.GetScoreByEmpNo(year, helf, empno.ToString(), target, groupid);
+            System.Data.DataTable dt = srv.GetScoreByEmpNo(cocode, year, helf, empno.ToString(), target, surank);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderScore.DataSource = dt;
                 rptLeaderScore.DataBind();
             }
-            dt = srv.GetRemarkByEmpNo(year, helf, empno.ToString(), target, groupid, suvisor);
+            dt = srv.GetRemarkByEmpNo(cocode, year, helf, empno.ToString(), target, groupid, surank, suvisor);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderRemark.DataSource = dt;
@@ -210,7 +211,8 @@
             var rank = rowv["rank"].ToString();
             var score = rowv["score"].ToString().Contains("-") ? rowv["score"].ToString().Split('-')[1] : rowv["score"].ToString();
             var last_high = rowv["last_high"].ToString().Contains("-") ? rowv["last_high"].ToString().Split('-')[1] : rowv["last_high"].ToString();
-            if (rank == supervisorRank)
+            var surank = rowv["surank"].ToString();
+            if (rank == surank)
             {
                 inputScore.Attributes["title"] = "inputScore";
                 if (score.Length > 0)
@@ -245,9 +247,10 @@
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var remark = rowv["remark"].ToString();
             var rank = rowv["rank"].ToString();
-            if (remark.Length > 0 || rank == supervisorRank)
+            var surank = rowv["surank"].ToString();
+            if (remark.Length > 0 || rank == surank)
             {
-                if (rank == supervisorRank)
+                if (rank == surank)
                 {
                     showRemark.Visible = false;
                     inputRemark.Attributes["value"] = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
@@ -500,7 +503,7 @@
                                                         <div name="empscore" id="score_<%#Eval("empno") %>">
                                                             <div class="row TBNOborder">
                                                                 <div class="col-2 Title TBborder" name="deptinfo" title="<%#Eval("deptno") %>"><%#Eval("deptabbv") %></div>
-                                                                <div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><%#Eval("empnamec") %></div>
+                                                                <div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../eForm/HR/eForm/eform048_approve.aspx?FormStatus=FILED&FormInstSN=<%#Eval("v_serino") %>&doc_type=&cocode=<%#Eval("cocode") %>&empnoFor055=true"><%#Eval("empnamec") %></a></div>
                                                                 <div class="col-1 ContentA AlignC TBborder"><%#Eval("last_sign") != null && Eval("last_sign").ToString().IndexOf("-") > -1 ? Eval("last_sign").ToString().Split('-')[1] : "-" %></div>
                                                                 <div class="col-5">
                                                                     <div class="row">

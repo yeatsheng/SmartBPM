@@ -88,6 +88,10 @@ $(document).ready(function () {
                     var applyTypeValues = JSON.parse(loadedData.FRM029.ContentValue);
                     var contentValue = getContentValue(bpStation, applyTypeValues);
                     loadedData.FRM029.ContentValue = JSON.stringify(contentValue);
+
+                    if (loadedData.FRM029.ApplyType == "3") {
+                        loadedData.FRM029.ReceiverAttachFiles = data.FormData.FRM029.ReceiverAttachFiles;
+                    }
                 }
                 else {
                     var setupUsagers = [];
@@ -203,6 +207,10 @@ $(document).ready(function () {
             var hasScanValue = "";
             var scanExceptionDirValue = "";
             var scanExceptionFileValue = "";
+            var copyStartDate = "";
+            var copyStartTime = "";
+            var copyEndDate = "";
+            var copyEndTime = "";
             $(result.applytypevalues).each(function () {
                 var headerName = this["HeaderName"];
                 var rowIndex = this["Row_Idx"];
@@ -223,6 +231,23 @@ $(document).ready(function () {
 
                             if (this.KeyName == "HasScan") {
                                 hasScanValue = this.Value;
+                            }
+                        }
+                        else if (applyType == "3") {
+                            if (this.KeyName == "StartDate") {
+                                copyStartDate = this.Value;
+                            }
+
+                            if (this.KeyName == "StartTime") {
+                                copyStartTime = this.Value;
+                            }
+
+                            if (this.KeyName == "EndDate") {
+                                copyEndDate = this.Value;
+                            }
+
+                            if (this.KeyName == "EndTime") {
+                                copyEndTime = this.Value;
                             }
                         }
 
@@ -271,6 +296,21 @@ $(document).ready(function () {
             if (msg == "") {
                 if (applyType == "0" && scanExceptionDirValue == "" && scanExceptionFileValue == "") {
                     msg = validateMsg["scanAlert"];
+                }
+                else if (applyType == "3") {
+                    const [startYear, startMonth, startDay] = copyStartDate.split('/');
+                    const [endYear, endMonth, endDay] = copyEndDate.split('/');
+                    var copyStartDateTime = new Date(+startYear, +startMonth - 1, +startDay, copyStartTime);
+                    var copyEndDateTime = new Date(+endYear, +endMonth - 1, +endDay, copyEndTime);
+
+                    if (copyStartDateTime > copyEndDateTime) {
+                        msg = validateMsg["overCopyEndDate"];
+                    }
+
+                    var maxDateTime = copyStartDateTime.setMonth(copyStartDateTime.getMonth() + 12);
+                    if (copyEndDateTime > maxDateTime) {
+                        msg = validateMsg["overMaxCopyDate"];
+                    }
                 }
             }
 
@@ -396,14 +436,14 @@ function loadApproveData() {
 
     //007: 資訊安全策略
     if (data.FRM029.SystemId == "007") {
-        changeSystemId();
+        changeSystemId(true);
 
         $("#lblApplyType").text(data.FRM029.ApplyTypeName);
 
         loadApplyTypeContent(tempData);
     }
     else {
-        changeSystemId();
+        changeSystemId(true);
 
         $("#lblUserNo").text(data.FRM029.UserNo);
 
@@ -470,6 +510,29 @@ function loadApproveData() {
             $("#divSetupUsagerTable").hide();
         }
     }
+
+
+    if (bpStation == "B") {
+        //顯示接案人清單
+        if (data.FRM029.ReceiveEmpDetail != "" && data.FRM029.ReceiveEmpDetail != undefined) {
+            for (var i = 0; i < data.FRM029.ReceiveEmpDetail.split(';').length; i++) {
+                var receiver = data.FRM029.ReceiveEmpDetail.split(';')[i].split('_')[0];
+                var receiverName = data.FRM029.ReceiveEmpDetail.split(';')[i].split('_')[1];
+                appendUsage($("#receiverTable > tbody:last-child"), receiver, receiverName);
+            }
+        }
+        var misAdminID = TOPCO.getBPRoleUser(data.FRM029.MisAdminBpRoleId, data.FRM029.CoCode);
+        if (misAdminID.length != 0) {
+            if (misAdminID[0].userId != YZSoft.LoginUser.Account) {
+                $('#ccReceiver input').prop('readonly', true);
+                $('#btnAdd').prop('disabled', true);
+                $("#receiverTable > tbody:last-child a").prop("onclick", null).off("click");
+            } else {
+                $('#ccReceiver input').prop('readonly', false);
+                $('#btnAdd').prop('disabled', false);
+            }
+        }
+    }
 }
 
 //載入暫存資料
@@ -493,14 +556,14 @@ function loadTempData() {
 
     //007: 資訊安全策略
     if (data.FRM029.SystemId == "007") {
-        changeSystemId();
+        changeSystemId(true);
 
         $("#ddlApplyType").val(data.FRM029.ApplyType);
 
         loadApplyTypeContent(tempData);
     }
     else {
-        changeSystemId();
+        changeSystemId(true);
 
         $("#txtUserNo").val(data.FRM029.UserNo);
         if (data.APP_EFORM_COMMON.Cocode.indexOf("T") == 0) {
@@ -780,7 +843,7 @@ function appendSetupUsager(amsDeptNo, amsDeptName, amsSystemId, amsSystemName, u
 }
 
 //切換系統名稱
-function changeSystemId() {
+function changeSystemId(isLoad) {
     var systemId = $("#ddlSystemId").val();
 
     //系統名稱 - 資訊安全策略
@@ -794,11 +857,14 @@ function changeSystemId() {
         $("#ddlApplyType").val("");
         $("#divApplyTypeContent").empty();
         $("#divApplyTypeRemark").empty();
-        if (isReject == "N") {
-            $("#divUsereFormHistory input").val("");
+
+        if (!isLoad) {
+            if (isReject == "N") {
+                $("#divUsereFormHistory input").val("");
+            }
+            TOPCO.clearUploadFiles();
+            TOPCO.clearCosignUsers();
         }
-        TOPCO.clearUploadFiles();
-        TOPCO.clearCosignUsers();
     }
     else {
         $("#divApplyTypeContent").html();
@@ -980,7 +1046,7 @@ function showApplyTypeContent() {
 //初始化資訊安全策略切換申請類別相關設定
 function setApplyTypeColumns(data) {
     $("#divApplyTypeContent").html(data.content.replaceAll("\\\\", "\\"));
-    $("#divApplyTypeRemark").html("<BR />" + data.remark);
+    $("#divApplyTypeRemark").html(data.remark.replaceAll("\n", "<BR />"));
 
     if (data.coSignuservisible == "Y") {
         $("#divSelectCoSign").show();
@@ -1110,7 +1176,10 @@ function setValue() {
             TOPCO.setFormValue(formId, "AttackListVisible", result.attacklistvisible);
             TOPCO.setFormValue(formId, "CoSignUserVisible", result.coSignuservisible);
             TOPCO.setFormValue(formId, "FileUploadVisible", result.fileuploadvisible);
+            TOPCO.setFormValue(formId, "Note", result.note);
             TOPCO.setFormValue(formId, "NoteTitleKey", result.notetitlekey);
+            TOPCO.setFormValue(formId, "ApproveNote", result.approvenote);
+            TOPCO.setFormValue(formId, "ApproveNoteTitleKey", result.approvenotetitlekey);
         }
     }
     else {
@@ -1146,11 +1215,10 @@ function setValue() {
             TOPCO.setFormValue(formId, 'ExpEndDate', $('#cpExpEndDate').val().replaceAll("-", "/"));
         }
 
-        const deptNoT = ["S3000", "S3020", "S3010"];
-        const deptNoOther = ["00180", "00220", "00221", "00222", "Z0001"];
-        if ((YZSoft.LoginUser.CoCode.indexOf("T") == 0 && deptNoT.includes(YZSoft.LoginUser.DeptNo) == false)
-            || (YZSoft.LoginUser.CoCode.indexOf("T") != 0 && deptNoOther.includes(YZSoft.LoginUser.DeptNo) == false)) {
+        if ($("#hfIsAccounttingDept").val() == "N") {
+            var isErpSystem = false;
             if (systemId == "700") {
+                isErpSystem = true;
                 var accountAdmin = TOPCO.getBPRoleUser("Account_Admin", YZSoft.LoginUser.CoCode);
                 if (accountAdmin.length != 0) {
                     var hasAccountAdmin = false;
@@ -1170,6 +1238,7 @@ function setValue() {
                 }
             }
             else if (systemId == "701") {
+                isErpSystem = true;
                 var financialAdmin = TOPCO.getBPRoleUser("Financial_admin", YZSoft.LoginUser.CoCode);
                 if (financialAdmin.length != 0) {
                     var hasFinancialAdmin = false;
@@ -1184,6 +1253,26 @@ function setValue() {
                         TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
                             CosignUser: financialAdmin[0].userId,
                             CosignUserName: financialAdmin[0].userName
+                        });
+                    }
+                }
+            }
+
+            if (isErpSystem) {
+                var erpMis = TOPCO.getBPRoleUser("ERP_MIS", YZSoft.LoginUser.CoCode);
+                if (erpMis.length != 0) {
+                    var hasErpMis = false;
+                    $(TOPCO.tempData.FormData.APP_EFORM_COSIGN).each(function () {
+                        if (this.CosignUser == erpMis[0].userId) {
+                            hasErpMis = true;
+                            return false;
+                        }
+                    });
+
+                    if (!hasErpMis) {
+                        TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+                            CosignUser: erpMis[0].userId,
+                            CosignUserName: erpMis[0].userName
                         });
                     }
                 }

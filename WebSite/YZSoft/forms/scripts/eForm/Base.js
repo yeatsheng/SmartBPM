@@ -101,12 +101,12 @@ TOPCO = {
         $child.each(function (index, el) {
             var fileid = $(el).attr('fileid');
             var filename = $(el).attr('filename');
-
             if (fileid === undefined) return;
-
+          
             filesInfo.push({
                 fileid: fileid,
-                filename: filename
+                filename: filename,
+                isUploading: $(el).find('b').length > 0 && $(el).find('b').html().length > 0
             });
         });
         return filesInfo;
@@ -185,9 +185,9 @@ TOPCO = {
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
-
+        debugger;
         if (roleid !== undefined) url += '&roleid=' + roleid;
-        if (cocode !== undefined) url += '&cocode=' + cocode;
+        if (cocode !== undefined) url += '&rolecocode=' + cocode;
 
         return TOPCO.ajax(url);
     },//取得簽核腳色資料
@@ -541,7 +541,7 @@ agent.on({
 
             //有EIP外框
             if (window.parent.parent.location.href != window.parent.location.href) {
-                var eipPrint = window.parent.parent.document.getElementById('panelicon');
+                var eipPrint = window.parent.parent.parent.document.getElementById('panelicon');
                 if (eipPrint !== null) {
                     eipPrint.style.display = "none";
                 }
@@ -594,7 +594,7 @@ agent.on({
                 }
             }
         } catch (e) {
-
+            TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }
 
         function handlerPermission() {
@@ -649,7 +649,22 @@ agent.on({
     },
     Submit: function (event, action, validationGroup, data, params_data, params) {
         var result = true;
-        if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
+        try {
+
+            var filesInfo = TOPCO.getUploadFiles();
+            var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
+            for (var i = 0; i < notReadyFiles.length; i++) {
+                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                TOPCO.showLoading(false);
+                return false;
+            }
+
+            if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+        } catch (e) {
+            TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
+            return false;
+        }
 
         TOPCO.showLoading(false);
         return result;
@@ -661,7 +676,21 @@ agent.on({
 
         TOPCO.isFromPostSave = undefined;
 
-        if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+        try {
+
+            var filesInfo = TOPCO.getUploadFiles();
+            var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
+            for (var i = 0; i < notReadyFiles.length; i++) {
+                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                TOPCO.showLoading(false);
+                return false;
+            }
+
+            if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+        } catch (e) {
+            TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
+            return false;
+        }
 
         TOPCO.showLoading(false);
         return result;
@@ -679,7 +708,8 @@ agent.on({
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
         if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
-    }, afterSave: function (actioName, result) {
+    },
+    afterSave: function (actioName, result) {
         if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
     }
 });
@@ -696,7 +726,7 @@ $(document).keydown(function (e) {
 });
 
 $(window).bind('beforeunload', function (e) {
-    var eipPrint = window.parent.parent.document.getElementById('panelicon');
+    var eipPrint = window.parent.parent.parent.document.getElementById('panelicon');
     if (eipPrint === null || eipPrint === undefined) return;
     eipPrint.style.removeProperty('display');
 });

@@ -153,17 +153,29 @@ function SumDeptGross(id) {
     }
 
 }
-function doTransaction(data) {
+function applyDoTransaction(data) {
 
     TOPCO.tempData = data;
 
-    //if (!validation(data)) return false;
+    if (!validation(data)) return false;
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm207.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM207', 'DestinationUserB', resultData.DestinationUserB);
+
+    if (resultData == null) {
+        return false;
+    }
+    return true;
+}
+function approveDoTransaction(data) {
+    TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm207.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
         return false;
     }
+
     return true;
 }
 function validation(data) {

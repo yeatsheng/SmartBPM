@@ -26,6 +26,7 @@
 
         lblNewEmpName.XDataBind = lblNewEmpName.GetBPMBindingString(masterTable);
         lblNewHireDate.XDataBind = lblNewHireDate.GetBPMBindingString(masterTable);
+        lblNewDeptNo.XDataBind = lblNewDeptNo.GetBPMBindingString(masterTable);
         lblNewDeptName.XDataBind = lblNewDeptName.GetBPMBindingString(masterTable);
         lblNewDutyScript.XDataBind = lblNewDutyScript.GetBPMBindingString(masterTable);
         lblNewEmpNo.XDataBind = lblNewEmpNo.GetBPMBindingString(masterTable);
@@ -34,7 +35,7 @@
         lblAtt_End.XDataBind = lblAtt_End.GetBPMBindingString(masterTable);
         lblAScore.XDataBind = lblAScore.GetBPMBindingString(masterTable);
         lblNewCocode.XDataBind = lblNewCocode.GetBPMBindingString(masterTable);
-                
+
         hfJsonFormData.Value = GetJsonFormData<Form061Data>();
 
         PageInit(srv);
@@ -90,7 +91,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform061.js?20230505001"></script>
+    <script src="../../scripts/eForm/eform061.js?20230614001"></script>
     <style>
         .rowSpanItem input, .rowSpanItem span {
             margin-top: 5rem;
@@ -114,13 +115,13 @@
                     <br />
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "新進人員")%></span>
+                            <span><%=PageLangs.Get("eform061_Newemp", "新進人員")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewEmpName" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "到職日期")%></span>
+                            <span><%=PageLangs.Get("eform061_Hiredate", "到職日期")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewHireDate" runat="server"></aspxform:XLabel>
@@ -128,13 +129,13 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "部門")%></span>
+                            <span><%=PageLangs.Get("eform061_Dept", "部門")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewDeptName" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "職稱")%></span>
+                            <span><%=PageLangs.Get("eform061_Dutyscript", "職稱")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewDutyScript" runat="server"></aspxform:XLabel>
@@ -142,13 +143,13 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "員工編號")%></span>
+                            <span><%=PageLangs.Get("eform061_NewEmpno", "員工編號")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewEmpNo" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform061_HireDate", "學歷")%></span>
+                            <span><%=PageLangs.Get("eform061_Degree", "學歷")%></span>
                         </div>
                         <div class="col-4 ContentA AlignC">
                             <aspxform:XLabel ID="lblNewDegreeName" runat="server"></aspxform:XLabel>
@@ -209,19 +210,23 @@
                                     </div>
                                     <div class="row">
                                         <div class="col Title BrText">
-                                            <label id="lblLate_Times"></label><br/>
+                                            <label id="lblLate_Times"></label>
+                                            <br />
                                             <label id="lblLate_Score"></label>
                                         </div>
                                         <div class="col Title Border-left BrText">
-                                            <label id="lblSick_Times"></label><br />
+                                            <label id="lblSick_Times"></label>
+                                            <br />
                                             <label id="lblSick_Score"></label>
                                         </div>
                                         <div class="col Title Border-left BrText">
-                                            <label id="lblPersonal_Times"></label><br />
+                                            <label id="lblPersonal_Times"></label>
+                                            <br />
                                             <label id="lblPersonal_Score"></label>
                                         </div>
                                         <div class="col Title Border-left BrText">
-                                            <label id="lblAbsence_Times"></label><br />
+                                            <label id="lblAbsence_Times"></label>
+                                            <br />
                                             <label id="lblAbsence_Score"></label>
                                         </div>
                                         <div class="col Title Border-left" id="divApartTotal">
@@ -254,6 +259,7 @@
                     <div style="display: none;">
                         <input type="hidden" id="hfJsonFormData" runat="server">
                         <aspxform:XLabel ID="lblNewCocode" runat="server"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lblNewDeptNo" runat="server"></aspxform:XLabel>
                     </div>
                 </div>
             </section>
@@ -278,6 +284,9 @@
             //表單載入後事件
             var tempData = $("#hfJsonFormData").val();
             var loadedData = Ext.decode(tempData);
+
+            $('#Custom_Approve_XButton').removeClass('d-none');
+            $('#Custom_Agree_XButton').hide();
 
             $("#lblLate_Times").text(loadedData.FRM061.Late_Times + '次');
             $("#lblLate_Score").text('扣' + loadedData.FRM061.Late_Score);

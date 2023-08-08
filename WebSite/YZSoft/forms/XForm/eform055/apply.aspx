@@ -16,7 +16,7 @@
 <script runat="server">
     private string year;
     private string helf;
-    private string supervisorRank;
+    private string cocode;
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM055";
@@ -33,7 +33,6 @@
         txtDeptName.XDataBind = txtDeptName.GetBPMBindingString(masterTable);
         txtLeaderNo.XDataBind = txtLeaderNo.GetBPMBindingString(masterTable);
         txtLeaderName.XDataBind = txtLeaderName.GetBPMBindingString(masterTable);
-        txtLeaderRank.XDataBind = txtLeaderRank.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         txtDeptNo_D.XDataBind = txtDeptNo_D.GetBPMBindingString(d1Table);
@@ -43,6 +42,7 @@
         txtScore.XDataBind = txtScore.GetBPMBindingString(d1Table);
         txtGrade.XDataBind = txtGrade.GetBPMBindingString(d1Table);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
+        txtLeaderRank.XDataBind = txtLeaderRank.GetBPMBindingString(d1Table);
 
         PageInit(srv);
     }
@@ -52,9 +52,9 @@
 
         year = formData.FRM055.Year;
         helf = formData.FRM055.Helf;
-        supervisorRank = srv.GetSupervisorInfo(year, helf, formData.FRM055.LeaderNo).Rows[0]["user_role"].ToString();
+        cocode = formData.FRM055.CoCode;
 
-        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(year, helf, formData.FRM055.LeaderNo);
+        System.Data.DataTable dt = srv.GetGroupUnderSupervisor(cocode, year, helf, formData.FRM055.LeaderNo);
         var groups = new List<string>();
         foreach (System.Data.DataRow dr in dt.Rows)
         {
@@ -63,7 +63,7 @@
                 groups.Add(dr["groupid"].ToString());
             }
         }
-        var count = srv.GetEmployeesCountUnderSupervisor(year, helf, formData.FRM055.LeaderNo, groups);
+        var count = srv.GetEmployeesCountUnderSupervisor(cocode, year, helf, formData.FRM055.LeaderNo, groups);
 
         rptTab.DataSource = dt;
         rptTab.DataBind();
@@ -88,7 +88,7 @@
             Repeater rptDept = e.Item.FindControl("rptDept") as Repeater;
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var group = rowv["groupid"];
-            System.Data.DataTable dt = srv.GetDeptUnderSupervisoByGroup(year, helf, formData.FRM055.LeaderNo, group.ToString());
+            System.Data.DataTable dt = srv.GetDeptUnderSupervisoByGroup(cocode, year, helf, formData.FRM055.LeaderNo, group.ToString());
             if (dt.Rows.Count > 0)
             {
                 rptDept.DataSource = dt;
@@ -96,7 +96,7 @@
             }
 
             Repeater rptLeaderJobTitle = e.Item.FindControl("rptLeaderJobTitle") as Repeater;
-            dt = srv.GetApproveSettingByEmpNo(year, helf, formData.FRM055.LeaderNo, group.ToString());
+            dt = srv.GetApproveSettingByEmpNo(cocode, year, helf, formData.FRM055.LeaderNo, group.ToString());
             if (dt.Rows.Count > 0)
             {
                 rptLeaderJobTitle.DataSource = dt;
@@ -140,15 +140,16 @@
             var empno = rowv["empno"];
             var groupid = rowv["group_id"].ToString();
             var suvisor = rowv["suvisor"].ToString();
-            var target = srv.GetApproveCountByGroupId(year, helf, formData.FRM055.LeaderNo, groupid);
+            var surank = rowv["surank"].ToString();
+            var target = srv.GetApproveCountByGroupId(cocode, year, helf, formData.FRM055.LeaderNo, groupid);
             var hasRemark = false;
-            System.Data.DataTable dt = srv.GetScoreByEmpNo(year, helf, empno.ToString(), target, groupid);
+            System.Data.DataTable dt = srv.GetScoreByEmpNo(cocode, year, helf, empno.ToString(), target, surank);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderScore.DataSource = dt;
                 rptLeaderScore.DataBind();
             }
-            dt = srv.GetRemarkByEmpNo(year, helf, empno.ToString(), target, groupid, suvisor);
+            dt = srv.GetRemarkByEmpNo(cocode, year, helf, empno.ToString(), target, groupid, surank, suvisor);
             if (dt.Rows.Count > 0)
             {
                 rptLeaderRemark.DataSource = dt;
@@ -225,13 +226,15 @@
         var srv = new FRM055Service(_dbSrv);
         if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
         {
+            HtmlGenericControl hdSurank = e.Item.FindControl("hdSurank") as HtmlGenericControl;
             HtmlGenericControl showScore = e.Item.FindControl("showScore") as HtmlGenericControl;
             HtmlInputControl inputScore = e.Item.FindControl("inputScore") as HtmlInputControl;
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var rank = rowv["rank"].ToString();
             var score = rowv["score"].ToString().Contains("-") ? rowv["score"].ToString().Split('-')[1] : rowv["score"].ToString();
             var last_high = rowv["last_high"].ToString().Contains("-") ? rowv["last_high"].ToString().Split('-')[1] : rowv["last_high"].ToString();
-            if (rank == supervisorRank)
+            var surank = rowv["surank"].ToString();
+            if (rank == surank)
             {
                 showScore.Visible = false;
                 inputScore.Attributes["title"] = "inputScore";
@@ -244,6 +247,7 @@
                 {
                     inputScore.Attributes["value"] = last_high;
                 }
+                hdSurank.Attributes["title"] = "hdSurank";
             }
             else
             {
@@ -266,9 +270,10 @@
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var remark = rowv["remark"].ToString();
             var rank = rowv["rank"].ToString();
-            if (remark.Length > 0 || rank == supervisorRank)
+            var surank = rowv["surank"].ToString();
+            if (remark.Length > 0 || rank == surank)
             {
-                if (rank == supervisorRank)
+                if (rank == surank)
                 {
                     showRemark.Visible = false;
                     inputRemark.Attributes["title"] = "inputRemark";
@@ -301,7 +306,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform055.js?20230329001"></script>
+    <script src="../../scripts/eForm/eform055.js?20230705006"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -549,13 +554,14 @@
                                                         <div name="empscore" id="score_<%#Eval("empno") %>">
                                                             <div class="row TBNOborder">
                                                                 <div class="col-2 Title TBborder" name="deptinfo" title="<%#Eval("deptno") %>"><%#Eval("deptabbv") %></div>
-                                                                <div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><%#Eval("empnamec") %></div>
+                                                                <div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../eForm/HR/eForm/eform048_approve.aspx?FormStatus=FILED&FormInstSN=<%#Eval("v_serino") %>&doc_type=&cocode=<%#Eval("cocode") %>&empnoFor055=true"><%#Eval("empnamec") %></a></div>
                                                                 <div class="col-1 ContentA AlignC TBborder"><%#Eval("last_sign") != null && Eval("last_sign").ToString().IndexOf("-") > -1 ? Eval("last_sign").ToString().Split('-')[1] : "-" %></div>
                                                                 <div class="col-5">
                                                                     <div class="row">
                                                                         <asp:Repeater ID="rptLeaderScore" runat="server" OnItemDataBound="rptLeaderScore_ItemDataBound">
                                                                             <ItemTemplate>
                                                                                 <div class="col ContentA AlignC TBborder">
+                                                                                    <span id="hdSurank" class="hidden" runat="server"><%#Eval("surank") %></span>
                                                                                     <span id="showScore" runat="server"></span>
                                                                                     <input class="form-control AlignC" id="inputScore" runat="server" onchange="fillD1Table();countingRemarkedInDeptInfo();" />
                                                                                 </div>
@@ -640,7 +646,6 @@
                             <aspxform:XTextBox ID="txtDeptName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtLeaderNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtLeaderName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="txtLeaderRank" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             <table id="tableD1" runat="server" class="w-100">
                                 <tbody>
                                     <tr>
@@ -652,6 +657,7 @@
                                         <th style="background: #f6f6f6;">評分</th>
                                         <th style="background: #f6f6f6;">評等</th>
                                         <th style="background: #f6f6f6;">調整說明</th>
+                                        <th style="background: #f6f6f6;">主管層級</th>
                                     </tr>
                                     <tr>
                                         <td>
@@ -677,6 +683,9 @@
                                         </td>
                                         <td>
                                             <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        </td>
+                                        <td>
+                                            <aspxform:XTextBox ID="txtLeaderRank" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -729,6 +738,10 @@
                     diffDistribu(groups[i].id.replace('deptlist_', ''));
                 }
             });
+            resultMsg = {
+                DMB005Success:'<%= PageLangs.Get("eform055_update_dmb005_success","儲存成功!") %>',
+                DMB005Failed:'<%= PageLangs.Get("eform055_update_dmb005_failed","儲存失敗!") %>',
+        };
         </script>
     </form>
 </body>

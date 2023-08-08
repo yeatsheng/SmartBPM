@@ -332,16 +332,18 @@ public class SharedService
     /// 取得附加檔案相關資訊
     /// </summary>
     /// <param name="taskId"></param>
+    /// <param name="對應資料表"></param>
+    /// <param name="對應資料欄位"></param>
     /// <returns></returns>
-    public IEnumerable<AttachFileModel> GetAttachFileInfo(int taskId)
+    public IEnumerable<AttachFileModel> GetAttachFileInfo(int taskId, string bindTable, string bindCol)
     {
-        var sql = @"
+        var sql = string.Format(@"
             select a.FileID, u.DisplayName + '('+u.Account+')' as OwnerName
-            from TOPCO_BPM.dbo.APP_EFORM_COMMON c
-            inner join BPMDB.dbo.YZAppAttachment a on CHARINDEX(a.FileID,c.AttachFiles) > 0
+            from TOPCO_BPM.dbo.{0} c
+            inner join BPMDB.dbo.YZAppAttachment a on CHARINDEX(a.FileID,c.{1}) > 0
             inner join BPMDB.dbo.BPMSysUsers u on u.Account = a.OwnerAccount
             where c. TaskID = @taskId
-        ";
+        ", bindTable, bindCol);
         var sqlParams = new
         {
             taskId = taskId

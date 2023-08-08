@@ -26,7 +26,7 @@ public class Shared : YZServiceHandler
     public object getBPRoleUser(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var cocode = yzReq.GetString("cocode", "A");
+        var cocode = yzReq.GetString("rolecocode", "A");
         var roleid = yzReq.GetString("roleid");
         var members = _bpmSrv.GetBPRoleUser(cocode, roleid);
         var data = members.Select(m => new
@@ -64,7 +64,25 @@ public class Shared : YZServiceHandler
         {
             if (data.taskid.HasValue)
             {
-                _bpmClientSrv.HandleTask(conn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+                try
+                {
+                    _bpmClientSrv.HandleTask(conn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+                }
+                catch (BPM.BPMException bpmEx)
+                {
+                    switch (bpmEx.ExceptionType)
+                    {
+                        case BPM.BPMExceptionType.TaskDeleteErrPermDenied:
+                            _logSrv.Log(Topco.Utility.Services.LogLevel.Warning, bpmEx, string.Format("{0}刪除表單失敗，啟用共用帳號協助刪除", conn.UID));
+                            using (var svConn = _bpmClientSrv.GetConnection(_configSrv.GetSetting("BPMServerName"), _configSrv.GetSetting("BPMServerUID"), _configSrv.GetSetting("BPMServerPWD"), _configSrv.GetSetting("BPMServerPort")))
+                            {
+                                _bpmClientSrv.HandleTask(svConn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+                            }
+                            break;
+                        default:
+                            throw bpmEx;
+                    }
+                }
             }
 
             if (!string.IsNullOrEmpty(data.dfaftid))
@@ -208,7 +226,7 @@ public class Shared : YZServiceHandler
 
             if (data == null || !data.taskid.HasValue) return null;
 
-            return _sharedSrv.GetAttachFileInfo(data.taskid.Value);
+            return _sharedSrv.GetAttachFileInfo(data.taskid.Value, data.BindTable, data.BindColumn);
         }
         catch (Exception ex)
         {

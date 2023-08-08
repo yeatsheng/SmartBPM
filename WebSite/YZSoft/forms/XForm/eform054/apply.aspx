@@ -288,8 +288,8 @@
                         <ul class="ListText font-red" style="color:#831E16">
                          <li><%=PageLangs.Get("EForm054_caption_10", "2.1.不符上述免費停放之條件但有車位需求者，得依規定提出租用申請，車位不足時採抽籤方式決定，每月酌收NT$1,000元。")%></li>
                          <li><%=PageLangs.Get("EForm054_caption_11", "2.2.收費停車位申請時間：")%></li>
-                            <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_12", "上半年: 每年12月1日~20日，使用期間：1月~6月")%></li>
-                            <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_13", "下半年: 每年6月1日~20日，使用期間：7月~12月")%></li>
+                            <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_12", "上半年: 每年11月12日~12月12日，使用期間：1月~6月")%></li>
+                            <li>&nbsp;&nbsp; <%=PageLangs.Get("EForm054_caption_13", "下半年: 每年5月12日~6月12日，使用期間：7月~12月")%></li>
                          <li><%=PageLangs.Get("EForm054_caption_14", "2.3.申請人須以申請單上之車牌號碼停入所屬停車位(特殊狀況請先通知行政總務，請警衛放行)")%></li>
                         </ul>
 
@@ -362,7 +362,7 @@
                 ddlAnnounceRangeValue: '<%= PageLangs.Get("EForm054_AnnounceRangeValue","請選擇申請種類") %>',
                 rblCarClassValue: '<%= PageLangs.Get("EForm054_CarClassValue","請選擇車輛類別") %>',
                 txtCarTypeValue: '<%= PageLangs.Get("EForm054_CarTypeValue","請填寫車輛型式") %>',
-                errCarportType: '<%= PageLangs.Get("EForm054_CarportType","收費停車位，申請時間為每年12月1日~20日或6月1日~20日。") %>',
+                errCarportType: '<%= PageLangs.Get("EForm054_CarportType","收費停車位，申請時間為每年11月12日~12月12日或5月12日~6月12日。") %>',
                 errCarportTypeTEST: '<%= PageLangs.Get("EForm054_CarportTypeTEST","測試收費停車日期限制") %>',
                 ddlCarTypeValue: '<%= PageLangs.Get("EForm054_CarTypeValue","請選擇車輛型式") %>',
                 txtCarCCValue: '<%= PageLangs.Get("EForm054_CarCCValue","請填寫排氣量") %>',
@@ -375,6 +375,6 @@
         });
 
     </script>
-    <script src="../../scripts/eForm/eform054.js?20230207008"></script>
+    <script src="../../scripts/eForm/eform054.js?20230525001"></script>
 </body>
 </html>
