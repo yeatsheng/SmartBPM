@@ -1090,6 +1090,7 @@ function GetReportNo(target,val) {
             });
             TOPCO.showLoading(false);
             $(target).find('select').val(val);
+            $(target).parent().find('#hidChangeData1 textarea').val($(target).find('select option:selected').text());
         },
         error: function (jqXHR, textStatus, errorThrown) {
             TOPCO.showLoading(false);
