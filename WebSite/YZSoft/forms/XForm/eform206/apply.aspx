@@ -51,14 +51,12 @@
         ddlNoticeImportant.XDataBind = ddlNoticeImportant.GetBPMBindingString(masterTable);
         txtNoticeImportantName.XDataBind = txtNoticeImportantName.GetBPMBindingString(masterTable);
         txtInternalLogin.XDataBind = txtInternalLogin.GetBPMBindingString(masterTable);
-       // chlInternalLoginlist.XDataBind = chlInternalLoginlist.GetBPMBindingString(masterTable);
+        txtInternalLoginName.XDataBind = txtInternalLoginName.GetBPMBindingString(masterTable);
         chkInternalLogin1.XDataBind = chkInternalLogin1.GetBPMBindingString(masterTable);
         chkInternalLogin2.XDataBind = chkInternalLogin2.GetBPMBindingString(masterTable);
         chkInternalLogin3.XDataBind = chkInternalLogin3.GetBPMBindingString(masterTable);
 
         txtNoticeImportantName.Express = string.Format("javascript('NoticeImportantChange',{0})", ddlNoticeImportant.XDataBind);       
-        //txtInternalLogin.Express = string.Format("javascript('InternalLoginChange',{0})", chlInternalLoginlist.XDataBind);
-        //txtInternalLoginName.Express = string.Format("javascript('InternalLoginNameChange',{0})", chlInternalLoginlist.XDataBind);
         txtInternalLogin1.Express = string.Format("javascript('InternalLoginChange',{0})", chkInternalLogin1.XDataBind);
         txtInternalLogin2.Express = string.Format("javascript('InternalLoginChange',{0})", chkInternalLogin2.XDataBind);
         txtInternalLogin3.Express = string.Format("javascript('InternalLoginChange',{0})", chkInternalLogin3.XDataBind);
@@ -79,7 +77,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform206.js?223"></script>
+    <script src="../../scripts/eForm/eform206.js?2234"></script>
 </head>
 <body>
     <form runat="server">

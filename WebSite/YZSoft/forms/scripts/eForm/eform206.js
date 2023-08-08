@@ -2,9 +2,6 @@
     if (!validation(data)) return false;
 
 
-    return false;
-
-
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm206.ashx?method=DoTransaction', data['FormData']);
