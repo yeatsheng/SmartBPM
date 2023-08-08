@@ -129,15 +129,33 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             if (!string.IsNullOrEmpty(userInfo.Practice_Coabbv)) lblApplyDeptName.Text = string.Format("{0}({1})", lblApplyDeptName.Text, userInfo.Practice_Coabbv);
 
             hidApplyDeptName.Text = lblApplyDeptName.Text;
-            lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
-            hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
+            lblHireDate.Text = userInfo.HireDate.FormatString();
+
+            try
+            {
+                hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
+            }
+            catch (Exception)
+            {
+
+            }
+            
             lblTitle.Text = userInfo.UserDutyScript;
             lblEStatusName.Text = userInfo.EstatusName;
             hidEStatus.Text = userInfo.Estatus;
             lblDclass.Text = userInfo.DclassName;
             hidDclass.Text = userInfo.Dclass;
             lblGHireDate.Text = userInfo.GHireDate;
-            hidGHireDate.Text = userInfo.GHireDate.ToDatetime().ToString();
+
+            try
+            {
+                hidGHireDate.Text = userInfo.GHireDate.ToDatetime().ToString();
+            }
+            catch (Exception)
+            {
+                
+            }
+            
             lblWorkYears.Text = userInfo.WorkYears;
             hidCoCode.Text = userInfo.CoCode;
 
@@ -149,30 +167,32 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
             lbPriority.Visible = false;
 
-            /* 暫時先將申請部門切換處理關閉，後續待其他狀況時再做調整跟處理
-            var deptDic = new Dictionary<string, string>();
-            if (_bpmSrv.HasMultipleDept(userInfo.CoCode, userInfo.UserID, out deptDic, IsShowPracticeDept))
-            {
-                divSignleDept.Visible = false;
-                divMutipleDept.Visible = true;
-                foreach (var item in deptDic)
+            #region 暫時先將申請部門切換處理關閉，後續待其他狀況時再做調整跟處理
+            /* 
+                var deptDic = new Dictionary<string, string>();
+                if (_bpmSrv.HasMultipleDept(userInfo.CoCode, userInfo.UserID, out deptDic, IsShowPracticeDept))
                 {
-                    ddlApplyDeptNO.Items.Add(new ListItem
+                    divSignleDept.Visible = false;
+                    divMutipleDept.Visible = true;
+                    foreach (var item in deptDic)
                     {
-                        Text = item.Value,
-                        Value = item.Key,
-                        Selected = item.Key == userInfo.UserDeptNo
-                    });
+                        ddlApplyDeptNO.Items.Add(new ListItem
+                        {
+                            Text = item.Value,
+                            Value = item.Key,
+                            Selected = item.Key == userInfo.UserDeptNo
+                        });
+                    }
+                    hidApplyDeptName.HiddenExpress = string.Format("javascript('setApplyDeptNO',{0})", ddlApplyDeptNO.XDataBind);
+                    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+                    {
+                        var deptnos = deptDic.Select(x => x.Key).ToList();
+                        var userInfos = _tamSrv.GetUserProfiles(ee, userInfo.CoCode, userInfo.UserID).Where(x => deptnos.Contains(x.UserDeptNo));
+                        MultipleDeptInfos = YZJsonHelper.JsonSerializer(userInfos);
+                    }
                 }
-                hidApplyDeptName.HiddenExpress = string.Format("javascript('setApplyDeptNO',{0})", ddlApplyDeptNO.XDataBind);
-                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-                {
-                    var deptnos = deptDic.Select(x => x.Key).ToList();
-                    var userInfos = _tamSrv.GetUserProfiles(ee, userInfo.CoCode, userInfo.UserID).Where(x => deptnos.Contains(x.UserDeptNo));
-                    MultipleDeptInfos = YZJsonHelper.JsonSerializer(userInfos);
-                }
-            }
-            */
+                */
+            #endregion
         }
 
         switch (DisplayStyle)

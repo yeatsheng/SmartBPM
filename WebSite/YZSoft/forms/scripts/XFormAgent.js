@@ -2354,7 +2354,6 @@ Ext.define('YZSoft.XForm.Agent', {
 
                 TOPCO.log(TOPCO.LogLevel.Warning, (errorMessage + '\n' + err.stack));
 
-                //TODO 輸出錯誤訊息調整
                 errorMessage = '執行期間出錯，請再試一次';
                 Ext.log({
                     msg: errorMessage,
@@ -3130,7 +3129,7 @@ YZSoft.TOPCO.Custom_init = function () {
     //if (YZSoft.TOPCO.Custom_RecedeBack_XButton !== undefined) YZSoft.TOPCO.Custom_RecedeBack_XButton.style.display = 'none';
     //if (YZSoft.TOPCO.Custom_RecedeBack_XDropDownLis !== undefined) YZSoft.TOPCO.Custom_RecedeBack_XDropDownLis.style.display = 'none';
     if (YZSoft.TOPCO.Custom_Pickback_XButton !== undefined) YZSoft.TOPCO.Custom_Pickback_XButton.style.display = 'none';
-   
+
     // 表單參數    
     YZSoft.TOPCO.params = window.frameElement.containerPanel.config.params;
 
@@ -3171,7 +3170,7 @@ YZSoft.TOPCO.Custom_init = function () {
         // 退回某節點選單
         if (this.HiddenReBackRestartUI && YZSoft.TOPCO.Custom_RecedeBack_XDropDownList !== undefined) {
             YZSoft.TOPCO.RecedeBackButtonList_init(YZSoft.TOPCO.Custom_RecedeBack_XDropDownList);
-            
+
             if ($(YZSoft.TOPCO.Custom_RecedeBack_XDropDownList).find('select option').length > 0)
                 $('#divRecedeBack').removeClass('d-none');
         }
@@ -3305,9 +3304,10 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
 
             Ext.each(action.result.children, function (data, index, countriesItSelf) {
                 if (data) {
+                    if (data.OwnerAccount === undefined || countriesItSelf === undefined) return;
 
                     //批次發單申請人同收件人，不顯示第一關選項
-                    if (index === 0 && data.AgentAccount == 'sa' && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
+                    if (index === 0 && data.AgentAccount == 'sa' && countriesItSelf[index + 1] !== undefined && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
 
                     if (isBreak === true) return;
 
@@ -3347,7 +3347,9 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
             $(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find('option:last').prop("selected", true);
         },
         failure: function (action) {
-            YZSoft.alert(action.result.errorMessage);
+            TOPCO.log(TOPCO.LogLevel.Warning, action.result.errorMessage);
+            errorMessage = '執行期間出錯，請再試一次';
+            YZSoft.alert(errorMessage);
         }
     });
 
@@ -3483,6 +3485,16 @@ YZSoft.TOPCO.Custom_RecedeRestart_Function = function (btn_ele) {
                     },
                     success: function (action) {
 
+                        try {
+                            if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && TOPCO.FnAfterRecedeApply(action) === false) {
+                                TOPCO.stepRollBack();
+                                return;
+                            }
+                        } catch (e) {
+                            TOPCO.stepRollBack();
+                            throw e;
+                        }
+
                         if (YZSoft.TOPCO.HiddenPostResultMessage) {
                             me.fireEventExt('modified', 'RecedeRestart');
                             me.fireEventExt('afterRecedeRestart');
@@ -3559,6 +3571,20 @@ YZSoft.TOPCO.Custom_RecedeBack_Function = function (btn_ele) {
                         start: 0
                     },
                     success: function (action) {
+
+                        try {
+                            if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && action.result.tosteps.indexOf('開始') >= 0 && TOPCO.FnAfterRecedeApply(action) === false) {
+                                TOPCO.stepRollBack();
+                                return;
+                            }
+                            if (action.result.success && TOPCO.FnAfterRecedeOther !== undefined && action.result.tosteps.indexOf('開始') < 0 && TOPCO.FnAfterRecedeOther(action) === false) {
+                                TOPCO.stepRollBack();
+                                return;
+                            }
+                        } catch (e) {
+                            TOPCO.stepRollBack();
+                            throw e;
+                        }
 
                         if (YZSoft.TOPCO.HiddenPostResultMessage) {
                             me.fireEventExt('modified', 'RecedeBack');

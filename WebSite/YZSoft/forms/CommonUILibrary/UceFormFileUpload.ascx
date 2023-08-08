@@ -3,25 +3,34 @@
 
 <div class="row TBborder" id="divFormFileUpload">
     <div class="col-2 Title bg-gray">
-        <%= PageLangs.Get("EForm_AttachFile","附加檔案") %>
+        <%= LabelName %>
     </div>
     <div class="col-10 ContentB BrText">
         <aspxform:XAttachments ID="attAttachFiles" runat="server" Width="100%"></aspxform:XAttachments>
         <p class="TableText font-red"><%= UnderHint %></p>
     </div>
 </div>
+<style>
+    .yz-xform-attachments-cnt.yz-xform-attachments-bahavior-normal {
+        display: block;
+    }
+</style>
 <script>
+    if (TOPCO.ShowUploaderInfo === undefined) TOPCO.ShowUploaderInfo = {};
 
-    TOPCO.ShowUploaderInfo = function (files) {
+    TOPCO.ShowUploaderInfo["<%= this.ID %>"] = function (files, target) {
         var isShowUploader = "<%= IsShowUploader %>".toLowerCase() == true.toString();
-
         if (isShowUploader === false || files === undefined || files.length === 0) return;
 
         var tid = TOPCO.getUrlParams().tid;
 
         if (isNaN(tid)) return;
 
-        var postData = { taskid: tid };
+        var postData = {
+            taskid: tid,
+            bindTable: "<%= BindTable %>",
+            bindColumn: "<%= BindColumn %>"
+        };
         $.ajax({
             type: 'Post',
             url: '../../Handlers/Shared.ashx?method=AttachFileInfo',
@@ -34,7 +43,6 @@
                         alert(data.errorMessage);
                         return;
                     }
-                   
                     for (var i = 0; i < data.length; i++) {
                         var info = data[i];
                         $('div[fileid="' + info.FileID + '"] a span.size').before(' <span class="uploader"><i class="fa fa-user"></i> ' + info.OwnerName + '</span>');

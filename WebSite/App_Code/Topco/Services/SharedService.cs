@@ -1,10 +1,13 @@
 ﻿using BPM.Client;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.UI;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
@@ -15,10 +18,12 @@ public class SharedService
 {
     private readonly IDbService _dbSrv;
     private readonly ILogService _logSrv;
+    private readonly BPMService _bpmSrv;
     public SharedService()
     {
         _dbSrv = new DbService();
         _logSrv = new LogService();
+        _bpmSrv = new BPMService(_dbSrv);
     }
 
     /// <summary>
@@ -332,16 +337,18 @@ public class SharedService
     /// 取得附加檔案相關資訊
     /// </summary>
     /// <param name="taskId"></param>
+    /// <param name="對應資料表"></param>
+    /// <param name="對應資料欄位"></param>
     /// <returns></returns>
-    public IEnumerable<AttachFileModel> GetAttachFileInfo(int taskId)
+    public IEnumerable<AttachFileModel> GetAttachFileInfo(int taskId, string bindTable, string bindCol)
     {
-        var sql = @"
+        var sql = string.Format(@"
             select a.FileID, u.DisplayName + '('+u.Account+')' as OwnerName
-            from TOPCO_BPM.dbo.APP_EFORM_COMMON c
-            inner join BPMDB.dbo.YZAppAttachment a on CHARINDEX(a.FileID,c.AttachFiles) > 0
+            from TOPCO_BPM.dbo.{0} c
+            inner join BPMDB.dbo.YZAppAttachment a on CHARINDEX(a.FileID,c.{1}) > 0
             inner join BPMDB.dbo.BPMSysUsers u on u.Account = a.OwnerAccount
             where c. TaskID = @taskId
-        ";
+        ", bindTable, bindCol);
         var sqlParams = new
         {
             taskId = taskId
@@ -530,5 +537,82 @@ public class SharedService
         #endregion
 
         return defResult;
+    }
+    /// 將指定使用者控件轉換輸出成html格式
+    /// </summary>
+    /// <param name="ctrlPath"></param>
+    /// <param name="ctrlProps"></param>
+    /// <param name="ctrlPrefixPath"></param>
+    /// <returns></returns>
+    public string ConvertUserCtrlToHtml(string ctrlPath, object ctrlProps = null, string ctrlPrefixPath = "~/YZSoft/forms/CommonUILibrary")
+    {
+        var uc = new UserControl();
+        var fullPath = ctrlPrefixPath + ctrlPath;
+        var ctrl = uc.LoadControl(fullPath);//載入對應的控件
+        var html = string.Empty;
+
+        if (ctrlProps != null)
+        {
+            var ctrlType = ctrl.GetType();
+            var props = ctrlProps.GetType().GetProperties();
+            foreach (var prop in props)
+            {
+                var name = prop.Name;
+                var value = prop.GetValue(ctrlProps, null);
+                ctrlType.GetProperty(prop.Name).SetValue(ctrl, value, null);
+            }
+        }
+
+        ctrl.DataBind();
+        using (var myTextWriter = new StringWriter(new StringBuilder()))
+        using (var myWriter = new HtmlTextWriter(myTextWriter))
+        {
+            ctrl.RenderControl(myWriter);//輸出控件html格式
+            html = myTextWriter.ToString();
+        }
+
+        return html;
+    }
+    /// <summary>
+    /// 針對特定表單刪除後資料同步處理
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <exception cref="MissingMethodException"></exception>
+    public void DoExtAfterFormDelete(int taskId)
+    {
+        var className = string.Empty;
+        try
+        {
+            var procName = _bpmSrv.GetProcessNameByTaskId(taskId);
+            className = string.Format("{0}Service", procName.Replace("eform", "FRM"));
+            var type = Type.GetType(className);
+
+            if (type == null) return;
+
+            var methodInfo = type.GetMethod("AfterFormDelete");
+
+            if (methodInfo == null) return;
+
+            var methodParams = methodInfo.GetParameters();
+
+            if (methodParams.Length == 0) throw new Exception("方法參數不符合規範");
+
+            if (methodParams.FirstOrDefault().ParameterType != typeof(int)) throw new Exception("方法參數不符合規範");
+
+            var instance = Activator.CreateInstance(type);
+            var parameters = new List<object>();
+
+            parameters.Add(taskId);
+
+            methodInfo.Invoke(instance, parameters.ToArray());
+        }
+        catch (MissingMethodException mmex)
+        {
+            throw new MissingMethodException(string.Format("表單刪除後資料同步處理失敗({0})：{1}", className, mmex.Message));
+        }
+        catch (NotImplementedException)
+        {
+
+        }
     }
 }

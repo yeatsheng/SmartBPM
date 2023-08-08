@@ -58,6 +58,7 @@
             hfIsReject.Value = "Y";
         }
         hfTempData.Value = GetJsonFormData<Form029Data>();
+        hfIsAccounttingDept.Value = srv.IsAccountingDept(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID) ? "Y" : "N";
 
         // 多國語處理
         InitializeLang();
@@ -146,7 +147,7 @@
                         </div>
                         <div class="col-10 ContentB BrText">
                             <asp:DropDownList CssClass="form-select" ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
-                                onchange="changeSystemId();">
+                                onchange="changeSystemId(false);">
                             </asp:DropDownList>
                             <p class="TableText font-red" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
                         </div>
@@ -365,7 +366,8 @@
                 <input type="hidden" id="hfTempData" runat="server">
                 <input type="hidden" id="hfDataPid" runat="server">
                 <input type="hidden" id="hfDataTid" runat="server">
-                <input type="hidden" id="hfIsReject" runat="server">
+                <input type="hidden" id="hfIsReject" runat="server" value = "N">
+                <input type="hidden" id="hfIsAccounttingDept" runat="server" value = "N">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -390,10 +392,12 @@
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
                 virustotalAlert1: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert1", "請選取Virustotal初步判定結果。") %>',
                 virustotalAlert2: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert2", "請附件提供Virustotal初步判定結果圖檔。") %>',
-                scanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>'
+                scanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>',
+                overCopyEndDate: '<%=PageLangs.Get("EForm029_Msg_OverCopyEndDate", "資料複製作業期間的開始日期不得大於結束日期！") %>',
+                overMaxCopyDate: '<%=PageLangs.Get("EForm029_Msg_OverCopyRange", "資料複製作業期間最多開放一年！") %>'
             };
         });
     </script>
-    <script src="../../scripts/eForm/eForm029.js"></script>
+    <script src="../../scripts/eForm/eForm029.js?20230523"></script>
 </body>
 </html>

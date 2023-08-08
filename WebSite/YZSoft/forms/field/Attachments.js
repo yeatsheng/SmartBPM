@@ -179,12 +179,12 @@ Ext.define('YZSoft.forms.field.Attachments', {
             div, cls;
 
         var html = '<div uploadid="{0}" fileid="{1}" class="{2}">' +
-                    '<a href="javascript:void(0)" class="link" style="background-image: url({3})">' +
-                        '<span class="flag"></span>{4}<span class="size">- {5}</span>' +
-                    '</a>' +
-                    '<b></b>' +
-                    '<span class="del yz-xform-field-notprint"></span>' +
-                    '<div>';
+            '<a href="javascript:void(0)" class="link" style="background-image: url({3})">' +
+            '<span class="flag"></span>{4}<span class="size">- {5}</span>' +
+            '</a>' +
+            '<b></b>' +
+            '<span class="del yz-xform-field-notprint"></span>' +
+            '<div>';
 
         switch (file.state) {
             case 'queued':
@@ -337,7 +337,10 @@ Ext.define('YZSoft.forms.field.Attachments', {
                 });
                 me.updateValue();
 
-                if (typeof (TOPCO.ShowUploaderInfo) === 'function') TOPCO.ShowUploaderInfo(action.result.files);                
+                var matchCrlId = me.dom.id.split('_')[0];
+                if (TOPCO.ShowUploaderInfo === undefined || TOPCO.ShowUploaderInfo[matchCrlId] === undefined) return;
+
+                TOPCO.ShowUploaderInfo[matchCrlId](action.result.files, me.dom);
             },
             failure: function (action) {
                 me.updateValue();
