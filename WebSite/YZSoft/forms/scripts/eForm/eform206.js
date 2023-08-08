@@ -1,0 +1,150 @@
+﻿function applyDoTransaction(data) {
+    if (!validation(data)) return false;
+
+
+    return false;
+
+
+    TOPCO.tempData = data;
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm206.ashx?method=DoTransaction', data['FormData']);
+
+    if (resultData == null) {
+        return false;
+    }
+    //將要寫入的資料補充進去
+
+    TOPCO.setFormValue('FRM206', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM206', 'DestinationUserB', resultData.DestinationUserB);
+    TOPCO.setFormValue('FRM206', 'DestinationUserFinishA', resultData.DestinationUserFinishA);
+    return true;
+}
+
+function validation(data) {
+    var result = true;
+    var msg = '';
+    var frm206 = data['FormData']['FRM206'];
+    debugger;
+    $("div[id=lblNoticeImportantTitle]").find('span').removeClass('font-red');
+    $("div[id=lblInternalLoginTitle]").find('span').removeClass('font-red');
+    $("div[id=lblNoticeDateTitle]").find('span').removeClass('font-red');
+    $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
+    $("div[id=lblPlatNameTitle]").find('span').removeClass('font-red');
+    $("div[id=lblPlatSiteTitle]").find('span').removeClass('font-red');
+    $("div[id=lblNoticeListTitle]").find('span').removeClass('font-red');
+
+    if (frm206['NoticeImportant'] == '-1') {
+        result = false;
+        msg += validateMsg['NoNoticeImportantValue'] + '\n';
+        $("div[id=lblNoticeImportantTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#ddlNoticeImportant').focus();
+        return false;
+    }
+    if (frm206['NoticeImportant'] =='2' &&(frm206['InternalLogin'] == '' || frm206['InternalLogin'].trim().length == 0)) {
+        result = false;
+        msg += validateMsg['NoInternalLoginValue'] + '\n';
+        $("div[id=lblInternalLoginTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#chlInternalLogin').focus();
+        return false;
+    }
+    if (frm206['NoticeDate'] == '' || frm206['NoticeDate'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NoNoticeDateValue'] + '\n';
+        $("div[id=lblNoticeDateTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#dtpNoticeDate').focus();
+        return false;
+    }
+    if (frm206['Topic'] == '' || frm206['Topic'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NoTopicValue'] + '\n';
+        $("div[id=lblTopicTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#txtTopic').focus();
+        return false;
+    }
+    if (frm206['PlatName'] == '' || frm206['PlatName'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NoPlatNameValue'] + '\n';
+        $("div[id=lblPlatNameTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#txtPlatName').focus();
+        return false;
+    }
+    if (frm206['PlatSite'] == '' || frm206['PlatSite'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NanPlatSiteValue'] + '\n';
+        $("div[id=lblPlatSiteTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#txtPlatSite').focus();
+        return false;
+    }
+    if (frm206['NoticeList'] == '' || frm206['NoticeList'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NanNoticeListValue'] + '\n';
+        $("div[id=lblNoticeListTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#txtNoticeList').focus();
+        return false;
+    }
+
+    return result;
+}
+
+
+
+
+
+//判斷ddlNoticeImportant是否為內部授權
+function NoticeImportantChange(val, str, el) {
+    var selectval = $(el).parent().find('select option:selected').text();
+    debugger;
+   // $(el).find('input').val($(el).parent().find('select option:selected').text());
+    if (selectval == '內部授權') {
+        $("#InternalLogin").show();//登入方式
+    }
+    else {
+        $("#InternalLogin").hide();
+        $("input[name='chkInternalLogin1']").prop("checked", false);
+        $("input[name='chkInternalLogin2']").prop("checked", false);
+        $("input[name='chkInternalLogin3']").prop("checked", false);
+    }
+    
+    return selectval;
+}
+function InternalLoginChange(val, str, el) {
+    debugger;
+    var realval = "";
+    var realName = "";
+    for (var i = 1; i <= 3; i++) {
+        var InternalLogin = $("input[name='chkInternalLogin" + i.toString() + "']").prop('checked');
+        var InternalLoginName=$("input[name='chkInternalLogin" + i.toString() + "']")[0].nextSibling.outerText;
+        if (InternalLogin == true) {
+            if (realval == "") {
+                realval = i.toString();
+                realName = InternalLoginName;
+            }
+            else {
+                realval = realval + ";" + i.toString();
+                realName = realName+"|"+InternalLoginName;
+            }
+        }
+    }
+    $("div[id=txtInternalLogin]").find('input').val(realval);
+    $("div[id=txtInternalLoginName]").find('input').val(realName);
+    return val;
+}
+
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+
+
+
+
