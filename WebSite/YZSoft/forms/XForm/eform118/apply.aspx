@@ -45,7 +45,9 @@
 
         lblPassCanChangeTitle.Text = PageLangs.Get("eform118_PassCanChange", "密碼能變更");
         rblPassCanChange.XDataBind = rblPassCanChange.GetBPMBindingString(masterTable);
-
+        rblPassCanChange.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassCanChange_{0}", 1), "能"), "1"));
+        rblPassCanChange.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassCanChange_{0}", 0), "不能"), "0"));
+        //PageLangs.Get(string.Format("eform005_ReportToChairman_{0}", listItem.Value), listItem.Text);
 
         lblPassLengthTitle.Text = PageLangs.Get("eform118_PassLength", "密碼長度");
         lblPassLengthSubTitle.Text = PageLangs.Get("eform118_PassLengthSub", "個字元");
@@ -55,11 +57,33 @@
         lblPassUpdateFreqTitle.Text = PageLangs.Get("eform118_PassUpdateFreq", "密碼更新頻率");
         ddlPassUpdateFreq.XDataBind = ddlPassUpdateFreq.GetBPMBindingString(masterTable);
         hidPassUpdateFreqName.XDataBind = hidPassUpdateFreqName.GetBPMBindingString(masterTable);
+        //<asp:ListItem Value=""></asp:ListItem>
+        //<asp:ListItem Value="1">一個月</asp:ListItem>
+        //<asp:ListItem Value="2">三個月</asp:ListItem>
+        //<asp:ListItem Value="3">六個月</asp:ListItem>
+        //<asp:ListItem Value="4">十二個月</asp:ListItem>
+        ddlPassUpdateFreq.Items.Add(new ListItem("", ""));
+        ddlPassUpdateFreq.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassUpdateFreq_{0}", 1), "一個月"), "1"));
+        ddlPassUpdateFreq.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassUpdateFreq_{0}", 2), "三個月"), "2"));
+        ddlPassUpdateFreq.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassUpdateFreq_{0}", 3), "六個月"), "3"));
+        ddlPassUpdateFreq.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassUpdateFreq_{0}", 4), "十二個月"), "4"));
         hidPassUpdateFreqName.HiddenExpress = string.Format("javascript('PassUpdateFreqChange',{0})", ddlPassUpdateFreq.XDataBind);
 
         lblPassFormatTitle.Text = PageLangs.Get("eform118_PassFormat", "密碼格式");
         ddlPassFormat.XDataBind = ddlPassFormat.GetBPMBindingString(masterTable);
         hidPassFormatName.XDataBind = hidPassFormatName.GetBPMBindingString(masterTable);
+        //<asp:ListItem Value=""></asp:ListItem>
+        // <asp:ListItem Value="1">數字</asp:ListItem>
+        //<asp:ListItem Value="2">大小寫英數字(不限制每種都有)</asp:ListItem>
+        //<asp:ListItem Value="3">大小寫英數字(三種都有)</asp:ListItem>
+        //<asp:ListItem Value="4">數字、特殊符號、大寫英文字(三種都有)</asp:ListItem>
+        //<asp:ListItem Value="5">大小寫英數字、特殊符號(四種都有)</asp:ListItem>
+        ddlPassFormat.Items.Add(new ListItem("", ""));
+        ddlPassFormat.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormatName_{0}", 1), "數字"), "1"));
+        ddlPassFormat.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormatName_{0}", 2), "大小寫英數字(不限制每種都有)"), "2"));
+        ddlPassFormat.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormatName_{0}", 3), "大小寫英數字(三種都有)"), "3"));
+        ddlPassFormat.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormatName_{0}", 4), "數字、特殊符號、大寫英文字(三種都有)"), "4"));
+        ddlPassFormat.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormatName_{0}", 5), "大小寫英數字、特殊符號(四種都有)"), "5"));
         hidPassFormatName.HiddenExpress = string.Format("javascript('PassFormatChange',{0})", ddlPassFormat.XDataBind);
 
         lblNowPasswordTitle.Text = PageLangs.Get("eform118_NowPassword", "現有密碼");
@@ -69,7 +93,14 @@
         lblPersonalUseTitle.Text = PageLangs.Get("eform118_PersonalUse", "帳號使用性質");
         rblPersonalUse.XDataBind = rblPersonalUse.GetBPMBindingString(masterTable);
         hidPersonalUseName.XDataBind = hidPersonalUseName.GetBPMBindingString(masterTable); //不取消載入後資料會被清空
+        //<asp:ListItem Value="A" Text="公司共用"></asp:ListItem>
+        //<asp:ListItem Value="B" Text="單位共用"></asp:ListItem>
+        //<asp:ListItem Value="C" Text="個人使用"></asp:ListItem>
+        rblPersonalUse.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormat_{0}", "A"), "公司共用"), "A"));
+        rblPersonalUse.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormat_{0}", "B"), "單位共用"), "B"));
+        rblPersonalUse.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormat_{0}", "C"), "個人使用"), "C"));
         hidPersonalUseName.HiddenExpress = string.Format("javascript('PersonalUseChange',{0})", rblPersonalUse.XDataBind);
+
 
         lblRemarksTitle.Text = PageLangs.Get("eform118_Remarks", "備註");
         txtRemarks.XDataBind = txtRemarks.GetBPMBindingString(masterTable);
@@ -84,8 +115,8 @@
 
         txtWorkScopeItemName1.XDataBind = txtWorkScopeItemName1.GetBPMBindingString(d1Table);
         txtWorkScopeItemName2.XDataBind = txtWorkScopeItemName2.GetBPMBindingString(d1Table);
-        //txtWorkScopeItemName1.HiddenExpress = string.Format("javascript('blurWorkScopeItemName',{0})", txtWorkScopeItemName1.XDataBind);
-        //txtWorkScopeItemName2.HiddenExpress = string.Format("javascript('blurWorkScopeItemName',{0})", txtWorkScopeItemName2.XDataBind);
+        //txtWorkScopeItemName1.HiddenExpress = string.Format("javascript('blurWorkScopeItemName',{0})", txtWorkScopeItemName1.XDataBind);//取消
+        //txtWorkScopeItemName2.HiddenExpress = string.Format("javascript('blurWorkScopeItemName',{0})", txtWorkScopeItemName2.XDataBind);//取消
 
         hidWorkScopeID1.Text = "1";
         lblWorkScopeName1.Value = PageLangs.Get("eform118_WorkScopeItemID", "一、接收、確認/回覆資訊");
@@ -250,8 +281,8 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPassCanChange" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="1" Text="能"></asp:ListItem>
-                                    <asp:ListItem Value="0" Text="不能"></asp:ListItem>
+                                    <%--   <asp:ListItem Value="1" Text="能"></asp:ListItem>
+                                    <asp:ListItem Value="0" Text="不能"></asp:ListItem>--%>
                                 </aspxform:XRadioButtonList>
                             </div>
                         </div>
@@ -272,11 +303,11 @@
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XDropDownList ID="ddlPassUpdateFreq" runat="server">
-                                    <asp:ListItem Value=""></asp:ListItem>
+                                    <%--   <asp:ListItem Value=""></asp:ListItem>
                                     <asp:ListItem Value="1">一個月</asp:ListItem>
                                     <asp:ListItem Value="2">三個月</asp:ListItem>
                                     <asp:ListItem Value="3">六個月</asp:ListItem>
-                                    <asp:ListItem Value="4">十二個月</asp:ListItem>
+                                    <asp:ListItem Value="4">十二個月</asp:ListItem>--%>
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidPassUpdateFreqName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -289,12 +320,12 @@
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XDropDownList ID="ddlPassFormat" runat="server">
-                                    <asp:ListItem Value=""></asp:ListItem>
+                                    <%--    <asp:ListItem Value=""></asp:ListItem>
                                     <asp:ListItem Value="1">數字</asp:ListItem>
                                     <asp:ListItem Value="2">大小寫英數字(不限制每種都有)</asp:ListItem>
                                     <asp:ListItem Value="3">大小寫英數字(三種都有)</asp:ListItem>
                                     <asp:ListItem Value="4">數字、特殊符號、大寫英文字(三種都有)</asp:ListItem>
-                                    <asp:ListItem Value="5">大小寫英數字、特殊符號(四種都有)</asp:ListItem>
+                                    <asp:ListItem Value="5">大小寫英數字、特殊符號(四種都有)</asp:ListItem>--%>
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidPassFormatName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -316,9 +347,9 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPersonalUse" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="A" Text="公司共用"></asp:ListItem>
+                             <%--       <asp:ListItem Value="A" Text="公司共用"></asp:ListItem>
                                     <asp:ListItem Value="B" Text="單位共用"></asp:ListItem>
-                                    <asp:ListItem Value="C" Text="個人使用"></asp:ListItem>
+                                    <asp:ListItem Value="C" Text="個人使用"></asp:ListItem>--%>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="hidPersonalUseName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -344,7 +375,7 @@
                                 <div class="text-left ">
                                     <aspxform:XTextBox ID="hidWorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
                                     <aspxform:XLabel ID="lblWorkScopeName1" runat="server">一、接收、確認/回覆資訊</aspxform:XLabel>
-                                        <aspxform:XCheckBoxList ID="cbxWorkScope1" runat="server" DataTextField="WorkScopeItemName" DataValueField="WorkScopeItemID"></aspxform:XCheckBoxList>
+                                    <aspxform:XCheckBoxList ID="cbxWorkScope1" runat="server" DataTextField="WorkScopeItemName" DataValueField="WorkScopeItemID"></aspxform:XCheckBoxList>
                                     <div class="form-inline">
                                         <aspxform:XTextBox ID="txtWorkScopeItemName1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                     </div>
@@ -357,19 +388,22 @@
                                     <aspxform:XTextBox ID="hidWorkScopeID2" runat="server" HiddenInput="true">2</aspxform:XTextBox>
                                     <aspxform:XLabel ID="lblWorkScopeName2" runat="server">二、查詢資訊</aspxform:XLabel>
                                     <aspxform:XCheckBoxList ID="cbxWorkScope2" runat="server" DataTextField="WorkScopeItemName" DataValueField="WorkScopeItemID"></aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox   ID="txtWorkScopeItemName2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtWorkScopeItemName2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <%--測試區塊--%>
-                    <table class="table" id="tableD1" runat="server" style="width: 100%">
+                    <table class="table d-none" id="tableD1" runat="server" style="width: 100%">
                         <thead>
                             <tr class="TBborder">
+                                <%--<td class="d-none" style="width: 100px;" id="thGno" runat="server"></td>--%>
                             </tr>
                         </thead>
                         <tbody>
                             <tr id="trData" class="BorderedA">
+                                <td class="BorderedA text-right">
+                                    <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                </td>
                                 <td class="BorderedA text-right">
                                     <aspxform:XLabel ID="hidWorkScopeID" runat="server"></aspxform:XLabel>
                                 </td>
@@ -387,7 +421,6 @@
                         <tfoot>
                         </tfoot>
                     </table>
-                    <%--測試區塊--%>
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <%--<uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>--%>
                     <%--<uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>--%>
@@ -432,7 +465,7 @@
                     txtB2BNameValue: '<%= PageLangs.Get("eform118_validate_txtB2BName","公司/網域名稱為必填！") %>',
                     txtB2BUrlValue: '<%= PageLangs.Get("eform118_validate_txtB2BUrl","B2B網址為必填！") %>',
                     txtAccountNameValue: '<%= PageLangs.Get("eform118_validate_txtAccountName","帳號總號為必填！") %>',
-                    txtSubAccountNameValue: '<%= PageLangs.Get("eform118_validate_txtSubAccountName","個別帳號為必填！") %>',
+<%--                    txtSubAccountNameValue: '<%= PageLangs.Get("eform118_validate_txtSubAccountName","個別帳號為必填！") %>',--%>
                     atcContactValue: '<%= PageLangs.Get("eform118_validate_atcContact","窗口人員為必填！") %>',
                     rblPassCanChangeValue: '<%= PageLangs.Get("eform118_validate_ rblPassCanChange","密碼能變更為必填！") %>',
 
@@ -454,35 +487,46 @@
                     txtB2BUrlRegexValue: '<%= PageLangs.Get("eform118_validate_txtB2BUrlRegexValue","B2B網址格式不正確") %>',
 
                 };
-                ////UI 控制
-                //$('#txtWorkScopeItemName1 input').attr('disabled', true);
-                //$('#txtWorkScopeItemName2 input').attr('disabled', true);
-                //if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
-                //    initWorkScopeCheckBoxData(agent['FormTablesByName']['FRM118_D1'].Rows);
-                //}
-                //function initWorkScopeCheckBoxData(data) {
-                //    for (var i = 0; i < data.length; i++) {
-                //        if (data[i].WorkScopeID == '1') {
-                //            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
-                //            if (data[i].WorkScopeItemID == '10') {
-                //                $('#txtWorkScopeItemName1 input').removeAttr('disabled');
-                //                $('#txtWorkScopeItemName1 input').val(data[i].WorkScopeItemName);
-                //            }
+                //UI 控制
+                $('#txtWorkScopeItemName1 input').attr('disabled', true);
+                $('#txtWorkScopeItemName2 input').attr('disabled', true);
+                if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
+                    initWorkScopeCheckBoxData(agent['FormTablesByName']['FRM118_D1'].Rows);
+                }
+                function initWorkScopeCheckBoxData(data) {
+                    for (var i = 0; i < data.length; i++) {
+                        if (data[i].WorkScopeID == '1') {
+                            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
+                            if (data[i].WorkScopeItemID == '10') {
+                                $('#txtWorkScopeItemName1 input').removeAttr('disabled');
+                                $('#txtWorkScopeItemName1 input').val(data[i].WorkScopeItemName);
+                                //$('#cbxWorkScope1').append('<input ID="txtabc" Type="text"> </input>').attr('BorderColor', '"#DCDCDC"').attr('BorderWidth', '"1"').attr('CssClass', '"w-100"');
+                                var $td = $('<td></td>')
+                                $td.append('<input ID="txtabc" Type="text"> </input>').attr('BorderColor', '"#DCDCDC"').attr('BorderWidth', '"1"').attr('CssClass', '"w-100"');
+                                $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").append($td);
+                            }
 
-                //        }
-                //        if (data[i].WorkScopeID == '2') {
-                //            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
-                //            if (data[i].WorkScopeItemID == '10') {
-                //                $('#txtWorkScopeItemName2 input').removeAttr('disabled');
-                //                $('#txtWorkScopeItemName2 input').val(data[i].WorkScopeItemName);
-                //            }
-                //        }
+                        }
+                        if (data[i].WorkScopeID == '2') {
+                            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
+                            if (data[i].WorkScopeItemID == '10') {
+                                $('#txtWorkScopeItemName2 input').removeAttr('disabled');
+                                $('#txtWorkScopeItemName2 input').val(data[i].WorkScopeItemName);
 
-                //    }
-                //    GetCheckBoxList();//依照勾選資料產生FRM118_D1
-                //}
+                            }
+                        }
 
-
+                    }
+                    GetCheckBoxList();//依照勾選資料產生FRM118_D1
+                }
+                var i = 0;
+                //綁定blur事件
+                $('#txtWorkScopeItemName1 input').on('blur', function () {
+                    GetCheckBoxList();
+                })
+                $('#txtWorkScopeItemName2 input').on('blur', function () {
+                    GetCheckBoxList();
+                })
             });
         </script>
     </form>

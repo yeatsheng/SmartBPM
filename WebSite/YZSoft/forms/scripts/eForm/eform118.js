@@ -1,6 +1,20 @@
 ﻿function applyDoTransaction(data, action) {
     var frm118 = data['FormData']['FRM118'];
+
     TOPCO.tempData = data;
+
+    //取得會簽人員
+    var cosignusers = TOPCO.getCosignUsers().map(function (cos) {
+        return cos.CosignUser;
+    })
+
+    //若申請人與窗口人員不同且會簽人員不包含窗口人員，會簽人員欄位第一位插入窗口人員
+    if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm118['ContactEmpNo'] && cosignusers.indexOf(frm118['ContactEmpNo']) == -1) {
+        TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+            CosignUser: frm118['ContactEmpNo'],
+            CosignUserName: frm118['ContactEmpName']
+        });
+    }
 
     if (!validation(data)) return false;
 
@@ -9,6 +23,7 @@
     if (resultData == null) {
         return false;
     }
+
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
@@ -17,22 +32,14 @@
     for (let i = 0; i < Object.keys(resultData).length; i++) {
         var key = Object.keys(resultData)[i];
         var val = resultData[key];
-        if (val != null) {
+        if (val != null && typeof (val) == 'string') {
             TOPCO.setFormValue('FRM118', key, val);
         }
     }
-    ////action為送件則略過集董簽核
-    //if ($('#hidIsReportToChairman').val() == 'NO') {
-    //    var groupChairman = $('#hidGroupChairman').val();
-    //    var destinationuserA = resultData.DestinationUserA;
-    //    if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0) {
-    //        destinationuserA = destinationuserA.replace(';' + groupChairman, '');
-    //        TOPCO.setFormValue('FRM005', 'DestinationUserA', destinationuserA);
-    //    }
-    //}
 
     return true;
 }
+
 function validation(data) {
     var msg = '';
     var result = true;
@@ -83,13 +90,13 @@ function validation(data) {
         $("div[id=lblAccountNameTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (frm118['SubAccountName'] == '') {
-        msg += (validateMsg['txtSubAccountNameValue'] + '\n');
-        result = false;
-        $("div[id=lblSubAccountNameTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if (frm118['Contact'] == '') {
+    //} else if (frm118['SubAccountName'] == '') {
+    //    msg += (validateMsg['txtSubAccountNameValue'] + '\n');
+    //    result = false;
+    //    $("div[id=lblSubAccountNameTitle]").find('span').addClass('font-red');
+    //    if (msg != '') alert(msg);
+    //    return result;
+    } else if (frm118['ContactEmpNo'] == '') {
         msg += (validateMsg['atcContactValue'] + '\n');
         result = false;
         $("div[id=lblContactEmpTitle]").find('span').addClass('font-red');
@@ -158,7 +165,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
 
-    } else if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1) && checkURL() > 0) {//該用戶已經存在！
+    } else if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1) && checkURL(frm118['B2BUrl'], frm118['AccountName'], frm118['SubAccountName']) > 0) {//該用戶已經存在！
         msg += (validateMsg['accountError'] + '\n');
         result = false;
         $("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
@@ -266,20 +273,6 @@ function GetContact() {
     return true;
 }
 
-function blurWorkScopeItemName(val, e, target) {
-    console.log('txtWorkScopeItemName');
-    $(target).find('input').blur(function () {
-        GetCheckBoxList();
-    });
-}
-//$('#txtWorkScopeItemName1 input').blur(function () {
-//    console.log('txtWorkScopeItemName1');
-//    GetCheckBoxList();
-//});
-//$('#txtWorkScopeItemName2').find('input').blur(function () {
-//    console.log('txtWorkScopeItemName2');
-//    GetCheckBoxList();
-//});
 ///取得窗口申請執行之作業範圍勾選的清單
 function GetCheckBoxList() {
     console.log('GetCheckBoxList');
@@ -322,10 +315,10 @@ function GetCheckBoxList() {
             if (dt[i].WorkScopeID == '1' && dt[i].WorkScopeItemID == '10') checkCount1++;
             if (dt[i].WorkScopeID == '2' && dt[i].WorkScopeItemID == '10') checkCount2++;
             agent.findGridFromTableName('', 'FRM118_D1').appendBlock(0);
-            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[0].setValue(dt[i].WorkScopeID);
-            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[1].setValue(dt[i].WorkScopeName);
-            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[2].setValue(dt[i].WorkScopeItemID);
-            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[3].setValue(dt[i].WorkScopeItemName);
+            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[1].setValue(dt[i].WorkScopeID);
+            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[2].setValue(dt[i].WorkScopeName);
+            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[3].setValue(dt[i].WorkScopeItemID);
+            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[4].setValue(dt[i].WorkScopeItemName);
         }
         if (checkCount1 == 0) $('#txtWorkScopeItemName1 input').val('');
         if (checkCount2 == 0) $('#txtWorkScopeItemName2 input').val('');
@@ -333,34 +326,11 @@ function GetCheckBoxList() {
 
 }
 ///checkURL
-function checkURL() {
+function checkURL(B2BUrl, accountName, subAccountName) {
     console.log('checkUrlStart');
-    var data = { FRM118: { url: 'http://tw.yahoo.com', account: '04930', subAccount: '04930' } };
+    var data = { FRM118: { url: B2BUrl, AccountName: accountName, SubAccount: subAccountName } };
     var resultData = TOPCO.ajax('../../Handlers/eForm118.ashx?method=CheckAccountInfo', data);
     console.log(resultData)
-    console.log(resultData.length)
     console.log('checkUrkEnd');
     return resultData.length;
 }
-
-
-
-
-
-
-
-
-    //function ApplyTypeValueChange(val, e, target) {
-//    if (val != '' && $(target).parent().parent().find('select option:selected').attr('applytypetip') != '') {
-//        $('#divExp').removeClass('d-none');
-//    }
-//    else {
-//        $('#divExp').addClass('d-none');
-//    }
-//    $(target).find('span').text($(target).parent().parent().find('select option:selected').attr('applytypetip'));
-//    return false;
-//}
-//function ApplyTypeValueChange1(val, e, target) {
-//    $(target).find('input').val($(target).parent().parent().find('select option:selected').attr('tiptitlekey'));
-//    return true;
-//}

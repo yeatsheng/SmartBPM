@@ -47,7 +47,8 @@
 
         lblPassCanChangeTitle.Text = PageLangs.Get("eform118_PassCanChange", "密碼能變更");
         rblPassCanChange.XDataBind = rblPassCanChange.GetBPMBindingString(masterTable);
-
+        rblPassCanChange.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassCanChange_{0}", 1), "能"), "1"));
+        rblPassCanChange.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassCanChange_{0}", 0), "不能"), "0"));
 
         lblPassLengthTitle.Text = PageLangs.Get("eform118_PassLength", "密碼長度");
         lblPassLengthSubTitle.Text = PageLangs.Get("eform118_PassLengthSub", "個字元");
@@ -57,6 +58,7 @@
         lblPassUpdateFreqTitle.Text = PageLangs.Get("eform118_PassUpdateFreq", "密碼更新頻率");
         //ddlPassUpdateFreq.XDataBind = ddlPassUpdateFreq.GetBPMBindingString(masterTable);
         lblPassUpdateFreqName.XDataBind = lblPassUpdateFreqName.GetBPMBindingString(masterTable);
+
         //hidPassUpdateFreqName.HiddenExpress = string.Format("javascript('PassUpdateFreqChange',{0})", ddlPassUpdateFreq.XDataBind);
 
         lblPassFormatTitle.Text = PageLangs.Get("eform118_PassFormat", "密碼格式");
@@ -71,6 +73,9 @@
         lblPersonalUseTitle.Text = PageLangs.Get("eform118_PersonalUse", "帳號使用性質");
         rblPersonalUse.XDataBind = rblPersonalUse.GetBPMBindingString(masterTable);
         hidPersonalUseName.XDataBind = hidPersonalUseName.GetBPMBindingString(masterTable); //不取消載入後資料會被清空
+        rblPersonalUse.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormat_{0}", "A"), "公司共用"), "A"));
+        rblPersonalUse.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormat_{0}", "B"), "單位共用"), "B"));
+        rblPersonalUse.Items.Add(new ListItem(PageLangs.Get(string.Format("eform118_PassFormat_{0}", "C"), "個人使用"), "C"));
         //hidPersonalUseName.HiddenExpress = string.Format("javascript('PersonalUseChange',{0})", rblPersonalUse.XDataBind);
 
         lblRemarksTitle.Text = PageLangs.Get("eform118_Remarks", "備註");
@@ -234,8 +239,8 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPassCanChange" runat="server" RepeatDirection="Horizontal" Enabled="false">
-                                    <asp:ListItem Value="1" Text="能"></asp:ListItem>
-                                    <asp:ListItem Value="0" Text="不能"></asp:ListItem>
+                                 <%--   <asp:ListItem Value="1" Text="能"></asp:ListItem>
+                                    <asp:ListItem Value="0" Text="不能"></asp:ListItem>--%>
                                 </aspxform:XRadioButtonList>
                             </div>
                         </div>
@@ -304,9 +309,9 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPersonalUse" runat="server" RepeatDirection="Horizontal" Enabled="false">
-                                    <asp:ListItem Value="A" Text="公司共用"></asp:ListItem>
+                             <%--       <asp:ListItem Value="A" Text="公司共用"></asp:ListItem>
                                     <asp:ListItem Value="B" Text="單位共用"></asp:ListItem>
-                                    <asp:ListItem Value="C" Text="個人使用"></asp:ListItem>
+                                    <asp:ListItem Value="C" Text="個人使用"></asp:ListItem>--%>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="hidPersonalUseName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
