@@ -99,7 +99,7 @@
     private void Bind(FRM010Service srv)
     {
 
-        ddlSealTypeId.DataSource = srv.GetSealType(LoginUser.CoCode);
+        ddlSealTypeId.DataSource = srv.GetSealType(LoginUser.CoCode,LoginUser.UserDeptNo);
         ddlSealTypeId.DataBind();
         ddlSealTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
 
@@ -135,7 +135,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305168"></script>
+    <script src="../../scripts/eForm/eform010.js?202305169"></script>
 </head>
 <body>
     <form runat="server">
@@ -174,7 +174,8 @@
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="1"  Text="集團專案"/>
+                                <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="1"  Text=""/>
+                                <%= PageLangs.Get("eform010_chkAddInvoiceSeal","集團專案") %>
                              
                             </div>
                         </div>                                     
@@ -210,10 +211,12 @@
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                             <div class="col-10 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkIsAddInvoiceSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text="加簽發票章"/>
+                                <aspxform:XCheckBox ID="chkIsAddInvoiceSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text=" "/>
+                                <%= PageLangs.Get("eform010_chkIsAddInvoiceSeal_1","加簽發票章") %>
                              </div>
                              <div class="col-10 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkIsAddOtherSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text="加簽其他章(請說明)"/>
+                                <aspxform:XCheckBox ID="chkIsAddOtherSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text=" "/>
+                                 <%= PageLangs.Get("eform010_chkIsAddInvoiceSeal_2","加簽其他章(請說明)") %>
                             </div>
                         </div>                                     
                     </div>
@@ -479,7 +482,7 @@
 		
 		TOPCO.FnsReady.push(function () {
             //表單載入後事件
-            alert('test');
+           // alert('test');
 
             //document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').addEventListener('change', function () {
             //    debugger
@@ -537,6 +540,7 @@
                 NoAdditionalValue: '<%= PageLangs.Get("eform010_validate_NoAdditional","無上傳附加檔案，該合約撰擬及審閱單不能申請用印！") %>',
                 EGContractValue: '<%= PageLangs.Get("eform010_validate_EGContract","文件性質選擇背書保證合約時，用印種類須選擇公章或法人章！") %>',
                 ConFirmContractValue: '<%= PageLangs.Get("eform010_validate_ConFirmContract","若您申請用途為合約、登錄或財務印鑑，文件性質請選擇合約簽訂、非合約文件-董事長核准、銀行往來或背書保證合約!") %>',
+                SelectCoSignValue: '<%= PageLangs.Get("eform010_validate_SelectCoSign","請選擇會簽人員！") %>',
             };
         
             document.addEventListener('DOMContentLoaded', function () {

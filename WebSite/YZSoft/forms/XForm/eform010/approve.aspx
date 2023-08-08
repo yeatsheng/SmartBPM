@@ -22,7 +22,18 @@
         var formName = PageLangs.Get("EFormName_010", "用印申請單");
         Title = formName;
         uceFormHeader.FormName = formName;
-         var bpStation = GetBPstation();
+        var bpStation = GetBPstation();
+
+        if (bpStation == "B" || bpStation == "C")
+        {
+            if (srv.Checklegal(LoginUser.CoCode, LoginUser.UserID))
+            {
+
+                divchkROCId.Visible = true;
+            }
+            
+        }
+
 
         #region BPM綁定主表資料欄位
         lblIsGroupProject.XDataBind = lblIsGroupProject.GetBPMBindingString(masterTable);
@@ -102,7 +113,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305123"></script>
+    <script src="../../scripts/eForm/eform010.js?202305125"></script>
 </head>
 <body>
     <form runat="server">
@@ -211,7 +222,7 @@
                         </div>                                     
                     </div>
 
-                     <div class="row TBborder" id="divchkROCId" style="display:none">
+                     <div class="row TBborder" id="divchkROCId" style="display:none" runat="server">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_chkROCId", "正本繳回歸檔")%>
                         </div>
@@ -351,7 +362,7 @@
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true"></uc3:uceFormFileUpload>
-                    <%--<uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" ReadOnly="true" IsShowUploader="true"></uc3:uceFormFileUpload>--%>
+                    <%--<uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" ReadOnly="false" IsShowUploader="true"></uc3:uceFormFileUpload>--%>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="true"></uc3:ucUsereFormHistory>
 
                     <div id="divFirstCaption" runat="server">
@@ -392,14 +403,14 @@
             return DoTransaction(data);
 		}
 
-		TOPCO.FnBeforeSubmit = function (data) {
+            TOPCO.FnBeforeSubmit = function (data, action) {
 			//送件前事件
-            return DoTransaction(data);
+                return DoTransaction(data, action);
 		}
 		
 		TOPCO.FnsReady.push(function () {
             //表單載入後事件
-            showchkROCId();
+            //showchkROCId();
             //if ($('#rblIsReportToChairman_0').is(':checked')) {
             //    $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red fw-bolder');
             //}
@@ -410,6 +421,11 @@
             validateMsg = {
                 IsGroupProjectValueY: '<%= PageLangs.Get("EForm010_Msg_IsGroupProjectY","是") %>',
                 IsGroupProjectValueN: '<%= PageLangs.Get("EForm010_Msg_IsGroupProjectN","否") %>',
+                OriginalContractValue1: '<%= PageLangs.Get("eform010_validate_OriginalContract_1","掃描檔上傳本表單;") %>',
+                OriginalContractValue2: '<%= PageLangs.Get("eform010_validate_OriginalContract_2","正本繳回法務室;") %>',
+                OriginalContractValue3: '<%= PageLangs.Get("eform010_validate_OriginalContract_3","請勾選正本繳回歸檔!") %>',
+                SealCustodianValue: '<%= PageLangs.Get("eform010_validate_SealCustodian","實際歸還日為必填!") %>',
+                CompareDatesValue2: '<%= PageLangs.Get("eform010_validate_CompareDates_2","實際歸還日不能早於借出日期！") %>',
             }
 
             function linkContractCode(val, e, target) {

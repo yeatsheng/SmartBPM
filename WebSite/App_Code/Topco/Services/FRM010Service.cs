@@ -337,7 +337,7 @@ public class FRM010Service
     }
 
 
-    public DataTable GetSealType(string cocode) 
+    public DataTable GetSealType(string cocode,string DeptNo) 
     {
         if(cocode =="A" || cocode == "P" || cocode == "L" || cocode == "T" || cocode == "B" || cocode == "T03" || cocode == "T01" || cocode == "T02" )
         {
@@ -345,13 +345,24 @@ public class FRM010Service
         }
         else
         {
-            cocode = "*";
+            cocode = "*";//預設公司
         }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"
+            var sql = "";
+            //表單公司別為崇越(A) 且 申請部門為會計處(00220)、會計一部(00221)、會計二部(00222)、會計三部(00223)、行政總務部(00140)、財務長室(00264)或投資管理處(00164)：「用印種類」顯示其它(請說明)
+            if (cocode == "A" && (DeptNo == "00220" || DeptNo == "00221" || DeptNo == "00222" || DeptNo == "00223" || DeptNo == "00140" || DeptNo == "00264" || DeptNo == "00164"))
+            {
+                sql = string.Format(@"
                         select SealTypeId,SealType from FRM010_R1 where CoCode ='{0}' and Status ='Y' group by SealTypeOrderNo,SealTypeId,SealType order by SealTypeOrderNo
                                      ", cocode);
+            }
+            else
+            {
+                 sql = string.Format(@"
+                        select SealTypeId,SealType from FRM010_R1 where CoCode ='{0}' and Status ='Y' and SealTypeId <>'7' group by SealTypeOrderNo,SealTypeId,SealType order by SealTypeOrderNo
+                                     ", cocode);
+            }
 
             return ee.ExecuteDataTable(sql);
 
@@ -548,29 +559,50 @@ public class FRM010Service
         }
     }
 
-    public DataTable UpDateConTract(string cocode,string ContractCode)
+    public DataTable UpDateConTract(string cocode,string ContractCode,string SignetStatus)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        UPDATE TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT SET SignetStatus='0' 
+                        UPDATE TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT SET SignetStatus='{2}' 
                         WHERE Code='{1}' AND COCODE='{0}'
  
-                                     ", cocode, ContractCode);
+                                     ", cocode, ContractCode, SignetStatus);
             return ee.ExecuteDataTable(sql);
         }
     }
 
-    public DataTable Checklegal(string cocode, string EMPNO)
+    public bool Checklegal(string cocode, string EMPNO)
     {
+        var result = false;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var sql = string.Format(@"
                         select DEPTNO
-                             from dcd003$master where EMPNO ='{0}' and COCODE='{1}'
+                             from dcd003$master where EMPNO ='{0}' and COCODE='{1}' and DEPTNO ='00192'
                                      ", EMPNO, cocode);
+
+            var dt = ee.ExecuteDataTable(sql);
+            if (dt.Rows.Count > 0)
+            {
+                result = true;
+            }
+            return result;
+        }
+    }
+
+
+    public DataTable GetBPRoleSeal(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var sql = string.Format(@"
+                        SELECT         MemberEmpNo  FROM   APP_BPROLE
+                        WHERE          (BPRoleID = 'Seal') AND (CoCode = 'A') 
+                                     ", cocode);
             return ee.ExecuteDataTable(sql);
         }
     }
+
 
 }

@@ -35,10 +35,10 @@ public class eForm010 : YZServiceHandler
         switch (bpStation)
         {
             case "B":
-                     result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
             case "D":
-                     result.DestinationUserB = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 break;
             case "Finish":
                 break;
@@ -250,9 +250,11 @@ public class eForm010 : YZServiceHandler
     {
         var coCode = context.Request.QueryString["cocode"];
         var ContractCode = context.Request.QueryString["ContractCode"];
+        var SignetStatus = context.Request.QueryString["SignetStatus"];
+            
         string tResult = "";
 
-        DataTable UpDateConTractDT =_frmSrv.UpDateConTract(coCode,ContractCode);
+        DataTable UpDateConTractDT =_frmSrv.UpDateConTract(coCode,ContractCode,SignetStatus);
         if (UpDateConTractDT.Rows.Count > 0)
         {
             tResult = "UpdateCompleted";
@@ -261,24 +263,23 @@ public class eForm010 : YZServiceHandler
         return tResult;
     }
 
-        /// <summary>
-    /// 檢查是否為法務人員
+    /// <summary>
+    /// 取得執行秘書
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    public string Checklegal(HttpContext context)
+    public string GetBPRoleSeal(HttpContext context)
     {
         var coCode = context.Request.QueryString["cocode"];
-        var EMPNO = context.Request.QueryString["EMPNO"];
-        string tResult = "";
+        string SealID = "";
 
-        DataTable ChecklegalDT =_frmSrv.Checklegal(coCode,EMPNO);
+        DataTable GetBPRoleSealDT = _frmSrv.GetBPRoleSeal(coCode);
 
-        if (ChecklegalDT.Rows.Count > 0)
+        if (GetBPRoleSealDT.Rows.Count > 0)
         {
-            tResult = "islegal";
+            SealID = GetBPRoleSealDT.Rows[0]["MemberEmpNo"].ToString().Trim();
         }
 
-        return tResult;
+        return SealID;
     }
 }
