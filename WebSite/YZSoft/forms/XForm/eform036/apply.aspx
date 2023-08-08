@@ -200,7 +200,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform036.js?20230721002"></script>
+    <script src="../../scripts/eForm/eform036.js?20230808001"></script>
 
     <style>
         .btnStyle{
@@ -595,7 +595,7 @@
                 ddlSystemValue: '<%= PageLangs.Get("EForm036_Msg_36","系統類別為必填！") %>',
                 txtGistValue: '<%= PageLangs.Get("EForm036_Msg_37","主旨為必填！") %>',
                 txtRemarkValue: '<%= PageLangs.Get("EForm036_Msg_38","原因說明為必填！") %>',
-                SameValue: '<%= PageLangs.Get("EForm036_validate_Same","異動前與異動後資料不可相同！") %>',
+                SameValue: '<%= PageLangs.Get("EForm036_validate_Same","原始資料與異動資料不可相同！") %>',
                 ChooseDataValue: '<%= PageLangs.Get("EForm036_validate_Choose","請選擇異動資料！") %>',
                 NoChooseDataValue: '<%= PageLangs.Get("eform036_validate_NoChooseData","請選擇要異動的資料！") %>',
                 Choose: '<%= PageLangs.Get("EForm_Msg_PleaseSelect1","請選擇...") %>',
