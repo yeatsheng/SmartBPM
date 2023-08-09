@@ -11,10 +11,9 @@
         return false;
     }
     //將要寫入的資料補充進去
-    debugger;
     TOPCO.setFormValue('FRM206', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM206', 'DestinationUserB', resultData.DestinationUserB);
-    TOPCO.setFormValue('FRM206', 'DestinationUserFinishA', resultData.DestinationUserFinishA);
+    TOPCO.setFormValue('FRM206', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML+ ' ' + data.FormData.FRM206.Topic);
     return true;
 }
@@ -31,7 +30,7 @@ function validation(data) {
     $("div[id=lblPlatNameTitle]").find('span').removeClass('font-red');
     $("div[id=lblPlatSiteTitle]").find('span').removeClass('font-red');
     $("div[id=lblNoticeListTitle]").find('span').removeClass('font-red');
-
+    frm206.DestinationUserFinishA
     if (frm206['NoticeImportant'] == '-1') {
         result = false;
         msg += validateMsg['NoNoticeImportantValue'] + '\n';

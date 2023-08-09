@@ -19,28 +19,25 @@
        
 
         uceFormHeader.FormName = PageLangs.Get("eform206_FormName", "B2G資訊申報簽呈");
-        lblNoticeImportantTitle.Text = PageLangs.Get("eform206_Product", "作業類型");
-        lblInternalLoginTitle.Text = PageLangs.Get("eform206_Product", "登入方式");
-        lblNoticeDateTitle.Text = PageLangs.Get("eform206_Product", "申報日期");
-        lblTopicTitle.Text = PageLangs.Get("eform206_Product", "主旨");
-        lblPlatNameTitle.Text = PageLangs.Get("eform206_Product", "申報平台名稱");
-        lblPlatSiteTitle.Text=PageLangs.Get("eform206_Product", "申報平台網址");
-        lblNoticeListTitle.Text=PageLangs.Get("eform206_Product", "說明");
-        lblNoticeDateNote1.Text=PageLangs.Get("eform206_Product", "應於");
-        lblNoticeDateNote2.Text=PageLangs.Get("eform206_Product", "前申報");
-        lblNoticeListNote1.Text=PageLangs.Get("eform206_Product", "1.選擇『內部授權』，應增加說明：被授權人、授權範圍。");
-        lblNoticeListNote2.Text=PageLangs.Get("eform206_Product", "2.對外申報者，應檢附擬上傳資訊，及呈現於申報平台之畫面。");
+        lblNoticeImportantTitle.Text = PageLangs.Get("eform206_NoticeImportant", "作業類型");
+        lblInternalLoginTitle.Text = PageLangs.Get("eform206_InternalLogin", "登入方式");
+        lblNoticeDateTitle.Text = PageLangs.Get("eform206_NoticeDate", "申報日期");
+        lblTopicTitle.Text = PageLangs.Get("eform005_Topic", "主旨");
+        lblPlatNameTitle.Text = PageLangs.Get("eform206_PlatName", "申報平台名稱");
+        lblPlatSiteTitle.Text=PageLangs.Get("eform206_PlatSite", "申報平台網址");
+        lblNoticeListTitle.Text=PageLangs.Get("eform005_Context", "說明");
+        lblNoticeDateNote1.Text=PageLangs.Get("eform206_Dueto", "應於");
+        lblNoticeDateNote2.Text=PageLangs.Get("eform206_FormerDeclaration", "前申報");
+        lblNoticeListNote1.Text=PageLangs.Get("eform206_NoticeListNote1", "1.選擇『內部授權』，應增加說明：被授權人、授權範圍。");
+        lblNoticeListNote2.Text=PageLangs.Get("eform206_NoticeListNote2", "2.對外申報者，應檢附擬上傳資訊，及呈現於申報平台之畫面。");
 
         ddlNoticeImportant.Items.Add(new ListItem("", "-1"));
-        ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform206_ddlNoticeImportant_{0}", "1"), "對外申報"), "1"));
-        ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform206_ddlNoticeImportant_{0}", "2"), "內部授權"), "2"));
+        ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform206_Declaration"), "對外申報"), "1"));
+        ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform206_Authorization"), "內部授權"), "2"));
 
-       // chlInternalLoginlist.Items.Add(new ListItem(PageLangs.Get(string.Format("eform206_ddlNoticeImportant_{0}", "1"), "工商憑證"), "1"));
-       // chlInternalLoginlist.Items.Add(new ListItem(PageLangs.Get(string.Format("eform206_ddlNoticeImportant_{0}", "2"), "自然人憑證"), "2"));
-       // chlInternalLoginlist.Items.Add(new ListItem(PageLangs.Get(string.Format("eform206_ddlNoticeImportant_{0}", "3"), "無憑證，帳號/密碼登入"), "3"));
-        chkInternalLogin1.Text=PageLangs.Get("eform206_FormName", "工商憑證");
-        chkInternalLogin2.Text=PageLangs.Get("eform206_FormName", "自然人憑證");
-        chkInternalLogin3.Text=PageLangs.Get("eform206_FormName", "無憑證，帳號/密碼登入");
+        chkInternalLogin1.Text=PageLangs.Get("eform206_Certificate", "工商憑證");
+        chkInternalLogin2.Text=PageLangs.Get("eform206_PersonCertificate", "自然人憑證");
+        chkInternalLogin3.Text=PageLangs.Get("eform206_NoCertificate", "無憑證，帳號/密碼登入");
 
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtPlatName.XDataBind = txtPlatName.GetBPMBindingString(masterTable);
@@ -77,7 +74,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform206.js?223112451"></script>
+    <script src="../../scripts/eForm/eform206.js?223411142"></script>
 </head>
 <body>
     <form runat="server">
@@ -235,10 +232,10 @@
                  NoNoticeImportantValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","作業類型為必填！") %>',
                  NoInternalLoginValue: '<%= PageLangs.Get("eform206_validate_NoInternalLoginValue","登入方式為必填！") %>',
                  NoNoticeDateValue: '<%= PageLangs.Get("eform206_validate_NoNoticeDateValue","申報日期為必填！") %>',
-                NoTopicValue: '<%= PageLangs.Get("eform206_validate_NoTopicValue","主旨為必填！") %>',
+                NoTopicValue: '<%= PageLangs.Get("eform005_validate_txtTopic","主旨為必填！") %>',
                 NoPlatNameValue: '<%= PageLangs.Get("eform206_validate_NoPlatNameValue","申報平台名稱為必填！") %>',
                 NanPlatSiteValue: '<%= PageLangs.Get("eform206_validate_NanPlatSiteValue","申報平台網址為必填！") %>',
-                NanNoticeListValue: '<%= PageLangs.Get("eform206_validate_NanNoticeList","說明為必填！") %>',
+                NanNoticeListValue: '<%= PageLangs.Get("eform005_validate_txtContext","說明為必填！") %>',
                 NanFile: '<%= PageLangs.Get("eform206_validate_NanFile","當申請對外申報時，申請人應附加呈現於申報平台之畫面。") %>',
              };
         </script>

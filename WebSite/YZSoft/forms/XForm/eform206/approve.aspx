@@ -19,16 +19,15 @@
         var masterTable = "FRM206";
          var _procSrv = new ProcessService();
         var formData = GetFormData<Form206Data>();
-        uceFormHeader.FormName = PageLangs.Get("eform206_FormName", "B2G資訊申報簽呈");
-        lblNoticeImportantTitle.Text = PageLangs.Get("eform206_Product", "作業類型");
-        lblInternalLoginTitle.Text = PageLangs.Get("eform206_Product", "登入方式");
-        lblNoticeDateTitle.Text = PageLangs.Get("eform206_Product", "申報日期");
-        lblTopicTitle.Text = PageLangs.Get("eform206_Product", "主旨");
-        lblPlatNameTitle.Text = PageLangs.Get("eform206_Product", "申報平台名稱");
-        lblPlatSiteTitle.Text=PageLangs.Get("eform206_Product", "申報平台網址");
-        lblNoticeListTitle.Text=PageLangs.Get("eform206_Product", "說明");
-        lblNoticeDateNote1.Text=PageLangs.Get("eform206_Product", "應於");
-        lblNoticeDateNote2.Text=PageLangs.Get("eform206_Product", "前申報");
+         uceFormHeader.FormName = PageLangs.Get("eform206_FormName", "B2G資訊申報簽呈");
+        lblNoticeImportantTitle.Text = PageLangs.Get("eform206_NoticeImportant", "作業類型");
+        lblInternalLoginTitle.Text = PageLangs.Get("eform206_InternalLogin", "登入方式");
+        lblNoticeDateTitle.Text = PageLangs.Get("eform206_NoticeDate", "申報日期");
+        lblTopicTitle.Text = PageLangs.Get("eform005_Topic", "主旨");
+        lblPlatNameTitle.Text = PageLangs.Get("eform206_PlatName", "申報平台名稱");
+        lblPlatSiteTitle.Text=PageLangs.Get("eform206_PlatSite", "申報平台網址");
+        lblNoticeListTitle.Text=PageLangs.Get("eform005_Context", "說明");
+        lblNoticeDateNote1.Text=PageLangs.Get("eform206_Dueto", "應於");
 
         lblNoticeImportantName.XDataBind = lblNoticeImportantName.GetBPMBindingString(masterTable);
         lblInternalLoginName.XDataBind = lblInternalLoginName.GetBPMBindingString(masterTable);
@@ -68,7 +67,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform206.js?223411422"></script>
+    <script src="../../scripts/eForm/eform206.js?223411142"></script>
 </head>
 <body>
     <form runat="server">
@@ -190,6 +189,9 @@
 			//表單載入後事件
             ShowUI();
         });
+            validateMsg = {
+                 NanFile: '<%= PageLangs.Get("eform206_validate_NanFile","當申請對外申報時，申請人應附加呈現於申報平台之畫面。") %>',
+             };
         </script>
     </form>
 </body>
