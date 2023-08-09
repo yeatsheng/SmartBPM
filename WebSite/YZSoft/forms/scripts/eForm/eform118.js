@@ -277,6 +277,7 @@ function GetContact() {
 function GetCheckBoxList() {
     console.log('GetCheckBoxList');
     $('#txtWorkScopeItemName1 input').attr('disabled', true);
+    //$('#txtWorkScopeItemName1').attr('disabled', true);
     $('#txtWorkScopeItemName2 input').attr('disabled', true);
     var dt = null;
     agent.findGridFromTableName('', 'FRM118_D1').clearBlocks();
@@ -288,7 +289,9 @@ function GetCheckBoxList() {
         var temp = '';
         if (this.value == '10') {//選項為其他時,需取得後放的textBox的值
             $('#txtWorkScopeItemName1 input').removeAttr('disabled');
+            //$('#txtWorkScopeItemName1').removeAttr('disabled');
             WorkScopeItemNameValue = $('#txtWorkScopeItemName1 input').val();
+            //WorkScopeItemNameValue = $('#txtWorkScopeItemName1').val();
         }
         temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue }
         return temp;
@@ -321,6 +324,7 @@ function GetCheckBoxList() {
             agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[4].setValue(dt[i].WorkScopeItemName);
         }
         if (checkCount1 == 0) $('#txtWorkScopeItemName1 input').val('');
+        //if (checkCount1 == 0) $('#txtWorkScopeItemName1').val('');
         if (checkCount2 == 0) $('#txtWorkScopeItemName2 input').val('');
     }
 

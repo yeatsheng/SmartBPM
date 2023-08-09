@@ -239,7 +239,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPassCanChange" runat="server" RepeatDirection="Horizontal" Enabled="false">
-                                 <%--   <asp:ListItem Value="1" Text="能"></asp:ListItem>
+                                    <%--   <asp:ListItem Value="1" Text="能"></asp:ListItem>
                                     <asp:ListItem Value="0" Text="不能"></asp:ListItem>--%>
                                 </aspxform:XRadioButtonList>
                             </div>
@@ -309,7 +309,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPersonalUse" runat="server" RepeatDirection="Horizontal" Enabled="false">
-                             <%--       <asp:ListItem Value="A" Text="公司共用"></asp:ListItem>
+                                    <%--       <asp:ListItem Value="A" Text="公司共用"></asp:ListItem>
                                     <asp:ListItem Value="B" Text="單位共用"></asp:ListItem>
                                     <asp:ListItem Value="C" Text="個人使用"></asp:ListItem>--%>
                                 </aspxform:XRadioButtonList>
@@ -378,6 +378,7 @@
                         <tfoot>
                         </tfoot>
                     </table>--%>
+                   
                     <%--測試區塊--%>
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>

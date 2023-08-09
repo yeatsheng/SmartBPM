@@ -113,8 +113,8 @@
         cbxWorkScope1.HiddenExpress = string.Format("javascript('GetCheckBoxList',{0})", cbxWorkScope1.XDataBind);
         cbxWorkScope2.HiddenExpress = string.Format("javascript('GetCheckBoxList',{0})", cbxWorkScope2.XDataBind);
 
-        txtWorkScopeItemName1.XDataBind = txtWorkScopeItemName1.GetBPMBindingString(d1Table);
-        txtWorkScopeItemName2.XDataBind = txtWorkScopeItemName2.GetBPMBindingString(d1Table);
+        //txtWorkScopeItemName1.XDataBind = txtWorkScopeItemName1.GetBPMBindingString(d1Table);
+        //txtWorkScopeItemName2.XDataBind = txtWorkScopeItemName2.GetBPMBindingString(d1Table);
         //txtWorkScopeItemName1.HiddenExpress = string.Format("javascript('blurWorkScopeItemName',{0})", txtWorkScopeItemName1.XDataBind);//取消
         //txtWorkScopeItemName2.HiddenExpress = string.Format("javascript('blurWorkScopeItemName',{0})", txtWorkScopeItemName2.XDataBind);//取消
 
@@ -347,7 +347,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPersonalUse" runat="server" RepeatDirection="Horizontal">
-                             <%--       <asp:ListItem Value="A" Text="公司共用"></asp:ListItem>
+                                    <%--       <asp:ListItem Value="A" Text="公司共用"></asp:ListItem>
                                     <asp:ListItem Value="B" Text="單位共用"></asp:ListItem>
                                     <asp:ListItem Value="C" Text="個人使用"></asp:ListItem>--%>
                                 </aspxform:XRadioButtonList>
@@ -376,10 +376,7 @@
                                     <aspxform:XTextBox ID="hidWorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
                                     <aspxform:XLabel ID="lblWorkScopeName1" runat="server">一、接收、確認/回覆資訊</aspxform:XLabel>
                                     <aspxform:XCheckBoxList ID="cbxWorkScope1" runat="server" DataTextField="WorkScopeItemName" DataValueField="WorkScopeItemID"></aspxform:XCheckBoxList>
-                                    <div class="form-inline">
-                                        <aspxform:XTextBox ID="txtWorkScopeItemName1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    </div>
-
+                                    <aspxform:XTextBox ID="txtWorkScopeItemName1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                 </div>
                             </div>
                             <%--二、查詢資訊”--%>
@@ -393,7 +390,8 @@
                             </div>
                         </div>
                     </div>
-                    <table class="table d-none" id="tableD1" runat="server" style="width: 100%">
+                    <%--    <table class="table d-none" id="table1" runat="server" style="width: 100%">--%>
+                    <table class="table" id="tableD1" runat="server" style="width: 100%">
                         <thead>
                             <tr class="TBborder">
                                 <%--<td class="d-none" style="width: 100px;" id="thGno" runat="server"></td>--%>
@@ -489,10 +487,12 @@
                 };
                 //UI 控制
                 $('#txtWorkScopeItemName1 input').attr('disabled', true);
+                //$('#txtWorkScopeItemName1').attr('disabled', true);
                 $('#txtWorkScopeItemName2 input').attr('disabled', true);
                 if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
                     initWorkScopeCheckBoxData(agent['FormTablesByName']['FRM118_D1'].Rows);
                 }
+
                 function initWorkScopeCheckBoxData(data) {
                     for (var i = 0; i < data.length; i++) {
                         if (data[i].WorkScopeID == '1') {
@@ -500,10 +500,16 @@
                             if (data[i].WorkScopeItemID == '10') {
                                 $('#txtWorkScopeItemName1 input').removeAttr('disabled');
                                 $('#txtWorkScopeItemName1 input').val(data[i].WorkScopeItemName);
-                                //$('#cbxWorkScope1').append('<input ID="txtabc" Type="text"> </input>').attr('BorderColor', '"#DCDCDC"').attr('BorderWidth', '"1"').attr('CssClass', '"w-100"');
-                                var $td = $('<td></td>')
-                                $td.append('<input ID="txtabc" Type="text"> </input>').attr('BorderColor', '"#DCDCDC"').attr('BorderWidth', '"1"').attr('CssClass', '"w-100"');
-                                $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").append($td);
+                                //$('#txtWorkScopeItemName1').removeAttr('disabled');
+                                //$('#txtWorkScopeItemName1').val(data[i].WorkScopeItemName);
+
+                                /*$('#cbxWorkScope1').append('<input ID="txtabc" Type="text"> </input>').attr('BorderColor', '"#DCDCDC"').attr('BorderWidth', '"1"').attr('CssClass', '"w-100"');*/
+                                //var $td = $('<td></td>');
+                                //var $input = $('<input ID="txtWorkScopeItemName1" Type="text"/>').val(data[i].WorkScopeItemName);
+                                //$input.attr('BorderColor', '"#DCDCDC"').attr('BorderWidth', '"1"').attr('CssClass', '"w-100"').addClass('form-control').addClass('BPMelementA');
+                                //$td.append($input);
+                                ////$td.append('<input ID="txtabc" Type="text"> </input>').val(data[i].WorkScopeItemName).attr('BorderColor', '"#DCDCDC"').attr('BorderWidth', '"1"').attr('CssClass', '"w-100"');
+                                //$("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").parent().parent().append($td);
                             }
 
                         }
@@ -527,6 +533,18 @@
                 $('#txtWorkScopeItemName2 input').on('blur', function () {
                     GetCheckBoxList();
                 })
+
+                //    $('#txtWorkScopeItemName1').on('blur', function () {
+                //        console.log(i);
+                //        GetCheckBoxList();
+                //        i++;
+                //    })
+                //    $('#txtWorkScopeItemName2').on('blur', function () {
+                //        GetCheckBoxList();
+                //    })
+
+
+
             });
         </script>
     </form>
