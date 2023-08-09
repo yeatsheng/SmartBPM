@@ -19,8 +19,11 @@
     if (TOPCO.ShowUploaderInfo === undefined) TOPCO.ShowUploaderInfo = {};
 
     TOPCO.ShowUploaderInfo["<%= this.ID %>"] = function (files, target) {
-        var isShowUploader = "<%= IsShowUploader %>".toLowerCase() == true.toString();
-        if (isShowUploader === false || files === undefined || files.length === 0) return;
+        isShowUploader = "<%= IsShowUploader %>".toLowerCase() == true.toString();
+        isShowUploadTime = "<%= IsShowUploadTime %>".toLowerCase() == true.toString();
+
+        if (files === undefined || files.length === 0) return;
+        if (isShowUploader === false && isShowUploadTime === false) return;
 
         var tid = TOPCO.getUrlParams().tid;
 
@@ -45,7 +48,9 @@
                     }
                     for (var i = 0; i < data.length; i++) {
                         var info = data[i];
-                        $('div[fileid="' + info.FileID + '"] a span.size').before(' <span class="uploader"><i class="fa fa-user"></i> ' + info.OwnerName + '</span>');
+                        var $target = $('div[fileid="' + info.FileID + '"] a span.size');
+                        if (isShowUploadTime === true) $target.after(' <small class="lastUpdate">' + info.LastUpdate + '</small>');
+                        if (isShowUploader === true) $target.after(' <span class="uploader"><i class="fa fa-user"></i> ' + info.OwnerName + '</span>');
                     }
                 } catch (e) {
                     return;
