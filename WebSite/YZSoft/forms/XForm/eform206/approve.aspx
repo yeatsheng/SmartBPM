@@ -11,12 +11,14 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM206";
-       
+         var _procSrv = new ProcessService();
+        var formData = GetFormData<Form206Data>();
         uceFormHeader.FormName = PageLangs.Get("eform206_FormName", "B2G資訊申報簽呈");
         lblNoticeImportantTitle.Text = PageLangs.Get("eform206_Product", "作業類型");
         lblInternalLoginTitle.Text = PageLangs.Get("eform206_Product", "登入方式");
@@ -24,16 +26,31 @@
         lblTopicTitle.Text = PageLangs.Get("eform206_Product", "主旨");
         lblPlatNameTitle.Text = PageLangs.Get("eform206_Product", "申報平台名稱");
         lblPlatSiteTitle.Text=PageLangs.Get("eform206_Product", "申報平台網址");
+        lblNoticeListTitle.Text=PageLangs.Get("eform206_Product", "說明");
+        lblNoticeDateNote1.Text=PageLangs.Get("eform206_Product", "應於");
+        lblNoticeDateNote2.Text=PageLangs.Get("eform206_Product", "前申報");
 
         lblNoticeImportantName.XDataBind = lblNoticeImportantName.GetBPMBindingString(masterTable);
         lblInternalLoginName.XDataBind = lblInternalLoginName.GetBPMBindingString(masterTable);
 
         lblInternalLoginName.XDataBind = lblInternalLoginName.GetBPMBindingString(masterTable);
-        lblNoticeDate.XDataBind = lblNoticeDate.GetBPMBindingString(masterTable);
+        hidNoticeDate.XDataBind = hidNoticeDate.GetBPMBindingString(masterTable);
+        lblNoticeDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidNoticeDate.XDataBind);
 
+        lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
+        lblPlatName.XDataBind = lblPlatName.GetBPMBindingString(masterTable);
+        lblPlatSite.XDataBind = lblPlatSite.GetBPMBindingString(masterTable);
+        uctNoticeList.XDataBind = uctNoticeList.GetBPMBindingString(masterTable);
+
+        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         if (GetBPstation().Equals("B"))//會簽+瞭解
         {
             uceFormApply.HasUnderstand = true;
+        }
+        if (LoginUser.UserID.Equals(groupChairman))
+        {
+            uceFormApply.HasUnderstand = true;
+            uceFormApply.HasApprove = false;
         }
     }
 
@@ -51,7 +68,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform206.js?223"></script>
+    <script src="../../scripts/eForm/eform206.js?223411422"></script>
 </head>
 <body>
     <form runat="server">
@@ -92,7 +109,10 @@
                                     <aspxform:XLabel ID="lblNoticeDateTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
+                                    <aspxform:XLabel ID="lblNoticeDateNote1" runat="server"></aspxform:XLabel>
                                     <aspxform:XLabel ID="lblNoticeDate" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblNoticeDateNote2" runat="server"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="hidNoticeDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                             </tr>
                             </table>
@@ -133,6 +153,7 @@
                                     <aspxform:XLabel ID="lblNoticeListTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
+                                    <uc3:ucHtmlText ID="uctNoticeList" runat="server" />
                                     <aspxform:XLabel ID="lblNoticeList" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
@@ -157,16 +178,19 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ShowUI();
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>

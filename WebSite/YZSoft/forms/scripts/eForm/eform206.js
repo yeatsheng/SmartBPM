@@ -1,4 +1,5 @@
 ﻿function applyDoTransaction(data) {
+
     if (!validation(data)) return false;
 
 
@@ -10,10 +11,11 @@
         return false;
     }
     //將要寫入的資料補充進去
-
+    debugger;
     TOPCO.setFormValue('FRM206', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM206', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM206', 'DestinationUserFinishA', resultData.DestinationUserFinishA);
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML+ ' ' + data.FormData.FRM206.Topic);
     return true;
 }
 
@@ -140,6 +142,17 @@ function formatInputDate(date) {
     var day = date.getDate();
 
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+function GetFormatDate(val, stre, el) {
+    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+    return false;
+}
+function ShowUI() {
+    debugger;
+    var NoticeImportantValue = agent.FormTablesByName.FRM206.Rows[0].NoticeImportant;
+    if (NoticeImportantValue == 1) {
+        $("#InternalLogin").hide();
+    }
 }
 
 

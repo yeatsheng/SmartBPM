@@ -12,14 +12,14 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
 public class eForm206 : YZServiceHandler
-{   
+{
     private readonly FRM206Service _frmSrv;
-    private readonly IMsgService _msgSrv;    
+    private readonly IMsgService _msgSrv;
 
     public eForm206()
-    {        
+    {
         _frmSrv = new FRM206Service(_dbSrv);
-        _msgSrv = new MsgService();      
+        _msgSrv = new MsgService();
     }
 
     public object DoTransaction(HttpContext context)
@@ -29,28 +29,27 @@ public class eForm206 : YZServiceHandler
         var result = new FRM206DestinationUser();
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
-
-        switch (bpStation)
-        {
-           case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                break;
-            case "A":
+                result.DestinationUserFinishA = _frmSrv.GetAllUsersInStationFinishA(formData);
+      /*  switch (bpStation)
+        {
+            case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserFinishA = _frmSrv.GetAllUsersInStationFinishA(formData);
                 break;
             case "B":
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                break;
-            case "C":
-                break;
-            case "Finish":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                break;     
+            case "FINISHB":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserFinishA = _frmSrv.GetAllUsersInStationFinishA(formData);
                 break;
             default:
                 break;
-        }
+        }*/
 
         return result;
-    }    
+    }
 }
