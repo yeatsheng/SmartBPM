@@ -57,7 +57,8 @@
         txtSealType_OtherDesc.XDataBind = txtSealType_OtherDesc.GetBPMBindingString(masterTable);
         txtAddOtherSealDesc.XDataBind = txtAddOtherSealDesc.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
-        attBothScanDoc.XDataBind = attBothScanDoc.GetBPMBindingString(masterTable);
+        //attBothScanDoc.XDataBind = attBothScanDoc.GetBPMBindingString(masterTable);
+        uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable,"BothScanDoc");
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -416,15 +417,15 @@
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
-                    <%--<uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>--%>
-                    <div class="row TBborder" id="divBothScanDoc">
+                    <uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
+                    <%--<div class="row TBborder" id="divBothScanDoc">
                         <div class="col-2 Title bg-gray">                          
                             <%=PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳")%>
                         </div>
                         <div class="col-10 ContentB">
                            <aspxform:XAttachments ID="attBothScanDoc" runat="server" FileTypes='*.doc;*.docx;*.xls;*.xlsx;*.ppt;*.pptx;*.pdf;*.png;*.jpg;*.jpeg;*.gif' FileTypesDescription='Word,Excel,Pdf,PPT' Width='100%' />
                         </div>
-                    </div>
+                    </div>--%>
                   
                     
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" IsShowOptionFiles="true" AfterShowUpFiles="afterShowUpFiles" OnClientSelectedValueChanged="formSelectedValueChanged"></uc3:ucUsereFormHistory>

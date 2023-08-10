@@ -373,7 +373,7 @@
                             <%=PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳")%>
                         </div>
                         <div class="col-10 ContentB">
-                           <aspxform:XAttachments ID="attBothScanDoc" runat="server" FileTypes='*.doc;*.docx;*.xls;*.xlsx;*.ppt;*.pptx;*.pdf;*.png;*.jpg;*.jpeg;*.gif' FileTypesDescription='Word,Excel,Pdf,PPT' Width='100%' />
+                           <aspxform:XAttachments ID="attBothScanDoc" runat="server" IsShowUploader="true" FileTypes='*.doc;*.docx;*.xls;*.xlsx;*.ppt;*.pptx;*.pdf;*.png;*.jpg;*.jpeg;*.gif' FileTypesDescription='Word,Excel,Pdf,PPT' Width='100%' />
                         </div>
                     </div>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="true"></uc3:ucUsereFormHistory>
