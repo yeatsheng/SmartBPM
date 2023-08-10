@@ -58,7 +58,8 @@
         txtAddOtherSealDesc.XDataBind = txtAddOtherSealDesc.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
         //attBothScanDoc.XDataBind = attBothScanDoc.GetBPMBindingString(masterTable);
-        uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable,"BothScanDoc");
+        uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable, colName: "BothScanDoc");
+        uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
