@@ -48,7 +48,8 @@ public class eForm147 : YZServiceHandler
         {
             success = true,
             DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            cosignusers = _frmSrv.GetAllUsersInStationB(formData),
+            DestinationUserE = _frmSrv.GetAllUsersInStationE(formData),
+            //cosignusers = _frmSrv.GetAllUsersInStationB(formData),
             //hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
     }
@@ -56,19 +57,20 @@ public class eForm147 : YZServiceHandler
     {
         public bool success { get; set; }
         public string DestinationUserA { get; set; }
-        public string cosignusers { get; set; }
-        public string hiredatedayofweek { get; set; }
+        public string DestinationUserE { get; set; }
+        //public string cosignusers { get; set; }
+        //public string hiredatedayofweek { get; set; }
     }
-    public object GetDefaultCosignUsers(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var cocode = yz.GetString("cocode", "A");
-        return new RespData
-        {
-            success = true,
-            //cosignusers = _frmSrv.GetDefaultCosignUsers(cocode)
-        };
-    }
+    //public object GetDefaultCosignUsers(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("cocode", "A");
+    //    return new RespData
+    //    {
+    //        success = true,
+    //        //cosignusers = _frmSrv.GetDefaultCosignUsers(cocode)
+    //    };
+    //}
     public System.Data.DataTable GetDeptList(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -100,80 +102,80 @@ public class eForm147 : YZServiceHandler
 
 
 
-public void SetAssistListCache(HttpContext context)
-{
-    var yzReq = new YZRequest(context);
-    var cacheName = yzReq.GetString("cacheName", "");
-    var cocode = yzReq.GetString("newcocode");
-
-    //TODO 依照傳遞過來的參數抓出對應的資料
-    var dt = _frmSrv.GetEmpnoList(cocode);
-
-    HttpContext.Current.Session[cacheName] = dt;
-}
-
-public object GetNeedIdValueCache(HttpContext context)
-{
-    var yzReq = new YZRequest(context);
-    var cacheName = yzReq.GetString("cacheName", "");
-    var FormNeed = yzReq.GetString("newcocode");
-
-    //TODO 依照傳遞過來的參數抓出對應的資料
-    var dt = _frmSrv.GetR3TYPE(FormNeed);
-    HttpContext.Current.Session[cacheName] = dt;
-    return new FormNeedInfo
+    public void SetAssistListCache(HttpContext context)
     {
-        DTRequiredType = dt
-    };
-}
-class FormNeedInfo
-{
-    //public bool success { get; set; }
-    public DataTable DTRequiredType { get; set; }
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var cocode = yzReq.GetString("newcocode");
 
-}
+        //TODO 依照傳遞過來的參數抓出對應的資料
+        var dt = _frmSrv.GetEmpnoList(cocode);
 
-public System.Data.DataTable GetFormNeedIdValCache(HttpContext context)
-{
-    var yzReq = new YZRequest(context);
-    var cacheName = yzReq.GetString("cacheName", "");
-    var FormNeed = yzReq.GetString("newcocode");
+        HttpContext.Current.Session[cacheName] = dt;
+    }
 
-    //TODO 依照傳遞過來的參數抓出對應的資料
-    //var dt = _frmSrv.GetEmpnoList(cocode);
-
-    return _frmSrv.GetR3TYPE(FormNeed);
-
-}
-
-
-public object GetR3TYPE(HttpContext context)
-{
-    var yzReq = new YZRequest(context);
-    var hidFormNeedVal = yzReq.GetString("FormNeed");
-
-    //var cocode = yzReq.GetString("cocode");
-
-
-    return new BookingInfo
+    public object GetNeedIdValueCache(HttpContext context)
     {
-        success = true,
-        //ddlFormNeed = _frmSrv.GetR3TYPE("1")
-        ddlFormNeed = _frmSrv.GetR3TYPE(hidFormNeedVal)
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var FormNeed = yzReq.GetString("newcocode");
+
+        //TODO 依照傳遞過來的參數抓出對應的資料
+        var dt = _frmSrv.GetR3TYPE(FormNeed);
+        HttpContext.Current.Session[cacheName] = dt;
+        return new FormNeedInfo
+        {
+            DTRequiredType = dt
+        };
+    }
+    class FormNeedInfo
+    {
+        //public bool success { get; set; }
+        public DataTable DTRequiredType { get; set; }
+
+    }
+
+    public System.Data.DataTable GetFormNeedIdValCache(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var FormNeed = yzReq.GetString("newcocode");
+
+        //TODO 依照傳遞過來的參數抓出對應的資料
+        //var dt = _frmSrv.GetEmpnoList(cocode);
+
+        return _frmSrv.GetR3TYPE(FormNeed);
+
+    }
 
 
-    };
-}
-class BookingInfo
-{
-    public bool success { get; set; }
-    public DataTable ddlFormNeed { get; set; }
+    public object GetR3TYPE(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var hidFormNeedVal = yzReq.GetString("FormNeed");
 
-}
+        //var cocode = yzReq.GetString("cocode");
 
-public void GetDropDownOptions(HttpContext context)
-{
-    List<string> inputValues = new List<string>
+
+        return new BookingInfo
+        {
+            success = true,
+            //ddlFormNeed = _frmSrv.GetR3TYPE("1")
+            ddlFormNeed = _frmSrv.GetR3TYPE(hidFormNeedVal)
+
+
+        };
+    }
+    class BookingInfo
+    {
+        public bool success { get; set; }
+        public DataTable ddlFormNeed { get; set; }
+
+    }
+
+    public void GetDropDownOptions(HttpContext context)
+    {
+        List<string> inputValues = new List<string>
         {
             "單張DM",
             "型錄(每面)",
@@ -182,37 +184,37 @@ public void GetDropDownOptions(HttpContext context)
             "其他"
         };
 
-    //// 將 inputValues 轉換為 JSON 格式
-    //string jsonData = Newtonsoft.Json.JsonConvert.SerializeObject(inputValues);
+        //// 將 inputValues 轉換為 JSON 格式
+        //string jsonData = Newtonsoft.Json.JsonConvert.SerializeObject(inputValues);
 
-    //context.Response.ContentType = "application/json";
-    //context.Response.Write(jsonData);
-    //return new ddlInfo
-    //{
-    //    success = true,
-    //    ddlFormNeed = _frmSrv.GetR3TYPE(hidFormNeedVal)
+        //context.Response.ContentType = "application/json";
+        //context.Response.Write(jsonData);
+        //return new ddlInfo
+        //{
+        //    success = true,
+        //    ddlFormNeed = _frmSrv.GetR3TYPE(hidFormNeedVal)
 
-    //};
-}
-//class ddlInfo
-//{
-//    public bool success { get; set; }
-//    public DataTable ddlFormNeed { get; set; }
-
-//}
-
-public string CovertDayOfWeekToChinese(string dayOfWeek)
-{
-    switch (dayOfWeek)
-    {
-        case "Monday": return "一";
-        case "Tuesday": return "二";
-        case "Wednesday": return "三";
-        case "Thursday": return "四";
-        case "Friday": return "五";
-        case "Saturday": return "六";
-        case "Sunday": return "日";
-        default: return "";
+        //};
     }
-}
+    //class ddlInfo
+    //{
+    //    public bool success { get; set; }
+    //    public DataTable ddlFormNeed { get; set; }
+
+    //}
+
+    public string CovertDayOfWeekToChinese(string dayOfWeek)
+    {
+        switch (dayOfWeek)
+        {
+            case "Monday": return "一";
+            case "Tuesday": return "二";
+            case "Wednesday": return "三";
+            case "Thursday": return "四";
+            case "Friday": return "五";
+            case "Saturday": return "六";
+            case "Sunday": return "日";
+            default: return "";
+        }
+    }
 }

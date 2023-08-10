@@ -12,7 +12,6 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-
 <script runat="server">
     private string cocode;
     protected void Page_Load(object sender, EventArgs e)
@@ -23,7 +22,7 @@
         var srv = new FRM147Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform147_FormName", "行銷設計攝影需求申請單");
         var bpStation = GetBPstation();
-        hidBpStation.Value = bpStation;
+        //hidBpStation.Value = bpStation;
         cocode = LoginUser.CoCode;
 
         //var UserName = LoginUser.UserName;
@@ -40,21 +39,23 @@
         hidFormNeed.XDataBind = hidFormNeed.GetBPMBindingString(masterTable);
         txtEstimatedDeadline.XDataBind = txtEstimatedDeadline.GetBPMBindingString(masterTable);
         txtCaseName.XDataBind = txtCaseName.GetBPMBindingString(masterTable);//案件名稱
-        ddlFormNeed.XDataBind = ddlFormNeed.GetBPMBindingString(masterTable);//類別
-        hidFormNeedId.XDataBind = hidFormNeedId.GetBPMBindingString(masterTable);
+        ddlCategoryID.XDataBind = ddlCategoryID.GetBPMBindingString(masterTable);//類別
+        hidCategory.XDataBind = hidCategory.GetBPMBindingString(masterTable);
+        txtCategoryOtherDesc.XDataBind = txtCategoryOtherDesc.GetBPMBindingString(masterTable);
         txtProofreader.XDataBind = txtProofreader.GetBPMBindingString(masterTable);//校稿人員
         txtOtherDesc.XDataBind = txtOtherDesc.GetBPMBindingString(masterTable);
-        chkProvideMaterial.XDataBind = chkProvideMaterial.GetBPMBindingString(masterTable);//已提供素材
-        hidPerfBondWarrantyId.XDataBind = hidPerfBondWarrantyId.GetBPMBindingString(masterTable);//已提供素材
+        chkProvideMaterialId.XDataBind = chkProvideMaterialId.GetBPMBindingString(masterTable);//已提供素材
+        hidProvideMaterial.XDataBind = hidProvideMaterial.GetBPMBindingString(masterTable);//已提供素材
 
-        hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+        hidCategory.Express = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryID.XDataBind);//類別
+        //hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
-        hidPerfBondWarrantyId.HiddenExpress = string.Format("javascript('PerfBondWarrantyValueChange',{0})", chkProvideMaterial.XDataBind);
-       
+        hidProvideMaterial.HiddenExpress = string.Format("javascript('chkProvideMaterialIdValueChange',{0})", chkProvideMaterialId.XDataBind);
+
         //已提供素材R2
         System.Data.DataTable dtCom = srv.GetR2ProvideMaterial();
-        chkProvideMaterial.DataSource = dtCom;
-        chkProvideMaterial.DataBind();
+        chkProvideMaterialId.DataSource = dtCom;
+        chkProvideMaterialId.DataBind();
 
 
         #region BPM綁定明細表資料欄位
@@ -86,9 +87,9 @@
 
 
 
-        ddlFormNeed.DataSource = srv.GetFormNeed();//類別R1
-        ddlFormNeed.DataBind();
-        ddlFormNeed.Items.Insert(0, new ListItem("", ""));
+        ddlCategoryID.DataSource = srv.GetCategory();//類別R1
+        ddlCategoryID.DataBind();
+        ddlCategoryID.Items.Insert(0, new ListItem("", ""));
 
 
 
@@ -108,21 +109,21 @@
         return currentDate;
     }
 
-
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("eform147_FormName", "新人報到通知單")%></title>
+    <title></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
-    <link rel="stylesheet" href="../../style/eForm/style.css">
+    <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../style/eForm/all.css">
+
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform147.js?20230804004"></script>
+    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform147.js?20230809001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -140,9 +141,9 @@
 </head>
 <body>
     <form runat="server">
-        <div class="bpm-form">
+        <div class="bpm-form" runat="server">
             <header class="header">
-                <uc3:uceFormHeader ID="uceFormHeader" runat="server" ReadOnly="false"></uc3:uceFormHeader>
+                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
@@ -151,7 +152,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform147_Gender", "表單需求")%></span>
+                            <span><%=PageLangs.Get("eform147_FormNeed", "表單需求")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -163,7 +164,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span><%=PageLangs.Get("eform147_HireDate", "預估交稿日期")%></span>
+                            <span><%=PageLangs.Get("eform147_EstimatedDeadline", "預估交稿日期")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtEstimatedDeadline" runat=server ReadOnly="true"></aspxform:XTextBox>
@@ -173,7 +174,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform147_EmpNameC", "案件名稱")%></span>
+                            <span><%=PageLangs.Get("eform147_CaseName", "案件名稱")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtCaseName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -182,17 +183,18 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform147_CoCode", "類別")%></span>
+                            <span><%=PageLangs.Get("eform147_CategoryID", "類別")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddlFormNeed" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="hidFormNeedId" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlCategoryID" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtCategoryOtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform147_CoCode", "校稿人員")%></span>
+                            <span><%=PageLangs.Get("eform147_Proofreader", "校稿人員")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtProofreader" runat="server" ReadOnly="true"></aspxform:XTextBox>
@@ -261,19 +263,19 @@
                     <br />
                  <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_CheckItemTitle", "已提供素材")%>
+                            <%=PageLangs.Get("EForm012_ProvideMaterial", "已提供素材")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
-                                <aspxform:XTextBox ID="hidPerfBondWarrantyId" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XCheckBoxList ID="chkProvideMaterial" runat="server" RepeatDirection="Horizontal" DataTextField="ProvideMaterial" DataValueField="ProvideMaterialId" >
+                                <aspxform:XTextBox ID="hidProvideMaterial" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XCheckBoxList ID="chkProvideMaterialId" runat="server" RepeatDirection="Horizontal" DataTextField="ProvideMaterial" DataValueField="ProvideMaterialId" >
                                 </aspxform:XCheckBoxList>
                             </div>
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm012_remark", "其他說明")%>
+                            <%=PageLangs.Get("EForm012_OtherDesc", "其他說明")%>
                         </div>
                         <div class="col-10 ContentB">
                            <aspxform:XTextBox ID="txtOtherDesc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -336,98 +338,41 @@
          
                 </div>
             </section>
+
+
             <footer>
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
             </div>
+            <div>
+            </div>
         </div>
-        <uc3:loading ID="ucLoading" runat="server" />
-    </form>
-    <script type="text/javascript">
-        TOPCO.FnBeforeDraft = function (data) {
-            return applyDoTransaction(data);
-        }
-
-        TOPCO.FnBeforeSubmit = function (data) {
-            return applyDoTransaction(data);
-        }
-
-        TOPCO.FnsReady.push(function () {
-            //表單載入後事件
-
-
-            var grid = agent.findGridFromTableName('', 'FRM147_D1');
-            var $count = $('#listCount').val();
-            var domCount = grid.getBlockCountDom();
-
-            if ($count != domCount) {
-                for (var i = 0; i < parseInt($count) - 1; i++) {
-                    grid.appendBlock(0);
+        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <script type="text/javascript">
+            $(document).ready(function () {
+                TOPCO.FnBeforeDraft = function (data) {
+                    //暫存前事件
+                    debugger;
+                    return applyDoTransaction(data);
                 }
-            }
 
-            var frm147 = agent.FormTablesByName.FRM147.Rows[0];
-            //暫存後再開啟會一直帶入會簽人員，這邊進行排除，避免太多會簽人員無法暫存或送件
-            if (frm147['DestinationUserB'] == '' || frm147['DestinationUserB'] == undefined) {
-                fillCosignUsers();    
-            }
-            var now = new Date();
-            var formatedDate = formatInputDate(now);
-            //暫存帶入主表的值及欄位狀態啟用不啟用的顯示設定
-            $('#dtpDate input').val(formatedDate);
-            $('#hidHireDate input').val(formatedDate);
-            if (frm147['HireDate'] != '' && frm147['HireDate'] != undefined) {
-                $('#dtpDate input').val(frm147['HireDate']);
-                $('#hidHireDate input').val(frm147['HireDate']);
-            }
-            if (frm147['DeptNo'] == '') {
-                $('input[name=chkOtherDept]').attr('checked', true);
-                $('#txtDeptName input').attr('disabled', false);
-                $('#txtDeptName').css('background-color', '#fff');
-                $('#ddlDeptNo select').attr('disabled', true);
-                $('#ddlDeptNo').css('background-color', '#e9ecef');
-            }
-            else {
-                $('#txtDeptName input').val('');
-            }
-            if (frm147['Leader'] == '') {
-                $('input[name=chkOtherLeader]').attr('checked', true);
-                $('#txtLeaderName input').attr('disabled', false);
-                $('#txtLeaderName').css('background-color', '#fff');
-                $('#atcLeaderList input').attr('disabled', true);
-                $('#atcLeaderList').css('background-color', '#e9ecef');
-                $('#atcLeaderList input').val('');
-            }
-            else {
-                $('#txtLeaderName input').val('');
-            }
-            if (frm147['Assist'] == '') {
-                $('input[name=chkOtherAssist]').attr('checked', true);
-                $('#txtAssistName input').attr('disabled', false);
-                $('#txtAssistName').css('background-color', '#fff');
-                $('#atcAssistList input').attr('disabled', true);
-                $('#atcAssistList').css('background-color', '#e9ecef');
-                $('#atcAssistList input').val('');
-            }
-            else {
-                $('#txtAssistName input').val('');
-            }
-
-            //暫存帶入明細Repeater已存入的勾選值
-            var d1length = agent.FormTablesByName.FRM147_D1.Rows.length;
-            for (var i = 0; i < d1length; i++) {
-                var row = agent.FormTablesByName.FRM147_D1.Rows[i];
-                $('div[name=jobtype]').eq(i).find('table input[value=' + row['Result']+']').attr("checked", true);
-
-            }
-        });
-
-        validateMsg = {
-            txtTopicValue: '<%= PageLangs.Get("eform147_validate_txtTopic","請填寫主旨") %>',
-            
-        };
-        
-    </script>
+                TOPCO.FnBeforeSubmit = function (data) {
+                    //送件前事件
+                    debugger;
+                    return applyDoTransaction(data);
+                }
+            });
+		    TOPCO.FnsReady.push(function () {
+			    //表單載入後事件
+            });
+            //必填欄位
+            validateMsg = {
+                txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseName","案件名稱為必填") %>',
+                
+                ddlCategoryIDValue: '<%= PageLangs.Get("eform147_CaseName","請選擇類別") %>',
+            };
+        </script>
+    </form>
 </body>
 </html>
