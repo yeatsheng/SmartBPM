@@ -31,7 +31,7 @@
 
                 divchkROCId.Visible = true;
             }
-            
+
         }
 
 
@@ -59,6 +59,7 @@
         lblAddOtherSealDesc.XDataBind = lblAddOtherSealDesc.GetBPMBindingString(masterTable);
         uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
         //rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+        attBothScanDoc.XDataBind = attBothScanDoc.GetBPMBindingString(masterTable);
         #endregion
 
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
@@ -76,6 +77,10 @@
         lblAddOtherSealDesc.HiddenExpress = string.Format("javascript('AddOtherSealDesc',{0})", lblAddOtherSealDesc.XDataBind);
         hidBpStation.Value = bpStation;
 
+        
+        //attBothScanDoc.MaximumFileSize = new XFileSize(MaxFileSize, XFileSizeUnit.MB);
+        //attBothScanDoc.Enabled = !ReadOnly;
+        //attBothScanDoc.FileTypes = FileTypes;
 
         //在集團董事長的前一個簽核者關卡，顯示上呈按鈕
         if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)))
@@ -363,6 +368,14 @@
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true"></uc3:uceFormFileUpload>
                     <%--<uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" ReadOnly="false" IsShowUploader="true"></uc3:uceFormFileUpload>--%>
+                    <div class="row TBborder" id="divBothScanDoc">
+                        <div class="col-2 Title bg-gray">                          
+                            <%=PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                           <aspxform:XAttachments ID="attBothScanDoc" runat="server" FileTypes='*.doc;*.docx;*.xls;*.xlsx;*.ppt;*.pptx;*.pdf;*.png;*.jpg;*.jpeg;*.gif' FileTypesDescription='Word,Excel,Pdf,PPT' Width='100%' />
+                        </div>
+                    </div>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="true"></uc3:ucUsereFormHistory>
 
                     <div id="divFirstCaption" runat="server">
@@ -403,10 +416,15 @@
             return DoTransaction(data);
 		}
 
-            TOPCO.FnBeforeSubmit = function (data, action) {
+            TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
                 return DoTransaction(data, action);
-		}
+            }
+
+            TOPCO.FnAfterRecedeApply = function (data) {
+                //退件給申請人事件
+                return RecedeTXN(true);
+            };
 		
 		TOPCO.FnsReady.push(function () {
             //表單載入後事件

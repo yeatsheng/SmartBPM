@@ -56,7 +56,9 @@ public class FRM010Service
         var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
 
-        if (formData.FRM010.CoCode == "P" || formData.FRM010.CoCode == "J10" || formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03" || formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02")
+        if (string.IsNullOrEmpty(formData.FRM010.CoCode)) return formData.FRM010.CoCode = "A";
+
+            if (formData.FRM010.CoCode == "P" || formData.FRM010.CoCode == "J10" || formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03" || formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode.StartsWith("Z"))
         {
             if (formData.FRM010.CoCode == "P")
             {
@@ -110,7 +112,7 @@ public class FRM010Service
                 }
             }
 
-            if (formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode == "Z")
+            if (formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode == "T04" || formData.FRM010.CoCode.StartsWith("Z"))
             {
                 bpChainId = "supers-3";
 
@@ -124,7 +126,16 @@ public class FRM010Service
                 {
                     bpChainId = "supers-1";
                 }
+
+                //銀行往來合同(Z.14)
+                if (formData.FRM010.DocumentTypeId == "Z.14")
+                {
+                    bpChainId = "supers-1";
+                }
+
             }
+
+            
         }
         else
         {//預設公司
@@ -166,7 +177,7 @@ public class FRM010Service
         List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
 
         //文件信質為以下條件增加該公司董事長
-        if (formData.FRM010.CoCode == "P" || formData.FRM010.CoCode == "J10" || formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03" || formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02")
+        if (formData.FRM010.CoCode == "P" || formData.FRM010.CoCode == "J10" || formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03" || formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode.StartsWith("Z"))
         {
             if (formData.FRM010.CoCode == "P")
             {
@@ -187,7 +198,15 @@ public class FRM010Service
                 }
                 else
                 {
-                    
+
+                }
+            }
+            if (formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode == "T04" || formData.FRM010.CoCode.StartsWith("Z"))
+            {
+                //銀行往來合同(Z.14)
+                if (formData.FRM010.DocumentTypeId == "Z.14")
+                {
+                    foodchainuserlist.Add(originalChairman);
                 }
             }
         }
@@ -339,9 +358,12 @@ public class FRM010Service
 
     public DataTable GetSealType(string cocode,string DeptNo) 
     {
-        if(cocode =="A" || cocode == "P" || cocode == "L" || cocode == "T" || cocode == "B" || cocode == "T03" || cocode == "T01" || cocode == "T02" )
+        if(cocode =="A" || cocode == "P" || cocode == "L" || cocode == "T" || cocode == "B" || cocode == "T03" || cocode == "T01" || cocode == "T02" || cocode == "T04" || cocode.StartsWith("Z"))
         {
-
+            if(cocode.StartsWith("Z"))
+            {
+                cocode = "Z*";
+            }
         }
         else
         {
@@ -372,9 +394,12 @@ public class FRM010Service
     
     public DataTable GetDocumentType(string cocode,string SealTypeId)
     {
-        if (cocode == "A" || cocode == "P" || cocode == "L" || cocode == "T" || cocode == "B" || cocode == "T03" || cocode == "T01" || cocode == "T02")
+        if (cocode == "A" || cocode == "P" || cocode == "L" || cocode == "T" || cocode == "B" || cocode == "T03" || cocode == "T01" || cocode == "T02" || cocode == "T04" || cocode.StartsWith("Z"))
         {
-
+            if (cocode.StartsWith("Z"))
+            {
+                cocode = "Z*";
+            }
         }
         else
         {

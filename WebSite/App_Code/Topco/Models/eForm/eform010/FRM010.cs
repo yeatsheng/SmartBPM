@@ -39,6 +39,6 @@
     public string XUserB { get; set; }
     public string XUserP { get; set; }
     public string XUserD { get; set; }
-
+    public string attBothScanDoc { get; set; }
 }
 

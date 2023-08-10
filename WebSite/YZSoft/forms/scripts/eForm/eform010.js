@@ -1,4 +1,4 @@
-﻿function DoTransaction(data, action) {
+﻿function DoTransaction(data) {
 
     TOPCO.tempData = data;
     if (!validation(data)) return false;
@@ -68,9 +68,7 @@
         TOPCO.setFormValue('FRM010', 'ReturnOriginalContract', OriginalContractJS);
         
     }
-    var a = action;
-    var b = action;
-    debugger
+  
     return true;
 }
 function validation(data) {
@@ -334,9 +332,36 @@ function validation(data) {
                     result = false;
                 }
             }
+
+            $.ajax({
+                type: 'Get',
+                url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode + '&SignetStatus=3',
+                async: false,
+                success: function (result) {
+                    var data = JSON.parse(result);
+                    return data.success;
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                }
+            });
         }
     }
 
+    if (bpStation == 'FINISHLEGAL') {
+
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode + '&SignetStatus=6',
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+    }
+    
     return result;
 }
 
@@ -863,6 +888,27 @@ function IsAddOtherSeal(val, e, target) {
         $('#divAddOtherSealDesc').hide();
     }
    
+}
+
+function RecedeTXN(data) {
+
+    
+    var bpStation = $("#hidBpStation").val();
+    var coCode = YZSoft.LoginUser.CoCode;
+    var GetContractCode = $('#hidContractCode input').val();
+
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode + '&SignetStatus=2',
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+            return data.success;
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+        }
+    });
+    return true;
 }
 //function showchkROCId() {
 
