@@ -365,6 +365,7 @@
             });
 		    TOPCO.FnsReady.push(function () {
 			    //表單載入後事件
+                TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
             });
             //必填欄位
             validateMsg = {

@@ -33,10 +33,15 @@
         {
             atcTakerEmpNo.Enabled = true;
             atcTakerEmpNo.Visible = true;
+            lblTakerEmpName.Enabled = false;
+            lblTakerEmpName.Visible = false;
+
         }
         else {
             atcTakerEmpNo.Enabled = false;
             atcTakerEmpNo.Visible = false;
+            lblTakerEmpName.Enabled = true;
+            lblTakerEmpName.Visible = true;
         }
 
         //var UserName = LoginUser.UserName;
@@ -66,7 +71,7 @@
         atcTakerEmpNo.XDataBindValue = atcTakerEmpNo.GetBPMBindingString(tableName: masterTable, colName: "TakerEmpNo");
         atcTakerEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
         atcTakerEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
-
+        lblTakerEmpName.XDataBind = lblTakerEmpName.GetBPMBindingString(masterTable);
 
         hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         hidProvideMaterial.HiddenExpress = string.Format("javascript('chkProvideMaterialIdValueChange',{0})", chkProvideMaterialId.XDataBind);
@@ -81,10 +86,15 @@
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
-        ddlRequiredType.XDataBind = ddlRequiredType.GetBPMBindingString(d1Table);
-        txtPlacement.XDataBind = txtPlacement.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
-        txtRequiredQty.XDataBind = txtRequiredQty.GetBPMBindingString(d1Table);//數量
-        txtRequiredDescription.XDataBind = txtRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
+        //ddlRequiredType.XDataBind = ddlRequiredType.GetBPMBindingString(d1Table);
+        //txtPlacement.XDataBind = txtPlacement.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
+        //txtRequiredQty.XDataBind = txtRequiredQty.GetBPMBindingString(d1Table);//數量
+        //txtRequiredDescription.XDataBind = txtRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
+
+        lblRequiredType.XDataBind = lblRequiredType.GetBPMBindingString(d1Table);
+        lblRequiredQty.XDataBind = lblRequiredQty.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
+        lblPlacement.XDataBind = lblPlacement.GetBPMBindingString(d1Table);//數量
+        lblRequiredDescription.XDataBind = lblRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
         #endregion
 
         var formData = GetFormData<Form147Data>();
@@ -108,10 +118,21 @@
         if (GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
         {
             uceFormApply.HasReportTo = true;
-            //hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
         }
-        
 
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+            hidDestinationUserA.Value = formData.FRM147.DestinationUserA;
+            //hidApproveType.Value = formData.FRM021.ApproveType;
+        }
+
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            //uceFormComment.Visible = false;
+        }
     }
 
     static DateTime CalculateWorkdays(DateTime startDate, int workDays)
@@ -141,7 +162,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform147.js?20230809005"></script>
+    <script src="../../scripts/eForm/eform147.js?20230809007"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -227,8 +248,9 @@
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcTakerEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcTakerEmpNoOnChange">
                             </cc1:AutoComplete>
+                            <aspxform:XLabel ID="lblTakerEmpName" runat="server"></aspxform:XLabel>
                         </div>
-
+                                    
                     </div>
 
                     <div class="row TBborder" id="div_tableD1"  runat="server">
@@ -263,23 +285,23 @@
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                
-                   <%--             <td class="tg-0pky"><uc3:ucHtmlText ID="ddlRequiredType" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="txtRequiredQty" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="txtPlacement" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="txtRequiredDescription" runat="server" /></td>--%>
+                              <%--  <td class="tg-0pky"><uc3:ucHtmlText ID="lblRequiredType" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRequiredQty" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblPlacement" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRequiredDescription" runat="server" /></td> --%>
 
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XDropDownList ID="ddlRequiredType" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredName" Enabled="false"></aspxform:XDropDownList>                               
+                                    <aspxform:XLabel ID="lblRequiredType" runat=server text="Label"></aspxform:XLabel>
                                 </td>
                                 
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XTextBox ID="txtRequiredQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Enabled="false"></aspxform:XTextBox>
+                                    <aspxform:XLabel ID="lblRequiredQty" runat=server text="Label"></aspxform:XLabel>
                                 </td>
                                  <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XTextBox ID="txtPlacement" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Enabled="false"></aspxform:XTextBox>
+                                     <aspxform:XLabel ID="lblPlacement" runat=server text="Label"></aspxform:XLabel>
                                 </td>
                                  <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XTextBox ID="txtRequiredDescription" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Enabled="false"></aspxform:XTextBox>
+                                     <aspxform:XLabel ID="lblRequiredDescription" runat=server text="Label"></aspxform:XLabel>
                                 </td>
 
                                 <%--<td class="text-start" style="background-color:white">
@@ -371,12 +393,16 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidApproveType" runat="server">
+                <input type="hidden" id="hidDestinationUserA" runat="server">
+                <input type="hidden" id="hidIsReportToChairman" runat="server">
                 <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
         <script type="text/javascript">
             $(document).ready(function () {
+                debugger;
                 TOPCO.FnBeforeDraft = function (data) {
                     //暫存前事件
                     debugger;

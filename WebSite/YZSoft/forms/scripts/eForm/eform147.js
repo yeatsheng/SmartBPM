@@ -34,8 +34,25 @@ function applyDoTransaction(data) {
 }
 function approveDoTransaction(data, action) {
     debugger;
+    //action為送件則略過集董簽核
+    if ($('#hidIsReportToChairman').val() == 'NO') {
+        debugger;
+        var groupChairman = $('#hidGroupChairman').val();
+        var destinationuserA = $("#hidDestinationUserA").val();
+        if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
+            destinationuserA = destinationuserA.replace(';' + groupChairman, '');
+        TOPCO.setFormValue('FRM147', 'DestinationUserA', destinationuserA);
+    }
 
+    TOPCO.tempData = data;
 
+    //if (!validation(data)) return false;
+
+    doTransactionresult = false;
+
+    //setD1ToValue(data);
+
+    TOPCO.showLoading();
     $.ajax({
         type: 'Post',
         url: '../../Handlers/eForm147.ashx' + window.location.search + '&method=DoTransaction',
@@ -46,29 +63,33 @@ function approveDoTransaction(data, action) {
             try {
                 var data = JSON.parse(result);
 
-                if (data.DestinationUserP != null && data.DestinationUserP.indexOf('API') != -1) {
-                    alert(data.DestinationUserP);
-                    doTransactionresult = false;
-                    return;
-                }
-
-                //將要寫入的資料補充進去
-                //if (data.BpStation == "") {
-                //    TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
-                //    TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
-                //    TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
-                //    TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
-                //    TOPCO.setFormValue('FRM021', 'CFO', data.CFO);
+                //if (data.DestinationUserP != null && data.DestinationUserP.indexOf('API') != -1) {
+                //    alert(data.DestinationUserP);
+                //    doTransactionresult = false;
+                //    return;
                 //}
 
-                //action為送件則略過集董簽核，但這裡發單跟簽核分開
+                //將要寫入的資料補充進去
+                if (data.BpStation == "") {
+                    debugger;
+                    //TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
+                    //TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
+                    TOPCO.setFormValue('FRM147', 'DestinationUserA', data.DestinationUserA);
+                    //TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
+                    //TOPCO.setFormValue('FRM021', 'CFO', data.CFO);
+                }
+                
+                //action為送件則略過集董簽核
                 if ($('#hidIsReportToChairman').val() == 'NO') {
+                    debugger;
                     var groupChairman = $('#hidGroupChairman').val();
                     var destinationuserA = $("#hidDestinationUserA").val();
                     if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
                         destinationuserA = destinationuserA.replace(';' + groupChairman, '');
                     TOPCO.setFormValue('FRM147', 'DestinationUserA', destinationuserA);
                 }
+
+               
             } catch (e) {
                 doTransactionresult = false;
                 return;
@@ -84,7 +105,7 @@ function approveDoTransaction(data, action) {
         }
     });
 
-    return true;
+    return doTransactionresult;
 }
 function FormNeedIdValueChange(val, e, target) {
     debugger;
