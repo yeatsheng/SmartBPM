@@ -84,15 +84,15 @@
         ///取得窗口申請執行之作業範圍
         lblWorkScopeItemIDTitle.Text = PageLangs.Get("eform118_WorkScopeItemID", "窗口申請執行之作業範圍(可複選)");
         //GetWorkScope
-        cbxWorkScope1.XDataBind = cbxWorkScope1.GetBPMBindingString(d1Table);
-        cbxWorkScope2.XDataBind = cbxWorkScope2.GetBPMBindingString(d1Table);
+        //cbxWorkScope1.XDataBind = cbxWorkScope1.GetBPMBindingString(d1Table);
+        //cbxWorkScope2.XDataBind = cbxWorkScope2.GetBPMBindingString(d1Table);
         //cbxWorkScope1.HiddenExpress = string.Format("javascript('GetCheckBoxList',{0})", cbxWorkScope1.XDataBind);
         //cbxWorkScope2.HiddenExpress = string.Format("javascript('GetCheckBoxList',{0})", cbxWorkScope2.XDataBind);
 
         hidWorkScopeID1.Text = "1";
-        lblWorkScopeName1.Value = PageLangs.Get("eform118_WorkScopeItemID", "一、接收、確認/回覆資訊");
+        lblWorkScopeName1.Text = PageLangs.Get("eform118_WorkScopeItemID1", "一、接收、確認/回覆資訊");
         hidWorkScopeID2.Text = "2";
-        lblWorkScopeName1.Value = PageLangs.Get("eform118_WorkScopeItemID", "二、查詢資訊");
+        lblWorkScopeName1.Text = PageLangs.Get("eform118_WorkScopeItemID2", "二、查詢資訊");
 
         ////綁定明細表
         //tableD1.SetGridAttr(d1Table);
@@ -122,13 +122,18 @@
         //atcContact.DataSource = srv.GetContact(LoginUser.CoCode);
         //atcContact.DataBind();
 
+      ///取得窗口申請執行之作業範圍
         string workScopeID1 = hidWorkScopeID1.Text;
-        cbxWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
-        cbxWorkScope1.DataBind();
+        //cbxWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
+        //cbxWorkScope1.DataBind();
+        rptWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
+        rptWorkScope1.DataBind();
 
         string workScopeID2 = hidWorkScopeID2.Text;
-        cbxWorkScope2.DataSource = srv.GetWorkScope(workScopeID2, eformID);
-        cbxWorkScope2.DataBind();
+        //cbxWorkScope2.DataSource = srv.GetWorkScope(workScopeID2, eformID);
+        //cbxWorkScope2.DataBind();
+        rptWorkScope2.DataSource = srv.GetWorkScope(workScopeID2, eformID);
+        rptWorkScope2.DataBind();
 
     }
 </script>
@@ -145,6 +150,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform118.js?20230607001"></script>
 </head>
 <body>
     <form runat="server">
@@ -333,22 +339,54 @@
                                 <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <%--一、接收、確認/回覆資訊--%>
+                          <%--一、接收、確認/回覆資訊--%>
                             <div class="col-5 ContentB">
-                                <div class="text-left">
+                                <div class="col-12 text-left pl-0">
                                     <aspxform:XTextBox ID="hidWorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
                                     <aspxform:XLabel ID="lblWorkScopeName1" runat="server">一、接收、確認/回覆資訊</aspxform:XLabel>
-                                    <aspxform:XCheckBoxList ID="cbxWorkScope1" runat="server" DataTextField="WorkScopeItemName" DataValueField="WorkScopeItemID" Enabled="false"></aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtWorkScopeItemName1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    <asp:Repeater ID="rptWorkScope1" runat="server">
+                                        <HeaderTemplate>
+                                            <table>
+                                        </HeaderTemplate>
+                                        <ItemTemplate>
+                                            <tr>
+                                                <td class="align-middle text-left" style="padding-left: 5px">
+                                                    <div class="form-check form-check-inline d-flex align-items-center ">
+                                                        <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>' name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
+                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            </table>
+                                        </FooterTemplate>
+                                    </asp:Repeater>
                                 </div>
                             </div>
                             <%--二、查詢資訊”--%>
                             <div class="col-5 ContentB">
-                                <div class="text-left">
+                                <div class="col-12 text-left pl-0">
                                     <aspxform:XTextBox ID="hidWorkScopeID2" runat="server" HiddenInput="true">2</aspxform:XTextBox>
                                     <aspxform:XLabel ID="lblWorkScopeName2" runat="server">二、查詢資訊</aspxform:XLabel>
-                                    <aspxform:XCheckBoxList ID="cbxWorkScope2" runat="server" DataTextField="WorkScopeItemName" DataValueField="WorkScopeItemID" Enabled="false"></aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtWorkScopeItemName2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                    <asp:Repeater ID="rptWorkScope2" runat="server">
+                                        <HeaderTemplate>
+                                            <table>
+                                        </HeaderTemplate>
+                                        <ItemTemplate>
+                                            <tr>
+                                                <td class="align-middle text-left" style="padding-left: 5px">
+                                                    <div class="form-check form-check-inline  d-flex align-items-center">
+                                                        <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope2_" + Container.ItemIndex %>' name='<%# "cbxWorkScope2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
+                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            </table>
+                                        </FooterTemplate>
+                                    </asp:Repeater>
                                 </div>
                             </div>
                         </div>
@@ -417,31 +455,41 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                $('#txtWorkScopeItemName1 input').attr('disabled', true);
-                $('#txtWorkScopeItemName2 input').attr('disabled', true);
+
+                //初始化WorkScopeItemName
+                init_txtWorkScopeItemName('1');
+                init_txtWorkScopeItemName('2');
+                //載入暫存資料
                 if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
-                    initWorkScopeCheckBoxData(agent['FormTablesByName']['FRM118_D1'].Rows);
+                    init_WorkScopeItemData(agent['FormTablesByName']['FRM118_D1'].Rows,true);
                 }
-                function initWorkScopeCheckBoxData(data) {
-                    for (var i = 0; i < data.length; i++) {
-                        if (data[i].WorkScopeID == '1') {
-                            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
-                            if (data[i].WorkScopeItemID == '10') {
-                                //$('#txtWorkScopeItemName1 input').removeAttr('disabled');
-                                $('#txtWorkScopeItemName1 input').val(data[i].WorkScopeItemName);
-                            }
 
-                        }
-                        if (data[i].WorkScopeID == '2') {
-                            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
-                            if (data[i].WorkScopeItemID == '10') {
-                                //$('#txtWorkScopeItemName2 input').removeAttr('disabled');
-                                $('#txtWorkScopeItemName2 input').val(data[i].WorkScopeItemName);
-                            }
-                        }
+                //$('#txtWorkScopeItemName1 input').attr('disabled', true);
+                //$('#txtWorkScopeItemName2 input').attr('disabled', true);
+                //if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
+                //    initWorkScopeCheckBoxData(agent['FormTablesByName']['FRM118_D1'].Rows);
+                //}
+                //function initWorkScopeCheckBoxData(data) {
+                //    for (var i = 0; i < data.length; i++) {
+                //        if (data[i].WorkScopeID == '1') {
+                //            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
+                //            if (data[i].WorkScopeItemID == '10') {
+                //                //$('#txtWorkScopeItemName1 input').removeAttr('disabled');
+                //                $('#txtWorkScopeItemName1 input').val(data[i].WorkScopeItemName).css('display', 'inline-block');;
+                //            }
 
-                    }
-                }
+                //        }
+                //        if (data[i].WorkScopeID == '2') {
+                //            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true)
+                //            if (data[i].WorkScopeItemID == '10') {
+                //                //$('#txtWorkScopeItemName2 input').removeAttr('disabled');
+                //                $('#txtWorkScopeItemName2 input').val(data[i].WorkScopeItemName).css('display', 'inline-block');;
+                //            }
+                //        }
+
+                //    }
+                //}
+
             });
         </script>
     </form>

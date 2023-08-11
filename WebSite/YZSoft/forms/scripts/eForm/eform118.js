@@ -90,12 +90,12 @@ function validation(data) {
         $("div[id=lblAccountNameTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    //} else if (frm118['SubAccountName'] == '') {
-    //    msg += (validateMsg['txtSubAccountNameValue'] + '\n');
-    //    result = false;
-    //    $("div[id=lblSubAccountNameTitle]").find('span').addClass('font-red');
-    //    if (msg != '') alert(msg);
-    //    return result;
+        //} else if (frm118['SubAccountName'] == '') {
+        //    msg += (validateMsg['txtSubAccountNameValue'] + '\n');
+        //    result = false;
+        //    $("div[id=lblSubAccountNameTitle]").find('span').addClass('font-red');
+        //    if (msg != '') alert(msg);
+        //    return result;
     } else if (frm118['ContactEmpNo'] == '') {
         msg += (validateMsg['atcContactValue'] + '\n');
         result = false;
@@ -256,13 +256,13 @@ function IsNaN(val, str, el) {
     return false;
 }
 
-///取得窗口申請執行之作業範圍
-function GetWorkScope() {
-    var data = { FRM118_WorkScope: { WorkScopeID: '1', eFormID: '118' } };
-    //TOPCO.showLoading();
-    var resultData = TOPCO.ajax('../../Handlers/eForm118.ashx?method=GetWorkScope', data);
-    return true;
-}
+/////取得窗口申請執行之作業範圍
+//function GetWorkScope() {
+//    var data = { FRM118_WorkScope: { WorkScopeID: '1', eFormID: '118' } };
+//    //TOPCO.showLoading();
+//    var resultData = TOPCO.ajax('../../Handlers/eForm118.ashx?method=GetWorkScope', data);
+//    return true;
+//}
 
 
 /// 取得窗口人員
@@ -273,25 +273,56 @@ function GetContact() {
     return true;
 }
 
-///取得窗口申請執行之作業範圍勾選的清單
-function GetCheckBoxList() {
-    console.log('GetCheckBoxList');
-    $('#txtWorkScopeItemName1 input').attr('disabled', true);
-    //$('#txtWorkScopeItemName1').attr('disabled', true);
-    $('#txtWorkScopeItemName2 input').attr('disabled', true);
+//初始化WorkScopeItemName
+function init_txtWorkScopeItemName(workScopeID) {
+    var $div = $('<div>');
+    var $input = $('<input>');
+    $input.attr('id', 'txtWorkScopeItemName' + workScopeID + '').attr('type', 'text').prop('disabled', true);
+    //$input.attr('BorderColor', '#DCDCDC').attr('BorderWidth', '1')
+    $input.addClass('BPMelementA').addClass('form-control');
+    $input.css('display', 'inline');
+    $div.append($input);
+    $("input:checkbox[name^='cbxWorkScope" + workScopeID + "'][value='" + 10 + "']").parent().append($div);
+}
+//WorkScopeItemName數據填充共用apply、approve
+function init_WorkScopeItemData(data, disableType) {
+    //disableType=false 關閉 ,disableType=true 開啟
+    $("input:checkbox[name^='cbxWorkScope1']").prop('disabled', disableType);
+    $("input:checkbox[name^='cbxWorkScope2']").prop('disabled', disableType);
+    for (var i = 0; i < data.length; i++) {
+        if (data[i].WorkScopeID == '1') {
+            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true);
+            if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
+                $('#txtWorkScopeItemName1').prop('disabled', disableType);
+                $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
+            }
+        }
+        if (data[i].WorkScopeID == '2') {
+            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).prop('disabled', disableType);
+            if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
+                $('#txtWorkScopeItemName2').prop('disabled', disableType);
+                $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
+            }
+        }
+
+    }
+    GetCheckBoxListInput();//依照勾選資料產生FRM118_D1
+}
+
+///取得窗口申請執行之作業範圍勾選的清單(input版本)
+function GetCheckBoxListInput(val, e, target) {
+    console.log('GetCheckBoxListInput');
     var dt = null;
     agent.findGridFromTableName('', 'FRM118_D1').clearBlocks();
     var dt1 = $("input:checkbox[name^='cbxWorkScope1']:checked").map(function () {
         var WorkScopeIDValue = $('#hidWorkScopeID1 input').val();
         var WorkScopeNameValue = $('#lblWorkScopeName1 span').text();
         var WorkScopeItemIDValue = this.value;
-        var WorkScopeItemNameValue = $(this).parent().text();
+        var WorkScopeItemNameValue = $(this).siblings().text();
         var temp = '';
         if (this.value == '10') {//選項為其他時,需取得後放的textBox的值
-            $('#txtWorkScopeItemName1 input').removeAttr('disabled');
-            //$('#txtWorkScopeItemName1').removeAttr('disabled');
-            WorkScopeItemNameValue = $('#txtWorkScopeItemName1 input').val();
-            //WorkScopeItemNameValue = $('#txtWorkScopeItemName1').val();
+            $('#txtWorkScopeItemName1').prop('disabled', false);
+            WorkScopeItemNameValue = $('#txtWorkScopeItemName1').val();
         }
         temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue }
         return temp;
@@ -300,16 +331,15 @@ function GetCheckBoxList() {
         var WorkScopeIDValue = $('#hidWorkScopeID2 input').val();
         var WorkScopeNameValue = $('#lblWorkScopeName2 span').text();
         var WorkScopeItemIDValue = this.value;
-        var WorkScopeItemNameValue = $(this).parent().text();
+        var WorkScopeItemNameValue = $(this).siblings().text();
         if (this.value == '10') {
-            $('#txtWorkScopeItemName2 input').removeAttr('disabled');
-            WorkScopeItemNameValue = $('#txtWorkScopeItemName2 input').val();
+            $('#txtWorkScopeItemName2').prop('disabled', false);
+            WorkScopeItemNameValue = $('#txtWorkScopeItemName2').val();
         }
         temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue }
         return temp;
     })
     dt = $.merge(dt1, dt2);
-    //console.log(dt);
     if (dt.length > 0) {
         var checkCount1 = 0;
         var checkCount2 = 0;
@@ -323,9 +353,14 @@ function GetCheckBoxList() {
             agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[3].setValue(dt[i].WorkScopeItemID);
             agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[4].setValue(dt[i].WorkScopeItemName);
         }
-        if (checkCount1 == 0) $('#txtWorkScopeItemName1 input').val('');
-        //if (checkCount1 == 0) $('#txtWorkScopeItemName1').val('');
-        if (checkCount2 == 0) $('#txtWorkScopeItemName2 input').val('');
+        if (checkCount1 == 0) {
+            $('#txtWorkScopeItemName1').prop('disabled', true);
+            $('#txtWorkScopeItemName1').val('');
+        };
+        if (checkCount2 == 0) {
+            $('#txtWorkScopeItemName2').prop('disabled', true);
+            $('#txtWorkScopeItemName2').val('')
+        };
     }
 
 }
