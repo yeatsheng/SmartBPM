@@ -95,6 +95,7 @@ function validation(data) {
                 var $sourcedata = $tr.find('#ddlSourceData select');
                 var $sourcedata3 = $tr.find('#ddlSourceData3 select');
                 var $changedata3 = $tr.find('#ddlChangeData3 select');
+                var $changename = $tr.find('#txtChangeColumnName input');
                 var $lblsource = $tr.find('#lblSource span');
                 var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
                 var rowd2Num = $tr.find('#gnoD2 span').html();
@@ -102,6 +103,13 @@ function validation(data) {
                 //統一判斷hidSourceData1和hidChangeData1(異動工時例外(工時在ddlChangeData3))是否為空
                 if (($source.val() == '' && changecolumntype !== '7') || ($change.val() == '' && changecolumntype !== '5') || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
                     msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
+                    result = false;
+                    if (msg != '') alert(msg);
+                    return false;
+                }
+
+                if (changecolumntype === '0' && $changename.val() === '') {
+                    msg += (validateMsg['NoChangeName'] + '\n');
                     result = false;
                     if (msg != '') alert(msg);
                     return false;
@@ -115,7 +123,6 @@ function validation(data) {
                         return false;
                     }
                 }
-
 
                 if ($.trim($source.val()).indexOf('請選擇') != -1 || $.trim($change.val()).indexOf('請選擇') != -1) {
                     msg += (validateMsg['ChooseDataValue'] + '\n');

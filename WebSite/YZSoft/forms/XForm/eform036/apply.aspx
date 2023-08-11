@@ -200,7 +200,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform036.js?20230808001"></script>
+    <script src="../../scripts/eForm/eform036.js?20230811001"></script>
 
     <style>
         .btnStyle{
@@ -604,6 +604,7 @@
                 Number: '<%= PageLangs.Get("EForm036_validate_Number","組編號") %>',
                 CompletedValue: '<%= PageLangs.Get("EForm036_validate_Completed","原始資料與異動資料必須填寫完整！") %>',
                 ddlNoDataValue: '<%= PageLangs.Get("eform039_validate_NoData","無資料！") %>',
+                NoChangeName: '<%= PageLangs.Get("eform036_validate_NoChangeName","異動欄位為必填！") %>',
             };
         </script>
     </form>
