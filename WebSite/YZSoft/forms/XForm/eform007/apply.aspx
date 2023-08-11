@@ -136,7 +136,7 @@
                                     <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-9 TBborder text-left">
-                                    <aspxform:XDateTimePicker ID="dtpUseDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25"  />
+                                    <aspxform:XDateTimePicker ID="dtpUseDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 </td>
                             </tr>
                             </table>
