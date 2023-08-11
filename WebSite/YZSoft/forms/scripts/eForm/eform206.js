@@ -1,8 +1,8 @@
 ﻿function applyDoTransaction(data) {
+    var bpStation = $("#hidBpStation").val();
+    if (!validation(data, bpStation)) return false;
 
-    if (!validation(data)) return false;
-
-
+    debugger;
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm206.ashx?method=DoTransaction', data['FormData']);
@@ -18,7 +18,7 @@
     return true;
 }
 
-function validation(data) {
+function validation(data, bpStation) {
     var result = true;
     var msg = '';
     var frm206 = data['FormData']['FRM206'];
@@ -30,7 +30,7 @@ function validation(data) {
     $("div[id=lblPlatNameTitle]").find('span').removeClass('font-red');
     $("div[id=lblPlatSiteTitle]").find('span').removeClass('font-red');
     $("div[id=lblNoticeListTitle]").find('span').removeClass('font-red');
-    frm206.DestinationUserFinishA
+
     if (frm206['NoticeImportant'] == '-1') {
         result = false;
         msg += validateMsg['NoNoticeImportantValue'] + '\n';
@@ -87,7 +87,19 @@ function validation(data) {
         $('#txtNoticeList').focus();
         return false;
     }
+    if (frm206['NoticeImportant'] == '1' && bpStation == "FINISH1") {
+            var ApproveFileCount = $('#uceFormFileUpload_attAttachFiles').children().children().children().length - 1;
+            var ApplyFileCount = $('#uceFormFileUpload_attAttachFiles').find('small').length;
+            if (ApproveFileCount - ApplyFileCount <= 0) {
+                result = false;
+                msg += validateMsg['NanFile'] + '\n';
 
+                if (msg != '') alert(msg);
+
+                return false;
+            
+            }
+    }
     return result;
 }
 
@@ -97,10 +109,11 @@ function validation(data) {
 
 //判斷ddlNoticeImportant是否為內部授權
 function NoticeImportantChange(val, str, el) {
-    var selectval = $(el).parent().find('select option:selected').text();
+    var selectval = $(el).parent().find('select option:selected').val();
+    var selecttext = $(el).parent().find('select option:selected').text();
     debugger;
    // $(el).find('input').val($(el).parent().find('select option:selected').text());
-    if (selectval == '內部授權') {
+    if (selectval == '2') {
         $("#InternalLogin").show();//登入方式
     }
     else {
@@ -110,7 +123,24 @@ function NoticeImportantChange(val, str, el) {
         $("input[name='chkInternalLogin3']").prop("checked", false);
     }
     
-    return selectval;
+    return selecttext;
+}
+function ApplyShowUI() {
+    debugger;
+    var login = $("div[id=txtInternalLogin]").find('input').val().split(';');
+    if (login[0] == '') {
+        $("#InternalLogin").hide();
+    }
+    else {
+        for (var i = 1; i <= 3; i++) {
+            for (var j = 0; j < login.length; j++) {
+                if (i == parseInt(login[j])) {
+                    $("input[name='chkInternalLogin" + i.toString() + "']").prop('checked', true);
+                }
+
+            }
+        }
+    }
 }
 function InternalLoginChange(val, str, el) {
     debugger;

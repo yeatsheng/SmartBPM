@@ -74,7 +74,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform206.js?223411142"></script>
+    <script src="../../scripts/eForm/eform206.js?20230811"></script>
 </head>
 <body>
     <form runat="server">
@@ -87,6 +87,8 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
                     <br />
+
+                  
                     <div class="mt=4">
                         <table class="table table-bordered ">
                             <tr class="bg-white text-center">
@@ -94,8 +96,8 @@
                                     <span class="font-red">*</span>
                                     <aspxform:XLabel ID="lblNoticeImportantTitle" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="col-10 TBborder text-left">
-                                    <div class="col-5 ContentB">
+                                <td class="col-10 TBborder">
+                                    <div class="col-5 text-left">
                                     <aspxform:XDropDownList ID="ddlNoticeImportant" runat="server"></aspxform:XDropDownList>  
                                      
                                    </div>
@@ -104,7 +106,7 @@
                                        
                                 </td>
                             </tr>
-                            <tr class="bg-white text-center" id="InternalLogin">
+                             <tr class="bg-white text-center" id="InternalLogin">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
                                     <span class="font-red">*</span>
                                     <aspxform:XLabel ID="lblInternalLoginTitle" runat="server"></aspxform:XLabel>
@@ -148,7 +150,8 @@
                             </tr>
                             </table>
                     </div>
-                    <br />
+                     <br />
+                  
                      <div class="mt=4">
                          <table class="table table-bordered ">
                             <tr class="bg-white text-center">
@@ -193,7 +196,7 @@
                     </div>
                     <br />
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="false" IsShowUploader="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
@@ -226,6 +229,7 @@
             var Today = formatInputDate(now);
 
             $("#dtpNoticeDate input").val(Today);
+            ApplyShowUI();
             TOPCO.lockRejectForm();
         });
             validateMsg = {

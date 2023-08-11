@@ -17,9 +17,9 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM206";
-         var _procSrv = new ProcessService();
+        var _procSrv = new ProcessService();
         var formData = GetFormData<Form206Data>();
-         uceFormHeader.FormName = PageLangs.Get("eform206_FormName", "B2G資訊申報簽呈");
+        uceFormHeader.FormName = PageLangs.Get("eform206_FormName", "B2G資訊申報簽呈");
         lblNoticeImportantTitle.Text = PageLangs.Get("eform206_NoticeImportant", "作業類型");
         lblInternalLoginTitle.Text = PageLangs.Get("eform206_InternalLogin", "登入方式");
         lblNoticeDateTitle.Text = PageLangs.Get("eform206_NoticeDate", "申報日期");
@@ -28,9 +28,11 @@
         lblPlatSiteTitle.Text=PageLangs.Get("eform206_PlatSite", "申報平台網址");
         lblNoticeListTitle.Text=PageLangs.Get("eform005_Context", "說明");
         lblNoticeDateNote1.Text=PageLangs.Get("eform206_Dueto", "應於");
+        lblNoticeDateNote2.Text=PageLangs.Get("eform206_FormerDeclaration", "前申報");
 
+        lblNoticeImportant.XDataBind = lblNoticeImportant.GetBPMBindingString(masterTable);
         lblNoticeImportantName.XDataBind = lblNoticeImportantName.GetBPMBindingString(masterTable);
-        lblInternalLoginName.XDataBind = lblInternalLoginName.GetBPMBindingString(masterTable);
+        lblInternalLogin.XDataBind = lblInternalLogin.GetBPMBindingString(masterTable);
 
         lblInternalLoginName.XDataBind = lblInternalLoginName.GetBPMBindingString(masterTable);
         hidNoticeDate.XDataBind = hidNoticeDate.GetBPMBindingString(masterTable);
@@ -51,6 +53,12 @@
             uceFormApply.HasUnderstand = true;
             uceFormApply.HasApprove = false;
         }
+        if (GetBPstation().Equals("FINISH1"))
+        {
+            uceFormFileUpload.ReadOnly = false;
+        }
+        //hidBpStation.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", GetBPstation());
+        hidBpStation.Value = GetBPstation();
     }
 
 </script>
@@ -67,7 +75,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform206.js?223411142"></script>
+    <script src="../../scripts/eForm/eform206.js?20230811"></script>
 </head>
 <body>
     <form runat="server">
@@ -87,7 +95,8 @@
                                    
                                     <aspxform:XLabel ID="lblNoticeImportantTitle" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="col-10 TBborder text-left">                                  
+                                <td class="col-10 TBborder text-left">    
+                                    <aspxform:XLabel ID="lblNoticeImportant" runat="server" CssClass="d-none"></aspxform:XLabel> 
                                     <aspxform:XLabel ID="lblNoticeImportantName" runat="server"></aspxform:XLabel>                                                                         
                                 </td>
                             </tr>
@@ -97,7 +106,7 @@
                                     <aspxform:XLabel ID="lblInternalLoginTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
-
+                                    <aspxform:XLabel ID="lblInternalLogin" runat="server" CssClass="d-none"></aspxform:XLabel>
                                     <aspxform:XLabel ID="lblInternalLoginName" runat="server"></aspxform:XLabel>
                                    
                                 </td>
@@ -152,12 +161,13 @@
                                     <aspxform:XLabel ID="lblNoticeListTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <uc3:ucHtmlText ID="uctNoticeList" runat="server" />
-                                    <aspxform:XLabel ID="lblNoticeList" runat="server"></aspxform:XLabel>
+                                    <uc3:ucHtmlText ID="uctNoticeList" runat="server" />                                   
                                 </td>
                             </tr>
                         </table>
                     </div>
+                    <input type="hidden" id="hidBpStation" runat="server">
+                   
                     <br />
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
