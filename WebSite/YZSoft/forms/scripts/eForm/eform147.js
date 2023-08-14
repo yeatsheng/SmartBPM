@@ -27,7 +27,8 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('FRM147', 'ContactPersonBPRoleID', Photography);
     }
 
-
+    TOPCO.setFormValue(formId, "CategoryId", $("#ddlCategoryID option:selected").val());
+    TOPCO.setFormValue(formId, "Category", $("#ddlCategoryID option:selected").text());
     //送出時寫入值ContactPerson
 
     return true;
@@ -218,6 +219,9 @@ function chkProvideMaterialIdValueChange(val, e, target) {
 
 function CategoryValueChange(val, e, target) {//類別
     debugger;
+
+    var CategoryID = $("#ddlCategoryID").val();
+
     if (val === "10") {
         document.getElementById("txtCategoryOtherDesc").style.display = "block";
     }
@@ -226,7 +230,7 @@ function CategoryValueChange(val, e, target) {//類別
     }
         
 
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+  //  $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 
@@ -299,6 +303,14 @@ function validation(data) {
 
     }
 
+    if (bpStation === 'B') {
+        if (frm147['TakerEmpNo'] == '') {
+            msg += (validateMsg['atcTakerEmpNoValue'] + '\n');
+            result = false;
+
+        }
+    }
+
     //debugger;
     //var Today = new Date();
     //var year = time.getFullYear();
@@ -307,36 +319,36 @@ function validation(data) {
     //var gettoday = year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (date < 10 ? ('0' + date) : date) + " 00:00:00";
 
 
-    //var frm147d1row = '';
-    //for (var i = 0; i < 1000; i++) {
+    var frm147d1row = '';
+    for (var i = 0; i < 1000; i++) {
 
-    //    var frm147D1b = data['FormData']['FRM147_D1'][i];
-    //    if (frm147D1b != undefined) {
-    //        frm147d1row = frm147D1b['RelationRowGuid'];
-    //    }
-    //}
+        var frm147D1b = data['FormData']['FRM147_D1'][i];
+        if (frm147D1b != undefined) {
+            frm147d1row = frm147D1b['RelationRowGuid'];
+        }
+    }
 
-    //for (var i = 0; i < frm147d1row; i++) {
+    for (var i = 0; i < frm147d1row; i++) {
 
-    //    var frm147D1 = data['FormData']['FRM147_D1'][i];
+        var frm147D1 = data['FormData']['FRM147_D1'][i];
 
-    //    if (frm147D1['RequiredType'] == '') {//需求種類
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredTypeValue'] + '\n');
-    //        result = false;
-    //    }
-    //    if (frm147D1['RequiredQty'] == '') {
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredQtyValue'] + '\n');
-    //        result = false;
-    //    }
-    //    if (frm147D1['RequiredDescription'] == '') {//說明/用途/對象
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredDescriptionValue'] + '\n');
-    //        result = false;
-    //    }
-    //    if (frm147D1['Placement'] == '') {//擺放位置(申請設計有)
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['PlacementValue'] + '\n');
-    //        result = false;
-    //    }
-    //}
+        if (frm147D1['RequiredType'] == '') {//需求種類
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredTypeValue'] + '\n');
+            result = false;
+        }
+        if (frm147D1['RequiredQty'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredQtyValue'] + '\n');
+            result = false;
+        }
+        if (frm147D1['RequiredDescription'] == '') {//說明/用途/對象
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredDescriptionValue'] + '\n');
+            result = false;
+        }
+        if (frm147D1['Placement'] == '') {//擺放位置(申請設計有)
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['PlacementValue'] + '\n');
+            result = false;
+        }
+    }
 
     //for (var i = 0; i < frm147d1row; i++) {
     //    debugger;

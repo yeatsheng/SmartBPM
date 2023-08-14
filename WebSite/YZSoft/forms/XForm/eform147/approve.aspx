@@ -243,7 +243,7 @@
              <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm106_SalesmanEmpNo", "接案人")%>
+                            <%=PageLangs.Get("EForm147_TakerEmpNo", "接單人")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcTakerEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcTakerEmpNoOnChange">
@@ -405,17 +405,21 @@
                 debugger;
                 TOPCO.FnBeforeDraft = function (data) {
                     //暫存前事件
-                    debugger;
                     return approveDoTransaction(data);
                 }
 
                 TOPCO.FnBeforeSubmit = function (data, action) {
                     //送件前事件
-                    debugger;
                     return approveDoTransaction(data, action);
                 }
             });
-           
+            //必填欄位
+            validateMsg = {
+                txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseName","案件名稱為必填") %>',
+                
+                atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_CaseName","請選擇接單人") %>',
+                
+            };
         </script>
     </form>
 </body>

@@ -87,7 +87,7 @@
 
 
 
-        ddlCategoryID.DataSource = srv.GetCategory();//類別R1
+        ddlCategoryID.DataSource = srv.GetFRM147_R1();//類別R1
         ddlCategoryID.DataBind();
         ddlCategoryID.Items.Insert(0, new ListItem("", ""));
 
@@ -123,7 +123,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20230809001"></script>
+    <script src="../../scripts/eForm/eform147.js?20230809002"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -186,7 +186,7 @@
                             <span><%=PageLangs.Get("eform147_CategoryID", "類別")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddlCategoryID" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList ID="ddlCategoryID" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25" ></aspxform:XDropDownList>
                             <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="txtCategoryOtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
@@ -371,7 +371,14 @@
             validateMsg = {
                 txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseName","案件名稱為必填") %>',
                 
-                ddlCategoryIDValue: '<%= PageLangs.Get("eform147_CaseName","請選擇類別") %>',
+                ddlCategoryIDValue: '<%= PageLangs.Get("eform147_Category","請選擇類別") %>',
+                atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_TakerEmpNo","請選擇接單人") %>',
+
+                txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredType","請選擇種類") %>',
+                txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQty","數量為必填") %>',
+                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_Description","說明/用途/對象必填") %>',
+
+                
             };
         </script>
     </form>

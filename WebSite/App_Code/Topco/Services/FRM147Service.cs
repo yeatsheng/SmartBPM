@@ -145,7 +145,7 @@ public class FRM147Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form147Data formData)
     {
-        var bpChainId = "supers-1";
+        var bpChainId = "supers-5";
         var appendUserId = "";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
         //var overseasGroupForm = new List<string>() { "T*", "Z*" };
@@ -300,7 +300,7 @@ ORDER BY A.EMPNO";
     //    }
     //}
     
-    public DataTable GetCategory() //類別r1
+    public DataTable GetFRM147_R1() //類別r1
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
