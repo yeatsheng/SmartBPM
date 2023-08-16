@@ -94,12 +94,12 @@
         txtRemarks.XDataBind = txtRemarks.GetBPMBindingString(masterTable);
 
         ///取得窗口申請執行之作業範圍
-        lblWorkScopeItemIDTitle.Text = PageLangs.Get("eform118_WorkScopeItemID", "窗口申請執行之作業範圍(可複選)");
+        lblWorkScopeItemIDTitle.Text = PageLangs.Get("eform118_WorkScopeItem", "窗口申請執行之作業範圍(可複選)");
 
         hidWorkScopeID1.Text = "1";
-        lblWorkScopeName1.Text = PageLangs.Get("eform118_WorkScopeItemID1", "一、接收、確認/回覆資訊");
+        lblWorkScopeName1.Text = PageLangs.Get("eform118_WorkScopeItem1", "一、接收、確認/回覆資訊");
         hidWorkScopeID2.Text = "2";
-        lblWorkScopeName2.Text = PageLangs.Get("eform118_WorkScopeItemID2", "二、查詢資訊");
+        lblWorkScopeName2.Text = PageLangs.Get("eform118_WorkScopeItem2", "二、查詢資訊");
 
         //綁定明細表
         tableD1.SetGridAttr(d1Table);
@@ -131,11 +131,31 @@
 
         ///取得窗口申請執行之作業範圍
         string workScopeID1 = hidWorkScopeID1.Text;
-        rptWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
+        System.Data.DataTable dtWorkScopeSource_1 = new System.Data.DataTable();
+        dtWorkScopeSource_1 = srv.GetWorkScope(workScopeID1, eformID);
+        if (dtWorkScopeSource_1.Rows.Count > 0)
+        {
+            for (int i = 0; i < dtWorkScopeSource_1.Rows.Count; i++)
+            {
+                dtWorkScopeSource_1.Rows[i]["WorkScopeItemName"] = PageLangs.Get(string.Format("eform118_WorkScopeItemID1_{0}", i + 1), dtWorkScopeSource_1.Rows[i]["WorkScopeItemName"].ToString());
+            }
+        }
+        //rptWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
+        rptWorkScope1.DataSource = dtWorkScopeSource_1;
         rptWorkScope1.DataBind();
 
         string workScopeID2 = hidWorkScopeID2.Text;
-        rptWorkScope2.DataSource = srv.GetWorkScope(workScopeID2, eformID);
+        System.Data.DataTable dtWorkScopeSource_2 = new System.Data.DataTable();
+        dtWorkScopeSource_2 = srv.GetWorkScope(workScopeID2, eformID);
+        if (dtWorkScopeSource_2.Rows.Count > 0)
+        {
+            for (int i = 0; i < dtWorkScopeSource_2.Rows.Count; i++)
+            {
+                dtWorkScopeSource_2.Rows[i]["WorkScopeItemName"] = PageLangs.Get(string.Format("eform118_WorkScopeItemID2_{0}", i + 1), dtWorkScopeSource_2.Rows[i]["WorkScopeItemName"].ToString());
+            }
+        }
+        //rptWorkScope2.DataSource = srv.GetWorkScope(workScopeID2, eformID);
+        rptWorkScope2.DataSource = dtWorkScopeSource_2;
         rptWorkScope2.DataBind();
 
     }
@@ -171,7 +191,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblB2BNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtB2BName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -181,7 +201,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblB2BUrlTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblB2BUrlTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtB2BUrl" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -191,7 +211,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblAccountNameTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblAccountNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -199,7 +219,7 @@
                             <%--個別帳號--%>
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblSubAccountNameTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblSubAccountNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtSubAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -209,7 +229,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblContactEmpTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblContactEmpTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <cc1:AutoComplete ID="atcContact" TextField="empnamec" ValueField="empno"
@@ -228,7 +248,7 @@
                             <%--窗口Email--%>
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblContactEmailTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblContactEmailTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XLabel ID="lblContactEmail" runat="server"></aspxform:XLabel>
@@ -238,7 +258,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblPassCanChangeTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassCanChangeTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPassCanChange" runat="server" RepeatDirection="Horizontal">
@@ -249,7 +269,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblPassLengthTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassLengthTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtPassLength" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-2"></aspxform:XTextBox>
@@ -258,7 +278,7 @@
                             <%--密碼更新頻率--%>
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblPassUpdateFreqTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassUpdateFreqTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XDropDownList ID="ddlPassUpdateFreq" runat="server">
@@ -270,7 +290,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblPassFormatTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassFormatTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XDropDownList ID="ddlPassFormat" runat="server">
@@ -280,7 +300,7 @@
                             <%--現有密碼--%>
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblNowPasswordTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblNowPasswordTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtNowPassword" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -291,7 +311,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblPersonalUseTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPersonalUseTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPersonalUse" runat="server" RepeatDirection="Horizontal">
@@ -303,7 +323,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblRemarksTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblRemarksTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtRemarks" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -313,7 +333,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <%--一、接收、確認/回覆資訊--%>
                             <div class="col-5 ContentB">
@@ -474,7 +494,7 @@
                 if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
                     init_WorkScopeItemData(agent['FormTablesByName']['FRM118_D1'].Rows, false);
                 }
-                
+
                 //綁定blur事件
                 $("input:checkbox[name^='cbxWorkScope']").on('click', function () {
                     GetCheckBoxListInput();

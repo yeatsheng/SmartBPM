@@ -10,16 +10,10 @@
 
     if (!validation(data)) return false;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm118.ashx?method=DoTransaction', data['FormData']);
-
-    if (resultData == null) {
-        return false;
-    }
-
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
-
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd',true);//依照當前順序簽核
         //若申請人與窗口人員不同且會簽人員不包含窗口人員，會簽人員欄位第一位插入窗口人員
         if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm118['ContactEmpNo'] && cosignusers.indexOf(frm118['ContactEmpNo']) == -1) {
             TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
@@ -31,6 +25,13 @@
             TOPCO.setFormValue('FRM118', 'SubAccountName', 'N/A');
         }
     }
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm118.ashx?method=DoTransaction', data['FormData']);
+
+    if (resultData == null) {
+        return false;
+    }
+ 
     //更新各節點簽核人員
     for (let i = 0; i < Object.keys(resultData).length; i++) {
         var key = Object.keys(resultData)[i];

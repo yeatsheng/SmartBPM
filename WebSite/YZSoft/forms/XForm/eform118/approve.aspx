@@ -67,12 +67,12 @@
         lblRemarks.XDataBind = lblRemarks.GetBPMBindingString(masterTable);
 
         ///取得窗口申請執行之作業範圍
-        lblWorkScopeItemIDTitle.Text = PageLangs.Get("eform118_WorkScopeItemID", "窗口申請執行之作業範圍(可複選)");
+        lblWorkScopeItemIDTitle.Text = PageLangs.Get("eform118_WorkScopeItem", "窗口申請執行之作業範圍(可複選)");
 
         hidWorkScopeID1.Text = "1";
-        lblWorkScopeName1.Text = PageLangs.Get("eform118_WorkScopeItemID1", "一、接收、確認/回覆資訊");
+        lblWorkScopeName1.Text = PageLangs.Get("eform118_WorkScopeItem1", "一、接收、確認/回覆資訊");
         hidWorkScopeID2.Text = "2";
-        lblWorkScopeName2.Text = PageLangs.Get("eform118_WorkScopeItemID2", "二、查詢資訊");
+        lblWorkScopeName2.Text = PageLangs.Get("eform118_WorkScopeItem2", "二、查詢資訊");
 
         if (Request["tid"] != null)
         {
@@ -94,12 +94,30 @@
         string eformID = "118";
 
         ///取得窗口申請執行之作業範圍
-        string workScopeID1 = hidWorkScopeID1.Text;
-        rptWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
+       string workScopeID1 = hidWorkScopeID1.Text;
+        System.Data.DataTable dtWorkScopeSource_1 = new System.Data.DataTable();
+        dtWorkScopeSource_1 = srv.GetWorkScope(workScopeID1, eformID);
+        if (dtWorkScopeSource_1.Rows.Count > 0)
+        {
+            for (int i = 0; i < dtWorkScopeSource_1.Rows.Count; i++)
+            {
+                dtWorkScopeSource_1.Rows[i]["WorkScopeItemName"] = PageLangs.Get(string.Format("eform118_WorkScopeItemID1_{0}", i + 1), dtWorkScopeSource_1.Rows[i]["WorkScopeItemName"].ToString());
+            }
+        }
+        rptWorkScope1.DataSource = dtWorkScopeSource_1;
         rptWorkScope1.DataBind();
 
         string workScopeID2 = hidWorkScopeID2.Text;
-        rptWorkScope2.DataSource = srv.GetWorkScope(workScopeID2, eformID);
+        System.Data.DataTable dtWorkScopeSource_2 = new System.Data.DataTable();
+        dtWorkScopeSource_2 = srv.GetWorkScope(workScopeID2, eformID);
+        if (dtWorkScopeSource_2.Rows.Count > 0)
+        {
+            for (int i = 0; i < dtWorkScopeSource_2.Rows.Count; i++)
+            {
+                dtWorkScopeSource_2.Rows[i]["WorkScopeItemName"] = PageLangs.Get(string.Format("eform118_WorkScopeItemID2_{0}", i + 1), dtWorkScopeSource_2.Rows[i]["WorkScopeItemName"].ToString());
+            }
+        }
+        rptWorkScope2.DataSource = dtWorkScopeSource_2;
         rptWorkScope2.DataBind();
 
     }
