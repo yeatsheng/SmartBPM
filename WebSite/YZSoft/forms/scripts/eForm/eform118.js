@@ -170,7 +170,7 @@ function validation(data) {
     } else if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1) && CheckAccountInfo(frm118['B2BUrl'], frm118['AccountName'], frm118['SubAccountName']) > 0) {//該用戶已經存在！
         msg += (validateMsg['accountError'] + '\n');
         result = false;
-        $("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
+        //$("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     }

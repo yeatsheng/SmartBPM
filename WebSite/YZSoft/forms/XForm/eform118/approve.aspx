@@ -137,7 +137,7 @@
                                 <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblB2BName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblB2BName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--B2B網址--%>
@@ -146,7 +146,7 @@
                                 <aspxform:XLabel ID="lblB2BUrlTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-8 ContentB">
-                                <aspxform:XLabel ID="lblB2BUrl" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblB2BUrl" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--帳號總號--%>
@@ -155,14 +155,14 @@
                                 <aspxform:XLabel ID="lblAccountNameTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
-                                <aspxform:XLabel ID="lblAccountName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblAccountName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <%--個別帳號--%>
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblSubAccountNameTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
-                                <aspxform:XLabel ID="lblSubAccountName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblSubAccountName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--窗口員工--%>
@@ -172,14 +172,14 @@
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="hidContactEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblContactEmpName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblContactEmpName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <%--窗口Email--%>
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblContactEmailTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
-                                <aspxform:XLabel ID="lblContactEmail" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblContactEmail" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--密碼能變更--%>
@@ -198,7 +198,7 @@
                                 <aspxform:XLabel ID="lblPassLengthTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
-                                <aspxform:XLabel ID="lblPassLength" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassLength" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblPassLengthSubTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <%--密碼更新頻率--%>
@@ -207,7 +207,7 @@
                                 <aspxform:XLabel ID="lblPassUpdateFreqTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
-                                <aspxform:XLabel ID="lblPassUpdateFreqName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassUpdateFreqName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--密碼格式--%>
@@ -216,7 +216,7 @@
                                 <aspxform:XLabel ID="lblPassFormatTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
-                                <aspxform:XLabel ID="lblPassFormatName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassFormatName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidPassFormat" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -238,7 +238,7 @@
                                 <aspxform:XLabel ID="lblRemarksTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblRemarks" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblRemarks" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--窗口申請執行之作業範圍(可複選)--%>
