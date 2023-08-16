@@ -25,6 +25,26 @@
         //hidBpStation.Value = bpStation;
         cocode = LoginUser.CoCode;
 
+        //var formData = GetFormData<Form147Data>();
+        //var formData = GetFormData<Form147Data>(); // Assuming GetFormData is a valid method that returns Form147Data
+       
+
+
+        //if (Request["tid"] != null)
+        //{
+        //    hidBpStation.Value = GetBPstation();
+        //    //hidDestinationUserA.Value = formData.FRM147.DestinationUserA;
+
+        //}
+
+        ////除了收件匣，其他匣開啟表單隱藏意見欄
+        //if (Request["pid"] == null)
+        //{
+        //    hidBpStation.Value = GetBPstation();
+        //}
+
+
+
         //var UserName = LoginUser.UserName;
         //var UserNo = LoginUser.UserID;
         //var txtProofreader = "";
@@ -48,8 +68,7 @@
         hidProvideMaterial.XDataBind = hidProvideMaterial.GetBPMBindingString(masterTable);//已提供素材
 
         hidCategory.Express = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryID.XDataBind);//類別
-        //hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
-        hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+        //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         hidProvideMaterial.HiddenExpress = string.Format("javascript('chkProvideMaterialIdValueChange',{0})", chkProvideMaterialId.XDataBind);
 
         //已提供素材R2
@@ -68,25 +87,27 @@
 
         #endregion
 
+        if (Request["did"] != null)//草稿
+        {
+            //不然d1明細會被清空
+        }
+        else if (Request["tid"] != null) { //退件
+        //不然d1明細會被清空
+        }
+        else 
+        {
+            hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+        }
+
+        
         Bind(srv);
     }
     private void Bind(FRM147Service srv)
     {
         ddlRequiredType.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         var d1Val = "";
-        //要去抓取比單需求的值，傳到GetRequirements去撈1或2
-        //取得需求明細
-
-        //ddlRequiredType.DataSource = srv.GetRequirements();//明細需求找R3
         ddlRequiredType.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
-        //ddlRequiredType.DataSource = DTRequiredType;//明細需求找R3
-
-
         ddlRequiredType.DataBind();
-
-
-
-
         ddlCategoryID.DataSource = srv.GetFRM147_R1();//類別R1
         ddlCategoryID.DataBind();
         ddlCategoryID.Items.Insert(0, new ListItem("", ""));
@@ -123,7 +144,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20230809002"></script>
+    <script src="../../scripts/eForm/eform147.js?20230815002"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -198,12 +219,6 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtProofreader" runat="server" ReadOnly="true"></aspxform:XTextBox>
-
-                            <%--<aspxform:XLabel ID="lblApplyEmpName" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblApplyEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblApplyEmpNo" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblApplyEmpNo_Right" runat="server" Text=")"></aspxform:XLabel>
-                            <aspxform:XTextBox ID="hidApplyEmpNo" runat="server" HiddenInput="true" Visible="false"></aspxform:XTextBox>--%>
                         </div>
                     </div>
              
@@ -227,11 +242,11 @@
                     <table class="table table-bordered" id="tableD1"  runat="server">
                         <thead class="table-secondary" >
                             <tr>
-                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform194_ToName","設計") %></th>
-                                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform194_ToName","數量") %></th>
-                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform194_ToAddress","擺放位置") %></th>
-                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform194_Remark","說明/用途/對象") %></th>
+                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform147_DocSeq","序號") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform147_Required","設計") %></th>
+                                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform147_RequiredQty","數量") %></th>
+                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform147_Placement","擺放位置") %></th>
+                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象") %></th>
                                 
                             </tr>
                         </thead>
@@ -263,7 +278,7 @@
                     <br />
                  <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_ProvideMaterial", "已提供素材")%>
+                            <%=PageLangs.Get("EForm147_ProvideMaterial", "已提供素材")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
@@ -275,7 +290,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm012_OtherDesc", "其他說明")%>
+                            <%=PageLangs.Get("EForm147_OtherDesc", "其他說明")%>
                         </div>
                         <div class="col-10 ContentB">
                            <aspxform:XTextBox ID="txtOtherDesc" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -289,7 +304,7 @@
                     <br />
 
                     <div class="not007" id="DesignRemark" style="display: none;">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm054_caption", "設計申請流程說明：")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption", "設計申請流程說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_1", "1.請申請單位務必提供設計需求Brief作為附件，並主動與設計同仁溝通需求，以利進行設計編排。")%>
@@ -353,19 +368,17 @@
             $(document).ready(function () {
                 TOPCO.FnBeforeDraft = function (data) {
                     //暫存前事件
-                    debugger;
                     return applyDoTransaction(data);
                 }
 
                 TOPCO.FnBeforeSubmit = function (data) {
-                    //送件前事件
-                    debugger;
                     return applyDoTransaction(data);
                 }
             });
 		    TOPCO.FnsReady.push(function () {
 			    //表單載入後事件
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
+
             });
             //必填欄位
             validateMsg = {
@@ -377,7 +390,8 @@
                 txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredType","請選擇種類") %>',
                 txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQty","數量為必填") %>',
                 txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_Description","說明/用途/對象必填") %>',
-
+                
+                AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',
                 
             };
         </script>

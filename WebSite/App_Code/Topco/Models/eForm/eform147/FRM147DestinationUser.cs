@@ -1,5 +1,5 @@
 ﻿/// <summary>
-/// FRM205DestinationUser 的摘要描述
+/// FRM147DestinationUser 的摘要描述
 /// </summary>
 public class FRM147DestinationUser
 {

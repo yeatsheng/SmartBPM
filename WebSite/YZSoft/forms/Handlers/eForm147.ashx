@@ -49,8 +49,6 @@ public class eForm147 : YZServiceHandler
             success = true,
             DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
             DestinationUserE = _frmSrv.GetAllUsersInStationE(formData),
-            //cosignusers = _frmSrv.GetAllUsersInStationB(formData),
-            //hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
     }
     class RespData
@@ -58,19 +56,8 @@ public class eForm147 : YZServiceHandler
         public bool success { get; set; }
         public string DestinationUserA { get; set; }
         public string DestinationUserE { get; set; }
-        //public string cosignusers { get; set; }
-        //public string hiredatedayofweek { get; set; }
     }
-    //public object GetDefaultCosignUsers(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cocode = yz.GetString("cocode", "A");
-    //    return new RespData
-    //    {
-    //        success = true,
-    //        //cosignusers = _frmSrv.GetDefaultCosignUsers(cocode)
-    //    };
-    //}
+
     public System.Data.DataTable GetDeptList(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -160,7 +147,6 @@ public class eForm147 : YZServiceHandler
         return new BookingInfo
         {
             success = true,
-            //ddlFormNeed = _frmSrv.GetR3TYPE("1")
             ddlFormNeed = _frmSrv.GetR3TYPE(hidFormNeedVal)
 
 
@@ -184,17 +170,6 @@ public class eForm147 : YZServiceHandler
             "其他"
         };
 
-        //// 將 inputValues 轉換為 JSON 格式
-        //string jsonData = Newtonsoft.Json.JsonConvert.SerializeObject(inputValues);
-
-        //context.Response.ContentType = "application/json";
-        //context.Response.Write(jsonData);
-        //return new ddlInfo
-        //{
-        //    success = true,
-        //    ddlFormNeed = _frmSrv.GetR3TYPE(hidFormNeedVal)
-
-        //};
     }
     //class ddlInfo
     //{
@@ -203,18 +178,4 @@ public class eForm147 : YZServiceHandler
 
     //}
 
-    public string CovertDayOfWeekToChinese(string dayOfWeek)
-    {
-        switch (dayOfWeek)
-        {
-            case "Monday": return "一";
-            case "Tuesday": return "二";
-            case "Wednesday": return "三";
-            case "Thursday": return "四";
-            case "Friday": return "五";
-            case "Saturday": return "六";
-            case "Sunday": return "日";
-            default: return "";
-        }
-    }
 }

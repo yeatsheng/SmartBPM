@@ -1,7 +1,5 @@
 ﻿var formId = "FRM147";
 
-
-
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
@@ -51,8 +49,6 @@ function approveDoTransaction(data, action) {
 
     doTransactionresult = false;
 
-    //setD1ToValue(data);
-
     TOPCO.showLoading();
     $.ajax({
         type: 'Post',
@@ -63,21 +59,9 @@ function approveDoTransaction(data, action) {
 
             try {
                 var data = JSON.parse(result);
-
-                //if (data.DestinationUserP != null && data.DestinationUserP.indexOf('API') != -1) {
-                //    alert(data.DestinationUserP);
-                //    doTransactionresult = false;
-                //    return;
-                //}
-
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
-                    debugger;
-                    //TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
-                    //TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
                     TOPCO.setFormValue('FRM147', 'DestinationUserA', data.DestinationUserA);
-                    //TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
-                    //TOPCO.setFormValue('FRM021', 'CFO', data.CFO);
                 }
                 
                 //action為送件則略過集董簽核
@@ -109,8 +93,6 @@ function approveDoTransaction(data, action) {
     return doTransactionresult;
 }
 function FormNeedIdValueChange(val, e, target) {
-    debugger;
-    ///更新d1
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
@@ -137,16 +119,11 @@ function FormNeedIdValueChange(val, e, target) {
         });
 
         var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
-
-        // 隐藏找到的元素及其父级<td>元素
         txtPlacementElements.forEach(function (txtelement) {
-            // 找到父级<td>元素并隐藏
             var tdElement = txtelement.closest('td.tg-0pky.table-light');
             if (tdElement) {
                 tdElement.style.display = 'none';
             }
-
-            // 隐藏元素自身
             txtelement.style.display = 'none';
         });
     }
@@ -167,16 +144,11 @@ function FormNeedIdValueChange(val, e, target) {
         });
 
         var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
-
-        // 隐藏找到的元素及其父级<td>元素
         txtPlacementElements.forEach(function (txtelement) {
-            // 找到父级<td>元素并隐藏
             var tdElement = txtelement.closest('td.tg-0pky.table-light');
             if (tdElement) {
                 tdElement.style.display = 'block';
             }
-
-            // 隐藏元素自身
             txtelement.style.display = 'block';
         });
     }
@@ -201,7 +173,7 @@ function clearTableInputs() {//清空d1
             if (input.type === 'text' || input.tagName === 'TEXTAREA') {
                 input.value = '';
             } else if (input.tagName === 'SELECT') {
-                input.selectedIndex = 0; // 将下拉框重置为第一个选项
+                input.selectedIndex = 0;
             }
         });
     });
@@ -254,9 +226,6 @@ function addD1Row() {
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + selectedValue);
     var ddlRequiredType = document.getElementById('ddlRequiredType');
     var selectedOptionValue = ddlRequiredType.value;
-
-    //$('#ddlRequiredType select').empty();
-    //$('#ddlRequiredType select').append($('<option>').val('').text(''));
     for (var i = 0; i < options.length; i++) {
         $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
     }
@@ -268,7 +237,6 @@ function addD1Row() {
     txtPlacementElements.forEach(function (txtelement) {
         var tdElement = txtelement.closest('td.tg-0pky.table-light');
         if (selectedValue === "1") {
-            // 这里可以添加其他逻辑，如果需要的话
         } else if (selectedValue === "2") {
             if (tdElement) {
                 tdElement.style.display = 'none';
@@ -278,15 +246,18 @@ function addD1Row() {
     });
 }
 
+function delD1Row(obj) {
 
+    var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
+    var $btn = $(obj);//取得所按下的刪除按鈕物件
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
+    grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+}
 
 
 function validation(data) {
     debugger;
     var bpStation = $("#hidBpStation").val();
-
-
-
 
     if (validateMsg === undefined) return true;
 
@@ -310,13 +281,6 @@ function validation(data) {
 
         }
     }
-
-    //debugger;
-    //var Today = new Date();
-    //var year = time.getFullYear();
-    //var mon = time.getMonth() + 1;
-    //var date = time.getDate();
-    //var gettoday = year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (date < 10 ? ('0' + date) : date) + " 00:00:00";
 
 
     var frm147d1row = '';
@@ -350,30 +314,7 @@ function validation(data) {
         }
     }
 
-    //for (var i = 0; i < frm147d1row; i++) {
-    //    debugger;
-    //    var frm147D1 = data['FormData']['FRM147_D1'][i];
-
-    //    if (frm147D1['MailNumber'] == '') {//郵件號碼
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailNumberValue'] + '\n');
-    //        result = false;
-    //    }
-    //    if (frm147D1['SendDate'] == '') {//寄件日期
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['SendDateValue'] + '\n');
-    //        result = false;
-    //    }
-    //    if (frm147D1['MailMoney'] != "0") { //金額
-    //        if (frm147D1['MailMoney'] == "") {
-    //            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailMoneyValue'] + '\n');
-    //            result = false;
-    //        }
-
-    //    }
-    //}
-
-
-
-
+   
     if (msg != '') alert(msg);
 
     return msg == '';
@@ -382,14 +323,4 @@ function atcTakerEmpNoOnChange(e, row, text) {
 
 
 }
-
-////格式化日期字串為yyyy/MM/dd
-//function formatInputDate(date) {
-//    var year = date.getFullYear();
-//    var mon = date.getMonth() + 1;
-//    var day = date.getDate();
-
-//    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
-//}
-
 

@@ -43,12 +43,6 @@
             lblTakerEmpName.Enabled = true;
             lblTakerEmpName.Visible = true;
         }
-
-        //var UserName = LoginUser.UserName;
-        //var UserNo = LoginUser.UserID;
-        //var txtProofreader = "";
-        //txtProofreader = UserName + "(" + UserNo + ")";
-
         DateTime today = DateTime.Today;
         int workDaysToAdd = cocode == "J17" ? 6 : 10;
         DateTime estimatedDeadline = CalculateWorkdays(today, workDaysToAdd);
@@ -73,24 +67,16 @@
         atcTakerEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
         lblTakerEmpName.XDataBind = lblTakerEmpName.GetBPMBindingString(masterTable);
 
-        hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+        hidFormNeed.Express = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
         hidProvideMaterial.HiddenExpress = string.Format("javascript('chkProvideMaterialIdValueChange',{0})", chkProvideMaterialId.XDataBind);
-
-        //已提供素材R2
         System.Data.DataTable dtCom = srv.GetR2ProvideMaterial();
         chkProvideMaterialId.DataSource = dtCom;
         chkProvideMaterialId.DataBind();
-        //接案人
         atcTakerEmpNo.DataSource = srv.GetTakerEmpno();
         atcTakerEmpNo.DataBind();
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
-        //ddlRequiredType.XDataBind = ddlRequiredType.GetBPMBindingString(d1Table);
-        //txtPlacement.XDataBind = txtPlacement.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
-        //txtRequiredQty.XDataBind = txtRequiredQty.GetBPMBindingString(d1Table);//數量
-        //txtRequiredDescription.XDataBind = txtRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
-
         lblRequiredType.XDataBind = lblRequiredType.GetBPMBindingString(d1Table);
         lblRequiredQty.XDataBind = lblRequiredQty.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
         lblPlacement.XDataBind = lblPlacement.GetBPMBindingString(d1Table);//數量
@@ -101,18 +87,10 @@
         var groupChairman=_procSrv.GetBPRoleUser(formData.FRM147.CoCode, "GroupChairman"); //集董
 
         //目前簽核者為集團董事長(簽核角色：GroupChairman)，簽核按鈕顯示同意、瞭解和退件
-        if (GetBPstation() == "G" && LoginUser.UserID.Equals(groupChairman))
-        {
-            uceFormApply.HasUnderstand = true;
-        }
-
-        ////目前簽核者為階層主管，簽核按鈕顯示.上呈
-        //if (GetBPstation() == "A" )
+        //if (GetBPstation() == "G" && LoginUser.UserID.Equals(groupChairman))
         //{
-        //    uceFormApply.HasReportTo = true;//上呈按鈕
+        //    uceFormApply.HasUnderstand = true;
         //}
-
-
         hidGroupChairman.Value = groupChairman;
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
         if (GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
@@ -125,14 +103,8 @@
         {
             hidBpStation.Value = GetBPstation();
             hidDestinationUserA.Value = formData.FRM147.DestinationUserA;
-            //hidApproveType.Value = formData.FRM021.ApproveType;
         }
 
-        //除了收件匣，其他匣開啟表單隱藏意見欄
-        if (Request["pid"] == null)
-        {
-            //uceFormComment.Visible = false;
-        }
     }
 
     static DateTime CalculateWorkdays(DateTime startDate, int workDays)
@@ -162,7 +134,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform147.js?20230809007"></script>
+    <script src="../../scripts/eForm/eform147.js?20230815001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -254,11 +226,7 @@
                     </div>
 
                     <div class="row TBborder" id="div_tableD1"  runat="server">
-                       <%-- <div class="col-10 ContentB">
-                            <div class="col-2 tr-box" id ="divAddedRevisions" >
-                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd" disabled  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增設計需求") %></button>
-                            </div>
-                                </div>--%>
+
                      <div class="col-2 tr-box">
                             <div class="col-2 tr-box">
                             </div>
@@ -273,10 +241,10 @@
                         <thead class="table-secondary" >
                             <tr>
                                 <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform147_RequiredType","設計") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform147_Required","設計") %></th>
                                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform147_RequiredQty","數量") %></th>
                                 <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform147_Placement","擺放位置") %></th>
-                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform147_Description","說明/用途/對象") %></th>
+                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象") %></th>
                                 
                             </tr>
                         </thead>
@@ -284,12 +252,6 @@
                             <tr>
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                               
-                              <%--  <td class="tg-0pky"><uc3:ucHtmlText ID="lblRequiredType" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRequiredQty" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblPlacement" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRequiredDescription" runat="server" /></td> --%>
-
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XLabel ID="lblRequiredType" runat=server text="Label"></aspxform:XLabel>
                                 </td>
@@ -303,10 +265,6 @@
                                  <td class="tg-0pky table-light" style="background-color:white">
                                      <aspxform:XLabel ID="lblRequiredDescription" runat=server text="Label"></aspxform:XLabel>
                                 </td>
-
-                                <%--<td class="text-start" style="background-color:white">
-                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
-                                </td>--%>
                             </tr>
                         </tbody>
                     </table>
@@ -315,7 +273,7 @@
                     <br />
                  <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm012_ProvideMaterial", "已提供素材")%>
+                            <%=PageLangs.Get("EForm147_ProvideMaterial", "已提供素材")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
@@ -327,21 +285,17 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm012_OtherDesc", "其他說明")%>
+                            <%=PageLangs.Get("EForm147_OtherDesc", "其他說明")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblOtherDesc" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
 
-              
-
-              
-
                     <br />
 
                     <div class="not007" id="DesignRemark" style="display: none;">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm054_caption", "設計申請流程說明：")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption", "設計申請流程說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_1", "1.請申請單位務必提供設計需求Brief作為附件，並主動與設計同仁溝通需求，以利進行設計編排。")%>
