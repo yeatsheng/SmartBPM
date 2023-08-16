@@ -85,7 +85,7 @@
 
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_TripDate", "出差時間：")%>
+                            <%=PageLangs.Get("EForm001_TripDate", "出差期間")%>
                         </div>
                         <div class="col-10 ContentB" >
                             <aspxform:XTextBox ID="hidSBuisnessTripDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -94,7 +94,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_Area", "出差地區：")%>
+                            <%=PageLangs.Get("EForm001_Area", "出差地區")%>
                         </div>
                         <div class="col-4 ContentA AlignL"> 
                             <div class="col-4 ContentA AlignL"> 
@@ -106,7 +106,7 @@
                         </div>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_TripLocation", "出差地點：")%>
+                            <%=PageLangs.Get("EForm001_TripLocation", "出差地點")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblBuisnessTripLocation" runat="server"></aspxform:XLabel>
@@ -114,7 +114,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_TripPurpose", "出差目的：")%>
+                            <%=PageLangs.Get("EForm001_TripPurpose", "出差目的")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblBuisnessTripPurpose" runat="server"></aspxform:XLabel>
@@ -122,7 +122,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_VisitCompany", "拜訪公司：")%>
+                            <%=PageLangs.Get("EForm001_VisitCompany", "拜訪公司")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblVisitCompany" runat="server"></aspxform:XLabel>

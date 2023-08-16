@@ -1,5 +1,5 @@
 ﻿var formId = "FRM001";
-
+debugger;
 $(document).ready(function () { 
     TOPCO.FnBeforeDraft = function (data) {
         //暫存前事件
@@ -23,11 +23,50 @@ function DoTransaction(data) {
 
     if (!validation(data)) return false;
 
-    
+    var radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
+    var labelText = '';
+    radioElements.forEach(radio => {
+        // 判断radio是否被選中
+        if (radio.checked) {
+            // 取得radio后面的label元素
+            var label = radio.nextElementSibling;
+            if (label && label.tagName === 'LABEL') {
+                labelText = label.textContent;
+            }
+        }
+    });
+
+    //提示日期
+    //if (cosignusers.length > 0 && data.DestinationUserB != null && intersection.length > 0) {
+    //    var isConfirm = confirm(validateMsg['CosignUserIndexOfValue']);
+    //    if (!isConfirm) return;
+    //}
+    debugger;
+    var frm001 = data['FormData']['FRM001'];
+    var isOverValue = "";
+    isOverValue = isWorkingDaysGreaterThan5(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
+
+    if (isOverValue === true) {
+        var starS = frm001['SBuisnessTripDate'];
+        starS = starS.split(' ')[0];
+        var starE = frm001['EBuisnessTripDate'];
+        starE = starE.split(' ')[0];
+        var msgTRUE = (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
+
+        var isConfirm = confirm(msgTRUE);
+        if (!isConfirm) return false;
+    }
+
+   
+
     //TOPCO.showLoading();
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM001', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM001', 'DestinationUserB', resultData.cosignusers);
+    TOPCO.setFormValue('FRM001', 'Area', labelText);
+
+   
+
 
     return true;
 }
@@ -38,6 +77,7 @@ function validation(data) {
     if (validateMsg === undefined) return true;
 
     var msg = '';
+    var msgTRUE = '';
     var frm001 = data['FormData']['FRM001'];
     debugger;
     if (frm001['AttachList'] == '') {
@@ -50,16 +90,20 @@ function validation(data) {
         msg += (validateMsg['isWorkingDaysCONFIRMValue'] + '\n');
         result = false;
     }
+    //debugger;
+    //var isOverValue = "";
+    //isOverValue = isWorkingDaysGreaterThan5(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
+    //if (isOverValue === true) {
+    //    var starS = frm001['SBuisnessTripDate'];
+    //    starS = starS.split(' ')[0];
+    //    var starE = frm001['EBuisnessTripDate'];
+    //    starE = starE.split(' ')[0];
+    //    msgTRUE += (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
+    //    //result = false;
+    //    if (!isOverValue) return;
+    //}
+    
 
-    var isOverValue = isWorkingDaysGreaterThan5(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
-    if (isOverValue === true) {
-        var starS = frm001['SBuisnessTripDate'];
-        starS = starS.split(' ')[0];
-        var starE = frm001['EBuisnessTripDate'];
-        starE = starE.split(' ')[0];
-        msg += (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
-        result = false;
-    }
 
     if (frm001['SBuisnessTripDate'] == '') {
         msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
@@ -84,9 +128,9 @@ function validation(data) {
     }
   
 
-    if (msg != '') alert(msg);
+    if (msg != '') alert(msg + msgTRUE);
 
-    return msg == '';
+    return msg == '' ;
 }
 
 function genBuisnessTripDate(val, stre, el) {
@@ -183,6 +227,24 @@ function GetFormatDate(val, stre, el) {
 }
 
 function AreaIdValueChange(val, e, target) {
+
+    debugger;
+    // 获取所有的radio元素
+    const radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
+
+    // 遍历每个radio元素
+    radioElements.forEach(radio => {
+        // 判断radio是否被选中
+        if (radio.checked) {
+            // 获取radio后面的label文本内容
+            const label = radio.nextElementSibling;
+            if (label && label.tagName === 'LABEL') {
+                const labelText = label.textContent;
+                //console.log(labelText); // 输出"國內"或"國外"
+            }
+        }
+    });
+
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }

@@ -88,7 +88,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform001.js?20230712003"></script>
+     <script src="../../scripts/eForm/eform001.js?20230816003"></script>
 <style>
 
 .disabled {
@@ -117,7 +117,8 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_TripDate", "出差時間：")%>
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm001_TripDate", "出差期間")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dtpSBuisnessTripDate" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
@@ -127,7 +128,8 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_Area", "出差地區：")%>
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm001_Area", "出差地區")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -137,7 +139,8 @@
                             </aspxform:XRadioButtonList>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_TripLocation", "出差地點：")%>
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm001_TripLocation", "出差地點")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtBuisnessTripLocation" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -145,7 +148,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_TripPurpose", "出差目的：")%>
+                            <%=PageLangs.Get("EForm001_TripPurpose", "出差目的")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtBuisnessTripPurpose" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -153,7 +156,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_VisitCompany", "拜訪公司：")%>
+                            <%=PageLangs.Get("EForm001_VisitCompany", "拜訪公司")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtVisitCompany" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
