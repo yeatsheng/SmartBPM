@@ -58,7 +58,7 @@ public class eForm038 : YZServiceHandler
 
         //送出
         //1. 存入dbg611 dbg612(先刪除後新增)
-        if (bpStation == "A")
+        if (bpStation == "A" || bpStation == "")
         {
             using (var ee = _frmSrv.GetExecutionEngineByCococde(cocode))
             {
