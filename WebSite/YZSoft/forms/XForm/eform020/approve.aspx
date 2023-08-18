@@ -35,6 +35,7 @@
 
         hidChargeEmp.XDataBind = hidChargeEmp.GetBPMBindingString(masterTable);
         lblChargeEmpName.XDataBind = lblChargeEmpName.GetBPMBindingString(masterTable);
+        hidChargeDeptNo.XDataBind = hidChargeDeptNo.GetBPMBindingString(masterTable);
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
@@ -130,6 +131,7 @@
                             <div class="col-5 ContentB">
                                 <aspxform:XTextBox ID="hidChargeEmp" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblChargeEmpName" runat="server"> </aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidChargeDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>
