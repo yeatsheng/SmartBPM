@@ -402,7 +402,14 @@
                 TOPCO.lockRejectForm();
                 validateMsg = {
 
-                    txtB2BNameValue: '<%= PageLangs.Get("eform119_validate_txtB2BName","公司/網域名稱為必填！") %>',
+                    lblB2BTitleValue: '<%= PageLangs.Get("eform119_validate_lblB2BTitle","B2B帳號(可複選)為必填！") %>',
+                    cb1WorkScopeIDValue: '<%= PageLangs.Get("eform119_validate_cblWorkScopeID","窗口申請執行之作業範圍(可複選)為必填！") %>',
+
+
+
+
+
+
                     txtB2BUrlValue: '<%= PageLangs.Get("eform119_validate_txtB2BUrl","B2B網址為必填！") %>',
                     txtAccountNameValue: '<%= PageLangs.Get("eform119_validate_txtAccountName","帳號總號為必填！") %>',
                     atcContactValue: '<%= PageLangs.Get("eform119_validate_atcContact","窗口人員為必填！") %>',
@@ -417,7 +424,6 @@
                     txtNowPasswordValue: '<%= PageLangs.Get("eform119_validate_txtNowPassword","現有密碼為必填！") %>',
                     rblPersonalUseValue: '<%= PageLangs.Get("eform119_validate_rblPersonalUse","帳號使用性質為必填！") %>',
 
-                    cb1WorkScopeIDValue: '<%= PageLangs.Get("eform119_validate_cblWorkScopeID","窗口申請執行之作業範圍(可複選)為必填！") %>',
                     cb1WorkScopeNameValue: '<%= PageLangs.Get("eform119_validate_cb1WorkScopeNameValue","請填寫其他選項欄位") %>',
 
 

@@ -241,17 +241,17 @@ function GetCheckBoxListInput() {
 function GetB2BAccountList() {
     var dt = null;
     agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
-    var dt1 = $("input:checkbox[name^='cbxB2BAccount']:checked").map(function () {
-        var B2BNameValue = $('#hidWorkScopeID1 input').val();
-        var B2BUrlValue = $('#lblWorkScopeName1 span').text();
-        var AccountNameValue = this.value;
-        var SubAccountNameValue = $(this).siblings().text();
+    var dt = $("input:checkbox[name^='cbxB2BAccount']:checked").map(function () {
+        var $target = $(this).closest('tr').find('label');
+        var B2BNameValue = $($target[0]).text();
+        var B2BUrlValue = $($target[1]).text();
+        var AccountNameValue = $($target[2]).text();
+        var SubAccountNameValue = $($target[3]).text();
         var temp = '';
         temp = { 'B2BName': B2BNameValue, 'B2BUrl': B2BUrlValue, 'AccountName': AccountNameValue, 'SubAccountName': SubAccountNameValue }
         return temp;
     })
-   
-    dt = $.merge(dt1);
+
     if (dt.length > 0) {
         for (var i = 0; i < dt.length; i++) {
             agent.findGridFromTableName('', 'FRM119_D1').appendBlock(0);
@@ -261,7 +261,7 @@ function GetB2BAccountList() {
             agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[4].setValue(dt[i].SubAccountName);
         }
     }
-    
+
 }
 
 
@@ -295,7 +295,7 @@ function initTable() {
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
- 
+
 //測試service
 /// <summary>
 ///取得B2B帳號資訊SQL語法
