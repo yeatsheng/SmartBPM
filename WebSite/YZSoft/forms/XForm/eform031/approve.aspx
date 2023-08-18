@@ -237,7 +237,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform031.js"></script>
+    <script src="../../scripts/eForm/eform031.js?20230607001"></script>
 </head>
 <body>
     <form runat="server">
@@ -290,13 +290,13 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblForwardBpRoleName" runat="server" Visible="false"></aspxform:XLabel>
                                 <div id="divCForward" class="row" runat="server" visible="false">
-                                    <div class="col-10">
+                                    <div class="col-12">
                                         <aspxform:XDropDownList ID="ddlForwardBpRole" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidForwardBpRoleName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XTextBox ID="hidForwardEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XTextBox ID="hidMisAdminBpRoleId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
-                                    <div class="col-10 mt-2 text-start">
+                                    <div class="col-12 text-start">
                                         <span class="font-red"><%=PageLangs.Get("eform031_ForwardExp", "如果需要轉單，請選擇轉單的部門！")%></span>
                                     </div>
                                 </div>
@@ -312,30 +312,18 @@
                                 <aspxform:XTextBox ID="hidReceiveEmpDetail" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <div id="divCReceiver" class="row" runat="server" visible="false">
                                     <div class="col-12">
-                                        <%--<div class="col-8">--%>
-                                        <div class="row">
-                                            <div class="col-4">
-                                                <cc1:AutoComplete ID="atcReceiver" TextField="empnamec" ValueField="empno"
-                                                    runat="server" SearchField="empno,empnamec">
-                                                    <Columns>
-                                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
-                                                            Title="工號" />
-                                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
-                                                            Title="員工姓名" />
-                                                    </Columns>
-                                                </cc1:AutoComplete>
-                                            </div>
-                                            <div class="col-2">
-                                                <button class="btn btn-secondary d-none" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addReceiver();"><%= PageLangs.Get("Add1", "新增") %></button>
-                                                <%--<button class="btn btn-secondary" type="button" name="btnAdd" id="btnAdd" runat="server" onclick="addReceiver();"><%= PageLangs.Get("Add1", "新增") %></button>--%>
-                                            </div>
-                                        </div>
+                                        <cc1:AutoComplete ID="atcReceiver" TextField="empnamec" ValueField="empno"
+                                            runat="server" SearchField="empno,empnamec">
+                                            <Columns>
+                                                <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
+                                                    Title="工號" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px"
+                                                    Title="員工姓名" />
+                                            </Columns>
+                                        </cc1:AutoComplete>
                                     </div>
-                                    <div class="col-12 mt-2">
-                                        <%--<div class="col-8 mt-2">--%>
-                                        <div class="row">
-                                            <div class="col-6"><span class="font-red"><%=PageLangs.Get("eform031_ReceiveEmpExp", "請負責的MIS主管，選擇接案人！")%></span></div>
-                                        </div>
+                                    <div class="col-12 font-red text-left">
+                                        <%=PageLangs.Get("eform031_ReceiveEmpExp", "請負責的MIS主管，選擇接案人！")%>
                                     </div>
                                     <div class="col-8 mt-2">
                                         <div class="row">
@@ -700,6 +688,7 @@
                 dtpCheckDateValue: '<%= PageLangs.Get("eform031_validate_dtpCheckDate","驗收日期為必填！") %>',
                 atcReceiverValue: '<%= PageLangs.Get("eform031_validate_atcReceiver","接案人為必填！") %>',
                 atcProgramManagerValue: '<%= PageLangs.Get("eform031_validate_atcProgramManager","程式管理人為必填！") %>',
+                atcProgramManagerErrValue: '<%= PageLangs.Get("eform031_validate_atcProgramManagerErr","送出表單即可，無需再次選取相同程式管理人!") %>',
                 IsNaNValue: '<%= PageLangs.Get("eform031_validate_IsNaNError","工時需為數字！") %>',
             };
         </script>

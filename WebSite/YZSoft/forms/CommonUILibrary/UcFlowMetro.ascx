@@ -39,29 +39,44 @@
         for (var i = 0; i < $trHistory.length; i++) {
             var $signCell = $($trHistory[i]).find('td.SignCell');
             var $actionCell = $($trHistory[i]).find('td.ActionCell');
+            var $stepNameCell = $($trHistory[i]).find('td.StepNameCell');
+            var $dateCell = $($trHistory[i]).find('td.DateCell');
+
             var user = $signCell.html();
+            var action = $actionCell.html();
+            var stepName = $stepNameCell.html();
+            var signDate = $dateCell.html();
 
             hisInfo.push({
                 index: i,
-                sign: $signCell.html(),
-                action: $actionCell.html(),
-                stepName: $($trHistory[i]).find('td.StepNameCell').html(),
-                signDate: $($trHistory[i]).find('td.DateCell').html()
+                sign: user,
+                action: action,
+                stepName: stepName,
+                signDate: signDate
             });
 
-            if ($actionCell.html() === '送件(自動)' || $actionCell.html() === '送件(Auto)') $actionCell.html('<%=PageLangs.Get("EForm_Action_BYPASS", "跳關")%>');
-            if ($actionCell.html() === '瞭解') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Understand", "瞭解")%>');
-            if ($actionCell.html() === '上呈') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_ReportTo", "上呈")%>');
-            if ($actionCell.html().indexOf('退回') >= 0 || $actionCell.html().indexOf('Return') >= 0 || $actionCell.html().indexOf('撤回') >= 0) {
+            if (action === '送件(自動)' || action === '送件(Auto)') $actionCell.html('<%=PageLangs.Get("EForm_Action_BYPASS", "跳關")%>');
+            if (action === '瞭解') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Understand", "瞭解")%>');
+            if (action === '上呈') $actionCell.html('<%=PageLangs.Get("UcFlowMetro_ReportTo", "上呈")%>');
+            if (action.indexOf('退回') >= 0 || action.indexOf('Return') >= 0 || action.indexOf('撤回') >= 0) {
                 $actionCell.html('<%=PageLangs.Get("EForm_Action_REJECT", "退件")%>');
                 $actionCell.addClass('reject');
             }
 
-            if ($actionCell.html() === '送件') {
+            if (action === '送件') {
                 $actionCell.html('<%=PageLangs.Get("UcFlowMetro_Send", "送件")%>');
                 if (i > 0 && hisInfo[i].stepName.indexOf('開始') < 0) {
                     $actionCell.html('<%=PageLangs.Get("EForm_Action_AGREE", "同意")%>');
                 }
+            }
+          
+            if ($actionCell.hasClass('reject')
+                && action == $($trHistory[i + 1]).find('td.ActionCell').html()
+                && stepName == $($trHistory[i + 1]).find('td.StepNameCell').html()
+                && signDate == $($trHistory[i + 1]).find('td.DateCell').html()) {
+               
+                if ($signCell.find('span.Owner').length > 0) $($trHistory[i]).hide();
+                if ($($trHistory[i + 1]).find('td.SignCell').find('span.Owner').length > 0) $($trHistory[i + 1]).hide();
             }
 
             //代理資訊調整

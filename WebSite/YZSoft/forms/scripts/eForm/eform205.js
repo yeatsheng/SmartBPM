@@ -7,6 +7,7 @@ function applyDoTransaction(data) {
     if (!validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm205.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM205', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM205', 'DestinationUserB', resultData.cosignusers);
     TOPCO.setFormValue('FRM205', 'HireDateDayOfWeek', resultData.hiredatedayofweek);
 

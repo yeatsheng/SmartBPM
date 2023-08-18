@@ -20,6 +20,9 @@
         var d1Table = "FRM039_D1";
         var srv = new FRM039Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform039_FormName", "電腦設備申請單");
+        lblItemTitle.Text = PageLangs.Get("eform039_ItemType", "項目");
+        lblOffAreaTitle.Text = PageLangs.Get("eform039_OffArea", "辦公區域");
+        lblRemarkTitle.Text = PageLangs.Get("eform039_Remark", "申請說明");
 
         ddlItemType.Items.Add(new ListItem("", "-1"));
         ddlItemType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlItemType_{0}", "1"), "PC"), "1"));
@@ -36,7 +39,7 @@
         ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "5"), "上海"), "5"));
         ddlOffArea.Items.Add(new ListItem(PageLangs.Get(string.Format("eform039_ddlOffArea_{0}", "6"), "其他(大陸地區)"), "6"));
 
-        tableD1.SetGridAttr(d1Table);
+        tableD1.SetGridAttr(d1Table, trCounts: 2);
         ddlItemType.XDataBind = ddlItemType.GetBPMBindingString(d1Table);
         hidItemName.XDataBind = hidItemName.GetBPMBindingString(d1Table);
 
@@ -47,7 +50,8 @@
         lblType.XDataBind = lblType.GetBPMBindingString(d1Table);
         lblSeq.XDataBind = lblSeq.GetBPMBindingString(d1Table);
         lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
-        lblAmount.XDataBind = lblAmount.GetBPMBindingString(d1Table);
+        hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
+        lblAmount.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidAmount.XDataBind);
         lblAfterAssetNo.XDataBind = lblAfterAssetNo.GetBPMBindingString(d1Table);
 
         ddlOffArea.XDataBind = ddlOffArea.GetBPMBindingString(masterTable);
@@ -99,28 +103,28 @@
                                         <div class="mt-2 mb-2">
                                             <div class="mt-2">
                                                 <span class="font-red">*</span>
-                                                <%=PageLangs.Get("eform039_ItemType", "項目")%>
+                                                <aspxform:XLabel ID="lblItemTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="mt-2">
                                                 <%=PageLangs.Get("eform039_ItemTypeEmail", "(新增:公用Email帳號)")%>
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="table-secondary align-middle row-2"><%=PageLangs.Get("eform039_BeforeAssetNo", "更換前財產編號")%></td>
-                                    <td class="table-secondary align-middle row-2 ">
-                                        <div class="col text-left">
+                                    <td class="table-secondary align-middle row-2 col-2"><%=PageLangs.Get("eform039_BeforeAssetNo", "更換前財產編號")%></td>
+                                    <td class="table-secondary align-middle row-2 col-2">
+                                        <div class="col text-left pl-3 pr-0">
                                             <div><%=PageLangs.Get("eform039_Type", "機器型號(Email)/序號")%></div>
                                             <div><%=PageLangs.Get("eform039_Seq", "(資訊填)")%></div>
                                         </div>
                                     </td>
-                                    <td class="table-secondary align-middle row-2">
-                                        <div class="col text-left">
+                                    <td class="table-secondary align-middle row-2 col-2">
+                                        <div class="col text-left pl-3 pr-0">
                                             <div><%=PageLangs.Get("eform039_RentNo", "租賃代碼/未稅金額")%></div>
                                             <div><%=PageLangs.Get("eform039_RentNoMemo", "(資訊填)")%></div>
                                         </div>
                                     </td>
-                                    <td class="table-secondary align-middle row-2">
-                                        <div class="col text-left">
+                                    <td class="table-secondary align-middle row-2 col-2">
+                                        <div class="col text-left pl-3 pr-0">
                                             <div><%=PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號")%></div>
                                             <div><%=PageLangs.Get("eform039_AfterAssetNoMemo", "(總務填)")%></div>
                                         </div>
@@ -130,46 +134,55 @@
                             </thead>
                             <tbody>
                                 <tr id="rowD1" class="bg-white text-center">
-                                    <td class="d-none" style="width: 100px;">
+                                    <td rowspan="2" class="d-none" style="width: 100px;">
                                         <div class="Title RowStyle">
                                             <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                         </div>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td rowspan="2" class="align-middle col-2">
                                         <aspxform:XDropDownList ID="ddlItemType" runat="server">
-                                            <%--  <asp:ListItem Value="-1" Text=""></asp:ListItem>
-                                            <asp:ListItem Value="1" Text="PC"></asp:ListItem>
-                                            <asp:ListItem Value="2" Text="LCD Monitor"></asp:ListItem>
-                                            <asp:ListItem Value="3" Text="NoteBook"></asp:ListItem>
-                                            <asp:ListItem Value="4" Text="電腦加裝週邊設備"></asp:ListItem>
-                                            <asp:ListItem Value="5" Text="公用 Email 帳號"></asp:ListItem>--%>
                                         </aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidItemName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td rowspan="2" class="align-middle col-2">
                                         <aspxform:XTextBox ID="txtBeforeAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
-                                    <td class="tg-0pky">
-                                        <aspxform:XLabel ID="lblType" runat="server"></aspxform:XLabel>
-                                        <aspxform:XLabel ID="lblSeq" runat="server"></aspxform:XLabel>
+                                    <td class="col-2 p-0">
+                                        <div class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblType" runat="server"></aspxform:XLabel>
+                                        </div>
                                     </td>
-                                    <td class="tg-0pky">
-                                        <aspxform:XLabel ID="lblRentNo" runat="server"></aspxform:XLabel>
-                                        <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
+                                    <td class="col-2 p-0">
+                                        <div class="text-center d-flex justify-content-center" runat="server">
+                                            <aspxform:XLabel ID="lblRentNo" runat="server"></aspxform:XLabel>
+                                        </div>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td rowspan="2" class="align-middle col-2">
                                         <aspxform:XLabel ID="lblAfterAssetNo" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="tg-0pky">
+                                    <td rowspan="2" class="align-middle col-1">
                                         <button id="btnDel" type="button" class="btn btn-link" onclick="delD1Row(this);"><%=PageLangs.Get("eform039_D1DelItem", "刪除")%></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                     <td class="col-2 p-0 align-middle">
+                                        <div class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblSeq" runat="server"></aspxform:XLabel>
+                                        </div>
+                                    </td>
+                                   <td class="col-2 p-0 align-middle">
+                                        <div class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
+                                            <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        </div>
                                     </td>
                                 </tr>
 
                             </tbody>
                             <tfoot>
                                 <tr class="bg-white text-center">
-                                    <td class="tg-0pky" colspan="5">
-                                        <button type="button" class="btn btn-secondary" onclick="addD1Row()"><%=PageLangs.Get("eform039_D1AddItem", "加入項目")%></button>
+                                    <td class="tg-0pky" colspan="6">
+                                        <button type="button" class="btn btn-secondary" onclick="addD1Row()"><%=PageLangs.Get("eform039_D1AddItem", "新增項目")%></button>
                                     </td>
                                 </tr>
                             </tfoot>
@@ -183,7 +196,8 @@
                             <tr class="bg-white">
                                 <td class="table-secondary  text-center align-middle col-3">
                                     <span class="font-red">*</span>
-                                    <%=PageLangs.Get("eform039_OffArea", "辦公區域")%>
+                                    <aspxform:XLabel ID="lblOffAreaTitle" runat="server"></aspxform:XLabel>
+
                                 </td>
                                 <td class="col-9 text-left">
                                     <aspxform:XDropDownList ID="ddlOffArea" runat="server" CssClass="w-25">
@@ -216,7 +230,7 @@
                             <tr class="bg-white">
                                 <td class="table-secondary text-center align-middle col-3">
                                     <span class="font-red">*</span>
-                                    <%=PageLangs.Get("eform039_Remark", "申請說明")%>
+                                    <aspxform:XLabel ID="lblRemarkTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-9 text-left">
                                     <span class="font-red "><%=PageLangs.Get("eform039_RemarkMemo", "公用Email帳號請登打在此")%></span>

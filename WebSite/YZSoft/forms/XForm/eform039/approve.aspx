@@ -22,43 +22,18 @@
         var srv = new FRM039Service(_dbSrv);
         var formData = GetFormData<Form039Data>();
         uceFormHeader.FormName = PageLangs.Get("eform039_FormName", "電腦設備申請單");
-        tableD1.SetGridAttr(d1Table);
+        lblSupplyTitle.Text = PageLangs.Get("eform039_Supply", "供應商");
+        lblAfterAssetNoTitle.Text = PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號");
+
 
         lblItemName.XDataBind = lblItemName.GetBPMBindingString(d1Table);
         hidItemType.XDataBind = hidItemType.GetBPMBindingString(d1Table);
         lblBeforeAssetNo.XDataBind = lblBeforeAssetNo.GetBPMBindingString(d1Table);
 
+        tableD1.SetGridAttr(d1Table, trCounts: 2);
 
         hidBpStation.Value = GetBPstation();
 
-        if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
-        {
-            txbType.XDataBind = txbType.GetBPMBindingString(d1Table);
-            txbSeq.XDataBind = txbSeq.GetBPMBindingString(d1Table);
-            txbRentNo.XDataBind = txbRentNo.GetBPMBindingString(d1Table);
-            txbAmount.XDataBind = txbAmount.GetBPMBindingString(d1Table);
-
-            divC_GStationTypeSeq.Visible = true;
-            divC_GStationRentNoAmount.Visible = true;
-
-            divStationTypeSeq.Visible = false;
-            div_StationRentNoAmount.Visible = false;
-        }
-        else
-        {
-            lblType.XDataBind = lblType.GetBPMBindingString(d1Table);
-            lblSeq.XDataBind = lblSeq.GetBPMBindingString(d1Table);
-            lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
-
-            hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
-            lblAmount.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidAmount.XDataBind);
-
-            divC_GStationTypeSeq.Visible = false;
-            divC_GStationRentNoAmount.Visible = false;
-
-            divStationTypeSeq.Visible = true;
-            div_StationRentNoAmount.Visible = true;
-        }
 
         if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1)
         {
@@ -82,29 +57,63 @@
         else if (Request["pid"] == null) //其他匣開啟表單顯示供應商
         {
             tbSupply.Visible = true;
+            uceFormComment.Visible = false;
         }
         else
         {
             tbSupply.Visible = false;//預設隱藏
         }
-        if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
+
+        divStationType.Visible = true;
+        divStationSeq.Visible = true;
+        divStationRentNo.Visible = true;
+        divStationAmount.Visible = true;
+        if (Array.IndexOf(new string[] { "A", "H", "B" }, GetBPstation()) != -1)
         {
-            tbSupply.Visible = true;//預設隱藏
+            divC_GStationTypeSeq.Visible = false;
+            divC_GStationRentNoAmount.Visible = false;
+        }
+        else if (Array.IndexOf(new string[] { "C", "G" }, GetBPstation()) != -1)
+        {
+            txbType.XDataBind = txbType.GetBPMBindingString(d1Table);
+            txbSeq.XDataBind = txbSeq.GetBPMBindingString(d1Table);
+            txbRentNo.XDataBind = txbRentNo.GetBPMBindingString(d1Table);
+            txbAmount.XDataBind = txbAmount.GetBPMBindingString(d1Table);
+
+            tbSupply.Visible = true;
             txtSupply.XDataBind = txtSupply.GetBPMBindingString(masterTable);
             spaSupply.Visible = true;
             txtSupply.Visible = true;
             lblSupply.Visible = false;
             spaSupplyMSG.Visible = true;
+
+            divC_GStationTypeSeq.Visible = true;
+            divC_GStationRentNoAmount.Visible = true;
+
+            divStationType.Visible = false;
+            divStationSeq.Visible = false;
+            divStationRentNo.Visible = false;
+            divStationAmount.Visible = false;
         }
         else
         {
-            lblSupply.XDataBind = lblSupply.GetBPMBindingString(masterTable);
+
             spaSupply.Visible = false;
             txtSupply.Visible = false;
             lblSupply.Visible = true;
             spaSupplyMSG.Visible = false;
-        }
 
+            divC_GStationTypeSeq.Visible = false;
+            divC_GStationRentNoAmount.Visible = false;
+        }
+        lblType.XDataBind = lblType.GetBPMBindingString(d1Table);
+        lblSeq.XDataBind = lblSeq.GetBPMBindingString(d1Table);
+        lblRentNo.XDataBind = lblRentNo.GetBPMBindingString(d1Table);
+
+        hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
+        lblAmount.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidAmount.XDataBind);
+
+        lblSupply.XDataBind = lblSupply.GetBPMBindingString(masterTable);
         lblOffAreaName.XDataBind = lblOffAreaName.GetBPMBindingString(masterTable);
         lblUseAddress.XDataBind = lblUseAddress.GetBPMBindingString(masterTable);
         hidUseDate.XDataBind = hidUseDate.GetBPMBindingString(masterTable);
@@ -140,7 +149,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
 
-                   <%-- <div>
+                    <%-- <div>
                         <input type="text" id="hidTip" runat="server">
                     </div>--%>
                     <!-- 各表單內容 -->
@@ -180,7 +189,7 @@
                                         <div class="col text-left pl-3 pr-0">
                                             <div>
                                                 <span id="spaAfterAssetNo" class="font-red" runat="server" visible="false">*</span>
-                                                <%=PageLangs.Get("eform039_AfterAssetNo", "更換後財產編號")%>
+                                                <aspxform:XLabel ID="lblAfterAssetNoTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div><%=PageLangs.Get("eform039_AfterAssetNoMemo", "(總務填)")%></div>
                                         </div>
@@ -189,57 +198,62 @@
                             </thead>
                             <tbody>
                                 <tr id="rowD1" class="bg-white text-center">
-                                    <td class="d-none" style="width: 100px;">
+                                    <td rowspan="2" class="d-none" style="width: 100px;">
                                         <div class="Title RowStyle">
                                             <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                         </div>
                                     </td>
-                                    <td class="align-middle col-2">
+                                    <td rowspan="2" class="align-middle col-2">
                                         <aspxform:XLabel ID="lblItemName" runat="server"></aspxform:XLabel>
                                         <aspxform:XTextBox ID="hidItemType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </td>
-                                    <td class="align-middle col-2">
-                                        <aspxform:XLabel ID="lblBeforeAssetNo" runat="server"></aspxform:XLabel>
+                                    <td rowspan="2" class="align-middle col-2">
+                                        <aspxform:XLabel ID="lblBeforeAssetNo" CssClass="text-break" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="col-2">
-                                        <div id="divC_GStationTypeSeq" runat="server">
+                                    <td id="tdTypeSeq" class="col-2 p-0">
+                                        <div id="divC_GStationTypeSeq" runat="server" class="mt-2 mb-2">
                                             <div class="col text-left">
                                                 <aspxform:XTextBox ID="txbType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="txbSeq" runat="server" CssClass="w-100 mt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                             </div>
                                         </div>
-                                        <div id="divStationTypeSeq" runat="server">
-                                            <div class="col text-left">
-                                                <aspxform:XLabel ID="lblType" CssClass="w-100" runat="server"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblSeq" CssClass="w-100 mt-3" runat="server"></aspxform:XLabel>
-                                            </div>
+                                        <div id="divStationType" class="text-center d-flex justify-content-center" runat="server">
+                                            <aspxform:XLabel ID="lblType" CssClass="text-break" runat="server"></aspxform:XLabel>
                                         </div>
                                     </td>
-                                    <td class="col-2">
-                                        <div id="divC_GStationRentNoAmount" runat="server">
+                                    <td id="tdRentNoAmount" class="col-2 p-0">
+                                        <div id="divC_GStationRentNoAmount" runat="server" class="mt-2 mb-2">
                                             <div class="col text-left">
                                                 <aspxform:XTextBox ID="txbRentNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="txbAmount" runat="server" CssClass="w-100 mt-3" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                             </div>
                                         </div>
-                                        <div id="div_StationRentNoAmount" runat="server">
-                                            <div class="col text-left">
-                                                <aspxform:XLabel ID="lblRentNo" CssClass="w-100" runat="server"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblAmount" CssClass="w-100 mt-3" runat="server"></aspxform:XLabel>
-                                                <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                            </div>
+                                        <div id="divStationRentNo" class="text-center d-flex justify-content-center" runat="server">
+                                            <aspxform:XLabel ID="lblRentNo" CssClass="text-break" runat="server"></aspxform:XLabel>
                                         </div>
                                     </td>
-                                    <td class="col-2 align-middle">
+                                    <td rowspan="2" class="col-2 align-middle">
                                         <div id="divFStationAfterAssetNo" runat="server">
                                             <aspxform:XTextBox ID="txbAfterAssetNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                         </div>
                                         <div id="divStationAfterAssetNo" runat="server">
-                                            <aspxform:XLabel ID="lblAfterAssetNo" runat="server"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblAfterAssetNo" CssClass="text-break" runat="server"></aspxform:XLabel>
                                         </div>
                                     </td>
                                 </tr>
-
+                                <tr>
+                                    <td class="col-2 p-0 align-middle">
+                                        <div id="divStationSeq" runat="server" class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblSeq" CssClass="text-break" runat="server"></aspxform:XLabel>
+                                        </div>
+                                    </td>
+                                    <td class="col-2 p-0 align-middle">
+                                        <div id="divStationAmount" runat="server" class="text-center d-flex justify-content-center">
+                                            <aspxform:XLabel ID="lblAmount" CssClass="text-break" runat="server"></aspxform:XLabel>
+                                            <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" CssClass="w-100 d-none" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        </div>
+                                    </td>
+                                </tr>
                             </tbody>
                             <tfoot>
                             </tfoot>
@@ -255,7 +269,7 @@
                                     <div>
                                         <div>
                                             <span id="spaSupply" class="font-red" runat="server">*</span>
-                                            <%=PageLangs.Get("eform039_Supply", "供應商")%>
+                                            <aspxform:XLabel ID="lblSupplyTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                     </div>
                                 </td>
@@ -276,31 +290,31 @@
                     <table id="tableFRM039" class="table table-bordered ">
                         <%-- <thead class="table-secondary"> </thead>--%>
                         <tbody>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary col-2">
+                            <tr class="bg-white">
+                                <td class="table-secondary text-center align-middle col-2">
                                     <%=PageLangs.Get("eform039_OffArea", "辦公區域")%>
                                 </td>
                                 <td class="text-left">
                                     <aspxform:XLabel ID="lblOffAreaName" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary col-2"><%=PageLangs.Get("eform039_UseAddress", "使用地點")%>
+                            <tr class="bg-white">
+                                <td class="table-secondary text-center align-middle col-2"><%=PageLangs.Get("eform039_UseAddress", "使用地點")%>
                                 </td>
                                 <td class="col-10 text-left">
                                     <aspxform:XLabel ID="lblUseAddress" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary col-2"><%=PageLangs.Get("eform039_UseDate", "需求完成日")%>
+                            <tr class="bg-white">
+                                <td class="table-secondary text-center align-middle col-2"><%=PageLangs.Get("eform039_UseDate", "需求完成日")%>
                                 </td>
                                 <td class="text-left">
                                     <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                             </tr>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary col-2">
+                            <tr class="bg-white">
+                                <td class="table-secondary text-center align-middle col-2">
                                     <%=PageLangs.Get("eform039_Remark", "申請說明")%>
                                 </td>
                                 <td class="text-left">
