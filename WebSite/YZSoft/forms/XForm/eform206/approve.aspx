@@ -134,7 +134,8 @@
                                     <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
+                                    <uc3:ucHtmlText ID="lblTopic" runat="server" />  
+                                    
                                 </td>
                             </tr>
                              <tr class="bg-white text-center">
@@ -143,7 +144,8 @@
                                     <aspxform:XLabel ID="lblPlatNameTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XLabel ID="lblPlatName" runat="server"></aspxform:XLabel>
+                                    <uc3:ucHtmlText ID="lblPlatName" runat="server" />  
+                                   
                                 </td>
                             </tr>
                              <tr class="bg-white text-center">
@@ -152,7 +154,8 @@
                                     <aspxform:XLabel ID="lblPlatSiteTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                   <aspxform:XLabel ID="lblPlatSite" runat="server"></aspxform:XLabel>
+                                    <uc3:ucHtmlText ID="lblPlatSite" runat="server" /> 
+                                  
                                 </td>
                             </tr>
                              <tr class="bg-white text-center">

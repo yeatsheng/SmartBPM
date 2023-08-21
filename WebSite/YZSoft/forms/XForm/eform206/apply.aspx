@@ -160,7 +160,7 @@
                                     <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XTextBox ID="txtTopic" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtTopic" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="1"></aspxform:XTextBox>
                                 </td>
                             </tr>
                              <tr class="bg-white text-center">
@@ -169,7 +169,7 @@
                                     <aspxform:XLabel ID="lblPlatNameTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XTextBox ID="txtPlatName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtPlatName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="1"></aspxform:XTextBox>
                                 </td>
                             </tr>
                              <tr class="bg-white text-center">
@@ -178,7 +178,7 @@
                                     <aspxform:XLabel ID="lblPlatSiteTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XTextBox ID="txtPlatSite" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtPlatSite" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"  TextMode="MultiLine" Rows="1"></aspxform:XTextBox>
                                 </td>
                             </tr>
                              <tr class="bg-white text-center">
