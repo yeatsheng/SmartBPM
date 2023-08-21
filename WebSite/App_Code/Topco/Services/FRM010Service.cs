@@ -56,9 +56,8 @@ public class FRM010Service
         var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
 
-        if (string.IsNullOrEmpty(formData.FRM010.CoCode)) return formData.FRM010.CoCode = "A";
 
-            if (formData.FRM010.CoCode == "P" || formData.FRM010.CoCode == "J10" || formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03" || formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode.StartsWith("Z"))
+            if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
         {
             if (formData.FRM010.CoCode == "P")
             {
@@ -70,7 +69,7 @@ public class FRM010Service
                     bpChainId = "supers-6";
                 }
             }
-            if (formData.FRM010.CoCode == "J10")
+            if (formData.APP_EFORM_COMMON.Cocode == "J10")
             {
                 bpChainId = "supers-1";
 
@@ -81,7 +80,7 @@ public class FRM010Service
                 }
             }
 
-            if (formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03")
+            if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03")
             {
                 bpChainId = "supers-1";
 
@@ -112,7 +111,7 @@ public class FRM010Service
                 }
             }
 
-            if (formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode == "T04" || formData.FRM010.CoCode.StartsWith("Z"))
+            if (formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode == "T04" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
             {
                 bpChainId = "supers-3";
 
@@ -153,12 +152,12 @@ public class FRM010Service
             //文件信質為: 行政庶務性非業務性質合約(13) 簽核至「supers-1(執行長級)」
             if (formData.FRM010.DocumentTypeId == "13")
             {
-                bpChainId = "supers-6";
+                bpChainId = "supers-1";
             }
         }
 
         //有選擇「集團專案」：加簽崇越董事長
-        if (formData.FRM010.IsGroupProject.Equals("Y"))
+        if (formData.FRM010.IsGroupProject.Equals("1"))
         {
             appendUserId = masterChairman;
         }
@@ -177,9 +176,9 @@ public class FRM010Service
         List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
 
         //文件信質為以下條件增加該公司董事長
-        if (formData.FRM010.CoCode == "P" || formData.FRM010.CoCode == "J10" || formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03" || formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode.StartsWith("Z"))
+        if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
         {
-            if (formData.FRM010.CoCode == "P")
+            if (formData.APP_EFORM_COMMON.Cocode == "P")
             {
                 if (formData.FRM010.DocumentTypeId == "7" || formData.FRM010.DocumentTypeId == "9" || formData.FRM010.DocumentTypeId == "10")
                 {
@@ -190,7 +189,7 @@ public class FRM010Service
                     foodchainuserlist.Add(originalChairman);
                 }
             }
-            if (formData.FRM010.CoCode == "T" || formData.FRM010.CoCode == "B" || formData.FRM010.CoCode == "T03")
+            if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03")
             {
                 if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
                 {
@@ -201,7 +200,7 @@ public class FRM010Service
 
                 }
             }
-            if (formData.FRM010.CoCode == "T01" || formData.FRM010.CoCode == "T02" || formData.FRM010.CoCode == "T04" || formData.FRM010.CoCode.StartsWith("Z"))
+            if (formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode == "T04" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
             {
                 //銀行往來合同(Z.14)
                 if (formData.FRM010.DocumentTypeId == "Z.14")
@@ -215,7 +214,7 @@ public class FRM010Service
 
             if (formData.FRM010.DocumentTypeId == "1" || formData.FRM010.DocumentTypeId == "2" || formData.FRM010.DocumentTypeId == "5" || formData.FRM010.DocumentTypeId == "15" || formData.FRM010.DocumentTypeId == "16")
             {
-                if ((formData.FRM010.IsGroupProject.Equals("Y") && formData.FRM010.CoCode == "A")) //選擇「集團專案」已有加簽崇越董事長，碰到A公司不用再處理避免重複
+                if ((formData.FRM010.IsGroupProject.Equals("1") && formData.APP_EFORM_COMMON.Cocode == "A")) //選擇「集團專案」已有加簽崇越董事長，碰到A公司不用再處理避免重複
                 {
                 }
                 else
@@ -616,7 +615,6 @@ public class FRM010Service
         }
     }
 
-
     public DataTable GetBPRoleSeal(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
@@ -629,5 +627,16 @@ public class FRM010Service
         }
     }
 
+    public DataTable GetBPRoleHR(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var sql = string.Format(@"
+                        SELECT         MemberEmpNo  FROM   APP_BPROLE
+                        WHERE          (BPRoleID = 'HR_Assist1') AND (CoCode = 'T') 
+                                     ", cocode);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
 
 }

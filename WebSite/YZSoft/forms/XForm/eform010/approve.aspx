@@ -17,6 +17,8 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        IsContractForm = true;
+
         var formData = GetFormData<Form010Data>();
         var masterTable = "FRM010";
         var srv = new FRM010Service(_dbSrv);
@@ -24,17 +26,8 @@
         Title = formName;
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
-
-        if (bpStation == "B" || bpStation == "C")
-        {
-            if (srv.Checklegal(LoginUser.CoCode, LoginUser.UserID))
-            {
-
-                divchkROCId.Visible = true;
-            }
-
-        }
-
+        uceFormFileUpload.ReadOnly = true;
+        lblReminder.Visible = false;
 
         #region BPM綁定主表資料欄位
         lblIsGroupProject.XDataBind = lblIsGroupProject.GetBPMBindingString(masterTable);
@@ -43,6 +36,7 @@
         chkIsAddOtherSeal.XDataBind = chkIsAddOtherSeal.GetBPMBindingString(masterTable);
         lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
         lblDocumentType_OtherDesc.XDataBind = lblDocumentType_OtherDesc.GetBPMBindingString(masterTable);
+        lblDocumentTypeId.XDataBind = lblDocumentTypeId.GetBPMBindingString(masterTable);
         linkContractCode.XDataBind = linkContractCode.GetBPMBindingString(masterTable);
         //lblContractCode.XDataBind = lblContractCode.GetBPMBindingString(masterTable);
         hidReturnOriginalContractId.XDataBind = hidReturnOriginalContractId.GetBPMBindingString(masterTable);
@@ -68,7 +62,6 @@
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
         //lblContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", lblContractCode.XDataBind);
         //lblBorrowDate.Express = string.Format("javascript('BorrowDateformat',{0})", lblBorrowDate.XDataBind);
-
         lblDocumentType_OtherDesc.HiddenExpress = string.Format("javascript('DocumentType_OtherDesc',{0})", lblDocumentType_OtherDesc.XDataBind);
         lblBorrowDate.HiddenExpress = string.Format("javascript('BorrowDateformat',{0})", lblBorrowDate.XDataBind);
         lblExpectedReturnDate.HiddenExpress = string.Format("javascript('ExpectedReturnDateformat',{0})", lblExpectedReturnDate.XDataBind);
@@ -81,15 +74,43 @@
         hidBpStation.Value = bpStation;
 
 
-        //attBothScanDoc.MaximumFileSize = new XFileSize(MaxFileSize, XFileSizeUnit.MB);
-        //attBothScanDoc.Enabled = !ReadOnly;
-        //attBothScanDoc.FileTypes = FileTypes;
-
         //在集團董事長的前一個簽核者關卡，顯示上呈按鈕
         if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+        }
+
+        if (bpStation == "B" || bpStation == "C")
+        {
+            if (srv.Checklegal(LoginUser.CoCode, LoginUser.UserID))
+            {
+
+                divchkROCId.Visible = true;
+                uceFormFileUpload.ReadOnly = false;
+            }
+        }
+
+        if (bpStation == "K" || bpStation == "FINISHLEGAL")
+        {
+            uceBothScanDoc.ReadOnly = false;
+
+            if (bpStation == "K")
+            {
+                uceFormApply.HasUnderstand = true;
+            }
+        }
+        else
+        {
+            uceBothScanDoc.ReadOnly = true;
+        }
+
+        if (bpStation == "FINISHCONTRACT" || bpStation == "FINISH")
+        {           
+            if (chkROCIdItem2.Checked)
+            {
+                lblReminder.Visible = true;
+            }          
         }
 
         InitializeLang();
@@ -106,6 +127,7 @@
         }
         chkROCIdItem1.Text = PageLangs.Get("EForm010_ReturnOriginalContract_1", "掃描檔上傳本表單");
         chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
+        lblReminder.Text = PageLangs.Get("EForm010_Reminder", "（正本稽催）");
     }
 </script>
 <!DOCTYPE html>
@@ -203,6 +225,7 @@
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-4 ContentA AlignL">
                                 <aspxform:XLabel ID="lblDocumentType" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblDocumentTypeId" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
                     </div>
@@ -225,7 +248,7 @@
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-10 tr-box AlignL">
                                 <aspxform:XHyperLink ID="linkContractCode" runat="server" Target="_blank"></aspxform:XHyperLink>
-                                <%-- <aspxform:XLabel ID="lblContractCode" runat="server" for="test1"></aspxform:XLabel>        --%>
+                                
                             </div>
                         </div>
                     </div>
@@ -342,6 +365,7 @@
                             <%= PageLangs.Get("eform010_Gist","主旨") %>
                         </div>
                         <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblReminder" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblGist" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -369,24 +393,27 @@
                     <br />
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true"></uc3:uceFormFileUpload>
-                    <uc3:uceFormFileUpload ID="uceBothScanDoc" runat="server" ReadOnly="false" IsShowUploader="true"></uc3:uceFormFileUpload>
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>                  
+                    <uc3:uceFormFileUpload ID="uceBothScanDoc" runat="server"  IsShowUploader="true"></uc3:uceFormFileUpload>                  
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="true"></uc3:ucUsereFormHistory>
 
                     <div id="divFirstCaption" runat="server">
-                        <p class="ListText font-red" style="color: red">
+                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm010_caption", "說明：")%>
+                        </h2>
+                        <p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm010_ApproveCaption_0", "1.用印申請流程回到發起人後，請按「送件」至下一節點：印章保管人。並準備欲用印文件，至印章保管人處用印。無須印出【用印申請單】。")%>
                         </p>
-                        <p class="ListText font-red" style="color: red">
+                        <p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm010_ApproveCaption_1", "2.若欲用印文件與原用印申請說明不符，印章保管人將回退此流程，請發起人重起簽核流程。")%>
                         </p>
-                        <p class="ListText font-red" style="color: red">
+                        <p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm010_ApproveCaption_2", "3.若申請人部門與用印文件所屬部門不同時，請會簽「用印文件所屬部門主管」，謝謝。")%>
                         </p>
-                        <p class="ListText font-red" style="color: red">
+                        <p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm010_ApproveCaption_3", "4.本表單屬機密性文件，表單之申請人及其階層主管方可列印/複製內容/附檔，會簽人員等需列印或複製本表單者，敬請 提報[機密文件複製申請表]申請，感謝配合。")%>
                         </p>
                     </div>
+                    <br />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -413,7 +440,7 @@
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
-                return DoTransaction(data, action);
+                return DoTransaction(data);
             }
 
             TOPCO.FnAfterRecedeApply = function (data) {
@@ -422,12 +449,7 @@
             };
 
             TOPCO.FnsReady.push(function () {
-                //表單載入後事件
-                //showchkROCId();
-                //if ($('#rblIsReportToChairman_0').is(':checked')) {
-                //    $('#rblIsReportToChairman_0').parent().find('label').addClass('font-red fw-bolder');
-                //}
-                //$('#rblIsReportToChairman_0').parent().parent().parent().parent().parent().removeClass('yz-xform-field-disabled');
+                //表單載入後事件              
                 return DoTransaction(data);
             });
 

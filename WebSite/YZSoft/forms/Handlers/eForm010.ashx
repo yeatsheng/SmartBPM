@@ -282,4 +282,24 @@ public class eForm010 : YZServiceHandler
 
         return SealID;
     }
+
+        /// <summary>
+    /// 取得上海(T)人事承辦
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string GetBPRoleHR(HttpContext context)
+    {
+        var coCode = context.Request.QueryString["cocode"];
+        string HRID = "";
+
+        DataTable GetBPRoleHRDT = _frmSrv.GetBPRoleHR(coCode);
+
+        if (GetBPRoleHRDT.Rows.Count > 0)
+        {
+            HRID = GetBPRoleHRDT.Rows[0]["MemberEmpNo"].ToString().Trim();
+        }
+
+        return HRID;
+    }
 }

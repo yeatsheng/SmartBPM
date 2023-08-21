@@ -58,8 +58,8 @@
         txtAddOtherSealDesc.XDataBind = txtAddOtherSealDesc.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
         //attBothScanDoc.XDataBind = attBothScanDoc.GetBPMBindingString(masterTable);
-        uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable, colName: "BothScanDoc");
-        uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
+        //uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable, colName: "BothScanDoc");
+        //uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -72,7 +72,7 @@
         hidSealUseMethod.Express = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
         hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
         chkIsAddOtherSeal.HiddenExpress = string.Format("javascript('IsAddOtherSeal',{0})", chkIsAddOtherSeal.XDataBind);
-        
+
         //string fileLink = string.Format("<a href=https://www.google.com/ target=blank>{1}</a>", "", "tttt");
         //linkContractCode.Text = "測試";
         //linkContractCode.
@@ -81,7 +81,7 @@
 
         Bind(srv);
         InitializeLang();
-      
+
 
         if (LoginUser.CoCode != "T" && LoginUser.CoCode != "B" && LoginUser.CoCode != "T03")
         {
@@ -93,7 +93,7 @@
             this.divFirstCaption.Visible = false;
             this.divSecondCaption.Visible = true;
         }
-     
+
     }
     /// <summary>
     /// 資料繫結
@@ -137,7 +137,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305169"></script>
+    <script src="../../scripts/eForm/eform010.js?202305170"></script>
 </head>
 <body>
     <form runat="server">
@@ -176,7 +176,7 @@
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="1"  Text=""/>
+                                <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text=" "/>
                                 <%= PageLangs.Get("eform010_chkAddInvoiceSeal","集團專案") %>
                              
                             </div>
@@ -418,46 +418,43 @@
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
-                    <uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
-                    <%--<div class="row TBborder" id="divBothScanDoc">
-                        <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                           <aspxform:XAttachments ID="attBothScanDoc" runat="server" FileTypes='*.doc;*.docx;*.xls;*.xlsx;*.ppt;*.pptx;*.pdf;*.png;*.jpg;*.jpeg;*.gif' FileTypesDescription='Word,Excel,Pdf,PPT' Width='100%' />
-                        </div>
-                    </div>--%>
-                  
+                    <%--<uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>--%>
+                         
                     
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" IsShowOptionFiles="true" AfterShowUpFiles="afterShowUpFiles" OnClientSelectedValueChanged="formSelectedValueChanged"></uc3:ucUsereFormHistory>
-                    <div id="divFirstCaption" runat="server">
-                    <p class="ListText font-red" style="color:red" >
+
+                    <div id="divFirstCaption" runat="server" >
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm010_caption", "說明：")%>
+                        </h2>
+                    <p class="ListText font-red" style="color:#831E16" >
                             <%=PageLangs.Get("EForm010_ApplyFirstCaption_0", "1.用印申請流程回到發起人後，請按「送件」至下一節點：印章保管人。並準備欲用印文件，至印章保管人處用印。無須印出【用印申請單】。")%>
                         </p>
-                              <p class="ListText font-red" style="color:red">
+                              <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm010_ApplyFirstCaption_1", "2.若欲用印文件與原用印申請說明不符，印章保管人將回退此流程，請發起人重起簽核流程。")%>                            
                         </p>
-                             <p class="ListText font-red" style="color:red">                      
+                             <p class="ListText font-red" style="color:#831E16">                      
                             <%=PageLangs.Get("EForm010_ApplyFirstCaption_2", "3.管理規章第八章第五項<a href='http://eip.topco-global.com/tw/Pages/KM.aspx' target='_blank'>「印章管理」</a>，請直接點選該連結路徑：eKM>規章制度>高科技>崇越科技>經營管理>管理規章")%>
                         </p>
-                              <p class="ListText font-red" style="color:red">
+                              <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm010_ApplyFirstCaption_3", "4.<a href='http://eip.topco-global.com/tw/Pages/KM.aspx' target='_blank'>用印暨工程專用章刻製說明</a>，請直接點選該連結路徑：文件中心>崇越科技>稽核室公告>公告說明>用印暨工程專用章刻製說明")%>
                         </p>
-                              <p class="ListText font-red" style="color:red">
+                              <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm010_ApplyFirstCaption_4", "5.若申請人部門與用印文件所屬部門不同時，請會簽「用印文件所屬部門主管」，謝謝。")%>
                         </p>
                     </div>
                     <div id="divSecondCaption" runat="server">
-                    <p class="ListText font-red" style="color:red" >
+                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm010_caption", "說明：")%>
+                        </h2>
+                    <p class="ListText font-red" style="color:#831E16" >
                             <%=PageLangs.Get("EForm010_Secondcaption_0", "請慎選文件性質，避免誤選重送致延誤用印行程")%>
                         </p>
-                              <p class="ListText font-red" style="color:red">
+                              <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm010_Secondcaption_1", "1.大額行政合同：超過20萬人民幣。大額業務合同：超過100萬人民幣。")%>                            
                         </p>
-                             <p class="ListText font-red" style="color:red">                      
+                             <p class="ListText font-red" style="color:#831E16">                      
                             <%=PageLangs.Get("EForm010_Secondcaption_2", "2.當銀行往來，需會簽總公司財務主管。")%>
                         </p>
-                              <p class="ListText font-red" style="color:red">
+                              <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm010_Secondcaption_3", "3.若申請人部門與用印文件所屬部門不同時，請會簽「用印文件所屬部門主管」，謝謝。")%>
                         </p>
                              

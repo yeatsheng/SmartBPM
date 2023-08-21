@@ -1,5 +1,5 @@
 ﻿function DoTransaction(data) {
-
+    debugger
     TOPCO.tempData = data;
     if (!validation(data)) return false;
     TOPCO.showLoading();
@@ -293,22 +293,47 @@ function validation(data) {
 
         if (msg == '') {
 
+            var targetresult = '';
+
             if (GetContractCode != '') {
 
-                if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+                var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
 
-                    $.ajax({
-                        type: 'Get',
-                        url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode +'&SignetStatus=0',
-                        async: false,
-                        success: function (result) {
-                            var data = JSON.parse(result);
-                            return data.success;
-                        },
-                        error: function (jqXHR, textStatus, errorThrown) {
-                        }
-                    });
+                if (atcAttachForm != "" && atcAttachForm != undefined) {
+
+                    var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
+
+                    var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
+
+                    if (isEnglishLetter) {
+                        var result = atcAttachForm.replace(/^[^.]*\./, '');
+                        targetresult = result.substring(0, 3);
+
+                    } else {
+                        targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
+
+                    }
                 }
+
+          
+                if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+                    if (targetresult == '106') {
+
+                        $.ajax({
+                            type: 'Get',
+                            url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode + '&SignetStatus=0',
+                            async: false,
+                            success: function (result) {
+                                var data = JSON.parse(result);
+                                return data.success;
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                            }
+                        });
+
+                    }
+                }
+                
             }
         }
     }
@@ -462,8 +487,27 @@ function SealTypeChange(val, e, target) {
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + SealID + "");
         }
-        
 
+        if (val == 'V2.9') {
+
+            var HRID = '';
+            $.ajax({
+                type: 'Get',
+                url: '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode,
+                async: false,
+                success: function (result) {
+                    var data = JSON.parse(result);
+                    HRID = data;
+                    return data.success;
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                }
+            });
+            debugger
+            TOPCO.clearCosignUsers("")
+            TOPCO.appendCosignUsers("" + HRID + "");
+        }
+        
     }
 
     if ($('#ddlSealTypeId select').val() == '7') {
@@ -520,7 +564,7 @@ function DocumentTypeChange(val, e, target) {
 }
 
 function lblIsGroupProjecttran(val, e, target) {
-
+    
     if (validateMsg === undefined) return true;
 
     var IsGroupProjectValueY = '';
@@ -537,7 +581,7 @@ function lblIsGroupProjecttran(val, e, target) {
 
         $('#lblIsGroupProject').text(IsGroupProjectValueY)
     }
-
+    
 }
 function SealUseMethodChange(val, e, target) {
 
@@ -772,7 +816,8 @@ function DocumentType_OtherDesc(val, e, target) {
 
         $('#divOtherDesc').hide();
     }
-    
+
+    $('#lblDocumentTypeId span').hide();
 }
 function CustomerName(val, e, target) {
     
@@ -910,6 +955,7 @@ function RecedeTXN(data) {
     });
     return true;
 }
+
 //function showchkROCId() {
 
 //    $('#divchkROCId').show();
