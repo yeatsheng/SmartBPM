@@ -34,8 +34,18 @@ public class FRM056Service
         var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
 
         var ApplyDeptNOVal = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        //string dclass_str = formData.APP_EFORM_COMMON.Dclass;
+        //int dclass_int = int.Parse(dclass_str);
         string dclass_str = formData.APP_EFORM_COMMON.Dclass;
-        int dclass_int = int.Parse(dclass_str);
+        int dclass_int;
+        if (string.IsNullOrEmpty(dclass_str))
+        {
+            dclass_int = 0;
+        }
+        else
+        {
+            dclass_int = int.Parse(dclass_str);
+        }
         var bpChainId = "";
         var HRAssist1 = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1"); //人事承辦
         var isHR = GetHRDEPT(formData.APP_EFORM_COMMON.ApplyEmpNo);

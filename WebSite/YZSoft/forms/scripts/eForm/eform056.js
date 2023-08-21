@@ -20,13 +20,10 @@ function applyDoTransaction(data) {
     var frm056 = data['FormData']['FRM056'];
     TOPCO.setFormValue('FRM056', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.DestinationUserB);
-   
+    TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', $('#txtNAame input').val());
 
     var titleFolio = frm056['ApplyProveEmpName'] + "：服務證明單";
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
-
-    setValue();
-
 
     return true;
 
@@ -197,9 +194,4 @@ function ApplyProveEmpStatusChange(val, e, target) { //切換離職、在職人�
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
-}
-function setValue() {
-    debugger;
-    TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', $('#txtNAame input').val());
-
 }
