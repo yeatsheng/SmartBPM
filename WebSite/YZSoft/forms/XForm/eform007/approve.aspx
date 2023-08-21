@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -104,16 +105,16 @@
                                         
                                     </td>
                                     <td class="text-left TBborder col-5">
-                                        
-                                        <aspxform:XLabel ID="lblDescName" runat="server"></aspxform:XLabel>
+                                        <uc3:ucHtmlText ID="lblDescName" runat="server" />
+                                       
                                     </td>
                                     <td  class="align-middle TBborder col-2">
-                                        
-                                         <aspxform:XLabel ID="lblType" runat="server"></aspxform:XLabel>
+                                        <uc3:ucHtmlText ID="lblType" runat="server" />
+                                         
                                     </td>
                                     <td  class="align-middle TBborder col-1">
+                                       <uc3:ucHtmlText ID="lblUnit" runat="server" />
                                        
-                                        <aspxform:XLabel ID="lblUnit" runat="server"></aspxform:XLabel>
                                     </td>
                                     <td  class="align-middle TBborder col-1">
                                         <aspxform:XTextBox ID="txtQty" runat="server" HiddenInput="true" ></aspxform:XTextBox>

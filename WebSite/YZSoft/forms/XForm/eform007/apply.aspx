@@ -99,13 +99,13 @@
                                         </div>
                                     </td>
                                     <td class="align-middle TBborder col-5">
-                                        <aspxform:XTextBox ID="txtDescName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtDescName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="1"></aspxform:XTextBox>
                                     </td>
                                     <td  class="align-middle TBborder col-3">
-                                        <aspxform:XTextBox ID="txtType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="1"></aspxform:XTextBox>
                                     </td>
                                     <td  class="align-middle TBborder col-1">
-                                        <aspxform:XTextBox ID="txtUnit" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtUnit" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="1"></aspxform:XTextBox>
                                     </td>
                                     <td  class="align-middle TBborder col-1">
                                         <aspxform:XTextBox ID="txtQty" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
