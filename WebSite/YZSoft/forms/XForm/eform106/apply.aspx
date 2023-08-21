@@ -614,7 +614,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202300704002"></script>
+    <script src="../../scripts/eForm/eform106.js?202300817001"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
@@ -2832,6 +2832,7 @@
 
 
             TOPCO.FnsReady.push(function () {
+                debugger;
                 atcSelectEmpnoOnChange();
                 //atcSalesmanEmpNoOnChange();
             });

@@ -175,84 +175,56 @@ order by d003.empno
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))//撈清單
         {
 
-            //錯誤
-            //            var sql = string.Format(@"SELECT C.Code, MAX(C.Title) AS Title, MAX(F.ContractName) AS ContractName,
-            //       MAX(F.SalesmanEmpNo) AS SalesmanEmpNo, MAX(F.SalesmanEmpName) AS SalesmanEmpName,
-            //       MAX(F.SalesmanExtNo) AS SalesmanExtNo, MAX(F.DestinationUserA) AS DestinationUserA
-            //FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
-            //INNER JOIN [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] A ON A.Cocode = C.CoCode AND A.FormInstID = C.FormInstID AND A.TaskID = C.TaskID
-            //INNER JOIN [TOPCO_BPM].[dbo].[FRM106] F ON C.Code = F.ContractCode
-            //WHERE C.CoCode = @CoCode
-            //AND A.ApplyEmpno = @EmpNo
-            //AND C.SignetStatus <> '0'
-            //AND C.SignetStatus <> '4'
-            //GROUP BY C.Code, F.ContractName, F.SalesmanEmpNo, F.SalesmanEmpName, F.SalesmanExtNo, F.DestinationUserA
-            //ORDER BY MAX(C.CurrentVersion) DESC
-
-
-            //                                        ");
-
-            //規格 錯誤
-            //            var sql = string.Format(@"SELECT C.Code, C.Title AS Title, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, M.SalesmanExtNo, M.DestinationUserA
-            //FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
-            //WHERE C.CoCode=@cocode AND (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) IN 
-            //(SELECT M.ContractCode FROM [TOPCO_BPM].[dbo].[FRM106] M
-            //INNER JOIN [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] A 
-            //ON A.Cocode=M.CoCode AND A.FormInstID=M.FormInstID AND A.TaskID=M.TaskID
-            //WHERE M.CoCode=@cocode AND A.ApplyEmpno=@EmpNo) 
-            //AND C.SignetStatus <> '0' and C.SignetStatus <> '4' 
-            //ORDER BY C.CurrentVersion DESC
-            //                                        ");
-
-            //var sql = string.Format(@"SELECT* FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE XUser=@EmpNo");
-
-            //            var sql = string.Format(@"SELECT c.Code, c.Title AS Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
-            //FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] c
-            //INNER JOIN [TOPCO_BPM].[dbo].[FRM106] f ON (c.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) = f.ContractCode
-            //WHERE XUser=@EmpNo
-            //  AND c.CoCode =@cocode 
-            //  AND f.CoCode =@cocode
-            //  AND c.SignetStatus <> '0' 
-            //  AND c.SignetStatus <> '4'
-
-            //GROUP BY c.Code, c.Title, f.ContractName, f.SalesmanEmpNo, f.SalesmanEmpName, f.SalesmanExtNo, f.DestinationUserA
-
-            //");
-
             //可使用GIT
-            var sql = string.Format(@"SELECT C.Code, MAX(C.Title) AS Title, MAX(F.ContractName) AS ContractName,
-                                        MAX(F.SalesmanEmpNo) AS SalesmanEmpNo, MAX(F.SalesmanEmpName) AS SalesmanEmpName,
-                                        MAX(F.SalesmanExtNo) AS SalesmanExtNo, MAX(F.DestinationUserA) AS DestinationUserA
-
-                                        FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
-                                        INNER JOIN TOPCO_BPM.dbo.FRM106 F ON C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS = F.ContractCode
-                                        WHERE C.CoCode = @CoCode
-                                        AND F.CoCode = @CoCode
-                                        AND C.XUser = @EmpNo
-                                        AND C.SignetStatus <> '0'
-                                        AND C.SignetStatus <> '4'
-                                        GROUP BY C.Code
-                                        ORDER BY MAX(C.CurrentVersion) DESC
-                                        ");
-
-            //同樣Code只顯示一筆
-            //(SignetStatus= 4(審核中))、5(已審核尚未用印)
-            //SELECT C.Code, MAX(C.Title) AS Title, MAX(F.ContractName) AS ContractName,
-            //           MAX(F.SalesmanEmpNo) AS SalesmanEmpNo, MAX(F.SalesmanEmpName) AS SalesmanEmpName,
-            //           MAX(F.SalesmanExtNo) AS SalesmanExtNo, MAX(F.DestinationUserA) AS DestinationUserA
-            //    FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
-            //    INNER JOIN TOPCO_BPM.dbo.FRM106 F ON C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS = F.ContractCode
-            //    WHERE C.CoCode = @CoCode
-            //        AND F.CoCode = @CoCode
-            //        AND C.XUser = @EmpNo
-            //        AND C.SignetStatus <> '0'
-            //        AND C.SignetStatus <> '4'
-            //    GROUP BY C.Code
-            //    ORDER BY MAX(C.CurrentVersion) DESC
+            //            var sql = string.Format(@"SELECT  MAX(C.ApplyDate) AS ApplyDate,  C.Code, MAX(C.Title) AS Title, MAX(M.ContractName) AS ContractName,
+            //            MAX(M.SalesmanEmpNo) AS SalesmanEmpNo, MAX(M.SalesmanEmpName) AS SalesmanEmpName,
+            //            MAX(M.SalesmanExtNo) AS SalesmanExtNo, MAX(M.DestinationUserA) AS DestinationUserA
+            //            FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
+            //                                                    INNER JOIN TOPCO_BPM.dbo.FRM106 M ON C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS = M.ContractCode
+            //LEFT JOIN APP_EFORM_COMMON A ON A.TaskID = M.TaskID                                                    
+            //WHERE C.CoCode = @CoCode
+            //                                                    AND M.CoCode = @CoCode
+            //                                                    AND C.XUser = @EmpNo 
+            //                                                    AND C.SignetStatus <> '0'
+            //                                                    AND C.SignetStatus <> '4'
+            //                                                    GROUP BY C.Code
+            //                                                    ORDER BY MAX(C.CurrentVersion) DESC
+            //                                                    ");
 
 
-            var sqlParams = new { EmpNo = empno, CoCode  = cocode};
+            var sql = string.Format(@"SELECT MAX(A.ApplyDate) AS ApplyDate, C.Code, MAX(C.Title) AS Title,
+            MAX(M.SalesmanEmpNo) AS SalesmanEmpNo, MAX(M.SalesmanEmpName) AS SalesmanEmpName,
+            MAX(M.SalesmanExtNo) AS SalesmanExtNo, MAX(M.DestinationUserA) AS DestinationUserA, C.CurrentVersion
+                        FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
+                        INNER JOIN TOPCO_BPM.dbo.FRM106 M ON C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS = M.ContractCode
+                        LEFT JOIN APP_EFORM_COMMON A ON A.TaskID = M.TaskID
+            WHERE C.CoCode = @CoCode
+            AND M.CoCode = @CoCode
+            AND C.XUser = @EmpNo 
+            AND C.SignetStatus <> '0'
+            AND C.SignetStatus <> '4'
+            GROUP BY C.Code,M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, M.SalesmanExtNo, M.DestinationUserA, C.CurrentVersion
+            ORDER BY MAX(C.CurrentVersion) DESC
+            ");
+
+
+            //UNION
+            //SELECT MAX(M.ApplyDate) AS ApplyDate, M.ContractCode, M.ContractTitle AS ContractName, 
+            //M.ApplyEmpno AS SalesmanEmpNo, M.ApplyEmpName AS SalesmanEmpName, '' AS SalesmanExtNo, M.AssignUser AS CosignUser, C.CurrentVersion
+            //FROM TOPCO_EFORM.dbo.FRM106 M
+            //LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON(C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) = M.ContractCode
+            //WHERE M.CoCode = @CoCode AND M.SUser = @EmpNo
+            //AND C.SignetStatus <> '0' AND C.SignetStatus <> '4'
+            //GROUP BY M.ContractCode, M.ContractTitle, M.ApplyEmpno, M.ApplyEmpName, M.AssignUser, C.CurrentVersion
+
+
+
+
+            var sqlParams = new { EmpNo = empno, CoCode  = cocode}; //要加單號ContractCode = contractCodeValue
             return ee.ExecuteDataTable(sql, sqlParams);
+
+
+
         }
         
     }

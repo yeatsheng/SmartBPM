@@ -2999,6 +2999,7 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
 }
 //立案人
 function atcSelectEmpnoOnChange(e, row, text) {
+    debugger;
     var $table = $('#atcContractCode');
     TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
     var empno = '';
@@ -3020,6 +3021,7 @@ function atcSelectEmpnoOnChange(e, row, text) {
 
 
 function atcContractCodeOnChange(e, row, text) {
+    debugger;
     var CODE = row.CODE;
     var TITLE = row.TITLE;
     var COCODE = row.COCODE;
