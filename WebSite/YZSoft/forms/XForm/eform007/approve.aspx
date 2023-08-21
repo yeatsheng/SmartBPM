@@ -135,41 +135,37 @@
                           
                         </table>
                          </div>
-                          
-                        <table id="tableFRM007" class="table table-bordered">
-                            <tbody>
-                             <tr class="bg-white text-center">
-                                <td class="table-secondary TBborder align-middle col-2 ">
-                                     <aspxform:XLabel ID="lblUseDateTitle" runat="server"></aspxform:XLabel>
-                                </td>
-                                <td class="text-left TBborder col-8">
-                                      <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
-                                    <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                   
-                                </td>
-                                <td class="table-secondary TBborder align-middle col-1">
-                                     <aspxform:XLabel ID="lblTotalTitle" runat="server"></aspxform:XLabel>
-                                </td>
-                                <td class="align-middle TBborder col-1">
-                                    <aspxform:XLabel ID="lblTotal" runat="server"></aspxform:XLabel>
-                                </td>
-                            </tr>
-                          
-                                </tbody>
-                            </table>
-                   <table class="table table-bordered">
-                            <tbody>
-                            
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary TBborder align-middle col-2">
-                                    <aspxform:XLabel ID="lblSignFor" runat="server"></aspxform:XLabel>
-                                </td>
-                                <td class="text-left TBborder col-10 ">
-                                    <aspxform:XLabel ID="XLabel4" runat="server"></aspxform:XLabel>
-                                </td>
-                            </tr>
-                                </tbody>
-                            </table>
+                        <div class="row TBborder">
+                            <div class="col-12">
+                                <div class="row TBborder">
+                                    <div class="col-md-2 col-sm-3 Title bg-gray">
+                                         <aspxform:XLabel ID="lblUseDateTitle" runat="server"></aspxform:XLabel>
+                                    </div>
+                                    <div class="col-md-4 col-sm-3 ContentB">
+                                         <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
+                                         <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    </div>
+
+                                    <div class="col-md-2 col-sm-3 Title bg-gray">
+                                        <aspxform:XLabel ID="lblTotalTitle" runat="server"></aspxform:XLabel>
+                                    </div>
+                                    <div class="col-md-4 col-sm-3 ContentB">
+                                        <aspxform:XLabel ID="lblTotal" runat="server"></aspxform:XLabel>
+                                    </div>
+                                </div>
+                                <div class="row TBborder">
+                                    <div class="col-md-2 col-sm-3 Title bg-gray">
+                                        <aspxform:XLabel ID="lblSignFor" runat="server"></aspxform:XLabel>
+                                    </div>
+                                    <div class="col-md-4 col-sm-3 ContentB">
+                                        <aspxform:XLabel ID="XLabel4" runat="server"></aspxform:XLabel>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div> 
+                        
+                  
                     <br />
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
