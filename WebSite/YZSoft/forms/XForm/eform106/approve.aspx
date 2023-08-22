@@ -2566,7 +2566,10 @@
 
                     </div>
 
-
+                    <div class="not007">
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm112_caption", "本表單屬機密性文件，表單之申請人及其階層主管方可列印/複製內容/附檔，會簽人員等需列印或複製本表單者，敬請 提報[機密文件複製申請表]申請，感謝配合。")%>
+                        </h2>
+                            </div>
 
 
 

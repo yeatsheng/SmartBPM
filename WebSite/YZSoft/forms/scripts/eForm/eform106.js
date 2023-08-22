@@ -3022,8 +3022,8 @@ function atcSelectEmpnoOnChange(e, row, text) {
 
 function atcContractCodeOnChange(e, row, text) {
     debugger;
-    var CODE = row.CODE;
-    var TITLE = row.TITLE;
+    var ContractCode = row.CONTRACTCODE;
+    var ContractName = row.CONTRACTNAME;
     var COCODE = row.COCODE;
     var value1 = "A";
     var SALESMANEMPNO = row.SALESMANEMPNO;
@@ -3033,14 +3033,14 @@ function atcContractCodeOnChange(e, row, text) {
     if (COCODE == undefined) COCODE = YZSoft.LoginUser.CoCode;
     else COCODE = row.COCODE;
 
-    document.getElementById("CaseNumber").innerHTML = CODE;
-    $('#txtContractName input').val(TITLE);
+    document.getElementById("CaseNumber").innerHTML = ContractCode;
+    $('#txtContractName input').val(ContractName);
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNAME);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
 
 
 
-    var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + COCODE + '&ContractCode=' + CODE;
+    var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + COCODE + '&ContractCode=' + ContractCode;
     //TOPCO.ajax(url);
     //TOPCO.ajax(url, ajaxCallback);
     sendAjaxRequest(url, ajaxCallback);

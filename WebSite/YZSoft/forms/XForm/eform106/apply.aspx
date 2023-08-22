@@ -614,7 +614,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202300817001"></script>
+    <script src="../../scripts/eForm/eform106.js?202300822001"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
@@ -954,10 +954,10 @@
                             </div>
                             <div class="col-4">
                                 <div class="col-8" runat="server" id="div_atcContractCode">
-                                    <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="Code" TextField="Code" SearchField="Code,Title" OnClientSelectedValueChanged="atcContractCodeOnChange">
+                                    <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="ContractCode" TextField="ContractCode" SearchField="ContractCode,ContractName" OnClientSelectedValueChanged="atcContractCodeOnChange">
                                         <Columns>
-                                            <cc1:AutoCompleteColumn BaseFieldName="Code" Title="案件編號" Width="100px" />
-                                            <cc1:AutoCompleteColumn BaseFieldName="Title" Title="案件名稱" Width="100px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="ContractCode" Title="案件編號" Width="100px" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="ContractName" Title="案件名稱" Width="100px" />
                                         </Columns>
                                     </cc1:AutoComplete>
                                 </div>
@@ -2834,6 +2834,7 @@
             TOPCO.FnsReady.push(function () {
                 debugger;
                 atcSelectEmpnoOnChange();
+                TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 //atcSalesmanEmpNoOnChange();
             });
         </script>

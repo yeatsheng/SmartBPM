@@ -175,50 +175,22 @@ order by d003.empno
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))//撈清單
         {
 
-            //可使用GIT
-            //            var sql = string.Format(@"SELECT  MAX(C.ApplyDate) AS ApplyDate,  C.Code, MAX(C.Title) AS Title, MAX(M.ContractName) AS ContractName,
-            //            MAX(M.SalesmanEmpNo) AS SalesmanEmpNo, MAX(M.SalesmanEmpName) AS SalesmanEmpName,
-            //            MAX(M.SalesmanExtNo) AS SalesmanExtNo, MAX(M.DestinationUserA) AS DestinationUserA
-            //            FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
-            //                                                    INNER JOIN TOPCO_BPM.dbo.FRM106 M ON C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS = M.ContractCode
-            //LEFT JOIN APP_EFORM_COMMON A ON A.TaskID = M.TaskID                                                    
-            //WHERE C.CoCode = @CoCode
-            //                                                    AND M.CoCode = @CoCode
-            //                                                    AND C.XUser = @EmpNo 
-            //                                                    AND C.SignetStatus <> '0'
-            //                                                    AND C.SignetStatus <> '4'
-            //                                                    GROUP BY C.Code
-            //                                                    ORDER BY MAX(C.CurrentVersion) DESC
-            //                                                    ");
-
-
-            var sql = string.Format(@"SELECT MAX(A.ApplyDate) AS ApplyDate, C.Code, MAX(C.Title) AS Title,
-            MAX(M.SalesmanEmpNo) AS SalesmanEmpNo, MAX(M.SalesmanEmpName) AS SalesmanEmpName,
-            MAX(M.SalesmanExtNo) AS SalesmanExtNo, MAX(M.DestinationUserA) AS DestinationUserA, C.CurrentVersion
-                        FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] C
-                        INNER JOIN TOPCO_BPM.dbo.FRM106 M ON C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS = M.ContractCode
-                        LEFT JOIN APP_EFORM_COMMON A ON A.TaskID = M.TaskID
-            WHERE C.CoCode = @CoCode
-            AND M.CoCode = @CoCode
-            AND C.XUser = @EmpNo 
-            AND C.SignetStatus <> '0'
-            AND C.SignetStatus <> '4'
-            GROUP BY C.Code,M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, M.SalesmanExtNo, M.DestinationUserA, C.CurrentVersion
-            ORDER BY MAX(C.CurrentVersion) DESC
+            var sql = string.Format(@"SELECT MAX(A.ApplyDate) AS ApplyDate, M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, SalesmanExtNo, M.DestinationUserA AS CosignUser, C.CurrentVersion 
+                    FROM FRM106 M
+                    INNER JOIN APP_EFORM_COMMON A ON A.TaskID=M.TaskID 
+                    LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode
+                    WHERE M.CoCode=@CoCode AND A.ApplyEmpno=@EmpNo
+                    AND C.SignetStatus <> '0' AND C.SignetStatus <> '4' 
+                    GROUP BY M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, M.SalesmanExtNo, M.DestinationUserA, C.CurrentVersion
+                    UNION ALL
+                        SELECT MAX(M.ApplyDate) AS ApplyDate, M.ContractCode, M.ContractTitle AS ContractName, M.ApplyEmpno AS SalesmanEmpNo, M.ApplyEmpName AS SalesmanEmpName, '' AS SalesmanExtNo, M.AssignUser AS CosignUser, C.CurrentVersion 
+                        FROM TOPCO_EFORM.dbo.FRM106 M
+                        LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode
+                        WHERE M.CoCode=@CoCode AND M.SUser=@EmpNo
+                        AND C.SignetStatus <> '0' AND C.SignetStatus <> '4' 
+                        GROUP BY M.ContractCode, M.ContractTitle, M.ApplyEmpno, M.ApplyEmpName, M.AssignUser, C.CurrentVersion
+                    ORDER BY C.CurrentVersion DESC
             ");
-
-
-            //UNION
-            //SELECT MAX(M.ApplyDate) AS ApplyDate, M.ContractCode, M.ContractTitle AS ContractName, 
-            //M.ApplyEmpno AS SalesmanEmpNo, M.ApplyEmpName AS SalesmanEmpName, '' AS SalesmanExtNo, M.AssignUser AS CosignUser, C.CurrentVersion
-            //FROM TOPCO_EFORM.dbo.FRM106 M
-            //LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON(C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS) = M.ContractCode
-            //WHERE M.CoCode = @CoCode AND M.SUser = @EmpNo
-            //AND C.SignetStatus <> '0' AND C.SignetStatus <> '4'
-            //GROUP BY M.ContractCode, M.ContractTitle, M.ApplyEmpno, M.ApplyEmpName, M.AssignUser, C.CurrentVersion
-
-
-
 
             var sqlParams = new { EmpNo = empno, CoCode  = cocode}; //要加單號ContractCode = contractCodeValue
             return ee.ExecuteDataTable(sql, sqlParams);
@@ -231,11 +203,22 @@ order by d003.empno
 
     public string GetCnt(string CoCode, string ContractCode)
     {
-        var sql = @"
-        SELECT COUNT(*) AS CNT FROM FRM106
-        WHERE CoCode = @CoCode AND ContractCode = @ContractCode
-    ";
+        //    var sql = @"
+        //    SELECT COUNT(*) AS CNT FROM FRM106
+        //    WHERE CoCode = @CoCode AND ContractCode = @ContractCode
+        //";
 
+
+        var sql = @"SELECT COUNT(*) AS CNT FROM 
+(SELECT FormInstID FROM FRM106 
+WHERE CoCode=@CoCode AND ContractCode=@ContractCode
+GROUP BY FormInstID 
+UNION ALL 
+SELECT FormInstID FROM TOPCO_EFORM.dbo.FRM106 
+WHERE CoCode=@CoCode AND ContractCode=@ContractCode
+GROUP BY FormInstID 
+) AS FRM106
+    ";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sqlParams = new { CoCode = CoCode, ContractCode = ContractCode };
