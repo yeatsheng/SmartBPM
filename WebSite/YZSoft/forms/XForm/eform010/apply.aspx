@@ -137,7 +137,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202305170"></script>
+    <script src="../../scripts/eForm/eform010.js?202305171"></script>
 </head>
 <body>
     <form runat="server">
@@ -550,6 +550,7 @@
                 EGContractValue: '<%= PageLangs.Get("eform010_validate_EGContract","文件性質選擇背書保證合約時，用印種類須選擇公章或法人章！") %>',
                 ConFirmContractValue: '<%= PageLangs.Get("eform010_validate_ConFirmContract","若您申請用途為合約、登錄或財務印鑑，文件性質請選擇合約簽訂、非合約文件-董事長核准、銀行往來或背書保證合約!") %>',
                 SelectCoSignValue: '<%= PageLangs.Get("eform010_validate_SelectCoSign","請選擇會簽人員！") %>',
+               
             };
         
             document.addEventListener('DOMContentLoaded', function () {

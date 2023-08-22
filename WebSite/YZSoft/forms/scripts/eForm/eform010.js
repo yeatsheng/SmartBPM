@@ -284,6 +284,8 @@ function validation(data) {
                 result = false;
             }
         }
+        
+       // $('#uceFormHeader_hidFolio input').val(validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val());
     }
 
 
