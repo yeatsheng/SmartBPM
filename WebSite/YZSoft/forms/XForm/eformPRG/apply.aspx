@@ -38,14 +38,14 @@
 </head>
 <body>
     <form runat="server">
-        <div class="bpm-form" runat="server">
+        <div class="bpm-form d-none" runat="server">
             <header class="header">
                 <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <br />
+<%--                    <br />
                     <!-- 各表單內容 -->
                     <div id="divResult"></div>
                     <br />
@@ -54,13 +54,14 @@
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>--%>
                 </div>
             </section>
             <footer>
             </footer>
             <div>
             </div>
+            <%--<a id="lnkWebGUI" href="" target="_blank">WebGUI</a>--%>
         </div>
         <script type="text/javascript">
             TOPCO.FnsReady.push(function () {
@@ -68,33 +69,33 @@
                 var data = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0];
                 if (TOPCO.getUrlParams().did === undefined) {
                     var url = '/WebERP2/post.Gate.wgx?plugin=Topco.WebGUI.WebERP.GPP.PR_edit,Topco.WebGUI.WebERP&cocode=' + data.Cocode + '&FormInstSN=' + data.FormInstID + '&doc_type=' + data.DocType + '&sn=' + TOPCO.getUrlParams().pid;
-                    window.parent.location = url;
+                    TOPCO.gotoWebGUI(url);
                     return;
                 }
 
-                var params = {
-                    cocode: data.Cocode,
-                    forminstid: data.FormInstID,
-                    docType: data.DocType,
-                };
-                TOPCO.showLoading(true);
-                $.ajax({
-                    type: 'Get',
-                    url: '../../Handlers/eFormPRG.ashx?DateFormat=text&method=View',
-                    async: true,
-                    data: params,
-                    success: function (data) {
-                        var $target = $('div#divResult');
-                        $target.html('');
-                        $target.html($(TOPCO.convertToHTML(data)));
-                        TOPCO.showLoading(false);
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        console.log(errorThrown);
-                        TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
-                        TOPCO.showLoading(false);
-                    }
-                });
+                //var params = {
+                //    cocode: data.Cocode,
+                //    forminstid: data.FormInstID,
+                //    docType: data.DocType,
+                //};
+                //TOPCO.showLoading(true);
+                //$.ajax({
+                //    type: 'Get',
+                //    url: '../../Handlers/eFormPRG.ashx?DateFormat=text&method=View',
+                //    async: true,
+                //    data: params,
+                //    success: function (data) {
+                //        var $target = $('div#divResult');
+                //        $target.html('');
+                //        $target.html($(TOPCO.convertToHTML(data)));
+                //        TOPCO.showLoading(false);
+                //    },
+                //    error: function (jqXHR, textStatus, errorThrown) {
+                //        console.log(errorThrown);
+                //        TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
+                //        TOPCO.showLoading(false);
+                //    }
+                //});
             });
         </script>
     </form>
