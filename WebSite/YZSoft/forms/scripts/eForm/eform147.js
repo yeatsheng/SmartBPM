@@ -17,12 +17,16 @@ function applyDoTransaction(data) {
 
     var Marketing = "Marketing_ContactPerson";
     var Photography = "Photography_ContactPerson";
+    var MarketingLeader = "Marketing_ContactLeader";
+    var PhotographyLeader = "Photography_ContactLeader";
     var FormNeedId = frm147['FormNeedId'];//表單需求代碼(1、2)
     if (FormNeedId === "1") {
         TOPCO.setFormValue('FRM147', 'ContactPersonBPRoleID', Marketing);
+        TOPCO.setFormValue('FRM147', 'ContactLeaderBPRoleID', MarketingLeader);
     }
     else {
         TOPCO.setFormValue('FRM147', 'ContactPersonBPRoleID', Photography);
+        TOPCO.setFormValue('FRM147', 'ContactLeaderBPRoleID', PhotographyLeader);
     }
 
     TOPCO.setFormValue(formId, "CategoryId", $("#ddlCategoryID option:selected").val());
@@ -32,7 +36,6 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data, action) {
-    debugger;
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
         debugger;
@@ -45,7 +48,7 @@ function approveDoTransaction(data, action) {
 
     TOPCO.tempData = data;
 
-    //if (!validation(data)) return false;
+    if (!approveValidation(data)) return false;
 
     doTransactionresult = false;
 
@@ -93,6 +96,7 @@ function approveDoTransaction(data, action) {
     return doTransactionresult;
 }
 function FormNeedIdValueChange(val, e, target) {
+    debugger;
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
@@ -180,7 +184,6 @@ function clearTableInputs() {//清空d1
 }
 
 function chkProvideMaterialIdValueChange(val, e, target) {
-    debugger;
     var selectedValues = [];
     $(target).parent().find(':checked').each(function () {
         selectedValues.push($(this).next('label:first').html());
@@ -190,8 +193,6 @@ function chkProvideMaterialIdValueChange(val, e, target) {
 }
 
 function CategoryValueChange(val, e, target) {//類別
-    debugger;
-
     var CategoryID = $("#ddlCategoryID").val();
 
     if (val === "10") {
@@ -264,6 +265,14 @@ function validation(data) {
     var msg = '';
     var frm147 = data['FormData']['FRM147'];
 
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    var attachmentCount = attachmentItems.length;
+    if (attachmentCount < 1) {//附件數量
+        msg += (validateMsg['AttachFilesValue'] + '\n');
+        result = false;
+    }
+
     if (frm147['CaseName'] == '') {
         msg += (validateMsg['txtCaseNameValue'] + '\n');
         result = false;
@@ -273,7 +282,7 @@ function validation(data) {
         result = false;
 
     }
-
+    debugger;
     if (bpStation === 'B') {
         if (frm147['TakerEmpNo'] == '') {
             msg += (validateMsg['atcTakerEmpNoValue'] + '\n');
@@ -291,7 +300,7 @@ function validation(data) {
             frm147d1row = frm147D1b['RelationRowGuid'];
         }
     }
-
+    //申請設計的明細ddl ddlRequiredType
     for (var i = 0; i < frm147d1row; i++) {
 
         var frm147D1 = data['FormData']['FRM147_D1'][i];
@@ -308,13 +317,36 @@ function validation(data) {
             msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredDescriptionValue'] + '\n');
             result = false;
         }
-        if (frm147D1['Placement'] == '') {//擺放位置(申請設計有)
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['PlacementValue'] + '\n');
-            result = false;
-        }
+        //if (frm147D1['Placement'] == '') {//擺放位置(申請設計有)
+        //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['PlacementValue'] + '\n');
+        //    result = false;
+        //}
     }
 
    
+    if (msg != '') alert(msg);
+
+    return msg == '';
+}
+function approveValidation(data) {
+    debugger;
+    var bpStation = $("#hidBpStation").val();
+
+    if (validateMsg === undefined) return true;
+
+    var msg = '';
+    var frm147 = data['FormData']['FRM147'];
+    debugger;
+    if (bpStation === 'B') {
+        if (frm147['TakerEmpNo'] == '') {
+            msg += (validateMsg['atcTakerEmpNoValue'] + '\n');
+            result = false;
+
+        }
+    }
+
+
+    
     if (msg != '') alert(msg);
 
     return msg == '';
