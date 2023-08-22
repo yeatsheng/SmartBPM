@@ -92,21 +92,22 @@ namespace YZSoft.Services.REST.BPM
                 cn.WebOpen();
                 var steps = BPMProcStep.GetRecedableToSteps(cn, stepid).AsEnumerable();
 
-                if (steps.Any())
+                //無開始節點的退件清單資料為退回組，就不再做額外處理
+                if (steps.Any(x => x.NodeName == "開始"))
                 {
                     steps = BPMTask.GetAllSteps(cn, steps.FirstOrDefault().TaskID).Where(x => x.IsHumanStep);
 
                     var recedeStep = steps.Where(x => x.RecedeFromStep > 0).OrderByDescending(x => x.StepID).FirstOrDefault();
                     if (recedeStep != null)
                     {
-                        var prevVersionStep = steps.Where(x => x.NodeName == recedeStep.NodeName && x.OwnerAccount == recedeStep.OwnerAccount 
+                        var prevVersionStep = steps.Where(x => x.NodeName == recedeStep.NodeName && x.OwnerAccount == recedeStep.OwnerAccount
                             && x.AgentAccount == recedeStep.AgentAccount && x.ConsignOwnerAccount == recedeStep.ConsignOwnerAccount).FirstOrDefault();
 
                         var matchSteps = steps.Where(x => prevVersionStep.StepID > x.StepID);
                         steps = matchSteps.Concat(steps.Where(x => recedeStep.StepID <= x.StepID));
                     }
 
-                    steps = steps.Where(x => x.IsConsignStep == false && x.Finished == true).OrderByDescending(x=>x.FinishAt).ThenBy(x=>x.StepID);
+                    steps = steps.Where(x => x.IsConsignStep == false && x.Finished == true).OrderByDescending(x => x.FinishAt).ThenBy(x => x.StepID);
                 }
 
                 //將資料轉化為Json集合
@@ -211,7 +212,7 @@ namespace YZSoft.Services.REST.BPM
             {
                 cn.WebOpen();
                 var steps = BPMProcStep.GetRecedableToSteps(cn, stepid).AsEnumerable();
-
+                
                 if (steps.Any())
                 {
                     steps = BPMTask.GetAllSteps(cn, steps.FirstOrDefault().TaskID).Where(x => x.IsHumanStep && x.Finished);
