@@ -26,8 +26,8 @@
         lblUnitTitle.Text = PageLangs.Get("eform049_Unit", "單位");
         lblQtyTitle.Text = PageLangs.Get("eform007_Quantity", "數量");
         lblAmountTitle.Text = PageLangs.Get("eform007_Univalent", "單價");
-        lblMoneyTitle.Text = PageLangs.Get("EForm028_list04", "金額");
         lblUseDateTitle.Text=PageLangs.Get("eform007_UseDate", "需求日期");
+        lblMoneyTitle.Text = PageLangs.Get("EForm028_list04", "金額");
         lblTotalTitle.Text = PageLangs.Get("eform007_Total", "合計");
         lblSignFor.Text = PageLangs.Get("eform007_SignFor", "領用人簽收");
 
@@ -70,7 +70,7 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
                     <br />
-                     <div class="mt=4">                
+                       <div class="mt=4">                
                         <table id="tableD1" runat="server" class="table table-bordered">
                             <thead class="table-secondary">
                                 <tr class="text-center">
@@ -104,6 +104,7 @@
                                             <aspxform:XGridLineNo ID="lblno" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                         
                                     </td>
+
                                     <td class="text-left TBborder col-5">
                                         <uc3:ucHtmlText ID="lblDescName" runat="server" />
                                        
@@ -132,40 +133,46 @@
                                
 
                             </tbody>
-                          
+                          <tfoot>
+                              <tr>
+
+                                   <td class="text-left TBborder" colspan="5" style="padding: 0;">                                           
+                                        
+                                            <div style="height:100%;padding: 0px;">
+                                                <aspxform:XLabel ID="lblUseDateTitle"  runat="server" style="width:30%;background: #ddd !important;"></aspxform:XLabel>
+                                                 <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            </div>
+                                                                                                                                                                                                                                                                              
+                                    </td>                                
+                                    <td class="table-secondary TBborder align-middle col-1">
+                                         <aspxform:XLabel ID="lblTotalTitle" runat="server"></aspxform:XLabel>
+                                       
+                                    </td>
+                                    <td class="align-middle TBborder col-4">
+                                      <aspxform:XLabel ID="lblTotal" runat="server"></aspxform:XLabel>                                     
+                                    </td>
+                              </tr>
+                               <tr>
+
+                                   <td colspan="5" class="align-middle" style="border-right:1px #ffffff solid;border-bottom:1px #b6b6b6 solid;border-left:1px #b6b6b6 solid;padding: 0;">
+                                        
+                                                        <div class="table-secondary" style="width:30%;height:100%;padding-top: 8px;padding-bottom: 8px;" >
+                                                            <aspxform:XLabel ID="lblSignFor" runat="server"></aspxform:XLabel>
+                                        
+                                       </div>
+                                      
+                                       </td>
+                                    <td colspan="2" style="border-right:1px #b6b6b6 solid;border-bottom:1px #b6b6b6 solid;padding: 0;height: 100%;">
+                                         <aspxform:XLabel ID="XLabel1" runat="server"></aspxform:XLabel>
+                                       
+                                    </td>
+                                   </tr>
+                          </tfoot>
                         </table>
                          </div>
-                        <div class="row TBborder">
-                            <div class="col-12">
-                                <div class="row TBborder">
-                                    <div class="col-md-2 col-sm-3 Title bg-gray">
-                                         <aspxform:XLabel ID="lblUseDateTitle" runat="server"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-md-4 col-sm-3 ContentB">
-                                         <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
-                                         <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                    </div>
-
-                                    <div class="col-md-2 col-sm-3 Title bg-gray">
-                                        <aspxform:XLabel ID="lblTotalTitle" runat="server"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-md-4 col-sm-3 ContentB">
-                                        <aspxform:XLabel ID="lblTotal" runat="server"></aspxform:XLabel>
-                                    </div>
-                                </div>
-                                <div class="row TBborder">
-                                    <div class="col-md-2 col-sm-3 Title bg-gray">
-                                        <aspxform:XLabel ID="lblSignFor" runat="server"></aspxform:XLabel>
-                                    </div>
-                                    <div class="col-md-4 col-sm-3 ContentB">
-                                        <aspxform:XLabel ID="XLabel4" runat="server"></aspxform:XLabel>
-                                    </div>
-                                    
-                                </div>
-                            </div>
-                        </div> 
+                       
                         
-                  
                     <br />
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
@@ -194,6 +201,10 @@
         TOPCO.FnsReady.push(function () {
             //表單載入後事件
             showMoney();
+            debugger;
+            $("div[id=lblUseDateTitle]").find('span').css("text-align", "center");
+            $("div[id=lblUseDateTitle]").css("padding-top", "8px");
+            $("div[id=lblUseDateTitle]").css("padding-bottom", "8px");
         });
            
         </script>

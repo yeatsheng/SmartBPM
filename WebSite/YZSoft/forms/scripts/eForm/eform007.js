@@ -137,21 +137,18 @@ function delD1Row(obj) {
 
 //判斷txtQty是否為數字
 function txtQtyIsNaN(val, str, el) {
+    debugger;
     if ($(el).find('input').val() != '') {
         var realval = Number($(el).find('input').val());
-        if (isNaN(realval) == false) {
-            //為數字
-            if (Number.isInteger(realval) == true) {
-                $(el).find('input').val(realval);//預防小數點後為零
-            }
-            else {
-                alert(validateMsg['QtyIntValue'] + '\n');
-                $(el).find('input').val('');
-            }
+        if (isNaN(realval) == true || Number.isInteger(realval) == false) {
+            alert(validateMsg['QtyIntValue'] + '\n');
+            $(el).find('input').val('');
         }
         else {
-            alert(validateMsg['NanQtyValue'] + '\n');
-            $(el).find('input').val('');
+            if ($(el).find('input').val().length > 9) {
+                alert(validateMsg['QtyInt9Value'] + '\n');
+                $(el).find('input').val('');
+            }
         }
     }
     
@@ -159,9 +156,31 @@ function txtQtyIsNaN(val, str, el) {
 }
 //判斷txtAmount是否為數字
 function txtAmountIsNaN(val, str, el) {
-    if (isNaN(val) == true) {
-        alert(validateMsg['NanAmountValue'] + '\n');
-        $(el).find('input').val('');
+    debugger;
+
+    var realval = Number($(el).find('input').val());
+    if ($(el).find('input').val() != '') {
+        if (isNaN(realval) == true) {
+            alert(validateMsg['NanAmountValue'] + '\n');
+            $(el).find('input').val('');
+        }
+        else {//只有數值
+            var valArray = $(el).find('input').val().split(".");//分割整數及小數
+            if (valArray.length == 1) {
+                //只有整數
+                if (valArray[0].length > 5) {
+                    alert(validateMsg['AmountInt5Value'] + '\n');
+                    $(el).find('input').val('');                 
+                }
+            }
+            else {//整數+小數
+                var valreal = "";
+                if (valArray[0].length > 5) {
+                    alert(validateMsg['AmountInt5Value'] + '\n');
+                    $(el).find('input').val('');
+                }             
+            }           
+        }
     }
     return false;
 }

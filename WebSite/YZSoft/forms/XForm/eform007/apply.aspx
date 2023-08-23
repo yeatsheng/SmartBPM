@@ -55,7 +55,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform007.js?20230801001"></script>
+    <script src="../../scripts/eForm/eform007.js?2022"></script>
 </head>
 <body>
     <form runat="server">
@@ -99,19 +99,19 @@
                                         </div>
                                     </td>
                                     <td class="align-middle TBborder col-5">
-                                        <aspxform:XTextBox ID="txtDescName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="1"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtDescName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
                                     <td  class="align-middle TBborder col-3">
-                                        <aspxform:XTextBox ID="txtType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="1"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
                                     <td  class="align-middle TBborder col-1">
-                                        <aspxform:XTextBox ID="txtUnit" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="1"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtUnit" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
                                     <td  class="align-middle TBborder col-1">
-                                        <aspxform:XTextBox ID="txtQty" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtQty" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                                     </td>
                                     <td  class="align-middle TBborder col-1">
-                                        <aspxform:XTextBox ID="txtAmount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtAmount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"  ></aspxform:XTextBox>
                                     </td>
                                     <td  class="align-middle TBborder col-1">
 
@@ -191,6 +191,8 @@
                 NanQtyValue: '<%= PageLangs.Get("eform007_validate_NanQtyValue","數量需為數字！") %>',
                 NanAmountValue: '<%= PageLangs.Get("eform007_validate_NanAmountValue","單價需為數字！") %>',
                 QtyIntValue: '<%= PageLangs.Get("eform007_validate_NanQtyInt","數量需為整數！") %>',
+                QtyInt9Value: '<%= PageLangs.Get("eform007_validate_QtyInt9","整數只支援9位數！") %>',
+                AmountInt5Value: '<%= PageLangs.Get("eform007_validate_AmountInt5","整數只支援5位數！") %>',
         };
         </script>
     </form>
