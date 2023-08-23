@@ -140,53 +140,73 @@ public class FRM119Service
         return dtResult;
     }
 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// <summary>
+    ///取得公司/網域名稱資訊SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetB2BNameInfo(string cocode)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode };
+            var sql = string.Format(@"
+                                    SELECT B2BName, B2BUrl, AccountName, SubAccountName, 
+		                                    ContactCoCode, ContactDeptNo, ContactDeptName,
+		                                    ContactEmpNo, ContactEmpName, ContactEmail
+                                    FROM FRM118_R1 
+                                    WHERE COCODE = @cocode AND PERSONALUSE in ('A','B') 
+                                    ORDER BY B2BName
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
 
 
 
+    /// <summary>
+    /// 取得窗口人員 (取得公司別的群組資料SQL語法)
+    /// </summary>
+    /// <param name="CoCode"></param>
+    /// <returns></returns>
+    public DataTable GetContact(string cocode)
+    {
+        DataTable dtResult = new DataTable();
+        // 取得窗口人員
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sqlParams = new { CoCode = cocode };
+            var sql = "";
+            if (cocode == "A")
+            {
+                sql = string.Format(@"
+                                        select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
+                                        from dcd003$master A, dcd002$master B 
+                                        where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode=:CoCode
+                                        and A.quitdate is null and A.estatus in ('1','2') 
+                                        order by A.deptno,A.empno
+                                    ");
+            }
+            else
+            {
+                sql = string.Format(@"
+                                        select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
+                                        from dcd003$master A, dcd002$master B 
+                                        where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode =:CoCode 
+                                              and A.quitdate is null and A.estatus in ('1','2','3') 
+                                        order by A.estatus,A.deptno,A.empno
 
+                                    ");
+            }
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
 
-
-
-
-    ///// <summary>
-    ///// 取得窗口人員
-    ///// </summary>
-    ///// <param name="CoCode"></param>
-    ///// <returns></returns>
-    //public DataTable GetContact(string cocode)
-    //{
-    //    DataTable dtResult = new DataTable();
-    //    // 取得窗口人員
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //    {
-    //        var sqlParams = new { CoCode = cocode };
-    //        var sql = "";
-    //        if (cocode == "A")
-    //        {
-    //            sql = string.Format(@"
-    //                                    select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
-    //                                    from dcd003$master A, dcd002$master B 
-    //                                    where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode=:CoCode
-    //                                    and A.quitdate is null and A.estatus in ('1','2') 
-    //                                    order by A.deptno,A.empno
-    //                                ");
-    //        }
-    //        else
-    //        {
-    //            sql = string.Format(@"
-    //                                    select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
-    //                                    from dcd003$master A, dcd002$master B 
-    //                                    where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode =:CoCode 
-    //                                          and A.quitdate is null and A.estatus in ('1','2','3') 
-    //                                    order by A.estatus,A.deptno,A.empno
-
-    //                                ");
-    //        }
-    //        dtResult = ee.ExecuteDataTable(sql, sqlParams);
-    //    }
-
-    //    return dtResult;
-    //}
+        return dtResult;
+    }
     ///// <summary>
     /////判斷是否已存在相同B2B網址、帳號總號及個別帳號
     ///// </summary>

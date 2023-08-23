@@ -113,18 +113,45 @@ function PersonalUseChange(val, e, target) {
     $(target).find('input').val($("input:radio[name='rblPersonalUse']:checked").parent().text());
     return true;
 }
-function atcContactValueChange(e, row, text) {
+//異動後-窗口人員
+function atcChangeContactValueChange(e, row, text) {
     if (row != null) {
-        $('#hidContactCoCode input').val(YZSoft.LoginUser.CoCode);
-        $('#hidContactDeptNo input').val(row.DEPTNO);
-        $('#hidContactDeptName input').val(row.DEPTABBV);
-        $('#lblContactEmail span').text(row.MAILBOX);
+        $('#hidChangeContactCoCode input').val(YZSoft.LoginUser.CoCode);
+        $('#hidChangeContactDeptNo input').val(row.DEPTNO);
+        $('#hidChangeContactDeptName input').val(row.DEPTABBV);
+        $('#lblChangeContactEmail span').text(row.MAILBOX);
     } else {
-        $('#hidContactCoCode input').val('');
-        $('#hidContactDeptNo input').val('');
-        $('#hidContactDeptName input').val('');
-        $('#lblContactEmail span').text('');
+        $('#hidChangeContactCoCode input').val('');
+        $('#hidChangeContactDeptNo input').val('');
+        $('#hidChangeContactDeptName input').val('');
+        $('#lblChangeContactEmail span').text('');
     }
+} 
+//公司/網域名稱
+
+function B2BNameValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    var $this = $(target).parent().find('select option:selected'); 
+    $(target).closest('td').find('#lblB2BUrl span').text($this.attr('data-B2BUrl'))
+    $(target).closest('td').find('#lblAccountName span').text($this.attr('data-AccountName'))
+    $(target).closest('td').find('#lblSubAccountName span').text($this.attr('data-SubAccountName'))
+    $(target).closest('td').find('#lblContactEmpName span').text($this.attr('data-ContactEmpName'))
+    $(target).closest('td').find('#lblContactEmail span').text($this.attr('data-ContactEmail'))
+     
+    return true;
+}
+
+//異動明細-新增
+function addD3Row() {
+    var grid = agent.findGridFromTableName('', 'FRM119_D3');//取得BPM明細物件
+    grid.appendBlock(0);//增加1行明細
+}
+//異動明細-刪除
+function delD3Row(obj) {
+    var index = parseInt($(obj).parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+    var grid = agent.findGridFromTableName('', 'FRM119_D3');
+    grid.deleteBlocks(index - 1, 1);
 }
 
 //判斷是否為數字
@@ -135,6 +162,36 @@ function IsNaN(val, str, el) {
     }
     return false;
 }
+
+//初始化公司/網域名稱
+function initB2BNameInfo() {
+    var data = { FRM119: { CoCode: YZSoft.LoginUser.CoCode } };
+    var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=GetB2BNameInfo', data);
+    if (resultData.length > 0) {
+        for (var i = 0; i < resultData.length; i++) {
+            var B2BName = resultData[i].B2BName;
+            var AccountName = resultData[i].AccountName;
+            var SubAccountName = resultData[i].SubAccountName;
+            var ContactCoCode = resultData[i].ContactCoCode;
+            var ContactDeptNo = resultData[i].ContactDeptNo;
+            var ContactDeptName = resultData[i].ContactDeptName;
+            var ContactEmpNo = resultData[i].ContactEmpNo;
+            var ContactEmpName = resultData[i].ContactEmpName;
+            var ContactEmail = resultData[i].ContactEmail;
+            $('#ddlB2BNameInfo select').append($('<option></option>').text(B2BName).val(B2BName)
+                .data("AccountName", AccountName)
+                .data("SubAccountName", SubAccountName)
+                .data("ContactCoCode", ContactCoCode)
+                .data("ContactDeptNo", ContactDeptNo)
+                .data("ContactDeptName", ContactDeptName)
+                .data("ContactEmpNo", ContactEmpNo)
+                .data("ContactEmpName", ContactEmpName)
+                .data("ContactEmail", ContactEmail)
+            );
+        }
+    }
+}
+
 
 //初始化WorkScopeItemName
 function init_txtWorkScopeItemName(workScopeID) {
@@ -399,7 +456,7 @@ function GetApplyInfo(b2bUrl, accountName, subAccountName, permitCoCode, permitD
 //        //    if (msg != '') alert(msg);
 //        //    return result;
 //    } else if (frm119['ContactEmpNo'] == '') {
-//        msg += (validateMsg['atcContactValue'] + '\n');
+//        msg += (validateMsg['atcChangeContactValue'] + '\n');
 //        result = false;
 //        $("div[id=lblContactEmpTitle]").find('span').addClass('font-red');
 //        if (msg != '') alert(msg);

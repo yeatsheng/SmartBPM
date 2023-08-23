@@ -102,7 +102,19 @@ public class eForm119 : YZServiceHandler
     }
 
 
-
+            /// <summary>
+    ///取得公司/網域名稱資訊SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetB2BNameInfo(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form119Data>();
+        dt = _frmSrv.GetB2BNameInfo(formData.FRM119.CoCode);
+        return dt;
+    }
 
 
 
