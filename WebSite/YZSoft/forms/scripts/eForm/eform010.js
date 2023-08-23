@@ -285,7 +285,6 @@ function validation(data) {
             }
         }
         
-       // $('#uceFormHeader_hidFolio input').val(validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val());
     }
 
 
@@ -958,10 +957,14 @@ function RecedeTXN(data) {
     return true;
 }
 
-//function showchkROCId() {
+function Gist() {
+   
+    var coCode = YZSoft.LoginUser.CoCode;
+    var FormName = validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();    
+    $('#uceFormHeader_hidFolio input').val(FormName);
+    
+}
 
-//    $('#divchkROCId').show();
-//}
 
 
 

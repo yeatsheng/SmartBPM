@@ -450,9 +450,9 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件    
-                //$('input[name=rdoSealUseMethodId]').attr("disabled", true);
-                //$('input[name=chkIsAddInvoiceSeal]').attr("disabled", true);
-                //$('input[name=chkIsAddOtherSeal]').attr("disabled", true);
+                $('input[name=rdoSealUseMethodId]').attr("disabled", true);
+                $('input[name=chkIsAddInvoiceSeal]').attr("disabled", true);
+                $('input[name=chkIsAddOtherSeal]').attr("disabled", true);
                 
                 return DoTransaction(data);
             });
