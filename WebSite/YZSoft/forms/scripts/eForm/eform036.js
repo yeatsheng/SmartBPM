@@ -389,7 +389,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
         var $table = $tr.find('div#divAtcSourceData table');
         var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
         var rowd2Num = $tr.find('#gnoD2 span').html();
-        var rowNum = rowd1Num + '_' + rowd2Num;
+        var rowNum = rowd1Num + '-' + rowd2Num;
         var realId = TOPCO.resetAutoComplete($table, rowNum);
         if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
     }
@@ -450,7 +450,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         var $table = $tr.find('div#divAtcChangeData table');
         var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
         var rowd2Num = $tr.find('#gnoD2 span').html();
-        var rowNum = rowd1Num + '_' + rowd2Num;
+        var rowNum = rowd1Num + '-' + rowd2Num;
         var realId = TOPCO.resetAutoComplete($table, rowNum);
         if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
         $(target).parent().find('#ddlChangeData3').addClass('d-none');
@@ -705,7 +705,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         var $table = $tr.find('div#divAtcSourceData table');
                         var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
                         var rowd2Num = $tr.find('#gnoD2 span').html();
-                        var rowNum = rowd1Num + '_' + rowd2Num;
+                        var rowNum = rowd1Num + '-' + rowd2Num;
                         var realId = TOPCO.resetAutoComplete($table, rowNum);
                         if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
 
@@ -756,7 +756,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         var $table = $tr.find('div#divAtcChangeData table');
                         var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
                         var rowd2Num = $tr.find('#gnoD2 span').html();
-                        var rowNum = rowd1Num + '_' + rowd2Num;
+                        var rowNum = rowd1Num + '-' + rowd2Num;
                         var realId = TOPCO.resetAutoComplete($table, rowNum);
                         if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
 
