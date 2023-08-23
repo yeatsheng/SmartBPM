@@ -531,12 +531,28 @@ function GetFormData(doctype) {
         url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date + '&Systemsubid=' + systemsubid,
         success: function (result) {
             var data = JSON.parse(result);
-            if ((data.success === false || data.length === 0) && length === 0) {
-                $('#divD1').addClass('d-none');
-                TOPCO.showLoading(false);
-                return;
+            if (data.success === false || data.length === 0) {
+                if (length === 0) {
+                    $('#divD1').removeClass('d-none');
+                    $('#divNoData').removeClass('d-none');
+                    $('#divFormData').addClass('d-none');
+                    $('#tableD1').addClass('d-none');
+                    TOPCO.showLoading(false);
+                    return;
+                }
+                else {
+                    $('#divD1').removeClass('d-none');
+                    $('#divNoData').removeClass('d-none');
+                    $('#divFormData').addClass('d-none');
+                    $('#tableD1').removeClass('d-none');
+                    TOPCO.showLoading(false);
+                    return;
+                }
             }
             $('#divD1').removeClass('d-none');
+            $('#divNoData').addClass('d-none');
+            $('#divFormData').removeClass('d-none');
+            $('#tableD1').removeClass('d-none');
             $.each(data, function (k, v) {
                 resultcocode = v.CoCode;
                 resultforminstid = v.FormInstID;
@@ -636,7 +652,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                             var today = formatInputDate(now, 'Y');
                             $(table).find('tr .DateElement:eq(' + count + ')').removeClass('d-none');
                             //$(table).find('tr #dtpChange:eq(' + count + ')').val(today);
-                            $(table).find('tr #hidChangeData1:eq(' + count + ') textarea').val(formatInputDate(now));
+                            $(table).find('tr #hidChangeData1:eq(' + count + ') textarea').val('');
                         }
                     }
                 }

@@ -338,8 +338,15 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                <aspxform:XDropDownList ID="ddlFormInstID" runat="server" CssClass="w-75"></aspxform:XDropDownList>
-                                                <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_Choose", "選擇")%></button>
+                                                <div id="divNoData" class="col-12 d-none">
+                                                    <p class="ListText font-red text-center">
+                                                        <%=PageLangs.Get("NoData", "查無資料！")%>
+                                                    </p>
+                                                </div>
+                                                <div id="divFormData">
+                                                    <aspxform:XDropDownList ID="ddlFormInstID" runat="server" CssClass="w-75"></aspxform:XDropDownList>
+                                                    <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_Choose", "選擇")%></button>
+                                                </div>
                                             </td>
                                         </tr>
                                 </table>
