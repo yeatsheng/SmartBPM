@@ -168,6 +168,78 @@ function FormNeedIdValueChange(val, e, target) {
     return true;
 }
 
+function FormNeedIdValueApprove(val, e, target) {
+    debugger;
+    let FormNeedIdVal = val;
+    if (FormNeedIdVal == '') return;
+    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
+    $('#ddlRequiredType select').empty();
+    $('#ddlRequiredType select').append($('<option>').val('').text(''));
+    for (var i = 0; i < options.length; i++) {
+        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+    }
+
+    //畫面欄位變動
+    if (val === "2") {
+        var buttonElement = document.getElementById("btnAdd");
+        if (buttonElement) {
+            buttonElement.innerHTML = "新增攝影需求";
+        }
+        document.getElementById("DesignRemark").style.display = "none";
+        document.getElementById("photographyRemark").style.display = "block";
+
+        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
+        thElements.forEach(function (element) {
+            element.style.display = 'none';
+
+        });
+
+        var lblPlacementElements = document.querySelectorAll('[id$="lblPlacement"]');
+        lblPlacementElements.forEach(function (txtelement) {
+            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+            if (tdElement) {
+                tdElement.style.display = 'none';
+            }
+            txtelement.style.display = 'none';
+        });
+    }
+    if (val === "1") {
+        var buttonElement = document.getElementById("btnAdd");
+        if (buttonElement) {
+            buttonElement.innerHTML = "新增設計需求";
+        }
+        document.getElementById("DesignRemark").style.display = "block";
+        document.getElementById("photographyRemark").style.display = "none";
+
+
+        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
+        thElements.forEach(function (element) {
+            element.style.display = 'block';
+
+        });
+
+        var lblPlacementElements = document.querySelectorAll('[id$="lblPlacement"]');
+        lblPlacementElements.forEach(function (txtelement) {
+            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+            if (tdElement) {
+                tdElement.style.display = 'block';
+            }
+            txtelement.style.display = 'block';
+        });
+    }
+
+    if (buttonElement) {
+        if (val === "1" || val === "2") {
+            buttonElement.disabled = false;
+        } else {
+            buttonElement.disabled = true;
+        }
+    }
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+
+
 function clearTableInputs() {//清空d1
     var tableRows = document.querySelectorAll('tbody tr');
     tableRows.forEach(function (row) {

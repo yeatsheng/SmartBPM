@@ -382,15 +382,12 @@
             });
             //必填欄位
             validateMsg = {
-                txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseNameValue","案件名稱為必填") %>',
-                
+                txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseNameValue","案件名稱為必填") %>',            
                 ddlCategoryIDValue: '<%= PageLangs.Get("eform147_CategoryValue","請選擇類別") %>',
                 atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_TakerEmpNoValue","請選擇接單人") %>',
-
                 txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredTypeValue","請選擇種類") %>',
                 txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue","數量為必填") %>',
-                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象必填") %>',
-                
+                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象必填") %>',               
                 AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',
                 
             };

@@ -67,7 +67,8 @@
         atcTakerEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
         lblTakerEmpName.XDataBind = lblTakerEmpName.GetBPMBindingString(masterTable);
 
-        hidFormNeed.Express = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
+
+        hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueApprove',{0})", rblFormNeedId.XDataBind);
         hidProvideMaterial.HiddenExpress = string.Format("javascript('chkProvideMaterialIdValueChange',{0})", chkProvideMaterialId.XDataBind);
         System.Data.DataTable dtCom = srv.GetR2ProvideMaterial();
         chkProvideMaterialId.DataSource = dtCom;
@@ -315,7 +316,7 @@
                     </div>
 
                     <div class="not007" id="photographyRemark" style="display: none;">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm054_caption", "攝影需求申請流程說明：")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption2", "攝影需求申請流程說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_11", "1.先預約拍攝時間，不可臨時插隊，若撞期，請自行與其他單位協調拍攝時間。")%>
