@@ -324,7 +324,7 @@
                     </div>
 
                     <div class="not007" id="photographyRemark" style="display: none;">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm054_caption", "攝影需求申請流程說明：")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption2", "攝影需求申請流程說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_11", "1.先預約拍攝時間，不可臨時插隊，若撞期，請自行與其他單位協調拍攝時間。")%>
@@ -382,14 +382,14 @@
             });
             //必填欄位
             validateMsg = {
-                txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseName","案件名稱為必填") %>',
+                txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseNameValue","案件名稱為必填") %>',
                 
-                ddlCategoryIDValue: '<%= PageLangs.Get("eform147_Category","請選擇類別") %>',
-                atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_TakerEmpNo","請選擇接單人") %>',
+                ddlCategoryIDValue: '<%= PageLangs.Get("eform147_CategoryValue","請選擇類別") %>',
+                atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_TakerEmpNoValue","請選擇接單人") %>',
 
-                txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredType","請選擇種類") %>',
-                txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQty","數量為必填") %>',
-                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_Description","說明/用途/對象必填") %>',
+                txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredTypeValue","請選擇種類") %>',
+                txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue","數量為必填") %>',
+                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象必填") %>',
                 
                 AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',
                 

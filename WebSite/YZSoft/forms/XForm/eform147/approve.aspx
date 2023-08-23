@@ -295,7 +295,7 @@
                     <br />
 
                     <div class="not007" id="DesignRemark" style="display: none;">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption", "設計申請流程說明：")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption2", "設計申請流程說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_1", "1.請申請單位務必提供設計需求Brief作為附件，並主動與設計同仁溝通需求，以利進行設計編排。")%>
@@ -369,9 +369,8 @@
             });
             //必填欄位
             validateMsg = {
-                txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseName","案件名稱為必填") %>',
-                
-                atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_CaseName","請選擇接單人") %>',
+                txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseNameValue","案件名稱為必填") %>',
+                atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_TakerEmpNoValue","請選擇接單人") %>',
                 
             };
         </script>
