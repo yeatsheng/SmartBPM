@@ -47,6 +47,7 @@ function validation(data) {
     var frm036_d2 = data['FormData']['FRM036_D2'];
     var systemid = frm036['SystemId'];
     var systemsubid = frm036['ReportClass'];
+    var changecolumntypearr = [];
 
     $("div[id=lblSystemTitle]").find('span').removeClass('font-red');
     $("div[id=lblGistTitle]").find('span').removeClass('font-red');
@@ -99,6 +100,8 @@ function validation(data) {
                 var $lblsource = $tr.find('#lblSource span');
                 var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
                 var rowd2Num = $tr.find('#gnoD2 span').html();
+
+                changecolumntypearr.push(rowd1Num + '-' + changecolumntype);
 
                 //統一判斷hidSourceData1和hidChangeData1(異動工時例外(工時在ddlChangeData3))是否為空
                 if (($source.val() == '' && changecolumntype !== '7') || ($change.val() == '' && changecolumntype !== '5') || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
@@ -187,6 +190,16 @@ function validation(data) {
                         }
                     }
                 }
+            }
+            var issamechangecolumntype = changecolumntypearr.filter((el, index) => {
+                return changecolumntypearr.indexOf(el) !== index
+            })
+            //異動欄位不能重複
+            if (issamechangecolumntype.length > 0) {
+                msg += (validateMsg['SameChangeName'] + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
             }
         }      
     }
