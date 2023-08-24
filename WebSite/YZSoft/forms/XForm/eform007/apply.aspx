@@ -67,33 +67,33 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-                    <br />
-                    <div class="mt=4">                
+
+                    <div class="mt-4">
                         <table id="tableD1" runat="server" class="table table-bordered">
-                            <thead class="table-secondary">
-                                <tr class="text-center">
+                            <thead>
+                                <tr class="text-center table-secondary">
                                     <td class="d-none" style="width: 100px;" id="thGno" runat="server"></td>
-                                    <td class="table-secondary TBborder align-middle col-5">
+                                    <td class="TBborder align-middle col-5">
                                         <aspxform:XLabel ID="lblDescName" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="table-secondary TBborder align-middle col-3">
+                                    <td class="TBborder align-middle col-3">
                                         <aspxform:XLabel ID="lblType" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="table-secondary TBborder align-middle col-1">
+                                    <td class="TBborder align-middle col-1">
                                         <aspxform:XLabel ID="lblUnit" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="table-secondary TBborder align-middle col-1">
+                                    <td class="TBborder align-middle col-1">
                                         <aspxform:XLabel ID="lblQty" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="table-secondary TBborder align-middle col-1">
+                                    <td class="TBborder align-middle col-1">
                                         <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
                                     </td>
-                                    <td class="table-secondary TBborder align-middle col-1"></td>
+                                    <td class="TBborder align-middle col-1"></td>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr id="rowD1" class="bg-white text-center">
-                                     <td class="d-none">
+                                    <td class="d-none">
                                         <div class="Title RowStyle">
                                             <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                         </div>
@@ -101,24 +101,24 @@
                                     <td class="align-middle TBborder col-5">
                                         <aspxform:XTextBox ID="txtDescName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
-                                    <td  class="align-middle TBborder col-3">
+                                    <td class="align-middle TBborder col-3">
                                         <aspxform:XTextBox ID="txtType" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
-                                    <td  class="align-middle TBborder col-1">
+                                    <td class="align-middle TBborder col-1">
                                         <aspxform:XTextBox ID="txtUnit" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
-                                    <td  class="align-middle TBborder col-1">
-                                        <aspxform:XTextBox ID="txtQty" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                    <td class="align-middle TBborder col-1">
+                                        <aspxform:XTextBox ID="txtQty" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
-                                    <td  class="align-middle TBborder col-1">
-                                        <aspxform:XTextBox ID="txtAmount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"  ></aspxform:XTextBox>
+                                    <td class="align-middle TBborder col-1">
+                                        <aspxform:XTextBox ID="txtAmount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                     </td>
-                                    <td  class="align-middle TBborder col-1">
+                                    <td class="align-middle TBborder col-1">
 
                                         <button id="btnDel" runat="server" type="button" class="btn btn-link" onclick="delD1Row(this);"></button>
                                     </td>
                                 </tr>
-                               
+
 
                             </tbody>
                             <tfoot>
@@ -127,11 +127,12 @@
                                         <button id="btnAdd" runat="server" type="button" class="btn btn-secondary" onclick="addD1Row()"></button>
                                     </td>
                                 </tr>
-                              
+
                             </tfoot>
                         </table>
-                        <table id="tableFRM039" class="table table-bordered ">
-                             <tr class="bg-white text-center">
+
+                        <table class="table table-bordered ">
+                            <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-3">
                                     <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
                                 </td>
@@ -139,17 +140,16 @@
                                     <aspxform:XDateTimePicker ID="dtpUseDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 </td>
                             </tr>
-                            </table>
-                   </div>
+                        </table>
+                    </div>
 
-                    <br />
-
-                    
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <div class="mt-4">
+                        <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
                 </div>
             </SECTION>
             <FOOTER>
@@ -174,8 +174,10 @@
             var now = new Date();
            
             var Today = formatInputDate(now);
-
-            $("#dtpUseDate input").val(Today);
+            if ($("#dtpUseDate input").val() == "") {
+                $("#dtpUseDate input").val(Today);
+            }
+           
             
             
             TOPCO.lockRejectForm();
