@@ -571,13 +571,14 @@ function GetFormData(doctype) {
                 resultforminstid = v.FormInstID;
                 resultfolio = v.Folio;
                 resulturl = v.FormUrl;
+                formdata = '(' + resultcocode + ') ' + resultforminstid + ' ' + resultfolio;
                 if (type === '1') {
                     resultcocode = v.COCODE;
                     resultforminstid = v.FORMINSTID;
                     resultfolio = v.FOLIO;
                     resulturl = v.FORMURL;
-                }
-                formdata = '(' + resultcocode + ') ' + resultforminstid + ' ' + resultfolio;
+                    formdata = '(' + resultcocode + ')  ' + $('#atcDocType_txt_Value').val() + '- ' + resultforminstid + ' ' + resultfolio;
+                }                
                 if (type === '3') {
                     resultforminstid = v.REPORT_NO;
                     formdata = v.ORIDATA;
