@@ -239,6 +239,7 @@ function SystemValueChange(val, e, target) {
     }
     else {
         $('#divStep3').addClass('d-none');
+        $('#divData').addClass('d-none');
     }
     //電子表單、WEB-EEP、EF
     if (val === '2' || val === '1' || val === '4') {
