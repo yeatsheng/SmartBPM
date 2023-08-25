@@ -59,6 +59,7 @@
         }
         //hidBpStation.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", GetBPstation());
         hidBpStation.Value = GetBPstation();
+        uceFormFileUpload.HideDelBtn = true;
     }
 
 </script>
