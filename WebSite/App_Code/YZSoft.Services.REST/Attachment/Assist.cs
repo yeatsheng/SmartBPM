@@ -167,6 +167,8 @@ namespace YZSoft.Services.REST.Attachment
                     file["name"] = attachment.Name;
                     file["type"] = attachment.Ext;
                     file["size"] = attachment.Size;
+                    file["account"] = attachment.OwnerAccount;
+                    file["xdate"] = attachment.LastUpdate.ToString("yyyy/MM/dd HH:mm");
                 }
             }
 
