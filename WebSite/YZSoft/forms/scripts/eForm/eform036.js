@@ -261,8 +261,9 @@ function SystemValueChange(val, e, target) {
         $('input[name=rblReportClass]').prop('checked', false);
         $('.Report').addClass('d-none');
     }
-    //ERP、TT、POS系統
-    if (val === '0' || val === '6') {
+    var arr = ['','1', '2', '3', '4'];
+    //ERP、TT、POS系統(預設系統類別畫面)
+    if (val === '0' || val === '6' || arr.indexOf(val) === -1) {
         $('#ddlPlatFormId select').val('');
         $('.ERPTT').removeClass('d-none');
         $('#divD1').removeClass('d-none');
