@@ -101,7 +101,8 @@ function validation(data) {
                 var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
                 var rowd2Num = $tr.find('#gnoD2 span').html();
 
-                changecolumntypearr.push(rowd1Num + '-' + changecolumntype);
+                if (changecolumntype !== '0')
+                    changecolumntypearr.push(rowd1Num + '-' + changecolumntype);
 
                 //統一判斷hidSourceData1和hidChangeData1(異動工時例外(工時在ddlChangeData3))是否為空
                 if (($source.val() == '' && changecolumntype !== '7') || ($change.val() == '' && changecolumntype !== '5') || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
