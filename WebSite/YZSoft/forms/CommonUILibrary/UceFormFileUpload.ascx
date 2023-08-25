@@ -18,6 +18,15 @@
 <script>
     if (TOPCO.ShowUploaderInfo === undefined) TOPCO.ShowUploaderInfo = {};
 
+    TOPCO.HandlerUploadDelBtn = {};
+    TOPCO.HandlerUploadDelBtn["<%= this.ID %>"] = function (files, target) {
+        var isHideDelBtn = "<%= HideDelBtn %>".toLowerCase() == true.toString();
+       
+        TOPCO.showAllAttachDel(!isHideDelBtn, "<%= this.ID %>");
+
+        if (TOPCO.FnAttachmentsReady !== undefined) TOPCO.FnAttachmentsReady(files, target);
+    };
+
     TOPCO.ShowUploaderInfo["<%= this.ID %>"] = function (files, target) {
         isShowUploader = "<%= IsShowUploader %>".toLowerCase() == true.toString();
         isShowUploadTime = "<%= IsShowUploadTime %>".toLowerCase() == true.toString();
