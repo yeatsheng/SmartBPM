@@ -57,7 +57,7 @@ public class eForm001 : YZServiceHandler
     public object GetSDate(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
+        //var cacheName = yzReq.GetString("cacheName", "");
         var FORMINSTID = yzReq.GetString("FORMINSTID");
         var cocode = yzReq.GetString("cocode");
 
@@ -74,7 +74,6 @@ public class eForm001 : YZServiceHandler
         public bool success { get; set; }
         public string DestinationUserA { get; set; }
         public string cosignusers { get; set; }
-
 
     }
 
