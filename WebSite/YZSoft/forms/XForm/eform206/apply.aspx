@@ -57,7 +57,7 @@
         txtInternalLogin1.Express = string.Format("javascript('InternalLoginChange',{0})", chkInternalLogin1.XDataBind);
         txtInternalLogin2.Express = string.Format("javascript('InternalLoginChange',{0})", chkInternalLogin2.XDataBind);
         txtInternalLogin3.Express = string.Format("javascript('InternalLoginChange',{0})", chkInternalLogin3.XDataBind);
-
+        uceFormFileUpload.HideDelBtn = true;
     }
 
 </script>
