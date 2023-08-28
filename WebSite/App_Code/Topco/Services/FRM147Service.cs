@@ -148,10 +148,9 @@ ORDER BY A.EMPNO";
                         SELECT empno, empnamec 
                         from dcd003$master d003　
                           WHERE cocode IN ('J10') and quitdate is null 
-                              AND deptno = '16200'
+ AND (deptno = '11600' OR deptno = '16200' OR deptno = '01100')
+                              
         ");
-
-        // AND deptno = '11600' AND deptno = '16200' AND deptno = '01100'
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
 
