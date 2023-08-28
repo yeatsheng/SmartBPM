@@ -188,7 +188,7 @@ function atcAttachListOnChange(e, row, text) {
 
 
     //var cacheName = atcAttachList_txt_Text_parameter.extraParams.cacheName;
-    var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID, e['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
     var isDomestic = resultData.Area == "國內";
     $('#rblAreaId_1 input').prop('checked', isDomestic);
     $('#rblAreaId_2 input').prop('checked', !isDomestic);
