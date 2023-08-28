@@ -39,59 +39,61 @@ function validation(data) {
     let frm038d1s = data['FormData']['FRM038_D1'];
     let faceARequire = $('#hfWTFace1').val();
     let faceBRequire = $('#hfWTFace2').val();
+    let faceACount = $('#hidFaceACurrentIndex').val() - 1;
 
     for (var i = 0; i < frm038d1s.length; i++) {
         let frm038d1 = frm038d1s[i];
         let face = frm038d1['Face'];
         let faceText = face == 'A' ? CommonMsg["FaceA"] : CommonMsg["FaceB"];
+        let seqIdx = face == 'A' ? i + 1 : i + 1 - faceACount;
 
         if (frm038d1['Obj_des'] == '' || frm038d1['Obj_des'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtObj_des_" + face] + '\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txtObj_des_" + face] + '\r\n';
         }
         else if (frm038d1['Obj_des'].length > 40) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["checkLengthObj_des_" + face] + ',' + validateMsg["wordsCountLimit"] + '40\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthObj_des_" + face] + ',' + validateMsg["wordsCountLimit"] + '40\r\n';
         }
 
         if (frm038d1['KPI_no'] == undefined || frm038d1['KPI_no'] == '' || frm038d1['KPI_no'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtKPI_no"] + '\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txtKPI_no"] + '\r\n';
         }
 
         if (frm038d1['KPI_des'] == '' || frm038d1['KPI_des'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtKPI_des_" + face] + '\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txtKPI_des_" + face] + '\r\n';
         }
         else if (frm038d1['KPI_des'].length > 40) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["checkLengthKPI_des_" + face] + ',' + validateMsg["wordsCountLimit"] + '40\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthKPI_des_" + face] + ',' + validateMsg["wordsCountLimit"] + '40\r\n';
         }
 
         if (frm038d1['plan_memo'] == '' || frm038d1['plan_memo'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtplan_memo"] + '\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txtplan_memo"] + '\r\n';
         }
         else if (frm038d1['plan_memo'].length > 2000) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["checkLengthplan_memo"] + ',' + validateMsg["wordsCountLimit"] + '2000\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthplan_memo"] + ',' + validateMsg["wordsCountLimit"] + '2000\r\n';
         }
 
         if (frm038d1['s_weight'] == '' || frm038d1['s_weight'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txts_weight"] + '\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txts_weight"] + '\r\n';
         }
         if (frm038d1['standa_a'] == '' || frm038d1['standa_a'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtstanda_a"] + '\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txtstanda_a"] + '\r\n';
         }
         else if (frm038d1['standa_a'].length > 200) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["checkLengthstanda_a"] + ',' + validateMsg["wordsCountLimit"] + '200\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthstanda_a"] + ',' + validateMsg["wordsCountLimit"] + '200\r\n';
         }
 
         if (frm038d1['standa_b'] == '' || frm038d1['standa_b'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtstanda_b"] + '\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txtstanda_b"] + '\r\n';
         }
         else if (frm038d1['standa_b'].length > 200) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["checkLengthstanda_b"] + ',' + validateMsg["wordsCountLimit"] + '200\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthstanda_b"] + ',' + validateMsg["wordsCountLimit"] + '200\r\n';
         }
 
         if (frm038d1['standa_c'] == '' || frm038d1['standa_c'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["txtstanda_c"] + '\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txtstanda_c"] + '\r\n';
         }
         else if (frm038d1['standa_c'].length > 200) {
-            msg += faceText + CommonMsg["SeqTitle"] + (i + 1) + CommonMsg["SeqUnit"] + validateMsg["checkLengthstanda_c"] + ',' + validateMsg["wordsCountLimit"] + '200\r\n';
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthstanda_c"] + ',' + validateMsg["wordsCountLimit"] + '200\r\n';
         }
     }
     if ($('#tbWeight_FaceA').val() != faceARequire) {

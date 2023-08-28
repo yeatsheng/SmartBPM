@@ -161,15 +161,15 @@
                                                         <tr>
                                                             <td align="left" class="tg-0pky planMemo" rowspan="3"><%#Eval("plan_memo") %></td>
                                                             <td class="tg-0pky bg-min-gray Tb-middle" style="width: 12%;"><%=PageLangs.Get("eform038_titleStanda_A", "挑戰")%>(100)</td>
-                                                            <td align="left" class="tg-0pky" style="width: 29%;"><%#Eval("standa_a") %></td>
+                                                            <td align="left" class="tg-0pky" style="width: 29%;line-break: anywhere;"><%#Eval("standa_a") %></td>
                                                         </tr>
                                                         <tr>
                                                             <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_B", "達成")%>(80)</td>
-                                                            <td align="left" class="tg-0pky"><%#Eval("standa_b") %></td>
+                                                            <td align="left" class="tg-0pky" style="line-break: anywhere;"><%#Eval("standa_b") %></td>
                                                         </tr>
                                                         <tr>
                                                             <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_C", "切腹")%>(60)</td>
-                                                            <td align="left" class="tg-0pky"><%#Eval("standa_c") %></td>
+                                                            <td align="left" class="tg-0pky" style="line-break: anywhere;"><%#Eval("standa_c") %></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -212,15 +212,15 @@
                                                         <tr>
                                                             <td align="left" class="tg-0pky planMemo" rowspan="3"><%#Eval("plan_memo") %></td>
                                                             <td class="tg-0pky bg-min-gray Tb-middle" style="width: 12%;"><%=PageLangs.Get("eform038_titleStanda_A", "挑戰")%>(100)</td>
-                                                            <td align="left" class="tg-0pky" style="width: 29%;"><%#Eval("standa_a") %></td>
+                                                            <td align="left" class="tg-0pky" style="width: 29%;line-break: anywhere;"><%#Eval("standa_a") %></td>
                                                         </tr>
                                                         <tr>
                                                             <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_B", "達成")%>(80)</td>
-                                                            <td align="left" class="tg-0pky"><%#Eval("standa_b") %></td>
+                                                            <td align="left" class="tg-0pky" style="line-break: anywhere;"><%#Eval("standa_b") %></td>
                                                         </tr>
                                                         <tr>
                                                             <td class="tg-0pky bg-min-gray Tb-middle"><%=PageLangs.Get("eform038_titleStanda_C", "切腹")%>(60)</td>
-                                                            <td align="left" class="tg-0pky"><%#Eval("standa_c") %></td>
+                                                            <td align="left" class="tg-0pky" style="line-break: anywhere;"><%#Eval("standa_c") %></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
