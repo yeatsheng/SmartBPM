@@ -59,7 +59,7 @@ public class eForm001 : YZServiceHandler
         var yzReq = new YZRequest(context);
         //var cacheName = yzReq.GetString("cacheName", "");
         var FORMINSTID = yzReq.GetString("FORMINSTID");
-        var cocode = yzReq.GetString("cocode");
+        var cocode = yzReq.GetString("COCODE");
 
         return new BookingInfo
         {
