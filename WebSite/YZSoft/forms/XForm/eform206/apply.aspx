@@ -228,7 +228,9 @@
 
             var Today = formatInputDate(now);
 
-            $("#dtpNoticeDate input").val(Today);
+            if ($("#dtpNoticeDate input").val() == "") {
+                $("#dtpNoticeDate input").val(Today);
+            }
             ApplyShowUI();
             TOPCO.lockRejectForm();
         });
