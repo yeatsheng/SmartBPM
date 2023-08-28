@@ -19,7 +19,7 @@ function validationD1(data) {
     var result = true;
     var msg = '';
     var frm007_D1 = data['FormData']['FRM007_D1'];
-    debugger;
+
     $("div[id=lblDescName]").find('span').removeClass('font-red');
     $("div[id=lblType]").find('span').removeClass('font-red');
     $("div[id=lblUnit]").find('span').removeClass('font-red');
@@ -137,7 +137,7 @@ function delD1Row(obj) {
 
 //判斷txtQty是否為數字
 function txtQtyIsNaN(val, str, el) {
-    debugger;
+
     if ($(el).find('input').val() != '') {
         var realval = Number($(el).find('input').val());
         if (isNaN(realval) == true || Number.isInteger(realval) == false) {
@@ -156,7 +156,7 @@ function txtQtyIsNaN(val, str, el) {
 }
 //判斷txtAmount是否為數字
 function txtAmountIsNaN(val, str, el) {
-    debugger;
+
 
     var realval = Number($(el).find('input').val());
     if ($(el).find('input').val() != '') {
