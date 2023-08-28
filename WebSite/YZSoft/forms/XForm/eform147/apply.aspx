@@ -338,7 +338,6 @@
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_41", "4.若有老闆交辦或緊急狀況，可例外處理，但需由行銷處主管同意。")%>
                         </p>
-               
                     </div>
                    
                     <div class="mt-4">
@@ -388,8 +387,7 @@
                 txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredTypeValue","請選擇種類") %>',
                 txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue","數量為必填") %>',
                 txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象必填") %>',               
-                AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',
-                
+                AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',            
             };
         </script>
     </form>
