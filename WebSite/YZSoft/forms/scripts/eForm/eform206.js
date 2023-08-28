@@ -2,7 +2,7 @@
     var bpStation = $("#hidBpStation").val();
     if (!validation(data, bpStation)) return false;
 
-    debugger;
+
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm206.ashx?method=DoTransaction', data['FormData']);
@@ -22,7 +22,7 @@ function validation(data, bpStation) {
     var result = true;
     var msg = '';
     var frm206 = data['FormData']['FRM206'];
-    debugger;
+
     $("div[id=lblNoticeImportantTitle]").find('span').removeClass('font-red');
     $("div[id=lblInternalLoginTitle]").find('span').removeClass('font-red');
     $("div[id=lblNoticeDateTitle]").find('span').removeClass('font-red');
@@ -111,8 +111,7 @@ function validation(data, bpStation) {
 function NoticeImportantChange(val, str, el) {
     var selectval = $(el).parent().find('select option:selected').val();
     var selecttext = $(el).parent().find('select option:selected').text();
-    debugger;
-   // $(el).find('input').val($(el).parent().find('select option:selected').text());
+
     if (selectval == '2') {
         $("#InternalLogin").show();//登入方式
     }
@@ -126,7 +125,7 @@ function NoticeImportantChange(val, str, el) {
     return selecttext;
 }
 function ApplyShowUI() {
-    debugger;
+
     var login = $("div[id=txtInternalLogin]").find('input').val().split(';');
     if (login[0] == '') {
         $("#InternalLogin").hide();
@@ -143,7 +142,7 @@ function ApplyShowUI() {
     }
 }
 function InternalLoginChange(val, str, el) {
-    debugger;
+
     var realval = "";
     var realName = "";
     for (var i = 1; i <= 3; i++) {
@@ -177,7 +176,7 @@ function GetFormatDate(val, stre, el) {
     return false;
 }
 function ShowUI() {
-    debugger;
+
     var NoticeImportantValue = agent.FormTablesByName.FRM206.Rows[0].NoticeImportant;
     if (NoticeImportantValue == 1) {
         $("#InternalLogin").hide();
