@@ -90,20 +90,6 @@ function validation(data) {
         msg += (validateMsg['isWorkingDaysCONFIRMValue'] + '\n');
         result = false;
     }
-    //debugger;
-    //var isOverValue = "";
-    //isOverValue = isWorkingDaysGreaterThan5(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
-    //if (isOverValue === true) {
-    //    var starS = frm001['SBuisnessTripDate'];
-    //    starS = starS.split(' ')[0];
-    //    var starE = frm001['EBuisnessTripDate'];
-    //    starE = starE.split(' ')[0];
-    //    msgTRUE += (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
-    //    //result = false;
-    //    if (!isOverValue) return;
-    //}
-    
-
 
     if (frm001['SBuisnessTripDate'] == '') {
         msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
@@ -178,16 +164,10 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 
 //附加表單出差申請
 function atcAttachListOnChange(e, row, text) {
-    debugger;
+
     TOPCO.tempData = e;
     var COCODE = row.COCODE;
     var FORMINSTID = row.FORMINSTID;
-
-    //var cacheName = atcAttachList_txt_Text_parameter.extraParams.cacheName;
-    //var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=GetSDate&cacheName=' + cacheName + '&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID, e['FormData']);
-
-
-    //var cacheName = atcAttachList_txt_Text_parameter.extraParams.cacheName;
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
     var isDomestic = resultData.Area == "國內";
     $('#rblAreaId_1 input').prop('checked', isDomestic);
@@ -205,7 +185,6 @@ function atcAttachListOnChange(e, row, text) {
     $('#dtpSBuisnessTripDate input').val(formatSDate);
     $('#dtpEBuisnessTripDate input').val(formatEDate);
 
-    //isWorkingDaysGreaterThan5(formatSDate, formatEDate);
 }
 
 function formatTripDate(dateValue) {

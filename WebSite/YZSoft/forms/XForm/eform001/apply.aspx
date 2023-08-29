@@ -111,10 +111,28 @@
                     <br />
 
                     <div class="col-12 ContentB BrText">
-                        <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm001_attach", "附加出差申請表")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="row ContentB">
+                                
+                                <div class="col-12">
+                                    <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
                         <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
+                                </div>
+                                <div class="col-12 TableText">
+                                    <span class="font-red"><%=PageLangs.Get("EForm001_detpmark", "(註：附加出差申請單將帶入出差申請期間)")%></span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -124,9 +142,6 @@
                             <aspxform:XDateTimePicker ID="dtpSBuisnessTripDate" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
                             <aspxform:XLabel ID="XLabel1" runat="server" Text="至"></aspxform:XLabel>
                             <aspxform:XDateTimePicker ID="dtpEBuisnessTripDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm001_detpmark", "(註：附加出差申請單將帶入出差申請期間)")%>
-                        </p>
                         </div>
                     </div>
                     <div class="row TBborder">
