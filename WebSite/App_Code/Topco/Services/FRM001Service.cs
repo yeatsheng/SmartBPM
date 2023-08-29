@@ -119,10 +119,7 @@ public class FRM001Service
 
     public string GetSDate(string cocode, string FORMINSTID)
     {
-
         var sql = "SELECT SbookingDate FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
-        //var sql = string.Format(@" SELECT SbookingDate FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
-        //", cocode, FORMINSTID);
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
