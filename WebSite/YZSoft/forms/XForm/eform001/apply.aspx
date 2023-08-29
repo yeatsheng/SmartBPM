@@ -124,6 +124,9 @@
                             <aspxform:XDateTimePicker ID="dtpSBuisnessTripDate" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
                             <aspxform:XLabel ID="XLabel1" runat="server" Text="至"></aspxform:XLabel>
                             <aspxform:XDateTimePicker ID="dtpEBuisnessTripDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm001_detpmark", "(註：附加出差申請單將帶入出差申請期間)")%>
+                        </p>
                         </div>
                     </div>
                     <div class="row TBborder">
