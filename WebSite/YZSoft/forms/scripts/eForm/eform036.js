@@ -121,7 +121,7 @@ function validation(data) {
 
                 if ($source.val() !== '' || $change.val() !== '') {
                     if ($.trim($source.val()) === $.trim($change.val())) {
-                        msg += (validateMsg['SameValue'] + '\n');
+                        msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
                         result = false;
                         if (msg != '') alert(msg);
                         return false;
@@ -164,7 +164,7 @@ function validation(data) {
                     }
                     if (changecolumntype === '4') {
                         if ($.trim($oldworktype.val()) === $.trim($newworktype1.val())) {
-                            msg += (validateMsg['SameValue'] + '\n');
+                            msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
                             return false;
@@ -178,7 +178,7 @@ function validation(data) {
                     }
                     if (changecolumntype === '5') {
                         if ($.trim($sourcedata3.val()) === $.trim($changedata3.val())) {
-                            msg += (validateMsg['SameValue'] + '\n');
+                            msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
                             return false;
