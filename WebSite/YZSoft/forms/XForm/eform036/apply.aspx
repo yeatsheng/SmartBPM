@@ -120,7 +120,7 @@
         lblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
         rblSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Radio\")", ddlChangeColumnType.XDataBind);
         chkSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"Check\")", ddlChangeColumnType.XDataBind);
-        dtpSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
+        //dtpSource.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"CalendarPicker\")", ddlChangeColumnType.XDataBind);
         ddlSourceData.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         txtChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"TextBox\")", ddlChangeColumnType.XDataBind);
         lblChange.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"Label\")", ddlChangeColumnType.XDataBind);
@@ -419,7 +419,13 @@
                                                                 <div id="divAtcSourceData">
                                                                     <uc3:UcAtcCostCentre runat="server" ID="UcAtcSource" />
                                                                 </div>
-                                                                <aspxform:XDateTimePicker ID="dtpSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+
+                                                                <div class="DateSource DateElement d-none">
+                                                                    <span class="datepicker-toggle">
+                                                                        <span class="datepicker-toggle-button"></span>
+                                                                        <input id="dtpSource" type="date" class="datepicker-input" show-button-bar="false" onchange="SetNewDate(this)">
+                                                                    </span>
+                                                                </div>
 
                                                                 <aspxform:XDropDownList ID="ddlOldWorkType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XDropDownList ID="ddlSourceData3" runat="server" CssClass="w-100"></aspxform:XDropDownList>
@@ -446,7 +452,7 @@
                                                                     <uc3:UcAtcCostCentre runat="server" ID="UcAtcChange" />
                                                                 </div>
 
-                                                                <div class="DateElement d-none">
+                                                                <div class="DateChange DateElement d-none">
                                                                     <span class="datepicker-toggle">
                                                                         <span class="datepicker-toggle-button"></span>
                                                                         <input id="dtpChange" type="date" class="datepicker-input" show-button-bar="false" onchange="SetNewDate(this)">

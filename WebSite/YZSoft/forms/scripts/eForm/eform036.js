@@ -456,7 +456,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
                     return true;
                 }
             }
-            $(target).parent().find('.DateElement').addClass('d-none');
+            $(target).parent().find('.DateChange').addClass('d-none');
         }
         return false;
     }
@@ -470,18 +470,18 @@ function ChangeControlTypeValueChange(val, type, e, target) {
         var realId = TOPCO.resetAutoComplete($table, rowNum);
         if (realId != '') $tr.find('div#divAtcChangeData #' + realId).removeClass('d-none');
         $(target).parent().find('#ddlChangeData3').addClass('d-none');
-        $(target).parent().find('.DateElement').addClass('d-none');
+        $(target).parent().find('.DateChange').addClass('d-none');
     }
     else if (change === 'CalendarPicker') {
         var now = new Date(); //當前日期
         var today = formatInputDate(now,'Y');
         //$(target).parent().find('#dtpChange').val(today);
         $(target).parent().find('#ddlChangeData3').addClass('d-none');
-        $(target).parent().find('.DateElement').removeClass('d-none');
+        $(target).parent().find('.DateChange').removeClass('d-none');
     }
     else {
         $(target).parent().parent().find('div#divAtcChangeData table').addClass('d-none');
-        $(target).parent().find('.DateElement').addClass('d-none');
+        $(target).parent().find('.DateChange').addClass('d-none');
     }
     return true;
 }
@@ -665,7 +665,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         $(table).find('tr #ddlSourceData:eq(' + count + ')').show();
                     }
                     if (source == 'CalendarPicker') {
-                        (table).find('tr #dtpSource:eq(' + count + ')').show();
+                        $(table).find('tr .DateSource:eq(' + count + ')').removeClass('d-none');
                     }
                     if (source === 'AutoComplete') {
                         $(table).find('tr #UcAtcSource_atcCostCentre:eq(' + count + ')').show();
@@ -679,7 +679,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         GetReportNo($(table).find('tr #ddlChangeData:eq(' + count + ')'), weekval);
                     }
                     if (change == 'CalendarPicker') {
-                        $(table).find('tr .DateElement:eq(' + count + ')').removeClass('d-none');
+                        $(table).find('tr .DateChange:eq(' + count + ')').removeClass('d-none');
                         $(table).find('tr #hidChangeData1:eq(' + count + ') textarea').val('');
                     }
                     if (change === 'AutoComplete') {
@@ -794,7 +794,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         }
                     }
                     else if (change == 'CalendarPicker') {
-                        $('#tableD1').find('tr .DateElement:eq(' + i + ')').removeClass('d-none');
+                        $('#tableD1').find('tr .DateChange:eq(' + i + ')').removeClass('d-none');
                         $('#tableD1').find('tr #dtpChange:eq(' + i + ')').val(formatInputDate(new Date(ChangeData1[i]),'Y'));
                     }
                     else if (change === 'AutoComplete') {
