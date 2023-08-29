@@ -507,9 +507,14 @@ public class FRM036Service
             if (result.Rows.Count.Equals(0))
             {
                 sqlParams.CoCode = "*";
-                sqlParams.SystemId = "*";
-                sqlParams.SystemSubId = "*";
                 result = ee.ExecuteDataTable(sql, sqlParams);
+                if (result.Rows.Count.Equals(0))
+                {
+                    sqlParams.CoCode = "*";
+                    sqlParams.SystemId = "*";
+                    sqlParams.SystemSubId = "*";
+                    result = ee.ExecuteDataTable(sql, sqlParams);
+                }
             }
             return result;
         }

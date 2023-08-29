@@ -610,7 +610,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
         table = $(obj).parent().parent().parent().parent();
     }
 
-    var cocode = '*';
+    var cocode = YZSoft.LoginUser.CoCode;
     var systemid = $('#ddlSystemId select').val();
     var systemsubid = $('#ddlSystemId select').val() == '3' ? $("input:radio[name='rblReportClass']:checked").val() : '*';
     if (cocode == "" && systemid == "" && systemsubid == "") return;
@@ -631,46 +631,59 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
             //頁面初始資料，為了處理異動欄位選項只有一筆時
             $.each(data, function (k, v) {
                 $(table).find('tr #ddlChangeColumnType:eq(' + count + ') select').append($('<option>').val(v.ChangeColumnType).text(v.ChangeColumnNameN).attr('source', v.SourceControlType).attr('change', v.ChangeControlType).attr('key', v.ChangeColumnKey));
+                var source = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')  select option:selected').attr('source');
+                var change = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')  select option:selected').attr('change');
                 if (length <= 1) {
                     if (v.ChangeColumnType === '0') {
                         $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').addClass('d-none');
                         $(table).find('tr #txtChangeColumnName:eq(' + count + ')').removeClass('d-none');
-                        $(table).find('tr #txtSource:eq(' + count + ')').show();
-                        $(table).find('tr #txtChange:eq(' + count + ')').show();
                     }
                     else {
                         $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').removeClass('d-none');
                         $(table).find('tr #txtChangeColumnName:eq(' + count + ')').addClass('d-none');
-                        var source = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')  select option:selected').attr('source');
-                        var change = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')  select option:selected').attr('change');
-                        var $div = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
-                        var date = $div.split(' ')[$div.split(' ').length - 1];
-                        var weekval = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').parent().parent().parent().parent().parent().find('#hidOldWeekNo input').val();
-                        if (source === 'Label') {
-                            $(table).find('tr #lblSource:eq(' + count + ')').show();
-                            if (v.ChangeColumnType === '1') {
-                                $(table).find('tr #lblSource:eq(' + count + ') span').text(date);
-                                $(table).find('tr #hidSourceData1:eq(' + count + ') textarea').val(date);
-                            }
-                            if (v.ChangeColumnType === '2') {
-                                $(table).find('tr #lblSource:eq(' + count + ') span').text($div);
-                                $(table).find('tr #hidSourceData1:eq(' + count + ') textarea').val($div);
-                                $(table).find('tr #hidOldWeek:eq(' + count + ') input').val(weekval);
-                            }
-                            $(table).find('tr #hidChangeColumnName:eq(' + count + ') input').val(v.ChangeColumnNameN);
-                            $(table).find('tr #hidChangeColumnKey:eq(' + count + ') input').val(v.ChangeColumnKey);
+                    }
+                    var $div = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
+                    var date = $div.split(' ')[$div.split(' ').length - 1];
+                    var weekval = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').parent().parent().parent().parent().parent().find('#hidOldWeekNo input').val();
+                    if (source === 'TextBox')
+                        $(table).find('tr #txtSource:eq(' + count + ')').show();
+                    if (source === 'Label') {
+                        $(table).find('tr #lblSource:eq(' + count + ')').show();
+                        if (systemid === '3' && systemsubid === '1') {
+                            $(table).find('tr #lblSource:eq(' + count + ') span').text(date);
+                            $(table).find('tr #hidSourceData1:eq(' + count + ') textarea').val(date);
                         }
-                        if (change === 'DropDownList') {
-                            $(table).find('tr #ddlChangeData:eq(' + count + ')').show();
-                            GetReportNo($(table).find('tr #ddlChangeData:eq(' + count + ')'), weekval);
+                        if (systemid === '3' && systemsubid === '2') {
+                            $(table).find('tr #lblSource:eq(' + count + ') span').text($div);
+                            $(table).find('tr #hidSourceData1:eq(' + count + ') textarea').val($div);
+                            $(table).find('tr #hidOldWeek:eq(' + count + ') input').val(weekval);
                         }
-                        if (change == 'CalendarPicker') {
-                            var now = new Date(); //當前日期
-                            var today = formatInputDate(now, 'Y');
-                            $(table).find('tr .DateElement:eq(' + count + ')').removeClass('d-none');
-                            //$(table).find('tr #dtpChange:eq(' + count + ')').val(today);
-                            $(table).find('tr #hidChangeData1:eq(' + count + ') textarea').val('');
-                        }
+                        $(table).find('tr #hidChangeColumnName:eq(' + count + ') input').val(v.ChangeColumnNameN);
+                        $(table).find('tr #hidChangeColumnKey:eq(' + count + ') input').val(v.ChangeColumnKey);
+                    }
+                    if (source === 'DropDownList') {
+                        $(table).find('tr #ddlSourceData:eq(' + count + ')').show();
+                    }
+                    if (source == 'CalendarPicker') {
+                        (table).find('tr #dtpSource:eq(' + count + ')').show();
+                    }
+                    if (source === 'AutoComplete') {
+                        $(table).find('tr #UcAtcSource_atcCostCentre:eq(' + count + ')').show();
+                    }
+                    if (change === 'TextBox')
+                        $(table).find('tr #txtChange:eq(' + count + ')').show();
+                    if (change === 'Label')
+                        $(table).find('tr #lblChange:eq(' + count + ')').show();
+                    if (change === 'DropDownList') {
+                        $(table).find('tr #ddlChangeData:eq(' + count + ')').show();
+                        GetReportNo($(table).find('tr #ddlChangeData:eq(' + count + ')'), weekval);
+                    }
+                    if (change == 'CalendarPicker') {
+                        $(table).find('tr .DateElement:eq(' + count + ')').removeClass('d-none');
+                        $(table).find('tr #hidChangeData1:eq(' + count + ') textarea').val('');
+                    }
+                    if (change === 'AutoComplete') {
+                        $(table).find('tr #UcAtcChange_atcCostCentre:eq(' + count + ')').show();
                     }
                 }
             });
