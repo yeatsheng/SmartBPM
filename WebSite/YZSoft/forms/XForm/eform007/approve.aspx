@@ -107,13 +107,13 @@
                                             <div class="col-1 align-middle bg-yellow TBLastborder">
                                                 <aspxform:XGridLineNo ID="lblno" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                             </div>
-                                            <div class="col-3 TBLastborder">
+                                            <div class="col-3 TBLastborder d-flex align-items-center">
                                                 <uc3:ucHtmlText ID="lblDescName" runat="server" />
                                             </div>
-                                            <div class="col-1 TBLastborder">
+                                            <div class="col-1 TBLastborder d-flex align-items-center">
                                                 <uc3:ucHtmlText ID="lblType" runat="server" />
                                             </div>
-                                            <div class="col-1 TBLastborder">
+                                            <div class="col-1 TBLastborder d-flex align-items-center">
                                                 <uc3:ucHtmlText ID="lblUnit" runat="server" />
                                             </div>
                                             <div class="col-1 TBLastborder">
