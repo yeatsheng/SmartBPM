@@ -93,18 +93,25 @@
                     }
                 });
             });
+
+            //送件提交後事件              
             TOPCO.FnAfterPost = function (data) {
+                if (data.success === false) return;
+
                 if (agent.StepName.split('-')[0] === 'E') {
                     return FinishHandle(data.TaskID);
                 }
-                //送件提交後事件              
             };
+            //退件給申請人事件
             TOPCO.FnAfterRecedeApply = function (data) {
-                //退件給申請人事件
+                if (data.success === false) return;
+
                 return RecedeTXN(true);
             };
+            //退件給非申請人事件
             TOPCO.FnAfterRecedeOther = function (data) {
-                //退件給非申請人事件
+                if (data.success === false) return;
+
                 return RecedeTXN(false);
             };
         </script>
