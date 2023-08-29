@@ -1,5 +1,4 @@
 ﻿var formId = "FRM001";
-debugger;
 $(document).ready(function () { 
     TOPCO.FnBeforeDraft = function (data) {
         //暫存前事件

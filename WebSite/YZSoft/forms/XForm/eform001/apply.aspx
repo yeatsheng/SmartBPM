@@ -182,7 +182,7 @@
                         </div>
                     </div>
                     <h2 class="SubTitle"><%=PageLangs.Get("EForm001_TripList", "出差內容說明及建議事項")%></h2>
-                    <aspxform:XTextBox ID="txtBuisnessTripList" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtBuisnessTripList" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
 
                     <div class="not007">
                         <h2 class="SubTitle" style="color: #831E16"><%=PageLangs.Get("EForm001_caption", "備註")%>
@@ -233,16 +233,7 @@
     </form>
     <script type="text/javascript">
         TOPCO.FnsReady.push(function () {
-            debugger;
-            //TOPCO.lockRejectForm();
 
-            //$('#dtpSBuisnessTripDate input').attr('disabled', false);
-            //$('#dtpEBuisnessTripDate input').attr('disabled', true);
-            
-            //$('#txtBuisnessTripLocation input').attr('disabled', false);
-            
-            //var bpStation = $("#hidBpStation").val();
-            //alert(bpStation);
         });
 
         //必填欄位

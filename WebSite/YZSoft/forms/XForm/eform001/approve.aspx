@@ -10,6 +10,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
 
@@ -27,20 +28,15 @@
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         rblAreaId.XDataBind = rblAreaId.GetBPMBindingString(masterTable);
         lblBuisnessTripLocation.XDataBind = lblBuisnessTripLocation.GetBPMBindingString(masterTable);
-        lblBuisnessTripPurpose.XDataBind = lblBuisnessTripPurpose.GetBPMBindingString(masterTable);
+        uctBuisnessTripPurpose.XDataBind = uctBuisnessTripPurpose.GetBPMBindingString(masterTable);
         lblVisitCompany.XDataBind = lblVisitCompany.GetBPMBindingString(masterTable);
         lblVisitCustomer.XDataBind = lblVisitCustomer.GetBPMBindingString(masterTable);
-        lblBuisnessTripList.XDataBind = lblBuisnessTripList.GetBPMBindingString(masterTable);
+        uctBuisnessTripList.XDataBind = uctBuisnessTripList.GetBPMBindingString(masterTable);
         hidSBuisnessTripDate.XDataBind = hidSBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.XDataBind = hidEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEBuisnessTripDate.XDataBind);
         #endregion
 
-        //除了收件匣，其他匣開啟表單隱藏意見欄
-        //if (Request["pid"] == null)
-        //{
-        //    uceFormComment.Visible = false;
-        //}
     }
 
     /// <summary>
@@ -117,7 +113,7 @@
                             <%=PageLangs.Get("EForm001_TripPurpose", "出差目的")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblBuisnessTripPurpose" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctBuisnessTripPurpose" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -136,7 +132,7 @@
                     </div>
                     <h2 class="SubTitle"><%=PageLangs.Get("EForm001_TripList", "出差內容說明及建議事項")%></h2>
                     <div class="col-12 ContentB">
-                        <aspxform:XLabel ID="lblBuisnessTripList" runat="server" ></aspxform:XLabel>
+                        <uc3:ucHtmlText ID="uctBuisnessTripList" runat="server" />
                         </div>
 
                     <div class="not007">
@@ -159,7 +155,7 @@
                     <div class="mt-4">
                         <!-- 各表單內容 -->
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
