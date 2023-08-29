@@ -1964,3 +1964,7 @@ span.uploader {
 .yz-xform-field-attachments-item a {
     background: no-repeat 7px 7px;
 }
+
+.tb-min-w {
+    min-width: 800px;
+}

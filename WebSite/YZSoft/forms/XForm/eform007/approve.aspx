@@ -70,8 +70,8 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
                    
-                    <div class="mt-4">
-                        <table id="tableD1" runat="server" class="table table-bordered">
+                    <div class="mt-4 table-responsive">
+                        <table id="tableD1" runat="server" class="table table-bordered tb-min-w">
                             <thead class="table-secondary">
                                 <tr class="text-center">
                                     <th class="pt-0 pl-0 pb-0 pr-0">
