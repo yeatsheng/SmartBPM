@@ -77,8 +77,15 @@
                 {
                     receiveEmpName.Add(item.Remove(0, item.IndexOf('_') + 1));
                 }
+                if (bpStation.Equals("B"))
+                {
+                    lblReceiver.Visible = false;
+                }
+                else
+                {
+                    lblReceiver.Visible = true;
+                }
 
-                lblReceiver.Visible = true;
                 lblReceiver.InnerText = string.Join(";", receiveEmpName.ToArray());
             }
 
@@ -582,6 +589,6 @@
             };
         });
     </script>
-    <script src="../../scripts/eForm/eForm029.js?20230524"></script>
+    <script src="../../scripts/eForm/eForm029.js?20230725001"></script>
 </body>
 </html>

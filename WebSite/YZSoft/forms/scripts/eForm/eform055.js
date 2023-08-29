@@ -254,8 +254,11 @@ function doTransaction(data) {
 
     var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTransaction', data['FormData']);
 
-    if (resultData == null) {
-        return false;
+    if (resultData != null) {
+        if (resultData.updateDMB005Result == false) {
+            alert(resultMsg["DMB005Failed"]);
+            return false;
+        }
     }
     return true;
 }
@@ -277,8 +280,14 @@ function doTemporarySave(data) {
 
     var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTemporarySave', data['FormData']);
 
-    if (resultData == null) {
-        return false;
+    if (resultData != null) {
+        //暫存更新DMB005成功後須顯示完成字樣
+        if (resultData.updateDMB005Result == true) {
+            alert(resultMsg["DMB005Success"]);
+        }
+        else {
+            alert(resultMsg["DMB005Failed"]);
+        }
     }
     return false;
 }

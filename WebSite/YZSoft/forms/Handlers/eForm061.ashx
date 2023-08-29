@@ -64,7 +64,7 @@ public class eForm061 : YZServiceHandler
                     break;
             }
 
-            var cert_date = formData.FRM061.HR_ExtendDate.Length > 0 ? formData.FRM061.HR_ExtendDate : "";
+            var cert_date = formData.FRM061.HR_ExtendDate.Length > 0 ? formData.FRM061.HR_ExtendDate : formData.FRM061.ExtendDate;
             var cocode = formData.FRM061.NewCocode;
             var deptname = formData.FRM061.NewDeptName;
             var empno = formData.FRM061.NewEmpNo;
@@ -73,14 +73,31 @@ public class eForm061 : YZServiceHandler
             try
             {
                 _frmSrv.UpdateDCD003(pass, cert_date, cocode, empno);
-                _logSrv.Log(LogLevel.Information, string.Format("FRM061 filed, formId= {0}, cocode= {1}, empno= {2}, pass= {3}, cert_date= {4}",
+                _logSrv.Log(LogLevel.Information, string.Format("FRM061 Update dcd003 success. formId= {0}, cocode= {1}, empno= {2}, pass= {3}, cert_date= {4}",
                     formData.APP_EFORM_COMMON.FormInstID, cocode, empno, pass, cert_date));
             }
             catch (Exception ex)
             {
-                _logSrv.Log(LogLevel.Warning, string.Format("FRM061 file failed, formId= {0}, cocode= {1}, empno= {2}, pass= {3}, ex= {4}",
+                _logSrv.Log(LogLevel.Warning, string.Format("FRM061 Update dcd003 failed.d, formId= {0}, cocode= {1}, empno= {2}, pass= {3}, ex= {4}",
                     formData.APP_EFORM_COMMON.FormInstID, cocode, empno, pass, ex));
             }
+            //若為已上HRM公司, 也要更新HRM
+            var hrmCocodes = _frmSrv.GetCocodeUseHRM();
+            if (hrmCocodes.Contains(cocode))
+            {
+                try
+                {
+                    _frmSrv.UpdateHRM(pass, cert_date, cocode, empno);
+                    _logSrv.Log(LogLevel.Information, string.Format("FRM061 Update HRM success. formId= {0}, cocode= {1}, empno= {2}, pass= {3}, cert_date= {4}",
+                        formData.APP_EFORM_COMMON.FormInstID, cocode, empno, pass, cert_date));
+                }
+                catch (Exception ex)
+                {
+                    _logSrv.Log(LogLevel.Warning, string.Format("FRM061 Update HRM failed.d, formId= {0}, cocode= {1}, empno= {2}, pass= {3}, ex= {4}",
+                        formData.APP_EFORM_COMMON.FormInstID, cocode, empno, pass, ex));
+                }
+            }
+
             //發送mail通知MBO負責人事(上海跟蘇州不用)
             if (cocode != "Z" && cocode != "T")
             {
@@ -107,14 +124,13 @@ public class eForm061 : YZServiceHandler
 
         switch (bpStation)
         {
-            case "A":
-                result.DestinationUserB = formData.APP_EFORM_COMMON.ApplyEmpNo;
-                break;
             case "B":
             case "D":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;
             default:
+            case "A":
+                result.DestinationUserB = formData.APP_EFORM_COMMON.ApplyEmpNo;
                 break;
         }
 

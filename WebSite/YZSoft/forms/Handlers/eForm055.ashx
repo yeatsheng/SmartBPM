@@ -30,11 +30,12 @@ public class eForm055 : YZServiceHandler
         _frmSrv = new FRM055Service(_dbSrv);
     }
 
-    public void DoTransaction(HttpContext context)
+    public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form055Data>();
         var cocode = formData.FRM055.CoCode;
+        var updateResult = new UpdateResult();
         //更新到考核資料表dmb005
         using (var ee = _frmSrv.GetExecutionEngineByCococde(cocode))
         {
@@ -48,7 +49,9 @@ public class eForm055 : YZServiceHandler
             {
                 ee.Rollback();
                 _logSrv.Log(LogLevel.Warning, string.Format("FRM055 Update DMB005 Failed; ex= {0}", ex));
+                updateResult.updateDMB005Result = false;
             }
+            updateResult.updateDMB005Result = true;
         }
         //更新到考核作業平台表單狀態對照表
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EIPDBConnString))
@@ -63,14 +66,18 @@ public class eForm055 : YZServiceHandler
             {
                 ee.Rollback();
                 _logSrv.Log(LogLevel.Warning, string.Format("FRM055 Filed Failed; ex= {0}", ex));
+                updateResult.updateFiledFormStatusResult = false;
             }
+            updateResult.updateFiledFormStatusResult = true;
         }
+        return updateResult;
     }
-    public void DoTemporarySave(HttpContext context)
+    public object DoTemporarySave(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form055Data>();
         var cocode = formData.FRM055.CoCode;
+        var updateResult = new UpdateResult();
         //更新到考核資料表dmb005
         using (var ee = _frmSrv.GetExecutionEngineByCococde(cocode))
         {
@@ -84,8 +91,11 @@ public class eForm055 : YZServiceHandler
             {
                 ee.Rollback();
                 _logSrv.Log(LogLevel.Warning, string.Format("FRM055 Update DMB005 Failed; ex= {0}", ex));
+                updateResult.updateDMB005Result = false;
             }
+            updateResult.updateDMB005Result = true;
         }
+        return updateResult;
     }
     private void UpdateDMB005(IExecutionEngine ee, Form055Data formData)
     {
@@ -125,4 +135,9 @@ public class eForm055 : YZServiceHandler
         _logSrv.Log(LogLevel.Information, string.Format("FRM055 Update EVALUATION_FORMID_MAPPING; SQL= {0}, PARAMS= {1}", sql, sqlParams));
 
     }
+}
+public class UpdateResult
+{
+    public bool updateDMB005Result { get; set; }
+    public bool updateFiledFormStatusResult { get; set; }
 }

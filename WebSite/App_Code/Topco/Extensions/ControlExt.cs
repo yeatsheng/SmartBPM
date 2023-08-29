@@ -42,11 +42,13 @@ public static class ControlExt
     /// <param name="connName">資料庫名稱</param>
     /// <param name="tableName">資料表名稱</param>
     /// <param name="hasHeader">是否有標題</param>
-    public static void SetGridAttr(this HtmlControl ctl, string tableName, string connName = "BPMFORMDBConnString", bool hasHeader = true)
+    /// <param name="trHeaderCounts">標題tr欄位數量</param>
+    /// <param name="trCounts">tr欄位數量</param>
+    public static void SetGridAttr(this HtmlControl ctl, string tableName, string connName = "BPMFORMDBConnString", bool hasHeader = true, int? trHeaderCounts = null, int trCounts = 1)
     {
-        var startIndex = hasHeader ? 1 : 0;
+        var startIndex = trHeaderCounts ?? (hasHeader ? 1 : 0);
         ctl.Attributes.Add("xdatasource", string.Format("DataSource:{0};TableName:{1}", connName, tableName));
-        ctl.Attributes.Add("dynamicarea", string.Format("{0},1", startIndex));
+        ctl.Attributes.Add("dynamicarea", string.Format("{0},{1}", startIndex, trCounts));
     }
     /// <summary>
     /// 取得資料綁定字串
@@ -78,8 +80,8 @@ public static class ControlExt
     /// <param name="ctl"></param>
     /// <param name="removeValue"></param>
     /// <param name="attrName"></param>
-    public static void RemoveAttrValue(this HtmlControl ctl,string removeValue,string attrName = "class")
-    {        
+    public static void RemoveAttrValue(this HtmlControl ctl, string removeValue, string attrName = "class")
+    {
         var classAttr = ctl.Attributes[attrName];
         if (string.IsNullOrEmpty(classAttr)) return;
 

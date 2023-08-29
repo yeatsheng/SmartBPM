@@ -10,6 +10,11 @@
         <p class="TableText font-red"><%= UnderHint %></p>
     </div>
 </div>
+<style>
+    .yz-xform-attachments-cnt.yz-xform-attachments-bahavior-normal {
+        display: block;
+    }
+</style>
 <script>
     if (TOPCO.ShowUploaderInfo === undefined) TOPCO.ShowUploaderInfo = {};
 
@@ -40,7 +45,7 @@
                     }
                     for (var i = 0; i < data.length; i++) {
                         var info = data[i];
-                       $('div[fileid="' + info.FileID + '"] a span.size').before(' <span class="uploader"><i class="fa fa-user"></i> ' + info.OwnerName + '</span>');
+                        $('div[fileid="' + info.FileID + '"] a span.size').before(' <span class="uploader"><i class="fa fa-user"></i> ' + info.OwnerName + '</span>');
                     }
                 } catch (e) {
                     return;

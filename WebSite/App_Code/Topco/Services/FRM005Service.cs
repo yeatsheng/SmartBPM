@@ -48,7 +48,7 @@ public class FRM005Service
         List<string> applylist = new List<string>();
         List<string> projempnolist = new List<string>();
         applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
-        
+
         if (!string.IsNullOrEmpty(formData.FRM005.ProjNo))
         {
             string projData = GetProjectData(formData, loginUser);
@@ -61,7 +61,7 @@ public class FRM005Service
                 {
                     return "API_" + projDataMSG;
                 }
-                else 
+                else
                 {
                     projempnolist = projDataEmpnoList.Split(';').ToList(); //專案簽核人員資料
                 }
@@ -90,28 +90,26 @@ public class FRM005Service
     {
         var nextUser = "";
         var nextUsers = "";
-        var nextUsersList= new List<string>();
-        var bpChainId = "supers-1";
-        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var nextUsersList = new List<string>();
+        var bpChainId = "supers-1";//執行長
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var appendUserId = "";
+        var appendUserIdList = new List<string>();
         var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
 
-        //上呈集團董事長勾選需要(Y)：加簽該公司董事長
+        //預設簽核至董事長
+        appendUserIdList.Add(chairman);
+
+        //上呈集團董事長勾選需要(Y)：加簽該集團董事長
         if (formData.FRM005.IsReportToChairman.Equals("Y"))
         {
-            appendUserId = chairman;
+            appendUserIdList.Add(groupChairman);
         }
-        else
-        {
-            //勾選不需要(N)：表單公司別 = A，加簽崇越董事長，其餘公司別無須加簽
-            if (formData.APP_EFORM_COMMON.Cocode.Equals("A"))
-            {
-                appendUserId = masterChairman;
-            }
-        }
+        appendUserId = string.Join(";", appendUserIdList.ToArray());
+
         //撈取原本要簽核的人
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
@@ -126,9 +124,9 @@ public class FRM005Service
         nextUser = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, bpchainnextuser, masterChairman, groupChairman);
         nextUsersList.Add(nextUser);
         for (var i = 0; i < foodchainuserlist.Count(); i++)
-        {           
+        {
             //原本簽核人非最後一位簽核人，假設有ABC三個簽核人，就是要跑AB、再跑BC，一個是現在簽核人currentuser，另一個是下一位簽核人bpchainnextuser
-            if(!i.Equals(foodchainuserlist.Count()-1))
+            if (!i.Equals(foodchainuserlist.Count() - 1))
             {
                 currentUser = foodchainuserlist[i];
                 bpchainnextuser = foodchainuserlist[i + 1];
@@ -146,45 +144,25 @@ public class FRM005Service
             {
                 nextUsersList.Add(nextUser);
             }
-            //若無下一位簽核人，依照下列判斷加入對應的簽核人
-            else
-            {
-                //上呈集團董事長勾選需要(Y)
-                if (formData.FRM005.IsReportToChairman.Equals("Y"))
-                {
-                    //若目前簽核人為董事長(表示簽核人list有包含董事長) 且 董事長 <> 崇越董事長 且 董事長 <> 集團董事長 且 表單公司別 = J07 or J10 or L or J16 or J17 or J19 or A01 or J18 or M or P
-                    //加簽集團董事長
-                    if (nextUsersList.Contains(chairman) && !chairman.Equals(masterChairman) && !chairman.Equals(groupChairman))
-                    {
-                        if(new List<string> { "J07","J10","L","J16","J17","J19","A01","J18","M","P","H","H01" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))                        
-                            nextUsersList.Add(groupChairman);
-                        //否則加簽崇越董事長
-                        else
-                            nextUsersList.Add(masterChairman);
-                    }
-                   
-                    //若目前簽核人為崇越董事長(表示簽核人list有包含崇越董事長) 且 崇越董事長 <> 集團董事長，則加簽集團董事長
-                    if (nextUsersList.Contains(masterChairman) && !masterChairman.Equals(groupChairman))
-                    {
-                        nextUsersList.Add(groupChairman);
-                    }
-                }
-            }
         }
         //上面已跑完原本簽核流程和策略長室流程，準備下面的條件判斷
         //若表單公司 = J10 or J17 且 下一位簽核人為董事長(就是簽核人有包含董事長的意思)
         if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J17")) && nextUsersList.Contains(chairman))
         {
-            //上呈集團董事長勾選需要(Y)，下一位簽核人改為集團董事長(就是將董事長改成集董的意思)
-            //勾選不需要(N)：下一位簽核人改為空
-            //不管(Y)和(N)都要把董事長移掉，(Y)加入集董
+            // 下一位簽核人改為空 
             nextUsersList.RemoveAll(x => x == chairman);
-            if (formData.FRM005.IsReportToChairman.Equals("Y"))
-            {
-                nextUsersList.Add(groupChairman);
-            }
         }
-        
+
+        //若最後簽核人非該公司董事長角色，加簽該公司董事長角色
+        //然後將簽核人list做重複過濾
+        nextUsersList = nextUsersList.Distinct().ToList();
+        //再將列表做重新排序，公司董事長一定要在最後一個
+        if (nextUsersList.Contains(chairman))
+        {
+            nextUsersList.RemoveAll(x => x == chairman);
+            nextUsersList.Add(chairman);
+        }
+
         //然後將簽核人list做重複過濾
         nextUsersList = nextUsersList.Distinct().ToList();
         //再將列表做重新排序，集董一定要在最後一個
@@ -221,13 +199,18 @@ public class FRM005Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-    public string GetMailReceiver()
+    /// <summary>
+    /// 取得寄送核准通知的收件人
+    /// </summary>
+    /// <param name="coCode">公司別</param>
+    /// <returns>收件人串列字串，以分號間隔</returns>
+    public string GetMailReceiver(string coCode)
     {
-        var hradmin = _procSrv.GetBPRoleUser("A", "HR_Admin");
+        var hradmin = _procSrv.GetBPRoleUser(coCode, "HR_Admin");
         var erpmis = _procSrv.GetBPRoleUser("A", "ERP_MIS");
         var webmis = _procSrv.GetBPRoleUser("A", "Web_MIS");
         var MailList = new List<string>() { hradmin, erpmis, webmis };
-        MailList= MailList.Distinct().ToList();
+        MailList = MailList.Distinct().ToList();
         var MailUsers = string.Join(";", MailList.ToArray());
         return MailUsers;
     }
