@@ -1094,38 +1094,40 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
     if (val == '7') {
         var size = resultmemomate.size;
         var datatext = '';
-        if (parseInt(size) > 1) {
-            $(target).removeClass('d-none');
-            $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
-            $(labelsource).hide();
-            resultmemomate.forEach(function (value) {
-                var resultmemomatedata = value.workmemomatedata;
-                if (resultmemomatedata !== null)
-                    datatext = resultmemomatedata;
+        if (parseInt(size) > 0) {
+            if (parseInt(size) > 1) {
+                $(target).removeClass('d-none');
+                $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
+                $(labelsource).hide();
+                resultmemomate.forEach(function (value) {
+                    var resultmemomatedata = value.workmemomatedata;
+                    if (resultmemomatedata !== null)
+                        datatext = resultmemomatedata;
+                    else
+                        datatext = '(' + value.serino + ') ' + validateMsg['ddlNoDataValue'];
+                    $(target).find('select').append($('<option>').val(value.serino).text(datatext).attr('serino', value.serino));
+                });
+                if (reportserino === undefined || reportserino === '')
+                    $(target).find('select').val('0');
                 else
-                    datatext = '(' + value.serino + ') ' + validateMsg['ddlNoDataValue'];
-                $(target).find('select').append($('<option>').val(value.serino).text(datatext).attr('serino', value.serino));
-            });
-            if (reportserino === undefined || reportserino === '')
-                $(target).find('select').val('0');
-            else
-                $(target).find('select').val(reportserino);
-        }
-        else {
-            $(target).addClass('d-none');
-            $(labelsource).show();
-            if (sourcedata === undefined || sourcedata === '') {
-                var resultmemomatedata = resultmemomate.values().next().value.workmemomatedata;
-                if (resultmemomatedata !== null)
-                    datatext = resultmemomatedata;
-                else
-                    datatext = '';
-                $(labelsource).find('span').text(datatext);
+                    $(target).find('select').val(reportserino);
             }
-            else
-                $(labelsource).find('span').text(sourcedata);
-            $(target).find('select').append($('<option>').val(resultmemomate.values().next().value.serino).text(resultmemomate.values().next().value.workmemomatedata).attr('serino', resultmemomate.values().next().value.serino));
-        }
+            else {
+                $(target).addClass('d-none');
+                $(labelsource).show();
+                if (sourcedata === undefined || sourcedata === '') {
+                    var resultmemomatedata = resultmemomate.values().next().value.workmemomatedata;
+                    if (resultmemomatedata !== null)
+                        datatext = resultmemomatedata;
+                    else
+                        datatext = '';
+                    $(labelsource).find('span').text(datatext);
+                }
+                else
+                    $(labelsource).find('span').text(sourcedata);
+                $(target).find('select').append($('<option>').val(resultmemomate.values().next().value.serino).text(resultmemomate.values().next().value.workmemomatedata).attr('serino', resultmemomate.values().next().value.serino));
+            }
+        }        
     }   
 }
 //取得異動資料週數
