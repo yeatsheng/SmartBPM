@@ -243,7 +243,7 @@
                                 <tr class="table-warning">
                                     <td class="d-none"></td>
                                     <td>
-                                        <div class="row TitleTleft">
+                                        <div class="row text-start">
                                             <div class="col-12">
                                                 <span class="fw-bolder"><%=PageLangs.Get("EForm036_ChangeData", "異動資料")%></span>
                                                 <span id="weberpexp" class="d-none"><%=PageLangs.Get("EForm036_ChangeDataInfo", "(成本中心異動, 將提報原始及異動後之單位主管簽核)")%></span>
@@ -260,8 +260,8 @@
                                     <td class="d-none">
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                     <td style="padding:0px 0px 0px 0px;">
-                                        <div id="divChangeInfo" class="row bg-yellow TitleTleft fw-bolder ml-0 mr-0">
-                                            <div class="col-12">
+                                        <div id="divChangeInfo" class="row bg-yellow text-start fw-bolder">
+                                            <div class="col-12 pt-2 pb-2">
                                                 <a><aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel></a>
                                                 <aspxform:XTextBox ID="hidChangeInfo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -282,7 +282,7 @@
                                                 <tr>
                                                     <td class="bg-yellow align-middle">
                                                         <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                                    <td class="bg-yellow w-15">
+                                                    <td class="bg-yellow w-15 align-middle">
                                                         <aspxform:XLabel ID="lblChangeColumnName" runat="server"></aspxform:XLabel>
                                                         <aspxform:XTextBox ID="hidChangeColumnType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
