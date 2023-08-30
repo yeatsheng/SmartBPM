@@ -69,7 +69,7 @@ public class FRM001Service
     /// <returns></returns>
     public string GetAllUsersInStationB(Form001Data formData)
     {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
