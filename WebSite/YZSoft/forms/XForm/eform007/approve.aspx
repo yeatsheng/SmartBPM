@@ -57,7 +57,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-     <script src="../../scripts/eForm/eform007.js?20230828"></script>
+     <script src="../../scripts/eForm/eform007.js?20230801001"></script>
 </head>
 <body>
     <form runat="server">
@@ -70,8 +70,8 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
                    
-                    <div class="mt-4">
-                        <table id="tableD1" runat="server" class="table table-bordered">
+                    <div class="mt-4 table-responsive">
+                        <table id="tableD1" runat="server" class="table table-bordered tb-min-w">
                             <thead class="table-secondary">
                                 <tr class="text-center">
                                     <th class="pt-0 pl-0 pb-0 pr-0">
@@ -113,7 +113,7 @@
                                             <div class="col-1 TBLastborder">
                                                 <uc3:ucHtmlText ID="lblType" runat="server" />
                                             </div>
-                                            <div class="col-1 TBLastborder">
+                                            <div class="col-1 TBLastborder" style="text-align:center">
                                                 <uc3:ucHtmlText ID="lblUnit" runat="server" />
                                             </div>
                                             <div class="col-1 TBLastborder">
