@@ -57,7 +57,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-     <script src="../../scripts/eForm/eform007.js?20230801001"></script>
+     <script src="../../scripts/eForm/eform007.js?20230830"></script>
 </head>
 <body>
     <form runat="server">
@@ -110,10 +110,10 @@
                                             <div class="col-3 TBLastborder">
                                                 <uc3:ucHtmlText ID="lblDescName" runat="server" />
                                             </div>
-                                            <div class="col-1 TBLastborder">
-                                                <uc3:ucHtmlText ID="lblType" runat="server" />
+                                            <div class="col-1 TBLastborder ">
+                                                <uc3:ucHtmlText ID="lblType" runat="server"/>
                                             </div>
-                                            <div class="col-1 TBLastborder" style="text-align:center">
+                                            <div class="col-1 TBLastborder">
                                                 <uc3:ucHtmlText ID="lblUnit" runat="server" />
                                             </div>
                                             <div class="col-1 TBLastborder">

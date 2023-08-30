@@ -118,9 +118,14 @@ function showMoney() {
         $("div[id=lblQty]").eq(i).find('span')[0].innerText = Thousands(Qty);
         $("div[id=lblAmount]").eq(i).find('span')[0].innerText = Thousands(Amount);
         $("div[id=lblMoney]").eq(i).find('span')[0].innerText = Thousands(money);
+
+        $("div[id=lblType_lblData]").eq(i).attr('style', 'margin-left:0rem !important;text-align:center !important');
+        $("div[id=lblUnit_lblData]").eq(i).attr('style', 'margin-left:0rem !important;text-align:center !important');    
     }
     Total = Total.add(0.4);
     $("#lblTotal").find("span")[0].innerText = Thousands(parseInt(Total.value()));
+   
+ 
 }
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM007_D1');//取得BPM明細物件
