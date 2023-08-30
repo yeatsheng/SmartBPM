@@ -1030,12 +1030,16 @@ function OurResponsibilitiesId1AValueChange(val, e, target) {
         $('#txtOurResponsibilities1A_OtherDesc input').attr('disabled', true);
         $('#txtOurResponsibilities1A_OtherDesc input').val('');
     }
-    
+    debugger;
     if (value.includes("3")) {
+        //var showDateS = document.getElementById("dtpOurResponsibilitiesStartDate1A") + '~';
+        //showDateS.style.display = "block";
         document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "block";
         document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "block";
     }
     else {
+        //var showDateS = document.getElementById("dtpOurResponsibilitiesStartDate1A") + '~';
+        //showDateS.style.display = "none";
         document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "none";
         document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "none";
         $('#dtpOurResponsibilitiesStartDate1A input').val('');

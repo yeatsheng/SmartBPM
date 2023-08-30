@@ -495,6 +495,11 @@
     /// </summary>
     private void InitializeLang()
     {
+        //需求
+        foreach (ListItem listItem in rblContractRequirementId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_ContractRequirementId_{0}", listItem.Value), listItem.Text);
+        }
         //2a
         foreach (ListItem listItem in rblProcurementOrOEMDeliveryDateId.Items)
         {
@@ -885,15 +890,17 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <div>
                             <%=PageLangs.Get("EForm106_ContractRequirement", "需求")%>
-                            <p style="color: #831E16"><%= PageLangs.Get("EForm106_UploadContractRequirement","(上傳審閱文件)") %></p>
+                                <p style="color: #831E16"><%=PageLangs.Get("EForm106_UploadContractRequirement","(上傳審閱文件)") %></p>
+                                </div>
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-5">
                                 <aspxform:XTextBox ID="hidContractRequirement" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblContractRequirementId" runat="server" Enabled="false" RepeatDirection="Vertical">
                                     <asp:ListItem Value="1" id="rblContractRequirementId_1" type="radio" name="ContractRequirementIdOptions" Text="新約(審閱、撰寫)" Selected="True"></asp:ListItem>
-                                    <asp:ListItem Value="3" id="rblContractRequirementId_3" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-不接續案號"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblContractRequirementId_3" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-不接續案號(上傳原約)"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblContractRequirementId_2" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-接續前一案號"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                             </div>
@@ -1494,7 +1501,7 @@
                                 <%=PageLangs.Get("EForm106_Period", "期間")%>
                             </div>
                             <div class="col-10 ContentA AlignL">
-                                <aspxform:XDateTimePicker ID="dtpStartDate1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XDateTimePicker ID="dtpStartDate1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />~
                                 <aspxform:XDateTimePicker ID="dtpEndDate1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
