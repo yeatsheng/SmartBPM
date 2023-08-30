@@ -1,5 +1,12 @@
 ﻿function applyDoTransaction(data, action) {
+
     var frm119 = data['FormData']['FRM119'];
+    if (frm119['ApplyType'] == '1') {//新增使用人員
+        agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
+        agent.findGridFromTableName('', 'FRM119_D3').clearBlocks();
+    } else if (frm119['ApplyType'] = '2') {//異動窗口人員
+        agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
+    }
 
     TOPCO.tempData = data;
 
@@ -13,17 +20,17 @@
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
-        //若申請人與窗口人員不同且會簽人員不包含窗口人員，會簽人員欄位第一位插入窗口人員
-        if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm119['ContactEmpNo'] && cosignusers.indexOf(frm119['ContactEmpNo']) == -1) {
-            TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
-                CosignUser: frm119['ContactEmpNo'],
-                CosignUserName: frm119['ContactEmpName']
-            });
-        }
-        if (frm119['SubAccountName'] == '' || frm119['SubAccountName'] == null) {
-            TOPCO.setFormValue('FRM119', 'SubAccountName', 'N/A');
-        }
+        //TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
+        ////若申請人與窗口人員不同且會簽人員不包含窗口人員，會簽人員欄位第一位插入窗口人員
+        //if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm119['ContactEmpNo'] && cosignusers.indexOf(frm119['ContactEmpNo']) == -1) {
+        //    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+        //        CosignUser: frm119['ContactEmpNo'],
+        //        CosignUserName: frm119['ContactEmpName']
+        //    });
+        //}
+        //if (frm119['SubAccountName'] == '' || frm119['SubAccountName'] == null) {
+        //    TOPCO.setFormValue('FRM119', 'SubAccountName', 'N/A');
+        //}
     }
 
     var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=DoTransaction', data['FormData']);
@@ -49,9 +56,119 @@ function validation(data) {//FRM119
     var result = true;
     var frm119 = data['FormData']['FRM119'];
 
-    $("div[id=lblB2BNameTitle]").find('span').removeClass('font-red');
-    $("div[id=lblB2BUrlTitle]").find('span').removeClass('font-red');
+    if ($('#hidBpStation').val() == '' && frm119['ApplyType'] == '1' && validationD1(data) != '') {//使用帳號申請單 檢核 B2B帳號
+        result = false;
+        alert(validationD1(data));
+        return result;
+    } else if ($('#hidBpStation').val() == '' && frm119['ApplyType'] == '1' && validationD2(data) != '') {//使用帳號申請單 檢核 窗口申請執行之作業範圍(可複選)
+        result = false;
+        alert(validationD2(data));
+        return result;
+    } else if ($('#hidBpStation').val() == '' && frm119['ApplyType'] == '2' && validationD3(data) != '') {//異動作業
+        result = false;
+        alert(validationD3(data));
+        return result;
+    }
+    //else if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1) && CheckAccountInfo(frm119['B2BUrl'], frm119['AccountName'], frm119['SubAccountName']) > 0) {//該用戶已經存在！
+    //    msg += (validateMsg['accountError'] + '\n');
+    //    result = false;
+    //    //$("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
+    //    if (msg != '') alert(msg);
+    //    return result;
+    //}
 
+    if (msg != '') alert(msg);
+
+    return result;
+}
+
+//B2B是否有選取
+function validationD1(data) {
+    var msg = '';
+    var frm119_D1 = data['FormData']['FRM119_D1'];
+    var checkCount1 = 0;
+    var checkCount2 = 0;
+    $("div[id=lblB2BTitle]").find('span').removeClass('font-red');
+
+    //確認是否有選取
+    if (frm119_D1.length == 0) {
+        msg += (validateMsg['lblB2BTitleValue'] + '\n');
+        result = false;
+        $("div[id=lblB2BTitle]").find('span').addClass('font-red');
+        if (msg != '')
+            return msg;
+    }
+    //else if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1)) {
+    //    for (var i = 0; i < frm119_D1.length; i++) {
+    //        if (CheckAccountInfo(frm119_D1[i]['B2BUrl'], frm119_D1[i]['AccountName'], frm119_D1[i]['SubAccountName']) > 0) checkCount1++;
+    //    }
+    //    msg += (validateMsg['lblB2BTitleValue'] + '\n');
+    //    result = false;
+    //    $("div[id=lblB2BTitle]").find('span').addClass('font-red');
+    //    if (msg != '')
+    //        return msg;
+    //}
+
+    //if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1) && CheckAccountInfo(frm119['B2BUrl'], frm119['AccountName'], frm119['SubAccountName']) > 0) {//該用戶已經存在！
+    //        msg += (validateMsg['accountError'] + '\n');
+    //        result = false;
+    //        //$("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
+    //        if (msg != '') alert(msg);
+    //    return result;
+
+
+    return msg;
+}
+
+//使用帳號功能-B2B帳號(可複選)FRM119_D2
+function validationD2(data) {
+    var msg = '';
+    var frm119_D2 = data['FormData']['FRM119_D2'];
+
+    $("div[id=lblWorkScopeItemIDTitle]").find('span').removeClass('font-red');
+    $("div[id=lblWorkScopeName1]").find('span').removeClass('font-red');
+    $("div[id=lblWorkScopeName2]").find('span').removeClass('font-red');
+
+    //確認是否有選取
+    if (frm119_D2.length == 0) {
+        msg += (validateMsg['cb1WorkScopeIDValue'] + '\n');
+        result = false;
+        $("div[id=lblWorkScopeItemIDTitle]").find('span').addClass('font-red');
+        if (msg != '')
+            return msg;
+    } else {
+        //WorkScopeID 一、接收、確認/回覆資訊
+        var checkCount1 = 0;
+        var checkCount2 = 0;
+        //判斷其他是否有填寫textBox
+        for (var i = 0; i < frm119_D2.length; i++) {
+            if (frm119_D2[i]['WorkScopeID'] == '1' && frm119_D2[i]['WorkScopeItemID'] == '10' && frm119_D2[i]['WorkScopeItemName'] == '') checkCount1++;
+            if (frm119_D2[i]['WorkScopeID'] == '2' && frm119_D2[i]['WorkScopeItemID'] == '10' && frm119_D2[i]['WorkScopeItemName'] == '') checkCount2++;
+        }
+        if (checkCount1 > 0) {
+            msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
+            result = false;
+            $("div[id=lblWorkScopeName1]").find('span').addClass('font-red');
+            if (msg != '')
+                return msg;
+        }
+        if (checkCount2 > 0) {
+            msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
+            result = false;
+            $("div[id=lblWorkScopeName2]").find('span').addClass('font-red');
+            if (msg != '')
+                return msg;
+        }
+
+    }
+
+    return msg;
+}
+
+//異動作業功能(可複選)FRM119_D3
+function validationD3(data) {
+    var msg = '';
+    var frm119_D3 = data['FormData']['FRM119_D3'];
     var strRegex = "^((https|http|ftp|rtsp|mms)?://)"
         + "?(([0-9a-zA-Z_!~*'().&=+$%-]+: )?[0-9a-zA-Z_!~*'().&=+$%-]+@)?" //ftp的user@
         + "(([0-9]{1,3}.){3}[0-9]{1,3}" // IP URL- 123.123.123.123
@@ -63,81 +180,286 @@ function validation(data) {//FRM119
         + "((/?)|" // a slash isn't required if there is no file name
         + "(/[0-9a-zA-Z_!~*'().;?:@&=+$,%#-]+)+/?)$";
 
-    if (frm119['B2BName'] == '') {
-        msg += (validateMsg['txtB2BNameValue'] + '\n');
-        result = false;
-        $("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if (frm119['B2BUrl'] == '') {
-        msg += (validateMsg['txtB2BUrlValue'] + '\n');
-        result = false;
-        $("div[id=lblB2BUrlTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
+    //$("div[id=lblB2BNameTitle]").find('span').removeClass('font-red');
+    //$("div[id=lblChangeAccountNameTitle1]").find('span').removeClass('font-red');
+    //$("div[id=lblChangeAccountNameTitle2]").find('span').removeClass('font-red');
+    //$("div[id=lblChangeReasonTitle]").find('span').removeClass('font-red');
+
+    //$("div[id=lblChangeB2BUrlTitle1]").find('span').removeClass('font-red');
+    //$("div[id=lblChangeB2BUrlTitle2]").find('span').removeClass('font-red');
+
+    //$("div[id=lblChangeSubAccountNameTitle1]").find('span').removeClass('font-red');
+    //$("div[id=lblChangeSubAccountNameTitle2]").find('span').removeClass('font-red');
+
+    $("span[id=lblB2BNameTitle]").removeClass('font-red');
+    $("span[id=lblChangeAccountNameTitle1]").removeClass('font-red');
+    $("span[id=lblChangeAccountNameTitle2]").removeClass('font-red');
+    $("div[id=lblChangeReasonTitle]").find('span').removeClass('font-red');
+
+    $("span[id=lblChangeContactEmpTitle1]").removeClass('font-red');
+    $("span[id=lblChangeContactEmpTitle2]").removeClass('font-red');
+
+
+    $("span[id=lblChangeB2BUrlTitle1]").removeClass('font-red');
+    $("span[id=lblChangeB2BUrlTitle2]").removeClass('font-red');
+
+    $("span[id=lblChangeSubAccountNameTitle1]").removeClass('font-red');
+    $("span[id=lblChangeSubAccountNameTitle2]").removeClass('font-red');
+    //確認是否有選取
+
+    for (var i = 0; i < frm119_D3.length; i++) {
+        //if (frm119_D2[i]['WorkScopeID'] == '1' && frm119_D2[i]['WorkScopeItemID'] == '10' && frm119_D2[i]['WorkScopeItemName'] == '') checkCount1++;
+        //if ((Array('1', '2', '3', '4').indexOf(frm119_D3[i]['ChangeType']) != -1) && frm119_D3[i]['B2BName'].length == 0) {
+        //    msg += (validateMsg['ddlB2BNameInfoValue'] + '\n');
+        //    result = false;
+        //    $("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
+        //    if (msg != '')
+        //        return msg;
+        //} else
+        if ((Array('1', '2', '3').indexOf(frm119_D3[i]['ChangeType']) != -1) && frm119_D3[i]['ChangeReason'].length == 0) {
+            msg += (validateMsg['txtChangeReasonValue'] + '\n');
+            result = false;
+            $($("div[id=lblChangeReasonTitle]")[i]).find('span').addClass('font-red');
+            $($("div[id=lblChangeReasonTitle]")[i]).find('span').addClass('font-red');
+            //$($("span[id=lblChangeReasonTitle]")[i]).addClass('font-red');
+            //$($("span[id=lblChangeReasonTitle]")[i]).addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '1' && frm119_D3[i]['ChangeContactEmpNo'].length == 0) {//異動後窗口人員為必填！
+            msg += (validateMsg['atcChangeContactValue'] + '\n');
+            result = false;
+            //$($("div[id=lblChangeContactEmpTitle1]")[i]).find('span').addClass('font-red');
+            //$($("div[id=lblChangeContactEmpTitle2]")[i]).find('span').addClass('font-red');
+            $($("span[id=lblChangeContactEmpTitle1]")[i]).addClass('font-red');
+            $($("span[id=lblChangeContactEmpTitle2]")[i]).addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '3' && frm119_D3[i]['ChangeB2BUrl'].length == 0) {//異動後B2B網址為必填！
+            msg += (validateMsg['txtChangeB2BUrlValue'] + '\n');
+            result = false;
+            //$($("div[id=lblChangeB2BUrlTitle1]")[i]).find('span').addClass('font-red');
+            //$($("div[id=lblChangeB2BUrlTitle2]")[i]).find('span').addClass('font-red');
+            $($("span[id=lblChangeB2BUrlTitle1]")[i]).addClass('font-red');
+            $($("span[id=lblChangeB2BUrlTitle2]")[i]).addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '3' && frm119_D3[i]['ChangeB2BUrl'].length > 0 && RegExp(strRegex).test(frm119_D3[i]['ChangeB2BUrl']) == false) {//異動後B2B網址格式不正確 需檢核URL
+            msg += (validateMsg['txtChangeB2BUrlRegexValue'] + '\n');
+            result = false;
+            //$($("div[id=lblChangeB2BUrlTitle1]")[i]).find('span').addClass('font-red');
+            //$($("div[id=lblChangeB2BUrlTitle2]")[i]).find('span').addClass('font-red');
+            $($("span[id=lblChangeB2BUrlTitle1]")[i]).addClass('font-red');
+            $($("span[id=lblChangeB2BUrlTitle2]")[i]).addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '4' && frm119_D3[i]['ChangeAccountName'].length == 0) {//異動後帳號總號為必填！
+            msg += (validateMsg['txtChangeAccountNameValue'] + '\n');
+            result = false;
+            //$($("div[id=lblChangeAccountNameTitle1]")[i]).find('span').addClass('font-red');
+            //$($("div[id=lblChangeAccountNameTitle2]")[i]).find('span').addClass('font-red');
+            $($("span[id=lblChangeAccountNameTitle1]")[i]).addClass('font-red');
+            $($("span[id=lblChangeAccountNameTitle2]")[i]).addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '4' && frm119_D3[i]['ChangeSubAccountName'].length == 0) {//異動後個別帳號為必填！
+            msg += (validateMsg['txtChangeSubAccountNameValue'] + '\n');
+            result = false;
+            //$($("div[id=lblChangeSubAccountNameTitle1]")[i]).find('span').addClass('font-red');
+            //$($("div[id=lblChangeSubAccountNameTitle2]")[i]).find('span').addClass('font-red');
+            $($("span[id=lblChangeSubAccountNameTitle1]")[i]).addClass('font-red');
+            $($("span[id=lblChangeSubAccountNameTitle2]")[i]).addClass('font-red');
+
+            if (msg != '')
+                return msg;
+        }
     }
 
-    if (frm119['PassFormat'] == '') {
-        msg += (validateMsg['ddlPassFormatValue'] + '\n');
-        result = false;
-        $("div[id=lblPassFormatTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if ($('#hidBpStation').val() == '' && validationD1(data) != '') {
-        result = false;
-        alert(validationD1(data));
-        return result;
-    } else if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1) && CheckAccountInfo(frm119['B2BUrl'], frm119['AccountName'], frm119['SubAccountName']) > 0) {//該用戶已經存在！
-        msg += (validateMsg['accountError'] + '\n');
-        result = false;
-        //$("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
+    //異動窗口人員
+    return msg;
+}
+
+//申請項目-UI控制
+function ApplyTypeChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    if (val == '1') {//新增使用人員
+        $('#dviApplyType1').removeClass('d-none');
+        $('#dviApplyType2').addClass('d-none');
+        $('#divApplyTypeUI').addClass('d-none');
+        //2023.08.29
+        $('#divTDGon1').addClass('d-none');
+        $('#divTDGon3').addClass('d-none');
+
+    } else if (val == '2') {//異動窗口人員
+        $('#dviApplyType1').addClass('d-none');
+        $('#dviApplyType2').removeClass('d-none');
+        $('#divApplyTypeUI').removeClass('d-none');
+        //2023.08.29
+        $('#divTDGon1').removeClass('d-none');
+        $('#divTDGon3').removeClass('d-none');
+
     }
+    //$($('#tableD1').find('tr #divAtcChangeData:eq(' + i + ') input[id *= _txt_Text]').val(ChangeData1[i]);
+    if ($('#hidBpStation').val() == '') {
 
-    if (msg != '') alert(msg);
+        $("input:checkbox[name^='cbxB2BAccount_']").prop('checked', false);
+        $("input:checkbox[name^='cbxWorkScope1']").prop('checked', false);
+        $("input:checkbox[name^='cbxWorkScope2']").prop('checked', false);
+        $('#txtRemarks input').val('');
 
-    return result;
-}
+        agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
+        agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
 
-
-function PassUpdateFreqChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}
-function PassFormatChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}
-function PersonalUseChange(val, e, target) {
-    $(target).find('input').val($("input:radio[name='rblPersonalUse']:checked").parent().text());
-    return true;
-}
-//異動後-窗口人員
-function atcChangeContactValueChange(e, row, text) {
-    if (row != null) {
-        $('#hidChangeContactCoCode input').val(YZSoft.LoginUser.CoCode);
-        $('#hidChangeContactDeptNo input').val(row.DEPTNO);
-        $('#hidChangeContactDeptName input').val(row.DEPTABBV);
-        $('#lblChangeContactEmail span').text(row.MAILBOX);
-    } else {
+        //異動窗口人員
+        $('input[name^=UAtcChangeContact]').val('');
+        $('#hidChangeContactEmpNo input').val('');
+        $('#hidChangeContactEmpName input').val('');
         $('#hidChangeContactCoCode input').val('');
         $('#hidChangeContactDeptNo input').val('');
         $('#hidChangeContactDeptName input').val('');
-        $('#lblChangeContactEmail span').text('');
-    }
-} 
-//公司/網域名稱
 
+        $('#lblChangeContactEmail span').text('');
+
+        $('#txtChangeReason input').val('');
+        $('#txtChangeB2BUrl input').val('');
+        $('#txtChangeAccountName input').val('');
+        $('#txtChangeSubAccountName input').val('');
+    }
+
+
+
+    return true;
+}
+//異動作業-UI控制
+function ChangeTypeChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+
+    if (val == '1') {//異動窗口人員
+        $(target).parent().parent().parent().find('#lblB2BUrlTitle1').addClass('d-none');
+        $(target).parent().parent().parent().find('#lblB2BUrlTitle2').removeClass('fw-bold');
+        $(target).parent().parent().parent().find('#divChangeB2BUrl').addClass('d-none');
+
+        $(target).parent().parent().parent().find('#lblAccountNameTitle1').addClass('d-none');
+        $(target).parent().parent().parent().find('#lblSubAccountNameTitle1').addClass('d-none');
+        $(target).parent().parent().parent().find('#lblAccountNameTitle2').removeClass('fw-bold');
+        $(target).parent().parent().parent().find('#lblSubAccountNameTitle2').removeClass('fw-bold');
+
+        $(target).parent().parent().parent().find('#dviContactEmpName').removeClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeContactEmp').removeClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeAccountName').addClass('d-none');
+
+        $(target).parent().parent().parent().find('#divChangeReason').insertAfter($(target).parent().parent().parent().find('#divChangeContactEmp'));
+    } else if (val == '2') {//刪除帳號
+        $(target).parent().parent().parent().find('#lblB2BUrlTitle1').addClass('d-none');
+        $(target).parent().parent().parent().find('#lblB2BUrlTitle2').removeClass('fw-bold');
+        $(target).parent().parent().parent().find('#divChangeB2BUrl').addClass('d-none');
+
+        $(target).parent().parent().parent().find('#lblAccountNameTitle1').addClass('d-none');
+        $(target).parent().parent().parent().find('#lblSubAccountNameTitle1').addClass('d-none');
+        $(target).parent().parent().parent().find('#lblAccountNameTitle2').removeClass('fw-bold');
+        $(target).parent().parent().parent().find('#lblSubAccountNameTitle2').removeClass('fw-bold');
+
+        $(target).parent().parent().parent().find('#dviContactEmpName').addClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeContactEmp').addClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeAccountName').addClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeReason').insertAfter($(target).parent().parent().parent().find('#divChangeContactEmp'));
+    } else if (val == '3') {//異動B2B網址
+        $(target).parent().parent().parent().find('#lblB2BUrlTitle1').removeClass('d-none');
+        $(target).parent().parent().parent().find('#lblB2BUrlTitle2').addClass('fw-bold');
+        $(target).parent().parent().parent().find('#divChangeB2BUrl').removeClass('d-none');
+
+        //$(target).parent().parent().parent().find('#lblAccountNameTitle1').removeClass('d-none');
+        //$(target).parent().parent().parent().find('#lblSubAccountNameTitle1').removeClass('d-none');
+        //$(target).parent().parent().parent().find('#lblAccountNameTitle2').removeClass('fw-bold');
+        //$(target).parent().parent().parent().find('#lblSubAccountNameTitle2').removeClass('fw-bold'); 
+
+        $(target).parent().parent().parent().find('#dviContactEmpName').addClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeContactEmp').addClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeAccountName').addClass('d-none');
+
+        $(target).parent().parent().parent().find('#divChangeReason').insertAfter($(target).parent().parent().parent().find('#divChangeB2BUrl'));
+        
+    } else if (val == '4') {//異動帳號
+        $(target).parent().parent().parent().find('#lblB2BUrlTitle1').addClass('d-none');
+        $(target).parent().parent().parent().find('#lblB2BUrlTitle2').removeClass('fw-bold');
+        $(target).parent().parent().parent().find('#divChangeB2BUrl').addClass('d-none');
+
+        $(target).parent().parent().parent().find('#lblAccountNameTitle1').removeClass('d-none');
+        $(target).parent().parent().parent().find('#lblSubAccountNameTitle1').removeClass('d-none');
+        $(target).parent().parent().parent().find('#lblAccountNameTitle2').addClass('fw-bold');
+        $(target).parent().parent().parent().find('#lblSubAccountNameTitle2').addClass('fw-bold');
+
+        $(target).parent().parent().parent().find('#dviContactEmpName').addClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeContactEmp').addClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeAccountName').removeClass('d-none');
+        $(target).parent().parent().parent().find('#divChangeReason').insertAfter($(target).parent().parent().parent().find('#divChangeContactEmp'));
+
+    }
+
+
+
+
+
+    return true;
+}
+//異動後-窗口人員
+function atcChangeContactValueChange(e, row, text) {//UcAtcChangeContact擴充套件裡會呼叫
+
+    if (row != null) {
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactEmpNo input').val(row.EMPNO);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactEmpName input').val(row.EMPNAMEC);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactCoCode input').val(YZSoft.LoginUser.CoCode);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptNo input').val(row.DEPTNO);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptName input').val(row.DEPTABBV);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#lblChangeContactEmail span').text(row.MAILBOX);
+    } else {
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactCoCode input').val('');
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptNo input').val('');
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptName input').val('');
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#lblChangeContactEmail span').text('');
+    }
+}
+
+//異動欄位切換帶出原始資料控件 AutoComplete
+function SourceControlTypeValueChange(val, e, target) {
+    //明細內自動完成特殊寫法
+    var $tr = $(target).parent().parent();
+    var $table = $tr.find('div#divAtcSourceData table');
+    //var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
+    var rowd3Num = $tr.find('#gnoD3 span').html();
+    var rowNum = rowd3Num;
+    var realId = TOPCO.resetAutoComplete($table, rowNum);
+    if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
+    $tr.find('#hidChangeContactEmpNo').addClass('d-none');
+}
+
+//異動後窗口人員-填值
+function initD3AutoComplete(data, disableType) {
+    //disableType=false 關閉 ,disableType=true 開啟
+    //退件鎖定
+    if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
+        disableType = true;
+    }
+    //$("input:checkbox[name^='cbxB2BAccount_']").prop('disabled', disableType);
+    for (var i = 0; i < data.length; i++) {
+        $('#tableD3').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].ChangeContactEmpName);
+        $("input:checkbox[name^='cbxB2BAccount_']").val(data[i].ChangeContactEmpName);
+
+    }
+}
+
+//公司/網域名稱
 function B2BNameValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    var $this = $(target).parent().find('select option:selected'); 
-    $(target).closest('td').find('#lblB2BUrl span').text($this.attr('data-B2BUrl'))
-    $(target).closest('td').find('#lblAccountName span').text($this.attr('data-AccountName'))
-    $(target).closest('td').find('#lblSubAccountName span').text($this.attr('data-SubAccountName'))
-    $(target).closest('td').find('#lblContactEmpName span').text($this.attr('data-ContactEmpName'))
-    $(target).closest('td').find('#lblContactEmail span').text($this.attr('data-ContactEmail'))
-     
+    var $this = $(target).parent().find('select option:selected');
+    $(target).closest('td').find('#lblB2BUrl span').text($this.attr('data-B2BUrl'));
+    $(target).closest('td').find('#lblAccountName span').text($this.attr('data-AccountName'));
+    $(target).closest('td').find('#lblSubAccountName span').text($this.attr('data-SubAccountName'));
+    $(target).closest('td').find('#lblContactEmpName span').text($this.attr('data-ContactEmpName'));
+    $(target).closest('td').find('#lblContactEmail span').text($this.attr('data-ContactEmail'));
+    $(target).closest('td').find('#hidContactCoCode input').val($this.attr('data-ContactCoCode'));
+    $(target).closest('td').find('#hidContactDeptNo input').val($this.attr('data-ContactDeptNo'));
+    $(target).closest('td').find('#hidContactDeptName input').val($this.attr('data-ContactDeptName'));
+
     return true;
 }
 
@@ -152,44 +474,6 @@ function delD3Row(obj) {
     if (isNaN(index)) return;
     var grid = agent.findGridFromTableName('', 'FRM119_D3');
     grid.deleteBlocks(index - 1, 1);
-}
-
-//判斷是否為數字
-function IsNaN(val, str, el) {
-    if (isNaN(val) == true) {
-        alert(validateMsg['IsNaNValue'] + '\n');
-        $(el).find('input').val('');
-    }
-    return false;
-}
-
-//初始化公司/網域名稱
-function initB2BNameInfo() {
-    var data = { FRM119: { CoCode: YZSoft.LoginUser.CoCode } };
-    var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=GetB2BNameInfo', data);
-    if (resultData.length > 0) {
-        for (var i = 0; i < resultData.length; i++) {
-            var B2BName = resultData[i].B2BName;
-            var AccountName = resultData[i].AccountName;
-            var SubAccountName = resultData[i].SubAccountName;
-            var ContactCoCode = resultData[i].ContactCoCode;
-            var ContactDeptNo = resultData[i].ContactDeptNo;
-            var ContactDeptName = resultData[i].ContactDeptName;
-            var ContactEmpNo = resultData[i].ContactEmpNo;
-            var ContactEmpName = resultData[i].ContactEmpName;
-            var ContactEmail = resultData[i].ContactEmail;
-            $('#ddlB2BNameInfo select').append($('<option></option>').text(B2BName).val(B2BName)
-                .data("AccountName", AccountName)
-                .data("SubAccountName", SubAccountName)
-                .data("ContactCoCode", ContactCoCode)
-                .data("ContactDeptNo", ContactDeptNo)
-                .data("ContactDeptName", ContactDeptName)
-                .data("ContactEmpNo", ContactEmpNo)
-                .data("ContactEmpName", ContactEmpName)
-                .data("ContactEmail", ContactEmail)
-            );
-        }
-    }
 }
 
 
@@ -294,6 +578,20 @@ function GetCheckBoxListInput() {
 }
 
 
+//B2B帳號(可選取)資料表數據填充共用apply、approve
+function initB2BAccountData(data, disableType) {
+    //disableType=false 關閉 ,disableType=true 開啟
+    //退件鎖定
+    if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
+        disableType = true;
+    }
+    $("input:checkbox[name^='cbxB2BAccount_']").prop('disabled', disableType);
+    for (var i = 0; i < data.length; i++) {
+        $("input:checkbox[name^='cbxB2BAccount_'][value='" + data[i].B2BUrl + "']").prop('checked', true);
+    }
+    GetB2BAccountList();//依照勾選資料產生FRM119_D1
+}
+
 ///取得B2B帳號資訊勾選的清單(input版本)//2023.08.17 追加
 function GetB2BAccountList() {
     var dt = null;
@@ -324,251 +622,21 @@ function GetB2BAccountList() {
 
 
 
-
-
+//確認帳號是否已存在
 function CheckAccountInfo(url, account, subAccount) {
     var data = { FRM119: { Url: url, Account: account, SubAccount: subAccount } };
     var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=CheckAccountInfo', data);
     return resultData.length;
 }
 
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function initTable() {
-    var resultData = GetB2BAcountInfo('A');
-    var target = $('#B2BAcconutTable tbody');
-    var chk = $('<input>').attr('type', 'checkbox');
-    //<input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
-    //name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-    for (var i = 0; i < resultData.length; i++) {
-        var tr = $('<tr>');
-        tr.append($('<td>').append(chk));
-        tr.append($('<td>').text(resultData[i].AccountName));
-        tr.append($('<td>').text(resultData[i].B2BName));
-        tr.append($('<td>').text(resultData[i].B2BUrl));
-        tr.append($('<td>').text(resultData[i].ContactEmpNo));
-        tr.append($('<td>').text(resultData[i].SubAccountName));
-        $(target).append(tr);
+
+
+
+//判斷是否為數字
+function IsNaN(val, str, el) {
+    if (isNaN(val) == true) {
+        alert(validateMsg['IsNaNValue'] + '\n');
+        $(el).find('input').val('');
     }
+    return false;
 }
-
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-//測試service
-/// <summary>
-///取得B2B帳號資訊SQL語法
-/// </summary>
-/// <param name="cocode"></param>
-/// <returns></returns>
-function GetB2BAcountInfo(cocode) {
-    var data = { FRM119: { cocode: cocode } };
-    var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=GetB2BAcountInfo', data);
-    return resultData;
-}
-/// <summary>
-///取得窗口申請執行之作業範圍
-/// </summary>
-/// <param name="workscopeid"></param>
-/// <param name="eformid"></param>
-/// <returns></returns>
-function GetWorkScope(workscopeid, eformid) {
-    var data = { FRM119: { workscopeid: workscopeid, eformid: eformid } };
-    var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=GetWorkScope', data);
-    return resultData.length;
-}
-/// <summary>
-///判斷是否已有核准人員SQL語法
-/// </summary>
-/// <param name="b2bUrl"></param>
-/// <param name="accountName"></param>
-/// <param name="subAccountName"></param>
-/// <param name="permitCoCode"></param>
-/// <param name="permitDeptNo"></param>
-/// <param name="permitEmpNo"></param>
-/// <returns></returns>
-function GetApplyInfo(b2bUrl, accountName, subAccountName, permitCoCode, permitDeptNo, permitEmpNo) {
-    var data = { FRM119: { b2bUrl: b2bUrl, accountName: accountName, subAccountName: subAccountName, permitCoCode: permitCoCode, permitDeptNo: permitDeptNo, permitEmpNo: permitEmpNo } };
-    var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=GetApplyInfo', data);
-    return resultData.length;
-}
-
-///////////////////////////////////////備存區///////////////////////////////////////
-
-//function validation(data) {
-//    var msg = '';
-//    var result = true;
-//    var frm119 = data['FormData']['FRM119'];
-
-//    $("div[id=lblB2BNameTitle]").find('span').removeClass('font-red');
-//    $("div[id=lblB2BUrlTitle]").find('span').removeClass('font-red');
-//    $("div[id=lblAccountNameTitle]").find('span').removeClass('font-red');
-//    $("div[id=lblSubAccountNameTitle]").find('span').removeClass('font-red');
-//    $("div[id=lblContactEmpTitle]").find('span').removeClass('font-red');
-//    $("div[id=lblPassCanChangeTitle]").find('span').removeClass('font-red');
-
-//    $("div[id=lblPassLengthTitle]").find('span').removeClass('font-red');
-//    $("div[id=lblPassUpdateFreqTitle]").find('span').removeClass('font-red');
-
-//    $("div[id=lblPassFormatTitle]").find('span').removeClass('font-red');
-//    $("div[id=lblNowPasswordTitle]").find('span').removeClass('font-red');
-//    $("div[id=lblPersonalUseTitle]").find('span').removeClass('font-red');
-
-//    $("div[id=lblWorkScopeItemIDTitle]").find('span').removeClass('font-red');
-
-//    var strRegex = "^((https|http|ftp|rtsp|mms)?://)"
-//        + "?(([0-9a-zA-Z_!~*'().&=+$%-]+: )?[0-9a-zA-Z_!~*'().&=+$%-]+@)?" //ftp的user@
-//        + "(([0-9]{1,3}.){3}[0-9]{1,3}" // IP URL- 123.123.123.123
-//        + "|" // allow IP和DOMAIN
-//        + "([0-9a-zA-Z_!~*'()-]+.)*" // DOMAIN- www.
-//        + "([0-9a-zA-Z][0-9a-zA-Z-]{0,61})?[0-9a-zA-Z]." // second DOMAIN
-//        + "[a-z]{2,6})" // first level domain- .com or .museum
-//        + "(:[0-9]{1,4})?" // port- :80
-//        + "((/?)|" // a slash isn't required if there is no file name
-//        + "(/[0-9a-zA-Z_!~*'().;?:@&=+$,%#-]+)+/?)$";
-
-//    if (frm119['B2BName'] == '') {
-//        msg += (validateMsg['txtB2BNameValue'] + '\n');
-//        result = false;
-//        $("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//    } else if (frm119['B2BUrl'] == '') {
-//        msg += (validateMsg['txtB2BUrlValue'] + '\n');
-//        result = false;
-//        $("div[id=lblB2BUrlTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//    } else if (RegExp(strRegex).test(frm119['B2BUrl']) == false) {
-//        msg += (validateMsg['txtB2BUrlRegexValue'] + '\n');
-//        result = false;
-//        $("div[id=lblB2BUrlTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//    } else if (frm119['AccountName'] == '') {
-//        msg += (validateMsg['txtAccountNameValue'] + '\n');
-//        result = false;
-//        $("div[id=lblAccountNameTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//        //} else if (frm119['SubAccountName'] == '') {
-//        //    msg += (validateMsg['txtSubAccountNameValue'] + '\n');
-//        //    result = false;
-//        //    $("div[id=lblSubAccountNameTitle]").find('span').addClass('font-red');
-//        //    if (msg != '') alert(msg);
-//        //    return result;
-//    } else if (frm119['ContactEmpNo'] == '') {
-//        msg += (validateMsg['atcChangeContactValue'] + '\n');
-//        result = false;
-//        $("div[id=lblContactEmpTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//    } else if (frm119['PassCanChange'] == '') {
-//        msg += (validateMsg['rblPassCanChangeValue'] + '\n');
-//        result = false;
-//        $("div[id=lblPassCanChangeTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//    } else if (frm119['PassCanChange'] == '1') {
-//        //若密碼能變更欄位選擇“能”：
-//        //	密碼長度及密碼更新頻率為必填
-//        //	若密碼長度 < 8，提示「密碼長度必須為不小於8的正整數」
-//        if (frm119['PassLength'] == '') {
-//            //密碼長度為必填
-//            msg += (validateMsg['txtPassLengthValue'] + '\n');
-//            result = false;
-//            $("div[id=lblPassLengthTitle]").find('span').addClass('font-red');
-//            if (msg != '') alert(msg);
-//            return result;
-//        } else if (frm119['PassLength'] < 8) {
-//            //密碼長度必須為不小於8的正整數
-//            msg += (validateMsg['txtPassLengthErrorValue'] + '\n');
-//            result = false;
-//            $("div[id=lblPassLengthTitle]").find('span').addClass('font-red');
-//            if (msg != '') alert(msg);
-//            return result;
-//        } else if (frm119['PassUpdateFreq'] == '') {
-//            //密碼更新頻率為必填
-//            msg += (validateMsg['ddlPassUpdateFreqValue'] + '\n');
-//            result = false;
-//            $("div[id=lblPassUpdateFreqTitle]").find('span').addClass('font-red');
-//            if (msg != '') alert(msg);
-//            return result;
-//        }
-//    }
-
-//    if (frm119['PassFormat'] == '') {
-//        msg += (validateMsg['ddlPassFormatValue'] + '\n');
-//        result = false;
-//        $("div[id=lblPassFormatTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//    } else if ($('#hidBpStation').val() == '' && frm119['NowPassword'] == '') {
-//        msg += (validateMsg['txtNowPasswordValue'] + '\n');
-//        result = false;
-//        $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//    } else if (frm119['PersonalUse'] == '') {
-//        msg += (validateMsg['rblPersonalUseValue'] + '\n');
-//        result = false;
-//        $("div[id=lblPersonalUseTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//    } else if ($('#hidBpStation').val() == '' && validationD1(data) != '') {
-//        result = false;
-//        alert(validationD1(data));
-//        return result;
-//    } else if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1) && CheckAccountInfo(frm119['B2BUrl'], frm119['AccountName'], frm119['SubAccountName']) > 0) {//該用戶已經存在！
-//        msg += (validateMsg['accountError'] + '\n');
-//        result = false;
-//        //$("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
-//        if (msg != '') alert(msg);
-//        return result;
-//    }
-
-//    if (msg != '') alert(msg);
-
-//    return result;
-//}
-//function validationD1(data) {
-//    var msg = '';
-//    var frm119_D2 = data['FormData']['FRM119_D2'];
-
-//    $("div[id=lblWorkScopeItemIDTitle]").find('span').removeClass('font-red');
-//    $("div[id=lblWorkScopeName1]").find('span').removeClass('font-red');
-//    $("div[id=lblWorkScopeName2]").find('span').removeClass('font-red');
-
-//    //確認是否有選取
-//    if (frm119_D2.length == 0) {
-//        msg += (validateMsg['cb1WorkScopeIDValue'] + '\n');
-//        result = false;
-//        $("div[id=lblWorkScopeItemIDTitle]").find('span').addClass('font-red');
-//        if (msg != '')
-//            return msg;
-//    } else {
-//        //WorkScopeID 一、接收、確認/回覆資訊
-//        var checkCount1 = 0;
-//        var checkCount2 = 0;
-//        //判斷其他是否有填寫textBox
-//        for (var i = 0; i < frm119_D2.length; i++) {
-//            if (frm119_D2[i]['WorkScopeID'] == '1' && frm119_D2[i]['WorkScopeItemID'] == '10' && frm119_D2[i]['WorkScopeItemName'] == '') checkCount1++;
-//            if (frm119_D2[i]['WorkScopeID'] == '2' && frm119_D2[i]['WorkScopeItemID'] == '10' && frm119_D2[i]['WorkScopeItemName'] == '') checkCount2++;
-//        }
-//        if (checkCount1 > 0) {
-//            msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
-//            result = false;
-//            $("div[id=lblWorkScopeName1]").find('span').addClass('font-red');
-//            if (msg != '')
-//                return msg;
-//        }
-//        if (checkCount2 > 0) {
-//            msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
-//            result = false;
-//            $("div[id=lblWorkScopeName2]").find('span').addClass('font-red');
-//            if (msg != '')
-//                return msg;
-//        }
-
-//    }
-
-//    return msg;
-//}

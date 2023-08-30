@@ -83,7 +83,7 @@ public class eForm119 : YZServiceHandler
         return dt;
     }
     /// <summary>
-    ///判斷是否已有核准人員SQL語法
+    ///判斷是否已有核准人員SQL語法 (使用帳號功能使用)
     /// </summary>
     /// <param name="b2bUrl"></param>
     /// <param name="accountName"></param>
@@ -92,12 +92,12 @@ public class eForm119 : YZServiceHandler
     /// <param name="permitDeptNo"></param>
     /// <param name="permitEmpNo"></param>
     /// <returns></returns>
-    public DataTable GetApplyInfo(HttpContext context)
+    public DataTable CheckAccountInfo(HttpContext context)
     {
         DataTable dt = new DataTable();
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form119Data>();
-        dt = _frmSrv.GetApplyInfo(formData.FRM119.b2bUrl, formData.FRM119.accountName, formData.FRM119.subAccountName, formData.FRM119.permitCoCode, formData.FRM119.permitDeptNo, formData.FRM119.permitEmpNo);
+        dt = _frmSrv.CheckAccountInfo(formData.FRM119.b2bUrl, formData.FRM119.accountName, formData.FRM119.subAccountName, formData.FRM119.permitCoCode, formData.FRM119.permitDeptNo, formData.FRM119.permitEmpNo);
         return dt;
     }
 

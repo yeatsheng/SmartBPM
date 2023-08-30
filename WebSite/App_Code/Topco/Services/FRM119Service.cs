@@ -111,7 +111,7 @@ public class FRM119Service
     }
 
     /// <summary>
-    ///判斷是否已有核准人員SQL語法
+    ///判斷是否已有核准人員SQL語法 (使用帳號功能使用)
     /// </summary>
     /// <param name="b2bUrl"></param>
     /// <param name="accountName"></param>
@@ -120,7 +120,7 @@ public class FRM119Service
     /// <param name="permitDeptNo"></param>
     /// <param name="permitEmpNo"></param>
     /// <returns></returns>
-    public DataTable GetApplyInfo(string b2bUrl, string accountName, string subAccountName, string permitCoCode, string permitDeptNo, string permitEmpNo)
+    public DataTable CheckAccountInfo(string b2bUrl, string accountName, string subAccountName, string permitCoCode, string permitDeptNo, string permitEmpNo)
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -128,7 +128,7 @@ public class FRM119Service
             var sqlParamsCoCodeList = new { B2BUrl = b2bUrl, AccountName = accountName, SubAccountName = subAccountName, PermitCoCode = permitCoCode, PermitDeptNo = permitDeptNo, PermitEmpNo = permitEmpNo };
             var sqlCoCodeList = string.Format(@"
                                               SELECT COUNT(*) 
-                                              FROM FRM119_R2 
+                                              FROM FRM118_R2 
                                               WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName 
 		                                            AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
 		                                            AND (Status is NULL or Status = 1)
@@ -165,9 +165,7 @@ public class FRM119Service
 
         return dtResult;
     }
-
-
-
+    
     /// <summary>
     /// 取得窗口人員 (取得公司別的群組資料SQL語法)
     /// </summary>
@@ -206,30 +204,6 @@ public class FRM119Service
         }
 
         return dtResult;
-    }
-    ///// <summary>
-    /////判斷是否已存在相同B2B網址、帳號總號及個別帳號
-    ///// </summary>
-    ///// <param name="url"></param>
-    ///// <param name="account"></param>
-    ///// <param name="subAccount"></param>
-    ///// <returns></returns>
-    //public DataTable CheckAccountInfo(string url, string account, string subAccount)
-    //{
-    //    DataTable dtResult = new DataTable();
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        var sqlParams = new { Url = url, Account = account, SubAccount = subAccount };
-    //        var sql = string.Format(@"
-    //                                    SELECT B2BUrl, AccountName, SubAccountName 
-    //                                    FROM FRM118_R1 
-    //                                    WHERE B2BUrl　= @Url AND  AccountName = @Account AND SubAccountName = @SubAccount
-    //                                ");
-    //        dtResult = ee.ExecuteDataTable(sql, sqlParams);
-    //    }
-
-    //    return dtResult;
-    //}
-
+    } 
     #endregion
 }
