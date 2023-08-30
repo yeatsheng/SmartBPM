@@ -33,7 +33,7 @@ function applyDoTransaction(data) {
     }
 
 
-
+    debugger;
     var OurSideIdentityId = frm106['OurSideIdentityId'];//對方身分
     var ContractTargetId = frm106['ContractTargetId'];//標的
     var ContractTypeId = frm106['ContractTypeId'];//保密非保密(NOTK/K)
