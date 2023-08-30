@@ -14,6 +14,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform119/UcAtcChangeContact.ascx" TagPrefix="uc3" TagName="UcAtcChangeContact" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform119/UcAtcB2BNameInfo.ascx" TagPrefix="uc3" TagName="UcAtcB2BNameInfo" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -88,8 +89,12 @@
         tableD3.SetGridAttr(d3Table, trCounts: 1);
         //公司/網域名稱
         lblB2BNameTitle.Text = PageLangs.Get("eform119_lblB2BNameTitle", "公司/網域名稱");
-        ddlB2BName.XDataBind = ddlB2BName.GetBPMBindingString(d3Table);
-        hidB2B.HiddenExpress = string.Format("javascript('B2BNameValueChange',{0})", ddlB2BName.XDataBind);
+        //ddlB2BName.XDataBind = ddlB2BName.GetBPMBindingString(d3Table);
+        //hidB2B.HiddenExpress = string.Format("javascript('B2BNameValueChange',{0})", ddlB2BName.XDataBind);
+        atcB2BName.XDataBind = atcB2BName.GetBPMBindingString(d3Table);
+        UcAtcB2BNameInfo.CoCode = LoginUser.CoCode;
+        UcAtcB2BNameInfo.DataBind();
+        hidB2B.HiddenExpress = string.Format("javascript('B2BNameInfoValueChange',{0})", ddlChangeType.XDataBind);
         ///共用區塊
         lblB2BUrl.XDataBind = lblB2BUrl.GetBPMBindingString(d3Table);
         lblAccountName.XDataBind = lblAccountName.GetBPMBindingString(d3Table);
@@ -125,7 +130,7 @@
         lblChangeContactEmpTitle2.InnerText = PageLangs.Get("eform119_lblContactEmailTitle2", "窗口人員");
         UAtcChangeContact.CoCode = LoginUser.CoCode;
         UAtcChangeContact.DataBind();
-        hidChangeContactEmpNo.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0})", ddlB2BName.XDataBind);
+        hidChangeContactEmpNo.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0})", ddlChangeType.XDataBind);
 
         hidChangeContactEmpNo.XDataBind = hidChangeContactEmpNo.GetBPMBindingString(d3Table);
         hidChangeContactEmpName.XDataBind = hidChangeContactEmpName.GetBPMBindingString(d3Table);
@@ -191,23 +196,23 @@
         rptWorkScope2.DataBind();
 
         //公司/網域名稱-初始化
-        System.Data.DataTable dt = new System.Data.DataTable();
-        dt = srv.GetB2BNameInfo(LoginUser.CoCode);
-        ListItem list = new ListItem();
-        foreach (System.Data.DataRow row in dt.Rows)
-        {
-            ListItem listitem = new ListItem(row["B2BName"].ToString(), row["B2BName"].ToString());
-            listitem.Attributes.Add("data-B2BUrl", row["B2BUrl"].ToString());
-            listitem.Attributes.Add("data-AccountName", row["AccountName"].ToString());
-            listitem.Attributes.Add("data-SubAccountName", row["SubAccountName"].ToString());
-            listitem.Attributes.Add("data-ContactCoCode", row["ContactCoCode"].ToString());
-            listitem.Attributes.Add("data-ContactDeptNo", row["ContactDeptNo"].ToString());
-            listitem.Attributes.Add("data-ContactDeptName", row["ContactDeptName"].ToString());
-            listitem.Attributes.Add("data-ContactEmpNo", row["ContactEmpNo"].ToString());
-            listitem.Attributes.Add("data-ContactEmpName", row["ContactEmpName"].ToString());
-            listitem.Attributes.Add("data-ContactEmail", row["ContactEmail"].ToString());
-            ddlB2BName.Items.Add(listitem);
-        }
+        //System.Data.DataTable dt = new System.Data.DataTable();
+        //dt = srv.GetB2BNameInfo(LoginUser.CoCode);
+        //ListItem list = new ListItem();
+        //foreach (System.Data.DataRow row in dt.Rows)
+        //{
+        //    ListItem listitem = new ListItem(row["B2BName"].ToString(), row["B2BName"].ToString());
+        //    listitem.Attributes.Add("data-B2BUrl", row["B2BUrl"].ToString());
+        //    listitem.Attributes.Add("data-AccountName", row["AccountName"].ToString());
+        //    listitem.Attributes.Add("data-SubAccountName", row["SubAccountName"].ToString());
+        //    listitem.Attributes.Add("data-ContactCoCode", row["ContactCoCode"].ToString());
+        //    listitem.Attributes.Add("data-ContactDeptNo", row["ContactDeptNo"].ToString());
+        //    listitem.Attributes.Add("data-ContactDeptName", row["ContactDeptName"].ToString());
+        //    listitem.Attributes.Add("data-ContactEmpNo", row["ContactEmpNo"].ToString());
+        //    listitem.Attributes.Add("data-ContactEmpName", row["ContactEmpName"].ToString());
+        //    listitem.Attributes.Add("data-ContactEmail", row["ContactEmail"].ToString());
+        //    ddlB2BName.Items.Add(listitem);
+        //}
     }
 </script>
 <!DOCTYPE html>
@@ -500,9 +505,12 @@
                                                 <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <aspxform:XDropDownList ID="ddlB2BName" runat="server" CssClass="w-100 " DataTextField="B2BName" DataValueField="B2BName">
-                                                </aspxform:XDropDownList>
-
+                                                <%--  <aspxform:XDropDownList ID="ddlB2BName" runat="server" CssClass="w-25 " DataTextField="B2BName" DataValueField="B2BName">
+                                                </aspxform:XDropDownList>--%>
+                                                <div id="divAtcB2BNameData" class="w-100">
+                                                    <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo" />
+                                                </div>
+                                                <aspxform:XTextBox ID="atcB2BName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidB2B" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidContactCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidContactDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -651,7 +659,7 @@
                                         </div>
 
                                     </td>
-                                    <td class="col-1 align-middle">
+                                    <td class="col-1 align-middle" id="divDel">
                                         <button id="btnDel" type="button" class="btn btn-danger" onclick="delD3Row(this);"><%=PageLangs.Get("eform039_D1DelItem", "刪除")%></button>
                                     </td>
                                 </tr>
