@@ -778,6 +778,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                                 if (ChangeColumnType[i] === '3') {
                                     GetWorkItems($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewJobType[i]);
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
+                                    $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').before('<br>');
                                     GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i]);
                                 }
                                 if (ChangeColumnType[i] === '4') {

@@ -577,7 +577,8 @@
                                 var row = agent.FormTablesByName.FRM036_D1.Rows[i];
                                 var projdate = row['OldDocDate'];
                                 var projno = row['ProjectNo'];
-                                GetWorkData(projdate, projno, $("div[id=divdata]").eq(i));
+                                var reportno = row['ReportNo'];
+                                GetWorkData(projdate, projno, $("div[id=divdata]").eq(i), reportno);
                             }           
                         }       
                     }
