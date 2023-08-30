@@ -157,10 +157,21 @@ $(document).ready(function () {
 
                     //將要寫入的資料補充進去
                     if (data.BpStation == "") {
-                        TOPCO.setFormValue(formId, 'MisAdminBpRoleId', data.MisAdminBpRoleId);
-                        TOPCO.setFormValue(formId, 'DestinationUserH', data.DestinationUserH);
-                        TOPCO.setFormValue(formId, 'DestinationUserA', data.DestinationUserA);                             
+                                               
                     }   
+                    var resultData = JSON.parse(result);
+                    if (resultData == null) {
+                        doTransactionresult = false;
+                        return;
+                    }
+                    //更新各節點簽核人員
+                    for (let i = 0; i < Object.keys(resultData).length; i++) {
+                        var key = Object.keys(resultData)[i];
+                        var val = resultData[key];
+                        if (val != null) {
+                            TOPCO.setFormValue(formId, key, val);
+                        }
+                    }
 
                 } catch (e) {
                     doTransactionresult = false;

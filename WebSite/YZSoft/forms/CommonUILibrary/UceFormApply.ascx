@@ -120,10 +120,11 @@
         },
         afterSave: function (actioName, result) {
 
-            if (TOPCO.isSimulationMode() === true) return true;
+            var isGoToInBoxAfterSave = '<%= IsGoToInBoxAfterSave %>'.toLowerCase() == true.toLocaleString();
+
+            if (TOPCO.isSimulationMode() === true || isGoToInBoxAfterSave === false) return true;
 
             var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
-
             if (result.success === true && (TOPCO.isDoneToInBox === undefined || TOPCO.isDoneToInBox === true)) {
                 TOPCO.showLoading();
                 TOPCO.gotoInBox(inboxType);
@@ -296,6 +297,10 @@
     }
 
     function beforeApprove(obj) {
+
+        var isShowChairmanFonfirm = '<%= IsShowGroupManConfirm %>'.toLowerCase() == true.toLocaleString();
+        if (!isShowChairmanFonfirm) return Approve(obj);
+
         if ($('#Custom_ReportTo_XButton').length === 0 || $('#Custom_ReportTo_XButton').hasClass('d-none') === true) return Approve(obj);
 
         TOPCO.Approve = obj;

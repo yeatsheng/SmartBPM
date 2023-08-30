@@ -26,12 +26,23 @@
 
                 //將要寫入的資料補充進去
                 if (data.BpStation == "") {
-                    TOPCO.setFormValue('FRM021', 'DestinationUserP', data.DestinationUserP);
-                    TOPCO.setFormValue('FRM021', 'DestinationUserH', data.DestinationUserH);
-                    TOPCO.setFormValue('FRM021', 'DestinationUserA', data.DestinationUserA);
-                    TOPCO.setFormValue('FRM021', 'AccountingLeader', data.AccountingLeader);
-                    TOPCO.setFormValue('FRM021', 'CFO', data.CFO);
+                
                 }
+
+                var resultData = JSON.parse(result);
+                if (resultData == null) {
+                    doTransactionresult = false;
+                    return;
+                }
+                //更新各節點簽核人員
+                for (let i = 0; i < Object.keys(resultData).length; i++) {
+                    var key = Object.keys(resultData)[i];
+                    var val = resultData[key];
+                    if (val != null) {
+                        TOPCO.setFormValue('FRM021', key, val);
+                    }
+                }
+
                 //action為送件則略過集董簽核
                 if ($('#hidIsReportToChairman').val() == 'NO') {
                     var groupChairman = $('#hidGroupChairman').val();

@@ -38,11 +38,21 @@
                         if (!isConfirm) return;
                     }
                     setValue();
-                    TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
-                    TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
-                    TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
-                    TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
+                var resultData = JSON.parse(result);
+                if (resultData == null) {
+                    doTransactionresult = false;
+                    return;
+                }
+                //更新各節點簽核人員
+                for (let i = 0; i < Object.keys(resultData).length; i++) {
+                    var key = Object.keys(resultData)[i];
+                    var val = resultData[key];
+                    if (val != null) {
+                        TOPCO.setFormValue('FRM031', key, val);
+                    }
+                }
+
                 if (bpStation == "D") {
                     //多位接案人狀況
                     //var disposelist = [];
