@@ -56,15 +56,17 @@ function DoTransaction(data) {
         if (!isConfirm) return false;
     }
 
-   
 
+    debugger;
     //TOPCO.showLoading();
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM001', 'DestinationUserA', resultData.DestinationUserA);
-    TOPCO.setFormValue('FRM001', 'DestinationUserB', resultData.cosignusers);
+    
     TOPCO.setFormValue('FRM001', 'Area', labelText);
 
-   
+    if (bpStation === "") {
+        TOPCO.setFormValue('FRM001', 'DestinationUserB', resultData.cosignusers);
+    }
 
 
     return true;

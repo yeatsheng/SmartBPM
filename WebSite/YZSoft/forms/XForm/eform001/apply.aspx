@@ -24,6 +24,13 @@
         hidBpStation.Value = bpStation;
         // 多國語處理
         InitializeLang();
+        
+
+        if (Request["did"] != null)//草稿
+        {
+            rblAreaId.Enabled = false;//出差地區
+        }
+       
 
         if (Request["tid"] != null)
         {
@@ -146,9 +153,9 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblAreaId" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="AreaIdOptions" Text="國內" Selected="True"></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblAreaId_2" type="radio" name="AreaIdOptions" Text="國外"></asp:ListItem>
+                            <aspxform:XRadioButtonList ID="rblAreaId" runat="server" RepeatDirection="Horizontal" >
+                                <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="AreaIdOptions" Text="國內" Selected="True" ></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblAreaId_2" type="radio" name="AreaIdOptions" Text="國外" ></asp:ListItem>
                             </aspxform:XRadioButtonList>
                         </div>
                         <div class="col-2 Title bg-gray">
