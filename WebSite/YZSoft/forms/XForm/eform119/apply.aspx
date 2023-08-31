@@ -130,7 +130,7 @@
         lblChangeContactEmpTitle2.InnerText = PageLangs.Get("eform119_lblContactEmailTitle2", "窗口人員");
         UAtcChangeContact.CoCode = LoginUser.CoCode;
         UAtcChangeContact.DataBind();
-        hidChangeContactEmpNo.HiddenExpress = string.Format("javascript('SourceControlTypeValueChange',{0})", ddlChangeType.XDataBind);
+        hidChangeContactEmpNo.HiddenExpress = string.Format("javascript('ChangeContactEmpNoValueChange',{0})", ddlChangeType.XDataBind);
 
         hidChangeContactEmpNo.XDataBind = hidChangeContactEmpNo.GetBPMBindingString(d3Table);
         hidChangeContactEmpName.XDataBind = hidChangeContactEmpName.GetBPMBindingString(d3Table);
@@ -505,7 +505,7 @@
                                                 <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <%--  <aspxform:XDropDownList ID="ddlB2BName" runat="server" CssClass="w-25 " DataTextField="B2BName" DataValueField="B2BName">
+                                              <%--  <aspxform:XDropDownList ID="ddlB2BName" runat="server" CssClass="w-25 " DataTextField="B2BName" DataValueField="B2BName">
                                                 </aspxform:XDropDownList>--%>
                                                 <div id="divAtcB2BNameData" class="w-100">
                                                     <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo" />

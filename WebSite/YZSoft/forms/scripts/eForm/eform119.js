@@ -434,7 +434,7 @@ function atcChangeContactValueChange(e, row, text) {//UcAtcChangeContact擴充�
 }
 
 //異動欄位切換帶出原始資料控件 AutoComplete
-function SourceControlTypeValueChange(val, e, target) {
+function ChangeContactEmpNoValueChange(val, e, target) {
     //明細內自動完成特殊寫法
     var $tr = $(target).parent().parent();
     var $table = $tr.find('div#divAtcSourceData table');

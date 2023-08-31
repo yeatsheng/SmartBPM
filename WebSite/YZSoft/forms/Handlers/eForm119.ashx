@@ -56,7 +56,7 @@ public class eForm119 : YZServiceHandler
 
 
     /// <summary>
-    ///取得B2B帳號資訊SQL語法
+    ///使用帳號功能-取得B2B帳號資訊SQL語法
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
@@ -65,11 +65,11 @@ public class eForm119 : YZServiceHandler
         DataTable dt = new DataTable();
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form119Data>();
-        dt = _frmSrv.GetB2BAcountInfo(formData.FRM119.cocode);
+        dt = _frmSrv.GetB2BAcountInfo(formData.FRM119.CoCode);
         return dt;
     }
     /// <summary>
-    ///取得窗口申請執行之作業範圍
+    ///使用帳號功能-取得窗口申請執行之作業範圍
     /// </summary>
     /// <param name="workscopeid"></param>
     /// <param name="eformid"></param>
@@ -79,31 +79,12 @@ public class eForm119 : YZServiceHandler
         DataTable dt = new DataTable();
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form119Data>();
-        dt = _frmSrv.GetWorkScope(formData.FRM119.workscopeid, formData.FRM119.eformid);
+        dt = _frmSrv.GetWorkScope(formData.FRM119.WorkScopeID, formData.FRM119.eFormid);
         return dt;
     }
+        
     /// <summary>
-    ///判斷是否已有核准人員SQL語法 (使用帳號功能使用)
-    /// </summary>
-    /// <param name="b2bUrl"></param>
-    /// <param name="accountName"></param>
-    /// <param name="subAccountName"></param>
-    /// <param name="permitCoCode"></param>
-    /// <param name="permitDeptNo"></param>
-    /// <param name="permitEmpNo"></param>
-    /// <returns></returns>
-    public DataTable CheckAccountInfo(HttpContext context)
-    {
-        DataTable dt = new DataTable();
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form119Data>();
-        dt = _frmSrv.CheckAccountInfo(formData.FRM119.b2bUrl, formData.FRM119.accountName, formData.FRM119.subAccountName, formData.FRM119.permitCoCode, formData.FRM119.permitDeptNo, formData.FRM119.permitEmpNo);
-        return dt;
-    }
-
-
-            /// <summary>
-    ///取得公司/網域名稱資訊SQL語法
+    ///異動資料-取得公司/網域名稱資訊SQL語法
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
@@ -115,6 +96,27 @@ public class eForm119 : YZServiceHandler
         dt = _frmSrv.GetB2BNameInfo(formData.FRM119.CoCode);
         return dt;
     }
+
+
+
+    /// <summary>
+    ///判斷是否已有核准人員SQL語法 (使用帳號功能使用)
+    /// </summary>
+    /// <param name="b2bUrl"></param>
+    /// <param name="accountName"></param>
+    /// <param name="subAccountName"></param>
+    /// <param name="permitCoCode"></param>
+    /// <param name="permitDeptNo"></param>
+    /// <param name="permitEmpNo"></param>
+    /// <returns></returns>
+    //public DataTable CheckAccountInfo(HttpContext context)
+    //{
+    //    DataTable dt = new DataTable();
+    //    var yzReq = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form119Data>();
+    //    dt = _frmSrv.CheckAccountInfo(formData.FRM119.b2bUrl, formData.FRM119.accountName, formData.FRM119.subAccountName, formData.FRM119.permitCoCode, formData.FRM119.permitDeptNo, formData.FRM119.permitEmpNo);
+    //    return dt;
+    //}
 
 
 
