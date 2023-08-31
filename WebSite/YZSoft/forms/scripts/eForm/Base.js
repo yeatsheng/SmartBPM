@@ -11,6 +11,8 @@ TOPCO = {
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
     FnAfterSave: undefined,//暫存後事件
+    FnAfterRecedeApply: undefined,// 退回申請人後事件
+    FnAfterRecedeOther: undefined,//退回指定退件人後事件
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () {
@@ -312,6 +314,7 @@ TOPCO = {
         }
     },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
+        if (msg === undefined) return;
         TOPCO.initSwal(function () {
             msg = msg.replaceAll('\n', '<br>');
             Swal.fire({
@@ -550,7 +553,30 @@ TOPCO = {
         $acTableObj.find('input').val('');
         $result.remove();
         AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
-    }//清空自動完成舊資料來源選項(配合CacheName)
+    },//清空自動完成舊資料來源選項(配合CacheName)
+    stepRollBack: function () {
+
+        var info = TOPCO.getUrlParams();
+        var postData = {
+            TaskID: info.tid,
+            StepID: info.pid,
+        };
+
+        TOPCO.showLoading(true);
+        TOPCO.ajax('../../Handlers/Shared.ashx?method=StepRollBack', postData);
+        TOPCO.showLoading(false);
+    },//將剛發出的流程回朔
+    gotoWebGUI: function (url) {
+        var link = $('<a>', {
+            href: url,
+            target: '_blank',
+            text: 'Link Text',
+            class: 'd-none'
+        });
+        $('body').append(link);
+        setTimeout(function () { TOPCO.gotoInBox(); }, 5000);
+        $(link)[0].click();
+    }
 };
 
 try {
@@ -757,7 +783,15 @@ agent.on({
 
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
-        if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
+        try {
+            if (TOPCO.FnAfterPost !== undefined && TOPCO.FnAfterPost(info) === false) {
+                TOPCO.stepRollBack();
+                return;
+            }
+        } catch (e) {
+            TOPCO.stepRollBack();
+            throw e;
+        }
     },
     afterSave: function (actioName, result) {
         if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
