@@ -17,6 +17,7 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        IsContractForm = true;
         var masterTable = "FRM005";
         var srv = new FRM005Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform005_FormName", "簽呈");
@@ -95,7 +96,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform005.js?20230607001"></script>
+    <script src="../../scripts/eForm/eform005.js?20230725001"></script>
 
     <style>
         .ddlhei {
