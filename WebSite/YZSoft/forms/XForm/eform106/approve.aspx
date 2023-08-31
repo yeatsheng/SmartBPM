@@ -591,7 +591,7 @@
         }
 
         .txtOurSideItemStyle { /*關企共簽text*/
-            margin-left: 316px;
+            margin-left: 170px;
             margin-top: -58px;
         }
         .txtStyle { /*標的使用text*/
@@ -640,16 +640,16 @@
 
         }
         .txtOurResponsibilities1A_OtherDescStyle {
-            margin-left: 320px;
-            margin-bottom: 6px;
+            margin-left: 76px;
+            margin-bottom: -72px;
         }
         .dtpOurResponsibilitiesStartDate1A {
-            margin-left: 450px;
-            margin-bottom: 5px;
+            margin-left: 78px;
+            margin-bottom: -20px;
         }
         .dtpOurResponsibilitiesEndDate1A {
-            margin-left: 600px;
-            margin-bottom: 5px;
+            margin-left: 217px;
+            margin-bottom: -20px;
         }
         
         .txtPerfBondProjectPeriodQuotaStyle { /*1B履約擔保工程期間額度text*/

@@ -12,7 +12,6 @@ $(document).ready(function () {
 });
 
 
-
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
     
@@ -1036,12 +1035,16 @@ function OurResponsibilitiesId1AValueChange(val, e, target) {
         //showDateS.style.display = "block";
         document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "block";
         document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "block";
+
+
     }
     else {
         //var showDateS = document.getElementById("dtpOurResponsibilitiesStartDate1A") + '~';
         //showDateS.style.display = "none";
         document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "none";
         document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "none";
+
+
         $('#dtpOurResponsibilitiesStartDate1A input').val('');
         $('#dtpOurResponsibilitiesEndDate1A input').val('');
     }
@@ -1067,6 +1070,22 @@ function IsSetLimitofOurTotalLiability1AValueChange(val, e, target) {
 }
 
 //1b
+function IsJointBiddingOrContractingValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+
+    //if (val == "4") {
+    //    $('#txtPricingModel_OtherDesc input').attr('disabled', false);
+
+    //}
+    //else {
+    //    $('#txtPricingModel_OtherDesc input').attr('disabled', true);
+    //    $('#txtPricingModel_OtherDesc input').val('');
+    //}
+
+
+    return true;
+}
+
 function OurResponsibilitiesId1BValueChange(val, e, target) {
     if (val.includes("5")) {
         $('#dtpOurResponsibilitiesStartDate1B input').attr('disabled', false);
@@ -2516,7 +2535,7 @@ function TypeId2CValueChange(val, e, target) {
         $('#rblNonOrderTypeId_1 input').attr('disabled', false);
         $('#rblNonOrderTypeId_2 input').attr('disabled', false);
         $('#rblNonOrderTypeId_3 input').attr('disabled', false);
-
+        debugger;
         if (val == "2" && $hidNonOrderTypeValue == "內部顧問") {
             $('#txtOurOrderContent textarea').attr('disabled', true);
             $('#rblNonOrderTypeId input').attr('disabled', false);
@@ -2538,16 +2557,17 @@ function TypeId2CValueChange(val, e, target) {
             $('#txtNonOrder_OtherDesc input').attr('disabled', true);
 
             $('#txtOtherContent textarea').attr('disabled', true);
-
-            $('#txtOurOrderContent textarea').val('');;
+            $('#txtOurOrderContent textarea').val('');
             $('#txtIndustryUnivCoopProjectName input').val('');
             $('#txtIndustryUnivCoopTotalCost input').val('');
             $('#txtIndustryUnivCoopPaymentTerms input').val('');
             $('#dtpIndustryUnivCoopStartDate input').val('');
             $('#dtpIndustryUnivCoopEndDate input').val('');
-            $('#rblIndustryUnivCoopIPRId input').val('');
+            //$('#rblIndustryUnivCoopIPRId input').val('');
             $('#txtNonOrder_OtherDesc input').val('');
             $('#txtOtherContent textarea').val('');
+
+
         }
         else if (val == "2" && $hidNonOrderTypeValue == "產學合作") {
             $('#txtOurOrderContent textarea').attr('disabled', true);
@@ -2622,6 +2642,31 @@ function TypeId2CValueChange(val, e, target) {
     
     else
     {
+        $('#rblNonOrderTypeId_1 input').attr('disabled', true);
+        $('#rblNonOrderTypeId_2 input').attr('disabled', true);
+        $('#rblNonOrderTypeId_3 input').attr('disabled', true);
+        
+        $('#rblNonOrderTypeId input').attr('disabled', true);
+        $('#txtOurOrderContent textarea').attr('disabled', true);
+        $('#rblNonOrderTypeId input').attr('disabled', true);
+        $('#txtInternalConsMatters input').attr('disabled', true);
+        $('#txtInternalConsFee input').attr('disabled', true);
+        $('#txtInternalConsPaymentTerms input').attr('disabled', true);
+        $('#dtpInternalConsStartDate input').prop('disabled', true);
+        $('#dtpInternalConsEndDate input').prop('disabled', true);
+        $('#txtIndustryUnivCoopProjectName input').attr('disabled', true);
+        $('#txtIndustryUnivCoopTotalCost input').attr('disabled', true);
+        $('#txtIndustryUnivCoopPaymentTerms input').attr('disabled', true);
+        $('#dtpIndustryUnivCoopStartDate input').prop('disabled', true);
+        $('#dtpIndustryUnivCoopEndDate input').prop('disabled', true);
+
+        $('#rblIndustryUnivCoopIPRId_1 input').attr('disabled', true);
+        $('#rblIndustryUnivCoopIPRId_2 input').attr('disabled', true);
+        $('#rblIndustryUnivCoopIPRId_3 input').attr('disabled', true);
+        $('#rblIndustryUnivCoopIPRId_4 input').attr('disabled', true);
+        $('#txtNonOrder_OtherDesc input').attr('disabled', true);
+        $('#txtOtherContent textarea').attr('disabled', true);
+
         $('#txtOurOrderContent textarea').val('');
         $('#rblNonOrderTypeId input').val('');
         $('#txtInternalConsMatters input').val('');
@@ -2642,8 +2687,11 @@ function TypeId2CValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+
+
 function NonOrderTypeIdValueChange(val, e, target) {
     if (val == "2A") {
+        debugger;
         $('#txtOurOrderContent textarea').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', false);
         $('#txtInternalConsMatters input').attr('disabled', false);
@@ -2674,6 +2722,8 @@ function NonOrderTypeIdValueChange(val, e, target) {
         $('#rblIndustryUnivCoopIPRId input').val('');
         $('#txtNonOrder_OtherDesc input').val('');
         $('#txtOtherContent textarea').val('');
+        $('#rblIndustryUnivCoopIPRId input').val('');//成果的智財權
+        $('#txtIndustryUnivCoopIPR_OtherDesc input').val('');
     }
     else if (val == "2B") {
         $('#txtOurOrderContent textarea').attr('disabled', true);
@@ -2743,10 +2793,11 @@ function NonOrderTypeIdValueChange(val, e, target) {
         $('#dtpIndustryUnivCoopEndDate input').val('');
         $('#rblIndustryUnivCoopIPRId input').val('');
         
-
+        $('#rblIndustryUnivCoopIPRId_4 input').val();//成果的智財權
+        $('#txtIndustryUnivCoopIPR_OtherDesc input').val('');
     }
     else {
-
+        $('#txtNonOrder_OtherDesc input').attr('disabled', true);
     }
 
 
@@ -2754,6 +2805,14 @@ function NonOrderTypeIdValueChange(val, e, target) {
     return true;
 }
 function IndustryUnivCoopIPRIdValueChange(val, e, target) {
+    if (val == "4") {
+        $('#txtIndustryUnivCoopIPR_OtherDesc input').attr('disabled', false);
+    }
+    else {
+        $('#txtIndustryUnivCoopIPR_OtherDesc input').attr('disabled', true);
+        $('#txtIndustryUnivCoopIPR_OtherDesc input').val('');
+    }
+
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
@@ -2767,7 +2826,7 @@ function LeaseSubjectMatterIdValueChange(val, e, target) {
     $txtLeaseSubjectMatterAddress.attr('disabled', val == "1" ? false : true);
     $txtLeaseSubjectMatterAddress.val(val != "3" ? '' : '');
 
-    $txtLeaseSubjectMatter_OtherDesc.attr('disabled', val == "1" ? false : true);
+    $txtLeaseSubjectMatter_OtherDesc.attr('disabled', val == "3" ? false : true);
 
     $rblLeasePurposeInputs.prop('checked', false).attr('disabled', true);
 
@@ -2895,6 +2954,15 @@ function CreditBankGuarIdValueChange(val, e, target) {
         selectedValues.push($(this).next('label:first').html());
     });
     $(target).find('input').val(selectedValues.join('; '));
+
+    if (val.includes("4")) {
+        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', false);
+    }
+    else {
+        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
+        $('#txtCreditBankGuar_OtherDesc input').val('');
+    }
+
     return true;
 }
 //5a
@@ -3070,3 +3138,14 @@ function sendAjaxRequest(url, callback) {
     xhr.open("GET", url, true);
     xhr.send();
 }
+
+window.onload = function () {
+    debugger;
+    var dropdown = document.getElementById('ext-element-6');
+    if (dropdown !== null) {
+        dropdown.disabled = true;
+    } else {
+        
+    }
+};
+
