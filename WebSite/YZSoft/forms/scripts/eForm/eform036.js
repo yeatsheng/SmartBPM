@@ -544,7 +544,7 @@ function GetFormData(doctype) {
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date + '&Systemsubid=' + systemsubid,
+        url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type  + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date + '&Systemsubid=' + systemsubid,
         success: function (result) {
             var data = JSON.parse(result);
             if (data.success === false || data.length === 0) {
