@@ -768,7 +768,8 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     else if (change === 'DropDownList') {
                         $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').show();
                         if (SystemId === '3') {
-                            GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewWeek[i]);
+                            if (SystemsubId === '2')
+                                GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewWeek[i]);
                             if (SystemsubId === '3' || SystemsubId === '4') {
                                 if (ChangeColumnType[i] === '2') {
                                     var $div = $.trim($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text());
@@ -1502,13 +1503,17 @@ function SetPlatFormName(target) {
         $(target).parent().find('#hidPlatFormName input').val('');
     }
 }
+function SetDate(target) {
+    var val = $(target).val();
+    $(target).parent().parent().parent().find('#hidFinishDate input').val(formatInputDate(new Date(val)));
+}
 function SetNewDate(target) {
     var val = $(target).val();
     var now = new Date(); //當前日期
     if (val === '' || val === undefined)
         val = formatInputDate(now);
     else
-        val = formatInputDate(new Date($(target).val()));
+        val = formatInputDate(new Date(val));
     $(target).parent().parent().parent().find('#hidChangeData1 textarea').val(val);
     var docdate = val.replace(/\//g, '');
     $(target).parent().parent().parent().parent().parent().parent().parent().find('#hidNewDocDate input').val(docdate); //異動後日期

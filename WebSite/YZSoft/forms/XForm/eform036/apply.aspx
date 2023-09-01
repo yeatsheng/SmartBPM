@@ -54,7 +54,7 @@
 
         ddlSystemId.XDataBind = ddlSystemId.GetBPMBindingString(masterTable);
         hidSystemName.XDataBind = hidSystemName.GetBPMBindingString(masterTable);
-        dtpFinishDate.XDataBind = dtpFinishDate.GetBPMBindingString(masterTable);
+        hidFinishDate.XDataBind = hidFinishDate.GetBPMBindingString(masterTable);
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
         rblReportClass.XDataBind = rblReportClass.GetBPMBindingString(masterTable);
@@ -238,7 +238,14 @@
                             <%=PageLangs.Get("EForm036_FinishDate", "需求完成日")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpFinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <%--<aspxform:XDateTimePicker ID="dtpFinishDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />--%>
+                            <div class="DateElement">
+                                <span class="datepicker-toggle">
+                                    <span class="datepicker-toggle-button"></span>
+                                    <input id="dtpFinishDate" type="date" class="datepicker-input" show-button-bar="false" onchange="SetDate(this)">
+                                </span>
+                            </div>
+                            <aspxform:XTextBox ID="hidFinishDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder mt-4">
@@ -537,13 +544,13 @@
             TOPCO.FnsReady.push(function () {
                 var now = new Date(); //當前日期
                 var today = formatInputDate(now);
-                $('#dtpFinishDate input').val(today);
 
                 TOPCO.lockRejectForm();
                 var master = agent.FormTablesByName.FRM036.Rows[0];
                 var systemid = master['SystemId'];
                 var systemsubid = master['ReportClass'];
                 var platformid = master['PlatFormId'];
+                var finishdate = master['FinishDate'];
                 var d1length = agent.FormTablesByName.FRM036_D1.Rows.length;
                 var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
                 var changecolumn = [];
@@ -559,6 +566,12 @@
                 var newweek = [];
                 var newproj = [];
                 var reportserino = [];
+                if (finishdate === undefined || undefined === '') {
+                    $('#dtpFinishDate').val(today.replaceAll("/", "-"));
+                }
+                else {
+                    $('#dtpFinishDate').val(formatInputDate(new Date(finishdate)).replaceAll("/", "-"));
+                }
                 $('input[name="btnAddD2"]').attr('onclick', 'GetControl(this)');
                 if ((systemid === '0' || systemid === '6') && platformid === '0')
                     $('#txtPlatFormName input').val(master['PlatFormName']);
