@@ -1,6 +1,6 @@
 ﻿var formId = "FRM106";
 
-
+debugger;
 $(document).ready(function () {
     TOPCO.FnBeforeDraft = function (data) {
         return applyDoTransaction(data);
@@ -77,14 +77,9 @@ function applyDoTransaction(data) {
 
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '') {
-        //ContractRequirementId
-        // 獲取原始文本框元素
         var originalTextElement = document.getElementById('lblContractUseTimes');
-        // 獲取原始文本框的值
         var value = originalTextElement.textContent;
-        // 去除引號和反斜杠符號
         var cleanedValue = value.replace(/"|\\/g, '');
-        // 將清理後的值轉換為數值
         var targetNumber = parseFloat(cleanedValue);
         //寫入筆數
         //targetTextElement.value = value;
@@ -92,11 +87,9 @@ function applyDoTransaction(data) {
     }
     
 
-    //var bpStation = $("#hfBpStation").val();
     $.ajax({
         type: 'Post',
         url: '../../Handlers/eForm106.ashx?DateFormat=text&method=DoTransaction',
-        //url: '../../Handlers/eForm106.ashx?method=DoTransaction',
         async: false,
         data: JSON.stringify(data['FormData']),
         success: function (result) {
@@ -1071,19 +1064,13 @@ function IsSetLimitofOurTotalLiability1AValueChange(val, e, target) {
 
 //1b
 function IsJointBiddingOrContractingValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-
-    //if (val == "4") {
-    //    $('#txtPricingModel_OtherDesc input').attr('disabled', false);
-
-    //}
-    //else {
-    //    $('#txtPricingModel_OtherDesc input').attr('disabled', true);
-    //    $('#txtPricingModel_OtherDesc input').val('');
-    //}
-
-
-    return true;
+    debugger;    
+    if (val == "Y") {
+        document.getElementById("lbl_1bremind").style.display = "block";     
+    }
+    else {
+        document.getElementById("lbl_1bremind").style.display = "none";
+    }
 }
 
 function OurResponsibilitiesId1BValueChange(val, e, target) {
@@ -1092,6 +1079,7 @@ function OurResponsibilitiesId1BValueChange(val, e, target) {
         $('#dtpOurResponsibilitiesEndDate1B input').attr('disabled', false);
         document.getElementById("dtpOurResponsibilitiesStartDate1B").style.display = "block";
         document.getElementById("dtpOurResponsibilitiesEndDate1B").style.display = "block";
+        document.getElementById("dtpdash1b").style.display = "block";
     }
     else {
         $('#dtpOurResponsibilitiesStartDate1B input').attr('disabled', true);
@@ -1100,6 +1088,7 @@ function OurResponsibilitiesId1BValueChange(val, e, target) {
         $('#dtpOurResponsibilitiesEndDate1B input').val('');
         document.getElementById("dtpOurResponsibilitiesStartDate1B").style.display = "none";
         document.getElementById("dtpOurResponsibilitiesEndDate1B").style.display = "none";
+        document.getElementById("dtpdash1b").style.display = "none";
     }
 
 
@@ -1277,7 +1266,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').attr('disabled', true);
         $('#txtOurWorkContentSite input').attr('disabled', true);
         $('#txtOurWorkContentCorTreatmentPlant input').attr('disabled', true);
-
+        $('#txtOurWorkContent_OtherDesc input').attr('disabled', true);
         $('#txtOurWorkContentCaseFullName input').val('');
         $('#txtOurWorkContentCapacity input').val('');
         $('#txtOurWorkContentSite input').val('');
@@ -1289,7 +1278,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').attr('disabled', true);
         $('#txtOurWorkContentSite input').attr('disabled', true);
         $('#txtOurWorkContentCorTreatmentPlant input').attr('disabled', true);
-
+        $('#txtOurWorkContent_OtherDesc input').attr('disabled', true);
         $('#txtOurWorkContentDeviceName input').val('');
         $('#txtOurWorkContentCapacity input').val('');
         $('#txtOurWorkContentSite input').val('');
@@ -1301,7 +1290,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').attr('disabled', false);
         $('#txtOurWorkContentSite input').attr('disabled', false);
         $('#txtOurWorkContentCorTreatmentPlant input').attr('disabled', true);
-
+        $('#txtOurWorkContent_OtherDesc input').attr('disabled', true);
         $('#txtOurWorkContentCaseFullName input').val('');
         $('#txtOurWorkContentDeviceName input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
@@ -1312,7 +1301,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').attr('disabled', true);
         $('#txtOurWorkContentSite input').attr('disabled', true);
         $('#txtOurWorkContentCorTreatmentPlant input').attr('disabled', false);
-
+        $('#txtOurWorkContent_OtherDesc input').attr('disabled', true);
         $('#txtOurWorkContentDeviceName input').val('');
         $('#txtOurWorkContentCapacity input').val('');
         $('#txtOurWorkContentSite input').val('');
@@ -1323,6 +1312,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').attr('disabled', true);
         $('#txtOurWorkContentSite input').attr('disabled', true);
         $('#txtOurWorkContentCorTreatmentPlant input').attr('disabled', true);
+        $('#txtOurWorkContent_OtherDesc input').attr('disabled', true);
         $('#txtOurWorkContentDeviceName input').val('');
         $('#txtOurWorkContentCaseFullName input').val('');
         $('#txtOurWorkContentCapacity input').val('');
@@ -1351,7 +1341,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentSite input').attr('disabled', true);
         $('#txtOurWorkContentCorTreatmentPlant input').attr('disabled', true);
         $('#txtOurWorkContent_OtherDesc input').attr('disabled', true);
-        $('#txtOurWorkContent_OtherDesc input').attr('disabled', true);
+        
         $('#txtOurWorkContentDeviceName input').val('');
         $('#txtOurWorkContentCaseFullName input').val('');
         $('#txtOurWorkContentCapacity input').val('');
@@ -1364,7 +1354,7 @@ function OurWorkContentIdValueChange(val, e, target) {
     return true;
 }
 function IsSetLimitofOurTotalLiability1CValueChange(val, e, target) {
-    if (val == "N") {
+    if (val == "Y") {
         $('#txtLimitofOurTotalLiabilityDesc1C input').attr('disabled', false);
         document.getElementById("txtLimitofOurTotalLiabilityDesc1C").style.display = "block";
         document.getElementById("lblTitl8_1C").style.display = "block";
@@ -1398,6 +1388,12 @@ function TransPatternId2AValueChange(val, e, target) {
         document.getElementById("chkCommAgencyAuthorizedAreaId_5").checked = false;
         document.getElementById("chkCommAgencyAuthorizedAreaId_6").checked = false;
 
+        $('#rblIsSpotDistributionExclusive_Y input').attr('disabled', false);
+        $('#rblIsSpotDistributionExclusive_N input').attr('disabled', false);
+        $('#rblSpotDistributionExclusiveItemId_0 input').attr('disabled', false);
+        $('#rblSpotDistributionExclusiveItemId_1 input').attr('disabled', false);
+        $('#rblSpotDistributionExclusiveItemId_2 input').attr('disabled', false);
+
     }
     else if (val == "2") {//佣金代理	
         document.getElementById("div_brokerage").style.display = "block";
@@ -1423,7 +1419,7 @@ function TransPatternId2AValueChange(val, e, target) {
         
 
     }
-    else if (val == "3") {//代工
+    else if (val == "3" || val == "4") {//代工4、採購3
         document.getElementById("div_PurchasingOEM").style.display = "block";
         document.getElementById("div_PurchasingOEM2").style.display = "block";
         document.getElementById("div_SpotDistribution").style.display = "none";
@@ -1439,7 +1435,7 @@ function TransPatternId2AValueChange(val, e, target) {
         document.getElementById("chkCommAgencyAuthorizedAreaId_6").checked = false;
 
     }
-    else if (val == "4") {
+    else if (val == "5") {
         document.getElementById("div_brokerage").style.display = "none";
         document.getElementById("div_brokerage2").style.display = "none";
         document.getElementById("div_PurchasingOEM").style.display = "none";
@@ -1461,10 +1457,7 @@ function TransPatternId2AValueChange(val, e, target) {
         
     }
 
-
-
-
-    if (val == "4") {
+    if (val == "5") {
         $('#txtTransPattern2A_OtherDesc input').attr('disabled', false);
     }
     else {
@@ -1477,6 +1470,7 @@ function TransPatternId2AValueChange(val, e, target) {
     return true;
 }
 function ContractRequirementIdValueChange(val, e, target) {
+    debugger;
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '') {
         if (val == "2") {
@@ -3141,11 +3135,11 @@ function sendAjaxRequest(url, callback) {
 
 window.onload = function () {
     debugger;
-    var dropdown = document.getElementById('ext-element-6');
-    if (dropdown !== null) {
-        dropdown.disabled = true;
+    var ddlPriority = document.getElementById('ext-element-6');
+    if (ddlPriority !== null) {
+        ddlPriority.disabled = true;
     } else {
-        
+
     }
 };
 
