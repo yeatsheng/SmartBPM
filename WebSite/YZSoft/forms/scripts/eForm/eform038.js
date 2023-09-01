@@ -182,11 +182,11 @@ function getAppendMBOItemHtml(face, itemSeq) {
     mboHtml += '     <table class="table table-bordered">';
     mboHtml += '          <thead>';
     mboHtml += '               <tr class="bg-min-' + colorClass + '">';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleItem"] +'</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:7%;">' + CommonMsg["titleItem"] +'</th>';
     mboHtml += '                   <th class="tg-0pky">' + objDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:8%;">' + CommonMsg["titleSweight"] +'</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleStatus"] +'</td>';
+    mboHtml += '                   <th class="tg-0pky" style="width:3%;"></td>';
     mboHtml += '               </tr>';
     mboHtml += '          </thead>';
     mboHtml += '          <tbody>';
@@ -265,11 +265,11 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     mboHtml += '     <table class="table table-bordered">';
     mboHtml += '          <thead>';
     mboHtml += '               <tr class="bg-min-' + colorClass + '">';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleItem"] +'</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:7%;">' + CommonMsg["titleItem"] +'</th>';
     mboHtml += '                   <th class="tg-0pky">' + objDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:8%;">' + CommonMsg["titleSweight"] +'</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleStatus"] +'</td>';
+    mboHtml += '                   <th class="tg-0pky" style="width:3%;"></td>';
     mboHtml += '               </tr>';
     mboHtml += '          </thead>';
     mboHtml += '          <tbody>';

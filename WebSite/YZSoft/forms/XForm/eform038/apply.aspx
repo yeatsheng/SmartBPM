@@ -182,7 +182,7 @@
                             <table class="table table-bordered">
                                 <thead>
                                     <tr class="bg-min-Red">
-                                        <td class="tg-0pky" style="width: 5%;"><%=PageLangs.Get("eform038_item", "項目")%></td>
+                                        <td class="tg-0pky" style="width: 7%;"><%=PageLangs.Get("eform038_item", "項目")%></td>
                                         <td class="tg-0pky"><%=PageLangs.Get("eform038_review_and_future", "回顧與展望")%></td>
                                     </tr>
                                 </thead>
