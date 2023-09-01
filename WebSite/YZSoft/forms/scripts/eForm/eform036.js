@@ -1135,7 +1135,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
 //取得異動資料週數
 function GetReportNo(target,val) {
     $(target).find('select').empty();
-    TOPCO.showLoading();
+    /*TOPCO.showLoading();*/
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetReportNo',
