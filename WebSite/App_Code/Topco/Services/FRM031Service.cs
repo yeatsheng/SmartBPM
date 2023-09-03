@@ -50,9 +50,9 @@ public class FRM031Service
         
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
 
-        var directLeader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", deptno, empno);
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, empno);
         //只簽核（申請人的直屬主管為集董）
-        if (!directLeader.Contains(groupChairman) && nextUsers.Contains(groupChairman))
+        if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
