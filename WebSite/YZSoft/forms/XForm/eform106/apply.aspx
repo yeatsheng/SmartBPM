@@ -25,7 +25,9 @@
         var bpStation = GetBPstation();
         hfBpStation.Value = bpStation;
         var cocode = LoginUser.CoCode;
-        var cocodeName = LoginUser.UserDeptName;
+        var cocodeName = LoginUser.CoAbbv;
+
+
         var code = CaseNumber;
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode=" + cocode + "&qsCode=" + code;
@@ -34,18 +36,6 @@
         XTextBox1.Text = cocodeName;
         var extnoVal = srv.GetExtNo(LoginUser.UserID);
         txtSalesmanExtNo.Text = extnoVal;
-
-        //uceFormApplyInfoHR1.ReadOnly = true;
-         // 找到ddlPriority控件
-        DropDownList ddlPriority = uceFormApplyInfoHR1.FindControl("ddlPriority") as DropDownList;
-        
-        if (ddlPriority != null)
-        {
-            // 设置为只读
-            ddlPriority.Enabled = false; // 或 ddlPriority.Enabled = true; // 根据需要选择
-            
-        }
-        ddlPriority.Enabled = false;
 
         if (bpStation.Equals("B"))
         {
@@ -504,13 +494,8 @@
         var CaseNumberValue = formData.FRM106.ContractCode;
         CaseNumber.InnerText = CaseNumberValue;
 
-
-
         var ContractName = formData.FRM106.ContractName;
         txtContractName.Text = ContractName;
-
-        // 调用 GetCnt 方法并将返回值分配给 lblContractUseTimes.Text
-        //lblContractUseTimes.Text = srv.GetCnt(cocode, CaseNumberValue);
 
     }
 
@@ -626,11 +611,9 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202300831003"></script>
+    <script src="../../scripts/eForm/eform106.js?202300901001"></script>
 
     <style>
-
-
         .divFilerNoStyle { /*立案人div*/
             margin-left: 316px;
             margin-top: 10px;
@@ -644,7 +627,6 @@
             margin-top: -45px;
    
         }
-
         .txtOurSideItemStyle { /*關企共簽text*/
             margin-left: 170px;
             margin-top: -58px;
@@ -702,8 +684,12 @@
             margin-left: 78px;
             margin-bottom: -20px;
         }
+        .dtpdash1a1styl {
+            margin-left: 227px;
+            margin-bottom: -20px;
+        }
         .dtpOurResponsibilitiesEndDate1A {
-            margin-left: 217px;
+            margin-left: 236px;
             margin-bottom: -20px;
         }
         
@@ -915,7 +901,6 @@
                             </cc1:AutoComplete>
                         </div>
 
-
                         <div class="col-2 Title bg-gray">
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -980,7 +965,6 @@
                                 </div>
                                 <div class="col-4">
                                     <a href="url2" runat="server" id="CaseNumber" CssClass="CaseNumberstyle" style="width: 100px;"></a>
-<%--                                    <aspxform:XTextBox ID="txtContractUseTimes" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="lblContractUseTimestyle top-0 start-0 " style="color: red;"></aspxform:XTextBox>--%>
                                     <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle top-0 start-0 " Text="" style="color: red;"></aspxform:XLabel>
 
                                </div>
@@ -1228,6 +1212,7 @@
                                 </aspxform:XCheckBoxList>
                                 <aspxform:XTextBox ID="txtOurResponsibilities1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurResponsibilities1A_OtherDescStyle position-absolute top-2 start-0" Style="height: 20px"></aspxform:XTextBox>
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="dtpOurResponsibilitiesStartDate1A position-absolute top-2 start-0" Style="height: 25px"/>
+                                <aspxform:XLabel ID="dtpdash1a1" runat=server text="~" Style="display: none; height: 25px" CssClass="dtpdash1a1styl position-absolute top-2 start-0"></aspxform:XLabel>
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="dtpOurResponsibilitiesEndDate1A position-absolute top-2 start-0" Style="height: 25px"/>
                             </div>
                         </div>

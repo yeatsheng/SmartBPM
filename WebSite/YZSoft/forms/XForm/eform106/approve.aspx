@@ -32,8 +32,6 @@
         CaseNumber.HRef = url;
         div_Legal.Visible = false;
 
-        //atcSalesmanEmpNo.Enabled = false;
-
         var formData = GetFormData<Form106Data>();
         var ContractRequirementId = formData.FRM106.ContractRequirementId;
         if (ContractRequirementId != null && ContractRequirementId == "2")
@@ -55,7 +53,6 @@
             CaseNumber.Visible = false;
             lblFilerNo.Visible = false;
             atcFilerNo.Visible = false;
-            //
         }
 
 
@@ -80,8 +77,6 @@
 
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
-        //hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
-        //hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
         hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
@@ -90,10 +85,6 @@
 
         //負責業務
         lblSalesmanEmpName.XDataBind = lblSalesmanEmpName.GetBPMBindingString(masterTable);
-        //atcSalesmanEmpNo.XDataBindText = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpName");
-        //atcSalesmanEmpNo.XDataBindValue = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpNo");
-        //atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
-        //atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
         txtSalesmanExtNo.XDataBind = txtSalesmanExtNo.GetBPMBindingString(masterTable);
         //法務承辦 法務主管(B)關卡顯示
         atcLegalEmpNo.XDataBindText = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpName");
@@ -216,7 +207,6 @@
         txtLimitofOurTotalLiabilityDesc1C.XDataBind = txtLimitofOurTotalLiabilityDesc1C.GetBPMBindingString(masterTable);
         txtOtherDesc1C.XDataBind = txtOtherDesc1C.GetBPMBindingString(masterTable);//其他說明事項
 
-        //hidOurWorkContent.Express = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
         hidOurWorkContent.HiddenExpress = string.Format("javascript('OurWorkContentIdValueChange',{0})", rblOurWorkContentId.XDataBind);
         rblIsSetLimitofOurTotalLiability1C.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1CValueChange',{0})", rblIsSetLimitofOurTotalLiability1C.XDataBind);
 
@@ -293,7 +283,6 @@
         hidProcurementOrOEMDelivery.Express = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);//佣金代理，交期
         hidProcurementOrOEMDelivery.HiddenExpress = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);
         hidProcurementOrOEMPriceItem.HiddenExpress = string.Format("javascript('ProcurementOrOEMPriceItemIdValueChange',{0})", rblProcurementOrOEMPriceItemId.XDataBind);
-        //hidOtherSideResponsibilities.Express = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);//佣金代理，交期
         hidOtherSideResponsibilities.HiddenExpress = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);
         rblIsSetLiquidatedDamages.HiddenExpress = string.Format("javascript('IsSetLiquidatedDamagesValueChange',{0})", rblIsSetLiquidatedDamages.XDataBind);
 
@@ -468,14 +457,8 @@
         var cocode = formData.FRM106.CoCode;
         var CaseNumberValue = formData.FRM106.ContractCode;
         CaseNumber.InnerText = CaseNumberValue;
-
-
-
         var ContractName = formData.FRM106.ContractName;
         txtContractName.Text = ContractName;
-
-
-
     }
 
     /// <summary>
@@ -650,6 +633,10 @@
         }
         .dtpOurResponsibilitiesStartDate1A {
             margin-left: 78px;
+            margin-bottom: -20px;
+        }
+        .dtpdash1a1styl {
+            margin-left: 227px;
             margin-bottom: -20px;
         }
         .dtpOurResponsibilitiesEndDate1A {
@@ -1162,6 +1149,7 @@
                                 </aspxform:XCheckBoxList>
                                 <aspxform:XTextBox ID="txtOurResponsibilities1A_OtherDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurResponsibilities1A_OtherDescStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1A" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XLabel ID="dtpdash1a1" runat=server text="~" Style="display: none; height: 25px" CssClass="dtpdash1a1styl position-absolute top-2 start-0"></aspxform:XLabel>
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1A" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
 
                             </div>

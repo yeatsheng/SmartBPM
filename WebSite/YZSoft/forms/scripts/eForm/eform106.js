@@ -1028,7 +1028,7 @@ function OurResponsibilitiesId1AValueChange(val, e, target) {
         //showDateS.style.display = "block";
         document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "block";
         document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "block";
-
+        document.getElementById("dtpdash1a1").style.display = "block";
 
     }
     else {
@@ -1036,7 +1036,7 @@ function OurResponsibilitiesId1AValueChange(val, e, target) {
         //showDateS.style.display = "none";
         document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "none";
         document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "none";
-
+        document.getElementById("dtpdash1a1").style.display = "none";
 
         $('#dtpOurResponsibilitiesStartDate1A input').val('');
         $('#dtpOurResponsibilitiesEndDate1A input').val('');
