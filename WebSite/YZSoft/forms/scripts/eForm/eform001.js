@@ -10,14 +10,10 @@ $(document).ready(function () {
         return DoTransaction(data);
     }
 });
-//TOPCO.FnsReady.push(function () {
-//    TOPCO.lockRejectForm();
-//});
 
 function DoTransaction(data) {
     TOPCO.tempData = data;
 
-    debugger;
     var bpStation = $("#hidBpStation").val();
 
     if (!validation(data)) return false;
@@ -35,12 +31,6 @@ function DoTransaction(data) {
         }
     });
 
-    //提示日期
-    //if (cosignusers.length > 0 && data.DestinationUserB != null && intersection.length > 0) {
-    //    var isConfirm = confirm(validateMsg['CosignUserIndexOfValue']);
-    //    if (!isConfirm) return;
-    //}
-    debugger;
     var frm001 = data['FormData']['FRM001'];
     var isOverValue = "";
     isOverValue = isWorkingDaysGreaterThan5(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
@@ -56,9 +46,6 @@ function DoTransaction(data) {
         if (!isConfirm) return false;
     }
 
-
-    debugger;
-    //TOPCO.showLoading();
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM001', 'DestinationUserA', resultData.DestinationUserA);
     
@@ -80,7 +67,7 @@ function validation(data) {
     var msg = '';
     var msgTRUE = '';
     var frm001 = data['FormData']['FRM001'];
-    debugger;
+
     if (frm001['AttachList'] == '') {
         msg += (validateMsg['AttachListValue'] + '\n');
         result = false;
@@ -131,7 +118,7 @@ function genBuisnessTripDate(val, stre, el) {
 }
 //檢查工作日
 function isWorkingDaysGreaterThan5(SBuisnessTripDate, EBuisnessTripDate) {
-    debugger;
+
     var count = 0;
     var currentDate = new Date(SBuisnessTripDate);
     var targetDate = new Date(EBuisnessTripDate);
@@ -211,7 +198,6 @@ function GetFormatDate(val, stre, el) {
 
 function AreaIdValueChange(val, e, target) {
 
-    debugger;
     // 获取所有的radio元素
     const radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
 

@@ -186,11 +186,7 @@
     </form>
 
     <script type="text/javascript">
-        //必填欄位
-        validateMsg = {
 
-
-        };
     </script>
     
 </body>

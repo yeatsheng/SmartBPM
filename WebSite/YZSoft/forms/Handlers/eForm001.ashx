@@ -52,43 +52,9 @@ public class eForm001 : YZServiceHandler
         };
     }
 
-    //public object DoTransaction(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form001Data>();
-    //    var result = new FRM001DestinationUser();
-    //    var bpStation = GetBPstation();
-    //    result.BpStation = bpStation;
-
-    //    RespData response;
-
-    //    if (string.IsNullOrEmpty(bpStation))
-    //    {
-    //        response = new RespData
-    //        {
-    //            success = false,
-    //            //errorMessage = "bpStation is empty or null. Cannot execute cosignusers.",
-    //            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-    //            cosignusers = _frmSrv.GetAllUsersInStationB(formData),
-    //        };
-    //    }
-    //    else
-    //    {
-    //        response = new RespData
-    //        {
-    //            success = true,
-    //            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-
-    //        };
-    //    }
-
-    //    return response;
-    //}
-
     public object GetSDate(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        //var cacheName = yzReq.GetString("cacheName", "");
         var FORMINSTID = yzReq.GetString("FORMINSTID");
         var cocode = yzReq.GetString("COCODE");
 
