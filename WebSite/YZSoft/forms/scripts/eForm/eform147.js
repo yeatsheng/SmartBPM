@@ -423,7 +423,7 @@ function validation(data) {
         msg += (validateMsg['txtCaseNameValue'] + '\n');
         result = false;
     }
-    if (frm147['CategoryID'] == '') {
+    if (frm147['CategoryId'] == '') {
         msg += (validateMsg['ddlCategoryIDValue'] + '\n');
         result = false;
 
