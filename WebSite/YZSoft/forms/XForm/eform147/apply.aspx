@@ -144,7 +144,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20230004001"></script>
+    <script src="../../scripts/eForm/eform147.js?20230904001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -158,6 +158,10 @@
         .tr-box {
             margin-top: 5px;
         }
+        .underline {
+  text-decoration: underline;
+}
+
     </style>
 </head>
 <body>
@@ -332,8 +336,9 @@
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_21", "2.拍攝日5個工作天前，負責的企劃或PM須主動召開會議，與攝影師、設計、廚師…等人討論呈現方式，並準備相關物品。")%>
                         </p>
-                        <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm147_caption_31", "3.拍攝當日相關物品、布置物等須備妥，需自上午即開始拍攝，若因前置作業疏漏導致攝影師須加班，相關單位請支付加班費用，或擇日再拍。")%>
+                        <p class="ListText font-red " style="color:#831E16">
+                            <%=PageLangs.Get("EForm147_caption_31", "3.拍攝當日相關物品、布置物等須備妥，")%>
+                        <span class='underline'><%=PageLangs.Get("EForm147_caption_312", "需自上午即開始拍攝，若因前置作業疏漏導致攝影師須加班，相關單位請支付加班費用，或擇日再拍。")%></span>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_41", "4.若有老闆交辦或緊急狀況，可例外處理，但需由行銷處主管同意。")%>

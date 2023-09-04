@@ -192,7 +192,7 @@ function FormNeedIdValueChange(val, e, target) {
         clearTableInputs();
         var buttonElement = $("#btnAdd");
         if (buttonElement) {
-            buttonElement.html("新增攝影需求");
+            buttonElement.html("新增影像需求");
         }
 
         $("#DesignRemark").hide();
@@ -257,7 +257,7 @@ function FormNeedIdValueApprove(val, e, target) {
     if (val === "2") {
         var buttonElement = document.getElementById("btnAdd");
         if (buttonElement) {
-            buttonElement.innerHTML = "新增攝影需求";
+            buttonElement.innerHTML = "新增影像需求";
         }
         document.getElementById("DesignRemark").style.display = "none";
         document.getElementById("photographyRemark").style.display = "block";
@@ -501,4 +501,44 @@ function atcTakerEmpNoOnChange(e, row, text) {
 
 
 }
+window.onload = function () {
+    debugger;
+    var ddlPriority = document.getElementById('ext-element-6');
+    if (ddlPriority !== null) {
+        ddlPriority.disabled = true;
+    } else {
+
+    }
+
+    //// 获取输入元素
+    //var inputElement = document.getElementById("ext-element-16");
+    //// 获取输入元素的值
+    //var value = inputElement.value;
+
+    //// 获取输入框的当前值
+    //var currentValue = inputElement.value;
+    //// 将日期字符串解析为日期对象
+    //var date = new Date(currentValue);
+    //// 提取年、月和日
+    //var year = date.getFullYear();
+    //var month = (date.getMonth() + 1).toString().padStart(2, '0'); // 月份从0开始，所以要加1，并补零
+    //var day = date.getDate().toString().padStart(2, '0'); // 补零
+    //// 格式化为yyyy/MM/dd
+    //var formattedDate = year + '/' + month + '/' + day;
+    //// 更新输入框的值
+    //inputElement.value = formattedDate;
+
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+    debugger;
+    var inputElement = document.getElementById("ext-element-16");
+    if (inputElement) {
+        var value = inputElement.value;
+        console.log(value);
+    } else {
+        //console.error("Element with id 'ext-element-16' not found.");
+    }
+});
+
 
