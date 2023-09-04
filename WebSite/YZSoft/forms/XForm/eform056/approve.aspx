@@ -106,7 +106,7 @@
             </HEADER>
             <SECTION class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="B"></uc3:uceFormApplyInfoHR>
                     <br />
 
 
