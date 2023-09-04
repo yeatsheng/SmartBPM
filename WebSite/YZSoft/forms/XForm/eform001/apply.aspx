@@ -24,13 +24,13 @@
         hidBpStation.Value = bpStation;
         // 多國語處理
         InitializeLang();
-        
+
 
         if (Request["did"] != null)//草稿
         {
             rblAreaId.Enabled = false;//出差地區
         }
-       
+
 
         if (Request["tid"] != null)
         {
@@ -80,6 +80,19 @@
         atcAttachList.DataSource = srv.GetAttachForm028(LoginUser.UserID, LoginUser.CoCode);
         atcAttachList.DataBind();
     }
+
+    ////判斷出差期間是否超過
+    //private void isOverTime()
+    //{
+    //    System.DateTime dt1 = DateTime.Parse(this.dtpSBuisnessTripDate.Text);
+    //    System.DateTime dt2 = DateTime.Parse(this.dtpEBuisnessTripDate.Text);
+
+    //    //判斷日期是否超過五個工作日
+    //    if (DateTime.Compare(dt1, bizDHR.GetPreviousWorkDay(this.eFormRuntime.CoCode, dt2, 5)) < 0)
+    //        this.isOver.Value = "Y";
+    //    else
+    //        this.isOver.Value = "N";
+    //}
 
 </script>
 <!DOCTYPE html>
