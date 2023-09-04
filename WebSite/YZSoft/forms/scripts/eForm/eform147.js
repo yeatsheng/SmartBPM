@@ -95,13 +95,94 @@ function approveDoTransaction(data, action) {
 
     return doTransactionresult;
 }
+//function FormNeedIdValueChange(val, e, target) {
+//    debugger;
+//    let FormNeedIdVal = val;
+//    if (FormNeedIdVal == '') return;
+//    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
+//    $('#ddlRequiredType select').empty();
+//    $('#ddlRequiredType select').append($('<option>').val('').text(''));
+//    for (var i = 0; i < options.length; i++) {
+//        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+//    }
+
+//    //畫面欄位變動
+//    if (val === "2") {
+//        clearTableInputs();
+//        var buttonElement = document.getElementById("btnAdd");
+//        if (buttonElement) {
+//            buttonElement.innerHTML = "新增攝影需求";
+//        }
+//        document.getElementById("DesignRemark").style.display = "none";
+//        document.getElementById("photographyRemark").style.display = "block";
+
+//        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
+//        thElements.forEach(function (element) {
+//            //element.style.display = 'none';
+//            thElements.hide();
+//        });
+
+//        var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
+//        txtPlacementElements.forEach(function (txtelement) {
+//            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+//            if (tdElement) {
+//                //tdElement.style.display = 'none';
+//                tdElement.hide();
+//            }
+//            //txtelement.style.display = 'none';
+//            txtelement.hide();
+//        });
+//    }
+//    if (val === "1") {
+//        clearTableInputs();
+//        var buttonElement = document.getElementById("btnAdd");
+//        if (buttonElement) {
+//            buttonElement.innerHTML = "新增設計需求";
+//        }
+//        document.getElementById("DesignRemark").style.display = "block";
+//        document.getElementById("photographyRemark").style.display = "none";
+
+
+//        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
+//        thElements.forEach(function (element) {
+//            element.style.display = 'block';
+//            //element.show();
+//        });
+
+//        var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
+//        txtPlacementElements.forEach(function (txtelement) {
+//            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+//            if (tdElement) {
+//                tdElement.style.display = 'block';
+//                //tdElement.show();
+//            }
+//            txtelement.style.display = 'block';
+//            //txtelement.show();
+//        });
+//    }
+
+//    if (buttonElement) {
+//        if (val === "1" || val === "2") {
+//            buttonElement.disabled = false;
+//        } else {
+//            buttonElement.disabled = true;
+//        }
+//    }
+//    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+//    return true;
+//}
+
+
 function FormNeedIdValueChange(val, e, target) {
     debugger;
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
+
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
+
     $('#ddlRequiredType select').empty();
     $('#ddlRequiredType select').append($('<option>').val('').text(''));
+
     for (var i = 0; i < options.length; i++) {
         $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
     }
@@ -109,61 +190,54 @@ function FormNeedIdValueChange(val, e, target) {
     //畫面欄位變動
     if (val === "2") {
         clearTableInputs();
-        var buttonElement = document.getElementById("btnAdd");
+        var buttonElement = $("#btnAdd");
         if (buttonElement) {
-            buttonElement.innerHTML = "新增攝影需求";
+            buttonElement.html("新增攝影需求");
         }
-        document.getElementById("DesignRemark").style.display = "none";
-        document.getElementById("photographyRemark").style.display = "block";
 
-        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
-        thElements.forEach(function (element) {
-            element.style.display = 'none';
+        $("#DesignRemark").hide();
+        $("#photographyRemark").show();
 
-        });
+        $('th.tg-0pky.table-secondary').hide();
 
-        var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
-        txtPlacementElements.forEach(function (txtelement) {
-            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+        $('[id$="txtPlacement"]').each(function () {
+            var tdElement = $(this).closest('td.tg-0pky.table-light');
             if (tdElement) {
-                tdElement.style.display = 'none';
+                tdElement.hide();
             }
-            txtelement.style.display = 'none';
+            $(this).hide();
         });
     }
+
     if (val === "1") {
         clearTableInputs();
-        var buttonElement = document.getElementById("btnAdd");
+        var buttonElement = $("#btnAdd");
         if (buttonElement) {
-            buttonElement.innerHTML = "新增設計需求";
+            buttonElement.html("新增設計需求");
         }
-        document.getElementById("DesignRemark").style.display = "block";
-        document.getElementById("photographyRemark").style.display = "none";
 
+        $("#DesignRemark").show();
+        $("#photographyRemark").hide();
 
-        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
-        thElements.forEach(function (element) {
-            element.style.display = 'block';
+        $('th.tg-0pky.table-secondary').show();
 
-        });
-
-        var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
-        txtPlacementElements.forEach(function (txtelement) {
-            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+        $('[id$="txtPlacement"]').each(function () {
+            var tdElement = $(this).closest('td.tg-0pky.table-light');
             if (tdElement) {
-                tdElement.style.display = 'block';
+                tdElement.show();
             }
-            txtelement.style.display = 'block';
+            $(this).show();
         });
     }
 
     if (buttonElement) {
         if (val === "1" || val === "2") {
-            buttonElement.disabled = false;
+            buttonElement.prop('disabled', false);
         } else {
-            buttonElement.disabled = true;
+            buttonElement.prop('disabled', true);
         }
     }
+
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
