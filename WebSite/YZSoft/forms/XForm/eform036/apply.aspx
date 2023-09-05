@@ -485,7 +485,7 @@
                                                         </tr>
                                                     </tbody>
                                                     <tfoot>
-                                                        <tr class="text-center">
+                                                        <tr id="tradd" class="text-center">
                                                             <td colspan="5">
                                                                 <aspxform:XAddBlockButton ID="btnAddD2" CssClass="btn btn-secondary btnStyle" runat="server" TableName="FRM036_D2" DataSource="Topco_BPM"></aspxform:XAddBlockButton>
                                                             </td>
@@ -568,6 +568,7 @@
                 var reportserino = [];
                 if (finishdate === undefined || undefined === '') {
                     $('#dtpFinishDate').val(today.replaceAll("/", "-"));
+                    $('#hidFinishDate input').val(today);
                 }
                 else {
                     $('#dtpFinishDate').val(formatInputDate(new Date(finishdate)).replaceAll("/", "-"));

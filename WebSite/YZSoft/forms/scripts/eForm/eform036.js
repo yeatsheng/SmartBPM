@@ -641,6 +641,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     else {
                         $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').removeClass('d-none');
                         $(table).find('tr #txtChangeColumnName:eq(' + count + ')').addClass('d-none');
+                        $(table).find('#tradd:eq(' + count + ')').addClass('d-none');
                     }
                     var $div = $(table).find('tr #ddlChangeColumnType:eq(' + count + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
                     var date = $div.split(' ')[$div.split(' ').length - 1];
@@ -724,6 +725,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         else {
                             $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').removeClass('d-none');
                             $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').addClass('d-none');
+                            $('#tableD1').find('tr #tradd:eq(' + i + ')').addClass('d-none');
                         }
                         $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
                         $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ') input').val(ChangeColumnName[i]);
