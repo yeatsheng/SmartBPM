@@ -122,7 +122,7 @@ function showMoney() {
         $("div[id=lblType_lblData]").eq(i).attr('style', 'margin-left:0rem !important;text-align:center !important');
         $("div[id=lblUnit_lblData]").eq(i).attr('style', 'margin-left:0rem !important;text-align:center !important');    
     }
-    Total = Total.add(0.4);
+    Total = Total.add(0.5);
     $("#lblTotal").find("span")[0].innerText = Thousands(parseInt(Total.value()));
    
  
