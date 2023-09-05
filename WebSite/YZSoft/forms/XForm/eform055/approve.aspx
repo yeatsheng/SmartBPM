@@ -371,21 +371,21 @@
                     <div align="left" id="priority"></div>
                     <%--提示訊息--%>
                     <div style="text-align: left; color: blue; margin: 1rem 0;">
-                        <span>親愛的主管：您好!</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_0", "親愛的主管：您好!")%></span>
                         <br>
-                        <span>一、正值系統繁忙時間，請隨時存檔，以免資料遺失。請您儘速完成本表單，以免影響整體考核進度，感謝您的配合。</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_1", "一、正值系統繁忙時間，請隨時存檔，以免資料遺失。請您儘速完成本表單，以免影響整體考核進度，感謝您的配合。")%></span>
                         <br>
-                        <span>二、調整表評分為甲(含)以上需填寫調整說明。</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_2", "二、調整表評分為甲(含)以上需填寫調整說明。")%></span>
                         <br>
-                        <span>三、如果您想看前幾位簽核人的調整說明，請點選該同仁右方的調整說明按鈕</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_3_p1", "三、如果您想看前幾位簽核人的調整說明，請點選該同仁右方的調整說明按鈕")%></span>
                         <img src="../../images/eform/iconExpand_with_commet.png" style="width: 28px;" alt="">
-                        <span>即可觀看。</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_3_p2", "即可觀看。")%></span>
                         <br>
-                        <span>四、</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_4_p1", "四、")%></span>
                         <img src="../../images/eform/imgExpand.jpg">
-                        <span>一覽全部的調整說明、</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_4_p2", "一覽全部的調整說明、")%></span>
                         <img src="../../images/eform/imgCollapse.jpg">
-                        <span>一覽全部的評分數進行比例分配。</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_4_p3", "一覽全部的評分數進行比例分配。")%></span>
                     </div>
                     <%--分配人數--%>
                     <div style="margin: 1rem 0;">
@@ -393,19 +393,19 @@
                             <ItemTemplate>
                                 <div name="distri_table" id="distri_table_<%#Eval("groupid") %>">
                                     <div class="col-12 ContentA AlignL">
-                                        <span>■<%#Eval("groupname") %>考核評等分配表：</span>
+                                        <span>■<%#Eval("groupname") %><%=PageLangs.Get("eform055_distribute_title", "考核評等分配表")%>：</span>
                                     </div>
                                     <div class="row TBNOborder">
-                                        <div class="col-2 Title bg-heavy-gray TBborder">分配人數</div>
+                                        <div class="col-2 Title bg-heavy-gray TBborder"><%=PageLangs.Get("eform055_distribute_count", "分配人數")%></div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col Title bg-light-blue TBborder">考核評等</div>
-                                                <div class="col Title bg-light-blue TBborder">單位人數</div>
-                                                <div class="col Title bg-light-blue TBborder">優等</div>
-                                                <div class="col Title bg-light-blue TBborder">甲等</div>
-                                                <div class="col Title bg-light-blue TBborder">乙等</div>
-                                                <div class="col Title bg-light-blue TBborder">丙等</div>
-                                                <div class="col Title bg-light-blue TBborder">丁等</div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_evaluation_grade", "考核評等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_member_count", "單位人數")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_s", "優等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_a", "甲等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_b", "乙等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_c", "丙等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_d", "丁等")%></div>
                                             </div>
                                         </div>
                                     </div>
@@ -413,7 +413,7 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder"><%#Eval("groupname") %></div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col ContentA AlignC TBborder">分配比例</div>
+                                                <div class="col ContentA AlignC TBborder"><%=PageLangs.Get("eform055_distribute_ratio", "分配比例")%></div>
                                                 <div class="col ContentA AlignC TBborder">100%</div>
                                                 <div class="col ContentA AlignC TBborder" id="distri_ratio_s_<%#Eval("groupid") %>"><%#Eval("ratio_s") %>%</div>
                                                 <div class="col ContentA AlignC TBborder" id="distri_ratio_a_<%#Eval("groupid") %>"><%#Eval("ratio_a") %>%</div>
@@ -422,7 +422,7 @@
                                                 <div class="col ContentA AlignC TBborder" id="distri_ratio_d_<%#Eval("groupid") %>"><%#Eval("ratio_d") %>%</div>
                                             </div>
                                             <div class="row">
-                                                <div class="col ContentA AlignC bg-light-gray TBborder">分配人數</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder"><%=PageLangs.Get("eform055_distribute_count", "分配人數")%></div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_total_<%#Eval("groupid") %>"><%#Eval("count_total") %></div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_s_<%#Eval("groupid") %>"><%#Eval("count_s") %></div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_a_<%#Eval("groupid") %>"><%#Eval("count_a") %></div>
@@ -436,7 +436,7 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder"><%#Eval("empname") %> <%#Eval("jobtitle") %></div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col ContentA AlignC TBborder">實際人數</div>
+                                                <div class="col ContentA AlignC TBborder"><%=PageLangs.Get("eform055_actually_count", "實際人數")%></div>
                                                 <div class="col ContentA AlignC TBborder" id="marked_count_total_<%#Eval("groupid") %>">0</div>
                                                 <div class="col ContentA AlignC TBborder" id="marked_count_s_<%#Eval("groupid") %>">0</div>
                                                 <div class="col ContentA AlignC TBborder" id="marked_count_a_<%#Eval("groupid") %>">0</div>
@@ -445,7 +445,7 @@
                                                 <div class="col ContentA AlignC TBborder" id="marked_count_d_<%#Eval("groupid") %>">0</div>
                                             </div>
                                             <div class="row">
-                                                <div class="col ContentA AlignC bg-light-gray TBborder">差異人數</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder"><%=PageLangs.Get("eform055_diff_count", "差異人數")%></div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_total_<%#Eval("groupid") %>">0</div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_s_<%#Eval("groupid") %>">0</div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_a_<%#Eval("groupid") %>">0</div>
@@ -462,7 +462,7 @@
                     <%--調整清單--%>
                     <div>
                         <div class="col-12 ContentA AlignL">
-                            <span>■績效考核調整表：</span>
+                            <span>■<%=PageLangs.Get("eform055_FormName", "績效考核調整表")%>：</span>
                         </div>
                         <div style="margin-top: 5px;">
                             <ul class="nav nav-tabs">
@@ -479,9 +479,9 @@
                             <ItemTemplate>
                                 <div name="deptlist" id="deptlist_<%#Eval("groupid") %>">
                                     <div class="row TBborder bg-light-gray">
-                                        <div class="col-2 Title">單位</div>
-                                        <div class="col-2 Title TBborder">姓名</div>
-                                        <div class="col-1 Title TBborder">主管初評</div>
+                                        <div class="col-2 Title"><%=PageLangs.Get("eform055_unit", "單位")%></div>
+                                        <div class="col-2 Title TBborder"><%=PageLangs.Get("eform055_name", "姓名")%></div>
+                                        <div class="col-1 Title TBborder"><%=PageLangs.Get("eform055_manager_score", "主管初評")%></div>
                                         <div class="col-5">
                                             <div class="row TBNOborder">
                                                 <asp:Repeater ID="rptLeaderJobTitle" runat="server">
@@ -491,8 +491,8 @@
                                                 </asp:Repeater>
                                             </div>
                                         </div>
-                                        <div class="col-1 Title TBborder">考核評等</div>
-                                        <div class="col-1 Title TBborder">調整說明</div>
+                                        <div class="col-1 Title TBborder"><%=PageLangs.Get("eform055_evaluation_grade", "考核評等")%></div>
+                                        <div class="col-1 Title TBborder"><%=PageLangs.Get("eform055_adjust_comment", "調整說明")%></div>
                                     </div>
                                     <asp:Repeater ID="rptDept" runat="server" OnItemDataBound="rptDept_ItemDataBound">
                                         <ItemTemplate>
@@ -542,14 +542,14 @@
                                                 </asp:Repeater>
                                                 <%--部門總計--%>
                                                 <div name="deptTotal" class="row TBNOborder">
-                                                    <div class="col-5 TBborder Title bg-light-blue">部門評等人數</div>
+                                                    <div class="col-5 TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_dept_grade_count", "部門評等人數")%></div>
                                                     <div class="col-5">
                                                         <div class="row">
-                                                            <div class="col TBborder Title bg-light-blue">優等</div>
-                                                            <div class="col TBborder Title bg-light-blue">甲等</div>
-                                                            <div class="col TBborder Title bg-light-blue">乙等</div>
-                                                            <div class="col TBborder Title bg-light-blue">丙等</div>
-                                                            <div class="col TBborder Title bg-light-blue">丁等</div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_s", "優等")%></div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_a", "甲等")%></div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_b", "乙等")%></div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_c", "丙等")%></div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_d", "丁等")%></div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_s_<%#Eval("deptno") %>">0</div>
@@ -561,7 +561,7 @@
                                                     </div>
                                                     <div class="col-2">
                                                         <div class="row">
-                                                            <div class="col TBborder Title bg-light-blue">總人數</div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_total_count", "總人數")%></div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_total_<%#Eval("deptno") %>"><%#Eval("deptcount") %></div>
@@ -578,8 +578,8 @@
                             <table width="100%">
                                 <tr>
                                     <td>
-                                        <button id="btnExpand" type="button">全展開</button>
-                                        <button id="btnCollapse" type="button">全收合</button>
+                                        <button id="btnExpand" type="button"><%=PageLangs.Get("eform055_expand", "全展開")%></button>
+                                        <button id="btnCollapse" type="button"><%=PageLangs.Get("eform055_collapse", "全收合")%></button>
                                     </td>
                                 </tr>
                             </table>
