@@ -626,11 +626,11 @@ public class FRM036Service
     /// <param name="end"></param>
     /// <param name="forminstid"></param>
     /// <returns></returns>
-    public DataTable GetFormData(string type, UserInfoModel loginUser, string empno, string formid, DateTime start, DateTime end, string forminstid ,DateTime date,string systemsubid)
+    public DataTable GetFormData(string type, string cocode, string empno, string formid, DateTime start, DateTime end, string forminstid ,DateTime date,string systemsubid)
     {
         var sql = "";
         dynamic sqlParams = new System.Dynamic.ExpandoObject();
-        sqlParams.CoCode = loginUser.CoCode;
+        sqlParams.CoCode = cocode;
         sqlParams.Suser = empno;
         sqlParams.FormId = formid;
         sqlParams.StartDate = start;
@@ -724,7 +724,7 @@ public class FRM036Service
         }
         else if (type.Equals("3"))
         {
-            dt = GetReportNo(loginUser.CoCode, empno, date.ToString("yyyyMMdd"), systemsubid);
+            dt = GetReportNo(cocode, empno, date.ToString("yyyyMMdd"), systemsubid);
         }
         return dt;
     }

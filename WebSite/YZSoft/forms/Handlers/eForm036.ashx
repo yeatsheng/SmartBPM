@@ -70,6 +70,7 @@ public class eForm036 : YZServiceHandler
     {
         var yz = new YZRequest(context);
         var Type = yz.GetString("Type");
+        var Cocode = yz.GetString("CoCode");
         var Empno = yz.GetString("EmpNo");
         var FormID=yz.GetString("FormID");
         var StartDate=yz.GetString("StartDate");
@@ -78,7 +79,7 @@ public class eForm036 : YZServiceHandler
         var Date = yz.GetString("Date");
         var Systemsubid = yz.GetString("Systemsubid");
 
-        var dt = _frmSrv.GetFormData(Type,  LoginUser, Empno, FormID, Convert.ToDateTime(StartDate), Convert.ToDateTime(EndDate), FormInstID, Convert.ToDateTime(Date),Systemsubid);
+        var dt = _frmSrv.GetFormData(Type,  Cocode, Empno, FormID, Convert.ToDateTime(StartDate), Convert.ToDateTime(EndDate), FormInstID, Convert.ToDateTime(Date),Systemsubid);
         return dt;
     }
     public object GetControl(HttpContext context)
