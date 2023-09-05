@@ -3484,15 +3484,14 @@ YZSoft.TOPCO.Custom_RecedeRestart_Function = function (btn_ele) {
                         start: 0
                     },
                     success: function (action) {
-
-                        try {
-                            if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && TOPCO.FnAfterRecedeApply(action) === false) {
+                        if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && TOPCO.FnAfterRecedeApply(action) === false) {
+                            try {
                                 TOPCO.stepRollBack();
-                                return;
+                            } catch (e) {
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗(TaskID:${TOPCO.getUrlParams().tid},StepID:${TOPCO.getUrlParams().pid})`);
+                                throw e;
                             }
-                        } catch (e) {
-                            TOPCO.stepRollBack();
-                            throw e;
+                            throw new Error('退件後異動資料異常，流程回朔');
                         }
 
                         if (YZSoft.TOPCO.HiddenPostResultMessage) {
@@ -3572,18 +3571,24 @@ YZSoft.TOPCO.Custom_RecedeBack_Function = function (btn_ele) {
                     },
                     success: function (action) {
 
-                        try {
-                            if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && action.result.tosteps.indexOf('開始') >= 0 && TOPCO.FnAfterRecedeApply(action) === false) {
+                        if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && action.result.tosteps.indexOf('開始') >= 0 && TOPCO.FnAfterRecedeApply(action) === false) {
+                            try {
                                 TOPCO.stepRollBack();
-                                return;
+                            } catch (e) {
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗(TaskID:${TOPCO.getUrlParams().tid},StepID:${TOPCO.getUrlParams().pid})`);
+                                throw e;
                             }
-                            if (action.result.success && TOPCO.FnAfterRecedeOther !== undefined && action.result.tosteps.indexOf('開始') < 0 && TOPCO.FnAfterRecedeOther(action) === false) {
+                            throw new Error('退件後異動資料異常，流程回朔');
+                        }
+
+                        if (action.result.success && TOPCO.FnAfterRecedeOther !== undefined && action.result.tosteps.indexOf('開始') < 0 && TOPCO.FnAfterRecedeOther(action) === false) {
+                            try {
                                 TOPCO.stepRollBack();
-                                return;
+                            } catch (e) {
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗(TaskID:${TOPCO.getUrlParams().tid},StepID:${TOPCO.getUrlParams().pid})`);
+                                throw e;
                             }
-                        } catch (e) {
-                            TOPCO.stepRollBack();
-                            throw e;
+                            throw new Error('退件後異動資料異常，流程回朔');
                         }
 
                         if (YZSoft.TOPCO.HiddenPostResultMessage) {
