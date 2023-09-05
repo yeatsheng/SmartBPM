@@ -3,7 +3,7 @@
     if (!validation(data, bpStation)) return false;
 
     TOPCO.tempData = data;
-
+    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
@@ -111,7 +111,24 @@ function validation(data, bpStation) {
     return result;
 }
 
+function FinishHandle(tempData) {
+    debugger;
 
+    //var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=DoTransaction', data['FormData']);
+  //var url = '../../Handlers/eForm095.ashx?method=FinishHandle';
+
+  //  var postData = {
+  //      taskid: data.taskid
+  //  };
+ //   var data = TOPCO.ajax(url, postData);
+    var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=FinishHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == null) {
+        return false;
+    }
+    return true;
+
+
+}
 
 
 

@@ -66,7 +66,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform095.js?20230828"></script>
+    <script src="../../scripts/eForm/eform095.js?202321212112112211101828"></script>
 </head>
 <body>
     <form runat="server">
@@ -208,6 +208,14 @@
 			//表單載入後事件
             ShowUI();
         });
+            TOPCO.FnAfterPost = function (data) {
+
+            if (data.success === false) return;
+
+                if (agent.StepName.split('-')[0] === 'A') {
+                    return false;//FinishHandle(TOPCO.tempData);//.TaskID
+            }
+        };
         </script>
     </form>
 </body>

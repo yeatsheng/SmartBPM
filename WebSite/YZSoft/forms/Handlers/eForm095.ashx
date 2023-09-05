@@ -41,12 +41,18 @@ public class eForm095 : YZServiceHandler
             case "A":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
-            case "FINISH":
-                result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
-                break;
             default:
                 break;
         }
+
+        return result;
+    } 
+     public object FinishHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form095Data>();
+        var result = new FRM095DestinationUser();
+        result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
         return result;
     }    
