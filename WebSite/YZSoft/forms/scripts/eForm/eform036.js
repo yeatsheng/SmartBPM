@@ -231,9 +231,9 @@ function SystemValueChange(val, e, target) {
         nowMonth = 12;
     }
     var prevdate = new Date(nowYear + '/' + nowMonth + '/' + nowDay);
-    $('#dtpEndDate input').val(today);
-    $('#dtpReportDate input').val(today);
-    $('#dtpStartDate input').val(formatInputDate(prevdate));
+    $('#dtpEndDate').val(today.replaceAll("/", "-"));
+    $('#dtpReportDate').val(today.replaceAll("/", "-"));
+    $('#dtpStartDate').val(formatInputDate(prevdate).replaceAll("/", "-"));
     if (val !== '') {
         $('#divStep3').removeClass('d-none');
         $('#divData').removeClass('d-none');
@@ -521,9 +521,9 @@ function GetFormData(doctype) {
         formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val() != '' ? $('input[id*=atcDocType_txt_Value]').val() : '0';
         systemsubid = '0';
     }
-    var start = $('#dtpStartDate input').val();
-    var end = $('#dtpEndDate input').val();
-    var date = $('#dtpReportDate input').val();
+    var start = $('#dtpStartDate').val();
+    var end = $('#dtpEndDate').val();
+    var date = $('#dtpReportDate').val();
     var forminstid = "0";
     if ($('#txtFormInstID input').val() !== '')
         forminstid = $('#txtFormInstID input').val();

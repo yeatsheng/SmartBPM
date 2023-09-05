@@ -296,9 +296,19 @@
                                 <%=PageLangs.Get("EFormApplyDate", "表單發起日")%>
                             </div>
                             <div class="col-6 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <div class="DateChange DateElement">
+                                    <span class="datepicker-toggle">
+                                        <span class="datepicker-toggle-button"></span>
+                                        <input id="dtpStartDate" type="date" class="datepicker-input" show-button-bar="false" onchange="SetNewDate(this)">
+                                    </span>
+                                </div>
                                 <div class="symbol">&nbsp;~&nbsp;</div>
-                                <aspxform:XDateTimePicker ID="dtpEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <div class="DateChange DateElement">
+                                    <span class="datepicker-toggle">
+                                        <span class="datepicker-toggle-button"></span>
+                                        <input id="dtpEndDate" type="date" class="datepicker-input" show-button-bar="false" onchange="SetNewDate(this)">
+                                    </span>
+                                </div>
                                 <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("Query", "查詢")%></button>
                             </div>
                         </div>
@@ -320,7 +330,12 @@
                                 <aspxform:XLabel ID="lblWeekTitle" runat="server" CssClass="d-none"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpReportDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <div class="DateChange DateElement">
+                                    <span class="datepicker-toggle">
+                                        <span class="datepicker-toggle-button"></span>
+                                        <input id="dtpReportDate" type="date" class="datepicker-input" show-button-bar="false" onchange="SetNewDate(this)">
+                                    </span>
+                                </div>
                                 <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-50 d-none"></aspxform:XDropDownList>
                                 <button class="btn btn-secondary" type="button" onclick="GetFormData();"><%=PageLangs.Get("Query", "查詢")%></button>
                             </div>
