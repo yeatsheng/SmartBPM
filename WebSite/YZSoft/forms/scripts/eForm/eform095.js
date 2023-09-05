@@ -112,22 +112,11 @@ function validation(data, bpStation) {
 }
 
 function FinishHandle(tempData) {
-    debugger;
-
-    //var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=DoTransaction', data['FormData']);
-  //var url = '../../Handlers/eForm095.ashx?method=FinishHandle';
-
-  //  var postData = {
-  //      taskid: data.taskid
-  //  };
- //   var data = TOPCO.ajax(url, postData);
     var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=FinishHandle', tempData['FormData']);
-    if (resultData.DestinationFinish == null) {
+    if (resultData.DestinationFinish == "") {
         return false;
     }
     return true;
-
-
 }
 
 

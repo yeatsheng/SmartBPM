@@ -73,8 +73,7 @@ public class FRM095Service
                                                    formData.APP_EFORM_COMMON.FormInstID));
                     }                   
                     ee.Commit();
-                    //return "true";
-                    return null;
+                    return "true";
                 }
                 catch (Exception ex)
                 {
