@@ -16,7 +16,7 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        var masterTable = "FRM007";
+         var masterTable = "FRM007";
         var d1Table = "FRM007_D1";
         var srv = new FRM007Service(_dbSrv);
 
@@ -57,7 +57,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-     <script src="../../scripts/eForm/eform007.js?20230830"></script>
+    <script src="../../scripts/eForm/eform007.js?20230905"></script>
 </head>
 <body>
     <form runat="server">
@@ -69,109 +69,109 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-                   
-                    <div class="mt-4 table-responsive">
+
+                     <div class="mt-4 table-responsive">                
                         <table id="tableD1" runat="server" class="table table-bordered tb-min-w">
                             <thead class="table-secondary">
                                 <tr class="text-center">
-                                    <th class="pt-0 pl-0 pb-0 pr-0">
-                                        <div class="row TBborder bg-gray">
-                                            <div class="col-1">
-                                            </div>
-                                            <div class="col-3">
-                                                <aspxform:XLabel ID="lblDescNameTitle" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-1">
-                                                <aspxform:XLabel ID="lblTypeTitle" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-1">
-                                                <aspxform:XLabel ID="lblUnitTitle" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-1">
-                                                <aspxform:XLabel ID="lblQtyTitle" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-2">
-                                                <aspxform:XLabel ID="lblAmountTitle" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-3">
-                                                <aspxform:XLabel ID="lblMoneyTitle" runat="server"></aspxform:XLabel>
-                                            </div>
-                                        </div>
-                                    </th>
+                                    <td class="table-secondary TBborder align-middle col-2" >
+                                        <aspxform:XLabel ID="lblnoTitle" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    
+                                    <td class="table-secondary TBborder align-middle" colspan="4">
+                                        <aspxform:XLabel ID="lblDescNameTitle" runat="server"></aspxform:XLabel>
+                                    </td>
+                                     
+                                    <td class="table-secondary TBborder align-middle" colspan="2">
+                                        <aspxform:XLabel ID="lblTypeTitle" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td class="table-secondary TBborder align-middle">
+                                        <aspxform:XLabel ID="lblUnitTitle" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td class="table-secondary TBborder align-middle">
+                                        <aspxform:XLabel ID="lblQtyTitle" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td class="table-secondary TBborder align-middle">
+                                        <aspxform:XLabel ID="lblAmountTitle" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td class="table-secondary TBborder align-middle">
+                                        <aspxform:XLabel ID="lblMoneyTitle" runat="server"></aspxform:XLabel>
+                                    </td>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td class="pt-0 pl-0 pb-0 pr-0">
-                                        <div class="row TBborder">
-                                            <div class="col-1 align-middle bg-yellow TBLastborder">
-                                                <aspxform:XGridLineNo ID="lblno" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
-                                            </div>
-                                            <div class="col-3 TBLastborder">
-                                                <uc3:ucHtmlText ID="lblDescName" runat="server" />
-                                            </div>
-                                            <div class="col-1 TBLastborder ">
-                                                <uc3:ucHtmlText ID="lblType" runat="server"/>
-                                            </div>
-                                            <div class="col-1 TBLastborder">
-                                                <uc3:ucHtmlText ID="lblUnit" runat="server" />
-                                            </div>
-                                            <div class="col-1 TBLastborder">
-                                                <aspxform:XTextBox ID="hidQty" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <aspxform:XLabel ID="lblQty" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-2 TBLastborder">
-                                                <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-3 TBLastborder">
-                                                <aspxform:XLabel ID="lblMoney" runat="server"></aspxform:XLabel>
-                                            </div>
-                                        </div>
+                                <tr id="rowD1" class="bg-white text-center">
+                                     <td class="align-middle TBborder bg-yellow">
+                                        
+                                            <aspxform:XGridLineNo ID="lblno" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                        
+                                    </td>
+                                    <td class="text-left TBborder " colspan="4">
+                                        
+                                       <uc3:ucHtmlText ID="lblDescName" runat="server" />
+                                    </td>
+                                    <td  class="align-middle TBborder " colspan="2">
+                                        
+                                          <uc3:ucHtmlText ID="lblType" runat="server"/>
+                                    </td>
+                                    <td  class="align-middle TBborder">
+                                       
+                                         <uc3:ucHtmlText ID="lblUnit" runat="server" />
+                                    </td>
+                                    <td  class="align-middle TBborder">
+                                        <aspxform:XTextBox ID="hidQty" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblQty" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td  class="align-middle TBborder">
+                                       <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td  class="align-middle TBborder">
+                                         <aspxform:XLabel ID="lblMoney" runat="server"></aspxform:XLabel>
+                                        
                                     </td>
                                 </tr>
+                               
+
                             </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td class="pt-0 pl-0 pb-0 pr-0">
-                                        <div class="row TBborder">
-                                            <div class="col-2 bg-gray">
-                                                <aspxform:XLabel ID="lblUseDateTitle" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-5">
-                                                <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
-                                                <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                            </div>
-                                            <div class="col-2 bg-gray">
-                                                <aspxform:XLabel ID="lblTotalTitle" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-3">
-                                                <aspxform:XLabel ID="lblTotal" runat="server"></aspxform:XLabel>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="pt-0 pl-0 pb-0 pr-0">
-                                        <div class="row TBborder">
-                                            <div class="col-2 bg-gray">
-                                                <aspxform:XLabel ID="lblSignFor" runat="server"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-10">
-                                                
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tfoot>
+                          <tfoot>
+                               <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder align-middle">
+                                     <aspxform:XLabel ID="lblUseDateTitle" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="text-left TBborder" colspan="8">
+                                      <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                   
+                                </td>
+                                <td class="table-secondary TBborder align-middle">
+                                     <aspxform:XLabel ID="lblTotalTitle" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder">
+                                    <aspxform:XLabel ID="lblTotal" runat="server"></aspxform:XLabel>
+                                </td>
+                            </tr>
+                              <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder align-middle">
+                                    <aspxform:XLabel ID="lblSignFor" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="text-left TBborder" colspan="10">
+                                   
+                                </td>
+                            </tr>
+                          </tfoot>
                         </table>
-                    </div>
+                         </div>
+                          <table>
+
+                          </table>
+                     
                     <div class="mt-4">
-                        <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
-                        <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                        <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                        <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                        <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
                 </div>
             </SECTION>
