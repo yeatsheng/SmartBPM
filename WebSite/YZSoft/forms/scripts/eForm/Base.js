@@ -728,14 +728,14 @@ agent.on({
 
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
-        try {
-            if (TOPCO.FnAfterPost !== undefined && TOPCO.FnAfterPost(info) === false) {
+        if (TOPCO.FnAfterPost !== undefined && TOPCO.FnAfterPost(info) === false) {
+            try {
                 TOPCO.stepRollBack();
-                return;
+            } catch (e) {
+                TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
+                throw e;
             }
-        } catch (e) {
-            TOPCO.stepRollBack();
-            throw e;
+            throw new Error('送件後異動資料異常，流程回朔');
         }
     },
     afterSave: function (actioName, result) {
