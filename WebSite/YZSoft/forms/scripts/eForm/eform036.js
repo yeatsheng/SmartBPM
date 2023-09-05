@@ -539,7 +539,7 @@ function GetFormData(doctype) {
     var resultweekno = "";
     var resultprojno = "";
 
-    if (doctype !== undefined || doctype !== '') return;
+    if (doctype !== undefined && doctype !== '') return;
 
     TOPCO.showLoading();
     $.ajax({
