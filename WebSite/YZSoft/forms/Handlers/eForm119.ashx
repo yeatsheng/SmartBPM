@@ -82,7 +82,7 @@ public class eForm119 : YZServiceHandler
         dt = _frmSrv.GetWorkScope(formData.FRM119.WorkScopeID, formData.FRM119.eFormid);
         return dt;
     }
-        
+
     /// <summary>
     ///異動資料-取得公司/網域名稱資訊SQL語法
     /// </summary>
@@ -97,7 +97,50 @@ public class eForm119 : YZServiceHandler
         return dt;
     }
 
-
+    /// <summary>
+    /// 歸檔資料處理
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object FinishHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form119Data>();
+        var checkType = false;
+        if (formData.FRM119.ApplyType == "1")
+        {
+            checkType = _frmSrv.insertSQLTEST(formData);
+        }
+        else if (formData.FRM119.ApplyType == "2")
+        {
+            checkType = _frmSrv.insertSQLApplyType2(formData);
+        }
+        checkType = false;
+        //return  checkType ;
+        return new { checkType };
+    }
+    //        /// <summary>
+    ///// 歸檔資料處理
+    ///// </summary>
+    ///// <param name="context"></param>
+    ///// <returns></returns>
+    //public object FinishHandleC(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form119Data>();
+    //    var checkType = false;
+    //    if (formData.FRM119.ApplyType == "1")
+    //    {
+    //        checkType = _frmSrv.SQLCountTEST(formData);
+    //    }
+    //    else if (formData.FRM119.ApplyType == "2")
+    //    {
+    //        checkType = _frmSrv.insertSQLApplyType2(formData);
+    //    }
+    //    checkType = false;
+    //    //return  checkType ;
+    //    return new { checkType };
+    //}
 
     /// <summary>
     ///判斷是否已有核准人員SQL語法 (使用帳號功能使用)

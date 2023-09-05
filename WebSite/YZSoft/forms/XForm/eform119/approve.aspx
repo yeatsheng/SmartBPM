@@ -72,7 +72,7 @@
 
         ////異動資料區塊
         ////異動資料-窗口人員
-           lblChangeTypeTitle.Text = PageLangs.Get("eform119_lblChangeTypeTitle", "異動作業");
+        lblChangeTypeTitle.Text = PageLangs.Get("eform119_lblChangeTypeTitle", "異動作業");
         ddlChangeType.XDataBind = ddlChangeType.GetBPMBindingString(d3Table);
         lblChangeTypeName.XDataBind = lblChangeTypeName.GetBPMBindingString(d3Table);
 
@@ -466,7 +466,7 @@
                                                 <aspxform:XLabel ID="lblChangeTypeTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                               <aspxform:XDropDownList ID="ddlChangeType" runat="server" CssClass="w-25" DataTextField="B2BName" DataValueField="B2BName">
+                                                <aspxform:XDropDownList ID="ddlChangeType" runat="server" CssClass="w-25" DataTextField="B2BName" DataValueField="B2BName">
                                                 </aspxform:XDropDownList>
                                                 <aspxform:XLabel ID="lblChangeTypeName" runat="server"></aspxform:XLabel>
                                             </div>
@@ -689,7 +689,23 @@
                 //送件前事件
                 return applyDoTransaction(data);
             }
+            //送件提交後事件 2023.09.01 追加FINISH關卡抄寫使用
+            TOPCO.FnAfterPost = function (data) {
+                if (data.success === false) return;
 
+                if (agent.StepName.split('-')[0] === 'A') {
+                    var d = FinishHandle(data, TOPCO.tempData);
+                    console.log(d);
+                    console.log('test=>false')
+
+                    //var dc = FinishHandleC(data, TOPCO.tempData);
+                    //console.log(dc);
+
+                    return false;
+                    //return FinishHandle(data, TOPCO.tempData);
+                }
+                console.log('aaaaaaaa');
+            };
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 //初始化

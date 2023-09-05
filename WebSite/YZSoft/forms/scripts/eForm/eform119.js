@@ -50,6 +50,20 @@
 
     return true;
 }
+//2023.09.01 追加FINISH抄寫功能
+function FinishHandle(d, topcoData) {
+    var data = TOPCO.ajax('../../Handlers/eForm119.ashx?method=FinishHandle', topcoData['FormData']);
+    console.log(data);
+    //return data.success === true;
+    return data.checkType;
+}
+//2023.09.01 追加FINISH抄寫功能
+function FinishHandleC(d, topcoData) {
+    var data = TOPCO.ajax('../../Handlers/eForm119.ashx?method=FinishHandleC', topcoData['FormData']);
+    console.log(data);
+    //return data.success === true;
+    return data.checkType;
+}
 
 function validation(data) {//FRM119
     var msg = '';
@@ -344,7 +358,7 @@ function ChangeTypeChange(val, e, target) {
         $('#divTDGon3').removeClass('d-none');
         $('#tableD3').find('#divGno').removeClass('d-none');
         $('#tableD3').find('#divDel').removeClass('d-none');
-     
+
     }
 
     if (val == '1') {//異動窗口人員
