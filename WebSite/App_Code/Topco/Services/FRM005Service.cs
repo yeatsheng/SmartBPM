@@ -199,9 +199,14 @@ public class FRM005Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-    public string GetMailReceiver()
+    /// <summary>
+    /// 取得寄送核准通知的收件人
+    /// </summary>
+    /// <param name="coCode">公司別</param>
+    /// <returns>收件人串列字串，以分號間隔</returns>
+    public string GetMailReceiver(string coCode)
     {
-        var hradmin = _procSrv.GetBPRoleUser("A", "HR_Admin");
+        var hradmin = _procSrv.GetBPRoleUser(coCode, "HR_Admin");
         var erpmis = _procSrv.GetBPRoleUser("A", "ERP_MIS");
         var webmis = _procSrv.GetBPRoleUser("A", "Web_MIS");
         var MailList = new List<string>() { hradmin, erpmis, webmis };
