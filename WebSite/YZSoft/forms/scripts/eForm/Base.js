@@ -104,7 +104,7 @@ TOPCO = {
             var fileid = $(el).attr('fileid');
             var filename = $(el).attr('filename');
             if (fileid === undefined) return;
-          
+
             filesInfo.push({
                 fileid: fileid,
                 filename: filename,
@@ -732,7 +732,7 @@ agent.on({
             try {
                 TOPCO.stepRollBack();
             } catch (e) {
-                TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
+                TOPCO.log(TOPCO.LogLevel.Warning, `送件後異動資料異常，流程回朔失敗(TaskID:${info.TaskID},StepID:${urlParams.pid})`);
                 throw e;
             }
             throw new Error('送件後異動資料異常，流程回朔');
