@@ -57,7 +57,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-     <script src="../../scripts/eForm/eform007.js?20230830"></script>
+     <script src="../../scripts/eForm/eform007.js?20230906"></script>
 </head>
 <body>
     <form runat="server">
@@ -71,29 +71,29 @@
                     <!-- 各表單內容 -->
                    
                     <div class="mt-4 table-responsive">
-                        <table id="tableD1" runat="server" class="table tb-min-w col-12">
-                            <thead>
-                                <tr class="text-center">
+                        <table id="tableD1" runat="server" class="table tb-min-w col-12 ">
+                            <thead >
+                                <tr class="text-center TBborder">
                                     <th class="pt-0 pb-0 pl-0 pr-0">
-                                        <div class="row bg-gray ml-0 mr-0">
-                                            <div class="col-1 TBborder">
+                                        <div class="row bg-gray ml-0 mr-0  Border-top">
+                                            <div class="col-1 Title" style="width:6%">
                                             </div>
-                                            <div class="col-4 TBborder">
+                                            <div class="col-4 Border-left Title" style="width:35.6%">
                                                 <aspxform:XLabel ID="lblDescNameTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-2 TBborder">
+                                            <div class="col-2 Border-left Title">
                                                 <aspxform:XLabel ID="lblTypeTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-1 TBborder">
+                                            <div class="col-1 Border-left Title">
                                                 <aspxform:XLabel ID="lblUnitTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-1 TBborder">
+                                            <div class="col-1 Border-left Title">
                                                 <aspxform:XLabel ID="lblQtyTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-1 TBborder">
+                                            <div class="col-1 Border-left Title">
                                                 <aspxform:XLabel ID="lblAmountTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-2 TBborder">
+                                            <div class="col-2 Border-left Title">
                                                 <aspxform:XLabel ID="lblMoneyTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
@@ -101,63 +101,66 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td class="pt-0 pb-0 pl-0 pr-0">
-                                        <div class="row ml-0 mr-0">
-                                            <div class="col-1 align-middle bg-yellow TBborder">
+                                <tr class=" TBborder">
+                                    <td class="pt-0 pb-0 pl-0 pr-0 td">
+                                        <div class="row ml-0 mr-0 ">
+                                            <div class="col-1 bg-yellow Title" style="width:6%">
                                                 <aspxform:XGridLineNo ID="lblno" runat="server"></aspxform:XGridLineNo>
                                             </div>
-                                            <div class="col-4 TBborder">
-                                                <uc3:ucHtmlText ID="lblDescName" runat="server" />
+                                            <div class="col-4 Border-left ContentA" style="width:35.6%">
+                                                <aspxform:XLabel ID="lblDescName" runat="server" CssClass="w-100 text-start text-break"></aspxform:XLabel>
+                                                
                                             </div>
-                                            <div class="col-2 TBborder ">
-                                                <uc3:ucHtmlText ID="lblType" runat="server"/>
+                                            <div class="col-2 Border-left ContentA">
+                                                <aspxform:XLabel ID="lblType" runat="server" CssClass="w-100 text-start text-break"></aspxform:XLabel>
+
                                             </div>
-                                            <div class="col-1 TBborder">
-                                                <uc3:ucHtmlText ID="lblUnit" runat="server" />
+                                            <div class="col-1 Border-left ContentA">
+                                                <aspxform:XLabel ID="lblUnit" runat="server" CssClass="w-100 text-start text-break"></aspxform:XLabel>
+
                                             </div>
-                                            <div class="col-1 TBborder">
+                                            <div class="col-1 Border-left ContentA">
                                                 <aspxform:XTextBox ID="hidQty" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <aspxform:XLabel ID="lblQty" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblQty" runat="server" CssClass="w-100 text-start text-break"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-1 TBborder">
+                                            <div class="col-1 Border-left ContentA">
                                                 <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblAmount" runat="server" CssClass="w-100 text-start text-break"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-2 TBborder">
-                                                <aspxform:XLabel ID="lblMoney" runat="server"></aspxform:XLabel>
+                                            <div class="col-2 Border-left ContentA">
+                                                <aspxform:XLabel ID="lblMoney" runat="server" CssClass="w-100 text-start text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
                                     </td>
                                 </tr>
                             </tbody>
                             <tfoot>
-                                <tr>
+                                <tr class="TBborder">
                                     <td class="pt-0 pb-0 pl-0 pr-0">
-                                        <div class="row ml-0 mr-0">
-                                            <div class="col-2 bg-gray TBborder">
+                                        <div class="row ml-0 mr-0 ">
+                                            <div class="col-2 bg-gray Title">
                                                 <aspxform:XLabel ID="lblUseDateTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-7 TBborder">
+                                            <div class="col-7 TF ContentA">
                                                 <aspxform:XLabel ID="lblUseDate" runat="server"></aspxform:XLabel>
                                                 <aspxform:XTextBox ID="hidUseDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
-                                            <div class="col-1 bg-gray TBborder">
+                                            <div class="col-1 bg-gray Title">
                                                 <aspxform:XLabel ID="lblTotalTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-2 TBborder">
-                                                <aspxform:XLabel ID="lblTotal" runat="server"></aspxform:XLabel>
+                                            <div class="col-2 ContentA">
+                                                <aspxform:XLabel ID="lblTotal" runat="server" CssClass="w-100 text-start text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
                                     </td>
                                 </tr>
-                                <tr>
+                                <tr class="TBborder">
                                     <td class="pt-0 pb-0 pl-0 pr-0">
-                                        <div class="row ml-0 mr-0">
-                                            <div class="col-2 bg-gray TBborder">
+                                        <div class="row ml-0 mr-0 ">
+                                            <div class="col-2 bg-gray Title">
                                                 <aspxform:XLabel ID="lblSignFor" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-10 TBborder">
+                                            <div class="col-10">
                                                 
                                             </div>
                                         </div>

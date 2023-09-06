@@ -122,8 +122,8 @@
 
                             </tbody>
                             <tfoot>
-                                <tr class="bg-white text-center">
-                                    <td class="tg-0pky TBborder" colspan="6">
+                                <tr class="bg-white text-center ">
+                                    <td class="tg-0pky TBLastborder" colspan="6">
                                         <button id="btnAdd" runat="server" type="button" class="btn btn-secondary" onclick="addD1Row()"></button>
                                     </td>
                                 </tr>

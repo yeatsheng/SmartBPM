@@ -119,8 +119,12 @@ function showMoney() {
         $("div[id=lblAmount]").eq(i).find('span')[0].innerText = Thousands(Amount);
         $("div[id=lblMoney]").eq(i).find('span')[0].innerText = Thousands(money);
 
-        $("div[id=lblType_lblData]").eq(i).attr('style', 'margin-left:0rem !important;text-align:center !important');
-        $("div[id=lblUnit_lblData]").eq(i).attr('style', 'margin-left:0rem !important;text-align:center !important');    
+        $("div[id=lblType]").eq(i).find('span').attr('style', 'margin-left:0rem !important;text-align:center !important');
+        $("div[id=lblUnit]").eq(i).find('span').attr('style', 'margin-left:0rem !important;text-align:center !important');
+        $("div[id=lblQty]").eq(i).find('span').attr('style', 'margin-left:0rem !important;text-align:center !important');
+        $("div[id=lblAmount]").eq(i).find('span').attr('style', 'margin-left:0rem !important;text-align:center !important');
+        $("div[id=lblMoney]").eq(i).find('span').attr('style', 'margin-left:0rem !important;text-align:center !important');
+        $("div[id=lblTotal]").eq(i).find('span').attr('style', 'margin-left:0rem !important;text-align:center !important');
     }
     Total = Total.add(0.5);
     $("#lblTotal").find("span")[0].innerText = Thousands(parseInt(Total.value()));
