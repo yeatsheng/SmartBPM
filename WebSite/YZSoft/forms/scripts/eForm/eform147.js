@@ -31,7 +31,17 @@ function applyDoTransaction(data) {
 
     TOPCO.setFormValue(formId, "CategoryId", $("#ddlCategoryID option:selected").val());
     TOPCO.setFormValue(formId, "Category", $("#ddlCategoryID option:selected").text());
-    //送出時寫入值ContactPerson
+
+    var Proofreader = frm147['Proofreader'];
+
+    var element = document.getElementById("lblProofreaderNo");//抓工號
+    var textElement = element.querySelector(".yz-xform-field-label");
+    var textContent = textElement.textContent;
+
+    var left = "(";
+    var right = ")";
+    var Proofreadervalue = Proofreader + left + textContent + right;
+    TOPCO.setFormValue(formId, "Proofreader", Proofreadervalue);
 
     return true;
 }
@@ -450,17 +460,8 @@ window.onload = function () {
             element.insertBefore(starSpan, element.firstChild);
         }
     });
-};
 
-document.addEventListener("DOMContentLoaded", function () {
-    debugger;
-    var inputElement = document.getElementById("ext-element-16");
-    if (inputElement) {
-        var value = inputElement.value;
-        console.log(value);
-    } else {
-        //console.error("Element with id 'ext-element-16' not found.");
-    }
-});
+   
+};
 
 

@@ -27,6 +27,18 @@
         var userInfo = LoginUser;
         lblProofreaderNo.Text = userInfo.UserID;
 
+        if (did != "")
+        {
+            lblApplyEmpNo_Left.Visible = false;
+            lblProofreaderNo.Visible = false;
+            lblApplyEmpNo_Right.Visible = false;
+        }
+        else { 
+            lblApplyEmpNo_Left.Visible = true;
+            lblProofreaderNo.Visible = true;
+            lblApplyEmpNo_Right.Visible = true;
+        }
+
         DateTime today = DateTime.Today;
         int workDaysToAdd = cocode == "J17" ? 6 : 10;
         DateTime estimatedDeadline = CalculateWorkdays(today, workDaysToAdd);
@@ -169,7 +181,6 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtEstimatedDeadline" runat=server ReadOnly="true"></aspxform:XTextBox>
-
                         </div>
                     </div>
                     <div class="row TBborder">

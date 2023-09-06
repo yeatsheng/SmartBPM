@@ -28,8 +28,8 @@
         var bpStation = GetBPstation();
         hidBpStation.Value = bpStation;
         cocode = LoginUser.CoCode;
-        var applyno = uceFormApplyInfoHR.ApplyEmpNo;
-        lblProofreaderNo.Text = applyno;
+        //var applyno = uceFormApplyInfoHR.ApplyEmpNo;
+        //lblProofreaderNo.Text = applyno;
 
         if (bpStation == "B")
         {
@@ -216,10 +216,6 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblProofreader" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblApplyEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblProofreaderNo" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblApplyEmpNo_Right" runat="server" Text=")"></aspxform:XLabel>
-
                         </div>
                     </div>
 
