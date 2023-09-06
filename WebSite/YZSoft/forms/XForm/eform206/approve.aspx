@@ -57,7 +57,10 @@
         {
             uceFormFileUpload.ReadOnly = false;
         }
-
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
         hidBpStation.Value = GetBPstation();
         uceFormFileUpload.HideDelBtn = true;
     }
