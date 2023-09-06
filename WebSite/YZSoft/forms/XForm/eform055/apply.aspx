@@ -183,39 +183,39 @@
         var grade = "";
         if (score_value >= 95)
         {
-            grade = "優";
+            grade = PageLangs.Get("eform055_A_double_plus", "優");
         }
         else if (score_value >= 90 && score_value < 95)
         {
-            grade = "甲上";
+            grade = PageLangs.Get("eform055_A_plus", "甲上");
         }
         else if (score_value >= 85 && score_value < 90)
         {
-            grade = "甲";
+            grade = PageLangs.Get("eform055_A", "甲");
         }
         else if (score_value >= 80 && score_value < 85)
         {
-            grade = "甲下";
+            grade = PageLangs.Get("eform055_A_minus", "甲下");
         }
         else if (score_value >= 76 && score_value < 80)
         {
-            grade = "乙上";
+            grade = PageLangs.Get("eform055_B_plus", "乙上");
         }
         else if (score_value >= 72 && score_value < 76)
         {
-            grade = "乙";
+            grade = PageLangs.Get("eform055_B", "乙");
         }
         else if (score_value >= 68 && score_value < 72)
         {
-            grade = "乙下";
+            grade = PageLangs.Get("eform055_B_minus", "乙下");
         }
         else if (score_value >= 60 && score_value < 68)
         {
-            grade = "丙";
+            grade = PageLangs.Get("eform055_C", "丙");
         }
         else if (score_value < 60)
         {
-            grade = "丁";
+            grade = PageLangs.Get("eform055_D", "丁");
         }
         return grade;
     }
@@ -306,7 +306,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform055.js?20230705006"></script>
+    <script src="../../scripts/eForm/eform055.js?20230905001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -452,7 +452,7 @@
                                             <div class="row">
                                                 <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_evaluation_grade", "考核評等")%></div>
                                                 <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_member_count", "單位人數")%></div>
-                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_s", "優等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_a_double_plus", "優等")%></div>
                                                 <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_a", "甲等")%></div>
                                                 <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_b", "乙等")%></div>
                                                 <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_c", "丙等")%></div>
@@ -597,7 +597,7 @@
                                                     <div class="col-5 TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_dept_grade_count", "部門評等人數")%></div>
                                                     <div class="col-5">
                                                         <div class="row">
-                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_s", "優等")%></div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_a_double_plus", "優等")%></div>
                                                             <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_a", "甲等")%></div>
                                                             <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_b", "乙等")%></div>
                                                             <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_c", "丙等")%></div>
@@ -741,7 +741,20 @@
             resultMsg = {
                 DMB005Success:'<%= PageLangs.Get("eform055_update_dmb005_success","儲存成功!") %>',
                 DMB005Failed:'<%= PageLangs.Get("eform055_update_dmb005_failed","儲存失敗!") %>',
-        };
+                RemarkRequired:'<%= PageLangs.Get("eform055_validate_remark_required","分數為甲等以上需填寫調整說明! ") %>',
+                ScoreEmpty:'<%= PageLangs.Get("eform055_validate_score_empty","分數未填寫!") %>',
+            };
+            CommonMsg = {
+                A_double_plus: '<%= PageLangs.Get("eform055_A_double_plus", "優") %>',
+                A_plus: '<%= PageLangs.Get("eform055_A_plus", "甲上") %>',
+                A: '<%= PageLangs.Get("eform055_A", "甲") %>',
+                A_minus: '<%= PageLangs.Get("eform055_A_minus", "甲下") %>',
+                B_plus: '<%= PageLangs.Get("eform055_B_plus", "乙上") %>',
+                B: '<%= PageLangs.Get("eform055_B", "乙") %>',
+                B_minus: '<%= PageLangs.Get("eform055_B_minus", "乙下") %>',
+                C: '<%= PageLangs.Get("eform055_C", "丙") %>',
+                D: '<%= PageLangs.Get("eform055_D", "丁") %>'
+            };
         </script>
     </form>
 </body>

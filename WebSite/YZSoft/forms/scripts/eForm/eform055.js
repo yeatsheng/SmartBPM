@@ -153,23 +153,23 @@ function countingRemarkedInDeptInfo(deptno) {
         let empno = empscores[i].id.replace('score_', '');
         let score = empscores[i].querySelectorAll("input")[0].value;
         let grade = GetGradeByScore(score);
-        if (grade == '優') {
+        if (grade == CommonMsg["A_double_plus"]) {
             count_s++;
             count_total++;
         }
-        else if (grade.indexOf('甲') > -1) {
+        else if (grade.indexOf(CommonMsg["A"]) > -1) {
             count_a++;
             count_total++
         }
-        else if (grade.indexOf('乙') > -1) {
+        else if (grade.indexOf(CommonMsg["B"]) > -1) {
             count_b++;
             count_total++
         }
-        else if (grade.indexOf('丙') > -1) {
+        else if (grade.indexOf(CommonMsg["C"]) > -1) {
             count_c++;
             count_total++;
         }
-        else if (grade.indexOf('丁') > -1) {
+        else if (grade.indexOf(CommonMsg["D"]) > -1) {
             count_d++;
             count_total++;
         }
@@ -190,31 +190,31 @@ function GetGradeByScore(score) {
     let score_value = numeral(score).value();
     let grade = '';
     if (score_value >= 95) {
-        grade = "優";
+        grade = CommonMsg["A_double_plus"];
     }
     else if (score_value >= 90 && score_value < 95) {
-        grade = "甲上";
+        grade = CommonMsg["A_plus"];
     }
     else if (score_value >= 85 && score_value < 90) {
-        grade = "甲";
+        grade = CommonMsg["A"];
     }
     else if (score_value >= 80 && score_value < 85) {
-        grade = "甲下";
+        grade = CommonMsg["A_minus"];
     }
     else if (score_value >= 76 && score_value < 80) {
-        grade = "乙上";
+        grade = CommonMsg["B_plus"];
     }
     else if (score_value >= 72 && score_value < 76) {
-        grade = "乙";
+        grade = CommonMsg["B"];
     }
     else if (score_value >= 68 && score_value < 72) {
-        grade = "乙下";
+        grade = CommonMsg["B_minus"];
     }
     else if (score_value >= 60 && score_value < 68) {
-        grade = "丙";
+        grade = CommonMsg["C"];
     }
     else if (score_value < 60) {
-        grade = "丁";
+        grade = CommonMsg["D"];
     }
     return grade;
 }
@@ -237,10 +237,10 @@ function CheckScoreAndRemark() {
             }
         }
         if (score >= 85 && remark.length == 0 && !hasOtherRemark) {
-            msg += empno + empname + '分數為甲等以上需填寫調整說明! \r\n';
+            msg += empno + empname + resultMsg["RemarkRequired"]+ '\r\n';
         }
         if (score.length == 0) {
-            msg += empno + empname + '分數未填寫! \r\n';
+            msg += empno + empname + resultMsg["ScoreEmpty"] + '\r\n';
         }
     }
     return msg;
