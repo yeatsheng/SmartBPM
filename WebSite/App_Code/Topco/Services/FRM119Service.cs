@@ -231,7 +231,7 @@ public class FRM119Service
                         B2BUrl = formData.FRM119_D1[i].B2BUrl,
                         AccountName = formData.FRM119_D1[i].AccountName,
                         SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                        PermitCoCode = formData.FRM119.CoCode,
+                        PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
                         PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
                         PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo
                     };
@@ -253,9 +253,9 @@ public class FRM119Service
                             B2BUrl = formData.FRM119_D1[i].B2BUrl,
                             AccountName = formData.FRM119_D1[i].AccountName,
                             SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                            PermitCoCode = formData.FRM119.CoCode,
-                            PermitDeptNo = formData.FRM119.ApplyDeptNo,
-                            PermitEmpNo = formData.FRM119.ApplyEmpNo
+                            PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+                            PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                            PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo
                         };
                         var sql_Del_FRM118_D2_R1 = string.Format(@"
                                DELETE [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
@@ -273,11 +273,11 @@ public class FRM119Service
                             B2BUrl = formData.FRM119_D1[i].B2BUrl,
                             AccountName = formData.FRM119_D1[i].AccountName,
                             SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                            PermitCoCode = formData.FRM119.CoCode,
-                            PermitDeptNo = formData.FRM119.ApplyDeptNo,//需確認是否有問題
-                            PermitDeptName = formData.FRM119.ApplyDeptName,//需確認是否有問題
-                            PermitEmpNo = formData.FRM119.ApplyEmpNo,//需確認是否有問題
-                            PermitEmpName = formData.FRM119.ApplyEmpName,//需確認是否有問題
+                            PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+                            PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,//需確認是否有問題
+                            PermitDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,//需確認是否有問題
+                            PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo,//需確認是否有問題
+                            PermitEmpName = formData.APP_EFORM_COMMON.ApplyEmpName,//需確認是否有問題
                             PermitEmail = formData.FRM119.ApplyEmail,
                             Status = "1"
                         };
@@ -302,14 +302,14 @@ public class FRM119Service
                     {
                         var sqlParams_Insert_FRM118_D2_R1 = new
                         {
-                            CoCode = formData.FRM119.CoCode,
-                            FormInstID = formData.FRM119.FormInstID,
+                            CoCode = formData.APP_EFORM_COMMON.Cocode,
+                            FormInstID = formData.APP_EFORM_COMMON.FormInstID,
                             B2BUrl = formData.FRM119_D1[i].B2BUrl,
                             AccountName = formData.FRM119_D1[i].AccountName,
                             SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                            PermitCoCode = formData.FRM119.CoCode,
-                            PermitDeptNo = formData.FRM119.ApplyDeptNo,
-                            PermitEmpNo = formData.FRM119.ApplyEmpNo,
+                            PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+                            PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                            PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo,
                             WorkScopeID = formData.FRM119_D2[j].WorkScopeID,
                             WorkScopeName = formData.FRM119_D2[j].WorkScopeName,
                             WorkScopeItemID = formData.FRM119_D2[j].WorkScopeItemID,
@@ -332,7 +332,8 @@ public class FRM119Service
                     }
                 }
 
-                ee.Commit();
+                ee.Rollback();//測試代碼
+                //ee.Commit();
                 return true;
             }
             catch (Exception ex)
@@ -371,7 +372,7 @@ public class FRM119Service
                             B2BUrl = formData.FRM119_D3[i].B2BUrl,
                             AccountName = formData.FRM119_D3[i].AccountName,
                             SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                            CoCode = formData.FRM119_D3[i].CoCode,
+                            CoCode = formData.APP_EFORM_COMMON.Cocode,
                             ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
                             ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
                         };
@@ -392,7 +393,7 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                PermitCoCode = formData.FRM119_D3[i].CoCode,
+                                PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
                                 ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
                                 ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
                             };
@@ -411,7 +412,7 @@ public class FRM119Service
                             B2BUrl = formData.FRM119_D3[i].B2BUrl,
                             AccountName = formData.FRM119_D3[i].AccountName,
                             SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                            PermitCoCode = formData.FRM119_D3[i].CoCode,
+                            PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
                             PermitDeptNo = formData.FRM119_D3[i].ContactDeptNo,
                             PermitDeptName = formData.FRM119_D3[i].ContactDeptName,
                             PermitEmpNo = formData.FRM119_D3[i].ContactEmpNo,
@@ -439,7 +440,7 @@ public class FRM119Service
                             B2BUrl = formData.FRM119_D3[i].B2BUrl,
                             AccountName = formData.FRM119_D3[i].AccountName,
                             SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                            CoCode = formData.FRM119_D3[i].CoCode,
+                            CoCode = formData.APP_EFORM_COMMON.Cocode,
                             ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
                             ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
                         };
@@ -459,7 +460,7 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                PermitCoCode = formData.FRM119_D3[i].CoCode,
+                                PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
                                 PermitDeptNo = formData.FRM119_D3[i].ContactDeptNo,
                                 PermitEmpNo = formData.FRM119_D3[i].ContactEmpNo,
                                 ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
@@ -547,7 +548,7 @@ public class FRM119Service
                         {
                             var sqlParams_Insert_FRM118_R1_DEL = new
                             {
-                                CoCode = formData.FRM119_D3[i].CoCode,
+                                CoCode = formData.APP_EFORM_COMMON.Cocode,
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName
@@ -570,7 +571,7 @@ public class FRM119Service
                         {
                             var sqlParams_Del_FRM118_R1 = new
                             {
-                                CoCode = formData.FRM119_D3[i].CoCode,
+                                CoCode = formData.APP_EFORM_COMMON.Cocode,
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName
@@ -634,7 +635,7 @@ public class FRM119Service
                         {
                             var sqlParams_Update_FRM118_R1 = new
                             {
-                                CoCode = formData.FRM119_D3[i].CoCode,
+                                CoCode = formData.APP_EFORM_COMMON.Cocode,
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
@@ -666,11 +667,11 @@ public class FRM119Service
                         {
                             var sqlParams_Update_FRM118_R2 = new
                             {
-                                CoCode = formData.FRM119_D3[i].CoCode,
+                                CoCode = formData.APP_EFORM_COMMON.Cocode,
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
+                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl//需確認2023.09.06
                             };
                             var sql_Update_FRM118_R2 = string.Format(@"
                                 UPDATE [TOPCO_BPM].[dbo].[FRM118_R2]
@@ -700,7 +701,7 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
+                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl//需確認2023.09.06
                             };
                             var sql_Update_FRM118_D2_R1 = string.Format(@"
                                 UPDATE [TOPCO_BPM].[dbo].[FRM118_R2_D1]
@@ -730,7 +731,7 @@ public class FRM119Service
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
                                 Status = "Y",
-                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
+                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl//需確認2023.09.06
                             };
                             var sql_Update_FRM118_R4 = string.Format(@"
                                 UPDATE [TOPCO_BPM].[dbo].[FRM118_R4]
@@ -746,7 +747,7 @@ public class FRM119Service
                         //更新設定檔(FRM118_R1)：依據條件(CoCode、B2Burl、AccountName、SubAccountName),更新為異動後的帳號總號及個別帳號
                         var sqlParams_DataCount_FRM118_R1 = new//確認是否有FRM118_R1是否有資料
                         {
-                            CoCode = formData.FRM119_D3[i].CoCode,
+                            CoCode = formData.APP_EFORM_COMMON.Cocode,
                             B2BUrl = formData.FRM119_D3[i].B2BUrl,
                             AccountName = formData.FRM119_D3[i].AccountName,
                             SubAccountName = formData.FRM119_D3[i].SubAccountName
@@ -761,12 +762,12 @@ public class FRM119Service
                         {
                             var sqlParams_Update_FRM118_R1 = new
                             {
-                                CoCode = formData.FRM119_D3[i].CoCode,
+                                CoCode = formData.APP_EFORM_COMMON.Cocode,
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,//需確認2023.09.06
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName//需確認2023.09.06
                             };
                             var sql_Update_FRM118_R1 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R1]
@@ -795,8 +796,8 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,//需確認2023.09.06
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName//需確認2023.09.06
                             };
                             var sql_Update_FRM118_R2 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R2]
@@ -825,8 +826,8 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,//需確認2023.09.06
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName//需確認2023.09.06
                             };
                             var sql_Update_FRM118_R2_D1 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R2_D1]
@@ -856,8 +857,8 @@ public class FRM119Service
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
                                 Status = "Y",
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,//需確認2023.09.06
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName//需確認2023.09.06
                             };
                             var sql_Update_FRM118_R4 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R4]
@@ -869,7 +870,8 @@ public class FRM119Service
                     }
                 }
 
-                ee.Commit();
+                ee.Rollback();//測試使用    
+                //ee.Commit();
                 return true;
             }
             catch (Exception ex)

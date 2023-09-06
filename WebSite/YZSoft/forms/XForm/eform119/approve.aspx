@@ -218,7 +218,8 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
+    <script src="../../scripts/eForm/Base.js?20220624001"></script>
     <script src="../../scripts/eForm/eform119.js?20230816001"></script>
 </head>
 <body>
@@ -682,6 +683,7 @@
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
+                var frm119 = data['FormData']['FRM119'];
                 return applyDoTransaction(data);
             }
 
@@ -690,17 +692,12 @@
                 return applyDoTransaction(data);
             }
             //送件提交後事件 2023.09.01 追加FINISH關卡抄寫使用
-            TOPCO.FnAfterPost = function (data) {
+            TOPCO.FnAfterPost = function (data) { 
                 if (data.success === false) return;
 
                 if (agent.StepName.split('-')[0] === 'A') {
                     var d = FinishHandle(data, TOPCO.tempData);
                     console.log(d);
-                    console.log('test=>false')
-
-                    //var dc = FinishHandleC(data, TOPCO.tempData);
-                    //console.log(dc);
-
                     return false;
                     //return FinishHandle(data, TOPCO.tempData);
                 }
@@ -708,9 +705,19 @@
             };
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
+
                 //初始化
-                //$('#lblApplyEmail span').text(YZSoft.LoginUser.Mail);
-                //agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
+                if (agent['FormTablesByName']['FRM119'].Rows.length > 0) {
+                    if (agent['FormTablesByName']['FRM119']['Rows'][0].ApplyType == '1') {
+                        agent.findGridFromTableName('', 'FRM119_D3').clearBlocks();
+                    } else if (agent['FormTablesByName']['FRM119']['Rows'][0].ApplyType == '2') {
+                        agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
+                        agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
+                    }
+                }
+
+
+
 
 
                 //載入帳號使用明細暫存資料(Checkbox)

@@ -109,16 +109,24 @@ public class eForm119 : YZServiceHandler
         var checkType = false;
         if (formData.FRM119.ApplyType == "1")
         {
-            checkType = _frmSrv.insertSQLTEST(formData);
+            checkType = _frmSrv.insertSQLApplyType1(formData);
         }
         else if (formData.FRM119.ApplyType == "2")
         {
             checkType = _frmSrv.insertSQLApplyType2(formData);
         }
-        checkType = false;
-        //return  checkType ;
+        //checkType = false;//測試使用
         return new { checkType };
     }
+
+
+
+
+
+
+
+
+  
     //        /// <summary>
     ///// 歸檔資料處理
     ///// </summary>
@@ -184,5 +192,8 @@ public class eForm119 : YZServiceHandler
     //    dt = _frmSrv.CheckAccountInfo(formData.FRM119.Url, formData.FRM119.Account, formData.FRM119.SubAccount);
     //    return dt;
     //}
+
     #endregion
+
+
 }

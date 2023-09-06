@@ -1,4 +1,4 @@
-public class FRM119
+ï»¿public class FRM119
 {
     public int TaskID { get; set; }
     public string CoCode { get; set; }
@@ -9,8 +9,7 @@ public class FRM119
     public string ApplyDeptNo { get; set; }
     public string ApplyDeptName { get; set; }
     public string ApplyEmail { get; set; }
-
-    ///¨ú±oµ¡¤f¥Ó½Ğ°õ¦æ¤§§@·~½d³ò
+    ///å–å¾—çª—å£ç”³è«‹åŸ·è¡Œä¹‹ä½œæ¥­ç¯„åœ
     public string WorkScopeID { get; set; }
     public string eFormid { get; set; }
      
