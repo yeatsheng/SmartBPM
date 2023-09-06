@@ -6,6 +6,7 @@ using NPOI.OpenXmlFormats.Dml;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.ConstrainedExecution;
@@ -834,6 +835,7 @@ public class FRM036Service
     /// <returns></returns>
     private string GetWorkItemName(string cocode,string empno , string workitemno, string pwd)
     {
+        var stopwatch = Stopwatch.StartNew();
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
@@ -870,6 +872,8 @@ public class FRM036Service
             _logSrv.Log(LogLevel.Information, ex);
         }
 
+        stopwatch.Stop();
+        _logSrv.Log(LogLevel.Information, "GetWorkItemName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
 
         return result;
     }
@@ -883,6 +887,7 @@ public class FRM036Service
     /// <returns></returns>
     private string GetWorkTypeName(string cocode, string empno, string worktypeno, string pwd)
     {
+        var stopwatch = Stopwatch.StartNew();
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
@@ -920,6 +925,8 @@ public class FRM036Service
             _logSrv.Log(LogLevel.Information, ex);
         }
 
+        stopwatch.Stop();
+        _logSrv.Log(LogLevel.Information, "GetWorkTypeName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
 
         return result;
     }
