@@ -151,20 +151,21 @@ namespace Topco_HR
         /// <summary>
         /// 取得 行事曆 資訊(內部額外產生 ExecutionEngine)
         /// </summary>
-        /// <param name="_Cocode">公司別</param>
-        /// <param name="_Empno">工號</param>
-        /// <param name="_OffDate">日期(格式yyyyMMdd)</param>
-        /// <param name="_THR_WSI">輸出格式</param>
+        /// <param name = "_Cocode" > 公司別 </ param >
+        /// < param name="_Empno">工號</param>
+        /// <param name = "_OffDate" > 日期(格式yyyyMMdd) </ param >
+        /// < param name="_THR_WSI">輸出格式</param>
         //public virtual bool Get_WorkScheduleInfo(string _Cocode, string _Empno, string _OffDate, out Topco_HR_WorkSchedule_Info _THR_WSI)
         //{
 
-        //    if (!Does_DBSetting_complete())
-        //    {
-        //        _THR_WSI = null;
-        //        return false;
-        //    }
+        //    //if (!Does_DBSetting_complete())
+        //    //{
+        //    //    _THR_WSI = null;
+        //    //    return false;
+        //    //}
 
-        //    using (IExecutionEngine EE = IExecutionEngine.CreateNewExecutionEngine(DB_ServerType, DB_ConnString))
+        //    //bpm用 CreateBaseExecutionEngineByString
+        //    using (IExecutionEngine EE = IExecutionEngine.CreateBaseExecutionEngineByString(DB_ServerType, DB_ConnString))
         //    {
 
         //        return THRM_WS.Get_WorkScheduleInfo(DB_ServerType, EE, _Cocode, _Empno, _OffDate, out _THR_WSI);
