@@ -943,6 +943,27 @@ public class ProcessService
         }
     }
     /// <summary>
+    /// 取得人員的直屬主管
+    /// </summary>
+    /// <param name="coCode">公司別</param>
+    /// <param name="empNo">工號</param>
+    /// <returns>直屬主管</returns>
+    public string GetLeaderFromEmployee(string coCode, string empNo)
+    {
+        var sql = "select leader from DCD003$Master where cocode= :cocode and empno= :empno";
+        var sqlParams = new
+        {
+            cocode = coCode,
+            empno = empNo,
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+    /// <summary>
     /// 20210304 by barbara:  舊FoodChain包含集董,並且另有appendUserId,所以組成新FoodChain,把集董放在最後簽核
     /// </summary>
     public List<BPFoodChain> BPFoodChainAdd(List<BPFoodChain> soiurceList, List<BPFoodChain> addList)
