@@ -95,83 +95,6 @@ function approveDoTransaction(data, action) {
 
     return doTransactionresult;
 }
-//function FormNeedIdValueChange(val, e, target) {
-//    debugger;
-//    let FormNeedIdVal = val;
-//    if (FormNeedIdVal == '') return;
-//    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
-//    $('#ddlRequiredType select').empty();
-//    $('#ddlRequiredType select').append($('<option>').val('').text(''));
-//    for (var i = 0; i < options.length; i++) {
-//        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
-//    }
-
-//    //畫面欄位變動
-//    if (val === "2") {
-//        clearTableInputs();
-//        var buttonElement = document.getElementById("btnAdd");
-//        if (buttonElement) {
-//            buttonElement.innerHTML = "新增攝影需求";
-//        }
-//        document.getElementById("DesignRemark").style.display = "none";
-//        document.getElementById("photographyRemark").style.display = "block";
-
-//        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
-//        thElements.forEach(function (element) {
-//            //element.style.display = 'none';
-//            thElements.hide();
-//        });
-
-//        var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
-//        txtPlacementElements.forEach(function (txtelement) {
-//            var tdElement = txtelement.closest('td.tg-0pky.table-light');
-//            if (tdElement) {
-//                //tdElement.style.display = 'none';
-//                tdElement.hide();
-//            }
-//            //txtelement.style.display = 'none';
-//            txtelement.hide();
-//        });
-//    }
-//    if (val === "1") {
-//        clearTableInputs();
-//        var buttonElement = document.getElementById("btnAdd");
-//        if (buttonElement) {
-//            buttonElement.innerHTML = "新增設計需求";
-//        }
-//        document.getElementById("DesignRemark").style.display = "block";
-//        document.getElementById("photographyRemark").style.display = "none";
-
-
-//        var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
-//        thElements.forEach(function (element) {
-//            element.style.display = 'block';
-//            //element.show();
-//        });
-
-//        var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
-//        txtPlacementElements.forEach(function (txtelement) {
-//            var tdElement = txtelement.closest('td.tg-0pky.table-light');
-//            if (tdElement) {
-//                tdElement.style.display = 'block';
-//                //tdElement.show();
-//            }
-//            txtelement.style.display = 'block';
-//            //txtelement.show();
-//        });
-//    }
-
-//    if (buttonElement) {
-//        if (val === "1" || val === "2") {
-//            buttonElement.disabled = false;
-//        } else {
-//            buttonElement.disabled = true;
-//        }
-//    }
-//    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-//    return true;
-//}
-
 
 function FormNeedIdValueChange(val, e, target) {
     debugger;
@@ -187,13 +110,13 @@ function FormNeedIdValueChange(val, e, target) {
         $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
     }
 
-    //畫面欄位變動
     if (val === "2") {
         clearTableInputs();
         var buttonElement = $("#btnAdd");
         if (buttonElement) {
             buttonElement.html("新增影像需求");
         }
+        $('th.tg-0pky.table-warning:contains("設計")').html('<span class="font-red">*</span>影像');
 
         $("#DesignRemark").hide();
         $("#photographyRemark").show();
@@ -216,6 +139,8 @@ function FormNeedIdValueChange(val, e, target) {
             buttonElement.html("新增設計需求");
         }
 
+        $('th.tg-0pky.table-warning:contains("影像")').html('<span class="font-red">*</span>設計');
+
         $("#DesignRemark").show();
         $("#photographyRemark").hide();
 
@@ -229,6 +154,7 @@ function FormNeedIdValueChange(val, e, target) {
             $(this).show();
         });
     }
+
 
     if (buttonElement) {
         if (val === "1" || val === "2") {
@@ -346,6 +272,7 @@ function CategoryValueChange(val, e, target) {//類別
     }
     else {
         document.getElementById("txtCategoryOtherDesc").style.display = "none";
+        $('#txtCategoryOtherDesc input').val('');
     }
         
 
@@ -510,24 +437,19 @@ window.onload = function () {
 
     }
 
-    //// 获取输入元素
-    //var inputElement = document.getElementById("ext-element-16");
-    //// 获取输入元素的值
-    //var value = inputElement.value;
-
-    //// 获取输入框的当前值
-    //var currentValue = inputElement.value;
-    //// 将日期字符串解析为日期对象
-    //var date = new Date(currentValue);
-    //// 提取年、月和日
-    //var year = date.getFullYear();
-    //var month = (date.getMonth() + 1).toString().padStart(2, '0'); // 月份从0开始，所以要加1，并补零
-    //var day = date.getDate().toString().padStart(2, '0'); // 补零
-    //// 格式化为yyyy/MM/dd
-    //var formattedDate = year + '/' + month + '/' + day;
-    //// 更新输入框的值
-    //inputElement.value = formattedDate;
-
+    // 找到所有包含 "附加檔案" 的元素
+    const elements = document.querySelectorAll('.col-2.Title.bg-gray');
+    const targetText = '附加檔案';
+    elements.forEach(element => {
+        if (element.textContent.trim() === targetText) {
+            // 創建一個包含星號 "*" 的 span 元素
+            const starSpan = document.createElement('span');
+            starSpan.textContent = '*';
+            starSpan.style.color = 'red';
+            // 插入 span 元素到元素的開頭
+            element.insertBefore(starSpan, element.firstChild);
+        }
+    });
 };
 
 document.addEventListener("DOMContentLoaded", function () {

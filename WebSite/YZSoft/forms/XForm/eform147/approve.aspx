@@ -28,6 +28,8 @@
         var bpStation = GetBPstation();
         hidBpStation.Value = bpStation;
         cocode = LoginUser.CoCode;
+        var applyno = uceFormApplyInfoHR.ApplyEmpNo;
+        lblProofreaderNo.Text = applyno;
 
         if (bpStation == "B")
         {
@@ -35,13 +37,14 @@
             atcTakerEmpNo.Visible = true;
             lblTakerEmpName.Enabled = false;
             lblTakerEmpName.Visible = false;
-
+            divtakerEmpno.Visible = true;
         }
         else {
             atcTakerEmpNo.Enabled = false;
             atcTakerEmpNo.Visible = false;
             lblTakerEmpName.Enabled = true;
             lblTakerEmpName.Visible = true;
+            divtakerEmpno.Visible = false;
         }
         DateTime today = DateTime.Today;
         int workDaysToAdd = cocode == "J17" ? 6 : 10;
@@ -56,8 +59,8 @@
         lblCategory.XDataBind = lblCategory.GetBPMBindingString(masterTable);
 
         lblCategoryOtherDesc.XDataBind = lblCategoryOtherDesc.GetBPMBindingString(masterTable);
-        txtProofreader.XDataBind = txtProofreader.GetBPMBindingString(masterTable);//校稿人員
-        lblOtherDesc.XDataBind = lblOtherDesc.GetBPMBindingString(masterTable);
+        lblProofreader.XDataBind = lblProofreader.GetBPMBindingString(masterTable);//校稿人員
+        uctOtherDesc.XDataBind = uctOtherDesc.GetBPMBindingString(masterTable);
         chkProvideMaterialId.XDataBind = chkProvideMaterialId.GetBPMBindingString(masterTable);//已提供素材
         hidProvideMaterial.XDataBind = hidProvideMaterial.GetBPMBindingString(masterTable);//已提供素材
 
@@ -212,11 +215,15 @@
                             <span><%=PageLangs.Get("eform147_Proofreader", "校稿人員")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtProofreader" runat="server" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblProofreader" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblApplyEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblProofreaderNo" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblApplyEmpNo_Right" runat="server" Text=")"></aspxform:XLabel>
+
                         </div>
                     </div>
 
-             <div class="row TBborder">
+             <div class="row TBborder" runat="server" id="divtakerEmpno" >
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm147_TakerEmpNo", "接單人")%>
@@ -292,7 +299,7 @@
                             <%=PageLangs.Get("EForm147_OtherDesc", "其他說明")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblOtherDesc" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctOtherDesc" runat="server" />
                         </div>
                     </div>
 

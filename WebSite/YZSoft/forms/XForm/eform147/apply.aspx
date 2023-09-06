@@ -24,31 +24,8 @@
         var bpStation = GetBPstation();
         //hidBpStation.Value = bpStation;
         cocode = LoginUser.CoCode;
-
-        //var formData = GetFormData<Form147Data>();
-        //var formData = GetFormData<Form147Data>(); // Assuming GetFormData is a valid method that returns Form147Data
-       
-
-
-        //if (Request["tid"] != null)
-        //{
-        //    hidBpStation.Value = GetBPstation();
-        //    //hidDestinationUserA.Value = formData.FRM147.DestinationUserA;
-
-        //}
-
-        ////除了收件匣，其他匣開啟表單隱藏意見欄
-        //if (Request["pid"] == null)
-        //{
-        //    hidBpStation.Value = GetBPstation();
-        //}
-
-
-
-        //var UserName = LoginUser.UserName;
-        //var UserNo = LoginUser.UserID;
-        //var txtProofreader = "";
-        //txtProofreader = UserName + "(" + UserNo + ")";
+        var userInfo = LoginUser;
+        lblProofreaderNo.Text = userInfo.UserID;
 
         DateTime today = DateTime.Today;
         int workDaysToAdd = cocode == "J17" ? 6 : 10;
@@ -62,13 +39,12 @@
         ddlCategoryID.XDataBind = ddlCategoryID.GetBPMBindingString(masterTable);//類別
         hidCategory.XDataBind = hidCategory.GetBPMBindingString(masterTable);
         txtCategoryOtherDesc.XDataBind = txtCategoryOtherDesc.GetBPMBindingString(masterTable);
-        txtProofreader.XDataBind = txtProofreader.GetBPMBindingString(masterTable);//校稿人員
+        lblProofreader.XDataBind = lblProofreader.GetBPMBindingString(masterTable);//校稿人員
         txtOtherDesc.XDataBind = txtOtherDesc.GetBPMBindingString(masterTable);
         chkProvideMaterialId.XDataBind = chkProvideMaterialId.GetBPMBindingString(masterTable);//已提供素材
         hidProvideMaterial.XDataBind = hidProvideMaterial.GetBPMBindingString(masterTable);//已提供素材
 
         hidCategory.Express = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryID.XDataBind);//類別
-        //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         hidProvideMaterial.HiddenExpress = string.Format("javascript('chkProvideMaterialIdValueChange',{0})", chkProvideMaterialId.XDataBind);
 
         //已提供素材R2
@@ -92,14 +68,14 @@
             //不然d1明細會被清空
         }
         else if (Request["tid"] != null) { //退件
-        //不然d1明細會被清空
+                                           //不然d1明細會被清空
         }
-        else 
+        else
         {
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         }
 
-        
+
         Bind(srv);
     }
     private void Bind(FRM147Service srv)
@@ -222,10 +198,12 @@
                             <span><%=PageLangs.Get("eform147_Proofreader", "校稿人員")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtProofreader" runat="server" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblProofreader" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblApplyEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblProofreaderNo" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblApplyEmpNo_Right" runat="server" Text=")"></aspxform:XLabel>
                         </div>
                     </div>
-             
 
                     <div class="row TBborder" id="div_tableD1"  runat="server">
                         <div class="col-10 ContentB">
@@ -246,13 +224,31 @@
                     <table class="table table-bordered" id="tableD1"  runat="server">
                         <thead class="table-secondary" >
                             <tr>
+                                <th class="tg-0pky table-warning" style="padding: 10px">
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_DocSeq","序號") %>
+                                </th>
+                                <th class="tg-0pky table-warning">
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_Required","設計") %>
+                                </th>
+                                <th class="tg-0pky table-warning">
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredQty","數量") %>
+                                </th>
+                                <th class="tg-0pky table-secondary">
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_Placement","擺放位置") %>
+                                </th>
+                                <th class="tg-0pky table-danger">
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象") %>
+                                </th>
+                            </tr>
+
+                            <%--<tr>
                                 <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform147_DocSeq","序號") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform147_Required","設計") %></th>
                                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform147_RequiredQty","數量") %></th>
                                 <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform147_Placement","擺放位置") %></th>
                                 <th class="tg-0pky table-danger"><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象") %></th>
                                 
-                            </tr>
+                            </tr>--%>
                         </thead>
                         <tbody>
                             <tr>

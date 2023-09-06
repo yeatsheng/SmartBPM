@@ -1,6 +1,8 @@
 public class FRM147
 {
     public string TaskID { get; set; }
+    public string ApplyEmpno { get; set; }
+    public string ApplyEmpName { get; set; }
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
     public string FormNeedId { get; set; }
