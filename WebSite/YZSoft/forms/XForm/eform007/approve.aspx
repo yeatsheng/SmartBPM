@@ -40,6 +40,10 @@
 
         hidUseDate.XDataBind = hidUseDate.GetBPMBindingString(masterTable);
         lblUseDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidUseDate.XDataBind);
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 
 </script>
