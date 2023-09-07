@@ -28,8 +28,6 @@
         var bpStation = GetBPstation();
         hidBpStation.Value = bpStation;
         cocode = LoginUser.CoCode;
-        //var applyno = uceFormApplyInfoHR.ApplyEmpNo;
-        //lblProofreaderNo.Text = applyno;
 
         if (bpStation == "B")
         {
@@ -42,10 +40,16 @@
         else {
             atcTakerEmpNo.Enabled = false;
             atcTakerEmpNo.Visible = false;
-            lblTakerEmpName.Enabled = true;
-            lblTakerEmpName.Visible = true;
             divtakerEmpno.Visible = false;
         }
+
+        if (bpStation.Equals("D"))
+        {
+            this.uceFormFileUpload.ReadOnly =false;
+            
+        }
+
+
         DateTime today = DateTime.Today;
         int workDaysToAdd = cocode == "J17" ? 6 : 10;
         DateTime estimatedDeadline = CalculateWorkdays(today, workDaysToAdd);
@@ -109,6 +113,14 @@
             hidDestinationUserA.Value = formData.FRM147.DestinationUserA;
         }
 
+        if (!string.IsNullOrEmpty(formData.FRM147.TakerEmpName))
+        {
+            lblTakerEmpName.Enabled = true;
+            lblTakerEmpName.Visible = true;
+            divtakerEmpno.Visible = true;
+        }
+
+
     }
 
     static DateTime CalculateWorkdays(DateTime startDate, int workDays)
@@ -125,6 +137,9 @@
         }
         return currentDate;
     }
+
+
+
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -287,6 +302,9 @@
                                 <aspxform:XTextBox ID="hidProvideMaterial" runat="server" HiddenInput="true" Enabled="false"></aspxform:XTextBox>
                                 <aspxform:XCheckBoxList ID="chkProvideMaterialId" runat="server" RepeatDirection="Horizontal" DataTextField="ProvideMaterial" DataValueField="ProvideMaterialId" Enabled="false">
                                 </aspxform:XCheckBoxList>
+                            </div>
+                            <div>
+                                <aspxform:XLabel ID="lblMark_Provide" runat="server" Text="*圖片/照片：(請提供原始檔格式300dpi以上)" Style="color: red;"></aspxform:XLabel>
                             </div>
                         </div>
                     </div>

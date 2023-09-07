@@ -296,6 +296,10 @@
                                 <aspxform:XTextBox ID="hidProvideMaterial" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XCheckBoxList ID="chkProvideMaterialId" runat="server" RepeatDirection="Horizontal" DataTextField="ProvideMaterial" DataValueField="ProvideMaterialId" >
                                 </aspxform:XCheckBoxList>
+                                
+                            </div>
+                            <div>
+                                <aspxform:XLabel ID="lblMark_Provide" runat="server" Text="*圖片/照片：(請提供原始檔格式300dpi以上)" Style="color: red;"></aspxform:XLabel>
                             </div>
                         </div>
                     </div>
@@ -355,6 +359,8 @@
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+                        <aspxform:XLabel ID="XLabel1" runat="server" Text="*請提供需求稿件Brief" style="text-align: left; color: red;"></aspxform:XLabel>
+
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />

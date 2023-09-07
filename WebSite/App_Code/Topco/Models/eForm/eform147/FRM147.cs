@@ -8,7 +8,7 @@ public class FRM147
     public string FormNeedId { get; set; }
     public string FormNeed { get; set; }
     public string DestinationUserA { get; set; }
-
+    public string TakerEmpName { get; set; }
 }
 //public class CosignUser
 //{
