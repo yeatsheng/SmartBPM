@@ -40,14 +40,12 @@ public class eForm056 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form056Data>();
-        //var hiredate = formData.FRM205.HireDate;
 
         return new RespData
         {
             success = true,
             DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
             DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
-            //hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
     }
 
@@ -69,7 +67,6 @@ public class eForm056 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var cacheName = yzReq.GetString("cacheName", "");
         var ApplyProveEmpNo = yzReq.GetString("ApplyProveEmpNo");
-        //var cocode = yzReq.GetString("cocode");
 
         return new QUITDATEInfo
         {

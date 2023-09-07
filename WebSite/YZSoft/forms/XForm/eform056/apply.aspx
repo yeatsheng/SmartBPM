@@ -28,10 +28,12 @@
             //{
             //    atcApplyProveEmpNo.Text = txtNAame.Text;
             //}
+            lblApplyProveEmpNo.Text = LoginUser.UserID;
+
         }
         cocode = LoginUser.CoCode;
         txtNAame.Text = LoginUser.UserName;
-
+        lblApplyProveEmpNo.Text = LoginUser.UserID;
 
 
         var BirthDateStr = LoginUser.Birthday;
@@ -48,7 +50,6 @@
 
         var StartServiceDatVal = LoginUser.HireDate;//到職  QUITDATE
         var StartServiceDatTW = ConvertToTaiwaneseDate(StartServiceDatVal);
-        //var EndServiceDateVal = srv.GetEndServiceDate(LoginUser.UserID);//離職日
         tempStartServiceDate.Text = StartServiceDatTW + "~現在";//任職期間
                                                               //離職人不會發起表單故不需寫在pageload
 
@@ -66,16 +67,15 @@
         txtStartServiceDate.XDataBind = txtStartServiceDate.GetBPMBindingString(masterTable);
         txtEndServiceDate.XDataBind = txtEndServiceDate.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
-
         atcApplyProveEmpNo.XDataBindText = atcApplyProveEmpNo.GetBPMBindingString(tableName: masterTable, colName: "ApplyProveEmpName");
         atcApplyProveEmpNo.XDataBindValue = atcApplyProveEmpNo.GetBPMBindingString(tableName: masterTable, colName: "ApplyProveEmpNo");
         atcApplyProveEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號") });
         atcApplyProveEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
-
         atcApplyProveEmpNo.XDataBindText = atcApplyProveEmpNo.GetBPMBindingString(masterTable, colName: "ApplyProveEmpName");
         atcApplyProveEmpNo.XDataBindValue = atcApplyProveEmpNo.GetBPMBindingString(masterTable, colName: "ApplyProveEmpNo");
 
         lblApplyProveEmpName.XDataBind = lblApplyProveEmpName.GetBPMBindingString(masterTable);
+        lblApplyProveEmpNo.XDataBind = lblApplyProveEmpNo.GetBPMBindingString(masterTable);
         hidApplyProveEmpStatus.XDataBind = hidApplyProveEmpStatus.GetBPMBindingString(masterTable);
         rblApplyProveEmpStatusId.XDataBind = rblApplyProveEmpStatusId.GetBPMBindingString(masterTable);
         hidApplyProveEmpStatus.HiddenExpress = string.Format("javascript('ApplyProveEmpStatusChange',{0})", rblApplyProveEmpStatusId.XDataBind);
@@ -94,13 +94,8 @@
     private void Bind(FRM056Service srv)
     {
         LoginUser.CoCode = "";
-
-        //atcApplyProveEmpNo.DataSource = srv.GetApplyProve(LoginUser.UserID);
         atcApplyProveEmpNo.DataSource = srv.GetApplyProve();
         atcApplyProveEmpNo.DataBind();
-
-        //atcApplyProveEmpNo.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
-
     }
 
 
@@ -145,7 +140,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform056.js?20230728001"></script>
+    <script src="../../scripts/eForm/eform056.js?20230907001"></script>
     <style>
         #txtStartServiceDate {
             display: none;
@@ -205,6 +200,7 @@
                         <div class="col-4 ContentB ">
                             <aspxform:XTextBox ID="txtNAame" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         <aspxform:XLabel ID="lblApplyProveEmpName" runat="server" Text="" style='display: none;'></aspxform:XLabel>
+                            <aspxform:XTextBox ID="lblApplyProveEmpNo" runat="server" Text="" style='display: none;'></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <%=PageLangs.Get("EForm056_BirthDate", "出生日期")%>
@@ -253,11 +249,9 @@
                             <aspxform:XTextBox ID="hidStartServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="tempStartServiceDate" runat="server"  Width="230px" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
-
                             <aspxform:XTextBox ID="tempEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidEndServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -272,7 +266,6 @@
                     <br />
 
                     <div class="mt-4">
-
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />

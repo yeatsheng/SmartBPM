@@ -22,6 +22,10 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', $('#txtNAame input').val());
 
+    var element = document.getElementById("lblApplyProveEmpNo");
+    var txtApplyProveEmpNo = element.querySelector("input").value;
+    TOPCO.setFormValue('FRM056', 'ApplyProveEmpNo', txtApplyProveEmpNo);
+    
     var titleFolio = frm056['ApplyProveEmpName'] + "：服務證明單";
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
@@ -71,6 +75,7 @@ function atcApplyProveEmpNoOnChange(e, row, text) {
     }
 
     $('#txtNAame input').val(EMPNAMEC);
+    $('#lblApplyProveEmpNo input').val(EMPNO);
     //$('#lblBirthDate input').val(birthdayTW);
     $('#txtBirthDate input').val(birthdayAD);
     $('#txtBirthPlace input').val(BIRTHPLACE);
