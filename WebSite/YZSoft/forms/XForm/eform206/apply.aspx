@@ -29,7 +29,7 @@
         lblNoticeDateNote1.Text=PageLangs.Get("eform206_Dueto", "應於");
         lblNoticeDateNote2.Text=PageLangs.Get("eform206_FormerDeclaration", "前申報");
         lblNoticeListNote1.Text=PageLangs.Get("eform206_NoticeListNote1", "1.選擇『內部授權』，應增加說明：被授權人、授權範圍。");
-        lblNoticeListNote2.Text=PageLangs.Get("eform206_NoticeListNote2", "2.對外申報者，應檢附擬上傳資訊，及呈現於申報平台之畫面。");
+        lblNoticeListNote2.Text=PageLangs.Get("eform206_NoticeListNote2", "2.選擇『對外申報』，應檢附擬上傳資訊，及呈現於申報平台之畫面。");
 
         ddlNoticeImportant.Items.Add(new ListItem("", "-1"));
         ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform206_Declaration"), "對外申報"), "1"));

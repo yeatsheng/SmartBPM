@@ -38,7 +38,8 @@ public class FRM206Service
 
         //規則3
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        if(Users.Contains(groupChairman) && !_procSrv.GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO).Contains(groupChairman))
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman))
         {
             Users.Remove(groupChairman);
         }
