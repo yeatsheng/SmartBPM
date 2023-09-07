@@ -43,7 +43,6 @@ public class FRM095Service
 
     public string SetDataStationFinish(Form095Data formData)
     {
-        var result = "";
         DateTime now= DateTime.Now;
         DateTime WriteDate = Convert.ToDateTime(formData.FRM095.WriteDate);
         DateTime DeferDateS = Convert.ToDateTime(formData.FRM095.DeferDateS);
@@ -85,80 +84,60 @@ public class FRM095Service
             
            
         }
-   /*     else
+       else
         {
-            try
-            {
+           
                 using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
                 {
-                    ee.BeginTransaction();
-                    if (formData.FRM095.ApplyType == "1" && formData.FRM095.ReportClass == "2")//提前日報
+                    try
                     {
-                        ee.Execute(string.Format(@"insert into dhr594 (serino,cocode,doc_date,empno,datefrom,memo,xuser,xdate,xtime, xtype) 
-                                        values ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')",
-                                            formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.Cocode,
-                                             formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMMdd"),
-                                             formData.APP_EFORM_COMMON.ApplyEmpNo, WriteDate.ToString("yyyyMMdd"),
-                                             formData.FRM095.ApplyScript, formData.APP_EFORM_COMMON.ApplyEmpNo,
-                                             now.ToString("yyyyMMdd"), now.ToString("HH:mm:ss"), formData.FRM095.ReportClass));
-                    }
-                    else if(formData.FRM095.ApplyType == "2")//遞延)
-                    {
-                        ee.Execute(string.Format(@"insert into dhr593 (serino,cocode,doc_date,empno,datefrom,dateto,memo,xuser,xdate,xtime) 
-                                        values ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')",
-                                           formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.Cocode,
-                                            formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMMdd"),
-                                            formData.APP_EFORM_COMMON.ApplyEmpNo, DeferDateS.ToString("yyyyMMdd"),
-                                            DeferDateE.ToString("yyyyMMdd"),
-                                            formData.FRM095.ApplyScript, formData.APP_EFORM_COMMON.ApplyEmpNo,
-                                            now.ToString("yyyyMMdd"), now.ToString("HH:mm:ss")));
-                    }
+                        ee.BeginTransaction();
+                        if (formData.FRM095.ApplyType == "1" && formData.FRM095.ReportClass == "2")//提前日報
+                        {
+                            var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from dhr594 where serino  = '{0}'",
+                                                formData.APP_EFORM_COMMON.FormInstID)));
+                            if (data == 0)
+                            {
+                                ee.Execute(string.Format(@"insert into dhr594 (serino,cocode,doc_date,empno,datefrom,memo,xuser,xdate,xtime, xtype) 
+                                            values ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')",
+                                                formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.Cocode,
+                                                 formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMMdd"),
+                                                 formData.APP_EFORM_COMMON.ApplyEmpNo, WriteDate.ToString("yyyyMMdd"),
+                                                 formData.FRM095.ApplyScript, formData.APP_EFORM_COMMON.ApplyEmpNo,
+                                                 now.ToString("yyyyMMdd"), now.ToString("HH:mm:ss"), formData.FRM095.ReportClass));
+                            }
+                           
+                           
+                        }
+                        else if(formData.FRM095.ApplyType == "2")//遞延
+                        {
+                            var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from dhr593 where serino  = '{0}'",
+                                              formData.APP_EFORM_COMMON.FormInstID)));
+                            if (data == 0)
+                            {
+                                ee.Execute(string.Format(@"insert into dhr593 (serino,cocode,doc_date,empno,datefrom,dateto,memo,xuser,xdate,xtime) 
+                                                values ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')",
+                                                   formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.Cocode,
+                                                    formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMMdd"),
+                                                    formData.APP_EFORM_COMMON.ApplyEmpNo, DeferDateS.ToString("yyyyMMdd"),
+                                                    DeferDateE.ToString("yyyyMMdd"),
+                                                    formData.FRM095.ApplyScript, formData.APP_EFORM_COMMON.ApplyEmpNo,
+                                                    now.ToString("yyyyMMdd"), now.ToString("HH:mm:ss")));
+                            }
+                        }
                           
-                    ee.Commit();
-                }
-            }
-            catch (Exception ex)
-            {
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0}", formData.APP_EFORM_COMMON.FormInstID));
-            }
-        }*/
-   /*     if (formData.FRM095.ApplyType == "1" && formData.FRM095.ReportClass == "2")//提前日報
-        {
-            var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString);
-
-            using (ee)
-            {
-                var sql = string.Format(@"insert into dhr594 (serino,cocode,doc_date,empno,datefrom,memo,xuser,xdate,xtime, xtype) 
-                                        values ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')",
-                                            formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.Cocode,
-                                             formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMMdd"),
-                                             formData.APP_EFORM_COMMON.ApplyEmpNo, WriteDate.ToString("yyyyMMdd"),
-                                             formData.FRM095.ApplyScript, formData.APP_EFORM_COMMON.ApplyEmpNo,
-                                             now.ToString("yyyyMMdd"), now.ToString("HH:mm:ss"), formData.FRM095.ReportClass);
-
-                ee.ExecuteDataTable(sql);
-            }
+                        ee.Commit();
+                        return "true";
+                    }
+                    catch (Exception ex)
+                    {
+                        ee.Rollback();
+                        _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                        return string.Empty;
+                    }
+                }      
         }
-       
-        if (formData.FRM095.ApplyType == "2")//遞延
-        {
-            var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString);
-
-            using (ee)
-            {
-                var sql = string.Format(@"insert into dhr593 (serino,cocode,doc_date,empno,datefrom,dateto,memo,xuser,xdate,xtime) 
-                                        values ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')",
-                                            formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.Cocode,
-                                             formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMMdd"),
-                                             formData.APP_EFORM_COMMON.ApplyEmpNo, DeferDateS.ToString("yyyyMMdd"),
-                                             DeferDateE.ToString("yyyyMMdd"),
-                                             formData.FRM095.ApplyScript, formData.APP_EFORM_COMMON.ApplyEmpNo,
-                                             now.ToString("yyyyMMdd"), now.ToString("HH:mm:ss"));
-
-                ee.ExecuteDataTable(sql);
-            }
-        }*/
-        return result;
+   
     }
 
 }

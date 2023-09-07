@@ -59,7 +59,7 @@
         txtReportClass2.Express = string.Format("javascript('ReportClassChange',{0})", rdoReportClass2.XDataBind);
 
         dtpWriteDate.HiddenExpress = string.Format("javascript('WriteDateChange',{0})", dtpWriteDate.XDataBind);
-         hidBpStation.Value = GetBPstation();
+        hidBpStation.Value = GetBPstation();
     }
 
 </script>

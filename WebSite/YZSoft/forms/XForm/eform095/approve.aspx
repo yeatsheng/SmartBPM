@@ -17,7 +17,7 @@
     protected void Page_Load(object sender, EventArgs e)
     {
        var masterTable = "FRM095";
-
+   
         uceFormHeader.FormName = PageLangs.Get("eform095_FormName", "日報及週報提前撰寫/日報遞延申請表");
         lblApplyTypeTitle.Text = PageLangs.Get("eform095_ApplyType", "申請類型");
         rdoApplyType1.Text = PageLangs.Get("eform095_ApplyType1", "提前");
@@ -48,8 +48,15 @@
         lblDeferDateS.XDataBind = lblDeferDateS.GetBPMBindingString(masterTable);
         lblDeferDateE.XDataBind = lblDeferDateE.GetBPMBindingString(masterTable);
         uctApplyScript.XDataBind = uctApplyScript.GetBPMBindingString(masterTable);
-        hidBpStation.Value = GetBPstation();
-        
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 
 </script>
@@ -210,7 +217,7 @@
         });
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return false;
-                if (agent.StepName.split('-')[0] === 'A') {
+                if (agent.StepName.split('-')[0] === 'FINISH') {
                     return FinishHandle(TOPCO.tempData);
             }
         };
