@@ -165,9 +165,13 @@ namespace Topco_HR
         //    //}
 
         //    //bpm用 CreateBaseExecutionEngineByString
-        //    using (IExecutionEngine EE = IExecutionEngine.CreateBaseExecutionEngineByString(DB_ServerType, DB_ConnString))
-        //    {
+        //    //using (IExecutionEngine EE = IExecutionEngine.CreateBaseExecutionEngineByString(DB_ServerType, DB_ConnString))
+        //    //{
+        //    //    return THRM_WS.Get_WorkScheduleInfo(DB_ServerType, EE, _Cocode, _Empno, _OffDate, out _THR_WSI);
+        //    //}
 
+        //    using (var ee = _dbSrv.CreateBaseExecutionEngineByString(ConnStringEnum.JPSConnString))
+        //    {
         //        return THRM_WS.Get_WorkScheduleInfo(DB_ServerType, EE, _Cocode, _Empno, _OffDate, out _THR_WSI);
         //    }
         //}
@@ -849,10 +853,10 @@ namespace Topco_HR
 
         }
 
-        internal bool Get_WorkScheduleInfo(string cocode, string empno, string date, out Topco_HR_WorkSchedule_Info info)
-        {
-            throw new NotImplementedException();
-        }
+        //internal bool Get_WorkScheduleInfo(string cocode, string empno, string date, out Topco_HR_WorkSchedule_Info info)
+        //{
+        //    throw new NotImplementedException();
+        //}
     }
 
     internal class DatabaseServer

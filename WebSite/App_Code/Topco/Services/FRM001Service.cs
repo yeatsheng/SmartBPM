@@ -152,30 +152,30 @@ public class FRM001Service
     /// <param name="Cocode">公司別</param>
     /// <param name="Empno">工號</param>
     /// <param name="Date">日期(格式:yyyyMMdd)</param>
-    private Topco_HR_WorkSchedule_Info GetWorkSchedule(string Cocode, string Empno, string Date)
-    {
-        try
-        {
-            Topco_HR_Method hrMethod;
-            Topco_HR_WorkSchedule_Info info;
-            string date;
+    //private Topco_HR_WorkSchedule_Info GetWorkSchedule(string Cocode, string Empno, string Date)
+    //{
+    //    try
+    //    {
+    //        Topco_HR_Method hrMethod;
+    //        Topco_HR_WorkSchedule_Info info;
+    //        string date;
 
-            //hrMethod1 = new Topco_HR_Method(AppSetting.UMDBServer, DBHelper.GetUMDBConnString(Cocode));
-            hrMethod = new Topco_HR_Method(Cocode,Empno);
+    //        //hrMethod1 = new Topco_HR_Method(AppSetting.UMDBServer, DBHelper.GetUMDBConnString(Cocode));
+    //        hrMethod = new Topco_HR_Method(Cocode,Empno);
             
-            date = Date.Replace("/", "");
+    //        date = Date.Replace("/", "");
 
-            if (!hrMethod.Get_WorkScheduleInfo(Cocode, Empno, date, out info))
-            {
-                //throw new Exception(PageLangs.GetText("EForm004_alert31", "取得班別行事曆資料失敗"));
-            }
+    //        if (!hrMethod.Get_WorkScheduleInfo(Cocode, Empno, date, out info))
+    //        {
+    //            //throw new Exception(PageLangs.GetText("EForm004_alert31", "取得班別行事曆資料失敗"));
+    //        }
 
-            return info;
-        }
-        catch (Exception EX)
-        {
-            throw new Exception(EX.Message);
-        }
-    }
+    //        return info;
+    //    }
+    //    catch (Exception EX)
+    //    {
+    //        throw new Exception(EX.Message);
+    //    }
+    //}
 
 }
