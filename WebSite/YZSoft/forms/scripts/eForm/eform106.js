@@ -3135,11 +3135,23 @@ function sendAjaxRequest(url, callback) {
 
 window.onload = function () {
     debugger;
+
+    // 要設置藍色顏色的所有 radio 按鈕的名稱
+    var radioNames = ["OurSideIdentityOptions", "ContractTypeIdOptions", "ContractTargetOptions"];
+
+    // 迭代每個 radio 名稱，設置相應的 radio 按鈕文本顏色為藍色
+    radioNames.forEach(function (name) {
+        var radioButtons = document.querySelectorAll('[name="' + name + '"]');
+        radioButtons.forEach(function (radioButton) {
+            radioButton.style.color = 'blue';
+        });
+    });
+
+    // 禁用
     var ddlPriority = document.getElementById('ext-element-6');
     if (ddlPriority !== null) {
         ddlPriority.disabled = true;
-    } else {
-
     }
 };
+
 

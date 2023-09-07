@@ -55,6 +55,24 @@
             atcFilerNo.Visible = false;
         }
 
+        if (tid == "")//退件
+            {
+                //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
+                if (ContractRequirementId == "3" || ContractRequirementId == "1")
+                {
+                    if (bpStation.Equals("B"))
+                    { 
+                    
+                        //刪除
+                    }
+
+                }
+
+            }
+
+            if (tid != "") { 
+            //
+            }
 
         #region BPM綁定主表資料欄位
         lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
@@ -1253,7 +1271,7 @@
                                     <asp:ListItem Text="保固（期間" Value="5" />
                                 </aspxform:XCheckBoxList>
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
-                                ~
+                                <span id="dtpdash1b" runat="server" Style="display: none">~</span>
                             <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
 
                             </div>

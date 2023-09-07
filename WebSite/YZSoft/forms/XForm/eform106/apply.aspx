@@ -81,8 +81,27 @@
                 lblContractUseTimes.Visible = false;
                 lblFilerNo.Visible = false;
                 atcFilerNo.Visible = false;
+
             }
 
+            if (tid == "")//退件
+            {
+                //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
+                if (ContractRequirementId == "3" || ContractRequirementId == "1")
+                {
+                    if (bpStation.Equals("B"))
+                    { 
+                    
+                        //刪除
+                    }
+
+                }
+
+            }
+
+            if (tid != "") { 
+            //
+            }
 
         }
 
