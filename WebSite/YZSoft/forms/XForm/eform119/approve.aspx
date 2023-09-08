@@ -218,8 +218,7 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
-    <script src="../../scripts/eForm/Base.js?20220624001"></script>
+    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/eform119.js?20230816001"></script>
 </head>
 <body>
@@ -238,7 +237,7 @@
                         <%--申請項目--%>
                         <table class="table table-bordered" id="table1" runat="server" style="width: 100%">
                             <tr class="m-0 p-0">
-                                <td class="col-1" id="divTDGon1"></td>
+                                <td class="col-1 d-none" id="divTDGon1"></td>
                                 <td class="col-11 p-0" id="divTDGon2">
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray" id="divApplyTypeTitle">
@@ -417,7 +416,7 @@
 
 
                     <%--窗口申請執行之作業範圍(可複選)明細表--%>
-                    <table class="table" id="tableD2" runat="server" style="width: 100%">
+                    <table class="table d-none" id="tableD2" runat="server" style="width: 100%">
                         <thead>
                             <tr class="TBborder">
                                 <%--<td class="d-none" style="width: 100px;" id="thGno" runat="server"></td>--%>
@@ -692,16 +691,16 @@
                 return applyDoTransaction(data);
             }
             //送件提交後事件 2023.09.01 追加FINISH關卡抄寫使用
-            TOPCO.FnAfterPost = function (data) { 
+            TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return;
 
                 if (agent.StepName.split('-')[0] === 'A') {
                     var d = FinishHandle(data, TOPCO.tempData);
                     console.log(d);
-                    return false;
+                    return d;
+                    //return false;
                     //return FinishHandle(data, TOPCO.tempData);
                 }
-                console.log('aaaaaaaa');
             };
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件

@@ -110,38 +110,6 @@ public class FRM119Service
 
         return dtResult;
     }
-
-    /// <summary>
-    ///判斷是否已有核准人員SQL語法 (使用帳號功能使用)
-    /// </summary>
-    /// <param name="b2bUrl"></param>
-    /// <param name="accountName"></param>
-    /// <param name="subAccountName"></param>
-    /// <param name="permitCoCode"></param> 
-    /// <param name="permitDeptNo"></param>
-    /// <param name="permitEmpNo"></param>
-    /// <returns></returns>
-    public DataTable CheckAccountInfo(string b2bUrl, string accountName, string subAccountName, string permitCoCode, string permitDeptNo, string permitEmpNo)
-    {
-        DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sqlParamsCoCodeList = new { B2BUrl = b2bUrl, AccountName = accountName, SubAccountName = subAccountName, PermitCoCode = permitCoCode, PermitDeptNo = permitDeptNo, PermitEmpNo = permitEmpNo };
-            var sqlCoCodeList = string.Format(@"
-                                              SELECT COUNT(*) 
-                                              FROM FRM118_R2 
-                                              WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName 
-		                                            AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
-		                                            AND (Status is NULL or Status = 1)
-
-                                            ");
-            dtResult = ee.ExecuteDataTable(sqlCoCodeList, sqlParamsCoCodeList);
-        }
-
-        return dtResult;
-    }
-
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// <summary>
     ///取得公司/網域名稱資訊SQL語法
     /// </summary>
@@ -166,7 +134,6 @@ public class FRM119Service
 
         return dtResult;
     }
-
     /// <summary>
     /// 取得窗口人員 (取得公司別的群組資料SQL語法)
     /// </summary>
@@ -206,6 +173,41 @@ public class FRM119Service
 
         return dtResult;
     }
+
+    #region 等待確認後移除 
+    ///// <summary>
+    /////判斷是否已有核准人員SQL語法 (使用帳號功能使用)
+    ///// </summary>
+    ///// <param name="b2bUrl"></param>
+    ///// <param name="accountName"></param>
+    ///// <param name="subAccountName"></param>
+    ///// <param name="permitCoCode"></param> 
+    ///// <param name="permitDeptNo"></param>
+    ///// <param name="permitEmpNo"></param>
+    ///// <returns></returns>
+    //public DataTable CheckAccountInfo(string b2bUrl, string accountName, string subAccountName, string permitCoCode, string permitDeptNo, string permitEmpNo)
+    //{
+    //    DataTable dtResult = new DataTable();
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        var sqlParamsCoCodeList = new { B2BUrl = b2bUrl, AccountName = accountName, SubAccountName = subAccountName, PermitCoCode = permitCoCode, PermitDeptNo = permitDeptNo, PermitEmpNo = permitEmpNo };
+    //        var sqlCoCodeList = string.Format(@"
+    //                                          SELECT COUNT(*) 
+    //                                          FROM FRM118_R2 
+    //                                          WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName 
+    //                                          AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+    //                                          AND (Status is NULL or Status = 1)
+
+    //                                        ");
+    //        dtResult = ee.ExecuteDataTable(sqlCoCodeList, sqlParamsCoCodeList);
+    //    }
+
+    //    return dtResult;
+    //}
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    #endregion
+
     #endregion
 
 
@@ -332,8 +334,8 @@ public class FRM119Service
                     }
                 }
 
-                ee.Rollback();//測試代碼
-                //ee.Commit();
+                //ee.Rollback();//測試代碼
+                ee.Commit();
                 return true;
             }
             catch (Exception ex)
@@ -388,7 +390,7 @@ public class FRM119Service
                                                     //若資料筆數大於2筆：依據相同條件(B2Burl、AccountName、SubAccountName、PermitCoCode、PermitDeptNo及PermitEmpNo)刪除資料後，再依據0筆資料方式新增一筆資料
                         {
                             //刪除FRM118_R2 
-                            var sqlParams_Del_FRM118_D2_R1 = new
+                            var sqlParams_Del_FRM118_R2 = new
                             {
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
@@ -397,13 +399,13 @@ public class FRM119Service
                                 ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
                                 ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
                             };
-                            var sql_Del_FRM118_D2_R1 = string.Format(@"
+                            var sql_Del_FRM118_R2 = string.Format(@"
                                DELETE [TOPCO_BPM].[dbo].[FRM118_R2] 
                                WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
 		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @ChangeContactDeptNo AND PermitEmpNo = @ChangeContactEmpNo
                                     ");
 
-                            ee.Query<string>(sql_Del_FRM118_D2_R1, sqlParams_Del_FRM118_D2_R1);
+                            ee.Query<string>(sql_Del_FRM118_R2, sqlParams_Del_FRM118_R2);
                         }
 
                         //若資料筆數0筆：參考BPM118_B2B新增帳號申請單的3.5章節，新增異動後窗口人員資料FRM118_R2
@@ -413,11 +415,11 @@ public class FRM119Service
                             AccountName = formData.FRM119_D3[i].AccountName,
                             SubAccountName = formData.FRM119_D3[i].SubAccountName,
                             PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
-                            PermitDeptNo = formData.FRM119_D3[i].ContactDeptNo,
-                            PermitDeptName = formData.FRM119_D3[i].ContactDeptName,
-                            PermitEmpNo = formData.FRM119_D3[i].ContactEmpNo,
-                            PermitEmpName = formData.FRM119_D3[i].ContactEmpName,
-                            PermitEmail = formData.FRM119_D3[i].ContactEmail,
+                            PermitDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
+                            PermitDeptName = formData.FRM119_D3[i].ChangeContactDeptName,
+                            PermitEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo,
+                            PermitEmpName = formData.FRM119_D3[i].ChangeContactEmpName,
+                            PermitEmail = formData.FRM119_D3[i].ChangeContactEmail,
                             Status = "1"
                         };
                         var sql_Insert_FRM118_R2 = string.Format(@"
@@ -490,7 +492,7 @@ public class FRM119Service
                         //更新窗口公司別(ContactCoCode)、窗口部門代碼(ContactDeptNo)、窗口部門名稱(ContactDeptName)、窗口工號(ContactEmpNo)、窗口姓名(ContactEmpName)及窗口郵件(ContactEmail)
                         var sqlParams_DataCount_FRM118_R1 = new//先確認是否已經有資料了
                         {
-                            CoCode = formData.FRM119.CoCode,
+                            CoCode = formData.APP_EFORM_COMMON.Cocode,
                             B2BUrl = formData.FRM119_D3[i].B2BUrl,
                             AccountName = formData.FRM119_D3[i].AccountName,
                             SubAccountName = formData.FRM119_D3[i].SubAccountName
@@ -505,7 +507,7 @@ public class FRM119Service
                         {
                             var sqlParams_Update_FRM118_R1 = new
                             {
-                                CoCode = formData.FRM119.CoCode,
+                                CoCode = formData.APP_EFORM_COMMON.Cocode,
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
@@ -533,7 +535,7 @@ public class FRM119Service
 
                         var sqlParams_DataCount_FRM118_R1_DEL = new//確認是否有FRM118_R1_DEL是否有新增
                         {
-                            CoCode = formData.FRM119.CoCode,
+                            CoCode = formData.APP_EFORM_COMMON.Cocode,
                             B2BUrl = formData.FRM119_D3[i].B2BUrl,
                             AccountName = formData.FRM119_D3[i].AccountName,
                             SubAccountName = formData.FRM119_D3[i].SubAccountName
@@ -566,6 +568,7 @@ public class FRM119Service
                             ee.Query<string>(sql_Insert_FRM118_R1_DEL, sqlParams_Insert_FRM118_R1_DEL);
                         }
 
+                        DataCount_FRM118_R1_DEL = (int)ee.ExecuteScalar(sql_DataCount_FRM118_R1_DEL, sqlParams_DataCount_FRM118_R1_DEL);//確認是否複製成功
                         //刪除帳號的資料(FRM118_R1)：複製成功後，依據條件(CoCode、B2Burl、AccountName、SubAccountName)刪除資料
                         if (DataCount_FRM118_R1_DEL > 0)
                         {
@@ -620,7 +623,7 @@ public class FRM119Service
                         //更新設定檔(FRM118_R1)：依據條件(CoCode、B2Burl、AccountName、SubAccountName),更新為異動後的B2B網址
                         var sqlParams_DataCount_FRM118_R1 = new//確認是否有FRM118_R1是否有新增
                         {
-                            CoCode = formData.FRM119.CoCode,
+                            CoCode = formData.APP_EFORM_COMMON.Cocode,
                             B2BUrl = formData.FRM119_D3[i].B2BUrl,
                             AccountName = formData.FRM119_D3[i].AccountName,
                             SubAccountName = formData.FRM119_D3[i].SubAccountName
@@ -642,9 +645,9 @@ public class FRM119Service
                                 ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
                             };
                             var sql_Update_FRM118_R1 = string.Format(@"
-                                UPDATE [TOPCO_BPM].[dbo].[FRM118_R1]
-                                SET [B2BName]=@ChangeB2BUrl
-                                WHERE CoCode=@CoCode AND B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+                                    UPDATE [TOPCO_BPM].[dbo].[FRM118_R1]
+                                    SET [B2BUrl]=@ChangeB2BUrl
+                                    WHERE [CoCode] = @CoCode AND B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
                                     ");
 
                             ee.Query<string>(sql_Update_FRM118_R1, sqlParams_Update_FRM118_R1);
@@ -674,9 +677,9 @@ public class FRM119Service
                                 ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl//需確認2023.09.06
                             };
                             var sql_Update_FRM118_R2 = string.Format(@"
-                                UPDATE [TOPCO_BPM].[dbo].[FRM118_R2]
-                                SET [B2BUrl]=@ChangeB2BUrl
-                                WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+                                    UPDATE [TOPCO_BPM].[dbo].[FRM118_R2]
+                                    SET [B2BUrl]=@ChangeB2BUrl
+                                    WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
                                     ");
 
                             ee.Query<string>(sql_Update_FRM118_R2, sqlParams_Update_FRM118_R2);
@@ -701,12 +704,12 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl//需確認2023.09.06
+                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
                             };
                             var sql_Update_FRM118_D2_R1 = string.Format(@"
-                                UPDATE [TOPCO_BPM].[dbo].[FRM118_R2_D1]
-                                SET [B2BUrl]=@ChangeB2BUrl
-                                WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+                                    UPDATE [TOPCO_BPM].[dbo].[FRM118_R2_D1]
+                                    SET [B2BUrl]=@ChangeB2BUrl
+                                    WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
                                     ");
                             ee.Query<string>(sql_Update_FRM118_D2_R1, sqlParams_Update_FRM118_D2_R1);
                         }
@@ -715,12 +718,13 @@ public class FRM119Service
                         {
                             B2BUrl = formData.FRM119_D3[i].B2BUrl,
                             AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                            Status = "Y"
                         };
                         var sql_DataCount_FRM118_R4 = string.Format(@"
                                     SELECT COUNT(*) DataCount
                                     FROM [TOPCO_BPM].[dbo].[FRM118_R4]
-                                    WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+                                    WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName AND [Status]=@Status
                                     ");
                         int DataCount_FRM118_R4 = (int)ee.ExecuteScalar(sql_DataCount_FRM118_R4, sqlParams_DataCount_FRM118_R4);
                         if (DataCount_FRM118_R4 > 0)
@@ -734,9 +738,9 @@ public class FRM119Service
                                 ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl//需確認2023.09.06
                             };
                             var sql_Update_FRM118_R4 = string.Format(@"
-                                UPDATE [TOPCO_BPM].[dbo].[FRM118_R4]
-                                SET [B2BUrl]=@ChangeB2BUrl
-                                WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName AND [Status]=@Status
+                                    UPDATE [TOPCO_BPM].[dbo].[FRM118_R4]
+                                    SET [B2BUrl]=@ChangeB2BUrl
+                                    WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName AND [Status]=@Status
                                     ");
 
                             ee.Query<string>(sql_Update_FRM118_R4, sqlParams_Update_FRM118_R4);
@@ -870,118 +874,7 @@ public class FRM119Service
                     }
                 }
 
-                ee.Rollback();//測試使用    
-                //ee.Commit();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex.ToString());
-                return false;
-            }
-
-
-        }
-
-    }
-
-
-    #endregion
-
-    #region SQL insert 使用者帳號_抄寫資料表TEST
-
-    /// <summary>
-    /// 使用者帳號_抄寫資料表
-    /// </summary>
-    /// <returns></returns>
-    public Boolean insertSQLTEST(Form119Data formData)
-    {
-        DataTable dt = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            ee.BeginTransaction();
-            try
-            {
-                for (int i = 0; i < formData.FRM119_D1.Count; i++)
-                {
-                    //判斷是否有核准人員資料 
-                    var sqlParams_CheckDataCount = new
-                    {
-                        B2BUrl = formData.FRM119_D1[i].B2BUrl,
-                        AccountName = formData.FRM119_D1[i].AccountName,
-                        SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                        PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
-                        PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                        PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo
-                    };
-                    var sqlCheckDataCount = string.Format(@"
-                                    SELECT COUNT(*) CheckDataCount
-                                    FROM FRM118_R2 
-                                    WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                    AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
-		                                    AND (Status is NULL or Status = 1) 
-                                    ");
-                    int CheckDataCount_FRM118_R2 = (int)ee.ExecuteScalar(sqlCheckDataCount, sqlParams_CheckDataCount);
-                    //新增核准人員執行之作業範圍資料(FRM118_R2_D1)：若已有核准人員資料，刪除此核准人員的執行之作業範圍所有資料並重新新增資料
-                    if (CheckDataCount_FRM118_R2 > 0)
-                    {
-                        //刪除FRM118_D2_R1 多筆
-                        var sqlParams_Del_FRM118_D2_R1 = new
-                        {
-                            B2BUrl = formData.FRM119_D1[i].B2BUrl,
-                            AccountName = formData.FRM119_D1[i].AccountName,
-                            SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                            PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
-                            PermitDeptNo = formData.FRM119.ApplyDeptNo,
-                            PermitEmpNo = formData.FRM119.ApplyEmpNo
-                        };
-                        var sql_Del_FRM118_D2_R1 = string.Format(@"
-                               DELETE [TOPCO_BPM].[dbo].[FRM118_R2_D1_test] 
-                               WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
-                                    ");
-
-                        ee.Query<string>(sql_Del_FRM118_D2_R1, sqlParams_Del_FRM118_D2_R1);
-                    }
-
-                    //增核准人員執行之作業範圍資料(FRM118_R2_D1)
-                    DataTable data = new DataTable();
-                    for (int j = 0; j < formData.FRM119_D2.Count; j++)
-                    {
-                        var sqlParams_Insert_FRM118_D2_R1 = new
-                        {
-                            CoCode = formData.APP_EFORM_COMMON.Cocode,
-                            //CoCode = "12345666",//測試異常使用
-                            FormInstID = formData.APP_EFORM_COMMON.FormInstID,
-                            B2BUrl = formData.FRM119_D1[i].B2BUrl,
-                            AccountName = formData.FRM119_D1[i].AccountName,
-                            SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                            PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
-                            PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                            PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo,
-                            WorkScopeID = formData.FRM119_D2[j].WorkScopeID,
-                            WorkScopeName = formData.FRM119_D2[j].WorkScopeName,
-                            WorkScopeItemID = formData.FRM119_D2[j].WorkScopeItemID,
-                            WorkScopeItemName = formData.FRM119_D2[j].WorkScopeItemName
-                        };
-                        var sql_Insert_FRM118_D2_R1 = string.Format(@"
-                                 insert [TOPCO_BPM].[dbo].[FRM118_R2_D1_test]
-                                  (	   [CoCode],[FormInstID],[B2BUrl],[AccountName],[SubAccountName]
-                                      ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
-                                      ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
-	                               )values(
-	                                   @CoCode,@FormInstID,@B2BUrl,@AccountName,@SubAccountName
-                                      ,@PermitCoCode,@PermitDeptNo,@PermitEmpNo
-                                      ,@WorkScopeID,@WorkScopeName,@WorkScopeItemID,@WorkScopeItemName
-	                                  )
-                                    ");
-
-                        ee.Query<string>(sql_Insert_FRM118_D2_R1, sqlParams_Insert_FRM118_D2_R1);
-
-                    }
-                }
-
+                //ee.Rollback();//測試使用    
                 ee.Commit();
                 return true;
             }
@@ -992,115 +885,225 @@ public class FRM119Service
                 return false;
             }
 
-        }
-    }
-    #endregion
-
-    #region SQL SQLCountTEST 測試Count
-
-    /// <summary>
-    /// SQL SQLCountTEST 測試Count
-    /// </summary>
-    /// <returns></returns>
-    public Boolean SQLCountTEST(Form119Data formData)
-    {
-        DataTable dt = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            ee.BeginTransaction();
-            try
-            {
-                for (int i = 0; i < formData.FRM119_D1.Count; i++)
-                {
-                    //判斷是否有核准人員資料 
-                    var sqlParams_CheckDataCount = new
-                    {
-                        B2BUrl = formData.FRM119_D1[i].B2BUrl,
-                        AccountName = formData.FRM119_D1[i].AccountName,
-                        SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                        PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
-                        PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                        PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo
-                    };
-                    var sqlCheckDataCount = string.Format(@"
-                                    SELECT COUNT(*) CheckDataCount
-                                    FROM FRM118_R2_D1_test 
-                                    WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
-                                    ");
-                    int CheckDataCount_FRM118_R2 = (int)ee.ExecuteScalar(sqlCheckDataCount, sqlParams_CheckDataCount);
-                    //新增核准人員執行之作業範圍資料(FRM118_R2_D1)：若已有核准人員資料，刪除此核准人員的執行之作業範圍所有資料並重新新增資料
-                    if (CheckDataCount_FRM118_R2 > 0)
-                    {
-                        //刪除FRM118_D2_R1 多筆
-                        var sqlParams_Del_FRM118_D2_R1 = new
-                        {
-                            B2BUrl = formData.FRM119_D1[i].B2BUrl,
-                            AccountName = formData.FRM119_D1[i].AccountName,
-                            SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                            PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
-                            PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                            PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo
-                        };
-                        var sql_Del_FRM118_D2_R1 = string.Format(@"
-                               DELETE [TOPCO_BPM].[dbo].[FRM118_R2_D1_test] 
-                               WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
-                                    ");
-
-                        ee.Query<string>(sql_Del_FRM118_D2_R1, sqlParams_Del_FRM118_D2_R1);
-                    }
-                    //for (int j = 0; j < formData.FRM119_D2.Count; j++)
-                    //{
-                    //    var sqlParams_Insert_FRM118_D2_R1 = new
-                    //    {
-                    //        CoCode = formData.APP_EFORM_COMMON.Cocode,
-                    //        //CoCode = "12345666",//測試異常使用
-                    //        FormInstID = formData.APP_EFORM_COMMON.FormInstID,
-                    //        B2BUrl = formData.FRM119_D1[i].B2BUrl,
-                    //        AccountName = formData.FRM119_D1[i].AccountName,
-                    //        SubAccountName = formData.FRM119_D1[i].SubAccountName,
-                    //        PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
-                    //        PermitDeptNo = formData.FRM119.ApplyDeptNo,
-                    //        PermitEmpNo = formData.FRM119.ApplyEmpNo,
-                    //        WorkScopeID = formData.FRM119_D2[j].WorkScopeID,
-                    //        WorkScopeName = formData.FRM119_D2[j].WorkScopeName,
-                    //        WorkScopeItemID = formData.FRM119_D2[j].WorkScopeItemID,
-                    //        WorkScopeItemName = formData.FRM119_D2[j].WorkScopeItemName
-                    //    };
-                    //    var sql_Insert_FRM118_D2_R1 = string.Format(@"
-                    //             insert [TOPCO_BPM].[dbo].[FRM118_R2_D1_test]
-                    //              (	   [CoCode],[FormInstID],[B2BUrl],[AccountName],[SubAccountName]
-                    //                  ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
-                    //                  ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
-	                   //            )values(
-	                   //                @CoCode,@FormInstID,@B2BUrl,@AccountName,@SubAccountName
-                    //                  ,@PermitCoCode,@PermitDeptNo,@PermitEmpNo
-                    //                  ,@WorkScopeID,@WorkScopeName,@WorkScopeItemID,@WorkScopeItemName
-	                   //               )
-                    //                ");
-
-                    //    ee.Query<string>(sql_Insert_FRM118_D2_R1, sqlParams_Insert_FRM118_D2_R1);
-
-                    //}
-
-                    int CheckDataCount_FRM118_R2_V1 = (int)ee.ExecuteScalar(sqlCheckDataCount, sqlParams_CheckDataCount);
-
-                   
-
-                }
-
-                ee.Commit();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex.ToString());
-                return false;
-            }
 
         }
+
     }
+
+
     #endregion
+
+    //#region SQL insert 使用者帳號_抄寫資料表TEST
+
+    ///// <summary>
+    ///// 使用者帳號_抄寫資料表
+    ///// </summary>
+    ///// <returns></returns>
+    //public Boolean insertSQLTEST(Form119Data formData)
+    //{
+    //    DataTable dt = new DataTable();
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        ee.BeginTransaction();
+    //        try
+    //        {
+    //            for (int i = 0; i < formData.FRM119_D1.Count; i++)
+    //            {
+    //                //判斷是否有核准人員資料 
+    //                var sqlParams_CheckDataCount = new
+    //                {
+    //                    B2BUrl = formData.FRM119_D1[i].B2BUrl,
+    //                    AccountName = formData.FRM119_D1[i].AccountName,
+    //                    SubAccountName = formData.FRM119_D1[i].SubAccountName,
+    //                    PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                    PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+    //                    PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo
+    //                };
+    //                var sqlCheckDataCount = string.Format(@"
+    //                                SELECT COUNT(*) CheckDataCount
+    //                                FROM FRM118_R2 
+    //                                WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+		  //                                  AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+		  //                                  AND (Status is NULL or Status = 1) 
+    //                                ");
+    //                int CheckDataCount_FRM118_R2 = (int)ee.ExecuteScalar(sqlCheckDataCount, sqlParams_CheckDataCount);
+    //                //新增核准人員執行之作業範圍資料(FRM118_R2_D1)：若已有核准人員資料，刪除此核准人員的執行之作業範圍所有資料並重新新增資料
+    //                if (CheckDataCount_FRM118_R2 > 0)
+    //                {
+    //                    //刪除FRM118_D2_R1 多筆
+    //                    var sqlParams_Del_FRM118_D2_R1 = new
+    //                    {
+    //                        B2BUrl = formData.FRM119_D1[i].B2BUrl,
+    //                        AccountName = formData.FRM119_D1[i].AccountName,
+    //                        SubAccountName = formData.FRM119_D1[i].SubAccountName,
+    //                        PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                        PermitDeptNo = formData.FRM119.ApplyDeptNo,
+    //                        PermitEmpNo = formData.FRM119.ApplyEmpNo
+    //                    };
+    //                    var sql_Del_FRM118_D2_R1 = string.Format(@"
+    //                           DELETE [TOPCO_BPM].[dbo].[FRM118_R2_D1_test] 
+    //                           WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+		  //                              AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+    //                                ");
+
+    //                    ee.Query<string>(sql_Del_FRM118_D2_R1, sqlParams_Del_FRM118_D2_R1);
+    //                }
+
+    //                //增核准人員執行之作業範圍資料(FRM118_R2_D1)
+    //                DataTable data = new DataTable();
+    //                for (int j = 0; j < formData.FRM119_D2.Count; j++)
+    //                {
+    //                    var sqlParams_Insert_FRM118_D2_R1 = new
+    //                    {
+    //                        CoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                        //CoCode = "12345666",//測試異常使用
+    //                        FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+    //                        B2BUrl = formData.FRM119_D1[i].B2BUrl,
+    //                        AccountName = formData.FRM119_D1[i].AccountName,
+    //                        SubAccountName = formData.FRM119_D1[i].SubAccountName,
+    //                        PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                        PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+    //                        PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo,
+    //                        WorkScopeID = formData.FRM119_D2[j].WorkScopeID,
+    //                        WorkScopeName = formData.FRM119_D2[j].WorkScopeName,
+    //                        WorkScopeItemID = formData.FRM119_D2[j].WorkScopeItemID,
+    //                        WorkScopeItemName = formData.FRM119_D2[j].WorkScopeItemName
+    //                    };
+    //                    var sql_Insert_FRM118_D2_R1 = string.Format(@"
+    //                             insert [TOPCO_BPM].[dbo].[FRM118_R2_D1_test]
+    //                              (	   [CoCode],[FormInstID],[B2BUrl],[AccountName],[SubAccountName]
+    //                                  ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
+    //                                  ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
+	   //                            )values(
+	   //                                @CoCode,@FormInstID,@B2BUrl,@AccountName,@SubAccountName
+    //                                  ,@PermitCoCode,@PermitDeptNo,@PermitEmpNo
+    //                                  ,@WorkScopeID,@WorkScopeName,@WorkScopeItemID,@WorkScopeItemName
+	   //                               )
+    //                                ");
+
+    //                    ee.Query<string>(sql_Insert_FRM118_D2_R1, sqlParams_Insert_FRM118_D2_R1);
+
+    //                }
+    //            }
+
+    //            ee.Commit();
+    //            return true;
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            ee.Rollback();
+    //            _logSrv.Log(LogLevel.Warning, ex.ToString());
+    //            return false;
+    //        }
+
+    //    }
+    //}
+    //#endregion
+    //#region SQL SQLCountTEST 測試Count
+
+    ///// <summary>
+    ///// SQL SQLCountTEST 測試Count
+    ///// </summary>
+    ///// <returns></returns>
+    //public Boolean SQLCountTEST(Form119Data formData)
+    //{
+    //    DataTable dt = new DataTable();
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        ee.BeginTransaction();
+    //        try
+    //        {
+    //            for (int i = 0; i < formData.FRM119_D1.Count; i++)
+    //            {
+    //                //判斷是否有核准人員資料 
+    //                var sqlParams_CheckDataCount = new
+    //                {
+    //                    B2BUrl = formData.FRM119_D1[i].B2BUrl,
+    //                    AccountName = formData.FRM119_D1[i].AccountName,
+    //                    SubAccountName = formData.FRM119_D1[i].SubAccountName,
+    //                    PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                    PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+    //                    PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo
+    //                };
+    //                var sqlCheckDataCount = string.Format(@"
+    //                                SELECT COUNT(*) CheckDataCount
+    //                                FROM FRM118_R2_D1_test 
+    //                                WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+		  //                              AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+    //                                ");
+    //                int CheckDataCount_FRM118_R2 = (int)ee.ExecuteScalar(sqlCheckDataCount, sqlParams_CheckDataCount);
+    //                //新增核准人員執行之作業範圍資料(FRM118_R2_D1)：若已有核准人員資料，刪除此核准人員的執行之作業範圍所有資料並重新新增資料
+    //                if (CheckDataCount_FRM118_R2 > 0)
+    //                {
+    //                    //刪除FRM118_D2_R1 多筆
+    //                    var sqlParams_Del_FRM118_D2_R1 = new
+    //                    {
+    //                        B2BUrl = formData.FRM119_D1[i].B2BUrl,
+    //                        AccountName = formData.FRM119_D1[i].AccountName,
+    //                        SubAccountName = formData.FRM119_D1[i].SubAccountName,
+    //                        PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                        PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+    //                        PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo
+    //                    };
+    //                    var sql_Del_FRM118_D2_R1 = string.Format(@"
+    //                           DELETE [TOPCO_BPM].[dbo].[FRM118_R2_D1_test] 
+    //                           WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+		  //                              AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+    //                                ");
+
+    //                    ee.Query<string>(sql_Del_FRM118_D2_R1, sqlParams_Del_FRM118_D2_R1);
+    //                }
+    //                //for (int j = 0; j < formData.FRM119_D2.Count; j++)
+    //                //{
+    //                //    var sqlParams_Insert_FRM118_D2_R1 = new
+    //                //    {
+    //                //        CoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                //        //CoCode = "12345666",//測試異常使用
+    //                //        FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+    //                //        B2BUrl = formData.FRM119_D1[i].B2BUrl,
+    //                //        AccountName = formData.FRM119_D1[i].AccountName,
+    //                //        SubAccountName = formData.FRM119_D1[i].SubAccountName,
+    //                //        PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                //        PermitDeptNo = formData.FRM119.ApplyDeptNo,
+    //                //        PermitEmpNo = formData.FRM119.ApplyEmpNo,
+    //                //        WorkScopeID = formData.FRM119_D2[j].WorkScopeID,
+    //                //        WorkScopeName = formData.FRM119_D2[j].WorkScopeName,
+    //                //        WorkScopeItemID = formData.FRM119_D2[j].WorkScopeItemID,
+    //                //        WorkScopeItemName = formData.FRM119_D2[j].WorkScopeItemName
+    //                //    };
+    //                //    var sql_Insert_FRM118_D2_R1 = string.Format(@"
+    //                //             insert [TOPCO_BPM].[dbo].[FRM118_R2_D1_test]
+    //                //              (	   [CoCode],[FormInstID],[B2BUrl],[AccountName],[SubAccountName]
+    //                //                  ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
+    //                //                  ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
+    //                //            )values(
+    //                //                @CoCode,@FormInstID,@B2BUrl,@AccountName,@SubAccountName
+    //                //                  ,@PermitCoCode,@PermitDeptNo,@PermitEmpNo
+    //                //                  ,@WorkScopeID,@WorkScopeName,@WorkScopeItemID,@WorkScopeItemName
+    //                //               )
+    //                //                ");
+
+    //                //    ee.Query<string>(sql_Insert_FRM118_D2_R1, sqlParams_Insert_FRM118_D2_R1);
+
+    //                //}
+
+    //                int CheckDataCount_FRM118_R2_V1 = (int)ee.ExecuteScalar(sqlCheckDataCount, sqlParams_CheckDataCount);
+
+
+
+    //            }
+
+    //            ee.Commit();
+    //            return true;
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            ee.Rollback();
+    //            _logSrv.Log(LogLevel.Warning, ex.ToString());
+    //            return false;
+    //        }
+
+    //    }
+    //}
+    //#endregion
 }

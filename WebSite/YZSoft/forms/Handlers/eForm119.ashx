@@ -115,85 +115,14 @@ public class eForm119 : YZServiceHandler
         {
             checkType = _frmSrv.insertSQLApplyType2(formData);
         }
-        //checkType = false;//測試使用
+        checkType = false;//測試使用
         return new { checkType };
     }
 
 
 
-
-
-
-
-
-  
-    //        /// <summary>
-    ///// 歸檔資料處理
-    ///// </summary>
-    ///// <param name="context"></param>
-    ///// <returns></returns>
-    //public object FinishHandleC(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form119Data>();
-    //    var checkType = false;
-    //    if (formData.FRM119.ApplyType == "1")
-    //    {
-    //        checkType = _frmSrv.SQLCountTEST(formData);
-    //    }
-    //    else if (formData.FRM119.ApplyType == "2")
-    //    {
-    //        checkType = _frmSrv.insertSQLApplyType2(formData);
-    //    }
-    //    checkType = false;
-    //    //return  checkType ;
-    //    return new { checkType };
-    //}
-
-    /// <summary>
-    ///判斷是否已有核准人員SQL語法 (使用帳號功能使用)
-    /// </summary>
-    /// <param name="b2bUrl"></param>
-    /// <param name="accountName"></param>
-    /// <param name="subAccountName"></param>
-    /// <param name="permitCoCode"></param>
-    /// <param name="permitDeptNo"></param>
-    /// <param name="permitEmpNo"></param>
-    /// <returns></returns>
-    //public DataTable CheckAccountInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form119Data>();
-    //    dt = _frmSrv.CheckAccountInfo(formData.FRM119.b2bUrl, formData.FRM119.accountName, formData.FRM119.subAccountName, formData.FRM119.permitCoCode, formData.FRM119.permitDeptNo, formData.FRM119.permitEmpNo);
-    //    return dt;
-    //}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    ////取得窗口申請執行之作業範圍 
-    //public DataTable CheckAccountInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form119Data>();
-    //    dt = _frmSrv.CheckAccountInfo(formData.FRM119.Url, formData.FRM119.Account, formData.FRM119.SubAccount);
-    //    return dt;
-    //}
-
     #endregion
+
 
 
 }
