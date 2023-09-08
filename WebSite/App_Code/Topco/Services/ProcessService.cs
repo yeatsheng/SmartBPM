@@ -242,7 +242,7 @@ public class ProcessService
 
         if (foodChnDeptno != initialDeptno)
         {
-            _logSrv.Log(LogLevel.Information, string.Format("該員({0})部門代號({1})抓不到組織架構資料，改用部門代號({2})進行簽核(表單代碼:{3}, 公司別:{4},簽核層級:{5})",
+            _logSrv.Log(LogLevel.Information, string.Format("【Flow】該員({0})部門代號({1})抓不到組織架構資料，改用部門代號({2})進行簽核(表單代碼:{3}, 公司別:{4},簽核層級:{5})",
                 initialUserId, initialDeptno, foodChnDeptno, formid, cocode, bpChainId));
             initialDeptno = foodChnDeptno;
         }
