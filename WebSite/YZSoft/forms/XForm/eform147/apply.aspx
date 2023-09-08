@@ -27,17 +27,17 @@
         var userInfo = LoginUser;
         lblProofreaderNo.Text = userInfo.UserID;
 
-        if (did != "")
-        {
-            lblApplyEmpNo_Left.Visible = false;
-            lblProofreaderNo.Visible = false;
-            lblApplyEmpNo_Right.Visible = false;
-        }
-        else {
-            lblApplyEmpNo_Left.Visible = true;
-            lblProofreaderNo.Visible = true;
-            lblApplyEmpNo_Right.Visible = true;
-        }
+        //if (did != "")
+        //{
+        //    lblApplyEmpNo_Left.Visible = false;
+        //    lblProofreaderNo.Visible = false;
+        //    lblApplyEmpNo_Right.Visible = false;
+        //}
+        //else {
+        //    lblApplyEmpNo_Left.Visible = true;
+        //    lblProofreaderNo.Visible = true;
+        //    lblApplyEmpNo_Right.Visible = true;
+        //}
 
         DateTime today = DateTime.Today;
         int workDaysToAdd = cocode == "J17" ? 6 : 10;
@@ -79,16 +79,25 @@
 
         if (Request["did"] != null)//草稿
         {
+            lblApplyEmpNo_Left.Visible = false;
+            lblProofreaderNo.Visible = false;
+            lblApplyEmpNo_Right.Visible = false;
             //不然d1明細會被清空
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
             hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
 
         }
         else if (Request["tid"] != null) { //退件
-                                           //不然d1明細會被清空
+            lblApplyEmpNo_Left.Visible = false;
+            lblProofreaderNo.Visible = false;
+            lblApplyEmpNo_Right.Visible = false;
+            hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
         }
         else
         {
+            lblApplyEmpNo_Left.Visible = true;
+            lblProofreaderNo.Visible = true;
+            lblApplyEmpNo_Right.Visible = true;
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         }
 
