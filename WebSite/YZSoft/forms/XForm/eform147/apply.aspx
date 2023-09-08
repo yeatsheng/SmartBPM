@@ -33,7 +33,7 @@
             lblProofreaderNo.Visible = false;
             lblApplyEmpNo_Right.Visible = false;
         }
-        else { 
+        else {
             lblApplyEmpNo_Left.Visible = true;
             lblProofreaderNo.Visible = true;
             lblApplyEmpNo_Right.Visible = true;
@@ -56,8 +56,10 @@
         chkProvideMaterialId.XDataBind = chkProvideMaterialId.GetBPMBindingString(masterTable);//已提供素材
         hidProvideMaterial.XDataBind = hidProvideMaterial.GetBPMBindingString(masterTable);//已提供素材
 
-        hidCategory.Express = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryID.XDataBind);//類別
+
+        hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryID.XDataBind);//類別
         hidProvideMaterial.HiddenExpress = string.Format("javascript('chkProvideMaterialIdValueChange',{0})", chkProvideMaterialId.XDataBind);
+
 
         //已提供素材R2
         System.Data.DataTable dtCom = srv.GetR2ProvideMaterial();
@@ -78,6 +80,9 @@
         if (Request["did"] != null)//草稿
         {
             //不然d1明細會被清空
+            hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
+            hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
+
         }
         else if (Request["tid"] != null) { //退件
                                            //不然d1明細會被清空
@@ -132,7 +137,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20230904001"></script>
+    <script src="../../scripts/eForm/eform147.js?20230904003"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -181,6 +186,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtEstimatedDeadline" runat=server ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEstimatedDeadline" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -200,7 +206,7 @@
                         <div class="col-10 ContentB">
                             <aspxform:XDropDownList ID="ddlCategoryID" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25" ></aspxform:XDropDownList>
                             <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtCategoryOtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtCategoryOtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" style="display: none;"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
