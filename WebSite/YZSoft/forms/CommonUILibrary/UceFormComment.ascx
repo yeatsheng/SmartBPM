@@ -6,7 +6,7 @@
         <%= PageLangs.Get("EForm_Comment","意見") %>
     </div>
     <div class="col-10 ContentB BrText">
-        <textarea id="txtComment" class="w-100" style="height:80px" runat="server"></textarea>
+        <textarea id="txtComment" class="w-100 d-block" style="height:80px" runat="server"></textarea>
     </div>
 </div>
 
