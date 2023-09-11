@@ -29,12 +29,15 @@
 
         //申請項目
         lblApplyTypeTitle.Text = PageLangs.Get("eform119_ApplyTypeTitle", "申請項目");
-        ddlApplyType.XDataBind = ddlApplyType.GetBPMBindingString(masterTable);
         lblApplyTypeName.XDataBind = lblApplyTypeName.GetBPMBindingString(masterTable);
-        ddlApplyType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlApplyType_{0}", 1), "使用者帳號"), "1"));
-        ddlApplyType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlApplyType_{0}", 2), "異動資料"), "2"));
-        lblApplyTypeName.DisableExpress = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
-
+        //等待移除
+        //ddlApplyType.XDataBind = ddlApplyType.GetBPMBindingString(masterTable);
+        //ddlApplyType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlApplyType_{0}", 1), "使用者帳號"), "1"));
+        //ddlApplyType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlApplyType_{0}", 2), "異動資料"), "2"));
+        //lblApplyTypeName.DisableExpress = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
+        //等待移除End
+        lblApplyType.XDataBind = lblApplyType.GetBPMBindingString(masterTable);
+        lblApplyType.HiddenExpress = string.Format("javascript('ApplyTypeChange',{0})", lblApplyType.XDataBind);
         //B2B帳號(可複選)
         lblB2BTitle.Text = PageLangs.Get("eform119_B2BTitle", "B2B帳號(可複選)");
         //申請人Email
@@ -73,21 +76,25 @@
         ////異動資料區塊
         ////異動資料-窗口人員
         lblChangeTypeTitle.Text = PageLangs.Get("eform119_lblChangeTypeTitle", "異動作業");
-        ddlChangeType.XDataBind = ddlChangeType.GetBPMBindingString(d3Table);
         lblChangeTypeName.XDataBind = lblChangeTypeName.GetBPMBindingString(d3Table);
+        //等待移除
+        //ddlChangeType.XDataBind = ddlChangeType.GetBPMBindingString(d3Table);
+        //ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 1), "異動窗口人員"), "1"));
+        //ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 2), "刪除帳號"), "2"));
+        //ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 3), "異動B2B網址"), "3"));
+        //ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 4), "異動帳號"), "4"));
+        //lblChangeTypeName.DisableExpress = string.Format("javascript('ChangeTypeChange',{0})", ddlChangeType.XDataBind);
+       //等待移除 End
+        lblChangeType.XDataBind = lblChangeType.GetBPMBindingString(d3Table);
+        lblChangeType.HiddenExpress = string.Format("javascript('ChangeTypeChange',{0})", lblChangeType.XDataBind);
 
-        ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 1), "異動窗口人員"), "1"));
-        ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 2), "刪除帳號"), "2"));
-        ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 3), "異動B2B網址"), "3"));
-        ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 4), "異動帳號"), "4"));
-        lblChangeTypeName.HiddenExpress = string.Format("javascript('ChangeTypeChange',{0})", ddlChangeType.XDataBind);
+
 
 
         tableD3.SetGridAttr(d3Table, trCounts: 1);
         //公司/網域名稱
         lblB2BNameTitle.Text = PageLangs.Get("eform119_lblB2BNameTitle", "公司/網域名稱");
         lblB2BName.XDataBind = lblB2BName.GetBPMBindingString(d3Table);
-        //hidB2B.HiddenExpress = string.Format("javascript('B2BNameValueChange',{0})", ddlB2BNameInfo.XDataBind);
         ///共用區塊
         lblB2BUrl.XDataBind = lblB2BUrl.GetBPMBindingString(d3Table);
         lblAccountName.XDataBind = lblAccountName.GetBPMBindingString(d3Table);
@@ -124,7 +131,6 @@
         lblChangeContactEmpName.XDataBind = lblChangeContactEmpName.GetBPMBindingString(d3Table);
 
         hidChangeContactEmpNo.XDataBind = hidChangeContactEmpNo.GetBPMBindingString(d3Table);
-        //hidChangeContactEmpName.XDataBind = hidChangeContactEmpName.GetBPMBindingString(d3Table);
         hidChangeContactDeptNo.XDataBind = hidChangeContactDeptNo.GetBPMBindingString(d3Table);
         hidChangeContactDeptName.XDataBind = hidChangeContactDeptName.GetBPMBindingString(d3Table);
         lblChangeContactEmail.XDataBind = lblChangeContactEmail.GetBPMBindingString(d3Table);
@@ -244,8 +250,9 @@
                                             <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25 d-none">
-                                            </aspxform:XDropDownList>
+                                 <%--           <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25 d-none">
+                                            </aspxform:XDropDownList>--%>
+                                            <aspxform:XLabel ID="lblApplyType" runat="server"></aspxform:XLabel>
                                             <aspxform:XLabel ID="lblApplyTypeName" runat="server"></aspxform:XLabel>
                                         </div>
                                     </div>
@@ -466,8 +473,9 @@
                                                 <aspxform:XLabel ID="lblChangeTypeTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <aspxform:XDropDownList ID="ddlChangeType" runat="server" CssClass="w-25" DataTextField="B2BName" DataValueField="B2BName">
-                                                </aspxform:XDropDownList>
+                                                <%--    <aspxform:XDropDownList ID="ddlChangeType" runat="server" CssClass="w-25 d-none" DataTextField="B2BName" DataValueField="B2BName">
+                                                </aspxform:XDropDownList>--%>
+                                                <aspxform:XLabel ID="lblChangeType" runat="server"></aspxform:XLabel>
                                                 <aspxform:XLabel ID="lblChangeTypeName" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
@@ -697,7 +705,7 @@
                 if (agent.StepName.split('-')[0] === 'A') {
                     var d = FinishHandle(data, TOPCO.tempData);
                     console.log(d);
-                    return d;
+                    return true;
                     //return false;
                     //return FinishHandle(data, TOPCO.tempData);
                 }

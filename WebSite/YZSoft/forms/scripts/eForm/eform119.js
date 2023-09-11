@@ -86,7 +86,7 @@ function validation(data) {//FRM119
     return result;
 }
 
-//B2B是否有選取
+//使用帳號功能-B2B帳號是否有選取
 function validationD1(data) {
     var msg = '';
     var frm119_D1 = data['FormData']['FRM119_D1'];
@@ -102,29 +102,10 @@ function validationD1(data) {
         if (msg != '')
             return msg;
     }
-    //else if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1)) {
-    //    for (var i = 0; i < frm119_D1.length; i++) {
-    //        if (CheckAccountInfo(frm119_D1[i]['B2BUrl'], frm119_D1[i]['AccountName'], frm119_D1[i]['SubAccountName']) > 0) checkCount1++;
-    //    }
-    //    msg += (validateMsg['lblB2BTitleValue'] + '\n');
-    //    result = false;
-    //    $("div[id=lblB2BTitle]").find('span').addClass('font-red');
-    //    if (msg != '')
-    //        return msg;
-    //}
-
-    //if ((Array('', 'FINISH').indexOf($('#hidBpStation').val()) != -1) && CheckAccountInfo(frm119['B2BUrl'], frm119['AccountName'], frm119['SubAccountName']) > 0) {//該用戶已經存在！
-    //        msg += (validateMsg['accountError'] + '\n');
-    //        result = false;
-    //        //$("div[id=lblB2BNameTitle]").find('span').addClass('font-red');
-    //        if (msg != '') alert(msg);
-    //    return result;
-
-
     return msg;
 }
 
-//使用帳號功能-B2B帳號(可複選)FRM119_D2
+//使用帳號功能-窗口申請執行之作業範圍(可複選)
 function validationD2(data) {
     var msg = '';
     var frm119_D2 = data['FormData']['FRM119_D2'];
@@ -306,7 +287,6 @@ function ApplyTypeChange(val, e, target) {
         $('#divApplyTypeUI').removeClass('d-none');
 
     }
-    //$($('#tableD1').find('tr #divAtcChangeData:eq(' + i + ') input[id *= _txt_Text]').val(ChangeData1[i]);
     if ($('#hidBpStation').val() == '') {
 
         $("input:checkbox[name^='cbxB2BAccount_']").prop('checked', false);
@@ -333,8 +313,6 @@ function ApplyTypeChange(val, e, target) {
         $('#txtChangeAccountName input').val('');
         $('#txtChangeSubAccountName input').val('');
     }
-
-
 
     return true;
 }
@@ -491,35 +469,9 @@ function ChangeTypeChange(val, e, target) {
 
     return true;
 }
-//異動後-窗口人員
-function atcChangeContactValueChange(e, row, text) {//UcAtcChangeContact擴充套件裡會呼叫
 
-    if (row != null) {
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactEmpNo input').val(row.EMPNO);
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactEmpName input').val(row.EMPNAMEC);
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactCoCode input').val(YZSoft.LoginUser.CoCode);
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptNo input').val(row.DEPTNO);
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptName input').val(row.DEPTABBV);
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#lblChangeContactEmail span').text(row.MAILBOX);
-    } else {
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactCoCode input').val('');
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptNo input').val('');
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptName input').val('');
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#lblChangeContactEmail span').text('');
-    }
-}
 
-//異動欄位切換帶出原始資料控件 AutoComplete
-function ChangeContactEmpNoValueChange(val, e, target) {
-    //明細內自動完成特殊寫法
-    var $tr = $(target).parent().parent();
-    var $table = $tr.find('div#divAtcSourceData table');
-    var rowd3Num = $tr.parent().parent().find('#gnoD3 span').html();
-    var rowNum = rowd3Num;
-    var realId = TOPCO.resetAutoComplete($table, rowNum);
-    if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
-    $tr.find('#hidChangeContactEmpNo').addClass('d-none');
-}
+//公司/網域名稱-初始化-切換帶出原始資料控件 AutoComplete
 function B2BNameInfoValueChange(val, e, target) {
     //明細內自動完成特殊寫法
     var $tr = $(target).parent().parent();
@@ -530,20 +482,7 @@ function B2BNameInfoValueChange(val, e, target) {
     if (realId != '') $tr.find('div#divAtcB2BNameData #' + realId).removeClass('d-none');
     //$tr.find('#hidChangeContactEmpNo').addClass('d-none');
 }
-//異動後窗口人員-填值
-function initD3AutoComplete(data, disableType) {
-    //disableType=false 關閉 ,disableType=true 開啟
-    //退件鎖定
-    if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
-        disableType = true;
-    }
-    //$("input:checkbox[name^='cbxB2BAccount_']").prop('disabled', disableType);
-    for (var i = 0; i < data.length; i++) {
-        $('#tableD3').find('tr #divAtcB2BNameData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].B2BName);
-        $('#tableD3').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].ChangeContactEmpName);
-        //$("input:checkbox[name^='cbxB2BAccount_']").val(data[i].ChangeContactEmpName);
-    }
-}
+//公司/網域名稱-填值
 
 function atcB2BNameValueChange(e, row, text) {//UcAtcChangeContact擴充套件裡會呼叫 
     if (row != null) {
@@ -577,6 +516,52 @@ function atcB2BNameValueChange(e, row, text) {//UcAtcChangeContact擴充套件�
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidContactEmpName input').val('');
     }
 }
+//異動後窗口人員-初始化-切換帶出原始資料控件 AutoComplete
+function ChangeContactEmpNoValueChange(val, e, target) {
+    //明細內自動完成特殊寫法
+    var $tr = $(target).parent().parent();
+    var $table = $tr.find('div#divAtcSourceData table');
+    var rowd3Num = $tr.parent().parent().find('#gnoD3 span').html();
+    var rowNum = rowd3Num;
+    var realId = TOPCO.resetAutoComplete($table, rowNum);
+    if (realId != '') $tr.find('div#divAtcSourceData #' + realId).removeClass('d-none');
+    $tr.find('#hidChangeContactEmpNo').addClass('d-none');
+}
+//異動後-窗口人員-填值
+function atcChangeContactValueChange(e, row, text) {//UcAtcChangeContact擴充套件裡會呼叫
+
+    if (row != null) {
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactEmpNo input').val(row.EMPNO);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactEmpName input').val(row.EMPNAMEC);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactCoCode input').val(YZSoft.LoginUser.CoCode);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptNo input').val(row.DEPTNO);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptName input').val(row.DEPTABBV);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#lblChangeContactEmail span').text(row.MAILBOX);
+    } else {
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactCoCode input').val('');
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptNo input').val('');
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeContactDeptName input').val('');
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#lblChangeContactEmail span').text('');
+    }
+}
+
+
+//暫存頁面autoComplete填值
+function initD3AutoComplete(data, disableType) {
+    //disableType=false 關閉 ,disableType=true 開啟
+    //退件鎖定
+    if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
+        disableType = true;
+    }
+    //$("input:checkbox[name^='cbxB2BAccount_']").prop('disabled', disableType);
+    for (var i = 0; i < data.length; i++) {
+        $('#tableD3').find('tr #divAtcB2BNameData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].B2BName);
+        $('#tableD3').find('tr #divAtcSourceData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].ChangeContactEmpName);
+        //$("input:checkbox[name^='cbxB2BAccount_']").val(data[i].ChangeContactEmpName);
+    }
+}
+
+
 //異動明細-新增
 function addD3Row() {
     var grid = agent.findGridFromTableName('', 'FRM119_D3');//取得BPM明細物件
@@ -705,7 +690,7 @@ function GetCheckBoxListInput() {
 }
 
 
-//B2B帳號(可選取)資料表數據填充共用apply、approve
+//使用帳號功能-B2B帳號(可選取)資料表數據填充共用apply、approve
 function initB2BAccountData(data, disableType) {
     //disableType=false 關閉 ,disableType=true 開啟
     //退件鎖定
@@ -719,7 +704,7 @@ function initB2BAccountData(data, disableType) {
     GetB2BAccountList();//依照勾選資料產生FRM119_D1
 }
 
-///取得B2B帳號資訊勾選的清單(input版本)//2023.08.17 追加
+//取得B2B帳號資訊勾選的清單(input版本)//2023.08.17 追加
 function GetB2BAccountList() {
     var dt = null;
     agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
@@ -746,13 +731,6 @@ function GetB2BAccountList() {
 
 }
 
-//確認帳號是否已存在
-function CheckAccountInfo(url, account, subAccount) {
-    var data = { FRM119: { Url: url, Account: account, SubAccount: subAccount } };
-    var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=CheckAccountInfo', data);
-    return resultData.length;
-}
-
 //判斷是否為數字
 function IsNaN(val, str, el) {
     if (isNaN(val) == true) {
@@ -761,20 +739,4 @@ function IsNaN(val, str, el) {
     }
     return false;
 }
-
-////公司/網域名稱
-//function B2BNameValueChange(val, e, target) {
-//    $(target).find('input').val($(target).parent().find('select option:selected').text());
-//    var $this = $(target).parent().find('select option:selected');
-//    $(target).closest('td').find('#lblB2BUrl span').text($this.attr('data-B2BUrl'));
-//    $(target).closest('td').find('#lblAccountName span').text($this.attr('data-AccountName'));
-//    $(target).closest('td').find('#lblSubAccountName span').text($this.attr('data-SubAccountName'));
-//    $(target).closest('td').find('#lblContactEmpName span').text($this.attr('data-ContactEmpName'));
-//    $(target).closest('td').find('#lblContactEmail span').text($this.attr('data-ContactEmail'));
-//    $(target).closest('td').find('#hidContactCoCode input').val($this.attr('data-ContactCoCode'));
-//    $(target).closest('td').find('#hidContactDeptNo input').val($this.attr('data-ContactDeptNo'));
-//    $(target).closest('td').find('#hidContactDeptName input').val($this.attr('data-ContactDeptName'));
-
-//    return true;
-//}
-//公司/網域名稱ATC
+ 
