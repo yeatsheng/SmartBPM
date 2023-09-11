@@ -251,7 +251,7 @@
                     <div class="row TBborder" id="div_tableD1"  runat="server">
                         <div class="col-10 ContentB">
                             <div class="col-2 tr-box" id ="divAddedRevisions" >
-                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd" disabled  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform194_AddedRevisions","新增設計需求") %></button>
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd" disabled  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform147_AddedRevisions","新增設計需求") %></button>
                             </div>
                                 </div>
                      <div class="col-2 tr-box">
