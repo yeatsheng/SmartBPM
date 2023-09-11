@@ -120,23 +120,31 @@ function NoticeImportantChange(val, str, el) {
         $("input[name='chkInternalLogin1']").prop("checked", false);
         $("input[name='chkInternalLogin2']").prop("checked", false);
         $("input[name='chkInternalLogin3']").prop("checked", false);
+        $("div[id=txtInternalLogin]").find('input').val('');
+        $("div[id=txtInternalLoginName]").find('input').val('');
     }
     
     return selecttext;
 }
 function ApplyShowUI() {
 
-    var login = $("div[id=txtInternalLogin]").find('input').val().split(';');
-    if (login[0] == '') {
+    var NoticeImportantValue = $("div[id=ddlNoticeImportant]").find('select').val();
+    if (NoticeImportantValue == '1') {
         $("#InternalLogin").hide();
     }
-    else {
-        for (var i = 1; i <= 3; i++) {
-            for (var j = 0; j < login.length; j++) {
-                if (i == parseInt(login[j])) {
-                    $("input[name='chkInternalLogin" + i.toString() + "']").prop('checked', true);
-                }
+    else if (NoticeImportantValue == '2') {
+        var login = $("div[id=txtInternalLogin]").find('input').val().split(';');
+        if (login[0] == '') {
+            $("#InternalLogin").hide();
+        }
+        else {
+            for (var i = 1; i <= 3; i++) {
+                for (var j = 0; j < login.length; j++) {
+                    if (i == parseInt(login[j])) {
+                        $("input[name='chkInternalLogin" + i.toString() + "']").prop('checked', true);
+                    }
 
+                }
             }
         }
     }
@@ -175,7 +183,7 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
-function ShowUI() {
+function ApproveShowUI() {
 
     var NoticeImportantValue = agent.FormTablesByName.FRM206.Rows[0].NoticeImportant;
     if (NoticeImportantValue == 1) {

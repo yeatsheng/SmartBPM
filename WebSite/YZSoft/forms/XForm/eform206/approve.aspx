@@ -53,7 +53,7 @@
             uceFormApply.HasUnderstand = true;
             uceFormApply.HasApprove = false;
         }
-        if (GetBPstation().Equals("FINISH1"))
+        if (GetBPstation().Equals("FINISH1") && formData.FRM206.NoticeImportant.Equals("1"))
         {
             uceFormFileUpload.ReadOnly = false;
         }
@@ -79,7 +79,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform206.js?20230811"></script>
+    <script src="../../scripts/eForm/eform206.js?20230911"></script>
 </head>
 <body>
     <form runat="server">
@@ -204,7 +204,7 @@
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
-            ShowUI();
+            ApproveShowUI();
         });
             validateMsg = {
                  NanFile: '<%= PageLangs.Get("eform206_validate_NanFile","當申請對外申報時，申請人應附加呈現於申報平台之畫面。") %>',
