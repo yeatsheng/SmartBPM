@@ -509,7 +509,7 @@ function ReportClassValueChange(val, e, target) {
     return true;
 }
 //取得原資料(查詢鈕事件觸發)
-function GetFormData(doctype) {
+function GetFormData(doctype,status) {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
     var type = $('#ddlSystemId select').val();
@@ -547,7 +547,7 @@ function GetFormData(doctype) {
         url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date + '&Systemsubid=' + systemsubid,
         success: function (result) {
             var data = JSON.parse(result);
-            if (data.success === false || data.length === 0) {
+            if ((data.success === false || data.length === 0) && status !== 'Y') {
                 if (length === 0) {
                     $('#divD1').removeClass('d-none');
                     $('#divNoData').removeClass('d-none');
