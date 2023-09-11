@@ -59,7 +59,7 @@ public class FRM010Service
 
             if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
         {
-            if (formData.FRM010.CoCode == "P")
+            if (formData.APP_EFORM_COMMON.Cocode == "P")
             {
                 bpChainId = "supers-1";
 
