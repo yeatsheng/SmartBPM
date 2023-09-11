@@ -50,8 +50,8 @@ function validation(data) {
         if (frm038d1['Obj_des'] == '' || frm038d1['Obj_des'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txtObj_des_" + face] + '\r\n';
         }
-        else if (frm038d1['Obj_des'].length > 40) {
-            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthObj_des_" + face] + ',' + validateMsg["wordsCountLimit"] + '40\r\n';
+        else if (frm038d1['Obj_des'].length > 400) {
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthObj_des_" + face] + ',' + validateMsg["wordsCountLimit"] + '400\r\n';
         }
 
         if (frm038d1['KPI_no'] == undefined || frm038d1['KPI_no'] == '' || frm038d1['KPI_no'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
@@ -61,8 +61,8 @@ function validation(data) {
         if (frm038d1['KPI_des'] == '' || frm038d1['KPI_des'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["txtKPI_des_" + face] + '\r\n';
         }
-        else if (frm038d1['KPI_des'].length > 40) {
-            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthKPI_des_" + face] + ',' + validateMsg["wordsCountLimit"] + '40\r\n';
+        else if (frm038d1['KPI_des'].length > 400) {
+            msg += faceText + CommonMsg["SeqTitle"] + seqIdx + CommonMsg["SeqUnit"] + validateMsg["checkLengthKPI_des_" + face] + ',' + validateMsg["wordsCountLimit"] + '400\r\n';
         }
 
         if (frm038d1['plan_memo'] == '' || frm038d1['plan_memo'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
@@ -165,14 +165,14 @@ function getAppendMBOItemHtml(face, itemSeq) {
             ddlKPINo += '<option value="' + kpiOptions[i].KPI_NO + '">' + kpiOptions[i].KPI_DES + '</option>';
         }
         ddlKPINo += '</select>';
-        txtKPIdes = '<textarea name="kpiDes" class="hidden" maxLength="40"></textarea>';
+        txtKPIdes = '<textarea name="kpiDes" class="hidden" maxLength="400"></textarea>';
         colorClass = 'Lblue';
         objDesTitle = CommonMsg["titleObjDes_A"];
         kpiDesTitle = CommonMsg["titleKPIDes_A"];
     }
     else if (face == 'B') {
         ddlKPINo = '<select name="kpiNo" class="hidden"><option value="1"></option></select>'
-        txtKPIdes = '<textarea rows="3" cols="20" name="kpiDes" maxLength="40"></textarea>';
+        txtKPIdes = '<textarea rows="3" cols="20" name="kpiDes" maxLength="400"></textarea>';
         colorClass = 'Orange';
         objDesTitle = CommonMsg["titleObjDes_B"];
         kpiDesTitle = CommonMsg["titleKPIDes_B"];
@@ -182,17 +182,17 @@ function getAppendMBOItemHtml(face, itemSeq) {
     mboHtml += '     <table class="table table-bordered">';
     mboHtml += '          <thead>';
     mboHtml += '               <tr class="bg-min-' + colorClass + '">';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleItem"] +'</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:7%;">' + CommonMsg["titleItem"] +'</th>';
     mboHtml += '                   <th class="tg-0pky">' + objDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:8%;">' + CommonMsg["titleSweight"] +'</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleStatus"] +'</td>';
+    mboHtml += '                   <th class="tg-0pky" style="width:3%;"></td>';
     mboHtml += '               </tr>';
     mboHtml += '          </thead>';
     mboHtml += '          <tbody>';
     mboHtml += '               <tr>';
     mboHtml += '                    <td class="tg-0pky bg-' + colorClass + ' Tb-middle" rowspan="2" name="docSeq">' + itemSeq + '<span class="hidden" name="objType">0</span></td>';
-    mboHtml += '                    <td class="tg-0pky"><textarea rows="3" cols="20" name="objDes" maxLength="40"></textarea></td>';
+    mboHtml += '                    <td class="tg-0pky"><textarea rows="3" cols="20" name="objDes" maxLength="400"></textarea></td>';
     mboHtml += '                    <td class="tg-0pky">' + ddlKPINo + txtKPIdes + '</td>';
     mboHtml += '                    <td class="tg-0pky Tb-middle" rowspan="2"><input class="TitleInput" name="sWeight" onkeyup="checkInt(this);sWeightChange();" />%</td>';
     mboHtml += '                    <td class="tg-0pky Tb-middle" rowspan="2"><a onclick="deleteMBOItem(' + "'" + face + "'" + ', ' + itemSeq + ')" name="delMBO" style="cursor: pointer;"><img src="../../style/eForm/icon/trash.gif" style="border-width: 0px;"></a></td>';
@@ -248,14 +248,14 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
             ddlKPINo += '<option value="' + kpiOptions[i].KPI_NO + '" ' + (kpiOptions[i].KPI_NO == mboItem.KPI_no ? "selected" : "") + '>' + kpiOptions[i].KPI_DES + '</option>';
         }
         ddlKPINo += '</select>';
-        txtKPIdes = '<textarea name="kpiDes" ' + (mboItem.KPI_no == '1' ? " " : "class=\"hidden\" maxLength=\"40\"") + isReadonly + '>' + (mboItem.KPI_des != null ? mboItem.KPI_des : "") + '</textarea>';
+        txtKPIdes = '<textarea name="kpiDes" ' + (mboItem.KPI_no == '1' ? " " : "class=\"hidden\" maxLength=\"400\"") + isReadonly + '>' + (mboItem.KPI_des != null ? mboItem.KPI_des : "") + '</textarea>';
         colorClass = 'Lblue';
         objDesTitle = CommonMsg["titleObjDes_A"];
         kpiDesTitle = CommonMsg["titleKPIDes_A"];
     }
     else if (face == 'B') {
         ddlKPINo = '<select name="kpiNo" class="hidden"><option value="' + mboItem.KPI_no + '"></option></select>'
-        txtKPIdes = '<textarea rows="3" cols="20" name="kpiDes"' + isReadonly + ' maxLength="40">' + (mboItem.KPI_des != null ? mboItem.KPI_des : "") + '</textarea>';
+        txtKPIdes = '<textarea rows="3" cols="20" name="kpiDes"' + isReadonly + ' maxLength="400">' + (mboItem.KPI_des != null ? mboItem.KPI_des : "") + '</textarea>';
         colorClass = 'Orange';
         objDesTitle = CommonMsg["titleObjDes_B"];
         kpiDesTitle = CommonMsg["titleKPIDes_B"];
@@ -265,11 +265,11 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     mboHtml += '     <table class="table table-bordered">';
     mboHtml += '          <thead>';
     mboHtml += '               <tr class="bg-min-' + colorClass + '">';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleItem"] +'</th>';
+    mboHtml += '                   <th class="tg-0pky" style="width:7%;">' + CommonMsg["titleItem"] +'</th>';
     mboHtml += '                   <th class="tg-0pky">' + objDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky">' + kpiDesTitle + '</th>';
     mboHtml += '                   <th class="tg-0pky" style="width:8%;">' + CommonMsg["titleSweight"] +'</th>';
-    mboHtml += '                   <th class="tg-0pky" style="width:5%;">' + CommonMsg["titleStatus"] +'</td>';
+    mboHtml += '                   <th class="tg-0pky" style="width:3%;"></td>';
     mboHtml += '               </tr>';
     mboHtml += '          </thead>';
     mboHtml += '          <tbody>';
