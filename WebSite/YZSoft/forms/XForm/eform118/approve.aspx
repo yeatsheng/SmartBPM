@@ -33,7 +33,7 @@
         lblSubAccountName.XDataBind = lblSubAccountName.GetBPMBindingString(masterTable);
 
         //窗口人員
-        lblContactEmpTitle.Text = PageLangs.Get("eform118_ContactEmp", "窗口員工");
+        lblContactEmpTitle.Text = PageLangs.Get("eform118_ContactEmp", "窗口人員");
         hidContactEmpNo.XDataBind = hidContactEmpNo.GetBPMBindingString(masterTable);
         lblContactEmpName.XDataBind = lblContactEmpName.GetBPMBindingString(masterTable);
 
@@ -183,7 +183,7 @@
                                 <aspxform:XLabel ID="lblSubAccountName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
-                        <%--窗口員工--%>
+                        <%--窗口人員--%>
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblContactEmpTitle" runat="server"></aspxform:XLabel>

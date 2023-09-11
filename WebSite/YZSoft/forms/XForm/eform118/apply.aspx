@@ -33,7 +33,7 @@
         txtSubAccountName.XDataBind = txtSubAccountName.GetBPMBindingString(masterTable);
 
         //窗口人員
-        lblContactEmpTitle.Text = PageLangs.Get("eform118_ContactEmp", "窗口員工");
+        lblContactEmpTitle.Text = PageLangs.Get("eform118_ContactEmp", "窗口人員");
         atcContact.XDataBindText = atcContact.GetBPMBindingString(tableName: masterTable, colName: "ContactEmpName");
         atcContact.XDataBindValue = atcContact.GetBPMBindingString(tableName: masterTable, colName: "ContactEmpNo");
         hidContactCoCode.XDataBind = hidContactCoCode.GetBPMBindingString(masterTable);
@@ -225,7 +225,7 @@
                                 <aspxform:XTextBox ID="txtSubAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
-                        <%--窗口員工--%>
+                        <%--窗口人員--%>
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
