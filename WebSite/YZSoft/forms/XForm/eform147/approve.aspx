@@ -287,22 +287,6 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <%--<tr>
-                                <td>
-                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>                         
-               
-
-                                <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XLabel ID="lblRequiredType" runat=server text="Label"></aspxform:XLabel>
-                                </td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRequiredQty" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblPlacement" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRequiredDescription" runat="server" /></td>
-                                
-                                
-
-                            </tr>--%>
-
                             <tr>
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
@@ -315,11 +299,9 @@
                                 </td>
                                  <td class="tg-0pky table-light" style="background-color:white">
                                      <uc3:ucHtmlText ID="lblPlacement" runat="server" />
-                                     <%--<aspxform:XLabel ID="lblPlacement" runat=server text="Label"></aspxform:XLabel>--%>
                                 </td>
                                  <td class="tg-0pky table-light" style="background-color:white">
                                      <uc3:ucHtmlText ID="lblRequiredDescription" runat="server" />
-                                     <%--<aspxform:XLabel ID="lblRequiredDescription" runat=server text="Label"></aspxform:XLabel>--%>
                                 </td>
                             </tr>
                         </tbody>
