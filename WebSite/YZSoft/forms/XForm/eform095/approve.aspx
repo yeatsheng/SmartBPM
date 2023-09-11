@@ -73,7 +73,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform095.js?2023212121121122112101828"></script>
+    <script src="../../scripts/eForm/eform095.js?20230911"></script>
 </head>
 <body>
     <form runat="server">
@@ -213,7 +213,7 @@
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
-            ShowUI();
+            ApproveShowUI();
         });
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return false;

@@ -3,7 +3,7 @@
     if (!validation(data, bpStation)) return false;
 
     TOPCO.tempData = data;
-    debugger;
+
     var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
@@ -80,9 +80,6 @@ function validation(data, bpStation) {
         specificDateS.setHours(0, 0, 0, 0);
         specificDateE.setHours(0, 0, 0, 0);
         currentDate.setHours(0, 0, 0, 0);
-        //var specificDateMillisS = specificDateS.getTime();
-        //var specificDateMillisE = specificDateE.getTime();
-        //var currentDateMillis = currentDate.getTime();
 
         if (specificDateS < currentDate || specificDateE < currentDate) {//小於系統日
             msg += validateMsg['EarlyDeferDateValue'] + '\n';
@@ -119,25 +116,6 @@ function FinishHandle(tempData) {
     return true;
 }
 
-
-
-//判斷ddlNoticeImportant是否為內部授權
-function NoticeImportantChange(val, str, el) {
-    var selectval = $(el).parent().find('select option:selected').val();
-    var selecttext = $(el).parent().find('select option:selected').text();
-
-    if (selectval == '2') {
-        $("#InternalLogin").show();//登入方式
-    }
-    else {
-        $("#InternalLogin").hide();
-        $("input[name='chkInternalLogin1']").prop("checked", false);
-        $("input[name='chkInternalLogin2']").prop("checked", false);
-        $("input[name='chkInternalLogin3']").prop("checked", false);
-    }
-    
-    return selecttext;
-}
 function ApplyShowUI() {
     var ApplyType = $("div[id=txtApplyType]").find('input').val();
     var ReportClass = $("div[id=txtReportClass]").find('input').val();
@@ -169,80 +147,102 @@ function ApplyShowUI() {
 }
 function ApplyTypeChange(val, str, el) {
 
+    $("#ReportClass2").hide();
+    $("#WriteDate").hide();
+    $("#WriteDateWeek").hide();
+    $("#WriteDateInterval").hide();
+    $("#DeferDate").hide();
+    $("#Note").hide();
+    $("input[name='rdoReportClass1']").prop('checked', false);
+    $("input[name='rdoReportClass2']").prop('checked', false);
+    $("div[id=txtReportClass]").find('input').val('');
+    $("div[id=txtReportClassName]").find('input').val('');
+    $("#dtpWriteDate input").val('');
+    $("#dtpDeferDateS input").val('');
+    $("#dtpDeferDateE input").val('');
+    $("div[id=txtWriteDateWeek]").find('input').val('');
+    $("div[id=txtWriteDateInterval]").find('input').val('');
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
             if (i == 1) {
                 $("input[name='rdoApplyType2']").prop('checked', false);
-                $("input[name='rdoReportClass1']").prop('checked', false);
-                $("input[name='rdoReportClass2']").prop('checked', false);
                 $("#ReportClass2").show();
-                $("#WriteDate").show();
-                $("#WriteDateWeek").hide();
-                $("#WriteDateInterval").hide();
-                $("#DeferDate").hide();
-                $("#Note").hide();
+                $("#WriteDate").show();   
+                if ($("#dtpWriteDate input").val() == "") {
+                    var now = new Date();
+                    var Today = formatInputDate(now);
+                    $("#dtpWriteDate input").val(Today);
+                }
             }
             if (i == 2) {
-                $("input[name='rdoApplyType1']").prop('checked', false);               
-                $("input[name='rdoReportClass1']").prop('checked', false);
-                $("input[name='rdoReportClass2']").prop('checked', false);
-                $("#ReportClass2").hide();
-                $("#WriteDate").hide();
-                $("#WriteDateWeek").hide();
-                $("#WriteDateInterval").hide();
-                $("#DeferDate").hide();
-                $("#Note").hide();
+                $("input[name='rdoApplyType1']").prop('checked', false);                              
             }
             var ApplyTypeName = $("input[name='rdoApplyType" + i.toString() + "']")[0].nextSibling.outerText;
-
             $("div[id=txtApplyType]").find('input').val(i.toString());
             $("div[id=txtApplyTypeName]").find('input').val(ApplyTypeName);
-            $("div[id=txtReportClass]").find('input').val('');
-            $("div[id=txtReportClassName]").find('input').val('');
             break;
         }
     }
     //預防申請類型全部都取消勾選,將申請種類恢復原狀
-    if (val == "") {
-        $("#ReportClass2").show();
-        $("#WriteDate").hide();
-        $("#WriteDateWeek").hide();
-        $("#WriteDateInterval").hide();
-        $("#DeferDate").hide();
-        $("#Note").hide();
-        $("input[name='rdoReportClass1']").prop('checked', false);
-        $("input[name='rdoReportClass2']").prop('checked', false);
+    if (val == "") {      
         $("div[id=txtApplyType]").find('input').val('');
         $("div[id=txtApplyTypeName]").find('input').val('');
-        $("div[id=txtReportClass]").find('input').val('');
-        $("div[id=txtReportClassName]").find('input').val('');
+        $("#ReportClass2").show();
     }
     return val;
 } 
 function ReportClassChange(val, str, el) {
 
+    $("#WriteDate").hide();
+    $("#WriteDateWeek").hide();
+    $("#WriteDateInterval").hide();
+    $("#DeferDate").hide();
+    $("#Note").hide();
+
+    $("#dtpDeferDateS input").val('');
+    $("#dtpDeferDateE input").val('');
+    $("div[id=txtWriteDateWeek]").find('input').val('');
+    $("div[id=txtWriteDateInterval]").find('input').val('');
+    var ApplyType1 = $("input[name='rdoApplyType1']")[0].checked;
+    var ApplyType2 = $("input[name='rdoApplyType2']")[0].checked;
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
             //週報
             if (i == 1) {
                 $("input[name='rdoReportClass2']").prop('checked', false);
-                $("#WriteDateWeek").show();
-                $("#WriteDateInterval").show();
-                $("#DeferDate").hide();
-                $("#Note").hide();
+                if (ApplyType1 == true) {//提前
+                    $("#WriteDate").show();
+                    $("#WriteDateWeek").show();
+                    $("#WriteDateInterval").show();
+                    if($("#dtpWriteDate input").val() == "") {
+                        var now = new Date();
+                        var Today = formatInputDate(now);
+                        $("#dtpWriteDate input").val(Today);                        
+                    }
+                    CalWriteDate();
+                }
+               
             }
             //日報
             if (i == 2) {
                 $("input[name='rdoReportClass1']").prop('checked', false);
-                $("#Note").hide();
-                $("#WriteDateWeek").hide();
-                $("#WriteDateInterval").hide();
-                if ($("input[name='rdoApplyType2']").prop('checked') == true) {
+                if (ApplyType1 == true) {//提前
+                    $("#WriteDate").show();
+                    if ($("#dtpWriteDate input").val() == "") {
+                        var now = new Date();
+                        var Today = formatInputDate(now);
+                        $("#dtpWriteDate input").val(Today);
+                    }
+
+                }
+                if (ApplyType2 == true) {//遞延
+                    var now = new Date();
+                    var Today = formatInputDate(now);
+                    $("#dtpDeferDateS input").val(Today);
+                    $("#dtpDeferDateE input").val(Today);
                     $("#DeferDate").show();
                     $("#Note").show();
-                }
-                
-               
+                }            
             }
             var ApplyTypeName = $("input[name='rdoReportClass" + i.toString() + "']")[0].nextSibling.outerText;
 
@@ -253,26 +253,13 @@ function ReportClassChange(val, str, el) {
     }
     //預防申請類型全部都取消勾選,將申請種類恢復原狀
     if (val == "") {
-        $("#WriteDateWeek").hide();
-        $("#WriteDateInterval").hide();
-        $("#DeferDate").hide();
-        $("#Note").hide();
         $("div[id=txtReportClass]").find('input').val('');
         $("div[id=txtReportClassName]").find('input').val('');
     }
     return val;
 }
-
-function WriteDateChange(val, str, el) {
-    if (val == "") {
-        var now = new Date();
-        var Today = formatInputDate(now);
-        $("#dtpWriteDate input").val(Today);
-        currentDate = now;
-    }
-    else {
-        currentDate = new Date(val);
-    }
+function CalWriteDate() {
+    currentDate = new Date($("#dtpWriteDate input").val());
     var currentYear = currentDate.getFullYear();
     firstDayOfYear = new Date(currentYear, 0, 1);
     firstDayOfWeek = firstDayOfYear.getDay();
@@ -302,6 +289,48 @@ function WriteDateChange(val, str, el) {
     $("div[id=lblWriteDateInterval]").find('span')[0].innerText = $("div[id=lblWriteDateInterval]").find('span')[0].innerText + " ~ " + year + "/" + month + "/" + day;
     $("div[id=txtWriteDateInterval]").find('input').val($("div[id=lblWriteDateInterval]").find('span')[0].innerText);
 }
+function WriteDateChange(val, str, el) {
+
+    if (val == "") {
+        var now = new Date();
+        var Today = formatInputDate(now);
+        $("#dtpWriteDate input").val(Today);
+        currentDate = now;
+    }
+    else {
+        currentDate = new Date(val);
+    }
+    if ($("input[name='rdoReportClass1']")[0].checked == true || $("div[id=txtReportClass]").find('input').val()=='1') {
+        var currentYear = currentDate.getFullYear();
+        firstDayOfYear = new Date(currentYear, 0, 1);
+        firstDayOfWeek = firstDayOfYear.getDay();
+        daysPassed = Math.floor((currentDate - firstDayOfYear) / (24 * 60 * 60 * 1000)) + 1;
+        currentWeek = Math.ceil((daysPassed + firstDayOfWeek) / 7);
+        $("div[id=lblWriteDateWeek]").find('span')[0].innerText = currentWeek.toString();
+        $("div[id=txtWriteDateWeek]").find('input').val(currentWeek.toString());
+
+        var currentDay = currentDate.getDay();
+
+        var daysToSubtract = currentDay === 0 ? 0 : currentDay;
+        var firstSunday = new Date(currentDate);
+        firstSunday.setDate(currentDate.getDate() - daysToSubtract);
+
+        var year = firstSunday.getFullYear();
+        var month = firstSunday.getMonth() + 1;
+        var day = firstSunday.getDate();
+        $("div[id=lblWriteDateInterval]").find('span')[0].innerText = year + "/" + month + "/" + day;
+
+        var daysToAdd = currentDay === 6 ? 0 : 6 - currentDay;
+        var lastSaturday = new Date(currentDate);
+        lastSaturday.setDate(currentDate.getDate() + daysToAdd);
+
+        var year = lastSaturday.getFullYear();
+        var month = lastSaturday.getMonth() + 1;
+        var day = lastSaturday.getDate();
+        $("div[id=lblWriteDateInterval]").find('span')[0].innerText = $("div[id=lblWriteDateInterval]").find('span')[0].innerText + " ~ " + year + "/" + month + "/" + day;
+        $("div[id=txtWriteDateInterval]").find('input').val($("div[id=lblWriteDateInterval]").find('span')[0].innerText);
+    }
+}
 function formatInputDate(date) {
     var year = date.getFullYear();
     var mon = date.getMonth() + 1;
@@ -313,7 +342,7 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
-function ShowUI() {
+function ApproveShowUI() {
     var ApplyType = agent.FormTablesByName.FRM095.Rows[0].ApplyType;
     var ReportClass = agent.FormTablesByName.FRM095.Rows[0].ReportClass;
     var WriteDateTemp = agent.FormTablesByName.FRM095.Rows[0].WriteDate;
