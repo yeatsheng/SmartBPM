@@ -163,7 +163,7 @@ function InternalLoginChange(val, str, el) {
             }
             else {
                 realval = realval + ";" + i.toString();
-                realName = realName+"|"+InternalLoginName;
+                realName = realName +"｜"+InternalLoginName;
             }
         }
     }
