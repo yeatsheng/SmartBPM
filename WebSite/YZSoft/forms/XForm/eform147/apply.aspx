@@ -100,8 +100,8 @@
             lblApplyEmpNo_Right.Visible = true;
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         }
-
-
+        lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
+        InitializeLang();
         Bind(srv);
     }
     private void Bind(FRM147Service srv)
@@ -116,6 +116,21 @@
 
 
 
+    }
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    { 
+        foreach (ListItem listItem in rblFormNeedId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm147_FormNeedId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkProvideMaterialId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm147_ProvideMaterialId_{0}", listItem.Value), listItem.Text);
+        }
+    
     }
     static DateTime CalculateWorkdays(DateTime startDate, int workDays)
     {
