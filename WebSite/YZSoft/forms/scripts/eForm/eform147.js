@@ -32,16 +32,21 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue(formId, "CategoryId", $("#ddlCategoryID option:selected").val());
     TOPCO.setFormValue(formId, "Category", $("#ddlCategoryID option:selected").text());
 
+    debugger;
     var Proofreader = frm147['Proofreader'];
-
     var element = document.getElementById("lblProofreaderNo");//抓工號
-    var textElement = element.querySelector(".yz-xform-field-label");
-    var textContent = textElement.textContent;
+    if (element !== null) {
+        
+        var textElement = element.querySelector(".yz-xform-field-label");
+        var textContent = textElement.textContent;
 
-    var left = "(";
-    var right = ")";
-    var Proofreadervalue = Proofreader + left + textContent + right;
-    TOPCO.setFormValue(formId, "Proofreader", Proofreadervalue);
+        var left = "(";
+        var right = ")";
+        var Proofreadervalue = Proofreader + left + textContent + right;
+        TOPCO.setFormValue(formId, "Proofreader", Proofreadervalue);
+    }
+
+    
 
     return true;
 }
@@ -178,15 +183,91 @@ function FormNeedIdValueChange(val, e, target) {
     return true;
 }
 
+//function FormNeedIdValue(val, e, target) {
+//    debugger;
+//    let FormNeedIdVal = val;
+//    if (FormNeedIdVal == '') return;
+
+//    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
+
+//    //$('#ddlRequiredType select').empty();
+//    //$('#ddlRequiredType select').append($('<option>').val('').text(''));
+
+//    for (var i = 0; i < options.length; i++) {
+//        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+//    }
+
+//    if (val === "2") {
+//        //clearTableInputs();
+//        var buttonElement = $("#btnAdd");
+//        if (buttonElement) {
+//            buttonElement.html("新增影像需求");
+//        }
+//        $('th.tg-0pky.table-warning:contains("設計")').html('<span class="font-red">*</span>影像');
+
+//        $("#DesignRemark").hide();
+//        $("#photographyRemark").show();
+
+//        $('th.tg-0pky.table-secondary').hide();
+
+//        $('[id$="txtPlacement"]').each(function () {
+//            var tdElement = $(this).closest('td.tg-0pky.table-light');
+//            if (tdElement) {
+//                tdElement.hide();
+//            }
+//            $(this).hide();
+//        });
+//    }
+
+//    if (val === "1") {
+//        //clearTableInputs();
+//        var buttonElement = $("#btnAdd");
+//        if (buttonElement) {
+//            buttonElement.html("新增設計需求");
+//        }
+
+//        $('th.tg-0pky.table-warning:contains("影像")').html('<span class="font-red">*</span>設計');
+
+//        $("#DesignRemark").show();
+//        $("#photographyRemark").hide();
+
+//        $('th.tg-0pky.table-secondary').show();
+
+//        $('[id$="txtPlacement"]').each(function () {
+//            var tdElement = $(this).closest('td.tg-0pky.table-light');
+//            if (tdElement) {
+//                tdElement.show();
+//            }
+//            $(this).show();
+//        });
+//    }
+
+
+//    if (buttonElement) {
+//        if (val === "1" || val === "2") {
+//            buttonElement.prop('disabled', false);
+//        } else {
+//            buttonElement.prop('disabled', true);
+//        }
+//    }
+
+//    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+//    return true;
+//}
+
+let hasFormNeedIdValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
+
 function FormNeedIdValue(val, e, target) {
+    if (hasFormNeedIdValueExecuted) {
+        FormNeedIdValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
+        return; // 如果已经执行过，直接返回
+    }
+
     debugger;
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
 
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
-
-    //$('#ddlRequiredType select').empty();
-    //$('#ddlRequiredType select').append($('<option>').val('').text(''));
 
     for (var i = 0; i < options.length; i++) {
         $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
@@ -237,7 +318,6 @@ function FormNeedIdValue(val, e, target) {
         });
     }
 
-
     if (buttonElement) {
         if (val === "1" || val === "2") {
             buttonElement.prop('disabled', false);
@@ -245,10 +325,12 @@ function FormNeedIdValue(val, e, target) {
             buttonElement.prop('disabled', true);
         }
     }
-    
+
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-    return true;
+
+    hasFormNeedIdValueExecuted = true; // 设置标志变量为true，表示函数已执行
 }
+
 
 function FormNeedIdValueApprove(val, e, target) {
     debugger;
@@ -275,15 +357,21 @@ function FormNeedIdValueApprove(val, e, target) {
             element.style.display = 'none';
 
         });
+        // 获取所有具有 id 为 "lblPlacement_lblData" 的元素
+        var lblPlacementElements = document.querySelectorAll("#lblPlacement_lblData");
 
-        var lblPlacementElements = document.querySelectorAll('[id$="lblPlacement"]');
-        lblPlacementElements.forEach(function (txtelement) {
-            var tdElement = txtelement.closest('td.tg-0pky.table-light');
+        // 循环遍历这些元素并隐藏它们及其对应的 td 元素
+        lblPlacementElements.forEach(function (element) {
+            // 隐藏当前元素
+            element.style.display = "none";
+
+            // 获取当前元素的父 td 元素并隐藏它
+            var tdElement = element.closest("td");
             if (tdElement) {
-                tdElement.style.display = 'none';
+                tdElement.style.display = "none";
             }
-            txtelement.style.display = 'none';
         });
+
     }
     if (val === "1") {
         var buttonElement = document.getElementById("btnAdd");
@@ -323,7 +411,21 @@ function FormNeedIdValueApprove(val, e, target) {
 }
 
 
-function clearTableInputs() {//清空d1
+//function clearTableInputs() {//清空d1
+//    var tableRows = document.querySelectorAll('tbody tr');
+//    tableRows.forEach(function (row) {
+//        var inputElements = row.querySelectorAll('input, select, textarea');
+
+//        inputElements.forEach(function (input) {
+//            if (input.type === 'text' || input.tagName === 'TEXTAREA') {
+//                input.value = '';
+//            } else if (input.tagName === 'SELECT') {
+//                input.selectedIndex = 0;
+//            }
+//        });
+//    });
+//}
+function clearTableInputs() {
     var tableRows = document.querySelectorAll('tbody tr');
     tableRows.forEach(function (row) {
         var inputElements = row.querySelectorAll('input, select, textarea');
@@ -334,9 +436,13 @@ function clearTableInputs() {//清空d1
             } else if (input.tagName === 'SELECT') {
                 input.selectedIndex = 0;
             }
+
+            // 移除包含输入字段的<td>元素
+
         });
     });
 }
+
 
 function chkProvideMaterialIdValueChange(val, e, target) {
     var selectedValues = [];
@@ -482,7 +588,11 @@ function validation(data) {
 
         }
     }
-
+    
+    if (frm147['FormNeedId'] == '2') {
+        msg += (validateMsg['txtCaseNameValue'] + '\n');
+        result = false;
+    }
 
     var frm147d1row = '';
     for (var i = 0; i < 1000; i++) {
@@ -498,8 +608,14 @@ function validation(data) {
         var frm147D1 = data['FormData']['FRM147_D1'][i];
 
         if (frm147D1['RequiredType'] == '') {//需求種類
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredTypeValue'] + '\n');
-            result = false;
+            if (frm147['FormNeedId'] == '1') {
+                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredTypeValue'] + '\n');//請選擇設計
+                result = false;
+            }
+            if (frm147['FormNeedId'] == '2') {
+                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredType2Value'] + '\n');//請選擇影像
+                result = false;
+            }
         }
         if (frm147D1['RequiredQty'] == '') {
             msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredQtyValue'] + '\n');

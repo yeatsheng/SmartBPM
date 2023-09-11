@@ -146,7 +146,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20230904003"></script>
+    <script src="../../scripts/eForm/eform147.js?20230911001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -182,11 +182,12 @@
                             <span><%=PageLangs.Get("eform147_FormNeed", "表單需求")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblFormNeedId" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="1" id="rblFormNeedId_1" type="radio" name="FormNeedIdOptions" Text="申請設計" selected="true"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblFormNeedId_2" type="radio" name="FormNeedIdOptions" Text="申請攝影"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
+                   
+
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -392,6 +393,9 @@
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
             </div>
+            <div Style="display: none">
+                <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+            </div>
             <div>
             </div>
         </div>
@@ -404,6 +408,7 @@
                 }
 
                 TOPCO.FnBeforeSubmit = function (data) {
+                    debugger;
                     return applyDoTransaction(data);
                 }
             });
@@ -418,6 +423,7 @@
                 ddlCategoryIDValue: '<%= PageLangs.Get("eform147_CategoryValue","請選擇類別") %>',
                 atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_TakerEmpNoValue","請選擇接單人") %>',
                 txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredTypeValue","請選擇設計") %>',
+                txtRequiredType2Value: '<%= PageLangs.Get("eform147_RequiredType2Value","請選擇影像") %>',
                 txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue","數量為必填") %>',
                 txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象必填") %>',               
                 AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',            
