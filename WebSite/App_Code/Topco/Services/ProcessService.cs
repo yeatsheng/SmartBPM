@@ -238,6 +238,15 @@ public class ProcessService
     /// <returns></returns>
     public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "")
     {
+        var foodChnDeptno = GetMatchDeptnoFromFoodChhn(cocode: cocode, empno: initialUserId, deptno: initialDeptno);
+
+        if (foodChnDeptno != initialDeptno)
+        {
+            _logSrv.Log(LogLevel.Information, string.Format("【Flow】該員({0})部門代號({1})抓不到組織架構資料，改用部門代號({2})進行簽核(表單代碼:{3}, 公司別:{4},簽核層級:{5})",
+                initialUserId, initialDeptno, foodChnDeptno, formid, cocode, bpChainId));
+            initialDeptno = foodChnDeptno;
+        }
+
         var users = GetFoodChainPureAllUsers(
             formid: formid,
             cocode: cocode,
@@ -654,6 +663,22 @@ public class ProcessService
 
         return returnValue;
 
+    }
+    /// <summary>
+    /// 依照現行簽核架構抓取當前實際部門資料(因應組織異動情況)
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <param name="deptno">部門代號</param>
+    /// <returns></returns>
+    private string GetMatchDeptnoFromFoodChhn(string cocode, string empno, string deptno)
+    {
+        var foodchn = GetFoodChain(cocode: cocode, userId: empno);
+        var deptnos = foodchn.Select(x => x.DEPTNO).Distinct();
+
+        if (deptnos.Any(x => x == deptno)) return deptno;
+
+        return deptnos.FirstOrDefault();
     }
     #endregion
 
