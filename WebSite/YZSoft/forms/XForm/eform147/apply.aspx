@@ -101,6 +101,7 @@
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         }
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
+        lbl_Brief.Text = PageLangs.Get("EForm147_MarkProvide", "*請提供需求稿件Brief");
         InitializeLang();
         Bind(srv);
     }
@@ -390,7 +391,7 @@
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
-                        <aspxform:XLabel ID="XLabel1" runat="server" Text="*請提供需求稿件Brief" style="text-align: left; color: red;"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lbl_Brief" runat="server" Text="*請提供需求稿件Brief" style="text-align: left; color: red;"></aspxform:XLabel>
 
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />

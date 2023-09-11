@@ -121,6 +121,7 @@
         }
 
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
+        //lbl_Brief.Text = PageLangs.Get("EForm147_MarkProvide", "*請提供需求稿件Brief");
         InitializeLang();
     }
     /// <summary>
