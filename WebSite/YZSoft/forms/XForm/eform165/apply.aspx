@@ -231,7 +231,9 @@
                 txtPT_InventorValue: '<%= PageLangs.Get("eform165_validate_txtPT_InventorValue","發明人為必填！") %>',
                 txtPT_OwnerValue: '<%= PageLangs.Get("eform165_validate_txtPT_OwnerValue","所有權人為必填！") %>',
                 txtPT_ManualNameValue: '<%= PageLangs.Get("eform165_validate_txtPT_ManualNameValue","專利說明書為必填！") %>',
-                notOnlyValid: '<%= PageLangs.Get("eform165_validate_notOnlyValid","國別不能重複！") %>',
+                nationUniqueValid: '<%= PageLangs.Get("eform165_validate_nationUniqueValid","國別不能重複！") %>',
+                fileUniqueValid: '<%= PageLangs.Get("eform165_validate_fileUniqueValid","附件檔案名稱不可相同，請重新更名使專利名稱可單獨對應至附件檔案名稱！") %>',
+                fileUploadValid: '<%= PageLangs.Get("eform165_validate_fileUploadValid","請上傳專利說明書並且檔名標示") %>',
             };
         </script>
     </form>

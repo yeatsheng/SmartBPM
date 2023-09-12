@@ -40,9 +40,17 @@ function validation(data) {
     var frm165d1s = data['FormData']['FRM165_D1']
     //取得附加檔案
     var files = TOPCO.getUploadFiles().map(function (file) {
-        debugger;
-        return file.fileid;
-    })
+        return file;
+    });
+    //檢查上傳檔案是否重複
+    for (var i = 0; i < files.length; i++) {
+        if (containsFiles.indexOf(frm165d1['PT_ManualName']) == -1) {
+            containsFiles.push(frm165d1['PT_ManualName']);
+        }
+    }
+    if (containsFiles.length != files.length) {
+        msg += validateMsg["fileUniqueValid"] + '\r\n';
+    }
 
     //檢查主旨&說明
     if (frm165['Topic'] == '' || frm165['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
@@ -52,12 +60,13 @@ function validation(data) {
         msg += validateMsg["txtContextVaule"] + '\r\n';
     }
     var nationIDs = [];
+    var containsFiles = [];
     //檢查專利明細
     for (var i = 0; i < frm165d1s.length; i++) {
         let frm165d1 = frm165d1s[i];
 
         if (nationIDs.indexOf(frm165d1['PT_NationID']) == -1) {
-            nationIDs.push(frm165d1['PT_NationID'])
+            nationIDs.push(frm165d1['PT_NationID']);
         }
 
         if (frm165d1['PT_NationID'] == '') {
@@ -80,10 +89,15 @@ function validation(data) {
             msg += validateMsg["txtPT_ManualNameValue"] + '\r\n';
             $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(4).css('color', 'red');
         }
+        else {
+            if (containsFiles.indexOf(frm165d1['PT_ManualName']) == -1) {
+                msg += frm165d1['PT_Name'] + validateMsg["fileUploadValid"] + frm165d1['PT_Name'] + '！ \r\n';
+            }
+        }
     }
     //檢查重複
     if (nationIDs.length != frm165d1s.length) {
-        msg += validateMsg["notOnlyValid"] + '\r\n';
+        msg += validateMsg["nationUniqueValid"] + '\r\n';
     }
 
     if (msg != '') {
