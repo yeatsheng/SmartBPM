@@ -38,6 +38,7 @@ function validation(data) {
     var pass = false;
     var frm165 = data['FormData']['FRM165'];
     var frm165d1s = data['FormData']['FRM165_D1']
+    var containsFiles = [];
     //取得附加檔案
     var files = TOPCO.getUploadFiles().map(function (file) {
         return file;
@@ -60,7 +61,6 @@ function validation(data) {
         msg += validateMsg["txtContextVaule"] + '\r\n';
     }
     var nationIDs = [];
-    var containsFiles = [];
     //檢查專利明細
     for (var i = 0; i < frm165d1s.length; i++) {
         let frm165d1 = frm165d1s[i];
