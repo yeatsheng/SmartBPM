@@ -204,7 +204,7 @@
 
                     <div class="mt-4">
                         <table class="table table-bordered" id="table1" runat="server" style="width: 100%">
-                            <tr class="p-0">
+                            <tr class="p-0 border-0">
                                 <td class="TBborder col-auto d-none" id="divTDGon1">
                                     <aspxform:XLabel ID="XLabel1" runat="server" CssClass="invisible">1</aspxform:XLabel>
                                 </td>
@@ -219,8 +219,8 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td class="col-1" id="divTDGon3" style="border: 1px solid #b6b6b6 !important;">
-                                    <button type="button" class="btn invisible pb-0"><%=PageLangs.Get("eform039_D1DelItem", "刪除")%></button>
+                                <td class="col-1" id="divTDGon3" style="border-top: 1px solid #b6b6b6 ;border-right: 1px solid #b6b6b6 ;">
+                                    <button type="button" class="btn invisible pb-0"><%=PageLangs.Get("eform119_D3DelItem", "刪除")%></button>
                                 </td>
                             </tr>
                         </table>
@@ -246,16 +246,16 @@
                                     </thead>
                                     <tbody>
                                         <tr class="">
-                                            <td class="BorderedA text-center">
+                                            <td class="align-middle text-center">
                                                 <aspxform:XLabel ID="hidB2BName" runat="server"></aspxform:XLabel>
                                             </td>
-                                            <td class="BorderedA text-center">
+                                            <td class="align-middle text-center">
                                                 <aspxform:XLabel ID="hidB2BUrl" runat="server"></aspxform:XLabel>
                                             </td>
-                                            <td class="BorderedA text-center">
+                                            <td class="align-middle text-center">
                                                 <aspxform:XLabel ID="hidAccountName" runat="server"></aspxform:XLabel>
                                             </td>
-                                            <td class="BorderedA text-center">
+                                            <td class="align-middle text-center">
                                                 <aspxform:XLabel ID="hidSubAccountName" runat="server"></aspxform:XLabel>
                                             </td>
                                         </tr>
@@ -279,7 +279,7 @@
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblRemarksTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB m-0">
                                 <aspxform:XLabel ID="lblRemarks" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
@@ -382,7 +382,7 @@
 
                     <%--異動資料--%>
                     <div class="mb-4" id="dviApplyType2">
-                        <table class="table table-bordered " id="tableD3" runat="server" style="width: 100%">
+                        <table class="table table-bordered " id="tableD3" runat="server" style="width: 100%; margin-top: -1px">
                             <thead>
                                 <tr class="TBborder col-2 d-none">
                                     <td class="d-none" style="width: 100px;" id="thGnoA" runat="server"></td>
@@ -390,7 +390,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="TBborder bg-yellow col-auto align-middle" style="width: 50px;" id="divGno">
+                                    <td class="TBborder bg-yellow col-auto align-middle Border-right-0" style="width: 50px; margin-top: -1px" id="divGno">
                                         <aspxform:XGridLineNo ID="gnoD3" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </td>
                                     <td class="col-11 p-0">
@@ -494,7 +494,7 @@
                                                 <span id="lblContactEmailTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblContactEmailTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-3 ContentB p-0">
                                                 <aspxform:XLabel ID="lblContactEmail" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
@@ -519,7 +519,7 @@
                                                 <span id="lblChangeContactEmailTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblChangeContactEmailTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-3 ContentB p-0">
                                                 <aspxform:XLabel ID="lblChangeContactEmail" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
@@ -568,8 +568,12 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <style>
-            .table-bordered td {
-                border: 1px solid #b6b6b6;
+          /*避免部分格線異常(雙欄、下拉選單)*/
+          .TBborder{
+                margin-top:-0.8px!important;
+            }
+            .table {
+                border-bottom: 0px solid #b6b6b6 !important;
             }
 
             .table-responsive {
@@ -587,7 +591,6 @@
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
-                var frm119 = data['FormData']['FRM119'];
                 return applyDoTransaction(data);
             }
 
