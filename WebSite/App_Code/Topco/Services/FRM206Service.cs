@@ -69,6 +69,16 @@ public class FRM206Service
     {
         var bpChainId = "supers-6";
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+        //直屬主管非集董但簽核歷程有集董，則移除集董
+        if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
+        }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
