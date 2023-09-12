@@ -29,26 +29,25 @@ public class eForm206 : YZServiceHandler
         var result = new FRM206DestinationUser();
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
-               
+
         switch (bpStation)
         {
             case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                if (formData.FRM206.NoticeImportant.Equals("1"))
+                {
+                    result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                }
                 break;
             case "B":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
-            case "A":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                break; 
             case "FINISH1":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                break;
-             case "C":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                if (formData.FRM206.NoticeImportant.Equals("1"))
+                {
+                    result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                }
                 break;
             default:
                 break;
