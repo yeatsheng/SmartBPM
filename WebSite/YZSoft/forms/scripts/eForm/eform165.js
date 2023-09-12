@@ -1,0 +1,156 @@
+﻿function applyDoTransaction(data, action) {
+    TOPCO.tempData = data;
+
+    if (!validation(data)) return false;
+
+    //var result = TOPCO.ajax('../../Handlers/eForm165.ashx?method=DoTransaction', data['FormData']);
+    //var doTransactionresult = false;
+    //if (result == null) {
+    //    return doTransactionresult;
+    //}
+    //try {
+    //    //將要寫入的資料補充進去
+    //    if (result.BpStation == "") {
+    //        TOPCO.setFormValue('FRM165', 'LegalIPR', result.LegalIPR);
+    //        TOPCO.setFormValue('FRM165', 'DestinationUserA', result.DestinationUserA);
+    //        TOPCO.setFormValue('FRM165', 'DestinationUserH', result.DestinationUserH);
+    //        TOPCO.setFormValue('FRM165', 'IPR_ID', result.IPR_ID);
+    //    }
+
+    //    //action為送件則略過集董簽核
+    //    if ($('#hidIsReportToChairman').val() == 'NO') {
+    //        var groupChairman = $('#hidGroupChairman').val();
+    //        var destinationuserH = $("#hidDestinationUserA").val();
+    //        if (action == '送件' && destinationuserH.indexOf(groupChairman) >= 0)
+    //            destinationuserH = destinationuserH.replace(';' + groupChairman, '');
+    //        TOPCO.setFormValue('FRM165', 'DestinationUserA', destinationuserH);
+    //    }
+    //    doTransactionresult = true;
+    //} catch (e) {
+    //    doTransactionresult = false;
+    //    return;
+    //}
+
+    return false;
+}
+function validation(data) {
+    var msg = '';
+    var pass = false;
+    var frm165 = data['FormData']['FRM165'];
+    var frm165d1s = data['FormData']['FRM165_D1']
+    //取得附加檔案
+    var files = TOPCO.getUploadFiles().map(function (file) {
+        debugger;
+        return file.fileid;
+    })
+
+    //檢查主旨&說明
+    if (frm165['Topic'] == '' || frm165['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+        msg += validateMsg["txtTopicValue"] + '\r\n';
+    }
+    if (frm165['Context'] == '' || frm165['Context'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+        msg += validateMsg["txtContextVaule"] + '\r\n';
+    }
+    var nationIDs = [];
+    //檢查專利明細
+    for (var i = 0; i < frm165d1s.length; i++) {
+        let frm165d1 = frm165d1s[i];
+
+        if (nationIDs.indexOf(frm165d1['PT_NationID']) == -1) {
+            nationIDs.push(frm165d1['PT_NationID'])
+        }
+
+        if (frm165d1['PT_NationID'] == '') {
+            msg += validateMsg["ddlPT_NationIDValue"] + '\r\n';
+            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(0).css('color', 'red');
+        }
+        if (frm165d1['PT_Name'] == '' || frm165d1['PT_Name'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += validateMsg["txtPT_NameValue"] + '\r\n';
+            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(1).css('color', 'red');
+        }
+        if (frm165d1['PT_Inventor'] == '' || frm165d1['PT_Inventor'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += validateMsg["txtPT_InventorValue"] + '\r\n';
+            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(2).css('color', 'red');
+        }
+        if (frm165d1['PT_Owner'] == '' || frm165d1['PT_Owner'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += validateMsg["txtPT_OwnerValue"] + '\r\n';
+            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(3).css('color', 'red');
+        }
+        if (frm165d1['PT_ManualName'] == '' || frm165d1['PT_ManualName'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += validateMsg["txtPT_ManualNameValue"] + '\r\n';
+            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(4).css('color', 'red');
+        }
+    }
+    //檢查重複
+    if (nationIDs.length != frm165d1s.length) {
+        msg += validateMsg["notOnlyValid"] + '\r\n';
+    }
+
+    if (msg != '') {
+        alert(msg);
+    }
+    else {
+        pass = true;
+    }
+
+    return pass;
+}
+function addD1Row() {
+    var grid = agent.findGridFromTableName('', 'FRM165_D1');//取得BPM明細物件
+    grid.appendBlock(0);//增加一行明細
+    //初始化設定
+    $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
+    /*$('#tableD1 tr:eq(1) div button').addClass('d-none');*/
+    $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+    //明細數量大於1個時
+    if (grid.Blocks.length > 1) {
+        $('#thDelete').removeClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+    }
+    else {
+        $('#thDelete').addClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
+    }
+}
+function delD1Row(obj) {
+    var index = parseInt($(obj).parent().parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+    var grid = agent.findGridFromTableName('', 'FRM165_D1');
+    grid.deleteBlocks(index - 1, 1);
+
+    var rowcount = $('#tableD1 >tbody >tr').length;
+
+    if (rowcount === 3)
+        showdelBtn();
+}
+
+//預設明細第一筆資料刪除欄位不顯示
+function showdelBtn() {
+    var grid = agent.findGridFromTableName('', 'FRM165_D1');//取得BPM明細物件
+
+    //初始化設定
+    $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
+    $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
+
+    //明細數量只有一個時
+    if (grid.Blocks.length < 2) {
+        $('#thDelete').addClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
+        $('#thGno').addClass('d-none');
+        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
+    }
+}
+//判斷是否為數字
+function IsNaN(val, str, el) {
+    if (isNaN(val) == true) {
+        alert(validateMsg['txtQtyIsNaNValue'] + '\n');
+        $(el).find('input').val('');
+    }
+    return false;
+}
+function NationValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
