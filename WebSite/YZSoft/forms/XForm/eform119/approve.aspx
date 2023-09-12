@@ -29,13 +29,7 @@
 
         //申請項目
         lblApplyTypeTitle.Text = PageLangs.Get("eform119_ApplyTypeTitle", "申請項目");
-        lblApplyTypeName.XDataBind = lblApplyTypeName.GetBPMBindingString(masterTable);
-        //等待移除
-        //ddlApplyType.XDataBind = ddlApplyType.GetBPMBindingString(masterTable);
-        //ddlApplyType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlApplyType_{0}", 1), "使用者帳號"), "1"));
-        //ddlApplyType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlApplyType_{0}", 2), "異動資料"), "2"));
-        //lblApplyTypeName.DisableExpress = string.Format("javascript('ApplyTypeChange',{0})", ddlApplyType.XDataBind);
-        //等待移除End
+        lblApplyTypeName.XDataBind = lblApplyTypeName.GetBPMBindingString(masterTable); 
         lblApplyType.XDataBind = lblApplyType.GetBPMBindingString(masterTable);
         lblApplyType.HiddenExpress = string.Format("javascript('ApplyTypeChange',{0})", lblApplyType.XDataBind);
         //B2B帳號(可複選)
@@ -76,15 +70,7 @@
         ////異動資料區塊
         ////異動資料-窗口人員
         lblChangeTypeTitle.Text = PageLangs.Get("eform119_lblChangeTypeTitle", "異動作業");
-        lblChangeTypeName.XDataBind = lblChangeTypeName.GetBPMBindingString(d3Table);
-        //等待移除
-        //ddlChangeType.XDataBind = ddlChangeType.GetBPMBindingString(d3Table);
-        //ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 1), "異動窗口人員"), "1"));
-        //ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 2), "刪除帳號"), "2"));
-        //ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 3), "異動B2B網址"), "3"));
-        //ddlChangeType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform119_ddlChangeType_{0}", 4), "異動帳號"), "4"));
-        //lblChangeTypeName.DisableExpress = string.Format("javascript('ChangeTypeChange',{0})", ddlChangeType.XDataBind);
-       //等待移除 End
+        lblChangeTypeName.XDataBind = lblChangeTypeName.GetBPMBindingString(d3Table); 
         lblChangeType.XDataBind = lblChangeType.GetBPMBindingString(d3Table);
         lblChangeType.HiddenExpress = string.Format("javascript('ChangeTypeChange',{0})", lblChangeType.XDataBind);
 
@@ -179,10 +165,6 @@
     {
         string eformID = "119";
 
-        //B2B帳號(可複選)
-        //rptB2BAccount.DataSource = srv.GetB2BAcountInfo("A");
-        //rptB2BAccount.DataBind();
-
         ///取得窗口申請執行之作業範圍
         string workScopeID1 = hidWorkScopeID1.Text;
         rptWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
@@ -192,24 +174,6 @@
         rptWorkScope2.DataSource = srv.GetWorkScope(workScopeID2, eformID);
         rptWorkScope2.DataBind();
 
-        //公司/網域名稱-初始化
-        System.Data.DataTable dt = new System.Data.DataTable();
-        dt = srv.GetB2BNameInfo(LoginUser.CoCode);
-        ListItem list = new ListItem();
-        foreach (System.Data.DataRow row in dt.Rows)
-        {
-            ListItem listitem = new ListItem(row["B2BName"].ToString(), row["B2BName"].ToString());
-            listitem.Attributes.Add("data-B2BUrl", row["B2BUrl"].ToString());
-            listitem.Attributes.Add("data-AccountName", row["AccountName"].ToString());
-            listitem.Attributes.Add("data-SubAccountName", row["SubAccountName"].ToString());
-            listitem.Attributes.Add("data-ContactCoCode", row["ContactCoCode"].ToString());
-            listitem.Attributes.Add("data-ContactDeptNo", row["ContactDeptNo"].ToString());
-            listitem.Attributes.Add("data-ContactDeptName", row["ContactDeptName"].ToString());
-            listitem.Attributes.Add("data-ContactEmpNo", row["ContactEmpNo"].ToString());
-            listitem.Attributes.Add("data-ContactEmpName", row["ContactEmpName"].ToString());
-            listitem.Attributes.Add("data-ContactEmail", row["ContactEmail"].ToString());
-            //ddlB2BNameInfo.Items.Add(listitem);
-        }
     }
 </script>
 <!DOCTYPE html>
@@ -239,42 +203,28 @@
                     <!-- 各表單內容 -->
 
                     <div class="mt-4">
-                        <%--測試區塊--%>
-                        <%--申請項目--%>
                         <table class="table table-bordered" id="table1" runat="server" style="width: 100%">
-                            <tr class="m-0 p-0">
-                                <td class="col-1 d-none" id="divTDGon1"></td>
+                            <tr class="p-0">
+                                <td class="TBborder col-auto d-none" id="divTDGon1">
+                                    <aspxform:XLabel ID="XLabel1" runat="server" CssClass="invisible">1</aspxform:XLabel>
+                                </td>
                                 <td class="col-11 p-0" id="divTDGon2">
-                                    <div class="row TBborder" runat="server">
+                                    <div class="row TBborder " runat="server">
                                         <div class="col-2 Title bg-gray" id="divApplyTypeTitle">
                                             <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                 <%--           <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25 d-none">
-                                            </aspxform:XDropDownList>--%>
                                             <aspxform:XLabel ID="lblApplyType" runat="server"></aspxform:XLabel>
                                             <aspxform:XLabel ID="lblApplyTypeName" runat="server"></aspxform:XLabel>
                                         </div>
                                     </div>
                                 </td>
+                                <td class="col-1" id="divTDGon3" style="border: 1px solid #b6b6b6 !important;">
+                                    <button type="button" class="btn invisible pb-0"><%=PageLangs.Get("eform039_D1DelItem", "刪除")%></button>
+                                </td>
                             </tr>
                         </table>
-                        <%--測試區塊End--%>
-
-
-
-                        <%--申請項目--%>
-                        <%-- <div class="row TBborder" runat="server">
-                            <div class="col-1 ContentB" id="divApplyTypeUI"></div>
-                            <div class="col-2 Title bg-gray" id="divApplyTypeTitle">
-                                <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-9 ContentB">
-                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25">
-                                </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            </div>
-                        </div>--%>
+ 
                     </div>
                     <div class="mb-4" id="dviApplyType1">
                         <%--B2B帳號(可複選)--%>
@@ -288,34 +238,14 @@
                                     <thead>
                                         <tr class="fw-bold" style="background-color: rgb(80,124,209)">
                                             <%--<td class="d-none" style="width: 100px;" id="thGno" runat="server"></td>--%>
-                                            <td class="TBborder text-white">公司/網域名稱</td>
-                                            <td class="TBborder text-white">B2B網址</td>
-                                            <td class="TBborder text-white">帳號總號</td>
-                                            <td class="TBborder text-white">個別帳號</td>
+                                                <td class="col-auto text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table2", "公司/網域名稱")%></td>
+                                                <td class="col-auto text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table3", "B2B網址")%></td>
+                                                <td class="col-auto text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table4", "帳號總號")%></td>
+                                                <td class="col-auto text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table5", "個別帳號")%></td>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <%--    <tr class="BorderedA">
-                                            <td class="BorderedA text-right">
-                                                <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
-                                            </td>
-                                            <td class="BorderedA text-right">
-                                                <aspxform:XLabel ID="hidB2BName" runat="server"></aspxform:XLabel>
-                                            </td>
-                                            <td class="BorderedA text-right">
-                                                <aspxform:XLabel ID="hidB2BUrl" runat="server"></aspxform:XLabel>
-                                            </td>
-                                            <td class="BorderedA text-right">
-                                                <aspxform:XLabel ID="hidAccountName" runat="server"></aspxform:XLabel>
-                                            </td>
-                                            <td class="BorderedA text-right">
-                                                <aspxform:XLabel ID="hidSubAccountName" runat="server"></aspxform:XLabel>
-                                            </td>
-                                        </tr>--%>
                                         <tr class="">
-                                            <%--     <td class="BorderedA text-center">
-                                                <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
-                                            </td>--%>
                                             <td class="BorderedA text-center">
                                                 <aspxform:XLabel ID="hidB2BName" runat="server"></aspxform:XLabel>
                                             </td>
@@ -338,7 +268,6 @@
                         <%--申請人Email--%>
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
-                                <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblApplyEmailTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
@@ -348,7 +277,6 @@
                         <%--備註--%>
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
-                                <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblRemarksTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
@@ -469,12 +397,9 @@
                                         <%--異動作業--%>
                                         <div class="row TBborder" runat="server">
                                             <div class="col-2 Title bg-gray " id="divChangeTypeTitle">
-                                                <%--<span class="font-red">*</span>--%>
                                                 <aspxform:XLabel ID="lblChangeTypeTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <%--    <aspxform:XDropDownList ID="ddlChangeType" runat="server" CssClass="w-25 d-none" DataTextField="B2BName" DataValueField="B2BName">
-                                                </aspxform:XDropDownList>--%>
                                                 <aspxform:XLabel ID="lblChangeType" runat="server"></aspxform:XLabel>
                                                 <aspxform:XLabel ID="lblChangeTypeName" runat="server"></aspxform:XLabel>
                                             </div>
@@ -486,8 +411,6 @@
                                                 <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <%-- <aspxform:XDropDownList ID="ddlB2BNameInfo" runat="server" CssClass="w-100 " DataTextField="B2BName" DataValueField="B2BName">
-                                                </aspxform:XDropDownList>--%>
                                                 <aspxform:XLabel ID="lblB2BName" runat="server"></aspxform:XLabel>
 
                                                 <aspxform:XTextBox ID="hidB2B" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -501,8 +424,6 @@
                                         <%--B2B網址--%>
                                         <div class="row TBborder" runat="server" id="divB2BUrl">
                                             <div class="col-2 Title bg-gray ">
-                                                <%--   <aspxform:XLabel ID="lblB2BUrlTitle1" runat="server" CssClass="p-0 m-0 fw-bold text-danger"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblB2BUrlTitle2" runat="server" CssClass="p-0 m-0 fw-bold"></aspxform:XLabel>--%>
                                                 <span id="lblB2BUrlTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblB2BUrlTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
@@ -513,9 +434,6 @@
                                         <%--異動後B2B網址--%>
                                         <div class="row TBborder" runat="server" id="divChangeB2BUrl">
                                             <div class="col-2 Title bg-gray ">
-                                                <%--<span class="font-red">*</span>--%>
-                                                <%--  <aspxform:XLabel ID="lblChangeB2BUrlTitle1" runat="server" CssClass="p-0 m-0 fw-bold text-danger"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblChangeB2BUrlTitle2" runat="server" CssClass="p-0 m-0 fw-bold"></aspxform:XLabel>--%>
                                                 <span id="lblChangeB2BUrlTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblChangeB2BUrlTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
@@ -527,8 +445,6 @@
                                         <div class="row TBborder" runat="server" id="divAccountName">
                                             <%--帳號總號--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <%--                      <aspxform:XLabel ID="lblAccountNameTitle1" runat="server" CssClass="p-0 m-0 fw-bold text-danger"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblAccountNameTitle2" runat="server" CssClass="p-0 m-0 fw-bold"></aspxform:XLabel>--%>
                                                 <span id="lblAccountNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblAccountNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
@@ -537,8 +453,6 @@
                                             </div>
                                             <%--個別帳號--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <%--   <aspxform:XLabel ID="lblSubAccountNameTitle1" runat="server" CssClass="p-0 m-0 fw-bold text-danger"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblSubAccountNameTitle2" runat="server" CssClass="p-0 m-0 fw-bold"></aspxform:XLabel>--%>
                                                 <span id="lblSubAccountNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblSubAccountNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
@@ -550,44 +464,33 @@
                                         <div class="row TBborder" runat="server" id="divChangeAccountName">
                                             <%--異動後-帳號總號--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <%--                                        <aspxform:XLabel ID="lblChangeAccountNameTitle1" runat="server" CssClass="p-0 m-0 fw-bold text-danger"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblChangeAccountNameTitle2" runat="server" CssClass="p-0 m-0 fw-bold"></aspxform:XLabel>--%>
                                                 <span id="lblChangeAccountNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblChangeAccountNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
                                             <div class="col-3 ContentB">
                                                 <aspxform:XLabel ID="lblChangeAccountName" runat="server"></aspxform:XLabel>
-                                                <%--<aspxform:XTextBox ID="txtChangeAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             </div>
                                             <%--異動後-個別帳號--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <%--   <aspxform:XLabel ID="lblChangeSubAccountNameTitle1" runat="server" CssClass="p-0 m-0 fw-bold text-danger"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblChangeSubAccountNameTitle2" runat="server" CssClass="p-0 m-0 fw-bold"></aspxform:XLabel>--%>
                                                 <span id="lblChangeSubAccountNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblChangeSubAccountNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
                                             <div class="col-3 ContentB">
                                                 <aspxform:XLabel ID="lblChangeSubAccountName" runat="server"></aspxform:XLabel>
-                                                <%--<aspxform:XTextBox ID="txtChangeSubAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             </div>
                                         </div>
                                         <%--異動前窗口人員、異動前窗口Email--%>
                                         <div class="row TBborder" runat="server" id="dviContactEmpName">
                                             <%--異動前-異動前窗口人員--%>
                                             <div class="col-2 Title bg-gray d-flex align-items-center">
-                                                <%--<aspxform:XLabel ID="lblContactEmpNameTitle1" runat="server" CssClass="p-0 m-0 fw-bold text-danger">
-                                                </aspxform:XLabel>--%>
                                                 <span id="lblContactEmpNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblContactEmpNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
-                                                <%--<aspxform:XLabel ID="lblContactEmpNameTitle2" runat="server" CssClass="p-0 m-0 fw-bold"></aspxform:XLabel>--%>
                                             </div>
                                             <div class="col-3 ContentB">
                                                 <aspxform:XLabel ID="lblContactEmpName" runat="server"></aspxform:XLabel>
                                             </div>
                                             <%--異動前-異動前窗口Email--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <%--    <aspxform:XLabel ID="lblContactEmailTitle1" runat="server" CssClass="p-0 m-0 fw-bold text-danger"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblContactEmailTitle2" runat="server" CssClass="p-0 m-0 fw-bold"></aspxform:XLabel>--%>
                                                 <span id="lblContactEmailTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblContactEmailTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
@@ -599,15 +502,12 @@
                                         <div class="row TBborder" runat="server" id="divChangeContactEmp">
                                             <%--異動後窗口人員--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <%--<span class="font-red">*</span>--%>
                                                 <span id="lblChangeContactEmpTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblChangeContactEmpTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
                                             <div class="col-3 ContentB">
                                                 <aspxform:XLabel ID="lblChangeContactEmpName" runat="server"></aspxform:XLabel>
-                                                <%--<div id="divAtcSourceData" class="w-100">
-                                                    <uc3:UcAtcChangeContact runat="server" ID="UAtcChangeContact" />
-                                                </div>--%>
+                                            
                                                 <aspxform:XTextBox ID="hidChangeContactEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidChangeContactEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidChangeContactCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -616,7 +516,6 @@
                                             </div>
                                             <%--異動後窗口Email--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <%--<span class="font-red">*</span>--%>
                                                 <span id="lblChangeContactEmailTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
                                                 <span id="lblChangeContactEmailTitle2" runat="server" class="p-0 m-0 fw-bold"></span>
                                             </div>
@@ -628,12 +527,10 @@
                                         <div class="row TBborder" runat="server">
                                             <%--異動原因--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <%--<span class="font-red">*</span>--%>
                                                 <aspxform:XLabel ID="lblChangeReasonTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
                                                 <aspxform:XLabel ID="lblChangeReason" runat="server"></aspxform:XLabel>
-                                                <%--<aspxform:XTextBox ID="txtChangeReason" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             </div>
                                         </div>
 
@@ -721,17 +618,7 @@
                         agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
                         agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
                     }
-                }
-
-
-
-
-
-                //載入帳號使用明細暫存資料(Checkbox)
-                //if (agent['FormTablesByName']['FRM119_D1'].Rows.length > 0) {
-                //    initB2BAccountData(agent['FormTablesByName']['FRM119_D1'].Rows, false);
-                //}
-
+                } 
 
                 //初始化WorkScopeItemName(TextBox)
                 agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
@@ -742,23 +629,7 @@
                     init_WorkScopeItemData(agent['FormTablesByName']['FRM119_D2'].Rows, false);
                 }
 
-                ////綁定blur事件
-                //$("input:checkbox[name^='cbxWorkScope']").on('click', function () {
-                //    GetCheckBoxListInput();
-                //})
-                //$("input:text[id^='txtWorkScopeItemName']").on('blur', function () {
-                //    GetCheckBoxListInput();
-                //})
-
-                //$("input:checkbox[name^='cbxB2BAccount']").on('click', function () {
-                //    GetB2BAccountList();
-                //})
-                //if (agent['FormTablesByName']['FRM119_D3'].Rows.length > 0) {
-                //    //initB2BAccountData(agent['FormTablesByName']['FRM119_D3'].Rows, false);
-                //    initD3AutoComplete(agent['FormTablesByName']['FRM119_D3'].Rows, false);
-                //}
-
-
+            
             });
         </script>
     </form>

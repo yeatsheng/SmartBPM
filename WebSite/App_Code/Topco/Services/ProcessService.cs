@@ -1,6 +1,7 @@
 ﻿using BPM.Client;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Dynamic;
 using System.Linq;
 using System.Web;
@@ -500,11 +501,11 @@ public class ProcessService
                     returnValue = string.Empty;
                     break;
                 }
-                var currentUseridRank = currentFoodchn.SURANK; 
+                var currentUseridRank = currentFoodchn.SURANK;
                 #endregion
 
                 #region 下一位使用者簽核層級未達，目前使用者亦未滿足條件
-                if (int.Parse(foodchn.SURANK) > int.Parse(bpchain.TargetRankType) 
+                if (int.Parse(foodchn.SURANK) > int.Parse(bpchain.TargetRankType)
                     && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))
                 {
                     //回傳currentUser的主管
@@ -514,8 +515,8 @@ public class ProcessService
                 #endregion
 
                 #region 目前使用者亦未滿足條件
-                if ((int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType) 
-                    && int.Parse(foodchn.SURANK) >= int.Parse(bpchain.TargetRankType)) 
+                if ((int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType)
+                    && int.Parse(foodchn.SURANK) >= int.Parse(bpchain.TargetRankType))
                     && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))
                 {
                     //回傳currentUser的主管
@@ -527,7 +528,7 @@ public class ProcessService
                 #region 相鄰兩個層級相同, 且等於應簽層級
                 if ((int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType)
                     && int.Parse(foodchn.SURANK) == int.Parse(bpchain.TargetRankType))
-                    && int.Parse(currentUseridRank) == int.Parse(bpchain.TargetRankType))                   
+                    && int.Parse(currentUseridRank) == int.Parse(bpchain.TargetRankType))
                 {
                     //回傳currentUser的主管
                     returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
@@ -536,8 +537,8 @@ public class ProcessService
                 #endregion
 
                 #region 下一個使用者大於條件，目前使用者小於條件
-                if (int.Parse(foodchn.SURANK) < int.Parse(bpchain.TargetRankType)                         
-                    && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))              
+                if (int.Parse(foodchn.SURANK) < int.Parse(bpchain.TargetRankType)
+                    && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))
                 {
                     ////回傳currentUser的主管
                     returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
@@ -552,7 +553,7 @@ public class ProcessService
                     ////回傳currentUser的主管
                     returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     break;
-                } 
+                }
                 #endregion
 
                 returnValue = string.Empty;
@@ -1014,5 +1015,42 @@ public class ProcessService
         }
 
         return returnValue;
+    }
+
+    /// <summary>
+    /// 是否為離職人員
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    public bool IsEmployeeQuit(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @"
+                    select cocode, empno, quitdate 
+                    from dcd003$master 
+                    where cocode=:cocode and empno=:empno and quitdate is not null
+                ";
+            var sqlParams = new
+            {
+                Cocode = cocode,
+                Empno = empno
+            };
+
+            DataTable dtEmployeeQuit = ee.ExecuteDataTable(sql, sqlParams);
+            //0-在職，>0-離職
+
+            if (dtEmployeeQuit.Rows.Count > 0)
+            {
+                return true;// > 0 -離職
+            }
+            else
+            {
+                return false;//0-在職 
+            }
+
+            //return !string.IsNullOrEmpty(quitType1);
+        }
     }
 }
