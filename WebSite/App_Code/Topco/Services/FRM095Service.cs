@@ -43,16 +43,13 @@ public class FRM095Service
 
     public string SetDataStationFinish(Form095Data formData)
     {
-        DateTime now= DateTime.Now;
-        DateTime WriteDate = Convert.ToDateTime(formData.FRM095.WriteDate);
-        DateTime DeferDateS = Convert.ToDateTime(formData.FRM095.DeferDateS);
-        DateTime DeferDateE = Convert.ToDateTime(formData.FRM095.DeferDateE);
-        string [] WriteDateIntervalTemp=formData.FRM095.WriteDateInterval.Split('~');
-        DateTime DateIntervalS = Convert.ToDateTime(WriteDateIntervalTemp[0]);
-        DateTime DateIntervalE = Convert.ToDateTime(WriteDateIntervalTemp[1]);
+        DateTime now= DateTime.Now;      
         if (formData.FRM095.ApplyType == "1" && formData.FRM095.ReportClass == "1")//提前週報
         {
-          
+            DateTime WriteDate = Convert.ToDateTime(formData.FRM095.WriteDate);
+            string[] WriteDateIntervalTemp = formData.FRM095.WriteDateInterval.Split('~');
+            DateTime DateIntervalS = Convert.ToDateTime(WriteDateIntervalTemp[0]);
+            DateTime DateIntervalE = Convert.ToDateTime(WriteDateIntervalTemp[1]);
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
                 try
@@ -94,7 +91,8 @@ public class FRM095Service
                         ee.BeginTransaction();
                         if (formData.FRM095.ApplyType == "1" && formData.FRM095.ReportClass == "2")//提前日報
                         {
-                            var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from dhr594 where serino  = '{0}'",
+                        DateTime WriteDate = Convert.ToDateTime(formData.FRM095.WriteDate);
+                        var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from dhr594 where serino  = '{0}'",
                                                 formData.APP_EFORM_COMMON.FormInstID)));
                             if (data == 0)
                             {
@@ -111,7 +109,9 @@ public class FRM095Service
                         }
                         else if(formData.FRM095.ApplyType == "2")//遞延
                         {
-                            var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from dhr593 where serino  = '{0}'",
+                        DateTime DeferDateS = Convert.ToDateTime(formData.FRM095.DeferDateS);
+                        DateTime DeferDateE = Convert.ToDateTime(formData.FRM095.DeferDateE);
+                        var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from dhr593 where serino  = '{0}'",
                                               formData.APP_EFORM_COMMON.FormInstID)));
                             if (data == 0)
                             {
