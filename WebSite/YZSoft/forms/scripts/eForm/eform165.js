@@ -44,8 +44,8 @@ function validation(data) {
     });
     //檢查上傳檔案是否重複
     for (var i = 0; i < files.length; i++) {
-        if (containsFiles.indexOf(frm165d1['PT_ManualName']) == -1) {
-            containsFiles.push(frm165d1['PT_ManualName']);
+        if (containsFiles.indexOf(files[i].filename) == -1) {
+            containsFiles.push(files[i].filename);
         }
     }
     if (containsFiles.length != files.length) {
