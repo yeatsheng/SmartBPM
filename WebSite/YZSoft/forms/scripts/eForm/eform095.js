@@ -10,7 +10,13 @@
         return false;
     }
     //將要寫入的資料補充進去
-    TOPCO.setFormValue('FRM095', 'DestinationUserA', resultData.DestinationUserA);
+    for (let i = 0; i < Object.keys(resultData).length; i++) {
+        var key = Object.keys(resultData)[i];
+        var val = resultData[key];
+        if (val != null) {
+            TOPCO.setFormValue('FRM095', key, val);
+        }
+    }
 
     return true;
 }
