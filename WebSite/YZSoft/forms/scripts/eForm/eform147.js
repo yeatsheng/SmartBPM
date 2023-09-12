@@ -183,77 +183,7 @@ function FormNeedIdValueChange(val, e, target) {
     return true;
 }
 
-//function FormNeedIdValue(val, e, target) {
-//    debugger;
-//    let FormNeedIdVal = val;
-//    if (FormNeedIdVal == '') return;
 
-//    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
-
-//    //$('#ddlRequiredType select').empty();
-//    //$('#ddlRequiredType select').append($('<option>').val('').text(''));
-
-//    for (var i = 0; i < options.length; i++) {
-//        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
-//    }
-
-//    if (val === "2") {
-//        //clearTableInputs();
-//        var buttonElement = $("#btnAdd");
-//        if (buttonElement) {
-//            buttonElement.html("新增影像需求");
-//        }
-//        $('th.tg-0pky.table-warning:contains("設計")').html('<span class="font-red">*</span>影像');
-
-//        $("#DesignRemark").hide();
-//        $("#photographyRemark").show();
-
-//        $('th.tg-0pky.table-secondary').hide();
-
-//        $('[id$="txtPlacement"]').each(function () {
-//            var tdElement = $(this).closest('td.tg-0pky.table-light');
-//            if (tdElement) {
-//                tdElement.hide();
-//            }
-//            $(this).hide();
-//        });
-//    }
-
-//    if (val === "1") {
-//        //clearTableInputs();
-//        var buttonElement = $("#btnAdd");
-//        if (buttonElement) {
-//            buttonElement.html("新增設計需求");
-//        }
-
-//        $('th.tg-0pky.table-warning:contains("影像")').html('<span class="font-red">*</span>設計');
-
-//        $("#DesignRemark").show();
-//        $("#photographyRemark").hide();
-
-//        $('th.tg-0pky.table-secondary').show();
-
-//        $('[id$="txtPlacement"]').each(function () {
-//            var tdElement = $(this).closest('td.tg-0pky.table-light');
-//            if (tdElement) {
-//                tdElement.show();
-//            }
-//            $(this).show();
-//        });
-//    }
-
-
-//    if (buttonElement) {
-//        if (val === "1" || val === "2") {
-//            buttonElement.prop('disabled', false);
-//        } else {
-//            buttonElement.prop('disabled', true);
-//        }
-//    }
-
-//    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-//    return true;
-//}
 
 let hasFormNeedIdValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
 
@@ -411,20 +341,7 @@ function FormNeedIdValueApprove(val, e, target) {
 }
 
 
-//function clearTableInputs() {//清空d1
-//    var tableRows = document.querySelectorAll('tbody tr');
-//    tableRows.forEach(function (row) {
-//        var inputElements = row.querySelectorAll('input, select, textarea');
 
-//        inputElements.forEach(function (input) {
-//            if (input.type === 'text' || input.tagName === 'TEXTAREA') {
-//                input.value = '';
-//            } else if (input.tagName === 'SELECT') {
-//                input.selectedIndex = 0;
-//            }
-//        });
-//    });
-//}
 function clearTableInputs() {
     var tableRows = document.querySelectorAll('tbody tr');
     tableRows.forEach(function (row) {
@@ -479,37 +396,7 @@ function addD1Row() {
 
 
     addD1DID();
-    //var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
-    //var radioButtonList = document.querySelectorAll('input[name="rblFormNeedId"]');
-    //var selectedValue = '';
-
-    //radioButtonList.forEach(function (radioButton) {
-    //    if (radioButton.checked) {
-    //        selectedValue = radioButton.value;
-    //    }
-    //});
-
-    //let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + selectedValue);
-    //var ddlRequiredType = document.getElementById('ddlRequiredType');
-    //var selectedOptionValue = ddlRequiredType.value;
-    //for (var i = 0; i < options.length; i++) {
-    //    $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
-    //}
-
-    //if (selectedOptionValue) {
-    //    ddlRequiredType.value = selectedOptionValue;
-    //}
-
-    //txtPlacementElements.forEach(function (txtelement) {
-    //    var tdElement = txtelement.closest('td.tg-0pky.table-light');
-    //    if (selectedValue === "1") {
-    //    } else if (selectedValue === "2") {
-    //        if (tdElement) {
-    //            tdElement.style.display = 'none';
-    //        }
-    //        txtelement.style.display = 'none';
-    //    }
-    //});
+   
 }
 
 function addD1DID() {
@@ -580,6 +467,13 @@ function validation(data) {
         result = false;
 
     }
+    if (frm147['CategoryId'] == '10') {
+        if (frm147['CategoryOtherDesc'] == '') {
+            msg += (validateMsg['txtCategoryOtherDescValue'] + '\n');
+            result = false;
+        }
+    }
+
     debugger;
     if (bpStation === 'B') {
         if (frm147['TakerEmpNo'] == '') {
@@ -589,10 +483,11 @@ function validation(data) {
         }
     }
     
-    if (frm147['FormNeedId'] == '2') {
-        msg += (validateMsg['txtCaseNameValue'] + '\n');
+    if (frm147['FormNeedId'] == '') {
+        msg += (validateMsg['txtFormNeedIdValue'] + '\n');
         result = false;
     }
+    
 
     var frm147d1row = '';
     for (var i = 0; i < 1000; i++) {
@@ -625,10 +520,15 @@ function validation(data) {
             msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredDescriptionValue'] + '\n');
             result = false;
         }
-        //if (frm147D1['Placement'] == '') {//擺放位置(申請設計有)
-        //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['PlacementValue'] + '\n');
-        //    result = false;
-        //}
+
+        if (frm147['FormNeedId'] == '1') {
+            if (frm147D1['Placement'] == '') {//擺放位置(申請設計有)
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtPlacementValue'] + '\n');
+            result = false;
+        }
+           
+        }
+        
     }
 
    
@@ -695,27 +595,7 @@ window.onload = function () {
         // 获取输入框的值
         var dateValue = inputElement.value;
     }
-    //var originalDateString = "2023-09-22 00:00:00";
-
-    //// 将日期字符串转换为日期对象
-    //var originalDate = new Date(originalDateString);
-
-    //// 获取年、月和日
-    //var year = originalDate.getFullYear();
-    //var month = (originalDate.getMonth() + 1).toString().padStart(2, '0'); // 月份从0开始，所以要加1，并且补齐两位
-    //var day = originalDate.getDate().toString().padStart(2, '0'); // 补齐两位
-
-    //// 构建新的日期格式
-    //var newDateFormat = year + "/" + month + "/" + day;
-
-    //// 更新到指定的输入框
-    //var inputElement = document.getElementById("#txtEstimatedDeadline input");
-    //    //document.getElementById("ext-element-16");
-    //if (inputElement) {
-    //    inputElement.value = newDateFormat;
-    //}
-
-
+    
 };
 
 
@@ -725,5 +605,4 @@ function EstimatedDeadlineValue(val, e, target) {//草稿轉顯示方式(預估�
         ('0' + (dateObject.getMonth() + 1)).slice(-2) + '/' +
         ('0' + dateObject.getDate()).slice(-2);
     $('#txtEstimatedDeadline input').val(formattedDate);
-    //$('#txtEstimatedDeadline input').val(val);
 }

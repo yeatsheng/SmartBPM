@@ -27,10 +27,18 @@
         var userInfo = LoginUser;
         lblProofreaderNo.Text = userInfo.UserID;
 
-        DateTime today = DateTime.Today;
-        int workDaysToAdd = cocode == "J17" ? 6 : 10;
-        DateTime estimatedDeadline = CalculateWorkdays(today, workDaysToAdd);
+
+        var dateVal = "2023/09/22";
+        DateTime dateTime = DateTime.Parse(dateVal);
+
+        //DateTime today = DateTime.Today;
+        //int workDaysToAdd = cocode == "J17" ? 6 : 10;
+        int workDaysToAdd = 10;
+        DateTime estimatedDeadline = CalculateWorkdays(dateTime, workDaysToAdd);
         txtEstimatedDeadline.Text = estimatedDeadline.ToString("yyyy/MM/dd");
+
+        //var newDateValue = srv.GetEstimatedDeadline(cocode,dateTime);
+        //txtEstimatedDeadline.Text = newDateValue.ToString();
 
         rblFormNeedId.XDataBind = rblFormNeedId.GetBPMBindingString(masterTable);//表單需求
         hidFormNeed.XDataBind = hidFormNeed.GetBPMBindingString(masterTable);
@@ -89,7 +97,7 @@
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         }
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
-        lbl_Brief.Text = PageLangs.Get("EForm147_MarkProvide", "*請提供需求稿件Brief");
+        lbl_Brief.Text = PageLangs.Get("EForm147_lblBrief", "*請提供需求稿件Brief");
         InitializeLang();
         Bind(srv);
     }
@@ -110,7 +118,7 @@
     /// 初始化多語系
     /// </summary>
     private void InitializeLang()
-    { 
+    {
         foreach (ListItem listItem in rblFormNeedId.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm147_FormNeedId_{0}", listItem.Value), listItem.Text);
@@ -119,7 +127,7 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm147_ProvideMaterialId_{0}", listItem.Value), listItem.Text);
         }
-    
+
     }
     static DateTime CalculateWorkdays(DateTime startDate, int workDays)
     {
@@ -423,14 +431,18 @@
             });
             //必填欄位
             validateMsg = {
+                
+                txtFormNeedIdValue: '<%= PageLangs.Get("eform147_FormNeedIdValue","表單需求為必填") %>',
                 txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseNameValue","案件名稱為必填") %>',            
                 ddlCategoryIDValue: '<%= PageLangs.Get("eform147_CategoryValue","請選擇類別") %>',
+                txtCategoryOtherDescValue: '<%= PageLangs.Get("eform147_CategoryOtherDescValue","其他為必填") %>',
                 atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_TakerEmpNoValue","請選擇接單人") %>',
                 txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredTypeValue","請選擇設計") %>',
                 txtRequiredType2Value: '<%= PageLangs.Get("eform147_RequiredType2Value","請選擇影像") %>',
                 txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue","數量為必填") %>',
-                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象必填") %>',               
-                AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',            
+                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象必填") %>',  
+                txtPlacementValue: '<%= PageLangs.Get("eform147_PlacementValue","擺放位置為必填") %>',
+                AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',      
             };
         </script>
     </form>

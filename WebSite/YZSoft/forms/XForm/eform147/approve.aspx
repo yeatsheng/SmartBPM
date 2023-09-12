@@ -36,6 +36,7 @@
             lblTakerEmpName.Enabled = false;
             lblTakerEmpName.Visible = false;
             divtakerEmpno.Visible = true;
+            lblTakerEmp.Visible = false;//避免退件重送時候顯示lbl
         }
         else {
             atcTakerEmpNo.Enabled = false;
@@ -45,23 +46,28 @@
 
         if (bpStation.Equals("D"))
         {
-            this.uceFormFileUpload.ReadOnly =false;
-            
+            this.uceFormFileUpload.ReadOnly = false;
+
         }
 
 
-        DateTime today = DateTime.Today;
-        int workDaysToAdd = cocode == "J17" ? 6 : 10;
-        DateTime estimatedDeadline = CalculateWorkdays(today, workDaysToAdd);
-        txtEstimatedDeadline.Text = estimatedDeadline.ToString("yyyy/MM/dd");
+
+        //DateTime today = DateTime.Today;
+        //int workDaysToAdd = cocode == "J17" ? 6 : 10;
+        //DateTime estimatedDeadline = CalculateWorkdays(today, workDaysToAdd);
+        //txtEstimatedDeadline.Text = estimatedDeadline.ToString("yyyy/MM/dd");
 
         rblFormNeedId.XDataBind = rblFormNeedId.GetBPMBindingString(masterTable);//表單需求
         hidFormNeed.XDataBind = hidFormNeed.GetBPMBindingString(masterTable);
         txtEstimatedDeadline.XDataBind = txtEstimatedDeadline.GetBPMBindingString(masterTable);
         lblCaseName.XDataBind = lblCaseName.GetBPMBindingString(masterTable);//案件名稱
 
-        lblCategory.XDataBind = lblCategory.GetBPMBindingString(masterTable);
 
+
+        
+
+
+        lblCategory.XDataBind = lblCategory.GetBPMBindingString(masterTable);
         lblCategoryOtherDesc.XDataBind = lblCategoryOtherDesc.GetBPMBindingString(masterTable);
         lblProofreader.XDataBind = lblProofreader.GetBPMBindingString(masterTable);//校稿人員
         uctOtherDesc.XDataBind = uctOtherDesc.GetBPMBindingString(masterTable);
@@ -72,8 +78,10 @@
         atcTakerEmpNo.XDataBindValue = atcTakerEmpNo.GetBPMBindingString(tableName: masterTable, colName: "TakerEmpNo");
         atcTakerEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
         atcTakerEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
-        lblTakerEmpName.XDataBind = lblTakerEmpName.GetBPMBindingString(masterTable);
 
+        //lblTakerEmpName.XDataBind = lblTakerEmpName.GetBPMBindingString(masterTable);
+
+        hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
 
         hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueApprove',{0})", rblFormNeedId.XDataBind);
         hidProvideMaterial.HiddenExpress = string.Format("javascript('chkProvideMaterialIdValueChange',{0})", chkProvideMaterialId.XDataBind);
@@ -113,12 +121,18 @@
             hidDestinationUserA.Value = formData.FRM147.DestinationUserA;
         }
 
-        if (!string.IsNullOrEmpty(formData.FRM147.TakerEmpName))
+        if (!string.IsNullOrEmpty(formData.FRM147.TakerEmpName) && bpStation != "B")
         {
             lblTakerEmpName.Enabled = true;
             lblTakerEmpName.Visible = true;
             divtakerEmpno.Visible = true;
+            var TakerEmpNameVal = formData.FRM147.TakerEmpName;
+            var TakerEmpNoVal = formData.FRM147.TakerEmpNo;
+            //txtTakerEmp.Text = TakerEmpNameVal + "(" + TakerEmpNoVal + ")";
+            lblTakerEmp.Text = TakerEmpNameVal + "(" + TakerEmpNoVal + ")";
         }
+
+
 
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
         //lbl_Brief.Text = PageLangs.Get("EForm147_MarkProvide", "*請提供需求稿件Brief");
@@ -128,7 +142,7 @@
     /// 初始化多語系
     /// </summary>
     private void InitializeLang()
-    { 
+    {
         foreach (ListItem listItem in rblFormNeedId.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm147_FormNeedId_{0}", listItem.Value), listItem.Text);
@@ -137,7 +151,7 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm147_ProvideMaterialId_{0}", listItem.Value), listItem.Text);
         }
-    
+
     }
     static DateTime CalculateWorkdays(DateTime startDate, int workDays)
     {
@@ -217,7 +231,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtEstimatedDeadline" runat=server ReadOnly="true"></aspxform:XTextBox>
-
+                            <aspxform:XTextBox ID="hidEstimatedDeadline" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -258,7 +272,8 @@
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcTakerEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcTakerEmpNoOnChange">
                             </cc1:AutoComplete>
-                            <aspxform:XLabel ID="lblTakerEmpName" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblTakerEmp" runat=server text="Label"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblTakerEmpName" runat="server" style="display: none;"></aspxform:XLabel>
                         </div>
                                     
                     </div>
@@ -278,11 +293,12 @@
                     <table class="table table-bordered" id="tableD1"  runat="server">
                         <thead class="table-secondary" >
                             <tr>
+
                                 <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform147_Required","設計") %></th>
-                                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform147_RequiredQty","數量") %></th>
-                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform147_Placement","擺放位置") %></th>
-                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform147_Required","設計") %></th>
+                                <th class="tg-0pky table-warning" ><span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredQty","數量") %></th>
+                                <th class="tg-0pky table-secondary"><span class="font-red">*</span><%= PageLangs.Get("eform147_Placement","擺放位置") %></th>
+                                <th class="tg-0pky table-danger"><span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象") %></th>
                                 
                             </tr>
                         </thead>
