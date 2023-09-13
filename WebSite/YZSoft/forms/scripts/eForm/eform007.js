@@ -8,9 +8,15 @@ function applyDoTransaction(data) {
     if (resultData == null) {
         return false;
     }
-    //將要寫入的資料補充進去
 
-    TOPCO.setFormValue('FRM007', 'DestinationUserA', resultData.DestinationUserA);
+    //將要寫入的資料補充進去
+    for (let i = 0; i < Object.keys(resultData).length; i++) {
+        var key = Object.keys(resultData)[i];
+        var val = resultData[key];
+        if (val != null) {
+            TOPCO.setFormValue('FRM007', key, val);
+        }
+    }
     
     return true;
 }
