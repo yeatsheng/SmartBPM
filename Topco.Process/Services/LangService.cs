@@ -26,30 +26,20 @@ namespace Topco.Process
             try
             {
                 var resources = new List<LangResource>().AsEnumerable();
-                var sql = @"
-                SELECT [TitleKey],[zh_TW],[zh_CN],[en_US],[ja_JP]
-                FROM [TOPCO_SYS].[dbo].[APP_LANG_RESOURCE]
-                where TitleKey in (SELECT [TitleKey] FROM [TOPCO_SYS].[dbo].[APP_LANG_PROJ] where ProjName = 'BPM' and PageName = 'Mail')
-            ";
+                var sql = "[TOPCO_SYS].[dbo].[SP_GetLangInfo] @ProjName,@PageName,@Lang,@CoCode = NULL,@OutType = NULL";
+                var sqlParams = new
+                {
+                    ProjName = projName,
+                    PageName = pageName,
+                    Lang = lang,
+                };
+
                 using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
                 {
                     resources = ee.Query<LangResource>(sql);
                 }
 
-                switch (lang)
-                {
-                    case "zh_TW":
-                        return resources.ToDictionary(k => k.TitleKey, v => v.zh_TW);
-                    case "zh_CN":
-                        return resources.ToDictionary(k => k.TitleKey, v => v.zh_CN);
-                    case "en_US":
-                        return resources.ToDictionary(k => k.TitleKey, v => v.en_US);
-                    case "ja_JP":
-                        return resources.ToDictionary(k => k.TitleKey, v => v.ja_JP);
-                    default:
-                        _logSrv.Log(LogLevel.Information, "無此語系:" + lang);
-                        return resources.ToDictionary(k => k.TitleKey, v => v.zh_TW);
-                }
+                return resources.GroupBy(x => new { x.TitleKey, x.TitleValue }).ToDictionary(k => k.Key.TitleKey, v => v.Key.TitleValue);
             }
             catch (System.Exception ex)
             {
@@ -57,14 +47,43 @@ namespace Topco.Process
             }
             return new Dictionary<string, string>();
         }
+        /// <summary>
+        /// 取得實際語系的人名
+        /// </summary>
+        /// <param name="cocode"></param>
+        /// <param name="empno"></param>
+        /// <param name="lang"></param>
+        /// <returns></returns>
+        public string GetUserNameFromLang(string cocode, string empno, string lang)
+        {
+            var sql = "select empno,empnamec,empnamee from dcd003$master where cocode =:cocode and empno=:empno";
+            var sqlParams = new
+            {
+                cocode = cocode,
+                empno = empno,
+            };
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+               var userInfo = ee.Query<UserInfo>(sql);
+
+                if (!userInfo.Any()) return string.Empty;
+
+                if (lang == "en_US") return userInfo.FirstOrDefault().empnamee;
+
+                return userInfo.FirstOrDefault().empnamec;
+            }
+        }
     }
 
     class LangResource
     {
         public string TitleKey { get; set; }
-        public string zh_TW { get; set; }
-        public string zh_CN { get; set; }
-        public string en_US { get; set; }
-        public string ja_JP { get; set; }
+        public string TitleValue { get; set; }
+    }
+    class UserInfo
+    {
+        public string empno { get; set; }
+        public string empnamec { get; set; }
+        public string empnamee { get; set; }
     }
 }

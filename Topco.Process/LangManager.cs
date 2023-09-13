@@ -21,5 +21,13 @@ namespace Topco.Process
 
             return dic[titleKey];
         }
+
+        public static string GetUserName(string cocode,string empno,string lang)
+        {
+            if (string.IsNullOrEmpty(empno) || string.IsNullOrEmpty(cocode)) return string.Empty;
+
+            var langSrv = new LangService();
+            return langSrv.GetUserNameFromLang(cocode, empno, lang);
+        }
     }
 }
