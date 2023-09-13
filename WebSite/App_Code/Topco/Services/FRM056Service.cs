@@ -37,43 +37,29 @@ public class FRM056Service
         //string dclass_str = formData.APP_EFORM_COMMON.Dclass;
         //int dclass_int = int.Parse(dclass_str);
         string dclass_str = formData.APP_EFORM_COMMON.Dclass;
-        int dclass_int;
-        if (string.IsNullOrEmpty(dclass_str))
-        {
-            dclass_int = 0;
-        }
-        else
-        {
-            dclass_int = int.Parse(dclass_str);
-        }
-        var bpChainId = "";
+
+
+        var dclass_int = 0;
+        int.TryParse(dclass_str, out dclass_int);
+
+        var bpChainId = "supers-1";
         var HRAssist1 = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1"); //人事承辦
         var isHR = GetHRDEPT(formData.APP_EFORM_COMMON.ApplyEmpNo);
         var deptno = isHR ? GetDeptNo(formData.APP_EFORM_COMMON.Cocode, HRAssist1) : formData.APP_EFORM_COMMON.ApplyDeptNO;
         var empno = isHR ? HRAssist1 : formData.APP_EFORM_COMMON.ApplyEmpNo;
 
 
-        if (formData.APP_EFORM_COMMON.Cocode == "H")
-        {
-            bpChainId = "supers-3";
-        }
-        else
-        {
-            bpChainId = "supers-1";
-        }
+        if (formData.APP_EFORM_COMMON.Cocode == "H") bpChainId = "supers-3";
 
-        //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
         if (deptno == "00231" || deptno == "00232")
         {
-            //nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", deptno, empno);
             if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
             return nextUsers;
         }
 
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
-        if (ccodeValue != "X" && ccodeValue != "T" && ccodeValue != "Z" && ccodeValue != "G")
+        if (ccodeValue.StartsWith("X") && ccodeValue.StartsWith("T") && ccodeValue.StartsWith("Z") && ccodeValue.StartsWith("G"))
         {
             if (dclass_int < 6)
             {
@@ -124,7 +110,6 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
                               where estatus = '1' and quitdate is null 
                        order by d003.cocode,d003.deptno,d003.empno
         ");
-        //where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate is null 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             return ee.ExecuteDataTable(sql);
@@ -137,7 +122,7 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
                         select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
                         from dcd003$master d003　
                           inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                              where estatus = '1' and quitdate <> ''
+                              where estatus <> '3' and quitdate is null and empno='{0}'
                        order by d003.cocode,d003.deptno,d003.empno
         ", empno);
 
@@ -209,15 +194,8 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
-            var sql = "";
-            if (cocodes.IndexOf("*") > -1)
-            {
-                sql = "select cocode, coabbv from dcd001$master where eip_active = 'Y' order by cocode";
-            }
-            else
-            {
-                sql = string.Format("select cocode, coabbv from dcd001$master where eip_active = 'Y' and cocode in ('{0}') order by cocode", string.Join("', '", cocodes));
-            }
+            var sql = "select cocode, coabbv from dcd001$master where eip_active = 'Y' order by cocode";
+            if (!cocodes.Contains("*")) sql = string.Format("select cocode, coabbv from dcd001$master where eip_active = 'Y' and cocode in ('{0}') order by cocode", string.Join("', '", cocodes));
             return ee.ExecuteDataTable(sql, null);
         }
     }
@@ -252,7 +230,7 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
             var sql = @"select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
                         from dcd003$master d003　
                           inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                              where estatus = '1' and quitdate IS NULL
+                              where estatus <> '3' and quitdate IS NULL
                        order by d003.cocode,d003.deptno,d003.empno";
 
             var sqlParams = new
@@ -271,7 +249,7 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
             var sql = @"select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
                         from dcd003$master d003　
                           inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                              where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate IS NOT NULL
+                              where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus <> '3' and quitdate IS NOT NULL
                        order by d003.cocode,d003.deptno,d003.empno";
 
             var sqlParams = new
@@ -289,7 +267,7 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
             var sql = string.Format(@"select deptno from dcd003$master where cocode=:cocode and empno=:empno");
             var sqlParams = new { cocode = cocode, empno = empno };
             var result = ee.ExecuteScalar(sql, sqlParams);
-            return result != null ? result.ToString() : string.Empty;
+            return Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
         }
     }
 }

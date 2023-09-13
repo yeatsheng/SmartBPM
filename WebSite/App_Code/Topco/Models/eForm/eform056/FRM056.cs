@@ -8,8 +8,3 @@ public class FRM056
 
 
 }
-//public class CosignUser
-//{
-//    public string EmpNo { get; set; }
-//    public string EmpName { get; set; }
-//}

@@ -13,7 +13,6 @@ $(document).ready(function () {
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
-    debugger;
     if (!validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=DoTransaction', data['FormData']);
@@ -42,7 +41,6 @@ function approveDoTransaction(data) {
 
 
 function atcApplyProveEmpNoOnChange(e, row, text) {
-    debugger;
     //切換人員塞入值
     var EMPNO = row.EMPNO;
     var EMPNAMEC = row.EMPNAMEC;
@@ -76,7 +74,6 @@ function atcApplyProveEmpNoOnChange(e, row, text) {
 
     $('#txtNAame input').val(EMPNAMEC);
     $('#lblApplyProveEmpNo input').val(EMPNO);
-    //$('#lblBirthDate input').val(birthdayTW);
     $('#txtBirthDate input').val(birthdayAD);
     $('#txtBirthPlace input').val(BIRTHPLACE);
     $('#txtIDCard input').val(EMPID);
@@ -109,10 +106,6 @@ function formatDateToAD(dateString) {
 
 
 function approveToTaiwanese(dateString) {
-    debugger;
-    //if (dateString.length !== 8) {
-    //    throw new Error("Invalid date format. The input should be in the format 'YYYYMMDD'.");
-    //}
     const year = parseInt(dateString.substr(0, 4), 10);
     const month = parseInt(dateString.substr(6, 2), 10);
     const day = parseInt(dateString.substr(8, 2), 10);
@@ -131,7 +124,6 @@ function toTaiwaneseDate(adDate) {
     return starVal;
 }
 function toTaiwaneseEDate(adDate) {
-    debugger
     if (!adDate) {
         $('#tempEndServiceDate input').val("~現在");
         return "~現在";
@@ -160,7 +152,6 @@ function GetDatetimeNow() {
 
 }
 
-
 function validation(data) {
     var msg = '';
 
@@ -169,7 +160,7 @@ function validation(data) {
 
     return msg == '';
 }
-//格式化日期字串為yyyy/MM/dd
+
 function formatInputDate(date) {
     var year = date.getFullYear();
     var mon = date.getMonth() + 1;

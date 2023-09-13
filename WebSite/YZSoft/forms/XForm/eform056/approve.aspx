@@ -16,12 +16,9 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM056";
-
         var srv = new FRM056Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform056_FormName", "服務證明單");
-
         cocode = LoginUser.CoCode;
-
         lblApplyProveEmpName.XDataBind = lblApplyProveEmpName.GetBPMBindingString(masterTable);
         txtBirthDate.XDataBind = txtBirthDate.GetBPMBindingString(masterTable);
         txtBirthPlace.XDataBind = txtBirthPlace.GetBPMBindingString(masterTable);
@@ -31,36 +28,19 @@
         txtStartServiceDate.XDataBind = txtStartServiceDate.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
         txtEndServiceDate.XDataBind = txtEndServiceDate.GetBPMBindingString(masterTable);
-       
-
         hidStartServiceDate.Express = string.Format("javascript('toTaiwaneseDate',{0})", txtStartServiceDate.XDataBind);
         hidEndServiceDate.Express = string.Format("javascript('toTaiwaneseEDate',{0})", txtEndServiceDate.XDataBind);
-
-        //Bind(srv);
     }
-    private void Bind(FRM056Service srv)
-    {
-        LoginUser.CoCode = "";
 
-
-
-    }
 
     public static string ConvertToTaiwaneseDate(string inputDate)
     {
-        //if (inputDate.Length != 8)
-        //{
-        //    throw new ArgumentException("Input date should be in the format 'yyyyMMdd'.");
-        //}
         int year = int.Parse(inputDate.Substring(0, 4));
         int month = int.Parse(inputDate.Substring(5, 2));
         int day = int.Parse(inputDate.Substring(8, 2));
         int taiwaneseYear = year - 1911;
         string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
         return formattedDate;
-
-
-
     }
 
 
@@ -109,14 +89,12 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="B"></uc3:uceFormApplyInfoHR>
                     <br />
 
-
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm056_NAame", "姓名")%>
                         </div>
                         <div class="col-4 ContentB ">
                             <aspxform:XLabel ID="lblApplyProveEmpName" runat="server" Text=""></aspxform:XLabel>
-                            
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <%=PageLangs.Get("EForm056_BirthDate", "出生日期")%>

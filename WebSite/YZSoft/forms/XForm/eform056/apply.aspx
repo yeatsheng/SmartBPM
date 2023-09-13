@@ -22,14 +22,8 @@
         var srv = new FRM056Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform056_FormName", "服務證明單");
         if (!srv.GetHRDEPT(LoginUser.UserID)) {
-            //沒東西 非人事
             div_ApplyProve.Visible = false;
-            //if (atcApplyProveEmpNo.Text == "")
-            //{
-            //    atcApplyProveEmpNo.Text = txtNAame.Text;
-            //}
             lblApplyProveEmpNo.Text = LoginUser.UserID;
-
         }
         cocode = LoginUser.CoCode;
         txtNAame.Text = LoginUser.UserName;
@@ -42,23 +36,20 @@
         txtBirthDate.Text = formatBirthDate;
 
         var BirthPlaceVal = srv.GetBirthPlace(LoginUser.UserID);
-        txtBirthPlace.Text = BirthPlaceVal;//籍貫
+        txtBirthPlace.Text = BirthPlaceVal;
         var EMPIDVal = srv.GetEMPID(LoginUser.UserID); ;
-        txtIDCard.Text = EMPIDVal; //身分證
-        txtJobTitle.Text = LoginUser.UserDutyScript;//職稱
-        txtServiceUnit.Text = LoginUser.UserDeptName;//服務單位
+        txtIDCard.Text = EMPIDVal;
+        txtJobTitle.Text = LoginUser.UserDutyScript;
+        txtServiceUnit.Text = LoginUser.UserDeptName;
 
-        var StartServiceDatVal = LoginUser.HireDate;//到職  QUITDATE
+        var StartServiceDatVal = LoginUser.HireDate;
         var StartServiceDatTW = ConvertToTaiwaneseDate(StartServiceDatVal);
-        tempStartServiceDate.Text = StartServiceDatTW + PageLangs.Get("EForm056_lblTitle1", "~現在");//任職期間
-                                                                                                   //離職人不會發起表單故不需寫在pageload
+        tempStartServiceDate.Text = StartServiceDatTW + PageLangs.Get("EForm056_lblTitle1", "~現在");//離職人不會發起表單故不需寫在pageload
 
         var hireDateStr = LoginUser.HireDate;
         DateTime hireDate = DateTime.ParseExact(hireDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
         var formattedDate = hireDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
         txtStartServiceDate.Text = formattedDate;
-
-
         txtBirthDate.XDataBind = txtBirthDate.GetBPMBindingString(masterTable);
         txtBirthPlace.XDataBind = txtBirthPlace.GetBPMBindingString(masterTable);
         txtIDCard.XDataBind = txtIDCard.GetBPMBindingString(masterTable);
@@ -84,7 +75,7 @@
         if (Request["tid"] != null) {
             div_ApplyProve.Visible = false;
             txtNAame.Visible = false;
-            lblApplyProveEmpName.Style["display"] = "block";
+            lblApplyProveEmpName.Style["display"] = "show";
 
             hidStartServiceDate.Express = string.Format("javascript('toTaiwaneseDate',{0})", txtStartServiceDate.XDataBind);
             hidEndServiceDate.Express = string.Format("javascript('toTaiwaneseEDate',{0})", txtEndServiceDate.XDataBind);
@@ -111,15 +102,9 @@
         int month = int.Parse(inputDate.Substring(4, 2));
         int day = int.Parse(inputDate.Substring(6, 2));
         int taiwaneseYear = year - 1911;
-        //string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
         string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
         return formattedDate;
     }
-
-
-
-
-
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -151,8 +136,6 @@
             display: none;
         }
 
-
-        
     </style>
 </head>
 <body>
@@ -291,8 +274,6 @@
             txtTopicValue: '<%= PageLangs.Get("eform205_validate_txtTopic","請填寫主旨") %>',
 
         };
-
-        
     </script>
 </body>
 </html>
