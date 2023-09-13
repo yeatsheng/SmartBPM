@@ -3,35 +3,35 @@
 
     if (!validation(data)) return false;
 
-    //var result = TOPCO.ajax('../../Handlers/eForm165.ashx?method=DoTransaction', data['FormData']);
-    //var doTransactionresult = false;
-    //if (result == null) {
-    //    return doTransactionresult;
-    //}
-    //try {
-    //    //將要寫入的資料補充進去
-    //    if (result.BpStation == "") {
-    //        TOPCO.setFormValue('FRM165', 'LegalIPR', result.LegalIPR);
-    //        TOPCO.setFormValue('FRM165', 'DestinationUserA', result.DestinationUserA);
-    //        TOPCO.setFormValue('FRM165', 'DestinationUserH', result.DestinationUserH);
-    //        TOPCO.setFormValue('FRM165', 'IPR_ID', result.IPR_ID);
-    //    }
+    var result = TOPCO.ajax('../../Handlers/eForm165.ashx?method=DoTransaction', data['FormData']);
+    var doTransactionresult = false;
+    if (result == null) {
+        return doTransactionresult;
+    }
+    try {
+        //將要寫入的資料補充進去
+        if (result.BpStation == "") {
+            TOPCO.setFormValue('FRM165', 'LegalIPR', result.LegalIPR);
+            TOPCO.setFormValue('FRM165', 'DestinationUserA', result.DestinationUserA);
+            TOPCO.setFormValue('FRM165', 'DestinationUserH', result.DestinationUserH);
+            TOPCO.setFormValue('FRM165', 'IPR_ID', result.IPR_ID);
+        }
 
-    //    //action為送件則略過集董簽核
-    //    if ($('#hidIsReportToChairman').val() == 'NO') {
-    //        var groupChairman = $('#hidGroupChairman').val();
-    //        var destinationuserH = $("#hidDestinationUserA").val();
-    //        if (action == '送件' && destinationuserH.indexOf(groupChairman) >= 0)
-    //            destinationuserH = destinationuserH.replace(';' + groupChairman, '');
-    //        TOPCO.setFormValue('FRM165', 'DestinationUserA', destinationuserH);
-    //    }
-    //    doTransactionresult = true;
-    //} catch (e) {
-    //    doTransactionresult = false;
-    //    return;
-    //}
+        //action為送件則略過集董簽核
+        if ($('#hidIsReportToChairman').val() == 'NO') {
+            var groupChairman = $('#hidGroupChairman').val();
+            var destinationuserH = $("#hidDestinationUserA").val();
+            if (action == '送件' && destinationuserH.indexOf(groupChairman) >= 0)
+                destinationuserH = destinationuserH.replace(';' + groupChairman, '');
+            TOPCO.setFormValue('FRM165', 'DestinationUserA', destinationuserH);
+        }
+        doTransactionresult = true;
+    } catch (e) {
+        doTransactionresult = false;
+        return;
+    }
 
-    return false;
+    return doTransactionresult;
 }
 function validation(data) {
     var msg = '';
