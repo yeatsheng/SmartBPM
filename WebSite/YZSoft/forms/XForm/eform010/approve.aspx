@@ -81,6 +81,8 @@
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
         }
 
+        divchkROCId.Visible = false;
+
         if (bpStation == "B" || bpStation == "C")
         {
             if (srv.Checklegal(LoginUser.CoCode, LoginUser.UserID))
@@ -88,7 +90,7 @@
 
                 divchkROCId.Visible = true;
                 uceFormFileUpload.ReadOnly = false;
-            }
+            }          
         }
 
         if (bpStation == "K" || bpStation == "FINISHLEGAL")
@@ -106,11 +108,11 @@
         }
 
         if (bpStation == "FINISHCONTRACT" || bpStation == "FINISH")
-        {           
+        {
             if (chkROCIdItem2.Checked)
             {
                 lblReminder.Visible = true;
-            }          
+            }
         }
 
         InitializeLang();
@@ -253,7 +255,7 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder" id="divchkROCId" style="display: none" runat="server">
+                    <div class="row TBborder" id="divchkROCId"  runat="server">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_chkROCId", "正本繳回歸檔")%>
                         </div>
