@@ -30,7 +30,7 @@
         lblWriteDateNote.Text=PageLangs.Get("eform095_WriteDateNote", "注意：日週報於『提前填寫日期』當天凌晨開放填寫。");
         lblWriteDateWeekTitle.Text = PageLangs.Get("eform095_WriteDateWeek", "當週週數");
         lblWriteDateIntervalTitle.Text = PageLangs.Get("eform095_WriteDateInterval", "日期區間");
-        lblDeferDateTitle.Text = PageLangs.Get("eform095_DeferDate", "遞延日期");
+        lblDeferDateTitle.Text = PageLangs.Get("eform095_DeferDate", "遞延期間");
         lblApplyScriptTitle.Text = PageLangs.Get("eform095_ApplyScrip", "申請事由");
 
         lblDeferNote1.InnerText = PageLangs.Get("eform005_Desc", "注意事項：");
@@ -236,7 +236,7 @@
                 NoApplyTypeValue: '<%= PageLangs.Get("eform095_validate_NoApplyTypeValue","申請類型為必填！") %>',
                 NoReportClassValue: '<%= PageLangs.Get("eform021_validate_ddlDocNo","申請種類為必填！") %>',
                 NoWriteDateValue: '<%= PageLangs.Get("eform095_validate_NoWriteDateValue","提前填寫日期為必填！") %>',
-                NoDeferDateValue: '<%= PageLangs.Get("eform095_validate_NoDeferDateValue","遞延日期為必填！") %>',
+                NoDeferDateValue: '<%= PageLangs.Get("eform095_validate_NoDeferDateValue","遞延期間為必填！") %>',
                 NoApplyScriptValue: '<%= PageLangs.Get("eform095_validate_NoApplyScriptValue","申請事由為必填！") %>',
                 EarlyWriteDateValue: '<%= PageLangs.Get("eform095_validate_EarlyWriteDateValue","提前撰寫日期不可小於今天，請重新選擇！") %>',
                 EarlyDeferDateValue: '<%= PageLangs.Get("eform095_validate_EarlyDeferDateValue","日報遞延需事先申請！") %>',

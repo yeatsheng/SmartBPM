@@ -30,7 +30,7 @@
         lblWriteDateNote.Text=PageLangs.Get("eform095_WriteDateNote", "注意：日週報於『提前填寫日期』當天凌晨開放填寫。");
         lblWriteDateWeekTitle.Text = PageLangs.Get("eform095_WriteDateWeek", "當週週數");
         lblWriteDateIntervalTitle.Text = PageLangs.Get("eform095_WriteDateInterval", "日期區間");
-        lblDeferDateTitle.Text = PageLangs.Get("eform095_DeferDate", "遞延日期");
+        lblDeferDateTitle.Text = PageLangs.Get("eform095_DeferDate", "遞延期間");
         lblApplyScriptTitle.Text = PageLangs.Get("eform095_ApplyScrip", "申請事由");
 
         lblDeferNote1.InnerText = PageLangs.Get("eform095_DeferNote1", "注意事項：");
