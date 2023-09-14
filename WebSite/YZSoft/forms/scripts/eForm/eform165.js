@@ -8,7 +8,10 @@
     if (result == null) {
         return doTransactionresult;
     }
-    if ($('#hfDataTid').val() == '') {
+    if ($('#hfDataTid').val().length > 0) {
+        doTransactionresult = true;
+    }
+    else {
         try {
             //將要寫入的資料補充進去
             if (result.BpStation == "") {
