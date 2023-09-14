@@ -52,7 +52,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform165.js?20230912018"></script>
+    <script src="../../scripts/eForm/eform165.js?20230914001"></script>
     <style>
         .RowStyle {
             margin-top: 100px;
@@ -165,11 +165,11 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
-                return applyDoTransaction(data);
+                return approveDoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
-                return applyDoTransaction(data);
+                return approveDoTransaction(data);
             }
 
             TOPCO.FnsReady.push(function () {

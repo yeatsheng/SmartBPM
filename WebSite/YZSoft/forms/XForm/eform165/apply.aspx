@@ -42,6 +42,10 @@
         {
             ddlPT_NationID.Items.Add(new ListItem { Value = item.SID, Text = item.NationName });
         }
+        if (Request["tid"] != null)
+        {
+            hfDataTid.Value = Request["tid"].ToString();
+        }
     }
 
 </script>
@@ -58,7 +62,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform165.js?20230913001"></script>
+    <script src="../../scripts/eForm/eform165.js?20230914001"></script>
     <style>
         .RowStyle {
             margin-top: 100px;
@@ -186,6 +190,7 @@
             <div>
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hfDataTid" runat="server" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
