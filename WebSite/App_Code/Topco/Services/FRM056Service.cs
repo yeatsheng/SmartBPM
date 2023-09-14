@@ -51,7 +51,8 @@ public class FRM056Service
 
         if (formData.APP_EFORM_COMMON.Cocode == "H") bpChainId = "supers-3";
 
-        if (deptno == "00231" || deptno == "00232")
+        //if (deptno == "00231" || deptno == "00232")
+        if (deptno.StartsWith("0023"))
         {
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", deptno, empno);
             if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
