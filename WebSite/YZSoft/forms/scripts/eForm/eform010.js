@@ -58,8 +58,7 @@
             OriginalContractIdJS += '2;';
             OriginalContractJS += validateMsg['OriginalContractValue2'];
         }
-        if (!ischkROCIdItem1Checked && !ischkROCIdItem1Checked) {
-
+        if (!ischkROCIdItem1Checked && !ischkROCIdItem2Checked) {
             alert(validateMsg['OriginalContractValue3']);
             return false;
         }
