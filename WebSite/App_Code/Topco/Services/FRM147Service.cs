@@ -223,233 +223,62 @@ ORDER BY A.EMPNO";
         }
     }
 
+    public string GetEstimatedDeadline(string cocode, DateTime applicationDate)
+    {
+        DateTime estimatedDeadline = applicationDate;
+        int workdaysRemaining = 10; 
 
-    //public string GetExtNoTE11(string cocode, DateTime applicationDate)
-    //{
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
-    //    {
-    //        //var sql = string.Format(@"SELECT ISOFF FROM DHR005 where COCODE=:COCODE AND OFFDATE=:OFFDATE");
-    //        var sql = "SELECT ISOFF FROM DHR005 WHERE cocode = @COCODE AND OFFDATE = @OFFDATE";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            while (workdaysRemaining > 0)
+            {
+                estimatedDeadline = estimatedDeadline.AddDays(1);
+                var isHoliday = IsHoliday(cocode, estimatedDeadline);
 
-    //        var sqlParams = new { cocode = cocode, OFFDATE = applicationDate };
-    //        return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["ISOFF"].ToString();
-    //    }
-    //}
+                // 如果不是休假日，减少剩余的工作日数量
+                if (isHoliday != "N")
+                {
+                    workdaysRemaining--;
+                }
+            }
+        }
+        return estimatedDeadline.ToString("yyyy/MM/dd");
 
-    //public DateTime GetEstimatedDeadline(string cocode, DateTime applicationDate)
-    //{
-    //    // 计算十个工作日的截止日期
-    //    DateTime estimatedDeadline = applicationDate;
-    //    int workdaysRemaining = 10; // 剩余的工作日数量
+    }
 
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString)) // 使用你的数据库连接方式
-    //    {
-    //        while (workdaysRemaining > 0)
-    //        {
-    //            // 将日期向后移动一天
-    //            estimatedDeadline = estimatedDeadline.AddDays(1);
-
-    //            // 检查日期是否是休假日
-    //            bool isHoliday = IsHoliday(cocode, estimatedDeadline);
-
-    //            // 如果不是休假日，减少剩余的工作日数量
-    //            if (!isHoliday)
-    //            {
-    //                workdaysRemaining--;
-    //            }
-    //        }
-    //    }
-
-    //    return estimatedDeadline;
-    //}
-
-    //private bool IsHoliday(string cocode, DateTime date)
-    //{
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
-    //    {
-    //        // 创建 SQL 查询字符串
-    //        string sql = "SELECT ISOFF FROM DHR005 WHERE COCODE = @COCODE AND OFFDATE = @OFFDATE";
-
-    //        // 创建参数对象
-    //        var parameters = new { COCODE = cocode, OFFDATE = date.ToString("yyyy-MM-dd") };
-
-    //        // 执行 SQL 查询并获取结果
-    //        var result = ee.ExecuteScalar(sql, parameters);
-
-    //        // 检查结果是否为休假日
-    //        if (result != null && result.ToString() == "Y")
-    //        {
-    //            return true; // 如果ISOFF为Y，表示是休假日
-    //        }
-    //    }
-
-    //    return false; // 如果没有找到记录或者ISOFF不为Y，默认为工作日
-    //}
+    private string IsHoliday(string cocode, DateTime date)
+    {
+        var workday = "";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            string sql = "SELECT ISOFF FROM DHR005 WHERE COCODE=:cocode AND OFFDATE=:OFFDATE";
+            var parameters = new { COCODE = cocode, OFFDATE = date.ToString("yyyyMMdd") };
+            var result = ee.ExecuteScalar(sql, parameters);
 
 
+            if (result == null)//如果SQL找不到就看是否為平日
+            {
+                if (date.DayOfWeek >= DayOfWeek.Monday && date.DayOfWeek <= DayOfWeek.Friday)
+                {
+                    //return false; // 周一到周五认为是工作日
+                    workday = "Y";
+                    return workday;
+                }
+                workday = "N";
+                return workday;
+            }
 
-
-    //private bool IsHoliday(string cocode, DateTime date)
-    //{
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString)) // 使用你的数据库连接方式
-    //    {
-    //        string sql = "SELECT ISOFF FROM DHR005 WHERE COCODE = @cocode AND OFFDATE = @offdate";
-    //        var parameters = new { OFFDATE = date.ToString("yyyy-MM-dd"), COCODE = cocode };
-
-
-    //        //            // 執行 SQL 查詢並獲取結果
-    //        var result = ee.ExecuteScalar(sql, parameters);
-
-    //        if (reader.Read())
-    //        {
-    //            string isOff = reader["ISOFF"].ToString();
-    //            return isOff == "Y"; // 如果ISOFF为Y，表示是休假日
-    //        }
-    //    }
-
-
-
-    //    //using (var cmd = ee.CreateCommand(sql))
-    //    //{
-    //    //    cmd.Parameters.AddWithValue("@cocode", cocode);
-    //    //    cmd.Parameters.AddWithValue("@offdate", date);
-
-    //    //    using (var reader = cmd.ExecuteReader())
-    //    //    {
-    //    //        if (reader.Read())
-    //    //        {
-    //    //            string isOff = reader["ISOFF"].ToString();
-    //    //            return isOff == "Y"; // 如果ISOFF为Y，表示是休假日
-    //    //        }
-    //    //    }
-    //    //}
-
-    //    return false; // 如果没有找到记录，默认为工作日
-    //}
-
-
-
-
-
-    //public DateTime GetEstimatedDeadline(string cocode, DateTime applicationDate)
-    //{
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
-    //    {
-
-    //    }
-    //}
-
-    //public DateTime GetEstimatedDeadline(string cocode, DateTime applicationDate)
-    //{
-    //    // 建立與資料庫的連線
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
-    //    {
-    //        // 檢查預估交稿日期是否為工作日
-    //        bool isWorkDay = IsWorkDay(applicationDate, cocode);
-
-    //        // 如果預估交稿日期不是工作日，向後調整到下一個工作日
-    //        while (!isWorkDay)
-    //        {
-    //            applicationDate = applicationDate.AddDays(1);
-    //            isWorkDay = IsWorkDay(applicationDate, cocode);
-    //        }
-
-    //        return applicationDate;
-    //    }
-    //}
-
-    //private bool IsWorkDay(DateTime date, string cocode)
-    //{
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
-    //    {
-    //        if (date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
-    //        {
-    //            return false; // 星期六和星期天都不是工作日
-    //        }
-
-    //        // 執行SQL查詢以確定日期是否為非工作日
-    //        //string query = "SELECT ISOFF FROM DHR005 WHERE COCODE = @COCODE AND OFFDATE = @OFFDATE";
-    //        //var parameters = new Dictionary<string, object>
-    //        //{
-    //        //    { "@COCODE", cocode },
-    //        //    { "@OFFDATE", date.ToString("yyyyMMdd") }
-    //        //};
-
-    //        //// 使用提供的執行引擎執行SQL查詢，並取得結果
-    //        //var result = ee.Execute(query, parameters);
-    //        //if (result != null && result.ToString() == "N")
-    //        //{ 
-
-    //        //}
-
-    //        string query = "SELECT ISOFF FROM DHR005 WHERE COCODE = @COCODE AND OFFDATE = @OFFDATE";
-    //        var sqlParams = new { COCODE = cocode, OFFDATE = date.ToString("yyyyMMdd") };
-    //        var dt = ee.ExecuteDataTable(query, sqlParams);
-    //        if (dt.Rows.Count > 0)
-    //        {
-    //            result = true;
-    //        }
-
-    //        //    if (result != null && result.Rows.Count > 0)
-    //        //{
-    //        //    string isoOff = result.Rows[0]["ISOFF"].ToString();
-    //        //    return isoOff == "N"; // 如果ISOFF為N，則該日期為工作日
-    //        //}
-
-    //        // 如果找不到對應的資料，預設為工作日
-    //        return true;
-
-    //    }
-
-    //}
-
-
-
-    //public DateTime GetEstimatedDeadline(string cocode, DateTime applicationDate)
-    //{
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
-    //    {
-    //        // 將applicationDate調整為只包含日期部分，並添加一天
-    //        //DateTime estimatedDeadline = applicationDate.Date.AddDays(1);
-    //        DateTime estimatedDeadline = applicationDate;
-
-    //        // 使用迴圈計算預估交稿日期是否為工作日，一直計算到找到第10個工作日為止
-    //        int workdaysCount = 0;
-    //        while (workdaysCount < 10)
-    //        {
-    //            // 如果是工作日，檢查資料庫中是否有該日期設定為非工作日
-    //            string sql = "SELECT ISOFF FROM DHR005 WHERE COCODE = :cocode AND OFFDATE = :offdate";
-
-    //            var parameters = new { OFFDATE = estimatedDeadline.ToString("yyyy-MM-dd"), COCODE = cocode };
-
-
-    //            // 執行 SQL 查詢並獲取結果
-    //            var result = ee.ExecuteScalar(sql, parameters);
-
-    //            // 如果ISOFF為N，表示該日期是工作日
-    //            if (result != null && result.ToString() == "N")
-    //            {
-    //                workdaysCount++;
-    //            }
-
-    //            // 加一天，繼續下一天的檢查
-    //            estimatedDeadline = estimatedDeadline.AddDays(1);
-
-    //            // 檢查預估交稿日期是否為星期六或星期日
-    //            if (estimatedDeadline.DayOfWeek == DayOfWeek.Saturday || estimatedDeadline.DayOfWeek == DayOfWeek.Sunday)
-    //            {
-    //                // 如果是星期六或星期日，則加一天
-    //                estimatedDeadline = estimatedDeadline.AddDays(1);
-    //            }
-
-    //        }
-    //        return estimatedDeadline;
-    //    }
-    //}
-
-
-
+            if (result != null && result.ToString() == "Y")
+            {
+                workday = "N";
+                return workday;
+            }
+            else
+            {
+                workday = "Y";
+            }
+        }
+        return workday;
+    }
 
 }

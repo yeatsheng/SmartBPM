@@ -51,21 +51,10 @@
         }
 
 
-
-        //DateTime today = DateTime.Today;
-        //int workDaysToAdd = cocode == "J17" ? 6 : 10;
-        //DateTime estimatedDeadline = CalculateWorkdays(today, workDaysToAdd);
-        //txtEstimatedDeadline.Text = estimatedDeadline.ToString("yyyy/MM/dd");
-
         rblFormNeedId.XDataBind = rblFormNeedId.GetBPMBindingString(masterTable);//表單需求
         hidFormNeed.XDataBind = hidFormNeed.GetBPMBindingString(masterTable);
         txtEstimatedDeadline.XDataBind = txtEstimatedDeadline.GetBPMBindingString(masterTable);
         lblCaseName.XDataBind = lblCaseName.GetBPMBindingString(masterTable);//案件名稱
-
-
-
-        
-
 
         lblCategory.XDataBind = lblCategory.GetBPMBindingString(masterTable);
         lblCategoryOtherDesc.XDataBind = lblCategoryOtherDesc.GetBPMBindingString(masterTable);
@@ -183,7 +172,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform147.js?20230822001"></script>
+    <script src="../../scripts/eForm/eform147.js?20230914001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -427,7 +416,7 @@
             });
             //必填欄位
             validateMsg = {
-                txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseNameValue","案件名稱為必填") %>',
+                AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',
                 atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_TakerEmpNoValue","請選擇接單人") %>',
                 
             };

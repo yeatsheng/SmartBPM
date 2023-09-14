@@ -27,18 +27,9 @@
         var userInfo = LoginUser;
         lblProofreaderNo.Text = userInfo.UserID;
 
-
-        var dateVal = "2023/09/22";
-        DateTime dateTime = DateTime.Parse(dateVal);
-
-        //DateTime today = DateTime.Today;
-        //int workDaysToAdd = cocode == "J17" ? 6 : 10;
-        int workDaysToAdd = 10;
-        DateTime estimatedDeadline = CalculateWorkdays(dateTime, workDaysToAdd);
-        txtEstimatedDeadline.Text = estimatedDeadline.ToString("yyyy/MM/dd");
-
-        //var newDateValue = srv.GetEstimatedDeadline(cocode,dateTime);
-        //txtEstimatedDeadline.Text = newDateValue.ToString();
+        DateTime today = DateTime.Today;
+        var newDateValue = srv.GetEstimatedDeadline(cocode, today);
+        txtEstimatedDeadline.Text = newDateValue.ToString();
 
         rblFormNeedId.XDataBind = rblFormNeedId.GetBPMBindingString(masterTable);//表單需求
         hidFormNeed.XDataBind = hidFormNeed.GetBPMBindingString(masterTable);
