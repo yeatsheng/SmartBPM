@@ -64,7 +64,25 @@ public class Shared : YZServiceHandler
         {
             if (data.taskid.HasValue)
             {
-                _bpmClientSrv.HandleTask(conn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+                try
+                {
+                    _bpmClientSrv.HandleTask(conn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+                }
+                catch (BPM.BPMException bpmEx)
+                {
+                    switch (bpmEx.ExceptionType)
+                    {
+                        case BPM.BPMExceptionType.TaskDeleteErrPermDenied:
+                            _logSrv.Log(Topco.Utility.Services.LogLevel.Warning, bpmEx, string.Format("{0}刪除表單失敗，啟用共用帳號協助刪除", conn.UID));
+                            using (var svConn = _bpmClientSrv.GetConnection(_configSrv.GetSetting("BPMServerName"), _configSrv.GetSetting("BPMServerUID"), _configSrv.GetSetting("BPMServerPWD"), _configSrv.GetSetting("BPMServerPort")))
+                            {
+                                _bpmClientSrv.HandleTask(svConn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+                            }
+                            break;
+                        default:
+                            throw bpmEx;
+                    }
+                }
             }
 
             if (!string.IsNullOrEmpty(data.dfaftid))
