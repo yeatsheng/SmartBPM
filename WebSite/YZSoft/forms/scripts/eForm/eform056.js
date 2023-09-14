@@ -14,7 +14,7 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
-
+    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=DoTransaction', data['FormData']);
     var frm056 = data['FormData']['FRM056'];
     TOPCO.setFormValue('FRM056', 'DestinationUserA', resultData.DestinationUserA);
@@ -28,7 +28,8 @@ function applyDoTransaction(data) {
     var titleFolio = frm056['ApplyProveEmpName'] + "：服務證明單";
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
-    return true;
+    //return true;
+    return false;
 
 }
 function approveDoTransaction(data) {

@@ -86,19 +86,47 @@ public class FRM056Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationB(Form056Data formData)
+    public string GetAllUsersInStationB(Form056Data formData)//改成將人事部門人員塞到此欄位給流程判斷用
     {
-        var ApplyDeptNOVal = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        var nextUsers = "";
+        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
 
-        if (ApplyDeptNOVal == "00231") {
-            var bpChainId = "";
-            bpChainId = "supers-1";
-            var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var ApplyDeptNOVal = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        string dclass_str = formData.APP_EFORM_COMMON.Dclass;
+
+
+        var dclass_int = 0;
+        int.TryParse(dclass_str, out dclass_int);
+
+        var bpChainId = "supers-1";
+        var HRAssist1 = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1"); //人事承辦
+        var isHR = GetHRDEPT(formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var deptno = isHR ? GetDeptNo(formData.APP_EFORM_COMMON.Cocode, HRAssist1) : formData.APP_EFORM_COMMON.ApplyDeptNO;
+        var empno = isHR ? HRAssist1 : formData.APP_EFORM_COMMON.ApplyEmpNo;
+
+
+        if (formData.APP_EFORM_COMMON.Cocode == "H") bpChainId = "supers-3";
+
+        //if (deptno == "00231" || deptno == "00232")
+        if (deptno.StartsWith("0023"))
+        {
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", deptno, empno);
             if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
             return nextUsers;
-
         }
-        return string.Empty;
+        return empno;
+
+
+        //var ApplyDeptNOVal = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        //if (ApplyDeptNOVal == "00231") {
+        //    var bpChainId = "";
+        //    bpChainId = "supers-1";
+        //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        //    return nextUsers;
+
+        //}
+        //return string.Empty;
 
     }
     public DataTable GetApplyProve()
