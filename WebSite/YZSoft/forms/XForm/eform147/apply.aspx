@@ -22,7 +22,6 @@
         var srv = new FRM147Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform147_FormName", "行銷設計攝影需求申請單");
         var bpStation = GetBPstation();
-        //hidBpStation.Value = bpStation;
         cocode = LoginUser.CoCode;
         var userInfo = LoginUser;
         lblProofreaderNo.Text = userInfo.UserID;
@@ -270,15 +269,6 @@
                                     <span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象") %>
                                 </th>
                             </tr>
-
-                            <%--<tr>
-                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform147_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform147_Required","設計") %></th>
-                                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform147_RequiredQty","數量") %></th>
-                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform147_Placement","擺放位置") %></th>
-                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象") %></th>
-                                
-                            </tr>--%>
                         </thead>
                         <tbody>
                             <tr>

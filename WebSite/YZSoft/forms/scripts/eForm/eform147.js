@@ -3,7 +3,6 @@
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
-    debugger;
     var bpStation = $("#hidBpStation").val();
 
     if (!validation(data)) return false;
@@ -32,7 +31,6 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue(formId, "CategoryId", $("#ddlCategoryID option:selected").val());
     TOPCO.setFormValue(formId, "Category", $("#ddlCategoryID option:selected").text());
 
-    debugger;
     var Proofreader = frm147['Proofreader'];
     var element = document.getElementById("lblProofreaderNo");//抓工號
     if (element !== null) {
@@ -53,7 +51,6 @@ function applyDoTransaction(data) {
 function approveDoTransaction(data, action) {
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
-        debugger;
         var groupChairman = $('#hidGroupChairman').val();
         var destinationuserA = $("#hidDestinationUserA").val();
         if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
@@ -84,7 +81,6 @@ function approveDoTransaction(data, action) {
                 
                 //action為送件則略過集董簽核
                 if ($('#hidIsReportToChairman').val() == 'NO') {
-                    debugger;
                     var groupChairman = $('#hidGroupChairman').val();
                     var destinationuserA = $("#hidDestinationUserA").val();
                     if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
@@ -112,7 +108,6 @@ function approveDoTransaction(data, action) {
 }
 
 function FormNeedIdValueChange(val, e, target) {
-    debugger;
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
 
@@ -193,7 +188,6 @@ function FormNeedIdValue(val, e, target) {
         return; // 如果已经执行过，直接返回
     }
 
-    debugger;
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
 
@@ -263,7 +257,6 @@ function FormNeedIdValue(val, e, target) {
 
 
 function FormNeedIdValueApprove(val, e, target) {
-    debugger;
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
@@ -371,7 +364,6 @@ function chkProvideMaterialIdValueChange(val, e, target) {
 }
 
 function CategoryValueChange(val, e, target) {//類別
-    debugger;
     var CategoryID = $("#ddlCategoryID").val();
 
     if (val === "10") {
@@ -389,14 +381,10 @@ function CategoryValueChange(val, e, target) {//類別
 
 
 function addD1Row() {
-    debugger;
-
     var grid = agent.findGridFromTableName('', 'FRM147_D1');
     grid.appendBlock(0);
 
-
     addD1DID();
-   
 }
 
 function addD1DID() {
@@ -442,7 +430,6 @@ function delD1Row(obj) {
 
 
 function validation(data) {
-    debugger;
     var bpStation = $("#hidBpStation").val();
 
     if (validateMsg === undefined) return true;
@@ -474,7 +461,6 @@ function validation(data) {
         }
     }
 
-    debugger;
     if (bpStation === 'B') {
         if (frm147['TakerEmpNo'] == '') {
             msg += (validateMsg['atcTakerEmpNoValue'] + '\n');
@@ -537,14 +523,12 @@ function validation(data) {
     return msg == '';
 }
 function approveValidation(data) {
-    debugger;
     var bpStation = $("#hidBpStation").val();
 
     if (validateMsg === undefined) return true;
 
     var msg = '';
     var frm147 = data['FormData']['FRM147'];
-    debugger;
     if (bpStation === 'B') {
         if (frm147['TakerEmpNo'] == '') {
             msg += (validateMsg['atcTakerEmpNoValue'] + '\n');
@@ -555,60 +539,20 @@ function approveValidation(data) {
 
 
     if (bpStation === 'D') {
-        debugger;
-        //var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-        //var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-        //var attachmentCount = attachmentItems.length;
-        //if (attachmentCount < 1) {//附件數量
-        //    msg += (validateMsg['AttachFilesValue'] + '\n');
-        //    result = false;
-        //}
-
-        //// 获取文件输入元素
-        //var fileInput = document.getElementById('ext-element-26');
-
-        //// 监听文件输入元素的变化事件
-        //fileInput.addEventListener('change', function () {
-        //    debugger;
-        //    // 获取选定的文件列表
-        //    var selectedFiles = fileInput.files;
-
-        //    // 检查是否选择了文件
-        //    if (selectedFiles.length > 0) {
-        //        console.log('已选择文件:', selectedFiles);
-        //        // 执行您的操作，例如上传文件或显示文件名等
-        //    } else {
-        //        console.log('未选择文件');
-        //    }
-        //});
-
-        // 获取附件项容器
-        var attachmentsContainer = document.getElementById('ext-element-22');
-
-        // 获取所有附件项
-        var attachmentItems = attachmentsContainer.querySelectorAll('.yz-xform-field-attachments-item');
-
-        // 遍历附件项
-        attachmentItems.forEach(function (item) {
-            var uploadId = item.getAttribute('uploadid');
-            var fileId = item.getAttribute('fileid');
-
-            // 检查是否有新的 uploadid 和 fileid
-            if (uploadId && fileId) {
-                console.log('uploadid:', uploadId);
-                console.log('fileid:', fileId);
-
-                // 执行您的操作，例如上传文件或其他操作
-            }
-        });
-        checkattachment();
+        var uploadedFiles = TOPCO.getUploadFiles();
+        if (uploadedFiles.length <= 1) {
+            var files = uploadedFiles.map(function (file) {
+                msg += (validateMsg['AttachFilesValue'] + '\n');
+                return false;
+            });
+        } 
+      
     }
     
-    //if (msg != '') alert(msg);
+    if (msg != '') alert(msg);
 
-    //return msg == '';
+    return msg == '';
 
-    return false;
 }
 function atcTakerEmpNoOnChange(e, row, text) {
 
@@ -657,28 +601,4 @@ function EstimatedDeadlineValue(val, e, target) {//草稿轉顯示方式(預估�
         ('0' + (dateObject.getMonth() + 1)).slice(-2) + '/' +
         ('0' + dateObject.getDate()).slice(-2);
     $('#txtEstimatedDeadline input').val(formattedDate);
-}
-
-function checkattachment() {
-    
-    // 获取附件项容器
-    var attachmentsContainer = document.getElementById('ext-element-22');
-
-    // 获取所有附件项
-    var attachmentItems = attachmentsContainer.querySelectorAll('.yz-xform-field-attachments-item');
-
-    // 遍历附件项
-    attachmentItems.forEach(function (item) {
-        var uploadId = item.getAttribute('uploadid');
-        var fileId = item.getAttribute('fileid');
-
-        // 检查是否有新的 uploadid 和 fileid
-        if (uploadId && fileId) {
-            console.log('uploadid:', uploadId);
-            console.log('fileid:', fileId);
-
-            // 执行您的操作，例如上传文件或其他操作
-        }
-        return fileId;
-    });
 }
