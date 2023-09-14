@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Data;
 using Topco.DAL.Services.DB;
-using Topco_HR;
 
 /// <summary>
 /// FRM001Service 的摘要描述

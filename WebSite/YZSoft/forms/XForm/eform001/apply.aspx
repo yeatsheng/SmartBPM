@@ -81,18 +81,6 @@
         atcAttachList.DataBind();
     }
 
-    ////判斷出差期間是否超過
-    //private void isOverTime()
-    //{
-    //    System.DateTime dt1 = DateTime.Parse(this.dtpSBuisnessTripDate.Text);
-    //    System.DateTime dt2 = DateTime.Parse(this.dtpEBuisnessTripDate.Text);
-
-    //    //判斷日期是否超過五個工作日
-    //    if (DateTime.Compare(dt1, bizDHR.GetPreviousWorkDay(this.eFormRuntime.CoCode, dt2, 5)) < 0)
-    //        this.isOver.Value = "Y";
-    //    else
-    //        this.isOver.Value = "N";
-    //}
 
 </script>
 <!DOCTYPE html>
