@@ -45,7 +45,6 @@ public class eForm056 : YZServiceHandler
         {
             success = true,
             DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            //DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
         };
     }
 
@@ -59,8 +58,6 @@ public class eForm056 : YZServiceHandler
     {
         public bool success { get; set; }
         public string DestinationUserA { get; set; }
-        //public string DestinationUserB { get; set; }
-        
     }
     public object GetEndServiceDate(HttpContext context)
     {
@@ -97,26 +94,6 @@ public class eForm056 : YZServiceHandler
         var cocode = yzReq.GetString("newcocode");
         var dt = _frmSrv.GetStartServiceEmpnoList(cocode);
         HttpContext.Current.Session[cacheName] = dt;
-    }
-
-    public object GetALLHR(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
-        var ApplyProveEmpNo = yzReq.GetString("ApplyProveEmpNo");
-
-        return new ALLHRInfo
-        {
-            success = true,
-            DestinationUserB = _frmSrv.GetALLHR(ApplyProveEmpNo),
-
-        };
-    }
-    class ALLHRInfo
-    {
-        public bool success { get; set; }
-        public string DestinationUserB { get; set; }
-
     }
 
 }

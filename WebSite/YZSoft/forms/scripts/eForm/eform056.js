@@ -1,12 +1,6 @@
 ﻿var formId = "FRM056";
 $(document).ready(function () {
-    TOPCO.FnBeforeDraft = function (data) {
-        return applyDoTransaction(data);
-    }
 
-    TOPCO.FnBeforeSubmit = function (data) {
-        return applyDoTransaction(data);
-    }
 });
 
 
@@ -17,25 +11,17 @@ function applyDoTransaction(data) {
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=DoTransaction', data['FormData']);
     var frm056 = data['FormData']['FRM056'];
-    TOPCO.setFormValue('FRM056', 'DestinationUserA', resultData.DestinationUserA);
-    
-
-    //TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.DestinationUserB);
+    TOPCO.setFormValue('FRM056', 'DestinationUserA', resultData.DestinationUserA);  
     TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', $('#txtNAame input').val());
 
     var element = document.getElementById("lblApplyProveEmpNo");
     var txtApplyProveEmpNo = element.querySelector("input").value;
     TOPCO.setFormValue('FRM056', 'ApplyProveEmpNo', txtApplyProveEmpNo);
 
-    
-    var GetALLHRData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=GetALLHR', data['FormData']);
-    TOPCO.setFormValue('FRM056', 'DestinationUserB', GetALLHRData.txtApplyProveEmpNo);//一併塞到DestinationUserB給流程用
-
     var titleFolio = frm056['ApplyProveEmpName'] + "：服務證明單";
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
-    //return true;
-    return false;
+    return true;
 
 }
 function approveDoTransaction(data) {

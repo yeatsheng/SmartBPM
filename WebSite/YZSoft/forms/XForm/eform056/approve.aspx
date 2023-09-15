@@ -28,6 +28,7 @@
         txtStartServiceDate.XDataBind = txtStartServiceDate.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
         txtEndServiceDate.XDataBind = txtEndServiceDate.GetBPMBindingString(masterTable);
+        hidDestinationUserB.XDataBind = hidDestinationUserB.GetBPMBindingString(masterTable);
         hidStartServiceDate.Express = string.Format("javascript('toTaiwaneseDate',{0})", txtStartServiceDate.XDataBind);
         hidEndServiceDate.Express = string.Format("javascript('toTaiwaneseEDate',{0})", txtEndServiceDate.XDataBind);
     }
@@ -166,6 +167,9 @@
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
+                <div Style="display: none">
+                    <aspxform:XTextBox ID="hidDestinationUserB" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
             </SECTION>
             <FOOTER>
             </FOOTER>
@@ -174,12 +178,18 @@
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
+            TOPCO.FnBeforeDraft = function (data) {
+                return approveDoTransaction(data);
+            }
 
+            TOPCO.FnBeforeSubmit = function (data) {
+                return approveDoTransaction(data);
+            }
 		
-		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
-        });
-    </script>
+		    TOPCO.FnsReady.push(function () {
+			    //表單載入後事件
+            });
+        </script>
     </form>
 </body>
 </html>

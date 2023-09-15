@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Reflection.Emit;
+using System.Text;
 using System.Web;
 using System.Windows.Forms;
 using Topco.DAL.Services.DB;
@@ -32,12 +33,8 @@ public class FRM056Service
     {
         var nextUsers = "";
         var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
-
         var ApplyDeptNOVal = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        //string dclass_str = formData.APP_EFORM_COMMON.Dclass;
-        //int dclass_int = int.Parse(dclass_str);
         string dclass_str = formData.APP_EFORM_COMMON.Dclass;
-
 
         var dclass_int = 0;
         int.TryParse(dclass_str, out dclass_int);
@@ -78,57 +75,6 @@ public class FRM056Service
         return nextUsers;
     }
 
-
-
-
-    /// <summary>
-    /// 取得人事階層主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationB(Form056Data formData)//改成將人事部門人員塞到此欄位給流程判斷用
-    {
-        var nextUsers = "";
-        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
-
-        var ApplyDeptNOVal = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        string dclass_str = formData.APP_EFORM_COMMON.Dclass;
-
-
-        var dclass_int = 0;
-        int.TryParse(dclass_str, out dclass_int);
-
-        var bpChainId = "supers-1";
-        var HRAssist1 = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist1"); //人事承辦
-        var isHR = GetHRDEPT(formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var deptno = isHR ? GetDeptNo(formData.APP_EFORM_COMMON.Cocode, HRAssist1) : formData.APP_EFORM_COMMON.ApplyDeptNO;
-        var empno = isHR ? HRAssist1 : formData.APP_EFORM_COMMON.ApplyEmpNo;
-
-
-        if (formData.APP_EFORM_COMMON.Cocode == "H") bpChainId = "supers-3";
-
-        //if (deptno == "00231" || deptno == "00232")
-        if (deptno.StartsWith("0023"))
-        {
-            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", deptno, empno);
-            if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-            return nextUsers;
-        }
-        return empno;
-
-
-        //var ApplyDeptNOVal = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        //if (ApplyDeptNOVal == "00231") {
-        //    var bpChainId = "";
-        //    bpChainId = "supers-1";
-        //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        //    return nextUsers;
-
-        //}
-        //return string.Empty;
-
-    }
     public DataTable GetApplyProve()
     {
 
@@ -178,23 +124,36 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
             return ee.ExecuteDataTable(sql).Rows.Count > 0;
         }
     }
-    public string GetALLHR(string empno)
+
+    public DataTable GetALLHR(string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sql = string.Format(@"
-                        SELECT empno 
-                        from dcd003$master d003　
-                          WHERE cocode = 'A' 
-                              DEPTNO LIKE '0023%' AND QUITDATE IS NULL
-                       
-        ", empno);
-
-            //AND empno = '{0}' 
-            var result = ee.ExecuteScalar(sql);
-            return result.ToString();
+            var sql = @" SELECT empno from dcd003$master WHERE cocode = 'A' and deptno like '0023%' and quitdate is NULL";
+            var sqlParams = new
+            {
+                empno = empno
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
+    public string GetALLHRAsString(string empnoToCompare)
+    {
+        var dataTable = GetALLHR(empnoToCompare); // 假設 GetALLHR 方法返回一個 DataTable
+
+        foreach (DataRow row in dataTable.Rows)
+        {
+            string empnoInDataTable = row["empno"].ToString();
+
+            if (empnoInDataTable == empnoToCompare)
+            {
+                return "Y"; // 如果有相同的，立即返回 'Y'
+            }
+        }
+
+        return "N";
+    }
+
     //起始籍貫
     public string GetBirthPlace(string empno)
     {

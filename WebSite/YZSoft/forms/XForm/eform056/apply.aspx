@@ -28,7 +28,8 @@
         cocode = LoginUser.CoCode;
         txtNAame.Text = LoginUser.UserName;
         lblApplyProveEmpNo.Text = LoginUser.UserID;
-
+        var DestinationUserBVal = srv.GetALLHRAsString(LoginUser.UserID);
+        hidDestinationUserB.Text = DestinationUserBVal;
 
         var BirthDateStr = LoginUser.Birthday;
         DateTime BirthDate = DateTime.ParseExact(BirthDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
@@ -69,6 +70,8 @@
         lblApplyProveEmpNo.XDataBind = lblApplyProveEmpNo.GetBPMBindingString(masterTable);
         hidApplyProveEmpStatus.XDataBind = hidApplyProveEmpStatus.GetBPMBindingString(masterTable);
         rblApplyProveEmpStatusId.XDataBind = rblApplyProveEmpStatusId.GetBPMBindingString(masterTable);
+        hidDestinationUserB.XDataBind = hidDestinationUserB.GetBPMBindingString(masterTable);
+
         hidApplyProveEmpStatus.HiddenExpress = string.Format("javascript('ApplyProveEmpStatusChange',{0})", rblApplyProveEmpStatusId.XDataBind);
         Bind(srv);
 
@@ -118,7 +121,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform056.js?20230907001"></script>
+    <script src="../../scripts/eForm/eform056.js?20230915001"></script>
     <style>
         #txtStartServiceDate {
             display: none;
@@ -250,6 +253,9 @@
                         <uc3:uceFormApply ID="uceFormApply" runat="server" />
                     </div>
 
+                    <div Style="display: none">
+                    <aspxform:XTextBox ID="hidDestinationUserB" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
                 </div>
             </section>
             <footer>
@@ -261,7 +267,13 @@
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
+        TOPCO.FnBeforeDraft = function (data) {
+            return applyDoTransaction(data);
+        }
 
+        TOPCO.FnBeforeSubmit = function (data) {
+            return applyDoTransaction(data);
+        }
         
         TOPCO.FnsReady.push(function () {
             debugger;
