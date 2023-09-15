@@ -272,6 +272,7 @@ function FormNeedIdValueApprove(val, e, target) {
         if (buttonElement) {
             buttonElement.innerHTML = "新增影像需求";
         }
+        $('th.tg-0pky.table-warning:contains("設計")').html('<span class="font-red">*</span>影像');
         document.getElementById("DesignRemark").style.display = "none";//備註的部分
         document.getElementById("photographyRemark").style.display = "block";
 
