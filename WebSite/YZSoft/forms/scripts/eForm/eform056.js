@@ -18,13 +18,17 @@ function applyDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=DoTransaction', data['FormData']);
     var frm056 = data['FormData']['FRM056'];
     TOPCO.setFormValue('FRM056', 'DestinationUserA', resultData.DestinationUserA);
-    TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.DestinationUserB);
+    
+
+    //TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', $('#txtNAame input').val());
 
     var element = document.getElementById("lblApplyProveEmpNo");
     var txtApplyProveEmpNo = element.querySelector("input").value;
     TOPCO.setFormValue('FRM056', 'ApplyProveEmpNo', txtApplyProveEmpNo);
-    
+
+    TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.txtApplyProveEmpNo);//一併塞到DestinationUserB給流程用
+
     var titleFolio = frm056['ApplyProveEmpName'] + "：服務證明單";
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 

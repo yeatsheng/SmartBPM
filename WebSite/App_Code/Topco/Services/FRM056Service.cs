@@ -178,6 +178,23 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
             return ee.ExecuteDataTable(sql).Rows.Count > 0;
         }
     }
+    public string GetALLHR(string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"
+                        SELECT empno 
+                        from dcd003$master d003　
+                          WHERE cocode = 'A' 
+                              DEPTNO LIKE '0023%' AND QUITDATE IS NULL
+                       
+        ", empno);
+
+            //AND empno = '{0}' 
+            var result = ee.ExecuteScalar(sql);
+            return result.ToString();
+        }
+    }
     //起始籍貫
     public string GetBirthPlace(string empno)
     {

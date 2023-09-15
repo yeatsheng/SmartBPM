@@ -99,4 +99,24 @@ public class eForm056 : YZServiceHandler
         HttpContext.Current.Session[cacheName] = dt;
     }
 
+    public object GetALLHR(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var ApplyProveEmpNo = yzReq.GetString("ApplyProveEmpNo");
+
+        return new ALLHRInfo
+        {
+            success = true,
+            DestinationUserB = _frmSrv.GetALLHR(ApplyProveEmpNo),
+
+        };
+    }
+    class ALLHRInfo
+    {
+        public bool success { get; set; }
+        public string DestinationUserB { get; set; }
+
+    }
+
 }
