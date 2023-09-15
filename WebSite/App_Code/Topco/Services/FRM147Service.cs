@@ -226,9 +226,9 @@ ORDER BY A.EMPNO";
     public string GetEstimatedDeadline(string cocode, DateTime applicationDate)
     {
         DateTime estimatedDeadline = applicationDate;
-        int workdaysRemaining = 10; 
+        int workdaysRemaining = 10;
 
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             while (workdaysRemaining > 0)
             {
@@ -249,7 +249,7 @@ ORDER BY A.EMPNO";
     private string IsHoliday(string cocode, DateTime date)
     {
         var workday = "";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             string sql = "SELECT ISOFF FROM DHR005 WHERE COCODE=:cocode AND OFFDATE=:OFFDATE";
             var parameters = new { COCODE = cocode, OFFDATE = date.ToString("yyyyMMdd") };
