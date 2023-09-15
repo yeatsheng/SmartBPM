@@ -107,6 +107,7 @@
         hidNewWeek.XDataBind = hidNewWeek.GetBPMBindingString(d2Table);
         hidOldProjectNo.XDataBind = hidOldProjectNo.GetBPMBindingString(d2Table);
         hidNewProjectNo.XDataBind = hidNewProjectNo.GetBPMBindingString(d2Table);
+        hidNewSetNo.XDataBind = hidNewSetNo.GetBPMBindingString(d2Table);
         hidReportSeriNo.XDataBind = hidReportSeriNo.GetBPMBindingString(d2Table);
         hidReportSeq.XDataBind = hidReportSeq.GetBPMBindingString(d2Table);
 
@@ -491,6 +492,7 @@
                                                                 <aspxform:XTextBox ID="hidNewWorkType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewWeek" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidNewProjectNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidNewSetNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="align-middle">
                                                                 <a onclick="TOPCO.deleteblock('FRM036_D2',this)" style="cursor: pointer;">
@@ -580,6 +582,7 @@
                 var newworktype = [];
                 var newweek = [];
                 var newproj = [];
+                var newsetno = [];
                 var reportserino = [];
                 if (finishdate === undefined || undefined === '') {
                     $('#dtpFinishDate').val(today.replaceAll("/", "-"));
@@ -627,9 +630,10 @@
                         newworktype.push(row['NewWorkType']);
                         newweek.push(row['NewWeek']);
                         newproj.push(row['NewProjectNo']);
+                        newsetno.push(row['NewSetNo']);
                         reportserino.push(row['ReportSeriNo']);
                     }
-                    GetControl($('#tableD2'), changecolumn, changecolumnname, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino);
+                    GetControl($('#tableD2'), changecolumn, changecolumnname, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino, newsetno);
                 }
             });
             validateMsg = {

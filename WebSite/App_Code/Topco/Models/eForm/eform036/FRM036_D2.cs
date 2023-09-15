@@ -16,5 +16,6 @@ public class FRM036_D2
         public string SourceData1 { get; set; }
         public string ChangeData1 { get; set; }
         public string ChangeData3 { get; set; }
+        public string NewSetNo { get; set; }
 }
 

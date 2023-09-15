@@ -602,7 +602,7 @@ function GetFormData(doctype,status) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo) {
+function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo,NewSetNo) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -733,6 +733,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
 
                     var source = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('source');
                     var change = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('change');
+                    var projno = $('#tableD1').find('tr #hidProjectNo:eq(' + i + ') input').val();
                     if (source === 'TextBox') {
                         $('#tableD1').find('tr #txtSource:eq(' + i + ')').show();
                         $('#tableD1').find('tr #txtSource:eq(' + i + ') textarea').val(SourceData1[i]);
@@ -782,12 +783,12 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                                     GetWorkItems($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewJobType[i]);
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').before('<br>');
-                                    GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i]);
+                                    GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), projno, NewWorkType[i]);
                                 }
                                 if (ChangeColumnType[i] === '4') {
                                     $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').hide();
                                     $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')').show();
-                                    GetWorkTypes(OldJobType[i], $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')'), NewWorkType[i]);
+                                    GetWorkTypes(OldJobType[i], $('#tableD1').find('tr #ddlNewWorkType1:eq(' + i + ')'), projno, NewWorkType[i]);
                                 }
                                 if (ChangeColumnType[i] === '5') {
                                     $('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').hide();
@@ -816,6 +817,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     $('#tableD1').find('tr #hidNewJobType:eq(' + i + ') input').val(NewJobType[i]);
                     $('#tableD1').find('tr #hidNewProjectNo:eq(' + i + ') input').val(NewProj[i]);
                     $('#tableD1').find('tr #hidNewWeek:eq(' + i + ') input').val(NewWeek[i]);
+                    $('#tableD1').find('tr #hidNewSetNo:eq(' + i + ') input').val(NewSetNo[i]);
                 }
             }
 
@@ -1330,11 +1332,12 @@ function ChangeValueChange(val, e, target) {
 //異動資料工作類別連動(原始資料工作項目控制)
 function ChangeValueChange1(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    var projno = $(target).parent().parent().parent().parent().find('#hidNewProjectNo input').val();
     if (val != '' && val != '0' && changecolumntype == '4') {
         $(target).find('select').empty();
         $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
         TOPCO.showLoading();
-        GetWorkTypes(val, target);
+        GetWorkTypes(val, target, projno);
         return false;
     }
     return true;
@@ -1382,15 +1385,15 @@ function NewProjectValueChange(val, e, target) {
     return true;
 }
 //取得異動資料工作類別
-function GetWorkTypes(workitem,target,val) {
+function GetWorkTypes(workitem, target, projno,val) {
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + workitem,
+        url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + workitem + '&ProjNo=' + projno,
         success: function (result) {
             var data = JSON.parse(result);
 
             $.each(data, function (k, v) {
-                $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2));
+                $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2).attr('setno',v.SetNo));
             });
             TOPCO.showLoading(false);
             if (val === undefined || val === '')
@@ -1472,6 +1475,11 @@ function SetNewWTValue(target) {
         $(target).parent().find('#hidNewWorkType input').val('');
         $(target).parent().find('#hidChangeData2 input').val('');
     }
+    if (systemid === '3' && systemsubid === '4' && (changecolumntype === '4' || changecolumntype === '5')) {
+        $(target).parent().find('#hidNewSetNo input').val($(target).parent().find('#ddlNewWorkType1 select option:selected').attr('setno'));
+    }
+    else
+        $(target).parent().find('#hidNewSetNo input').val('')
 }
 function SetChangeColumnName(target) {
     $(target).parent().find('#hidChangeColumnName input').val($(target).find('input').val());

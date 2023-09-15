@@ -11,6 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.ConstrainedExecution;
 using System.Security.Policy;
+using System.ServiceModel.Activities;
 using System.Text;
 using System.Web;
 using System.Web.UI.Design.WebControls;
@@ -797,14 +798,14 @@ public class FRM036Service
         {
             if (cocode.Equals("H"))
             {
-                sql = string.Format(@"select DPJ245.DOC_DATE, DPJ245.SERINO, DPJ245.SEQ, DPJ245.JOB_TYPE, DPJ245.WK_TYPE, DPJ245.WK_HOUR, DPJ240.MEMO_JOB, DPJ240.MEMO_MATE from DPJ245 
+                sql = string.Format(@"select DPJ245.DOC_DATE,DPJ245.PROJNO, DPJ245.SERINO, DPJ245.SEQ, DPJ245.JOB_TYPE, DPJ245.WK_TYPE, DPJ245.WK_HOUR, DPJ240.MEMO_JOB, DPJ240.MEMO_MATE from DPJ245 
                       inner join DPJ240 on DPJ245.COCODE = DPJ240.COCODE and DPJ245.SERINO = DPJ240.SERINO and DPJ245.DOC_DATE = DPJ240.DOC_DATE 
 		              where DPJ245.COCODE = :cocode and DPJ240.EMPNO = :empno and DPJ245.DOC_DATE = :docdate and DPJ245.PROJNO= :projno and DPJ240.DAILY_NO= :reportno
                       and DPJ240.STATUS not in ('T', 'D') order by DPJ245.SERINO, DPJ245.SEQ asc");
             }
             else
             {
-                sql = string.Format(@"select pjr_detail.DOC_DATE, pjr_detail.SERINO, pjr_detail.SEQ, pjr_detail.JOB_TYPE, pjr_detail.WK_TYPE, pjr_detail.WK_HOUR, pjr_master.MEMO_JOB, pjr_master.MEMO_MATE from pjr_detail 
+                sql = string.Format(@"select pjr_detail.DOC_DATE,pjr_detail.PROJNO, pjr_detail.SERINO, pjr_detail.SEQ, pjr_detail.JOB_TYPE, pjr_detail.WK_TYPE, pjr_detail.WK_HOUR, pjr_master.MEMO_JOB, pjr_master.MEMO_MATE from pjr_detail 
                       inner join pjr_master on pjr_detail.COCODE = pjr_master.COCODE and pjr_detail.SERINO = pjr_master.SERINO and pjr_detail.DOC_DATE = pjr_master.DOC_DATE 
 		              where pjr_detail.COCODE = :cocode and pjr_master.EMPNO = :empno and pjr_detail.DOC_DATE = :docdate and pjr_detail.PROJNO= :projno and pjr_master.DAILY_NO= :reportno
                       and pjr_master.STATUS not in ('T', 'D') order by pjr_detail.SERINO, pjr_detail.SEQ asc");
@@ -820,7 +821,7 @@ public class FRM036Service
             foreach (DataRow row in result.Rows)
             {
                 row["LAYER_DESC1"] = GetWorkItemName(cocode, empno, row["JOB_TYPE"].ToString(), loginUser.UserPwd);
-                row["LAYER_DESC2"] = GetWorkTypeName(cocode, empno, row["WK_TYPE"].ToString(), loginUser.UserPwd);
+                row["LAYER_DESC2"] = GetWorkTypeName(cocode, empno, row["JOB_TYPE"].ToString(), row["WK_TYPE"].ToString(), loginUser.UserPwd);
             }
             return result;
         }
@@ -885,7 +886,7 @@ public class FRM036Service
     /// <param name="worktypeno"></param>
     /// <param name="pwd"></param>
     /// <returns></returns>
-    private string GetWorkTypeName(string cocode, string empno, string worktypeno, string pwd)
+    private string GetWorkTypeName(string cocode, string empno,string setno, string worktypeno, string pwd)
     {
         var stopwatch = Stopwatch.StartNew();
         var result = string.Empty;
@@ -893,7 +894,11 @@ public class FRM036Service
         var _configSrv = new ConfigService();
         var APIName = cocode.Equals("Z") ? "GetZWorkTypeName" : "GetWorkTypeName";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { CoCode = cocode, WorkTypeNo = worktypeno };
+        object postdata = new { };
+        if (cocode.Equals("Z"))
+            postdata = new { CoCode = cocode, SetNo = setno, WorkTypeNo = worktypeno };
+        else
+            postdata = new { CoCode = cocode, WorkTypeNo = worktypeno };
         try
         {
             var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
@@ -1044,7 +1049,7 @@ public class FRM036Service
     /// <param name="loginUser"></param>
     /// <param name="workitemno"></param>
     /// <returns></returns>
-    public DataTable GetWorkTypes(UserInfoModel loginUser,string workitemno)
+    public DataTable GetWorkTypes(UserInfoModel loginUser,string workitemno,string projno)
     {
         var result = string.Empty;
         var cocode = loginUser.CoCode;
@@ -1052,13 +1057,14 @@ public class FRM036Service
         dt.Clear();
         dt.Columns.Add("LAYER_NO2");
         dt.Columns.Add("LAYER_DESC2");
+        dt.Columns.Add("SetNo");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var APIName = cocode.Equals("Z") ? "GetZWorkTypes" : "GetWorkTypes";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
         object postdata = new { };
         if (cocode.Equals("Z"))
-            postdata = new { CoCode = cocode };
+            postdata = new { CoCode = cocode, projno = projno };
         else
             postdata = new { CoCode = cocode, WorkItemNo = workitemno };
         try
@@ -1080,6 +1086,7 @@ public class FRM036Service
                             DataRow row = dt.NewRow();
                             row["LAYER_NO2"] = cocode.Equals("Z") ? item.NO : item.LAYER_NO2;
                             row["LAYER_DESC2"] = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
+                            row["SetNo"] = cocode.Equals("Z") ? item.SetNo : "";
                             dt.Rows.Add(row);
                         }
                     }
@@ -1182,6 +1189,7 @@ public class FRM036Service
         var newjobtype = "";
         var newworktype = "";
         var changedata3 = "";
+        var newsetno = "";
         var changecolumntype = new List<string>();
         var changecolumntypeseq=new List<int>();
 
@@ -1204,6 +1212,7 @@ public class FRM036Service
                     newjobtype = d2.NewJobType;
                     newworktype = d2.NewWorkType;
                     changedata3 = d2.ChangeData3;
+                    newsetno = d2.NewSetNo;
 
                     if (d1.DocSeq == d2.ItemDocSeq)
                     {
@@ -1234,13 +1243,13 @@ public class FRM036Service
                                 editResult = ChangeReportProject(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, newprojno);
                                 break;
                             case "3":
-                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, newjobtype, newworktype, "");
+                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, newjobtype, newworktype, "","");
                                 break;
                             case "4":
-                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, "", newworktype, "");
+                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, "", newworktype, "", newsetno);
                                 break;
                             case "5":
-                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, "", "", changedata3);
+                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, "", "", changedata3, newsetno);
                                 break;
                             case "6":
                                 editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
@@ -1479,14 +1488,18 @@ public class FRM036Service
         return result;
     }
     //異動工作項目、工作類別、工時API
-    private string ChangeReportItem(UserInfoModel loginUser,string cocode, string docdate, string serino, string seq, string workitem, string worktype, string workhour)
+    private string ChangeReportItem(UserInfoModel loginUser,string cocode, string docdate, string serino, string seq, string workitem, string worktype, string workhour,string setno)
     {
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var APIName = cocode.Equals("Z") ? "ChangeZReportItem" : "ChangeReportItem";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedWorkType = worktype, ChangedWorkHour = workhour };
+        object postdata = new { };
+        if (cocode.Equals("Z"))
+            postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedSetNo = setno, ChangedWorkType = worktype, ChangedWorkHour = workhour };
+        else
+            postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedWorkType = worktype, ChangedWorkHour = workhour };
         try
         {
             var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
@@ -1826,6 +1839,7 @@ class WorkTypes
     public string LAYER_DESC2 { get; set; }
     public string NO { get; set; }
     public string DSC { get; set; }
+    public string SetNo { get; set; }
 }
 
 class OriSignUsers
