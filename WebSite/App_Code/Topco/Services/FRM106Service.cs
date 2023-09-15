@@ -38,21 +38,76 @@ public class FRM106Service
     }
 
     //綁定值負責業務
-    public DataTable GetSalesmanEmpNo(string empno)
+    public DataTable GetSalesmanEmpNo(string empno, string cocode)
     {
-        var sql = string.Format(@"
-                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no from dcd003$master d003　
-                  inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-          where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus = '1' and quitdate is null 
-               order by d003.cocode,d003.deptno,d003.empno
-", empno);
-
+        var sql = "";
+        if (empno == "01257" || empno == "03092")
+        {
+            sql = string.Format(@"
+                              select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no from dcd003$master d003　
+                              inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+                              where estatus <> '3' and quitdate is null and (d003.cocode = '{1}' OR d003.cocode IN ('A', 'Z'))
+                       order by d003.cocode,d003.deptno,d003.empno
+        ", empno, cocode);
+        }
+        else {
+            sql = string.Format(@"
+                                select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no from dcd003$master d003　
+                          inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+                  where estatus <> '3' and quitdate is null and d003.cocode = '{1}'
+                       order by d003.cocode,d003.deptno,d003.empno
+        ", empno, cocode);
+        }
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             return ee.ExecuteDataTable(sql);
         }
     }
+
+    //    public DataTable GetSalesmanEmpNo(string empno, string cocode)
+    //    {
+    //        var sql = "";
+    //        if (empno == "01257" || empno == "03092")
+    //        {
+    //            // 可撈取崇越(A)和蘇州崇越(Z)的所有在職同仁
+    //            sql = string.Format(@"
+    //            SELECT d002.deptabbv, d002.deptno, d003.empnamec, d003.empno, d003.ext_no
+    //            FROM dcd003$master d003
+    //            INNER JOIN dcd002$master d002 ON d002.status = '1' 
+    //                AND d002.cocode = d003.cocode 
+    //                AND d002.deptno = d003.deptno
+    //            WHERE (cocode = :cocode OR cocode IN ('A', 'Z')) 
+    //                AND estatus <> '3' 
+    //                AND quitdate IS NULL 
+    //            ORDER BY d003.cocode, d003.deptno, d003.empno
+    //");
+
+
+
+    //        }
+    //        else
+    //        {
+    //            sql = string.Format(@"SELECT d002.deptabbv, d002.deptno, d003.empnamec, d003.empno, d003.ext_no
+    //            FROM dcd003$master d003
+    //            INNER JOIN dcd002$master d002 ON d002.status = '1' 
+    //                AND d002.cocode = d003.cocode 
+    //                AND d002.deptno = d003.deptno
+    //            WHERE cocode = :cocode 
+    //                AND estatus <> '3' 
+    //                AND quitdate IS NULL 
+    //            ORDER BY d003.cocode, d003.deptno, d003.empno
+    //");
+
+    //        }
+
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //        {
+    //            var sqlParams = new { cocode = cocode };
+    //            return ee.ExecuteDataTable(sql, sqlParams);
+    //        }
+    //    }
+
     //起始分機
     public string GetExtNo(string empno)
     {
@@ -224,23 +279,6 @@ GROUP BY FormInstID
             var sqlParams = new { CoCode = CoCode, ContractCode = ContractCode };
             var result = ee.ExecuteScalar(sql, sqlParams);
             return result.ToString();
-        }
-    }
-
-    /// <summary>
-    /// 取得分機號碼
-    /// </summary>
-    /// <param name="empno">工號</param>
-    /// <returns></returns>
-    public string GetExtNo(string cocode,string empno)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            //var sql = string.Format(@"Select empnamec from dcd003$master where cocode=:cocode and empno=:empno");
-            var sql = string.Format(@"select d003.empnamec,d003.empno,d003.ext_no from dcd003$master d003 where empno=:empno");
-            
-            var sqlParams = new { cocode = cocode, empno = empno };
-            return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
         }
     }
 

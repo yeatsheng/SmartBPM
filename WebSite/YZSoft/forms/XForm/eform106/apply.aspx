@@ -70,7 +70,7 @@
                 CaseNumber.Visible = true;
                 lblContractUseTimes.Visible = true;
 
-                PageInit(srv);
+                //PageInit(srv);
             }
             if (ContractRequirementId == "3" || ContractRequirementId == "1")
             {
@@ -529,7 +529,7 @@
         atcLegalEmpNo.DataBind();//沒有sql，邏輯法務承辦人員的資料來源：崇越(A)法務室(部門代號00192)的所有在職同仁
 
         //負責業務
-        atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID);
+        atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID, LoginUser.CoCode);
         atcSalesmanEmpNo.DataBind();
 
 
@@ -2691,7 +2691,12 @@
     </form>
         <script type="text/javascript">
             $(document).ready(function () {
-
+                valueText = {
+                    titleFolioText: '<%= PageLangs.Get("eform106_titleFolioText", "合約撰擬及審閱單 - ")%>',
+                    OtherSideFullNameValueText: '<%= PageLangs.Get("eform106_OtherSideFullNameValueText", "保密")%>',
+                    NeedText: '<%= PageLangs.Get("eform205_MoreAccounts_YES", "需要")%>',
+                    NotNeedText: '<%= PageLangs.Get("eform205_MoreAccounts_NO", "不需要")%>',
+                };
                 //必填欄位
                 validateMsg = {
                     AttachFilesValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","測試附件數量") %>',

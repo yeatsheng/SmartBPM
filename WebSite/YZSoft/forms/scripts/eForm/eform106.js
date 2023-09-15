@@ -38,11 +38,14 @@ function applyDoTransaction(data) {
     var ContractTypeId = frm106['ContractTypeId'];//保密非保密(NOTK/K)
     var space = ' ';
 
-    var titleFolio = "合約撰擬及審閱單 - ";
+
+    /*var titleFolio = "合約撰擬及審閱單 - ";*/
+    var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
     if (ContractTypeId == "K") {
-        var FolioK = titleFolio + OtherSideFullNameValue + "保密" ;
+        //var FolioK = titleFolio + OtherSideFullNameValue + "保密" ;
+        var FolioK = titleFolio + OtherSideFullNameValue + valueText["OtherSideFullNameValueText"];
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioK);
     }
     else if (ContractTypeId == "NOTK") {
