@@ -27,7 +27,9 @@ function applyDoTransaction(data) {
     var txtApplyProveEmpNo = element.querySelector("input").value;
     TOPCO.setFormValue('FRM056', 'ApplyProveEmpNo', txtApplyProveEmpNo);
 
-    TOPCO.setFormValue('FRM056', 'DestinationUserB', resultData.txtApplyProveEmpNo);//一併塞到DestinationUserB給流程用
+    
+    var GetALLHRData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=GetALLHR', data['FormData']);
+    TOPCO.setFormValue('FRM056', 'DestinationUserB', GetALLHRData.txtApplyProveEmpNo);//一併塞到DestinationUserB給流程用
 
     var titleFolio = frm056['ApplyProveEmpName'] + "：服務證明單";
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);

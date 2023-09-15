@@ -45,7 +45,7 @@ public class eForm056 : YZServiceHandler
         {
             success = true,
             DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
+            //DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
         };
     }
 
@@ -59,7 +59,7 @@ public class eForm056 : YZServiceHandler
     {
         public bool success { get; set; }
         public string DestinationUserA { get; set; }
-        public string DestinationUserB { get; set; }
+        //public string DestinationUserB { get; set; }
         
     }
     public object GetEndServiceDate(HttpContext context)
