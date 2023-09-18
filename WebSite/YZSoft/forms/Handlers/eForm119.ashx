@@ -1,4 +1,5 @@
-﻿<%@ WebHandler Language="C#" Class="eForm119" %>
+﻿using System.Collections.Generic;
+<%@ WebHandler Language="C#" Class="eForm119" %>
 
 using System;
 using System.Web;
@@ -18,11 +19,13 @@ public class eForm119 : YZServiceHandler
     private readonly FRM119Service _frmSrv;
     private readonly IMsgService _msgSrv;
     private readonly ILogService _logSrv;
+    private readonly ProcessService _procSrv;
 
     public eForm119()
     {
         _dbSrv = new DbService();
         _frmSrv = new FRM119Service(_dbSrv);
+        _procSrv = new ProcessService();
         _msgSrv = new MsgService();
         _logSrv = new LogService();
     }
@@ -115,11 +118,36 @@ public class eForm119 : YZServiceHandler
         {
             checkType = _frmSrv.insertSQLApplyType2(formData);
         }
-        checkType = false;//測試使用
         return new { checkType };
     }
 
+    /// <summary>
+    /// 是否為離職人員
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    ///  
+    public object GetIsEmployeeQuit(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form119Data>();
+        List<string> nextUserList = new List<string>();
+        nextUserList = formData.FRM119_D3ContactEmpList.ContactEmpList.Split(',').ToList();
+        for (int i = 0; i < nextUserList.Count; i++)
+        {
+            string cocode = formData.FRM119_D3ContactEmpList.CoCode.ToString();
+            string cosignUser = nextUserList[i].ToString();
+            Boolean checkType = _procSrv.IsEmployeeQuit(cocode, cosignUser);
+            if (checkType == true)//true - 離職
+            {
+                nextUserList.Remove(cosignUser);
+            }
+        }
 
+        return nextUserList;
+    }
 
     #endregion
 

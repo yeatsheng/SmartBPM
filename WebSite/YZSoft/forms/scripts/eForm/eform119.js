@@ -14,27 +14,49 @@
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
-        //待確認
-        //TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
-        //若申請人與窗口人員不同且會簽人員不包含窗口人員，會簽人員欄位第一位插入窗口人員
-        //if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm119['ContactEmpNo'] && cosignusers.indexOf(frm119['ContactEmpNo']) == -1) {
-        //    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
-        //        CosignUser: frm119['ContactEmpNo'],
-        //        CosignUserName: frm119['ContactEmpName']
-        //    });
-        //}
-        //待確認 End
-        var frm110_D3 = data['FormData']['FRM119_D3'];
-        if (frm110_D3.length > 0) {
-            for (var i = 0; i < frm110_D3.length; i++) {
-                TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
-                    CosignUser: frm110_D3[i]['ContactEmpNo'],
-                    CosignUserName: frm110_D3[i]['ContactEmpName']
-                });
+        if (frm119.ApplyType == '2') {//異動資料時才補足
+            var frm119_D3 = data['FormData']['FRM119_D3'];
+            if (frm119_D3.length > 0) {
+                var ContactEmpNoArray = $.map(frm119_D3, function (item) { return item.ContactEmpNo; })//取得物件的每個陣列值
+                var resultDistinctArray = Array.from(new Set(ContactEmpNoArray));//排除重複的值
+                var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
+                //resultNullArray.push('04936');//離職測試
+                //排除離職人員
+                var dataContactEmp = { FRM119_D3ContactEmpList: { CoCode: YZSoft.LoginUser.CoCode, ContactEmpList: resultNullArray.toString() } };
+                var resultDataEmpQuit = TOPCO.ajax('../../Handlers/eForm119.ashx?method=GetIsEmployeeQuit', dataContactEmp);
+                if (resultDataEmpQuit == null) {
+                    return false;
+                }
+
+                for (var i = 0; i < frm119_D3.length; i++) {
+                    if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm119_D3[i]['ContactEmpNo']) {
+                        var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//避免夾暫存重複加入
+                        if (resultDataEmpQuit.indexOf(frm119_D3[i]['ContactEmpNo']) != -1 && CosignUserArray.indexOf(frm119_D3[i]['ContactEmpNo']) == -1) {
+                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+                                CosignUser: frm119_D3[i]['ContactEmpNo'],
+                                CosignUserName: frm119_D3[i]['ContactEmpName']
+                            });
+                        }
+
+                    }
+                }
             }
         }
+    }
+    //使用者帳號申請-顯示提示訊息
+    if ($('#hidBpStation').val() == 'FINISH') {
+        var checkType;
+        if (frm119.ApplyType == '1') {
+            //{ B2B網址 } || { 帳號總號 } || { 個別帳號 } 已更新申請執行之作業範圍!
+            var msg = '';
+            var frm119_D1 = data['FormData']['FRM119_D1'];
+            for (var i = 0; i < frm119_D1.length; i++) {
+                msg += ('{' + frm119_D1[i].B2BUrl + '} || {' + frm119_D1[i].AccountName + '} || {' + frm119_D1[i].SubAccountName + '} ' + validateMsg['UpdataWorkScopeItemValue'] + '\n');
+            }
 
-
+            checkType = confirm(msg);
+            if (!checkType) return false;
+        }
     }
 
     var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=DoTransaction', data['FormData']);
@@ -42,7 +64,6 @@
     if (resultData == null) {
         return false;
     }
-
     //更新各節點簽核人員
     for (let i = 0; i < Object.keys(resultData).length; i++) {
         var key = Object.keys(resultData)[i];
@@ -89,8 +110,6 @@ function validation(data) {//FRM119
 function validationD1(data) {
     var msg = '';
     var frm119_D1 = data['FormData']['FRM119_D1'];
-    var checkCount1 = 0;
-    var checkCount2 = 0;
     $("div[id=lblB2BTitle1]").find('span').removeClass('font-red');
     $("div[id=lblB2BTitle2]").find('span').removeClass('font-red');
 
@@ -242,16 +261,21 @@ function validationD3(data) {
 //申請項目-UI控制
 function ApplyTypeChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    if (val == '1') {//新增使用人員
+    if (val == '1') {//控制申請項目UI-新增使用人員
         $('#dviApplyType1').removeClass('d-none');
         $('#dviApplyType2').addClass('d-none');
         $('#divApplyTypeUI').addClass('d-none');
-        //2023.08.29
         $('#divTDGon1').addClass('d-none');
         $('#divTDGon3').addClass('d-none');
-
-    } else if (val == '2') {//異動窗口人員
-        if (agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom() == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位
+    } else if (val == '2') {//控制申請項目UI-異動窗口人員
+        var BlockCount = 0;
+        if (agent['FormTablesByName']['FRM119_D3'].Rows.length > 0 && $('#hidDataTid').val() != undefined) {//避免經辦夾、代辦夾無法使用 agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom()
+            BlockCount = agent['FormTablesByName']['FRM119_D3'].Rows.length;
+        } else {//發單、暫存夾
+            BlockCount = agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom();
+        }
+        //if (agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom() == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位 //待刪除
+        if (BlockCount == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位
             $('#divTDGon1').addClass('d-none');
             $('#divTDGon3').addClass('d-none');
         } else {
@@ -261,33 +285,23 @@ function ApplyTypeChange(val, e, target) {
         $('#dviApplyType1').addClass('d-none');
         $('#dviApplyType2').removeClass('d-none');
         $('#divApplyTypeUI').removeClass('d-none');
-
     }
-    if ($('#hidBpStation').val() == '') {
-
+    //清除切換申請項目時控件變數與狀態
+    //if ($('#hidBpStation').val() == '') {
+    if ($('#hidDataTid').val() == undefined) {
         $("input:checkbox[name^='cbxB2BAccount_']").prop('checked', false);
         $("input:checkbox[name^='cbxWorkScope1']").prop('checked', false);
         $("input:checkbox[name^='cbxWorkScope2']").prop('checked', false);
         $('#txtRemarks input').val('');
-
-        agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
-        agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
-
-        $('input[name^=UcAtcB2BNameInfo]').val('');
-        //異動窗口人員
-        $('input[name^=UAtcChangeContact]').val('');
-        $('#hidChangeContactEmpNo input').val('');
-        $('#hidChangeContactEmpName input').val('');
-        $('#hidChangeContactCoCode input').val('');
-        $('#hidChangeContactDeptNo input').val('');
-        $('#hidChangeContactDeptName input').val('');
-
-        $('#lblChangeContactEmail span').text('');
-
-        $('#txtChangeReason input').val('');
-        $('#txtChangeB2BUrl input').val('');
-        $('#txtChangeAccountName input').val('');
-        $('#txtChangeSubAccountName input').val('');
+        if (val == '1') {//新增使用人員
+            agent.findGridFromTableName('', 'FRM119_D3').clearBlocks();
+        } else if (val == '2') {//異動窗口人員
+            agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
+            agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
+            if (agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom() == 0) {
+                addD3Row();
+            }
+        }
     }
 
     return true;
@@ -295,11 +309,63 @@ function ApplyTypeChange(val, e, target) {
 //異動作業-UI控制
 function ChangeTypeChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    $(target).parent().parent().parent().find('#atcB2BName input').val('');//atcB2BName (清除暫存)
+    var $this = $(target).parent().parent().parent();
+    //if ($('#hidBpStation').val() == '') {
+    if ($('#hidDataTid').val() == undefined) {
+        //清除非必要參數(公司/網域名稱)
+        //$($this).find('#atcB2BName input').val('');
+        $($this).find('#lblB2BUrl span').text('');
+        $($this).find('#lblAccountName span').text('');
+        $($this).find('#lblSubAccountName span').text('');
+        $($this).find('#lblContactEmpName span').text('');
+        $($this).find('#lblContactEmpName span').text('');
+        //清除非必要參數(異動窗口人員)
+        $($this).find('#hidContactCoCode input').val('');
+        $($this).find('#hidContactDeptNo input').val('');
+        $($this).find('#hidContactDeptName input').val('');
+        $($this).find('#hidContactEmpNo input').val('');
+        $($this).find('#hidContactEmpName input').val('');
+        $($this).find('#lblContactEmail span').text('');
+        //清除非必要參數(異動後窗口人員)
+        $($this).find('#hidChangeContactCoCode input').val('');
+        $($this).find('#hidChangeContactDeptNo input').val('');
+        $($this).find('#hidChangeContactEmpNo input').val('');
+        //$($this).find('#hidChangeContactEmpName input').val('');
+        $($this).find('#hidChangeContactDeptName input').val('');
+        $($this).find('#lblChangeContactEmail span').text('');
+        //清除非必要參數(異動B2B網址儲存欄位)
+        $($this).find('#txtChangeB2BUrl input').val('');
+        //清除非必要參數(異動帳號儲存欄位)
+        $($this).find('#txtChangeAccountName input').val('');
+        $($this).find('#txtChangeSubAccountName input').val('');
+        //清除非必要參數(異動原因儲存欄位)
+        $($this).find('#txtChangeReason input').val('');
+        $($this).find('input[name^=UcAtcB2BNameInfo]').val('');
+        $($this).find('input[name^=UcAtcChangeContact]').val('');
+        //清除紅色提示字
+        $("div[id=lblB2BNameTitle]").removeClass('font-red');
+        $("span[id=lblChangeAccountNameTitle1]").removeClass('font-red');
+        $("span[id=lblChangeAccountNameTitle2]").removeClass('font-red');
+        $("div[id=lblChangeReasonTitle]").find('span').removeClass('font-red');
 
-    if (agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom() == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位
-        //divTDGon1
-        //divTDGon3
+        $("span[id=lblChangeContactEmpTitle1]").removeClass('font-red');
+        $("span[id=lblChangeContactEmpTitle2]").removeClass('font-red');
+
+
+        $("span[id=lblChangeB2BUrlTitle1]").removeClass('font-red');
+        $("span[id=lblChangeB2BUrlTitle2]").removeClass('font-red');
+
+        $("span[id=lblChangeSubAccountNameTitle1]").removeClass('font-red');
+        $("span[id=lblChangeSubAccountNameTitle2]").removeClass('font-red');
+    }
+    var BlockCount = 0;
+    if (agent['FormTablesByName']['FRM119_D3'].Rows.length > 0 && $('#hidDataTid').val() != undefined) {//避免經辦夾、代辦夾無法使用 agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom()
+        BlockCount = agent['FormTablesByName']['FRM119_D3'].Rows.length;
+    } else {//發單、暫存夾
+        BlockCount = agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom();
+    }
+    //if (agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom() == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位
+    if (BlockCount == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位
         $('#divTDGon1').addClass('d-none');
         $('#divTDGon3').addClass('d-none');
         $('#tableD3').find('#divGno').addClass('d-none');
@@ -309,138 +375,66 @@ function ChangeTypeChange(val, e, target) {
         $('#divTDGon3').removeClass('d-none');
         $('#tableD3').find('#divGno').removeClass('d-none');
         $('#tableD3').find('#divDel').removeClass('d-none');
-
     }
-
+    //清除切換異動作業時的控件變數與狀態
     if (val == '1') {//異動窗口人員
-        $(target).parent().parent().parent().find('#lblB2BUrlTitle1').addClass('d-none');
-        $(target).parent().parent().parent().find('#lblB2BUrlTitle2').removeClass('fw-bold');
-        $(target).parent().parent().parent().find('#divChangeB2BUrl').addClass('d-none');
+        $($this).find('#lblB2BUrlTitle1').addClass('d-none');
+        $($this).find('#lblB2BUrlTitle2').removeClass('fw-bold');
+        $($this).find('#divChangeB2BUrl').addClass('d-none');
 
-        $(target).parent().parent().parent().find('#lblAccountNameTitle1').addClass('d-none');
-        $(target).parent().parent().parent().find('#lblSubAccountNameTitle1').addClass('d-none');
-        $(target).parent().parent().parent().find('#lblAccountNameTitle2').removeClass('fw-bold');
-        $(target).parent().parent().parent().find('#lblSubAccountNameTitle2').removeClass('fw-bold');
+        $($this).find('#lblAccountNameTitle1').addClass('d-none');
+        $($this).find('#lblSubAccountNameTitle1').addClass('d-none');
+        $($this).find('#lblAccountNameTitle2').removeClass('fw-bold');
+        $($this).find('#lblSubAccountNameTitle2').removeClass('fw-bold');
 
-        $(target).parent().parent().parent().find('#dviContactEmpName').removeClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeContactEmp').removeClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeAccountName').addClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeReason').insertAfter($(target).parent().parent().parent().find('#divChangeContactEmp'));
-        $(target).parent().parent().parent().find('input[name^=UcAtcB2BNameInfo]').val('');
-        //清除非必要參數(異動B2B網址儲存欄位)
-        $(target).parent().parent().parent().find('#txtChangeB2BUrl input').val('');//txtChangeB2BUrl
-
-        //清除非必要參數(異動帳號儲存欄位)
-        $(target).parent().parent().parent().find('#txtChangeAccountName input').val('');//txtChangeAccountName
-        $(target).parent().parent().parent().find('#txtChangeSubAccountName input').val('');//txtChangeSubAccountName
-
+        $($this).find('#dviContactEmpName').removeClass('d-none');
+        $($this).find('#divChangeContactEmp').removeClass('d-none');
+        $($this).find('#divChangeAccountName').addClass('d-none');
+        $($this).find('#divChangeReason').insertAfter($($this).find('#divChangeContactEmp'));
     } else if (val == '2') {//刪除帳號
-        $(target).parent().parent().parent().find('#lblB2BUrlTitle1').addClass('d-none');
-        $(target).parent().parent().parent().find('#lblB2BUrlTitle2').removeClass('fw-bold');
-        $(target).parent().parent().parent().find('#divChangeB2BUrl').addClass('d-none');
+        $($this).find('#lblB2BUrlTitle1').addClass('d-none');
+        $($this).find('#lblB2BUrlTitle2').removeClass('fw-bold');
+        $($this).find('#divChangeB2BUrl').addClass('d-none');
 
-        $(target).parent().parent().parent().find('#lblAccountNameTitle1').addClass('d-none');
-        $(target).parent().parent().parent().find('#lblSubAccountNameTitle1').addClass('d-none');
-        $(target).parent().parent().parent().find('#lblAccountNameTitle2').removeClass('fw-bold');
-        $(target).parent().parent().parent().find('#lblSubAccountNameTitle2').removeClass('fw-bold');
+        $($this).find('#lblAccountNameTitle1').addClass('d-none');
+        $($this).find('#lblSubAccountNameTitle1').addClass('d-none');
+        $($this).find('#lblAccountNameTitle2').removeClass('fw-bold');
+        $($this).find('#lblSubAccountNameTitle2').removeClass('fw-bold');
 
-        $(target).parent().parent().parent().find('#dviContactEmpName').addClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeContactEmp').addClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeAccountName').addClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeReason').insertAfter($(target).parent().parent().parent().find('#divChangeContactEmp'));
-        $(target).parent().parent().parent().find('input[name^=UcAtcB2BNameInfo]').val('');
-
-        //清除非必要參數(異動窗口人員)
-        $(target).parent().parent().parent().find('#hidContactCoCode input').val('');//ContactCoCode
-        $(target).parent().parent().parent().find('#hidContactDeptNo input').val('');//hidContactDeptNo
-        $(target).parent().parent().parent().find('#hidContactDeptName input').val('');//hidContactDeptName
-        $(target).parent().parent().parent().find('#hidContactEmpNo input').val('');//hidContactEmpNo
-        $(target).parent().parent().parent().find('#hidContactEmpName input').val('');//hidContactEmpName
-        $(target).parent().parent().parent().find('#lblContactEmail span').text('');//lblContactEmail
-
-        $(target).parent().parent().parent().find('#hidChangeContactCoCode input').val('');//hidChangeContactCoCode
-        $(target).parent().parent().parent().find('#hidChangeContactDeptNo input').val('');//hidChangeContactDeptNo
-        $(target).parent().parent().parent().find('#hidChangeContactEmpNo input').val('');//hidChangeContactEmpNo
-        $(target).parent().parent().parent().find('#hidChangeContactEmpName input').val('');//hidChangeContactEmpName
-
-        //清除非必要參數(異動B2B網址儲存欄位)
-        $(target).parent().parent().parent().find('#txtChangeB2BUrl input').val('');//txtChangeB2BUrl
-
-        //清除非必要參數(異動帳號儲存欄位)
-        $(target).parent().parent().parent().find('#txtChangeAccountName input').val('');//txtChangeAccountName
-        $(target).parent().parent().parent().find('#txtChangeSubAccountName input').val('');//txtChangeSubAccountName
-
+        $($this).find('#dviContactEmpName').addClass('d-none');
+        $($this).find('#divChangeContactEmp').addClass('d-none');
+        $($this).find('#divChangeAccountName').addClass('d-none');
+        $($this).find('#divChangeReason').insertAfter($($this).find('#divChangeContactEmp'));
     } else if (val == '3') {//異動B2B網址
-        $(target).parent().parent().parent().find('#lblB2BUrlTitle1').removeClass('d-none');
-        $(target).parent().parent().parent().find('#lblB2BUrlTitle2').addClass('fw-bold');
-        $(target).parent().parent().parent().find('#divChangeB2BUrl').removeClass('d-none');
+        $($this).find('#lblB2BUrlTitle1').removeClass('d-none');
+        $($this).find('#lblB2BUrlTitle2').addClass('fw-bold');
+        $($this).find('#divChangeB2BUrl').removeClass('d-none');
 
-        //$(target).parent().parent().parent().find('#lblAccountNameTitle1').removeClass('d-none');
-        //$(target).parent().parent().parent().find('#lblSubAccountNameTitle1').removeClass('d-none');
-        //$(target).parent().parent().parent().find('#lblAccountNameTitle2').removeClass('fw-bold');
-        //$(target).parent().parent().parent().find('#lblSubAccountNameTitle2').removeClass('fw-bold'); 
+        $($this).find('#lblAccountNameTitle1').addClass('d-none');
+        $($this).find('#lblSubAccountNameTitle1').addClass('d-none');
+        $($this).find('#lblAccountNameTitle2').removeClass('fw-bold');
+        $($this).find('#lblSubAccountNameTitle2').removeClass('fw-bold');
 
-        $(target).parent().parent().parent().find('#dviContactEmpName').addClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeContactEmp').addClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeAccountName').addClass('d-none');
+        $($this).find('#dviContactEmpName').addClass('d-none');
+        $($this).find('#divChangeContactEmp').addClass('d-none');
+        $($this).find('#divChangeAccountName').addClass('d-none');
 
-        $(target).parent().parent().parent().find('#divChangeReason').insertAfter($(target).parent().parent().parent().find('#divChangeB2BUrl'));
-        $(target).parent().parent().parent().find('input[name^=UcAtcB2BNameInfo]').val('');
-
-        //清除非必要參數(異動窗口人員)
-        $(target).parent().parent().parent().find('#hidContactCoCode input').val('');//ContactCoCode
-        $(target).parent().parent().parent().find('#hidContactDeptNo input').val('');//hidContactDeptNo
-        $(target).parent().parent().parent().find('#hidContactDeptName input').val('');//hidContactDeptName
-        $(target).parent().parent().parent().find('#hidContactEmpNo input').val('');//hidContactEmpNo
-        $(target).parent().parent().parent().find('#hidContactEmpName input').val('');//hidContactEmpName
-        $(target).parent().parent().parent().find('#lblContactEmail span').text('');//lblContactEmail
-
-        $(target).parent().parent().parent().find('#hidChangeContactCoCode input').val('');//hidChangeContactCoCode
-        $(target).parent().parent().parent().find('#hidChangeContactDeptNo input').val('');//hidChangeContactDeptNo
-        $(target).parent().parent().parent().find('#hidChangeContactEmpNo input').val('');//hidChangeContactEmpNo
-        $(target).parent().parent().parent().find('#hidChangeContactEmpName input').val('');//hidChangeContactEmpName
-
-        //清除非必要參數(異動帳號儲存欄位)
-        $(target).parent().parent().parent().find('#txtChangeAccountName input').val('');//txtChangeAccountName
-        $(target).parent().parent().parent().find('#txtChangeSubAccountName input').val('');//txtChangeSubAccountName
-
+        $($this).find('#divChangeReason').insertAfter($($this).find('#divChangeB2BUrl'));
     } else if (val == '4') {//異動帳號
-        $(target).parent().parent().parent().find('#lblB2BUrlTitle1').addClass('d-none');
-        $(target).parent().parent().parent().find('#lblB2BUrlTitle2').removeClass('fw-bold');
-        $(target).parent().parent().parent().find('#divChangeB2BUrl').addClass('d-none');
+        $($this).find('#lblB2BUrlTitle1').addClass('d-none');
+        $($this).find('#lblB2BUrlTitle2').removeClass('fw-bold');
+        $($this).find('#divChangeB2BUrl').addClass('d-none');
 
-        $(target).parent().parent().parent().find('#lblAccountNameTitle1').removeClass('d-none');
-        $(target).parent().parent().parent().find('#lblSubAccountNameTitle1').removeClass('d-none');
-        $(target).parent().parent().parent().find('#lblAccountNameTitle2').addClass('fw-bold');
-        $(target).parent().parent().parent().find('#lblSubAccountNameTitle2').addClass('fw-bold');
+        $($this).find('#lblAccountNameTitle1').removeClass('d-none');
+        $($this).find('#lblSubAccountNameTitle1').removeClass('d-none');
+        $($this).find('#lblAccountNameTitle2').addClass('fw-bold');
+        $($this).find('#lblSubAccountNameTitle2').addClass('fw-bold');
 
-        $(target).parent().parent().parent().find('#dviContactEmpName').addClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeContactEmp').addClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeAccountName').removeClass('d-none');
-        $(target).parent().parent().parent().find('#divChangeReason').insertAfter($(target).parent().parent().parent().find('#divChangeContactEmp'));
-        $(target).parent().parent().parent().find('input[name^=UcAtcB2BNameInfo]').val('');
-
-        //清除非必要參數(異動窗口人員)
-        $(target).parent().parent().parent().find('#hidContactCoCode input').val('');//ContactCoCode
-        $(target).parent().parent().parent().find('#hidContactDeptNo input').val('');//hidContactDeptNo
-        $(target).parent().parent().parent().find('#hidContactDeptName input').val('');//hidContactDeptName
-        $(target).parent().parent().parent().find('#hidContactEmpNo input').val('');//hidContactEmpNo
-        $(target).parent().parent().parent().find('#hidContactEmpName input').val('');//hidContactEmpName
-        $(target).parent().parent().parent().find('#lblContactEmail span').text('');//lblContactEmail
-
-        $(target).parent().parent().parent().find('#hidChangeContactCoCode input').val('');//hidChangeContactCoCode
-        $(target).parent().parent().parent().find('#hidChangeContactDeptNo input').val('');//hidChangeContactDeptNo
-        $(target).parent().parent().parent().find('#hidChangeContactEmpNo input').val('');//hidChangeContactEmpNo
-        $(target).parent().parent().parent().find('#hidChangeContactEmpName input').val('');//hidChangeContactEmpName
-
-        //清除非必要參數(異動B2B網址儲存欄位)
-        $(target).parent().parent().parent().find('#txtChangeB2BUrl input').val('');//txtChangeB2BUrl
-
+        $($this).find('#dviContactEmpName').addClass('d-none');
+        $($this).find('#divChangeContactEmp').addClass('d-none');
+        $($this).find('#divChangeAccountName').removeClass('d-none');
+        $($this).find('#divChangeReason').insertAfter($($this).find('#divChangeContactEmp'));
     }
-
-
-
-
 
     return true;
 }
@@ -467,7 +461,8 @@ function atcB2BNameValueChange(e, row, text) {//UcAtcChangeContact擴充套件�
         $($this).parent().parent().find('#lblB2BUrl span').text(row.B2BURL);
         $($this).parent().parent().find('#lblAccountName span').text(row.ACCOUNTNAME);
         $($this).parent().parent().find('#lblSubAccountName span').text(row.SUBACCOUNTNAME);
-
+        $($this).find('#hidContactEmpNo input').val(row.CONTACTEMPNO);
+        $($this).find('#hidContactEmpName input').val(row.CONTACTEMPNAME);//窗口人員
         if ($($this).parent().parent().find('#ddlChangeType option:selected').val() == '1') {
 
             $($this).parent().parent().find('#lblContactEmpName span').text(row.CONTACTEMPNAME);// 異動前窗口人員
@@ -476,8 +471,7 @@ function atcB2BNameValueChange(e, row, text) {//UcAtcChangeContact擴充套件�
             $($this).find('#hidContactCoCode input').val(row.CONTACTCOCODE);
             $($this).find('#hidContactDeptNo input').val(row.CONTACTDEPTNO);
             $($this).find('#hidContactDeptName input').val(row.CONTACTDEPTNAME);
-            $($this).find('#hidContactEmpNo input').val(row.CONTACTEMPNO);
-            $($this).find('#hidContactEmpName input').val(row.CONTACTEMPNAME);//窗口人員
+
         }
     } else {
         $($this).parent().parent().find('#lblB2BUrl span').text('');
@@ -515,6 +509,8 @@ function atcChangeContactValueChange(e, row, text) {//UcAtcChangeContact擴充�
         $($this).find('#hidChangeContactDeptName input').val(row.DEPTABBV);
         $($this).parent().find('#lblChangeContactEmail span').text(row.MAILBOX);
     } else {
+        $($this).find('#hidChangeContactEmpNo input').val('');
+        $($this).find('#hidChangeContactEmpName input').val('');
         $($this).find('#hidChangeContactCoCode input').val('');
         $($this).find('#hidChangeContactDeptNo input').val('');
         $($this).find('#hidChangeContactDeptName input').val('');
@@ -536,6 +532,7 @@ function initD3AutoComplete(data) {
         console.log('initD3_B2B:' + realId);
 
         $('#tableD3').find('tr #divAtcB2BNameData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].B2BName);
+        $('#tableD3').find('tr #lblContactEmpName:eq(' + i + ') span').text(data[i].ContactEmpName);
 
         var $trAtcSourceData = $('#tableD3').find('tr #ddlChangeType:eq(' + i + ')').parent().parent().parent();
         var $tableAtcSourceData = $trAtcSourceData.find('div#divAtcChangeContact table');
@@ -613,7 +610,9 @@ function init_WorkScopeItemData(data, disableType) {
         }
 
     }
-    GetCheckBoxListInput();//依照勾選資料產生FRM119_D2
+    if ($('#hidDataTid').val() == undefined) {//解決經辦夾、代辦夾異常問題
+        GetCheckBoxListInput();//依照勾選資料產生FRM119_D2
+    }
 }
 
 ///取得窗口申請執行之作業範圍勾選的清單(input版本)

@@ -38,8 +38,8 @@ public class FRM119Service
         List<string> nextUserList = new List<string>();
         //移除申請人
         nextUserList = nextUser.Split(';').ToList();
-        nextUserList.Add("04936");//測試離職人員
-        nextUserList.Add("02042");//測試重複人員
+        //nextUserList.Add("04936");//測試離職人員
+        //nextUserList.Add("02042");//測試重複人員
         nextUserList.Remove(formData.APP_EFORM_COMMON.ApplyEmpNo);
         //移除重複人員
         nextUserList = nextUserList.Distinct().ToList();
@@ -322,8 +322,8 @@ public class FRM119Service
                     }
                 }
 
-                ee.Rollback();//測試代碼
-                //ee.Commit();
+                //ee.Rollback();//測試代碼
+                ee.Commit();
                 return true;
             }
             catch (Exception ex)
