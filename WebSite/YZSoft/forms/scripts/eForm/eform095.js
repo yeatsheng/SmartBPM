@@ -195,6 +195,7 @@ function ApplyTypeChange(val, str, el) {
         $("div[id=txtApplyTypeName]").find('input').val('');
         $("#ReportClass2").show();
     }
+    $("div[id=txtApplyScript]").find('textarea').val('');
     return val;
 } 
 function ReportClassChange(val, str, el) {
@@ -262,6 +263,7 @@ function ReportClassChange(val, str, el) {
         $("div[id=txtReportClass]").find('input').val('');
         $("div[id=txtReportClassName]").find('input').val('');
     }
+    $("div[id=txtApplyScript]").find('textarea').val('');
     return val;
 }
 function CalWriteDate() {
