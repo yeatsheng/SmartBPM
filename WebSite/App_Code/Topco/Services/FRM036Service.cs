@@ -1243,7 +1243,7 @@ public class FRM036Service
                                     break;
                                 case "2":
                                     editResult = ChangeReportProject(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, newprojno);
-                                    statisticResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, newjobtype, newworktype, changedata3, newsetno);
+                                    statisticResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, "", newworktype, changedata3, newsetno);
                                     break;
                                 case "6":
                                     editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());

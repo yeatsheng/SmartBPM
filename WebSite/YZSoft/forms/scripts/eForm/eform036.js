@@ -172,34 +172,34 @@ function validation(data) {
                             return false;
                         }
                     }
-                    if (changecolumntype === '4') {
-                        if ($.trim($oldworktype.val()) === $.trim($newworktype1.val())) {
-                            msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
-                            result = false;
-                            if (msg != '') alert(msg);
-                            return false;
-                        }
-                        if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype1.val() === '0') {
-                            msg += (validateMsg['ChooseDataValue'] + '\n');
-                            result = false;
-                            if (msg != '') alert(msg);
-                            return false;
-                        }
-                    }
-                    if (changecolumntype === '5') {
-                        if ($.trim($sourcedata3.val()) === $.trim($changedata3.val())) {
-                            msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
-                            result = false;
-                            if (msg != '') alert(msg);
-                            return false;
-                        }
-                        if ($changedata3.val() === '0') {
-                            msg += (validateMsg['ChooseDataValue'] + '\n');
-                            result = false;
-                            if (msg != '') alert(msg);
-                            return false;
-                        }
-                    }
+                    //if (changecolumntype === '4') {
+                    //    if ($.trim($oldworktype.val()) === $.trim($newworktype1.val())) {
+                    //        msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
+                    //        result = false;
+                    //        if (msg != '') alert(msg);
+                    //        return false;
+                    //    }
+                    //    if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype1.val() === '0') {
+                    //        msg += (validateMsg['ChooseDataValue'] + '\n');
+                    //        result = false;
+                    //        if (msg != '') alert(msg);
+                    //        return false;
+                    //    }
+                    //}
+                    //if (changecolumntype === '5') {
+                    //    if ($.trim($sourcedata3.val()) === $.trim($changedata3.val())) {
+                    //        msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
+                    //        result = false;
+                    //        if (msg != '') alert(msg);
+                    //        return false;
+                    //    }
+                    //    if ($changedata3.val() === '0') {
+                    //        msg += (validateMsg['ChooseDataValue'] + '\n');
+                    //        result = false;
+                    //        if (msg != '') alert(msg);
+                    //        return false;
+                    //    }
+                    //}
                 }
             }
             var issamechangecolumntype = changecolumntypearr.filter((el, index) => {
