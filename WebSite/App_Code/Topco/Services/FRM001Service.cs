@@ -29,32 +29,32 @@ public class FRM001Service
         var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
         var bpChainId = "";
 
-        switch (formData.APP_EFORM_COMMON.Cocode)
+        if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z") || formData.APP_EFORM_COMMON.Cocode.StartsWith("P"))
         {
-            case "T":
-            case "Z":
-            case "P":
-                if (formData.FRM001.AreaId.Equals("1"))
-                {
-                    bpChainId = "supers-3";
-                }
-                else if (formData.FRM001.AreaId.Equals("2"))
-                {
-                    bpChainId = "supers-1";
-                }
-                break;
-            case "M":
+            if (formData.FRM001.AreaId.Equals("1"))
+            {
                 bpChainId = "supers-3";
-                break;
-            default:
+            }
+            else if (formData.FRM001.AreaId.Equals("2"))
+            {
                 bpChainId = "supers-1";
-                break;
+            }
+        }
+        else if (formData.APP_EFORM_COMMON.Cocode.StartsWith("M"))
+        {
+            bpChainId = "supers-3";
+        }
+        else
+        {
+            bpChainId = "supers-1";
         }
 
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+
+
     /// <summary>
     /// 取得相關會簽人員的簽核資訊
     /// </summary>
