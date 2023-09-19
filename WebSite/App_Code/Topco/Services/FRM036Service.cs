@@ -1233,31 +1233,48 @@ public class FRM036Service
 
                         docdate = (d2docseq != 0 && d2.DocSeq > d2docseq) ? d1.NewDocDate : d1.OldDocDate;
 
-                        switch (d2.ChangeColumnType)
+                        if(formData.FRM036.CoCode.Equals("Z"))
                         {
-                            case "1":
-                                editResult = ChangeReportDate(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, Convert.ToDateTime(changedata1).ToString("yyyyMMdd"));
-                                statisticResult = ChangeReportStatisticDate(loginUser, formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
-                                break;
-                            case "2":
-                                editResult = ChangeReportProject(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, newprojno);
-                                break;
-                            case "3":
-                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, newjobtype, newworktype, "","");
-                                break;
-                            case "4":
-                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, "", newworktype, "", newsetno);
-                                break;
-                            case "5":
-                                editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, "", "", changedata3, newsetno);
-                                break;
-                            case "6":
-                                editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
-                                break;
-                            case "7":
-                                editResult = ChangeReportSuggest(loginUser,serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
-                                break;
+                            switch (d2.ChangeColumnType)
+                            {
+                                case "1":
+                                    editResult = ChangeReportDate(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, Convert.ToDateTime(changedata1).ToString("yyyyMMdd"));
+                                    statisticResult = ChangeReportStatisticDate(loginUser, formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
+                                    break;
+                                case "2":
+                                    editResult = ChangeReportProject(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, newprojno);
+                                    statisticResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, newjobtype, newworktype, changedata3, newsetno);
+                                    break;
+                                case "6":
+                                    editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
+                                    break;
+                                case "7":
+                                    editResult = ChangeReportSuggest(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
+                                    break;
+                            }
                         }
+                        else
+                        {
+                            switch (d2.ChangeColumnType)
+                            {
+                                case "1":
+                                    editResult = ChangeReportDate(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, Convert.ToDateTime(changedata1).ToString("yyyyMMdd"));
+                                    statisticResult = ChangeReportStatisticDate(loginUser, formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
+                                    break;
+                                case "2":
+                                    editResult = ChangeReportProject(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, newprojno);
+                                    break;
+                                case "3":
+                                    editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, newjobtype, newworktype, changedata3, "");
+                                    break;
+                                case "6":
+                                    editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
+                                    break;
+                                case "7":
+                                    editResult = ChangeReportSuggest(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
+                                    break;
+                            }
+                        }                       
                     }
                 }
             }

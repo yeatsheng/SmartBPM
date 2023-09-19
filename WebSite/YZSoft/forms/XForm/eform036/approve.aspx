@@ -35,6 +35,7 @@
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
         hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
+        hidReportClass.XDataBind = hidReportClass.GetBPMBindingString(masterTable);
         hidOriSignUsers.XDataBind = hidOriSignUsers.GetBPMBindingString(masterTable);
         hidOriSupervisor.XDataBind = hidOriSupervisor.GetBPMBindingString(masterTable);
         hidDestinationUserA.XDataBind = hidDestinationUserA.GetBPMBindingString(masterTable);
@@ -50,6 +51,7 @@
         hidSourceData3.XDataBind = hidSourceData3.GetBPMBindingString(d2Table);
         uctChangeData1.XDataBind = uctChangeData1.GetBPMBindingString(d2Table);
         uctChangeData.XDataBind = uctChangeData.GetBPMBindingString(d2Table);
+        uctChangeDataA.XDataBind = uctChangeDataA.GetBPMBindingString(d2Table);
         hidChangeData2.XDataBind = hidChangeData2.GetBPMBindingString(d2Table);
         hidChangeData3.XDataBind = hidChangeData3.GetBPMBindingString(d2Table);
         lblChangeColumnName.XDataBind = lblChangeColumnName.GetBPMBindingString(d2Table);
@@ -58,10 +60,10 @@
         lblPlatFormName.HiddenExpress = string.Format("javascript('PlagFormValue',{0})", hidPlatFormName.XDataBind);
         lblFinishDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidFinishDate.XDataBind);
 
-        hidSourceData2.HiddenExpress = string.Format("javascript('SourceDataValue',{0},{1})", hidSourceData2.XDataBind,hidChangeColumnType.XDataBind);
-        hidSourceData3.HiddenExpress = string.Format("javascript('SourceDataValue',{0},{1})", hidSourceData3.XDataBind,hidChangeColumnType.XDataBind);
-        hidChangeData2.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData2.XDataBind,hidChangeColumnType.XDataBind);
-        hidChangeData3.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1})", hidChangeData3.XDataBind,hidChangeColumnType.XDataBind);
+        hidSourceData2.HiddenExpress = string.Format("javascript('SourceDataValue',{0},{1},{2})", hidSourceData2.XDataBind,hidReportClass.XDataBind,hidChangeColumnType.XDataBind);
+        hidSourceData3.HiddenExpress = string.Format("javascript('SourceDataValue',{0},{1},{2})", hidSourceData3.XDataBind,hidReportClass.XDataBind,hidChangeColumnType.XDataBind);
+        hidChangeData2.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1},{2})", hidChangeData2.XDataBind,hidReportClass.XDataBind,hidChangeColumnType.XDataBind);
+        hidChangeData3.HiddenExpress = string.Format("javascript('ChangeDataValue',{0},{1},{2})", hidChangeData3.XDataBind,hidReportClass.XDataBind,hidChangeColumnType.XDataBind);
         hidFormUrl.HiddenExpress = string.Format("javascript('UrlValue',{0})", hidFormUrl.XDataBind);
 
         //在集團董事長的前一個簽核者關卡，顯示上呈按鈕
@@ -238,6 +240,7 @@
                     </div>                   
                     <div class="mt-4">
                         <aspxform:XTextBox ID="hidPlatFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidReportClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         <table class="table table-bordered" id="tableD1" runat="server">
                             <thead class="table-secondary">
                                 <tr class="table-warning">
@@ -296,6 +299,7 @@
                                                     <td class="bg-red">
                                                         <uc3:ucHtmlText ID="uctChangeData1" runat="server" />
                                                         <uc3:ucHtmlText ID="uctChangeData" runat="server" />
+                                                        <uc3:ucHtmlText ID="uctChangeDataA" runat="server" />
                                                         <aspxform:XTextBox ID="hidChangeData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidChangeData3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
@@ -377,18 +381,18 @@
 		}
 
 		TOPCO.FnsReady.push(function () {
-            var master = agent.FormTablesByName.FRM036.Rows[0];
-            var systemid = master['SystemId'];
-            var systemsubid = master['ReportClass'];
-            var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
-            if (systemid === '3' && systemsubid == '4') {
-                for (var i = 0; i < d2length; i++) {
-                    var row = agent.FormTablesByName.FRM036_D2.Rows[i];
-                    var changecolumntype = row['ChangeColumnType'];
-                    if (changecolumntype === '4' || changecolumntype === '5')
-                        $('#tableD1').find('tr #uctSourceData1_lblData:eq(' + i + ')').hide();
-                }
-            }
+            //var master = agent.FormTablesByName.FRM036.Rows[0];
+            //var systemid = master['SystemId'];
+            //var systemsubid = master['ReportClass'];
+            //var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
+            //if (systemid === '3' && systemsubid == '4') {
+            //    for (var i = 0; i < d2length; i++) {
+            //        var row = agent.FormTablesByName.FRM036_D2.Rows[i];
+            //        var changecolumntype = row['ChangeColumnType'];
+            //        if (changecolumntype === '4' || changecolumntype === '5')
+            //            $('#tableD1').find('tr #uctSourceData1_lblData:eq(' + i + ')').hide();
+            //    }
+            //}
         });
             validateMsg = {
                 ExecSucceed: '<%= PageLangs.Get("EForm036_Msg_34","執行成功！") %>',
