@@ -45,19 +45,21 @@ public class FRM118Service
     /// <returns></returns>
     public string GetAllUsersInStationA(Form118Data formData)
     {
-        var bpChainId = "supers-5";//supers-5 簽到協理等級
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-        var directLeader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        var bpChainId = "supers-5";//supers-5 簽到協理等級
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
         //直屬主管非集董但簽核歷程有集董，則移除集董
-        if (!directLeader.Contains(groupChairman) && nextUsers.Contains(groupChairman))
+        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman))
         {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
+            Users.Remove(groupChairman);
         }
+        var nextUsers = string.Join(";", Users.ToArray());
 
-        if (string.IsNullOrEmpty(string.Join(";", nextUsers))) return string.Empty;
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
      
