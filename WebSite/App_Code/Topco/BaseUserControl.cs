@@ -22,7 +22,9 @@ public class BaseUserControl : System.Web.UI.UserControl
     public readonly BPMService _bpmSrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
-
+    /// <summary>
+    /// 流程編號
+    /// </summary>
     public int tid { get; set; }
     public string CoCode { get; set; }
 

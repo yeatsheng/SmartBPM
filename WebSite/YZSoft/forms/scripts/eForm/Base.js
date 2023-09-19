@@ -7,6 +7,7 @@ TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     LogLevel: { Trace: 'Trace', Debug: 'Debug', Information: 'Information', Warning: 'Warning', Error: 'Error', Critical: 'Critical' },
     FnsReady: [],
+    FnAttachmentsReady: undefined,//附加檔案載入後事件
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
@@ -102,7 +103,7 @@ TOPCO = {
             var fileid = $(el).attr('fileid');
             var filename = $(el).attr('filename');
             if (fileid === undefined) return;
-          
+
             filesInfo.push({
                 fileid: fileid,
                 filename: filename,
@@ -550,7 +551,35 @@ TOPCO = {
         $acTableObj.find('input').val('');
         $result.remove();
         AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
-    }//清空自動完成舊資料來源選項(配合CacheName)
+    },//清空自動完成舊資料來源選項(配合CacheName)
+    showAllAttachDel: function (isShow, prefixId) {
+        var prefixSelector = '';
+
+        if (prefixId !== undefined) prefixSelector = 'div[id*="' + prefixId + '"] ';
+
+        var delSelector = prefixSelector + 'div[uploadid]';
+        var $del = $(delSelector).find('span.del.yz-xform-field-notprint');
+
+        if (isShow === true) {
+            $del.show();
+            return;
+        }
+        $del.hide();
+    },//是否顯示檔案刪除按鈕
+    showAttachDel: function (fileId, isShow) {
+        var selector = 'div[fileid="' + fileId + '"] span.del.yz-xform-field-notprint';
+        var $target = $(selector);
+
+        if (isShow === true) {
+            $target.show();
+            return;
+        }
+
+        $target.hide();
+    },//隱藏或顯示指定檔案編號的刪除按鈕
+    getBPStation: function () {
+        return agent.StepName.split('-')[0];
+    }//取得當前關卡編號
 };
 
 try {

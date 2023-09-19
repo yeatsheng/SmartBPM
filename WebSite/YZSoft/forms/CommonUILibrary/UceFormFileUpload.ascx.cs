@@ -60,6 +60,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
     /// 是否顯示上傳者資訊
     /// </summary>
     public bool IsShowUploader { get; set; }
+    /// <summary>
+    /// 是否顯示上傳時間
+    /// </summary>
+    public bool IsShowUploadTime { get; set; }
 
     public string FileTypes
     {
@@ -72,6 +76,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
     public string UnderHint { get; set; }
 
     public bool ReadOnly { get; set; }
+    /// <summary>
+    /// 隱藏所有附件刪除按鈕
+    /// </summary>
+    public bool HideDelBtn { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         attAttachFiles.XDataBind = attAttachFiles.GetBPMBindingString(tableName: BindTable, colName: BindColumn);
