@@ -62,7 +62,6 @@
             uceFormComment.Visible = false;
         }
         hidBpStation.Value = GetBPstation();
-        uceFormFileUpload.HideDelBtn = true;
     }
 
 </script>
