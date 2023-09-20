@@ -83,6 +83,23 @@ public class FRM119Service
 
         if (string.IsNullOrEmpty(string.Join(";", nextUsers))) return string.Empty;
         return nextUsers;
+
+        //var bpChainId = "supers-5";//supers-5 簽到協理等級
+        //List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+
+        //var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        //var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+
+        ////直屬主管非集董但簽核歷程有集董，則移除集董
+        //if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman))
+        //{
+        //    Users.Remove(groupChairman);
+        //}
+        //var nextUsers = string.Join(";", Users.ToArray());
+
+        //if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        //return nextUsers;
+
     }
 
 
@@ -322,8 +339,8 @@ public class FRM119Service
                     }
                 }
 
-                //ee.Rollback();//測試代碼
-                ee.Commit();
+                ee.Rollback();//測試代碼
+                //ee.Commit();//正式使用
                 return true;
             }
             catch (Exception ex)
@@ -660,7 +677,7 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl//需確認2023.09.06
+                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl 
                             };
                             var sql_Update_FRM118_R2 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R2]
@@ -721,7 +738,7 @@ public class FRM119Service
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
                                 Status = "Y",
-                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl//需確認2023.09.06
+                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
                             };
                             var sql_Update_FRM118_R4 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R4]
@@ -756,8 +773,8 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,//需確認2023.09.06
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName//需確認2023.09.06
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName, 
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName 
                             };
                             var sql_Update_FRM118_R1 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R1]
@@ -786,8 +803,8 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,//需確認2023.09.06
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName//需確認2023.09.06
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName, 
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName 
                             };
                             var sql_Update_FRM118_R2 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R2]
@@ -816,8 +833,8 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,//需確認2023.09.06
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName//需確認2023.09.06
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName, 
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName 
                             };
                             var sql_Update_FRM118_R2_D1 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R2_D1]
@@ -847,8 +864,8 @@ public class FRM119Service
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
                                 Status = "Y",
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,//需確認2023.09.06
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName//需確認2023.09.06
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName, 
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName 
                             };
                             var sql_Update_FRM118_R4 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R4]
@@ -861,7 +878,7 @@ public class FRM119Service
                 }
 
                 ee.Rollback();//測試使用    
-                //ee.Commit();
+                //ee.Commit();//正式使用
                 return true;
             }
             catch (Exception ex)

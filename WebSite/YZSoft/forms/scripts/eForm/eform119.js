@@ -43,6 +43,7 @@
             }
         }
     }
+
     //使用者帳號申請-顯示提示訊息
     if ($('#hidBpStation').val() == 'FINISH') {
         var checkType;
@@ -54,10 +55,32 @@
                 msg += ('{' + frm119_D1[i].B2BUrl + '} || {' + frm119_D1[i].AccountName + '} || {' + frm119_D1[i].SubAccountName + '} ' + validateMsg['UpdataWorkScopeItemValue'] + '\n');
             }
 
-            checkType = confirm(msg);
-            if (!checkType) return false;
+            checkType = confirm(msg);//原生-測試可以用
+            if (!checkType) return false;//原生-測試可以用
+
+            //var checkType = '';
+            //TOPCO.confirm(msg, function (isConfirm) {
+            //    console.log('isConfirm:' + isConfirm);
+            //    checkType = isConfirm;
+            //    if (!isConfirm) checkType = false;
+            //    console.log('checkType:' + checkType);
+            //});
+            //console.log('');
+            //if (checkType != '') {
+            //    if (checkType == true) {
+            //        return '';
+            //    } else {
+            //        return false;
+            //    }
+            //} else {
+            //    return false;
+            //}
+
+
+
         }
     }
+    console.log('confirm_End');
 
     var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=DoTransaction', data['FormData']);
 

@@ -641,13 +641,15 @@
             //送件提交後事件 2023.09.01 追加FINISH關卡抄寫使用
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return;
-                if (agent.StepName.split('-')[0] === 'FINISH') {
-                    //var dResult = FinishHandle(data, TOPCO.tempData);
-                    var dResult = false;
-                    console.log('testFinish');
-                    console.log(dResult);
-                    return false;//測試使用
+                //if (agent.StepName.split('-')[0] === 'A') {//測試A關卡抄寫回溯功能
+                if (agent.StepName.split('-')[0] === 'FINISH') {//測試FINIDH關卡抄寫回溯功能
+                    ////var dResult = FinishHandle(data, TOPCO.tempData);//正式使用
                     //return dResult;//正式使用
+
+                    var dResult = false;//測試使用
+                    console.log('testFinish');//測試使用
+                    console.log(dResult);//測試使用
+                    return false;//測試使用
                 }
             };
             TOPCO.FnsReady.push(function () {
@@ -669,15 +671,6 @@
                     //以上確認完成 
 
                 };
-                //初始化
-                //if (agent['FormTablesByName']['FRM119'].Rows.length > 0) {
-                //    if (agent['FormTablesByName']['FRM119']['Rows'][0].ApplyType == '1') {
-                //        agent.findGridFromTableName('', 'FRM119_D3').clearBlocks();
-                //    } else if (agent['FormTablesByName']['FRM119']['Rows'][0].ApplyType == '2') {
-                //        agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
-                //        agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
-                //    }
-                //}
 
                 //初始化WorkScopeItemName(TextBox)
                 init_txtWorkScopeItemName('1');
