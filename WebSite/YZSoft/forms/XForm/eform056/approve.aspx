@@ -24,6 +24,7 @@
         txtBirthPlace.XDataBind = txtBirthPlace.GetBPMBindingString(masterTable);
         txtIDCard.XDataBind = txtIDCard.GetBPMBindingString(masterTable);
         txtServiceUnit.XDataBind = txtServiceUnit.GetBPMBindingString(masterTable);
+        //lblServiceUnit.XDataBind = lblServiceUnit.GetBPMBindingString(masterTable);
         txtJobTitle.XDataBind = txtJobTitle.GetBPMBindingString(masterTable);
         txtStartServiceDate.XDataBind = txtStartServiceDate.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
@@ -87,7 +88,7 @@
             </HEADER>
             <SECTION class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="B"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <br />
 
                     <div class="row TBborder">
@@ -127,6 +128,7 @@
                             <%=PageLangs.Get("EForm056_ServiceUnit", "服務單位")%>
                         </div>
                         <div class="col-4 ContentB">
+                            
                             <aspxform:XTextBox ID="txtServiceUnit" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	

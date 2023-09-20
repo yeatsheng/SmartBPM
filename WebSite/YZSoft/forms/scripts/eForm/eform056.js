@@ -12,11 +12,18 @@ function applyDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm056.ashx?method=DoTransaction', data['FormData']);
     var frm056 = data['FormData']['FRM056'];
     TOPCO.setFormValue('FRM056', 'DestinationUserA', resultData.DestinationUserA);  
-    TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', $('#txtNAame input').val());
-
     var element = document.getElementById("lblApplyProveEmpNo");
-    var txtApplyProveEmpNo = element.querySelector("input").value;
+    var txtApplyProveEmpNo = element.querySelector("input").value;   
     TOPCO.setFormValue('FRM056', 'ApplyProveEmpNo', txtApplyProveEmpNo);
+
+    var inputtxtNAameValue = $('#txtNAame input').val();
+    if (inputtxtNAameValue) {
+        TOPCO.setFormValue('FRM056', 'ApplyProveEmpName', inputtxtNAameValue);
+    } else {
+
+
+    }
+
 
     var titleFolio = frm056['ApplyProveEmpName'] + "：服務證明單";
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
@@ -34,6 +41,17 @@ function approveDoTransaction(data) {
 
 
 function atcApplyProveEmpNoOnChange(e, row, text) {
+
+    var lblApplyProveEmpName = document.getElementById("lblApplyProveEmpName");
+    if (lblApplyProveEmpName) {
+        lblApplyProveEmpName.style.display = "none";
+    }
+
+    var txtNAame = document.getElementById("txtNAame");
+    if (txtNAame) {
+        txtNAame.style.display = "block";
+    }
+
     //切換人員塞入值
     var EMPNO = row.EMPNO;
     var EMPNAMEC = row.EMPNAMEC;
@@ -146,8 +164,14 @@ function GetDatetimeNow() {
 }
 
 function validation(data) {
-    var msg = '';
 
+    var msg = '';
+    var frm056 = data['FormData']['FRM056'];
+
+    if (frm056['ApplyProveEmpNo'] == '') { //系統種類
+        msg += (validateMsg['atcApplyProveEmpNoValue'] + '\n');
+        result = false;
+    }
 
     if (msg != '') alert(msg);
 

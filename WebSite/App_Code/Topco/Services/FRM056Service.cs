@@ -57,7 +57,7 @@ public class FRM056Service
         }
 
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
-        if (ccodeValue.StartsWith("X") && ccodeValue.StartsWith("T") && ccodeValue.StartsWith("Z") && ccodeValue.StartsWith("G"))
+        if (!ccodeValue.StartsWith("X") && !ccodeValue.StartsWith("T") && !ccodeValue.StartsWith("Z") && !ccodeValue.StartsWith("G"))
         {
             if (dclass_int < 6)
             {

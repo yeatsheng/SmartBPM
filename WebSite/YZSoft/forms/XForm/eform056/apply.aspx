@@ -21,36 +21,39 @@
 
         var srv = new FRM056Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform056_FormName", "服務證明單");
-        if (!srv.GetHRDEPT(LoginUser.UserID)) {
+
+        if (!srv.GetHRDEPT(LoginUser.UserID))
+        {//非人事
             div_ApplyProve.Visible = false;
             lblApplyProveEmpNo.Text = LoginUser.UserID;
         }
-        cocode = LoginUser.CoCode;
-        txtNAame.Text = LoginUser.UserName;
-        lblApplyProveEmpNo.Text = LoginUser.UserID;
-        var DestinationUserBVal = srv.GetALLHRAsString(LoginUser.UserID);
-        hidDestinationUserB.Text = DestinationUserBVal;
 
-        var BirthDateStr = LoginUser.Birthday;
-        DateTime BirthDate = DateTime.ParseExact(BirthDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
-        var formatBirthDate = BirthDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
-        txtBirthDate.Text = formatBirthDate;
+        if (Request["did"] == null)//非草稿
+        {
+            cocode = LoginUser.CoCode;
+            txtNAame.Text = LoginUser.UserName;
+            var DestinationUserBVal = srv.GetALLHRAsString(LoginUser.UserID);
+            hidDestinationUserB.Text = DestinationUserBVal;
+            var BirthDateStr = LoginUser.Birthday;
+            DateTime BirthDate = DateTime.ParseExact(BirthDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
+            var formatBirthDate = BirthDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
+            txtBirthDate.Text = formatBirthDate;
 
-        var BirthPlaceVal = srv.GetBirthPlace(LoginUser.UserID);
-        txtBirthPlace.Text = BirthPlaceVal;
-        var EMPIDVal = srv.GetEMPID(LoginUser.UserID); ;
-        txtIDCard.Text = EMPIDVal;
-        txtJobTitle.Text = LoginUser.UserDutyScript;
-        txtServiceUnit.Text = LoginUser.UserDeptName;
+            var BirthPlaceVal = srv.GetBirthPlace(LoginUser.UserID);
+            txtBirthPlace.Text = BirthPlaceVal;
+            var EMPIDVal = srv.GetEMPID(LoginUser.UserID); ;
+            txtIDCard.Text = EMPIDVal;
+            txtJobTitle.Text = LoginUser.UserDutyScript;
+            txtServiceUnit.Text = LoginUser.UserDeptName;
+            var StartServiceDatVal = LoginUser.HireDate;
+            ConvertToTaiwaneseDate();
 
-        var StartServiceDatVal = LoginUser.HireDate;
-        var StartServiceDatTW = ConvertToTaiwaneseDate(StartServiceDatVal);
-        tempStartServiceDate.Text = StartServiceDatTW + PageLangs.Get("EForm056_lblTitle1", "~現在");//離職人不會發起表單故不需寫在pageload
+            var hireDateStr = LoginUser.HireDate;
+            DateTime hireDate = DateTime.ParseExact(hireDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
+            var formattedDate = hireDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
+            txtStartServiceDate.Text = formattedDate;
+        }
 
-        var hireDateStr = LoginUser.HireDate;
-        DateTime hireDate = DateTime.ParseExact(hireDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
-        var formattedDate = hireDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
-        txtStartServiceDate.Text = formattedDate;
         txtBirthDate.XDataBind = txtBirthDate.GetBPMBindingString(masterTable);
         txtBirthPlace.XDataBind = txtBirthPlace.GetBPMBindingString(masterTable);
         txtIDCard.XDataBind = txtIDCard.GetBPMBindingString(masterTable);
@@ -75,7 +78,7 @@
         hidApplyProveEmpStatus.HiddenExpress = string.Format("javascript('ApplyProveEmpStatusChange',{0})", rblApplyProveEmpStatusId.XDataBind);
         Bind(srv);
 
-        if (Request["tid"] != null) {
+        if (Request["tid"] != null) {//退件
             div_ApplyProve.Visible = false;
             txtNAame.Visible = false;
             lblApplyProveEmpName.Style["display"] = "show";
@@ -83,7 +86,20 @@
             hidStartServiceDate.Express = string.Format("javascript('toTaiwaneseDate',{0})", txtStartServiceDate.XDataBind);
             hidEndServiceDate.Express = string.Format("javascript('toTaiwaneseEDate',{0})", txtEndServiceDate.XDataBind);
         }
-       
+        if (Request["did"] != null)//草稿
+        {
+            txtNAame.Style["display"] = "none";
+            lblApplyProveEmpName.Style["display"] = "show";
+            var empval = lblApplyProveEmpName.Text;
+
+            hidStartServiceDate.Express = string.Format("javascript('toTaiwaneseDate',{0})", txtStartServiceDate.XDataBind);
+            hidEndServiceDate.Express = string.Format("javascript('toTaiwaneseEDate',{0})", txtEndServiceDate.XDataBind);
+        }
+        else {
+
+        }
+
+
     }
     private void Bind(FRM056Service srv)
     {
@@ -91,12 +107,9 @@
         atcApplyProveEmpNo.DataSource = srv.GetApplyProve();
         atcApplyProveEmpNo.DataBind();
     }
-
-
-
-    public static string ConvertToTaiwaneseDate(string inputDate)
+    private void ConvertToTaiwaneseDate()
     {
-
+        var inputDate = LoginUser.HireDate;
         if (inputDate.Length != 8)
         {
             throw new ArgumentException("Input date should be in the format 'yyyyMMdd'.");
@@ -105,9 +118,15 @@
         int month = int.Parse(inputDate.Substring(4, 2));
         int day = int.Parse(inputDate.Substring(6, 2));
         int taiwaneseYear = year - 1911;
-        string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
-        return formattedDate;
+        var lbl1 = PageLangs.Get("EForm056_lbl1", "民國");
+        var lbl2 = PageLangs.Get("EForm056_lbl2", "年");
+        var lbl3 = PageLangs.Get("EForm056_lbl3", "月");
+        var lbl4 = PageLangs.Get("EForm056_lbl4", "日");
+        string formattedDate = lbl1 + taiwaneseYear + lbl2 + month + lbl3 + day + lbl4;
+        tempStartServiceDate.Text = formattedDate + PageLangs.Get("EForm056_lblTitle1", "~現在");
     }
+
+
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -121,7 +140,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform056.js?20230915001"></script>
+    <script src="../../scripts/eForm/eform056.js?20230919003"></script>
     <style>
         #txtStartServiceDate {
             display: none;
@@ -149,7 +168,7 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="B" ReadOnly="false"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <br />
 
                     <div class="row TBborder" runat="server" id="div_ApplyProve">
@@ -283,7 +302,7 @@
         });
 
         validateMsg = {
-            txtTopicValue: '<%= PageLangs.Get("eform205_validate_txtTopic","請填寫主旨") %>',
+            atcApplyProveEmpNoValue: '<%= PageLangs.Get("eform056_ApplyProveEmpNoValue","員工編號必選") %>',
 
         };
     </script>
