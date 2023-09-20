@@ -62,7 +62,7 @@ function DoTransaction(data) {
 
 function validation(data) {
 
-    if (validateMsg === undefined) return true;
+    //if (validateMsg === undefined) return true;
 
     var msg = '';
     var msgTRUE = '';
