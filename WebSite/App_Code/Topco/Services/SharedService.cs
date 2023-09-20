@@ -339,7 +339,7 @@ public class SharedService
     public IEnumerable<AttachFileModel> GetAttachFileInfo(int taskId, string bindTable, string bindCol)
     {
         var sql = string.Format(@"
-            select a.FileID, u.DisplayName + '('+u.Account+')' as OwnerName
+            select a.FileID, u.DisplayName + '('+u.Account+')' as OwnerName,convert(varchar, a.LastUpdate, 111) + ' ' + convert(varchar(5), a.LastUpdate, 114) as LastUpdate
             from TOPCO_BPM.dbo.{0} c
             inner join BPMDB.dbo.YZAppAttachment a on CHARINDEX(a.FileID,c.{1}) > 0
             inner join BPMDB.dbo.BPMSysUsers u on u.Account = a.OwnerAccount

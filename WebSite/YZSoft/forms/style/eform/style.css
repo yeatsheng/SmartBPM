@@ -1918,7 +1918,7 @@ input[type=date]::-webkit-clear-button {
 }
 
 .yz-xform-field-attachments-item {
-    background: #EFF9D7;
+    background: #FCFFF4;
     margin-bottom: -1px;
     border: 1px solid #BCCB96;
     box-sizing: border-box;
@@ -1962,11 +1962,18 @@ input[type=date]::-webkit-clear-button {
 }
 
 span.uploader {
-    background: #CFE1A2;
-    color: #3F5014;
-    padding: 5px;
-    border-radius: 7px;
-    margin-left: 10px;
+    background: #FCFFF4;
+    color: #666;
+    padding: 4px;
+    border-radius: 4px;
+    margin-left: 8px;
+    border: 1px solid #C3D700;
+    font-size: 15px;
+}
+
+span.uploader i,
+small.lastUpdate{
+    color: #9EAD06;
 }
 
 .yz-xform-field-attachments-item a {
@@ -2065,6 +2072,7 @@ span.uploader {
     border-radius: 20px;
     color: #FFF;
     padding: 8px 12px;
+    white-space: nowrap;
 }
 
 .bg-min-Lblue {
@@ -2081,6 +2089,7 @@ span.uploader {
     border-radius: 20px;
     color: #FFF;
     padding: 8px 12px;
+    white-space: nowrap;
 }
 
 .bg-min-Orange {
@@ -2097,6 +2106,7 @@ span.uploader {
     border-radius: 20px;
     color: #FFF;
     padding: 8px 12px;
+    white-space: nowrap;
 }
 
 .bg-min-Red {
@@ -2118,4 +2128,8 @@ span.uploader {
 
 .font-orange {
     color: #f1b431;
+}
+
+.tb-min-w {
+    min-width: 800px;
 }

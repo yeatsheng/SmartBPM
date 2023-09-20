@@ -56,7 +56,7 @@ public class FRM038Service
     {
         using (var ee = GetExecutionEngineByCococde(cocode))
         {
-            var sql = "select b.OBJ_DES, b.FACE, a.KPI_NO, b.KPI_DES, a.S_WEIGHT, a.STANDA_A, a.STANDA_B, a.STANDA_C, '1' as OBJ_TYPE, 'Y' as CAL_TYPE from dmb004 a inner join dbg601 b on a.kpi_no = b.kpi_no and a.year = :year and a.helf = :helf and a.cocode = :cocode and a.role_no = :role_no";
+            var sql = "select b.OBJ_DES, b.FACE, a.KPI_NO, b.KPI_DES, a.S_WEIGHT, a.STANDA_A, a.STANDA_B, a.STANDA_C, '1' as OBJ_TYPE, 'Y' as CAL_TYPE from dmb004 a inner join dbg601 b on a.kpi_no = b.kpi_no and a.year = :year and a.helf = :helf and a.cocode = :cocode and b.cocode = :cocode and a.role_no = :role_no";
 
             var sqlParas = new
             {
@@ -100,9 +100,13 @@ public class FRM038Service
     {
         using (var ee = GetExecutionEngineByCococde(cocode))
         {
-            var sql = "select cocode, kpi_no, kpi_des from dbg601 where face = 'A'";
+            var sql = "select cocode, kpi_no, kpi_des from dbg601 where face = 'A' and cocode = :cocode";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
 
-            return ee.Query<KPI_Option>(sql);
+            return ee.Query<KPI_Option>(sql, sqlParams);
         }
     }
     public DataTable GetSentMBOItems(string taskId, string face)
