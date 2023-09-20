@@ -210,9 +210,16 @@ TOPCO = {
         var type = postData === undefined ? 'Get' : 'Post';
         var queryString = location.search.substring(1);
         var urlAppendSign = url.indexOf('?') < 0 ? '?' : '&';
+        var qParams = queryString.split('&');
 
         if (async === undefined) async = false;
-        if (url.indexOf(queryString) < 0) url += (urlAppendSign + queryString);
+
+        for (var i = 0; i < qParams.length; i++) {
+            var nv = qParams[i].split('=');
+            if (url.toUpperCase().indexOf(nv[0].toUpperCase()) >= 0) continue;
+
+            url += '&' + qParams[i];
+        }
 
         returnData = null;
         $.ajax({
