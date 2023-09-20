@@ -200,7 +200,18 @@
 			//送件前事件
             return applyDoTransaction(data);
 		}
-		
+
+        TOPCO.FnAttachmentsReady = function () {
+            var bpStation = $("#hidBpStation").val();
+
+            if (bpStation === 'FINISH1') {
+                var NoticeImportantValue = agent.FormTablesByName.FRM206.Rows[0].NoticeImportant;
+                if (NoticeImportantValue == 1) {
+                    TOPCO.showAllAttachDel(false);
+                }
+            }
+        }
+
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApproveShowUI();
