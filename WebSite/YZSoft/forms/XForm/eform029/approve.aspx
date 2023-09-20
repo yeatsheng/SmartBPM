@@ -190,8 +190,8 @@
     <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
     <link href="../../style/eForm/all.css" rel="stylesheet">
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
-    <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.js"></script>
+    <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script> 
+    <script src="../../scripts/eForm/Base.min.js"></script>
     <script type="text/javascript">
         //系統負責單位選取後動作
         function acDeptClientSelectedValueChanged(e, row, text) {
