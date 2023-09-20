@@ -85,9 +85,11 @@ function validation(data) {
             for (var i = 0; i < $('#tableD1 tr #ddlChangeColumnType').length; i++) {
                 var changecolumntype = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').val();
                 var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
-                var $source = (systemid === '3' && systemsubid === '4' && (changecolumntype === '4' || changecolumntype === '5')) ? $tr.find('#ddlOldWorkType select') : $tr.find('#hidSourceData1 textarea');
+                /*var $source = (systemid === '3' && systemsubid === '4' && (changecolumntype === '4' || changecolumntype === '5')) ? $tr.find('#ddlOldWorkType select') : $tr.find('#hidSourceData1 textarea');*/
+                var $source = $tr.find('#hidSourceData1 textarea');
                 var $source2 = $tr.find('#hidSourceData2 input');
-                var $change = (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && changecolumntype === '4') ? $tr.find('#ddlNewWorkType1 select') : $tr.find('#hidChangeData1 textarea');
+                /*var $change = (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && changecolumntype === '4') ? $tr.find('#ddlNewWorkType1 select') : $tr.find('#hidChangeData1 textarea');*/
+                var $change = $tr.find('#hidChangeData1 textarea');
                 var $change2 = $tr.find('#hidChangeData2 input');
                 var $worktype = $tr.find('#hidNewWorkType input');
                 var $oldworktype = $tr.find('#ddlOldWorkType select');
@@ -447,6 +449,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     var date = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
     GetWorkHour($(target).parent().find('#ddlChangeData3'));
 
+    $(target).parent().find('#txtChange textarea').val('');
     $(target).parent().find('#hidChangeData1 textarea').val('');
     $(target).parent().find('#hidChangeData2 input').val('');
     $(target).parent().find('#hidNewCDeptNo input').val('');
