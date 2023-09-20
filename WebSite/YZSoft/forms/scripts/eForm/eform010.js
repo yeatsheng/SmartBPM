@@ -236,6 +236,7 @@ function validation(data) {
                 if (FormFileUploadlen < 1) {
 
                     msg += (validateMsg['NoAdditionalValue'] + '\n');
+                    result = false;
                 }
 
             } else {
@@ -396,7 +397,23 @@ function SealTypeChange(val, e, target) {
     
     $(target).find('input').val($(target).parent().find('select option:selected').text());
 
-    var coCode = YZSoft.LoginUser.CoCode;
+    var tempData = $("#hfTempData").val();
+    var data;
+    var coCode;
+    if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
+        data = JSON.parse(tempData);
+         coCode = data.APP_EFORM_COMMON.Cocode;
+    }
+    else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
+        //退件的處理方式
+        data = Ext.decode(tempData);
+         coCode = data.APP_EFORM_COMMON.Cocode;
+    }
+    else {
+
+         coCode = YZSoft.LoginUser.CoCode;
+    }
+    
 
     var DocumentTypelist = '';
     var GetDocumentTypeID = '';
@@ -628,7 +645,7 @@ function OriginalContractChange(val, e, target) {
 
 //附加表單的檔案下載資訊處理完後
 function afterShowUpFiles(files) {
-
+    debugger
     var $btnUpload = $('#uceFormFileUpload_attAttachFiles input[type="file"]');
     $btnUpload.removeAttr('disabled');//移除按鈕鎖定
     
@@ -644,7 +661,7 @@ function afterShowUpFiles(files) {
 }
 
 function formSelectedValueChanged(obj, selectedRow, selectedText) {
-
+    debugger
     //isShowOptionFiles = false; <= 關閉檔案帶入
     var coCode = YZSoft.LoginUser.CoCode;
     var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
@@ -964,6 +981,36 @@ function Gist() {
     
 }
 
+function ReturnOriginalContractId(val, e, target) {
+
+    debugger
+    var tempData = $("#hfTempData").val();
+    var data;
+
+    var chkROCIdItem1 = document.querySelector('input[name="chkROCIdItem1"]'); 
+    var chkROCIdItem2 = document.querySelector('input[name="chkROCIdItem2"]');
+   
+    if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
+        data = Ext.decode(tempData);
+    }
+    if (data.FRM010.ReturnOriginalContractId != "" && data.FRM010.ReturnOriginalContractId != undefined) {
+
+        if (data.FRM010.ReturnOriginalContractId.indexOf("1") == 0) {
+
+            if (chkROCIdItem1) {
+                chkROCIdItem1.checked = true;
+            }
+        }
+
+        if (data.FRM010.ReturnOriginalContractId.indexOf("2") == 0) {
+
+            if (chkROCIdItem2) {
+                chkROCIdItem2.checked = true;
+            }
+        }
+    }
+
+}
 
 
 

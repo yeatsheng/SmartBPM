@@ -38,7 +38,6 @@
         lblDocumentType_OtherDesc.XDataBind = lblDocumentType_OtherDesc.GetBPMBindingString(masterTable);
         lblDocumentTypeId.XDataBind = lblDocumentTypeId.GetBPMBindingString(masterTable);
         linkContractCode.XDataBind = linkContractCode.GetBPMBindingString(masterTable);
-        //lblContractCode.XDataBind = lblContractCode.GetBPMBindingString(masterTable);
         hidReturnOriginalContractId.XDataBind = hidReturnOriginalContractId.GetBPMBindingString(masterTable);
         hidReturnOriginalContract.XDataBind = hidReturnOriginalContract.GetBPMBindingString(masterTable);
         rdoSealUseMethodId.XDataBind = rdoSealUseMethodId.GetBPMBindingString(masterTable);
@@ -53,15 +52,12 @@
         lblSealType_OtherDesc.XDataBind = lblSealType_OtherDesc.GetBPMBindingString(masterTable);
         lblAddOtherSealDesc.XDataBind = lblAddOtherSealDesc.GetBPMBindingString(masterTable);
         uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
-        //rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
-
+        
         uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable, colName: "BothScanDoc");
         uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
         #endregion
 
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
-        //lblContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", lblContractCode.XDataBind);
-        //lblBorrowDate.Express = string.Format("javascript('BorrowDateformat',{0})", lblBorrowDate.XDataBind);
         lblDocumentType_OtherDesc.HiddenExpress = string.Format("javascript('DocumentType_OtherDesc',{0})", lblDocumentType_OtherDesc.XDataBind);
         lblBorrowDate.HiddenExpress = string.Format("javascript('BorrowDateformat',{0})", lblBorrowDate.XDataBind);
         lblExpectedReturnDate.HiddenExpress = string.Format("javascript('ExpectedReturnDateformat',{0})", lblExpectedReturnDate.XDataBind);
@@ -71,6 +67,8 @@
         lblInvoiceNo.HiddenExpress = string.Format("javascript('InvoiceNo',{0})", lblInvoiceNo.XDataBind);
         lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);
         lblAddOtherSealDesc.HiddenExpress = string.Format("javascript('AddOtherSealDesc',{0})", lblAddOtherSealDesc.XDataBind);
+        hidReturnOriginalContractId.HiddenExpress = string.Format("javascript('ReturnOriginalContractId',{0})", hidReturnOriginalContractId.XDataBind);
+       
         hidBpStation.Value = bpStation;
 
 
@@ -82,6 +80,8 @@
         }
 
         divchkROCId.Visible = false;
+        chkROCIdItem1.Enabled = false;
+        chkROCIdItem2.Enabled = false;
 
         if (bpStation == "B" || bpStation == "C")
         {
@@ -90,7 +90,17 @@
 
                 divchkROCId.Visible = true;
                 uceFormFileUpload.ReadOnly = false;
-            }          
+                chkROCIdItem1.Enabled = true;
+                chkROCIdItem2.Enabled = true;
+            }
+        }
+        else
+        {
+            if (!string.IsNullOrEmpty(formData.FRM010.ReturnOriginalContractId))
+            {
+                divchkROCId.Visible = true;
+            }
+
         }
 
         if (bpStation == "K" || bpStation == "FINISHLEGAL")
@@ -114,6 +124,7 @@
                 lblReminder.Visible = true;
             }
         }
+        hfTempData.Value = GetJsonFormData<Form010Data>();
 
         InitializeLang();
     }
@@ -198,10 +209,10 @@
                             <%=PageLangs.Get("EForm010_IsGroupProject", "加蓋章")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-10 tr-box AlignL">
+                            <div class="col-12 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkIsAddInvoiceSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="1" Text="加簽發票章" />
                             </div>
-                            <div class="col-10 tr-box AlignL">
+                            <div class="col-12 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkIsAddOtherSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="1" Text="加簽其他章(請說明)" />
                             </div>
                         </div>
@@ -263,14 +274,26 @@
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkROCIdItem1" runat="server" type="checkbox" checkedValue="1" />
+                            </div>
+                            <div class="col-12 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkROCIdItem2" runat="server" type="checkbox" checkedValue="1" />
                             </div>
                         </div>
 
-                        <aspxform:XTextBox ID="hidReturnOriginalContractId" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="hidReturnOriginalContract" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
+                    <div class="row TBborder" id="divReturnOriginalContract"  style="display:none" runat="server">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_ReturnOriginalContract", "正本繳回歸檔代號")%>
+                        </div>
 
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XTextBox ID="hidReturnOriginalContractId" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidReturnOriginalContract" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                        </div>
+                    </div>
+                   
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
 
@@ -427,6 +450,11 @@
                     <input type="hidden" id="hidBpStation" runat="server">
                     <input type="hidden" id="hidIsShowApproveType" runat="server" />
                     <input type="hidden" id="hidIsReportToChairman" runat="server" />
+                    <input type="hidden" id="hfTempData" runat="server">
+                    <input type="hidden" id="hfTempDataDid" runat="server">
+                    <input type="hidden" id="hfDataPid" runat="server">
+                    <input type="hidden" id="hfDataTid" runat="server">
+                    <input type="hidden" id="hfIsReject" runat="server" value = "N">
 
                 </div>
             </footer>

@@ -77,8 +77,22 @@
         //string fileLink = string.Format("<a href=https://www.google.com/ target=blank>{1}</a>", "", "tttt");
         //linkContractCode.Text = "測試";
         //linkContractCode.
-        hidBpStation.Value = GetBPstation();
+        if (Request["did"] != null)
+        {
+            hfTempDataDid.Value = Request["did"].ToString();
+        }
+         else if (Request["tid"] != null)
+        {
+            hfDataTid.Value = Request["tid"].ToString();
+            if (Request["pid"] != null)
+            {
+                hfDataPid.Value = Request["pid"].ToString();
+            }
+            hfIsReject.Value = "Y";
+        }
 
+        hidBpStation.Value = GetBPstation();
+        hfTempData.Value = GetJsonFormData<Form010Data>();
 
         Bind(srv);
         InitializeLang();
@@ -473,7 +487,12 @@
             </FOOTER>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
-                <input type="hidden" id="hidIsShowApproveType" runat="server" />                
+                <input type="hidden" id="hidIsShowApproveType" runat="server" />
+                <input type="hidden" id="hfTempData" runat="server">
+                <input type="hidden" id="hfTempDataDid" runat="server">
+                <input type="hidden" id="hfDataPid" runat="server">
+                <input type="hidden" id="hfDataTid" runat="server">
+                <input type="hidden" id="hfIsReject" runat="server" value = "N">
             </div>
             <div>
             </div>
@@ -492,35 +511,7 @@
 		
 		TOPCO.FnsReady.push(function () {
             //表單載入後事件
-           // alert('test');
-
-            //document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Text').addEventListener('change', function () {
-            //    debugger
-            //    var newValue = this.value;
-            //   // var oldValue = this.oldValue;
-            //    alert(newValue);
-            //   // alert(oldValue);
-            //});
-//            $('#span_ucUsereFormHistory_atcAttachForm_txt_Text').on('change', function () {
-
-//                var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-//                var atcAttachFormtext = $('#ucUsereFormHistory_atcAttachForm_txt_Text').val();
-//                var atcAttachFormtext = $('#span_ucUsereFormHistory_atcAttachForm_txt_Text').val();
-                
-
-//                alert(atcAttachForm);
-//                alert(atcAttachFormtext);
-//                alert(atcAttachFormtext);
-//});
-            
-            //alert('test');
-
-            //$('#ucUsereFormHistory_atcAttachForm_txt_Text').on('change', function () {
-
-            //    var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-
-            //    alert(atcAttachForm);
-            //});
+       
             return DoTransaction(data);
         });
 
@@ -545,7 +536,7 @@
                 SealType_OtherDescValue: '<%= PageLangs.Get("eform010_validate_SealType_OtherDesc","請填寫其它用印種類說明!") %>',
                 AddOtherSealDescValue: '<%= PageLangs.Get("eform010_validate_AddOtherSealDesc","請填寫加蓋其他章種類說明!") %>',
                 CompareDatesValue: '<%= PageLangs.Get("eform010_validate_CompareDates","預計歸還日不能早於借出日期！") %>',
-                PromptInfValue: '<%= PageLangs.Get("eform010_validate_PromptInf_1","附件表單為合約撰擬審閱單時，文件性質必須為【合約簽訂、背書保證合約、行政庶務性非業務性質合約 或 「合約、法律文件/業務類合同或協議/關係企業間背書保證」】!") %>',
+                PromptInfValue: '<%= PageLangs.Get("eform010_validate_PromptInf_1","附加表單為合約撰擬審閱單時，文件性質必須為【合約簽訂、背書保證合約、行政庶務性非業務性質合約 或 「合約、法律文件/業務類合同或協議/關係企業間背書保證」】!") %>',
                 PromptInfValue2: '<%= PageLangs.Get("eform010_validate_PromptInf_2","文件性質選擇【合約簽訂、背書保證合約、行政庶務性非業務性質合約 或 「合約、法律文件/業務類合同或協議/關係企業間背書保證」】時，應附加合約撰擬及審閱單，才能送件!") %>',
                 NoAdditionalValue: '<%= PageLangs.Get("eform010_validate_NoAdditional","無上傳附加檔案，該合約撰擬及審閱單不能申請用印！") %>',
                 EGContractValue: '<%= PageLangs.Get("eform010_validate_EGContract","文件性質選擇背書保證合約時，用印種類須選擇公章或法人章！") %>',
@@ -556,8 +547,9 @@
         
             document.addEventListener('DOMContentLoaded', function () {
                 var target = document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Value');
-                
+                debugger
                 if (target) {
+                    debugger
                         var targetresult = '';
                     var observer = new MutationObserver(function (mutations) {
                         mutations.forEach(function (mutation) {
@@ -607,6 +599,7 @@
                                     if (parseInt(ContractuseTimes) > 0) {
 
                                         alert(validateMsg['ContractUsageCountValue'] + '\n');
+                                        alert('test');
                                     }
                                     else {
 
@@ -669,16 +662,7 @@
                 }
             });
          
-            //document.getElementById('chkROCIdItem1').addEventListener('change', function () {
-            //    if (this.checked) {
-            //        // Checkbox is checked..
-            //        $('#hidReturnOriginalContractId input').val('1');
-                   
-            //        alert('test');
-            //    } else {
-            //        // Checkbox is not checked..
-            //    }
-            //});
+           
         </script>
     </form>
 </body>

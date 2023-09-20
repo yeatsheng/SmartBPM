@@ -2,8 +2,7 @@
 <%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 
-
-<div class="row TBborder divUsereFormHistory" id="divUsereFormHistory">
+<div class="row TBborder" id="divUsereFormHistory">
     <div class="col-2 Title bg-gray">
         <%=PageLangs.Get("EForm_EFormHistory", "附加表單")%>
     </div>
@@ -13,37 +12,104 @@
     </div>
     <aspxform:XTextBox ID="hidAttachFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
 </div>
-<style>
-    .divUsereFormHistory table.tbAuto{
-        display: block !important;
-    }
-</style>
+
 <script>
     function UsereFormHistoryOnChange(e, row, text) {
         $('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);
-        <% if (!string.IsNullOrEmpty(OnClientSelectedValueChanged))
-    { %>        
-            "<%= OnClientSelectedValueChanged %>(e, row, text)";
-        <% } %>
+
+        isShowOptionFiles = '<%= IsShowOptionFiles %>'.toLowerCase() == 'true';
+        if (window['<%= OnClientSelectedValueChanged %>'] !== undefined) window['<%= OnClientSelectedValueChanged %>'](e, row, text);
+
+        showOptionFiles(e, row, text);
     }
 
     function setAttachLink(val, constructor, dom) {
         var $a = $(dom).find('a');
-       
+
         if (val.indexOf('/EFNET/') === 0) val = '<%= EasyFlowURL  %>' + val + '&UserId=<%= LoginUser.UserID %>&Key=<%= EasyFlowId %>';
 
-        if (agent.FormTablesByName.APP_EFORM_COMMON === undefined) return false;
-
         var text = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormName'];
-
-        if (text === undefined || text === null) return false;
-
         if (text.indexOf(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm']) < 0) {
             text += ('(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm'] + ')');
         }
 
         $a.attr('href', val);
         $a.html(text);
+
         return false;
     }
+
+    function showOptionFiles(e, row, text) {
+        
+        if (isShowOptionFiles !== true) return;
+        if (row == null || row == undefined || row.ITEMCLIENT == '') return;
+        var postData = {
+            Url: row.ITEMCLIENT,
+            FromFormId: YZSoft.TOPCO.FORMID
+        };
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/Shared.ashx?method=GetFormFilesInfo',
+            async: true,
+            data: JSON.stringify(postData),
+            success: function (result) {
+
+                function afterShowUpFilesFunc(data) {
+                    try {
+                        if (this['<%= AfterShowUpFiles %>'] !== undefined) this['<%= AfterShowUpFiles %>'](data);
+                    } catch (e) {
+
+                    }
+                }
+
+                try {
+                    var $divFormAttach = $('#divUsereFormHistory #divFormAttach');
+                    $divFormAttach.remove();
+
+                    var data = TOPCO.jsonStringToObj(result);
+                    if (data.success !== undefined && !data.success) {
+                        alert(data.errorMessage);
+
+                        afterShowUpFilesFunc(undefined);
+                        return;
+                    }
+
+                    var $div = $('<div id="divFormAttach" class="text-start w-100"></div>');
+                    for (var i = 0; i < data.length; i++) {
+                        var row = data[i];
+                        var $a = $('<div>').addClass('yz-xform-field-attachments-item')
+                            .append('<a href="' + row.DownLoadUrl + '" target="_blank" class="pl-1">' + row.FileName + '<span class="size">' + row.Uploader + '</span></a>    ');
+
+                        $div.append($a);
+                    }
+
+                    $('#divUsereFormHistory div.ContentB').append($div);
+
+                    afterShowUpFilesFunc(data);
+
+                } catch (e) {
+                    TOPCO.log(TOPCO.LogLevel.Information, e.stack);
+                    return;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
+                returnData = null;
+                afterShowUpFilesFunc(undefined);
+                return;
+            }
+        });
+    }
+
+
+    TOPCO.FnsReady.push(function () {
+        var attachFormUrl = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormUrl'];
+        if (attachFormUrl === undefined || attachFormUrl == '') return;
+
+        var row = {
+            ITEMCLIENT: attachFormUrl
+        };
+
+        showOptionFiles(null, row, null);
+    });
 </script>
