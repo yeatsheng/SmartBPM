@@ -20,10 +20,6 @@
 
     TOPCO.HandlerUploadDelBtn = {};
     TOPCO.HandlerUploadDelBtn["<%= this.ID %>"] = function (files, target) {
-        var isHideDelBtn = "<%= ReadOnly %>".toLowerCase() == true.toString();
-       
-        TOPCO.showAllAttachDel(!isHideDelBtn, "<%= this.ID %>");
-
         if (TOPCO.FnAttachmentsReady !== undefined) TOPCO.FnAttachmentsReady(files, target);
     };
 
