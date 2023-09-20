@@ -82,7 +82,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform165_Topic", "主旨")%></span>
+                            <span id="lblTopicTitle"><%=PageLangs.Get("eform165_Topic", "主旨")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtTopic" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -91,7 +91,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform165_Context", "說明")%></span>
+                            <span id="lblContextTitle"><%=PageLangs.Get("eform165_Context", "說明")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtContext" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>

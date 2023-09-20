@@ -64,9 +64,11 @@ function validation(data) {
     //檢查主旨&說明
     if (frm165['Topic'] == '' || frm165['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
         msg += validateMsg["txtTopicValue"] + '\r\n';
+        $('#lblTopicTitle').css('color', 'red');
     }
     if (frm165['Context'] == '' || frm165['Context'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
         msg += validateMsg["txtContextVaule"] + '\r\n';
+        $('#lblContextTitle').css('color', 'red');
     }
     var nationIDs = [];
     //檢查專利明細
