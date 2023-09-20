@@ -10,6 +10,8 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     private bool _hasApprove = true;
     private bool _hasPrint = true;
     private bool _isManualPrint = false;
+    private bool _isShowGroupManConfirm = true;
+    private bool _isGoToInBoxAfterSave = true;
     /// <summary>
     /// 是否顯示上呈按鈕
     /// </summary>
@@ -59,6 +61,22 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     {
         get { return divRemind.Visible; }
         set { divRemind.Visible = value; }
+    }
+    /// <summary>
+    /// 有上呈按鈕時，點擊非上呈按鈕時是否出現跳過集董提示訊息
+    /// </summary>
+    public bool IsShowGroupManConfirm
+    {
+        get { return _isShowGroupManConfirm; }
+        set { _isShowGroupManConfirm = value; }
+    }
+    /// <summary>
+    /// 暫存後是否轉向回收件匣
+    /// </summary>
+    public bool IsGoToInBoxAfterSave
+    {
+        get { return _isGoToInBoxAfterSave; }
+        set { _isGoToInBoxAfterSave = value; }
     }
 
     protected void Page_Load(object sender, EventArgs e)

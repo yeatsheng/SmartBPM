@@ -119,35 +119,6 @@ public class FRM061Service
 
         return nextUsers;
     }
-    /// <summary>
-    /// 取得一般系統名稱的簽核層級
-    /// </summary>
-    /// <param name="formData">表單資料</param>
-    /// <returns>簽核層級</returns>
-    private string GetFRM029R1_BPChainID(Form029Data formData)
-    {
-        object result = null;
-        string sql = string.Format(@"
-            SELECT BPChainID FROM FRM029_R1 
-            WHERE Status = 'Y' AND CoCode='{0}' AND SystemId = '{1}' 
-            ORDER BY OrderNo ASC", formData.APP_EFORM_COMMON.Cocode, formData.FRM029.SystemId);
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            result = ee.ExecuteScalar(sql);
-
-            if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
-            {
-                sql = string.Format(@"
-                    SELECT BPChainID FROM FRM029_R1 
-                    WHERE Status = 'Y' AND CoCode='*' AND SystemId = '{0}' 
-                    ORDER BY OrderNo ASC", formData.FRM029.SystemId);
-                result = ee.ExecuteScalar(sql);
-            }
-        }
-
-        return result != null ? result.ToString() : string.Empty;
-    }
     public void UpdateDCD003(string pass, string cert_date, string cocode, string empno)
     {
         if (cert_date.Length > 0)
