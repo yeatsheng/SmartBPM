@@ -25,11 +25,21 @@
             try {
                 var data = JSON.parse(result);
                 //將要寫入的資料補充進去
-                if (data.BpStation == "") {
-                    TOPCO.setFormValue('FRM039', 'DestinationUserH', data.DestinationUserH);
-                    TOPCO.setFormValue('FRM039', 'DestinationUserA', data.DestinationUserA);
+                if (data.BpStation == "") { 
                 }
-
+                var resultData = JSON.parse(result);
+                if (resultData == null) {
+                    doTransactionresult = false;
+                    return;
+                }
+                //更新各節點簽核人員
+                for (let i = 0; i < Object.keys(resultData).length; i++) {
+                    var key = Object.keys(resultData)[i];
+                    var val = resultData[key];
+                    if (val != null) {
+                        TOPCO.setFormValue('FRM039', key, val);
+                    }
+                }
             } catch (e) {
                 doTransactionresult = false;
                 return;

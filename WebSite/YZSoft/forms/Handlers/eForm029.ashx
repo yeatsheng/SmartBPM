@@ -50,7 +50,14 @@ public class eForm029 : YZServiceHandler
 
         switch (bpStation)
         {
+            case "":
+                result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                break;
             case "H":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                break;
             case "A":
             case "J":
             case "K":
@@ -60,11 +67,7 @@ public class eForm029 : YZServiceHandler
             case "I":
             case "Finish":
                 break;
-            default:
-                result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
-                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                break;
+
         }
 
         return result;
@@ -80,7 +83,8 @@ public class eForm029 : YZServiceHandler
         var coCode = context.Request.QueryString["coCode"];
         var applyType = context.Request.QueryString["applyType"];
 
-        var applyTypeContentResult = new ApplyTypeContentResult() {
+        var applyTypeContentResult = new ApplyTypeContentResult()
+        {
             success = true,
             attacklistvisible = "Y",
             coSignuservisible = "Y",
@@ -306,7 +310,7 @@ public class eForm029 : YZServiceHandler
             {
                 bpStation = "View";
             }
-            if(string.IsNullOrEmpty(this.tid) && string.IsNullOrEmpty(this.pid))
+            if (string.IsNullOrEmpty(this.tid) && string.IsNullOrEmpty(this.pid))
             {
                 bpStation = "Apply";
             }
@@ -403,7 +407,7 @@ public class eForm029 : YZServiceHandler
             bpStation = "Apply";
         }
 
-        if(bpStation != "Apply")
+        if (bpStation != "Apply")
         {
             note = frm029.ApproveNote;
             noteTitleKey = frm029.ApproveNoteTitleKey;
