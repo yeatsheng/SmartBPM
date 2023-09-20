@@ -773,8 +773,8 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     }
                     else if (source === 'DropDownList') {
                         $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
-                        if (SystemId === '3' && SystemsubId === '3' && ChangeColumnType[i] === '3') {
-                            GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], OldWorkType[i], ReportSeriNo[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
+                        GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], OldWorkType[i], ReportSeriNo[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
+                        if (SystemId === '3' && SystemsubId === '3' && ChangeColumnType[i] === '3') {                            
                             SourceValueChange(OldJobType[i], OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
                         }
                     }
@@ -803,14 +803,16 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                             if (SystemsubId === '2')
                                 GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewWeek[i]);
                             //if (SystemsubId === '3' || SystemsubId === '4') {
-                                if (SystemsubId === '4' && ChangeColumnType[i] === '2') {
+                                if (ChangeColumnType[i] === '2') {
                                     var $div = $.trim($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text());
                                     var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
                                     GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, NewProj[i]);
-                                    $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
-                                    GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewProj[i], NewWorkType[i]);
-                                    $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
-                                    GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
+                                    if (SystemsubId === '4') {
+                                        $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
+                                        GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewProj[i], NewWorkType[i]);
+                                        $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
+                                        GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
+                                    }
                                 }
                                 if (SystemsubId === '3' && ChangeColumnType[i] === '3') {
                                     GetWorkItems($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewJobType[i]);
