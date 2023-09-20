@@ -63,7 +63,6 @@ function DoTransaction(data) {
 function validation(data) {
 
     //if (validateMsg === undefined) return true;
-
     var msg = '';
     var msgTRUE = '';
     var frm001 = data['FormData']['FRM001'];
