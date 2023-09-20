@@ -295,6 +295,37 @@ GROUP BY FormInstID
         }
     }
 
+    //「需求（上傳審閱文件）」非選擇"既有合約(續約、增補、終止)-接續前一案號"且(退回申請人(啟單頁面) 或退回會簽人員(A) 關卡或退回法務主管(B) 關卡)：刪除合約資料
+    public bool DELETE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
+    {
+        try
+        {
+            var sql = @"
+                DELETE FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE[Title] = @Title AND[CoCode] = @CoCode
+            
+";
+            foreach (var detail in formData.FRM106_D1)
+            {
+                var sqlParams = new
+                {
+                    Title = formData.FRM106.ContractName,
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,     
+                };
+
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+                {
+                    return ee.Execute(sql, sqlParams) > 0;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            //_logSrv.Log(LogLevel.Information, ex);
+        }
+        return false;
+    }
+
+
     //法務主管(B)關卡且「合約案號」為空：送單後寫入合約資料
     public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
@@ -387,59 +418,5 @@ VALUES(@Title, @CurrentVersion, @CoCode, @ApplyDeptNo,
         return false;
     }
 
-    //094範例
-    public bool SaveToCNTAnnounce(Form094Data formData, UserInfoModel loginUser, out int cntid)
-    {
-        var sql = @"
-            INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType,CateId,Cocode,Deptno,Suser,Sequence,Subject,Abstract,Description,Url,FormInstId,PublishedDate,ExpiredDate,XUser,XUserName,XDatetime,Status,Guoup)
-            VALUES(@AnnounceType,@CateId,@Cocode,@Deptno,@Suser,@Sequence,@Subject,@Abstract,@Description,@Url,@FormInstId,@PublishedDate,@ExpiredDate,@XUser,@XUserName,@XDatetime,@Status,@Guoup)
-            select max(CntId) from TOPCO.dbo.CNT_ANNOUNCE
-        ";
-        var sqlParams = new
-        {
-            AnnounceType = formData.FRM094.EIPAnnounceClassValue,
-            CateId = formData.FRM094.EIPAnnounceDeptValue,
-            Cocode = formData.APP_EFORM_COMMON.Cocode,
-            Deptno = formData.APP_EFORM_COMMON.ApplyEmpNo,
-            Suser = formData.APP_EFORM_COMMON.ApplyEmpNo,
-            Sequence = 0,
-            Subject = formData.FRM094.EIPAnnounceTopic,
-            Abstract = string.Empty,
-            Url = formData.FRM094.EIPAnnounceLinkURL,
-            FormInstId = formData.APP_EFORM_COMMON.FormInstID,
-            PublishedDate = formData.FRM094.EIPAnnounceDateS,
-            ExpiredDate = formData.FRM094.EIPAnnounceDateE,
-            XUser = loginUser.UserID,
-            XUserName = loginUser.UserName,
-            XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-            Status = 0,
-            Guoup = formData.FRM094.EIPAnnounceCocodeList,
-        };
-
-        cntid = -1;
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            ee.BeginTransaction();
-
-            int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out cntid);
-
-            if (formData.FRM094_D1.Any())
-            {
-                sql = "INSERT INTO [dbo].[CNT_ANNOUNCE_PERMISSION]([CntId],[ExcludeCoCode],[ExcludeDeptNo]) VALUES(@CntId,@ExcludeCoCode,@ExcludeDeptNo)";
-                foreach (var d1 in formData.FRM094_D1)
-                {
-                    ee.Execute(sql, new
-                    {
-                        CntId = cntid,
-                        ExcludeCoCode = d1.CoCode,
-                        ExcludeDeptNo = d1.ExcludeDeptNo,
-                    });
-                }
-            }
-
-            ee.Commit();
-        }
-        return true;
-    }
 
 }

@@ -30,7 +30,7 @@
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode=" + cocode + "&qsCode=" + code;
         CaseNumber.HRef = url;
-        div_Legal.Visible = false;
+        Legal_div.Visible = false;
 
         var formData = GetFormData<Form106Data>();
         var ContractRequirementId = formData.FRM106.ContractRequirementId;
@@ -863,7 +863,7 @@
                     <br />
 
                     <!--法務主管顯示-->
-                    <div class="row TBborder" id="div_Legal" runat="server">
+                    <div class="row TBborder" id="Legal_div" runat="server">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm106_LegalEmpNo", "法務承辦")%>
                         </div>

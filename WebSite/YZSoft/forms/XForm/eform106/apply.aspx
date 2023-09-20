@@ -26,84 +26,10 @@
         hfBpStation.Value = bpStation;
         var cocode = LoginUser.CoCode;
         var cocodeName = LoginUser.CoAbbv;
+        var formData = GetFormData<Form106Data>();
 
-
-        var code = CaseNumber;
-        var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
-        var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode=" + cocode + "&qsCode=" + code;
-        CaseNumber.HRef = url;
-
-        XTextBox1.Text = cocodeName;
-        var extnoVal = srv.GetExtNo(LoginUser.UserID);
-        txtSalesmanExtNo.Text = extnoVal;
-
-        if (bpStation.Equals("B"))
-        {
-            atcLegalEmpNo.Visible = true;
-            div_Legal.Visible = true;
-
-        }
-        else
-        {
-            atcLegalEmpNo.Visible = false;
-            div_Legal.Visible = false;
-            //txtContractUseTimes.Text = ContractUseTimes;
-        }
-
-        if (bpStation.Equals(""))
-        {
-            //需求區塊
-            atcContractCode.Visible = true;
-            rblContractRequirementId.Enabled = true;
-        }
-        else
-        {
-            atcSalesmanEmpNo.Enabled = false;
-
-            var formData = GetFormData<Form106Data>();
-            var ContractRequirementId = formData.FRM106.ContractRequirementId;
-            if (ContractRequirementId != null && ContractRequirementId == "2")
-            {
-                atcContractCode.Visible = false;
-                rblContractRequirementId.Enabled = false;
-                atcFilerNo.Enabled = false;
-                CaseNumber.Visible = true;
-                lblContractUseTimes.Visible = true;
-
-                //PageInit(srv);
-            }
-            if (ContractRequirementId == "3" || ContractRequirementId == "1")
-            {
-                atcContractCode.Visible = false;
-                rblContractRequirementId.Enabled = false;
-                atcFilerNo.Enabled = false;
-                CaseNumber.Visible = false;
-                lblContractUseTimes.Visible = false;
-                lblFilerNo.Visible = false;
-                atcFilerNo.Visible = false;
-
-            }
-
-            if (tid == "")//退件
-            {
-                //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
-                if (ContractRequirementId == "3" || ContractRequirementId == "1")
-                {
-                    if (bpStation.Equals("B"))
-                    { 
-                    
-                        //刪除
-                    }
-
-                }
-
-            }
-
-            if (tid != "") { 
-            //
-            }
-
-        }
+        //var FormInstID = "";
+        //FormInstID = formData.FRM106.FormInstID;
 
         #region BPM綁定主表資料欄位
         lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
@@ -125,7 +51,12 @@
         txtContractName.XDataBind = txtContractName.GetBPMBindingString(masterTable);
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
+        //if (FormInstID == "" && bpStation == "")
+        //{
+
+        //}
         hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
+
         hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
@@ -502,6 +433,95 @@
 
 
         Bind(srv);
+
+
+
+
+        var code = CaseNumber;
+        var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
+        var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode=" + cocode + "&qsCode=" + code;
+        CaseNumber.HRef = url;
+
+        XTextBox1.Text = cocodeName;
+        var extnoVal = srv.GetExtNo(LoginUser.UserID);
+        txtSalesmanExtNo.Text = extnoVal;
+
+
+
+
+        if (bpStation.Equals("B"))
+        {
+            atcLegalEmpNo.Visible = true;
+            Legal_div.Visible = true;
+        }
+        else
+        {
+            atcLegalEmpNo.Visible = false;
+            Legal_div.Visible = false;
+            //txtContractUseTimes.Text = ContractUseTimes;
+        }
+
+        if (bpStation.Equals(""))
+        {
+            //需求區塊
+            atcContractCode.Visible = true;
+            rblContractRequirementId.Enabled = true;
+        }
+        else
+        {
+            atcSalesmanEmpNo.Enabled = false;
+
+            //var formData = GetFormData<Form106Data>();
+            var ContractRequirementId = formData.FRM106.ContractRequirementId;
+            if (ContractRequirementId != null && ContractRequirementId == "2")
+            {
+                atcContractCode.Visible = false;
+                rblContractRequirementId.Enabled = false;
+                atcFilerNo.Enabled = false;
+                CaseNumber.Visible = true;
+                lblContractUseTimes.Visible = true;
+
+                //PageInit(srv);
+            }
+            if (ContractRequirementId == "3" || ContractRequirementId == "1")
+            {
+                atcContractCode.Visible = false;
+                rblContractRequirementId.Enabled = false;
+                atcFilerNo.Enabled = false;
+                CaseNumber.Visible = false;
+                lblContractUseTimes.Visible = false;
+                lblFilerNo.Visible = false;
+                atcFilerNo.Visible = false;
+                if (Request["tid"] != null) //退件
+                {
+                    //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
+                    if (bpStation.Equals("B") || bpStation.Equals("A"))
+                    {
+                        srv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
+                        //刪除
+                    }
+
+                }
+            }
+
+            //if (Request["tid"] != null) //退件
+            //{
+            //    //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
+            //    if (ContractRequirementId == "3" || ContractRequirementId == "1")
+            //    {
+            //        if (bpStation.Equals("B") || bpStation.Equals("A"))
+            //        {
+            //            srv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
+            //            //刪除
+            //        }
+
+            //    }
+
+            //}
+
+
+        }
+
     }
 
 
@@ -911,7 +931,7 @@
                     <br />
 
                     <!--法務主管顯示-->
-                    <div class="row TBborder" id="div_Legal" runat="server">
+                    <div class="row TBborder" id="Legal_div" runat="server">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm106_LegalEmpNo", "法務承辦")%>
                         </div>

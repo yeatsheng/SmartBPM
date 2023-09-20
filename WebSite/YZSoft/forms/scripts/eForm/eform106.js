@@ -168,730 +168,740 @@ function validation(data) {
         result = false;
     }
 
-    if (frm106['ContractRequirementId'] != '2') {
-        if (frm106['ContractTypeId'] == 'NOTK') {
-            if (frm106['ContractName'] == '') {
-                msg += (validateMsg['txtContractNameValue'] + '\n');
-                result = false;
-            }
-            if (frm106['ContractTargetId'] == '') {
-                msg += (validateMsg['txtContractTargetIdValue'] + '\n');
-                result = false;
-            }
-        }
-    }
-    
-    if (frm106['OurSideIdentityId'] == '') {
-        msg += (validateMsg['txtOurSideIdentityIdValue'] + '\n');
-        result = false;
-    }
-    if (frm106['OurSideIdentityId'] == '6') {
-        if (frm106['OurSideIdentity_OtherDesc'] == '') {
-            msg += (validateMsg['txtOurSideIdentity_OtherDescValue'] + '\n');
-            result = false;
-        }
-    }
-
-    //1A
-    if (frm106['OurSideIdentityId'] == '1' && frm106['ContractTargetId'] == 'A') {
-        if (frm106['TransPatternId1A'] == '') {
-            msg += (validateMsg['rblTransPatternId1AValue'] + '\n');
-            result = false;
-        }
-        if (frm106['ProductName1A'] == '') {
-            msg += (validateMsg['txtProductName1AValue'] + '\n');
-            result = false;
-        }
-        if (frm106['Supplier'] == '') {
-            msg += (validateMsg['txtSupplierValue'] + '\n');
-            result = false;
-        }
-        if (frm106['DeliveryDateAndPrice'] == '') {
-            msg += (validateMsg['rblDeliveryDateAndPriceIdValue'] + '\n');
-            result = false;
-        }
-        if (frm106['PaymentTerms1A'] == '') {
-            msg += (validateMsg['allPaymentTermsValue'] + '\n');
-            result = false;
-        }
-        if (frm106['DeliveryDateAndPriceId'] == '2') {//單次交易合約
-            if (frm106['DeliveryDateAndPriceDeliveryDate'] == '') {//交貨日
-                msg += (validateMsg['dtpDeliveryDateAndPriceDeliveryDateValue'] + '\n');
-                result = false;
-            }
-            if (frm106['DeliveryDateAndPriceExtaxPrice'] == '') {//未稅金額
-                msg += (validateMsg['txtDeliveryDateAndPriceExtaxPriceValue'] + '\n');
-                result = false;
-            }
-            if (attachmentCount < 1) {//附件數量
-                msg += (validateMsg['AttachFilesValue_1A'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['DeliveryDateAndPriceId'] == '3') {//其他必填text
-            if (frm106['DeliveryDateAndPrice_OtherDesc'] == '') {
-                msg += (validateMsg['txtDeliveryDateAndPrice_OtherDescValue'] + '\n');
-                result = false;
-            }
-        }
-
-        if (frm106['OurResponsibilitiesId1A'] == '') {
-            msg += (validateMsg['chkOurResponsibilitiesId1AValue'] + '\n');
-            result = false;
-        }
-
-
-        if (frm106['OurResponsibilitiesId1A'] == '3') {
-            if (frm106['OurResponsibilitiesStartDate1A'] == '') {//開始
-                msg += (validateMsg['dtpOurResponsibilitiesStartDate1AValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['OurResponsibilitiesId1A'] == '3') {
-            if (frm106['OurResponsibilitiesEndDate1A'] == '') {//結束
-                msg += (validateMsg['dtpOurResponsibilitiesStartDate1AValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['QualityBasisId1A'] == '') {
-            msg += (validateMsg['chkQualityBasisId1AValue'] + '\n');
-            result = false;
-        }
-        if (frm106['QualityBasisId1A'] == '3') {
-            if (frm106['QualityBasis1A_OtherDesc'] == '') {
-                msg += (validateMsg['txtQualityBasis1A_OtherDescValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['IsHasCustomerUsePeriod'] == '') {
-            msg += (validateMsg['rblIsHasCustomerUsePeriodValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsSetLimitofOurTotalLiability1A'] == '') {
-            msg += (validateMsg['rblIsSetLimitofOurTotalLiability1AValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsSetLimitofOurTotalLiability1A'] == 'Y') {
-            if (frm106['LimitofOurTotalLiabilityDesc1A'] == '') {
-                msg += (validateMsg['txtLimitofOurTotalLiabilityDesc1A'] + '\n');
-                result = false;
-            }
-        }
-    }
-
-    //1B
-    else if (frm106['OurSideIdentityId'] == '1' && frm106['ContractTargetId'] == 'B') {
-        if (frm106['ProjectName'] == '') {
-            msg += (validateMsg['txtProjectNameValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsJointBiddingOrContracting'] == '') {
-            msg += (validateMsg['rblIsJointBiddingOrContractingValue'] + '\n');
-            result = false;
-        }
-        if (frm106['OurResponsibilitiesId1B'] == '') {
-            msg += (validateMsg['chkOurResponsibilitiesId1BValue'] + '\n');
-            result = false;
-        }
-        if (frm106['OurResponsibilitiesId1B'] == '5') {
-            if (frm106['OurResponsibilitiesStartDate1B'] == '' | frm106['OurResponsibilitiesEndDate1B'] == '') {
-                msg += (validateMsg['DateRange'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['StartDate1B'] == '' | frm106['EndDate1B'] == '' | frm106['TrialPeriodStartDate'] == '' | frm106['TrialPeriodEndDate'] == '' | frm106['EstimatedAccDate'] == '') {
-            msg += (validateMsg['dtpStartDate1BValue'] + '\n');
-            result = false;
-        }
-        if (frm106['CurrentProjectProgress'] == '') {
-            msg += (validateMsg['txtCurrentProjectProgressValue'] + '\n');
-            result = false;
-        }
-
-        if (frm106['ExtaxTotalPrice1B'] == '') {
-            msg += (validateMsg['txtExtaxTotalPrice1BValue'] + '\n');
-            result = false;
-        }
-        if (frm106['PricingModelId'] == '') {
-            msg += (validateMsg['rblPricingModelIdValue'] + '\n');
-            result = false;
-        }
-        if (frm106['PricingModelId'] == '4') {
-            if (frm106['PricingModel_OtherDesc'] == '') {
-                msg += (validateMsg['txtPricingModel_OtherDesc'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['PaymentTerms1B'] == '') {
-            msg += (validateMsg['allPaymentTermsValue'] + '\n'); //請填寫付款條件
-            result = false;
-        }
-        if (frm106['IsHasOwnerPaymentItem'] == '') {
-            msg += (validateMsg['rblIsHasOwnerPaymentItemValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsHasOwnerPaymentItem'] == 'YES') {
-            if (frm106['IsOwnerPaymentItemNotedInTheQuotation'] == 'N') {
-                if (frm106['OwnerPaymentItemDesc'] == '') {
-                    msg += (validateMsg['txtOwnerPaymentItemDescValue'] + '\n');
+    if (frm106['FormInstID'] == "") {//無單號是新發單
+        if (frm106['ContractRequirementId'] != '2') {
+            if (frm106['ContractTypeId'] == 'NOTK') {
+                if (frm106['ContractName'] == '') {
+                    msg += (validateMsg['txtContractNameValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['ContractTargetId'] == '') {
+                    msg += (validateMsg['txtContractTargetIdValue'] + '\n');
                     result = false;
                 }
             }
-            
         }
-        //履約擔保
 
-        //是否同意逾期違約金
-        if (frm106['IsAgreeLiquidatedDamages'] == '') {
-            msg += (validateMsg['rblIsAgreeLiquidatedDamagesValue'] + '\n');
+        if (frm106['OurSideIdentityId'] == '') {
+            msg += (validateMsg['txtOurSideIdentityIdValue'] + '\n');
             result = false;
         }
-        if (frm106['IsAgreeLiquidatedDamages'] == 'Y') {
-            if (frm106['AgreeLiquidatedDamagesDays'] == '') {
-                msg += (validateMsg['txtAgreeLiquidatedDamagesDaysValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['IsAgreeLiquidatedDamages'] == 'Y') {
-            if (frm106['AgreeLiquidatedDamagesDaysPerth'] == '') {
-                msg += (validateMsg['txtAgreeLiquidatedDamagesDaysPerthValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['IsAgreeLiquidatedDamages'] == 'Y') {
-            if (frm106['AgreeLiquidatedDamagesCumUpperLimitPerth'] == '') {
-                msg += (validateMsg['txtAgreeLiquidatedDamagesCumUpperLimitPerth'] + '\n');
-                result = false;
-            }
-        }
-        //設定我方總賠償責任上限
-        if (frm106['IsSetLimitofOurTotalLiability1B'] == '') {
-            msg += (validateMsg['rblIsSetLimitofOurTotalLiability1BValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsSetLimitofOurTotalLiability1B'] == 'Y') {
-            if (frm106['LimitofOurTotalLiabilityDesc1B'] == '') {
-                msg += (validateMsg['txtLimitofOurTotalLiabilityDesc1BValue'] + '\n');
-                result = false;
-            }
-        }
-        if (attachmentCount < 2) {
-            msg += (validateMsg['AttachFilesValue_1B'] + '\n');
-            result = false;
-        }
-    }
-
-    //1C
-    else if (frm106['OurSideIdentityId'] == '1' && frm106['ContractTargetId'] == 'C') {
-        if (frm106['OurWorkContentId'] == '') {
-            msg += (validateMsg['rblOurWorkContentIdValue'] + '\n');
-            result = false;
-        }
-        if (frm106['OurWorkContentId'] == '6') {
-            if (frm106['txtOurWorkContent_OtherDesc'] == '') {
-                msg += (validateMsg['OurWorkContent_OtherDesc'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['StartDate1C'] == '') {
-            msg += (validateMsg['dtpStartDate1CValue'] + '\n');
-            result = false;
-        }
-        if (frm106['EndDate1C'] == '') {
-            msg += (validateMsg['dtpStartDate1CValue'] + '\n');
-            result = false;
-        }
-        if (frm106['ExtaxTotalPrice1C'] == '') {
-            msg += (validateMsg['txtExtaxTotalPrice1CValue'] + '\n');
-            result = false;
-        }
-        if (frm106['PaymentTerms1C'] == '') {
-            msg += (validateMsg['allPaymentTermsValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsSetLimitofOurTotalLiability1C'] == '') {
-            msg += (validateMsg['rblIsSetLimitofOurTotalLiability1CValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsSetLimitofOurTotalLiability1C'] == 'Y') {
-            if (frm106['LimitofOurTotalLiabilityDesc1C'] == '') {
-                msg += (validateMsg['txtLimitofOurTotalLiabilityDesc1CValue'] + '\n');
-                result = false;
-            }
-        }
-        if (attachmentCount < 1) {
-            msg += (validateMsg['AttachFilesValue_1C'] + '\n');
-            result = false;
-        }
-    }
-
-    //2a
-    else if (frm106['OurSideIdentityId'] == '2' && frm106['ContractTargetId'] == 'A') {
-        if (frm106['TransPatternId2A'] == '') {
-            msg += (validateMsg['rblTransPatternId2AValue'] + '\n');
-            result = false;
-        }
-        if (frm106['TransPatternId2A'] == '4') {
-            if (frm106['TransPattern2A_OtherDesc'] == '') {
-                msg += (validateMsg['allOtherDescValue'] + '\n');
+        if (frm106['OurSideIdentityId'] == '6') {
+            if (frm106['OurSideIdentity_OtherDesc'] == '') {
+                msg += (validateMsg['txtOurSideIdentity_OtherDescValue'] + '\n');
                 result = false;
             }
         }
 
-        if (frm106['TransPatternId2A'] == '1') {
-            if (frm106['SpotDistributionAuthAreaId'] == '') {
-                msg += (validateMsg['chkSpotDistributionAuthAreaIdValue'] + '\n');
+        //1A
+        if (frm106['OurSideIdentityId'] == '1' && frm106['ContractTargetId'] == 'A') {
+            if (frm106['TransPatternId1A'] == '') {
+                msg += (validateMsg['rblTransPatternId1AValue'] + '\n');
                 result = false;
             }
-            if (frm106['SpotDistributionAuthAreaId'] == '7') {
+            if (frm106['ProductName1A'] == '') {
+                msg += (validateMsg['txtProductName1AValue'] + '\n');
+                result = false;
+            }
+            if (frm106['Supplier'] == '') {
+                msg += (validateMsg['txtSupplierValue'] + '\n');
+                result = false;
+            }
+            if (frm106['DeliveryDateAndPrice'] == '') {
+                msg += (validateMsg['rblDeliveryDateAndPriceIdValue'] + '\n');
+                result = false;
+            }
+            if (frm106['PaymentTerms1A'] == '') {
+                msg += (validateMsg['allPaymentTermsValue'] + '\n');
+                result = false;
+            }
+            if (frm106['DeliveryDateAndPriceId'] == '2') {//單次交易合約
+                if (frm106['DeliveryDateAndPriceDeliveryDate'] == '') {//交貨日
+                    msg += (validateMsg['dtpDeliveryDateAndPriceDeliveryDateValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['DeliveryDateAndPriceExtaxPrice'] == '') {//未稅金額
+                    msg += (validateMsg['txtDeliveryDateAndPriceExtaxPriceValue'] + '\n');
+                    result = false;
+                }
+                if (attachmentCount < 1) {//附件數量
+                    msg += (validateMsg['AttachFilesValue_1A'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['DeliveryDateAndPriceId'] == '3') {//其他必填text
+                if (frm106['DeliveryDateAndPrice_OtherDesc'] == '') {
+                    msg += (validateMsg['txtDeliveryDateAndPrice_OtherDescValue'] + '\n');
+                    result = false;
+                }
+            }
+
+            if (frm106['OurResponsibilitiesId1A'] == '') {
+                msg += (validateMsg['chkOurResponsibilitiesId1AValue'] + '\n');
+                result = false;
+            }
+
+
+            if (frm106['OurResponsibilitiesId1A'] == '3') {
+                if (frm106['OurResponsibilitiesStartDate1A'] == '') {//開始
+                    msg += (validateMsg['dtpOurResponsibilitiesStartDate1AValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['OurResponsibilitiesId1A'] == '3') {
+                if (frm106['OurResponsibilitiesEndDate1A'] == '') {//結束
+                    msg += (validateMsg['dtpOurResponsibilitiesStartDate1AValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['QualityBasisId1A'] == '') {
+                msg += (validateMsg['chkQualityBasisId1AValue'] + '\n');
+                result = false;
+            }
+            if (frm106['QualityBasisId1A'] == '3') {
+                if (frm106['QualityBasis1A_OtherDesc'] == '') {
+                    msg += (validateMsg['txtQualityBasis1A_OtherDescValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['IsHasCustomerUsePeriod'] == '') {
+                msg += (validateMsg['rblIsHasCustomerUsePeriodValue'] + '\n');
+                result = false;
+            }
+            if (frm106['IsSetLimitofOurTotalLiability1A'] == '') {
+                msg += (validateMsg['rblIsSetLimitofOurTotalLiability1AValue'] + '\n');
+                result = false;
+            }
+            if (frm106['IsSetLimitofOurTotalLiability1A'] == 'Y') {
+                if (frm106['LimitofOurTotalLiabilityDesc1A'] == '') {
+                    msg += (validateMsg['txtLimitofOurTotalLiabilityDesc1A'] + '\n');
+                    result = false;
+                }
+            }
+        }
+
+        //1B
+        else if (frm106['OurSideIdentityId'] == '1' && frm106['ContractTargetId'] == 'B') {
+            if (frm106['ProjectName'] == '') {
+                msg += (validateMsg['txtProjectNameValue'] + '\n');
+                result = false;
+            }
+            if (frm106['IsJointBiddingOrContracting'] == '') {
+                msg += (validateMsg['rblIsJointBiddingOrContractingValue'] + '\n');
+                result = false;
+            }
+            if (frm106['OurResponsibilitiesId1B'] == '') {
+                msg += (validateMsg['chkOurResponsibilitiesId1BValue'] + '\n');
+                result = false;
+            }
+            if (frm106['OurResponsibilitiesId1B'] == '5') {
+                if (frm106['OurResponsibilitiesStartDate1B'] == '' | frm106['OurResponsibilitiesEndDate1B'] == '') {
+                    msg += (validateMsg['DateRange'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['StartDate1B'] == '' | frm106['EndDate1B'] == '' | frm106['TrialPeriodStartDate'] == '' | frm106['TrialPeriodEndDate'] == '' | frm106['EstimatedAccDate'] == '') {
+                msg += (validateMsg['dtpStartDate1BValue'] + '\n');
+                result = false;
+            }
+            if (frm106['CurrentProjectProgress'] == '') {
+                msg += (validateMsg['txtCurrentProjectProgressValue'] + '\n');
+                result = false;
+            }
+
+            if (frm106['ExtaxTotalPrice1B'] == '') {
+                msg += (validateMsg['txtExtaxTotalPrice1BValue'] + '\n');
+                result = false;
+            }
+            if (frm106['PricingModelId'] == '') {
+                msg += (validateMsg['rblPricingModelIdValue'] + '\n');
+                result = false;
+            }
+            if (frm106['PricingModelId'] == '4') {
+                if (frm106['PricingModel_OtherDesc'] == '') {
+                    msg += (validateMsg['txtPricingModel_OtherDesc'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['PaymentTerms1B'] == '') {
+                msg += (validateMsg['allPaymentTermsValue'] + '\n'); //請填寫付款條件
+                result = false;
+            }
+            if (frm106['IsHasOwnerPaymentItem'] == '') {
+                msg += (validateMsg['rblIsHasOwnerPaymentItemValue'] + '\n');
+                result = false;
+            }
+            if (frm106['IsHasOwnerPaymentItem'] == 'YES') {
+                if (frm106['IsOwnerPaymentItemNotedInTheQuotation'] == 'N') {
+                    if (frm106['OwnerPaymentItemDesc'] == '') {
+                        msg += (validateMsg['txtOwnerPaymentItemDescValue'] + '\n');
+                        result = false;
+                    }
+                }
+
+            }
+            //履約擔保
+
+            //是否同意逾期違約金
+            if (frm106['IsAgreeLiquidatedDamages'] == '') {
+                msg += (validateMsg['rblIsAgreeLiquidatedDamagesValue'] + '\n');
+                result = false;
+            }
+            if (frm106['IsAgreeLiquidatedDamages'] == 'Y') {
+                if (frm106['AgreeLiquidatedDamagesDays'] == '') {
+                    msg += (validateMsg['txtAgreeLiquidatedDamagesDaysValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['IsAgreeLiquidatedDamages'] == 'Y') {
+                if (frm106['AgreeLiquidatedDamagesDaysPerth'] == '') {
+                    msg += (validateMsg['txtAgreeLiquidatedDamagesDaysPerthValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['IsAgreeLiquidatedDamages'] == 'Y') {
+                if (frm106['AgreeLiquidatedDamagesCumUpperLimitPerth'] == '') {
+                    msg += (validateMsg['txtAgreeLiquidatedDamagesCumUpperLimitPerth'] + '\n');
+                    result = false;
+                }
+            }
+            //設定我方總賠償責任上限
+            if (frm106['IsSetLimitofOurTotalLiability1B'] == '') {
+                msg += (validateMsg['rblIsSetLimitofOurTotalLiability1BValue'] + '\n');
+                result = false;
+            }
+            if (frm106['IsSetLimitofOurTotalLiability1B'] == 'Y') {
+                if (frm106['LimitofOurTotalLiabilityDesc1B'] == '') {
+                    msg += (validateMsg['txtLimitofOurTotalLiabilityDesc1BValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (attachmentCount < 2) {
+                msg += (validateMsg['AttachFilesValue_1B'] + '\n');
+                result = false;
+            }
+        }
+
+        //1C
+        else if (frm106['OurSideIdentityId'] == '1' && frm106['ContractTargetId'] == 'C') {
+            if (frm106['OurWorkContentId'] == '') {
+                msg += (validateMsg['rblOurWorkContentIdValue'] + '\n');
+                result = false;
+            }
+            if (frm106['OurWorkContentId'] == '6') {
+                if (frm106['txtOurWorkContent_OtherDesc'] == '') {
+                    msg += (validateMsg['OurWorkContent_OtherDesc'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['StartDate1C'] == '') {
+                msg += (validateMsg['dtpStartDate1CValue'] + '\n');
+                result = false;
+            }
+            if (frm106['EndDate1C'] == '') {
+                msg += (validateMsg['dtpStartDate1CValue'] + '\n');
+                result = false;
+            }
+            if (frm106['ExtaxTotalPrice1C'] == '') {
+                msg += (validateMsg['txtExtaxTotalPrice1CValue'] + '\n');
+                result = false;
+            }
+            if (frm106['PaymentTerms1C'] == '') {
+                msg += (validateMsg['allPaymentTermsValue'] + '\n');
+                result = false;
+            }
+            if (frm106['IsSetLimitofOurTotalLiability1C'] == '') {
+                msg += (validateMsg['rblIsSetLimitofOurTotalLiability1CValue'] + '\n');
+                result = false;
+            }
+            if (frm106['IsSetLimitofOurTotalLiability1C'] == 'Y') {
+                if (frm106['LimitofOurTotalLiabilityDesc1C'] == '') {
+                    msg += (validateMsg['txtLimitofOurTotalLiabilityDesc1CValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (attachmentCount < 1) {
+                msg += (validateMsg['AttachFilesValue_1C'] + '\n');
+                result = false;
+            }
+        }
+
+        //2a
+        else if (frm106['OurSideIdentityId'] == '2' && frm106['ContractTargetId'] == 'A') {
+            if (frm106['TransPatternId2A'] == '') {
+                msg += (validateMsg['rblTransPatternId2AValue'] + '\n');
+                result = false;
+            }
+            if (frm106['TransPatternId2A'] == '4') {
+                if (frm106['TransPattern2A_OtherDesc'] == '') {
+                    msg += (validateMsg['allOtherDescValue'] + '\n');
+                    result = false;
+                }
+            }
+
+            if (frm106['TransPatternId2A'] == '1') {
+                if (frm106['SpotDistributionAuthAreaId'] == '') {
+                    msg += (validateMsg['chkSpotDistributionAuthAreaIdValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['SpotDistributionAuthAreaId'] == '7') {
+                    if (frm106['QualityBasis2A_OtherDesc'] == '') {
+                        msg += (validateMsg['allOtherDescValue'] + '\n');
+                        result = false;
+                    }
+                }
+                if (frm106['IsSpotDistributionExclusive'] == '') {
+                    msg += (validateMsg['rblIsSpotDistributionExclusiveValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['IsSpotDistributionExclusive'] == 'Y') {
+                    if (frm106['SpotDistributionExclusiveItemId'] == '') {
+                        msg += (validateMsg['rblSpotDistributionExclusiveItemIdValue'] + '\n');
+                        result = false;
+                    }
+                    if (frm106['SpotDistributionExclusiveItemId'] == '3') {
+                        if (attachmentCount < 1) {
+                            msg += (validateMsg['AttachFilesValue_2A1'] + '\n');
+                            result = false;
+                        }
+                    }
+                }
+                if (frm106['IsSpotDistributionOperateCompetProd'] == '') {
+                    msg += (validateMsg['rblIsSpotDistributionOperateCompetProdValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['IsSpotDistributionOperateCompetProd'] == 'N') {
+                    if (frm106['SpotDistributionOperateCompetProdDesc'] == '') {
+                        msg += (validateMsg['txtSpotDistributionOperateCompetProdDescValue'] + '\n');
+                        result = false;
+                    }
+                }
+
+
+            }
+
+
+            if (frm106['TransPatternId2A'] == '2') {
+                if (frm106['CommAgencyAuthorizedAreaId'] == '') {
+                    msg += (validateMsg['chkSpotDistributionAuthAreaIdValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['CommAgencyAuthorizedAreaId'] == '7') {
+                    if (frm106['CommAgencyAuthorizedArea_OtherDesc'] == '') {
+                        msg += (validateMsg['allOtherDescValue'] + '\n');
+                        result = false;
+                    }
+                }
+                if (frm106['IsCommAgencyExclusive'] == '') {
+                    msg += (validateMsg['rblIsSpotDistributionExclusiveValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['IsCommAgencyExclusive'] == 'Y') {
+                    if (frm106['CommAgencyExclusiveItemId'] == '') {
+                        msg += (validateMsg['rblSpotDistributionExclusiveItemIdValue'] + '\n');
+                        result = false;
+                    }
+                    if (frm106['CommAgencyExclusiveItemId'] == '3') {
+                        if (attachmentCount < 1) {
+                            msg += (validateMsg['AttachFilesValue_2A2'] + '\n');
+                            result = false;
+                        }
+                    }
+                }
+                if (frm106['IsCommAgencyOperateCompetitiveProd'] == '') {
+                    msg += (validateMsg['rblIsCommAgencyOperateCompetitiveProdValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['IsCommAgencyOperateCompetitiveProd'] == 'N') {
+                    if (frm106['CommAgencyOperateCompetitiveProdDesc'] == '') {
+                        msg += (validateMsg['txtSpotDistributionOperateCompetProdDescValue'] + '\n');
+                        result = false;
+                    }
+                }
+                if (frm106['CommAgencyTaxCommId'] == '') {
+                    msg += (validateMsg['rblCommAgencyTaxCommIdValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['CommAgencyTaxCommId'] == '2') {
+                    if (frm106['CommAgencyExtaxOrderAmount'] == '') {
+                        msg += (validateMsg['CommAgencyExtaxOrderAmountValue'] + '\n');
+                        result = false;
+                    }
+                }
+                if (frm106['CommAgencyTaxCommId'] == '1') {
+                    if (frm106['CommAgencyTaxOrderAmount'] == '') {
+                        msg += (validateMsg['CommAgencyTaxOrderAmount'] + '\n');
+                        result = false;
+                    }
+                }
+                if (frm106['CommAgencyPaymentTermId2A'] == '') {
+                    msg += (validateMsg['rblCommAgencyPaymentTermId2AValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['CommAgencyPaymentTermId2A'] == '4') {
+                    if (frm106['CommAgencyPaymentTerm2A_OtherDesc'] == '' | frm106['CommAgencyPaymentTermDays2A'] == '') {
+                        msg += (validateMsg['txtCommAgencyPaymentTerm2A_OtherDescValue'] + '\n');
+                        result = false;
+                    }
+                }
+                if (frm106['CommAgencyEffect'] == '') {
+                    msg += (validateMsg['txtCommAgencyEffectValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['TransPatternId2A'] == '3') {
+                if (frm106['ProcurementOrOEMDeliveryDateId'] == '') {
+                    msg += (validateMsg['rblProcurementOrOEMDeliveryDateIdValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['ProcurementOrOEMDeliveryDateId'] == '2') {
+                    if (frm106['ProcurementOrOEMDeliveryDateValue'] == '') {
+                        msg += (validateMsg['dtpProcurementOrOEMDeliveryDateValue'] + '\n');
+                        result = false;
+                    }
+                }
+                if (frm106['ProcurementOrOEMDeliveryDateId'] == '3') {
+                    if (frm106['ProcurementOrOEMDeliveryDate_OtherDesc'] == '') {
+                        msg += (validateMsg['allOtherDescValue'] + '\n');
+                        result = false;
+                    }
+
+                }
+                if (frm106['ProcurementOrOEMPriceItemId'] == '') {
+                    msg += (validateMsg['rblProcurementOrOEMPriceItemIdValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['ProcurementOrOEMPriceItemId'] == '2') {
+                    if (frm106['ProcurementOrOEMUntaxedAmount'] == '') {
+                        msg += (validateMsg['txtProcurementOrOEMUntaxedAmount'] + '\n');
+                        result = false;
+                    }
+                }
+            }
+
+
+            if (frm106['ProductName2A'] == '') {
+                msg += (validateMsg['txtProductName2AValue'] + '\n');
+                result = false;
+            }
+            if (frm106['ProductOriginalFactoryOrMfr'] == '') {
+                msg += (validateMsg['txtProductOriginalFactoryOrMfrValue'] + '\n');
+                result = false;
+            }
+
+            if (frm106['PaymentTerms2A'] == '') {
+                msg += (validateMsg['txtPaymentTerms2AValue'] + '\n');
+                result = false;
+            }
+
+            if (frm106['QualityBasis2AId'] == '') {
+                msg += (validateMsg['chkQualityBasis2AIdValue'] + '\n');
+                result = false;
+            }
+            if (frm106['QualityBasis2AId'] == '3') {
                 if (frm106['QualityBasis2A_OtherDesc'] == '') {
                     msg += (validateMsg['allOtherDescValue'] + '\n');
                     result = false;
                 }
             }
-            if (frm106['IsSpotDistributionExclusive'] == '') {
-                msg += (validateMsg['rblIsSpotDistributionExclusiveValue'] + '\n');
+            if (frm106['IsSetLiquidatedDamages'] == '') {
+                msg += (validateMsg['rblIsSetLiquidatedDamagesValue'] + '\n');
                 result = false;
             }
-            if (frm106['IsSpotDistributionExclusive'] == 'Y') {
-                if (frm106['SpotDistributionExclusiveItemId'] == '') {
-                    msg += (validateMsg['rblSpotDistributionExclusiveItemIdValue'] + '\n');
-                    result = false;
-                }
-                if (frm106['SpotDistributionExclusiveItemId'] == '3') {
-                    if (attachmentCount < 1) {
-                        msg += (validateMsg['AttachFilesValue_2A1'] + '\n');
-                        result = false;
-                    }
-                }
-            }
-            if (frm106['IsSpotDistributionOperateCompetProd'] == '') {
-                msg += (validateMsg['rblIsSpotDistributionOperateCompetProdValue'] + '\n');
-                result = false;
-            }
-            if (frm106['IsSpotDistributionOperateCompetProd'] == 'N') {
-                if (frm106['SpotDistributionOperateCompetProdDesc'] == '') {
-                    msg += (validateMsg['txtSpotDistributionOperateCompetProdDescValue'] + '\n');
+            if (frm106['IsSetLiquidatedDamages'] == 'Y') {
+                if (frm106['LiquidatedDamagesDailyPercent'] == '') {
+                    msg += (validateMsg['txtLiquidatedDamagesDailyPercentValue'] + '\n');
                     result = false;
                 }
             }
-
-
         }
 
-
-        if (frm106['TransPatternId2A'] == '2') {
-            if (frm106['CommAgencyAuthorizedAreaId'] == '') {
-                msg += (validateMsg['chkSpotDistributionAuthAreaIdValue'] + '\n');
+        //2b
+        else if (frm106['OurSideIdentityId'] == '2' && frm106['ContractTargetId'] == 'B') {
+            if (frm106['OwnerProjectName'] == '') {
+                msg += (validateMsg['txtOwnerProjectNameValue'] + '\n');
                 result = false;
             }
-            if (frm106['CommAgencyAuthorizedAreaId'] == '7') {
-                if (frm106['CommAgencyAuthorizedArea_OtherDesc'] == '') {
+            if (frm106['OwnerProjectContent'] == '') {
+                msg += (validateMsg['txtOwnerProjectContentValue'] + '\n');
+                result = false;
+            }
+            if (frm106['SupAgreedItems'] == '') {
+                msg += (validateMsg['txtSupAgreedItemsValue'] + '\n');
+                result = false;
+            }
+            if (attachmentCount < 2) {
+                msg += (validateMsg['AttachFilesValue_2B'] + '\n');
+                result = false;
+            }
+
+        }
+        //2C
+        else if (frm106['OurSideIdentityId'] == '2' && frm106['ContractTargetId'] == 'C') {
+            if (frm106['TypeId2C'] == '') {
+                msg += (validateMsg['rblTypeId2CValue'] + '\n');
+                result = false;
+            }
+            if (frm106['TypeId2C'] == '2') {
+                if (frm106['NonOrderTypeId'] == '') {
+                    msg += (validateMsg['rblNonOrderTypeIdValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['TypeId2C'] == '1') {
+                if (frm106['OurOrderContent'] == '') {
+                    msg += (validateMsg['txtOurOrderContentValue'] + '\n');
+                    result = false;
+                }
+                if (attachmentCount < 2) {
+                    msg += (validateMsg['AttachFilesValue_2C1'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['NonOrderTypeId'] == '2C') {
+                if (frm106['NonOrder_OtherDesc'] == '') {
                     msg += (validateMsg['allOtherDescValue'] + '\n');
                     result = false;
                 }
             }
-            if (frm106['IsCommAgencyExclusive'] == '') {
-                msg += (validateMsg['rblIsSpotDistributionExclusiveValue'] + '\n');
-                result = false;
-            }
-            if (frm106['IsCommAgencyExclusive'] == 'Y') {
-                if (frm106['CommAgencyExclusiveItemId'] == '') {
-                    msg += (validateMsg['rblSpotDistributionExclusiveItemIdValue'] + '\n');
+            if (frm106['TypeId2C'] == '2' && frm106['NonOrderTypeId'] == '2A') {
+                if (frm106['InternalConsMatters'] == '') {
+                    msg += (validateMsg['txtInternalConsMattersValue'] + '\n');
                     result = false;
                 }
-                if (frm106['CommAgencyExclusiveItemId'] == '3') {
-                    if (attachmentCount < 1) {
-                        msg += (validateMsg['AttachFilesValue_2A2'] + '\n');
+                if (frm106['InternalConsFee'] == '') {
+                    msg += (validateMsg['txtInternalConsFeeValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['InternalConsPaymentTerms'] == '') {
+                    msg += (validateMsg['allPaymentTermsValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['InternalConsStartDate'] == '' | frm106['InternalConsEndDate'] == '') {
+                    msg += (validateMsg['DateRange'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['TypeId2C'] == '2' && frm106['NonOrderTypeId'] == '2B') {
+                if (frm106['IndustryUnivCoopProjectName'] == '') {
+                    msg += (validateMsg['txtIndustryUnivCoopProjectNameValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['IndustryUnivCoopTotalCost'] == '') {
+                    msg += (validateMsg['txtIndustryUnivCoopTotalCostValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['IndustryUnivCoopPaymentTerms'] == '') {
+                    msg += (validateMsg['allPaymentTermsValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['IndustryUnivCoopStartDate'] == '' | frm106['IndustryUnivCoopEndDate'] == '') {
+                    msg += (validateMsg['DateRange'] + '\n');
+                    result = false;
+                }
+                if (frm106['IndustryUnivCoopIPRId'] == '') {
+                    msg += (validateMsg['rblIndustryUnivCoopIPRIdValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['IndustryUnivCoopIPRId'] == '4') {
+                    if (frm106['IndustryUnivCoopIPR_OtherDesc'] == '') {
+                        msg += (validateMsg['txtIndustryUnivCoopIPR_OtherDescValue'] + '\n');
                         result = false;
                     }
                 }
-            }
-            if (frm106['IsCommAgencyOperateCompetitiveProd'] == '') {
-                msg += (validateMsg['rblIsCommAgencyOperateCompetitiveProdValue'] + '\n');
-                result = false;
-            }
-            if (frm106['IsCommAgencyOperateCompetitiveProd'] == 'N') {
-                if (frm106['CommAgencyOperateCompetitiveProdDesc'] == '') {
-                    msg += (validateMsg['txtSpotDistributionOperateCompetProdDescValue'] + '\n');
+                if (attachmentCount < 1) {
+                    msg += (validateMsg['AttachFilesValue_2C2'] + '\n');
                     result = false;
                 }
             }
-            if (frm106['CommAgencyTaxCommId'] == '') {
-                msg += (validateMsg['rblCommAgencyTaxCommIdValue'] + '\n');
-                result = false;
-            }
-            if (frm106['CommAgencyTaxCommId'] == '2') {
-                if (frm106['CommAgencyExtaxOrderAmount'] == '') {
-                    msg += (validateMsg['CommAgencyExtaxOrderAmountValue'] + '\n');
+            if (frm106['TypeId2C'] == '2' && frm106['NonOrderTypeId'] == '2C') {
+                if (frm106['OtherContent'] == '') {
+                    msg += (validateMsg['txtOtherContentValue'] + '\n');
+                    result = false;
+                }
+                if (attachmentCount < 1) {
+                    msg += (validateMsg['AttachFilesValue_2C3'] + '\n');
                     result = false;
                 }
             }
-            if (frm106['CommAgencyTaxCommId'] == '1') {
-                if (frm106['CommAgencyTaxOrderAmount'] == '') {
-                    msg += (validateMsg['CommAgencyTaxOrderAmount'] + '\n');
+
+        }
+        //3d
+        else if (frm106['OurSideIdentityId'] == '3' && frm106['ContractTargetId'] == 'D') {
+
+            if (frm106['LeaseSubjectMatterId'] == '') {
+                msg += (validateMsg['rblLeaseSubjectMatterIdValue'] + '\n');
+                result = false;
+            }
+            if (frm106['LeaseSubjectMatterId'] == '1') {
+                if (frm106['LeasePurposeId'] == '') {
+                    msg += (validateMsg['rblLeasePurposeIdValue'] + '\n');
+                    result = false;
+                }
+                if (attachmentCount < 2) {
+                    msg += (validateMsg['AttachFilesValue_3D'] + '\n');
                     result = false;
                 }
             }
-            if (frm106['CommAgencyPaymentTermId2A'] == '') {
-                msg += (validateMsg['rblCommAgencyPaymentTermId2AValue'] + '\n');
+            if (frm106['MonthlyRent'] == '') {
+                msg += (validateMsg['txtMonthlyRentValue'] + '\n');
                 result = false;
             }
-            if (frm106['CommAgencyPaymentTermId2A'] == '4') {
-                if (frm106['CommAgencyPaymentTerm2A_OtherDesc'] == '' | frm106['CommAgencyPaymentTermDays2A'] == '') {
-                    msg += (validateMsg['txtCommAgencyPaymentTerm2A_OtherDescValue'] + '\n');
+            if (frm106['MonthlyRentTotalRent'] == '') {
+                msg += (validateMsg['txtMonthlyRentTotalRentValue'] + '\n');
+                result = false;
+            }
+            if (frm106['Deposit'] == '') {
+                msg += (validateMsg['txtDepositValue'] + '\n');
+                result = false;
+            }
+            if (frm106['OtherFee'] == '') {
+                msg += (validateMsg['txtOtherFeeValue'] + '\n');
+                result = false;
+            }
+            if (frm106['LeaseStartDate'] == '') {
+                msg += (validateMsg['dtpLeaseStartDateValue'] + '\n');
+                result = false;
+            }
+            if (frm106['LeaseEndDate'] == '') {
+                msg += (validateMsg['dtpLeaseEndDateValue'] + '\n');
+                result = false;
+            }
+
+
+        }
+        //4e
+        else if (frm106['OurSideIdentityId'] == '4' && frm106['ContractTargetId'] == 'E') {
+            if (frm106['TypeId4E'] == '') {
+                msg += (validateMsg['rblTypeId4EValue'] + '\n');
+                result = false;
+            }
+            if (frm106['TypeId4E'] == '1') {
+                if (frm106['CreditBankLineofCredit'] == '') {
+                    msg += (validateMsg['txtCreditBankLineofCreditValue'] + '\n');
+                    result = false;
+                }
+                if (frm106['CreditBankStartDate'] == '' | frm106['CreditBankEndDate'] == '') {
+                    msg += (validateMsg['DateRange'] + '\n');
+                    result = false;
+                }
+                if (frm106['CreditBankGuarId'] == '') {
+                    msg += (validateMsg['chkCreditBankGuarIdValue'] + '\n');
                     result = false;
                 }
             }
-            if (frm106['CommAgencyEffect'] == '') {
-                msg += (validateMsg['txtCommAgencyEffectValue'] + '\n');
-                result = false;
+            if (frm106['TypeId4E'] == '2') {
+                if (frm106['NonAccreditedBankDesc'] == '') {
+                    msg += (validateMsg['txtNonAccreditedBankDescValue'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['TypeId4E'] == '3') {
+                if (frm106['InvestmentRelatedDesc'] == '') {
+                    msg += (validateMsg['txtInvestmentRelatedDescValue'] + '\n');
+                    result = false;
+                }
             }
         }
-        if (frm106['TransPatternId2A'] == '3') {
-            if (frm106['ProcurementOrOEMDeliveryDateId'] == '') {
-                msg += (validateMsg['rblProcurementOrOEMDeliveryDateIdValue'] + '\n');
+
+        //5A
+        else if (frm106['OurSideIdentityId'] == '5' && frm106['ContractTargetId'] == 'A') {
+            if (frm106['TransPatternId5A'] == '') {
+                msg += (validateMsg['rblTransPatternId5AValue'] + '\n');
                 result = false;
             }
-            if (frm106['ProcurementOrOEMDeliveryDateId'] == '2') {
-                if (frm106['ProcurementOrOEMDeliveryDateValue'] == '') {
-                    msg += (validateMsg['dtpProcurementOrOEMDeliveryDateValue'] + '\n');
-                    result = false;
-                }
-            }
-            if (frm106['ProcurementOrOEMDeliveryDateId'] == '3') {
-                if (frm106['ProcurementOrOEMDeliveryDate_OtherDesc'] == '') {
+            if (frm106['TransPatternId5A'] == '3') {
+                if (frm106['TransPattern5A_OtherDesc'] == '') {
                     msg += (validateMsg['allOtherDescValue'] + '\n');
                     result = false;
                 }
-
             }
-            if (frm106['ProcurementOrOEMPriceItemId'] == '') {
-                msg += (validateMsg['rblProcurementOrOEMPriceItemIdValue'] + '\n');
+            if (frm106['chkAccessTypeId'] == '') {
+                msg += (validateMsg['chkAccessTypeIdValue'] + '\n');
                 result = false;
             }
-            if (frm106['ProcurementOrOEMPriceItemId'] == '2') {
-                if (frm106['ProcurementOrOEMUntaxedAmount'] == '') {
-                    msg += (validateMsg['txtProcurementOrOEMUntaxedAmount'] + '\n');
+            if (frm106['ChannelExtraction'] == '') {
+                msg += (validateMsg['txtChannelExtractionValue'] + '\n');
+                result = false;
+            }
+            if (frm106['OurInvoiceObjectId'] == '') {
+                msg += (validateMsg['rblOurInvoiceObjectIdValue'] + '\n');
+                result = false;
+            }
+            if (frm106['OurInvoiceObjectId'] == '3') {
+                if (frm106['OurInvoiceObject_OtherDesc'] == '') {
+                    msg += (validateMsg['allOtherDescValue'] + '\n');
                     result = false;
                 }
             }
-        }
-
-
-        if (frm106['ProductName2A'] == '') {
-            msg += (validateMsg['txtProductName2AValue'] + '\n');
-            result = false;
-        }
-        if (frm106['ProductOriginalFactoryOrMfr'] == '') {
-            msg += (validateMsg['txtProductOriginalFactoryOrMfrValue'] + '\n');
-            result = false;
-        }
-
-        if (frm106['PaymentTerms2A'] == '') {
-            msg += (validateMsg['txtPaymentTerms2AValue'] + '\n');
-            result = false;
-        }
-
-        if (frm106['QualityBasis2AId'] == '') {
-            msg += (validateMsg['chkQualityBasis2AIdValue'] + '\n');
-            result = false;
-        }
-        if (frm106['QualityBasis2AId'] == '3') {
-            if (frm106['QualityBasis2A_OtherDesc'] == '') {
-                msg += (validateMsg['allOtherDescValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['IsSetLiquidatedDamages'] == '') {
-            msg += (validateMsg['rblIsSetLiquidatedDamagesValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsSetLiquidatedDamages'] == 'Y') {
-            if (frm106['LiquidatedDamagesDailyPercent'] == '') {
-                msg += (validateMsg['txtLiquidatedDamagesDailyPercentValue'] + '\n');
-                result = false;
-            }
-        }
-    }
-
-    //2b
-    else if (frm106['OurSideIdentityId'] == '2' && frm106['ContractTargetId'] == 'B') {
-        if (frm106['OwnerProjectName'] == '') {
-            msg += (validateMsg['txtOwnerProjectNameValue'] + '\n');
-            result = false;
-        }
-        if (frm106['OwnerProjectContent'] == '') {
-            msg += (validateMsg['txtOwnerProjectContentValue'] + '\n');
-            result = false;
-        }
-        if (frm106['SupAgreedItems'] == '') {
-            msg += (validateMsg['txtSupAgreedItemsValue'] + '\n');
-            result = false;
-        }
-        if (attachmentCount < 2) {
-            msg += (validateMsg['AttachFilesValue_2B'] + '\n');
-            result = false;
-        }
-
-    }
-    //2C
-    else if (frm106['OurSideIdentityId'] == '2' && frm106['ContractTargetId'] == 'C') {
-        if (frm106['TypeId2C'] == '') {
-            msg += (validateMsg['rblTypeId2CValue'] + '\n');
-            result = false;
-        }
-        if (frm106['TypeId2C'] == '2') {
-            if (frm106['NonOrderTypeId'] == '') {
-                msg += (validateMsg['rblNonOrderTypeIdValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['TypeId2C'] == '1') {
-            if (frm106['OurOrderContent'] == '') {
-                msg += (validateMsg['txtOurOrderContentValue'] + '\n');
-                result = false;
-            }
-            if (attachmentCount < 2) {
-                msg += (validateMsg['AttachFilesValue_2C1'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['NonOrderTypeId'] == '2C') {
-            if (frm106['NonOrder_OtherDesc'] == '') {
-                msg += (validateMsg['allOtherDescValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['TypeId2C'] == '2' && frm106['NonOrderTypeId'] == '2A') {
-            if (frm106['InternalConsMatters'] == '') {
-                msg += (validateMsg['txtInternalConsMattersValue'] + '\n');
-                result = false;
-            }
-            if (frm106['InternalConsFee'] == '') {
-                msg += (validateMsg['txtInternalConsFeeValue'] + '\n');
-                result = false;
-            }
-            if (frm106['InternalConsPaymentTerms'] == '') {
+            if (frm106['PaymentTerms5A'] == '') {
                 msg += (validateMsg['allPaymentTermsValue'] + '\n');
                 result = false;
             }
-            if (frm106['InternalConsStartDate'] == '' | frm106['InternalConsEndDate'] == '') {
-                msg += (validateMsg['DateRange'] + '\n');
+            if (frm106['IsSetLimitofOurTotalLiability5A'] == '') {
+                msg += (validateMsg['rblIsSetLimitofOurTotalLiability5AValue'] + '\n');
                 result = false;
             }
-        }
-        if (frm106['TypeId2C'] == '2' && frm106['NonOrderTypeId'] == '2B') {
-            if (frm106['IndustryUnivCoopProjectName'] == '') {
-                msg += (validateMsg['txtIndustryUnivCoopProjectNameValue'] + '\n');
-                result = false;
-            }
-            if (frm106['IndustryUnivCoopTotalCost'] == '') {
-                msg += (validateMsg['txtIndustryUnivCoopTotalCostValue'] + '\n');
-                result = false;
-            }
-            if (frm106['IndustryUnivCoopPaymentTerms'] == '') {
-                msg += (validateMsg['allPaymentTermsValue'] + '\n');
-                result = false;
-            }
-            if (frm106['IndustryUnivCoopStartDate'] == '' | frm106['IndustryUnivCoopEndDate'] == '') {
-                msg += (validateMsg['DateRange'] + '\n');
-                result = false;
-            }
-            if (frm106['IndustryUnivCoopIPRId'] == '') {
-                msg += (validateMsg['rblIndustryUnivCoopIPRIdValue'] + '\n');
-                result = false;
-            }
-            if (frm106['IndustryUnivCoopIPRId'] == '4') {
-                if (frm106['IndustryUnivCoopIPR_OtherDesc'] == '') {
-                    msg += (validateMsg['txtIndustryUnivCoopIPR_OtherDescValue'] + '\n');
+            if (frm106['IsSetLimitofOurTotalLiability5A'] == 'Y') {
+                if (frm106['LimitofOurTotalLiabilityDesc5A'] == '') {
+                    msg += (validateMsg['txtLimitofOurTotalLiabilityDesc5AValue'] + '\n');
                     result = false;
                 }
             }
             if (attachmentCount < 1) {
-                msg += (validateMsg['AttachFilesValue_2C2'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['TypeId2C'] == '2' && frm106['NonOrderTypeId'] == '2C') {
-            if (frm106['OtherContent'] == '') {
-                msg += (validateMsg['txtOtherContentValue'] + '\n');
-                result = false;
-            }
-            if (attachmentCount < 1) {
-                msg += (validateMsg['AttachFilesValue_2C3'] + '\n');
+                msg += (validateMsg['AttachFilesValue_5A'] + '\n');
                 result = false;
             }
         }
 
-    }
-    //3d
-    else if (frm106['OurSideIdentityId'] == '3' && frm106['ContractTargetId'] == 'D') {
+        //16 + K
+        else if (frm106['ContractTypeId'] == 'K') {
+            if (frm106['ExpectedCooperationContent'] == '') {
+                msg += (validateMsg['txtExpectedCooperationContentValue'] + '\n');
+                result = false;
+            }
+            if (frm106['OurInfo'] == '') {
+                msg += (validateMsg['txtOurInfoValue'] + '\n');
+                result = false;
+            }
+            if (frm106['OtherPartyInfo'] == '') {
+                msg += (validateMsg['txtOtherPartyInfoValue'] + '\n');
+                result = false;
+            }
+            if (frm106['IsProvidedToThirdParty'] == '') {
+                msg += (validateMsg['rblIsProvidedToThirdPartyValue'] + '\n');
+                result = false;
+            }
+            if (frm106['ConfidentialityPeriodStartDate'] == '' | frm106['ConfidentialityPeriodEndDate'] == '') {
+                msg += (validateMsg['dtpConfidentialityDateRange'] + '\n');
+                result = false;
+            }
+        }
 
-        if (frm106['LeaseSubjectMatterId'] == '') {
-            msg += (validateMsg['rblLeaseSubjectMatterIdValue'] + '\n');
-            result = false;
-        }
-        if (frm106['LeaseSubjectMatterId'] == '1') {
-            if (frm106['LeasePurposeId'] == '') {
-                msg += (validateMsg['rblLeasePurposeIdValue'] + '\n');
+        else {//all
+            if (frm106['BackgroundFactDesc'] == '') {
+                msg += (validateMsg['txtBackgroundFactDescValue'] + '\n');
                 result = false;
             }
-            if (attachmentCount < 2) {
-                msg += (validateMsg['AttachFilesValue_3D'] + '\n');
+            if (frm106['TwowayCooperationModel'] == '') {
+                msg += (validateMsg['txtTwowayCooperationModelValue'] + '\n');
                 result = false;
             }
+            if (frm106['PaymentTerms'] == '') {
+                msg += (validateMsg['allPaymentTermsValue'] + '\n');
+                result = false;
+            }
+
         }
-        if (frm106['MonthlyRent'] == '') {
-            msg += (validateMsg['txtMonthlyRentValue'] + '\n');
-            result = false;
-        }
-        if (frm106['MonthlyRentTotalRent'] == '') {
-            msg += (validateMsg['txtMonthlyRentTotalRentValue'] + '\n');
-            result = false;
-        }
-        if (frm106['Deposit'] == '') {
-            msg += (validateMsg['txtDepositValue'] + '\n');
-            result = false;
-        }
-        if (frm106['OtherFee'] == '') {
-            msg += (validateMsg['txtOtherFeeValue'] + '\n');
-            result = false;
-        }
-        if (frm106['LeaseStartDate'] == '') {
-            msg += (validateMsg['dtpLeaseStartDateValue'] + '\n');
-            result = false;
-        }
-        if (frm106['LeaseEndDate'] == '') {
-            msg += (validateMsg['dtpLeaseEndDateValue'] + '\n');
-            result = false;
-        }
+
+
+
 
 
     }
-    //4e
-    else if (frm106['OurSideIdentityId'] == '4' && frm106['ContractTargetId'] == 'E') {
-        if (frm106['TypeId4E'] == '') {
-            msg += (validateMsg['rblTypeId4EValue'] + '\n');
-            result = false;
-        }
-        if (frm106['TypeId4E'] == '1') {
-            if (frm106['CreditBankLineofCredit'] == '') {
-                msg += (validateMsg['txtCreditBankLineofCreditValue'] + '\n');
-                result = false;
-            }
-            if (frm106['CreditBankStartDate'] == '' | frm106['CreditBankEndDate'] == '') {
-                msg += (validateMsg['DateRange'] + '\n');
-                result = false;
-            }
-            if (frm106['CreditBankGuarId'] == '') {
-                msg += (validateMsg['chkCreditBankGuarIdValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['TypeId4E'] == '2') {
-            if (frm106['NonAccreditedBankDesc'] == '') {
-                msg += (validateMsg['txtNonAccreditedBankDescValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['TypeId4E'] == '3') {
-            if (frm106['InvestmentRelatedDesc'] == '') {
-                msg += (validateMsg['txtInvestmentRelatedDescValue'] + '\n');
-                result = false;
-            }
-        }
-    }
-
-    //5A
-    else if (frm106['OurSideIdentityId'] == '5' && frm106['ContractTargetId'] == 'A') {
-        if (frm106['TransPatternId5A'] == '') {
-            msg += (validateMsg['rblTransPatternId5AValue'] + '\n');
-            result = false;
-        }
-        if (frm106['TransPatternId5A'] == '3') {
-            if (frm106['TransPattern5A_OtherDesc'] == '') {
-                msg += (validateMsg['allOtherDescValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['chkAccessTypeId'] == '') {
-            msg += (validateMsg['chkAccessTypeIdValue'] + '\n');
-            result = false;
-        }
-        if (frm106['ChannelExtraction'] == '') {
-            msg += (validateMsg['txtChannelExtractionValue'] + '\n');
-            result = false;
-        }
-        if (frm106['OurInvoiceObjectId'] == '') {
-            msg += (validateMsg['rblOurInvoiceObjectIdValue'] + '\n');
-            result = false;
-        }
-        if (frm106['OurInvoiceObjectId'] == '3') {
-            if (frm106['OurInvoiceObject_OtherDesc'] == '') {
-                msg += (validateMsg['allOtherDescValue'] + '\n');
-                result = false;
-            }
-        }
-        if (frm106['PaymentTerms5A'] == '') {
-            msg += (validateMsg['allPaymentTermsValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsSetLimitofOurTotalLiability5A'] == '') {
-            msg += (validateMsg['rblIsSetLimitofOurTotalLiability5AValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsSetLimitofOurTotalLiability5A'] == 'Y') {
-            if (frm106['LimitofOurTotalLiabilityDesc5A'] == '') {
-                msg += (validateMsg['txtLimitofOurTotalLiabilityDesc5AValue'] + '\n');
-                result = false;
-            }
-        }
-        if (attachmentCount < 1) {
-            msg += (validateMsg['AttachFilesValue_5A'] + '\n');
-            result = false;
-        }
-    }
-
-    //16 + K
-    else if (frm106['ContractTypeId'] == 'K') {
-        if (frm106['ExpectedCooperationContent'] == '') {
-            msg += (validateMsg['txtExpectedCooperationContentValue'] + '\n');
-            result = false;
-        }
-        if (frm106['OurInfo'] == '') {
-            msg += (validateMsg['txtOurInfoValue'] + '\n');
-            result = false;
-        }
-        if (frm106['OtherPartyInfo'] == '') {
-            msg += (validateMsg['txtOtherPartyInfoValue'] + '\n');
-            result = false;
-        }
-        if (frm106['IsProvidedToThirdParty'] == '') {
-            msg += (validateMsg['rblIsProvidedToThirdPartyValue'] + '\n');
-            result = false;
-        }
-        if (frm106['ConfidentialityPeriodStartDate'] == '' | frm106['ConfidentialityPeriodEndDate'] == '') {
-            msg += (validateMsg['dtpConfidentialityDateRange'] + '\n');
-            result = false;
-        }
-    }
-
-    else {//all
-        if (frm106['BackgroundFactDesc'] == '') {
-            msg += (validateMsg['txtBackgroundFactDescValue'] + '\n');
-            result = false;
-        }
-        if (frm106['TwowayCooperationModel'] == '') {
-            msg += (validateMsg['txtTwowayCooperationModelValue'] + '\n');
-            result = false;
-        }
-        if (frm106['PaymentTerms'] == '') {
-            msg += (validateMsg['allPaymentTermsValue'] + '\n');
-            result = false;
-        }
-       
-    }
+    
+    
+    
 
     var frm106d1row = '';
     for (var i = 0; i < 1000; i++) {
@@ -1475,6 +1485,8 @@ function TransPatternId2AValueChange(val, e, target) {
 function ContractRequirementIdValueChange(val, e, target) {
     debugger;
     var bpStation = $("#hfBpStation").val();
+    var FormInstID = document.getElementById("uceFormApplyInfoHR_lblFormInstID");
+
     if (bpStation == '') {
         if (val == "2") {
             document.getElementById("atcFilerNo").style.display = "block";
@@ -1513,17 +1525,21 @@ function ContractRequirementIdValueChange(val, e, target) {
             $('#rblContractTargetId_5 input').prop('checked', false);
             $('#rblContractTargetId_6 input').prop('checked', false);
 
-            //新約還要清空舊約有帶入的值(立案人、負責業務、合約編號)
-            //$('#atcFilerNo input').val('');
-            $('#atcContractCode input').val('');
-            //$('#CaseNumber a').val('');
-            $('#txtContractName input').val('');
-            // 获取具有指定id的元素
-            var element = document.getElementById("CaseNumber");
-            // 清空元素的内容
-            element.innerHTML = "";
-            $('#lblContractUseTimes input').val('');
-            document.getElementById("lblContractUseTimes").innerHTML = '';
+            if (FormInstID == "") {//新增判斷FormInstID空代表新發單，不含退件
+                //新約還要清空舊約有帶入的值(立案人、負責業務、合約編號)
+                //$('#atcFilerNo input').val('');
+                $('#atcContractCode input').val('');
+                //$('#CaseNumber a').val('');
+                $('#txtContractName input').val('');
+                // 获取具有指定id的元素
+                var element = document.getElementById("CaseNumber");
+                // 清空元素的内容
+                element.innerHTML = "";
+                $('#lblContractUseTimes input').val('');
+                document.getElementById("lblContractUseTimes").innerHTML = '';
+            }
+
+            
         }
         else {
 
@@ -1621,234 +1637,47 @@ function OurSideItemIdValueChange(val, e, target) {
 function OurSideIdentityIdValueChange(val, e, target) {
     var $hidContractTargetValue = $('#hidContractTarget input').val();
 
-    if ($hidContractTargetValue == "產品、材料、設備") {//A
-        if (val == "1") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "block";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-
-        }
-        else if (val == "2") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "block";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-
-        }
-        else if (val == "5") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "block";
-            document.getElementById("div_16k").style.display = "none";
-
-        }
-        else if (val == "3" || val == "4" || val == "6") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-
-        }
-        else if (val == "6") {
-            $('#txtOurSideIdentity_OtherDesc input').attr('disabled', false);
-        }
-        else {
-            
-        }
+    if ($hidContractTargetValue == "產品、材料、設備") {
+        $("#div_all, [id^='div_']").hide(); // Hide all divs
+        if (val == "1") $("#div_1A").show();
+        else if (val == "2") $("#div_2A").show();
+        else if (val == "5") $("#div_5A").show();
+        else if (val == "3" || val == "4" || val == "6") $("#div_all").show();
+        else if (val == "6") $('#txtOurSideIdentity_OtherDesc input').attr('disabled', false);
+        // Handle other cases if needed
     }
 
-    if ($hidContractTargetValue == "工程（包括拆分的材料包）") {//B
-        if (val == "1") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "block";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "2") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "block";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "3" || val == "4" || val == "5" || val == "6") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            alert("b else");
-        }
-
+    if ($hidContractTargetValue == "工程（包括拆分的材料包）") {
+        $("#div_all, [id^='div_']").hide(); // Hide all divs
+        if (val == "1") $("#div_1B").show();
+        else if (val == "2") $("#div_2B").show();
+        else if (val == "3" || val == "4" || val == "5" || val == "6") $("#div_all").show();
+        else alert("b else");
     }
 
-    if ($hidContractTargetValue == "顧問、勞務（例如環評環測、物流倉儲、廢棄物清除、維護保養、產學合作等）") {//C
-        if (val == "1") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "block";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        if (val == "2") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "block";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "3" || val == "4" || val == "5" || val == "6") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            
-        }
-
+    if ($hidContractTargetValue == "顧問、勞務（例如環評環測、物流倉儲、廢棄物清除、維護保養、產學合作等）") {
+        $("#div_all, [id^='div_']").hide(); // Hide all divs
+        if (val == "1") $("#div_1C").show();
+        if (val == "2") $("#div_2C").show();
+        else if (val == "3" || val == "4" || val == "5" || val == "6") $("#div_all").show();
     }
 
-    if ($hidContractTargetValue == "租賃建物、土地、設備等") {//D
-        if (val == "3") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "block";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
+    if ($hidContractTargetValue == "租賃建物、土地、設備等") {
+        $("#div_all, [id^='div_']").hide(); // Hide all divs
+        if (val == "3") $("#div_3D").show();
+        else $("#div_all").show();
     }
 
-    if ($hidContractTargetValue == "銀行、投資相關") {//E
-        if (val == "4") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "block";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
+    if ($hidContractTargetValue == "銀行、投資相關") {
+        $("#div_all, [id^='div_']").hide(); // Hide all divs
+        if (val == "4") $("#div_4E").show();
+        else $("#div_all").show();
     }
 
-    if ($hidContractTargetValue == "其他") {//F
-        document.getElementById("div_all").style.display = "block";
-        document.getElementById("div_1A").style.display = "none";
-        document.getElementById("div_1B").style.display = "none";
-        document.getElementById("div_1C").style.display = "none";
-        document.getElementById("div_2A").style.display = "none";
-        document.getElementById("div_2B").style.display = "none";
-        document.getElementById("div_2C").style.display = "none";
-        document.getElementById("div_3D").style.display = "none";
-        document.getElementById("div_4E").style.display = "none";
-        document.getElementById("div_5A").style.display = "none";
-        document.getElementById("div_16k").style.display = "none";
+    if ($hidContractTargetValue == "其他") {
+        $("#div_all").show();
     }
+
 
 
     if (val == "6") {
@@ -1992,230 +1821,72 @@ function ContractTypeIdValue(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
-function ContractTargetIdValueChange(val, e, target) { 
+function ContractTargetIdValueChange(val, e, target) {
+    debugger;
     var $hidOurSideIdentityValue = $('#hidOurSideIdentity input').val();
-    if ($hidOurSideIdentityValue == "客戶、業主、總包") {//1
-        if (val == "A") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "block";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "B") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "block";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "C") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "block";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "D" || val == "E" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
+    var $rblOurSideIdentityIdValue = $('#rblOurSideIdentityId input').val();
+    
+    if ($hidOurSideIdentityValue == "客戶、業主、總包") {
+        $("#div_all, [id^='div_']").hide(); // Hide all divs
+        if (val == "A") $("#div_1A").show();
+        else if (val == "B") $("#div_1B").show();
+        else if (val == "C") $("#div_1C").show();
+        else if (val == "D" || val == "E" || val == "F") $("#div_all").show();
+        // Handle other cases if needed
+    }
 
+    if ($hidOurSideIdentityValue == "供應商、原廠、下包") {
+        $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+
+        if (val == "A") {
+            $("#div_2A").show();
+        } else if (val == "B") {
+            $("#div_2B").show();
+        } else if (val == "C") {
+            $("#div_2C").show();
+        } else if (val == "D" || val == "E" || val == "F") {
+            $("#div_all").show();
         }
     }
 
-    if ($hidOurSideIdentityValue == "供應商、原廠、下包") {//2
-        if (val == "A") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "block";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "B") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "block";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "C") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "block";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "D" || val == "E" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else
-        {
-            
-        }
+    if ($hidOurSideIdentityValue == "租賃權利人（房東、設備所有權人）") {
+        $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
 
-    }
-
-    if ($hidOurSideIdentityValue == "租賃權利人（房東、設備所有權人）") {//3
         if (val == "D") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "block";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "A" || val == "B" || val == "C" || val == "E" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
+            $("#div_3D").show();
+        } else if (val == "A" || val == "B" || val == "C" || val == "E" || val == "F") {
+            $("#div_all").show();
+        } else {
             alert("3D else");
         }
-
     }
 
-    if ($hidOurSideIdentityValue == "銀行、投資相關") {//4
+    if ($hidOurSideIdentityValue == "銀行、投資相關") {
+        $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+
         if (val == "E") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "block";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else if (val == "A" || val == "B" || val == "C" || val == "D" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
+            $("#div_4E").show();
+        } else if (val == "A" || val == "B" || val == "C" || val == "D" || val == "F") {
+            $("#div_all").show();
+        } else {
             alert("4E else");
         }
-
     }
 
-    if ($hidOurSideIdentityValue == "通路商") {//5
+    if ($hidOurSideIdentityValue == "通路商") {
+        $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+
         if (val == "A") {
-            document.getElementById("div_all").style.display = "none";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "block";
-            document.getElementById("div_16k").style.display = "none";
+            $("#div_5A").show();
+        } else if (val == "B" || val == "C" || val == "D" || val == "E" || val == "F") {
+            $("#div_all").show();
         }
-        else if (val == "B" || val == "C" || val == "D" || val == "E" || val == "F") {
-            document.getElementById("div_all").style.display = "block";
-            document.getElementById("div_1A").style.display = "none";
-            document.getElementById("div_1B").style.display = "none";
-            document.getElementById("div_1C").style.display = "none";
-            document.getElementById("div_2A").style.display = "none";
-            document.getElementById("div_2B").style.display = "none";
-            document.getElementById("div_2C").style.display = "none";
-            document.getElementById("div_3D").style.display = "none";
-            document.getElementById("div_4E").style.display = "none";
-            document.getElementById("div_5A").style.display = "none";
-            document.getElementById("div_16k").style.display = "none";
-        }
-        else {
-            
-        }
-
     }
 
-    if ($hidOurSideIdentityValue == "其他") {//6
-        document.getElementById("div_all").style.display = "block";
-
-
+    if ($hidOurSideIdentityValue == "其他") {
+        $("#div_all").show();
     }
+
 
     if (val == "F") {
         $('#txtContractTarget_OtherDesc input').attr('disabled', false);
@@ -3018,8 +2689,6 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
-
-
 
 //儲存發起表單欄位值
 function setValue() {

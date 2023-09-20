@@ -41,7 +41,7 @@ public class eForm106 : YZServiceHandler
         var result = new FRM106DestinationUser(); //關卡相關
         var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
         result.BpStation = bpStation;
-
+        var FormInstID = formData.FRM106.FormInstID;
 
         switch (bpStation)
         {
