@@ -179,12 +179,8 @@ public class eForm036 : YZServiceHandler
     public object GetWorkTypes(HttpContext context)
     {
         var yz = new YZRequest(context);
-        var WorkItemNo = "";
-        var ProjNo = "";
-        if (LoginUser.CoCode.Equals("H"))
-            WorkItemNo = yz.GetString("WorkItemNo");
-        else
-            ProjNo = yz.GetString("ProjNo");
+        var WorkItemNo = yz.GetString("WorkItemNo");
+        var ProjNo = yz.GetString("ProjNo");
         return _frmSrv.GetWorkTypes(LoginUser,WorkItemNo,ProjNo);
     }
     public object ChangeReportData(HttpContext context)

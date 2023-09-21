@@ -584,6 +584,7 @@
                 var newproj = [];
                 var newsetno = [];
                 var reportserino = [];
+                var reportseq = [];
                 if (finishdate === undefined || undefined === '') {
                     $('#dtpFinishDate').val(today.replaceAll("/", "-"));
                     $('#hidFinishDate input').val(today);
@@ -632,8 +633,9 @@
                         newproj.push(row['NewProjectNo']);
                         newsetno.push(row['NewSetNo']);
                         reportserino.push(row['ReportSeriNo']);
+                        reportseq.push(row['ReportSeq']);
                     }
-                    GetControl($('#tableD2'), changecolumn, changecolumnname, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino, newsetno);
+                    GetControl($('#tableD2'), changecolumn, changecolumnname, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino, reportseq, newsetno);
                 }
             });
             validateMsg = {

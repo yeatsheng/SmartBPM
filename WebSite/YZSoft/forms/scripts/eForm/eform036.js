@@ -419,7 +419,7 @@ function SourceControlTypeValueChange(val, type, e, target) {
                 $(target).parent().find('#ddlOldWorkType').addClass('d-none');
                 $(target).parent().find('#ddlSourceData3').addClass('d-none');
             }               
-            GetWorkItemData(val,'','','','', target, $(target).parent().find('#lblSource'));
+            GetWorkItemData(val,'','','','','', target, $(target).parent().find('#lblSource'));
 
             for (var i = 0; i < $(target).find('select option').length; i++) {
                 var content = $(target).find('select option').eq(i).html();
@@ -651,7 +651,7 @@ function GetFormData(doctype,status) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo,NewSetNo) {
+function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo,ReportSeq,NewSetNo) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -794,7 +794,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     }
                     else if (source === 'DropDownList') {
                         $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
-                        GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], OldWorkType[i], ReportSeriNo[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
+                        GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], OldWorkType[i], ReportSeriNo[i], ReportSeq[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
                         if (SystemId === '3' && SystemsubId === '3' && ChangeColumnType[i] === '3') {                            
                             SourceValueChange(OldJobType[i], OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
                         }
@@ -1072,7 +1072,7 @@ function atcCostCentreOnChange(e, row, text) {
     }
 }
 //建越工程日誌取得資料
-function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino, target, labelsource) {
+function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,reportseq, target, labelsource) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var resultjobtype = new Set();
     var resultworktype = new Set();
@@ -1103,10 +1103,10 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
                 var resultworkitemdata = value.workitemdata.split('-');
                 $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(value.workitemdata).attr('serino', value.serino).attr('seq', value.seq));
             });
-            if (oldjobtype === undefined || oldjobtype === '')
-                $(target).find('select').val('0');
+            if (oldjobtype !== undefined && oldjobtype !== '')
+                $(target).find('select').find('option[seq=' + reportseq + ']').attr('selected', true);
             else
-                $(target).find('select').val(oldjobtype);
+                $(target).find('select').val('0');
         }
         else {
             resultworktype.forEach(function (value) {
@@ -1461,7 +1461,11 @@ function NewProjectValueChange(val, e, target) {
     return true;
 }
 //取得異動資料工作類別
-function GetWorkTypes(workitem, target, projno,val) {
+function GetWorkTypes(workitem, target, projno, val) {
+    if (workitem === undefined || workitem === '')
+        workitem = '0';
+    if (projno === undefined || projno === '')
+        projno = '0';
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + workitem + '&ProjNo=' + projno,
