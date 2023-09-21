@@ -1078,6 +1078,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
     var resultworktype = new Set();
     var resultmemojob = new Set();
     var resultmemomate = new Set();
+    var resultserino = new Set();
 
     $(target).find('select').empty();
 
@@ -1094,6 +1095,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
         resultmemojob.add({ workmemojobdata: v.MEMO_JOB, serino: v.SERINO });
         resultmemomate.add({ workmemomatedata: v.MEMO_MATE, serino: v.SERINO });
         resultworktype.add({ worktypedata: worktypedata, serino: v.SERINO, seq: v.SEQ });
+        resultserino.add(v.SERINO);
     });
     if (val == '3' || val == '4' || val == '5') {
         $(target).removeClass('d-none');
@@ -1120,7 +1122,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
         }
     }         
     if (val == '6') {
-        var size = resultmemojob.size;
+        var size = resultserino.size;
         if (parseInt(size) > 1) {
             $(target).removeClass('d-none');
             $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
