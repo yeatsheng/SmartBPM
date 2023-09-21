@@ -97,7 +97,7 @@
                                     <span class="font-red">*</span>
                                     <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle" style="padding-bottom:0">
                                    <span class="datepicker-toggle">
                                     <aspxform:XRadioButton ID="rdoApplyType1" runat="server" />
                                        </span>&nbsp;
@@ -118,8 +118,8 @@
                                     <span class="font-red">*</span>
                                     <aspxform:XLabel ID="lblReportClassTitle" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="col-10 TBborder text-left">
-                                   <span class="datepicker-toggle">
+                                <td class="col-10 TBborder text-left align-middle" style="padding-bottom:0" >
+                                   <span >
                                     <aspxform:XRadioButton ID="rdoReportClass2" runat="server" />
                                        </span>&nbsp;
                                     <span class="datepicker-toggle" id="ReportClass2">
@@ -152,7 +152,7 @@
                                     
                                     <aspxform:XLabel ID="lblWriteDateWeekTitle" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                     <aspxform:XLabel ID="lblWriteDateWeek" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="txtWriteDateWeek" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 </td>
@@ -162,7 +162,7 @@
                                     
                                     <aspxform:XLabel ID="lblWriteDateIntervalTitle" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                     <aspxform:XLabel ID="lblWriteDateInterval" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="txtWriteDateInterval" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 </td>
@@ -172,7 +172,7 @@
                                     <span class="font-red">*</span>
                                     <aspxform:XLabel ID="lblDeferDateTitle" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                                                                                             
                                     <aspxform:XDateTimePicker ID="dtpDeferDateS" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
                                     <aspxform:XLabel ID="lblDeferDateNote" runat="server">~</aspxform:XLabel>
