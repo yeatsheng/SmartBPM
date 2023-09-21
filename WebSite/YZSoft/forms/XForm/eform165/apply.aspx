@@ -157,7 +157,7 @@
                                         </div>
                                         <div class="col-10 ContentB BrText">
                                             <aspxform:XTextBox ID="txtPT_ManualName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                            <p class="TableText font-red" style="margin-top: 9px;"><%=PageLangs.Get("EForm165_Manual_Tip", "注意:此欄位填寫專利說明書的檔名，檔名需與附加檔案一致，檔案一律在附加檔案上傳")%></p>
+                                            <p class="TableText font-red" style="margin-top: 9px;"><%=PageLangs.Get("eform165_Manual_Tip", "注意:此欄位填寫專利說明書的檔名，檔名需與附加檔案一致，檔案一律在附加檔案上傳")%></p>
                                         </div>
                                     </div>
                                 </td>
@@ -233,7 +233,7 @@
                 txtTopicValue: '<%= PageLangs.Get("eform165_validate_txtTopicValue","主旨為必填！") %>',
                 txtContextVaule: '<%= PageLangs.Get("eform165_validate_txtContextVaule","說明為必填！") %>',
                 ddlPT_NationIDValue: '<%= PageLangs.Get("eform165_validate_ddlPT_NationIDValue","請選擇要申請的國別資料！") %>',
-                txtPT_NameValue: '<%= PageLangs.Get("eform165_validate_txtPT_NameValue","專利為必填！") %>',
+                txtPT_NameValue: '<%= PageLangs.Get("eform165_validate_txtPT_NameValue","專利名稱為必填！") %>',
                 txtPT_InventorValue: '<%= PageLangs.Get("eform165_validate_txtPT_InventorValue","發明人為必填！") %>',
                 txtPT_OwnerValue: '<%= PageLangs.Get("eform165_validate_txtPT_OwnerValue","所有權人為必填！") %>',
                 txtPT_ManualNameValue: '<%= PageLangs.Get("eform165_validate_txtPT_ManualNameValue","專利說明書為必填！") %>',
