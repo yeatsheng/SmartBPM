@@ -35,29 +35,6 @@ public class FRM119Service
     public string GetAllUsersInStationB(Form119Data formData)
     {
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
-        List<string> nextUserList = new List<string>();
-        //移除申請人
-        nextUserList = nextUser.Split(';').ToList();
-        //nextUserList.Add("04936");//測試離職人員
-        //nextUserList.Add("02042");//測試重複人員
-        nextUserList.Remove(formData.APP_EFORM_COMMON.ApplyEmpNo);
-        //移除重複人員
-        nextUserList = nextUserList.Distinct().ToList();
-        nextUserList.Remove("");
-        //移除離職
-
-        
-        for (int i = 0; i < nextUserList.Count; i++)
-        {
-            string cosignUser = nextUserList[i].ToString();
-            Boolean checkType = _procSrv.IsEmployeeQuit(formData.APP_EFORM_COMMON.Cocode, cosignUser);
-            if (checkType == true)//true - 離職
-            {
-                nextUserList.Remove(cosignUser);
-            }
-        }
-        nextUser = string.Join(";", nextUserList.ToArray());
-
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
@@ -325,8 +302,7 @@ public class FRM119Service
                     }
                 }
 
-                //ee.Rollback();//測試代碼
-                ee.Commit();//正式使用
+                ee.Commit();
                 return true;
             }
             catch (Exception ex)
@@ -863,8 +839,7 @@ public class FRM119Service
                     }
                 }
 
-                //ee.Rollback();//測試使用    
-                ee.Commit();//正式使用
+                ee.Commit(); 
                 return true;
             }
             catch (Exception ex)

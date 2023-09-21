@@ -103,30 +103,12 @@
         hidContactEmpNo.XDataBind = hidContactEmpNo.GetBPMBindingString(d3Table);
         lblContactEmail.XDataBind = lblContactEmail.GetBPMBindingString(d3Table);
 
-        ////B2B網址
-        //lblB2BUrlTitle1.InnerText = PageLangs.Get("eform119_lblB2BUrlTitle1", "異動前");
-        //lblB2BUrlTitle2.InnerText = PageLangs.Get("eform119_lblB2BUrlTitle2", "B2B網址");
-        ////帳號總號
-        //lblAccountNameTitle1.InnerText = PageLangs.Get("eform119_lblAccountNameTitle1", "異動前");
-        //lblAccountNameTitle2.InnerText = PageLangs.Get("eform119_lblAccountNameTitle2", "帳號總號");
-        ////個別帳號
-        //lblSubAccountNameTitle1.InnerText = PageLangs.Get("eform119_lblSubAccountNameTitle1", "異動前");
-        //lblSubAccountNameTitle2.InnerText = PageLangs.Get("eform119_lblSubAccountNameTitle2", "個別帳號");
-        ///////////////異動窗口人員/////////////
-        ////異動前窗口人員
-        //lblContactEmpNameTitle1.InnerText = PageLangs.Get("eform119_lblContactEmpNameTitle1", "異動前");
-        //lblContactEmpNameTitle2.InnerText = PageLangs.Get("eform119_lblContactEmpNameTitle2", "窗口人員");
-        hidContactEmpName.XDataBind = hidContactEmpName.GetBPMBindingString(d3Table);
-        //lblContactEmpName.XDataBind = lblContactEmpName.GetBPMBindingString(d3Table);
-        //lblContactEmpName.XDataBind = hidContactEmpName.GetBPMBindingString(d3Table);
-        ////異動前窗口Email
-        //lblContactEmailTitle1.InnerText = PageLangs.Get("eform119_lblContactEmailTitle1", "異動前");
-        //lblContactEmailTitle2.InnerText = PageLangs.Get("eform119_lblContactEmailTitle2", "窗口Email");
+     
+        ////異動前窗口人員 
+        hidContactEmpName.XDataBind = hidContactEmpName.GetBPMBindingString(d3Table); 
 
 
-        ////異動後窗口人員
-        //lblChangeContactEmpTitle1.InnerText = PageLangs.Get("eform119_lblChangeContactEmpTitle1", "異動後");
-        //lblChangeContactEmpTitle2.InnerText = PageLangs.Get("eform119_lblChangeContactEmpTitle2", "窗口人員");
+        ////異動後窗口人員 
         UcAtcChangeContact.CoCode = LoginUser.CoCode;
         UcAtcChangeContact.DataBind();
         hidChangeContactEmpNo.Express = string.Format("javascript('ChangeContactEmpNoValueChange',{0})", ddlChangeType.XDataBind);
@@ -135,23 +117,14 @@
         hidChangeContactEmpName.XDataBind = hidChangeContactEmpName.GetBPMBindingString(d3Table);
         hidChangeContactDeptNo.XDataBind = hidChangeContactDeptNo.GetBPMBindingString(d3Table);
         hidChangeContactDeptName.XDataBind = hidChangeContactDeptName.GetBPMBindingString(d3Table);
-        lblChangeContactEmail.XDataBind = lblChangeContactEmail.GetBPMBindingString(d3Table);
-        ////異動後窗口Email
-        //lblChangeContactEmailTitle1.InnerText = PageLangs.Get("eform119_lblChangeContactEmailTitle1", "異動後");
-        //lblChangeContactEmailTitle2.InnerText = PageLangs.Get("eform119_lblChangeContactEmailTitle2", "窗口Email");
-        ////異動後B2B網址
-        //lblChangeB2BUrlTitle1.InnerText = PageLangs.Get("eform119_lblChangeB2BUrlTitle1", "異動後");
-        //lblChangeB2BUrlTitle2.InnerText = PageLangs.Get("eform119_lblChangeB2BUrlTitle2", "B2B網址");
+        lblChangeContactEmail.XDataBind = lblChangeContactEmail.GetBPMBindingString(d3Table); 
+        ////異動後B2B網址 
         txtChangeB2BUrl.XDataBind = txtChangeB2BUrl.GetBPMBindingString(d3Table);
 
 
-        ////異動後帳號總帳
-        //lblChangeAccountNameTitle1.InnerText = PageLangs.Get("eform119_lblChangeAccountNameTitle1", "異動後");
-        //lblChangeAccountNameTitle2.InnerText = PageLangs.Get("eform119_lblChangeAccountNameTitle2", "帳號總帳");
+        ////異動後帳號總帳 
         txtChangeAccountName.XDataBind = txtChangeAccountName.GetBPMBindingString(d3Table);
-        ////異動後個別帳號
-        //lblChangeSubAccountNameTitle1.InnerText = PageLangs.Get("eform119_lblChangeSubAccountNameTitle1", "異動後");
-        //lblChangeSubAccountNameTitle2.InnerText = PageLangs.Get("eform119_lblChangeSubAccountNameTitle2", "個別帳號");
+        ////異動後個別帳號 
         txtChangeSubAccountName.XDataBind = txtChangeSubAccountName.GetBPMBindingString(d3Table);
 
 
@@ -477,9 +450,7 @@
                                                 <span class="font-red">*</span>
                                                 <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-10 ContentB">
-                                                <%--  <aspxform:XDropDownList ID="ddlB2BName" runat="server" CssClass="w-25 " DataTextField="B2BName" DataValueField="B2BName">
-                                                </aspxform:XDropDownList>--%>
+                                            <div class="col-10 ContentB"> 
                                                 <div id="divAtcB2BNameData" class="w-100">
                                                     <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo" />
                                                 </div>
@@ -494,9 +465,7 @@
                                         </div>
                                         <%--B2B網址--%>
                                         <div class="row TBborder" runat="server" id="divB2BUrl">
-                                            <div class="col-2 Title bg-gray ">
-                                                <%--<span id="lblB2BUrlTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblB2BUrlTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                            <div class="col-2 Title bg-gray "> 
                                                 <span id="lblB2BUrlTitle2" class="fw-bold">
                                                     <font id="lblB2BUrlTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblB2BUrlTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblB2BUrlTitle2", "B2B網址")%>
                                                 </span>
@@ -508,9 +477,7 @@
                                         <%--異動後B2B網址--%>
                                         <div class="row TBborder" runat="server" id="divChangeB2BUrl">
                                             <div class="col-2 Title bg-gray ">
-                                                <span class="font-red">*</span>
-                                                <%--<span id="lblChangeB2BUrlTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblChangeB2BUrlTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                                <span class="font-red">*</span> 
                                                 <span id="lblChangeB2BUrlTitle2" class="fw-bold">
                                                     <font id="lblChangeB2BUrlTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeB2BUrlTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeB2BUrlTitle2", "B2B網址")%>
                                                 </span>
@@ -522,9 +489,7 @@
                                         <%--帳號總號-個別帳號--%>
                                         <div class="row TBborder" runat="server" id="divAccountName">
                                             <%--帳號總號--%>
-                                            <div class="col-2 Title bg-gray ">
-                                                <%--<span id="lblAccountNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblAccountNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                            <div class="col-2 Title bg-gray "> 
                                                 <span id="lblAccountNameTitle2" class="fw-bold">
                                                     <font id="lblAccountNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblAccountNameTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblAccountNameTitle2", "帳號總號")%>
                                                 </span>
@@ -533,9 +498,7 @@
                                                 <aspxform:XLabel ID="lblAccountName" runat="server"></aspxform:XLabel>
                                             </div>
                                             <%--個別帳號--%>
-                                            <div class="col-2 Title bg-gray ">
-                                                <%--<span id="lblSubAccountNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblSubAccountNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                            <div class="col-2 Title bg-gray "> 
                                                 <span id="lblSubAccountNameTitle2" class="fw-bold">
                                                     <font id="lblSubAccountNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblSubAccountNameTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblSubAccountNameTitle2", "個別帳號")%>
                                                 </span>
@@ -548,9 +511,7 @@
                                         <div class="row TBborder" runat="server" id="divChangeAccountName">
                                             <%--異動後-帳號總號--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <span class="font-red">*</span>
-                                                <%--<span id="lblChangeAccountNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblChangeAccountNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                                <span class="font-red">*</span> 
                                                 <span id="lblChangeAccountNameTitle2" class="fw-bold">
                                                     <font id="lblChangeAccountNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeAccountNameTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeAccountNameTitle2", "帳號總號")%>
                                                 </span>
@@ -560,9 +521,7 @@
                                             </div>
                                             <%--異動後-個別帳號--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <span class="font-red">*</span>
-                                                <%--<span id="lblChangeSubAccountNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblChangeSubAccountNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                                <span class="font-red">*</span> 
                                                 <span id="lblChangeSubAccountNameTitle2" class="fw-bold">
                                                     <font id="lblChangeSubAccountNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeSubAccountNameTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeSubAccountNameTitle2", "個別帳號")%>
                                                 </span>
@@ -574,9 +533,7 @@
                                         <%--異動前窗口人員、異動前窗口Email--%>
                                         <div class="row TBborder" runat="server" id="dviContactEmpName">
                                             <%--異動前-異動前窗口人員--%>
-                                            <div class="col-2 Title bg-gray  d-flex align-items-center">
-                                                <%--<span id="lblContactEmpNameTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblContactEmpNameTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                            <div class="col-2 Title bg-gray  d-flex align-items-center"> 
                                                 <span id="lblContactEmpNameTitle2" class="fw-bold">
                                                     <font id="lblContactEmpNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblContactEmpNameTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblContactEmpNameTitle2", "窗口人員")%>
                                                 </span>
@@ -585,9 +542,7 @@
                                                 <aspxform:XLabel ID="lblContactEmpName" runat="server"></aspxform:XLabel>
                                             </div>
                                             <%--異動前-異動前窗口Email--%>
-                                            <div class="col-2 Title bg-gray ">
-                                                <%--<span id="lblContactEmailTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblContactEmailTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                            <div class="col-2 Title bg-gray "> 
                                                 <span id="lblContactEmailTitle2" class="fw-bold">
                                                     <font id="lblContactEmailTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblContactEmailTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblContactEmailTitle2", "窗口Email")%>
                                                 </span>
@@ -600,9 +555,7 @@
                                         <div class="row TBborder" runat="server" id="divChangeContactEmp">
                                             <%--異動後窗口人員--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <span class="font-red">*</span>
-                                                <%--<span id="lblChangeContactEmpTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblChangeContactEmpTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                                <span class="font-red">*</span> 
                                                 <span id="lblChangeContactEmpTitle2" class="fw-bold">
                                                     <font id="lblChangeContactEmpTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeContactEmpTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeContactEmpTitle2", "窗口人員")%>
                                                 </span>
@@ -618,9 +571,7 @@
                                                 <aspxform:XTextBox ID="hidChangeContactDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                             <%--異動後窗口Email--%>
-                                            <div class="col-2 Title bg-gray ">
-                                                <%--<span id="lblChangeContactEmailTitle1" runat="server" class="p-0 m-0 fw-bold text-danger"></span>
-                                                <span id="lblChangeContactEmailTitle2" runat="server" class="p-0 m-0 fw-bold"></span>--%>
+                                            <div class="col-2 Title bg-gray "> 
                                                 <span id="lblChangeContactEmailTitle2" class="fw-bold">
                                                     <font id="lblChangeContactEmailTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeContactEmailTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeContactEmailTitle2", "窗口Email")%>
                                                 </span>
@@ -731,8 +682,6 @@
                     txtChangeSubAccountNameValue: '<%= PageLangs.Get("eform119_validate_txtChangeSubAccountName","異動後個別帳號為必填！") %>',
                     txtChangeB2BUrlRegexValue: '<%= PageLangs.Get("eform119_validate_txtChangeB2BUrlRegexValue","異動後B2B網址格式不正確") %>',
                     UpdataWorkScopeItemValue: '<%= PageLangs.Get("eform119_validate_UpdataWorkScopeItemValue","已更新申請執行之作業範圍!") %>',
-                    //以上確認完成 
-
                 };
                 //初始化
                 $('#lblApplyEmail span').text(YZSoft.LoginUser.Mail);

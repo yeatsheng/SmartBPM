@@ -55,8 +55,8 @@
                 msg += ('{' + frm119_D1[i].B2BUrl + '} || {' + frm119_D1[i].AccountName + '} || {' + frm119_D1[i].SubAccountName + '} ' + validateMsg['UpdataWorkScopeItemValue'] + '\n');
             }
 
-            checkType = confirm(msg);//原生-測試可以用
-            if (!checkType) return false;//原生-測試可以用
+            checkType = confirm(msg);
+            if (!checkType) return false;
 
             //var checkType = '';
             //TOPCO.confirm(msg, function (isConfirm) {
@@ -100,10 +100,9 @@
 //2023.09.01 追加FINISH抄寫功能
 function FinishHandle(d, topcoData) {
     var data = TOPCO.ajax('../../Handlers/eForm119.ashx?method=FinishHandle', topcoData['FormData']);
-    //return data.success === true;
     return data.checkType;
 }
-function validation(data) {//FRM119
+function validation(data) {
     var msg = '';
     var result = true;
     var frm119 = data['FormData']['FRM119'];
@@ -331,10 +330,8 @@ function ApplyTypeChange(val, e, target) {
 function ChangeTypeChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     var $this = $(target).parent().parent().parent();
-    //if ($('#hidBpStation').val() == '') {
     if ($('#hidDataTid').val() == undefined) {
         //清除非必要參數(公司/網域名稱)
-        //$($this).find('#atcB2BName input').val('');
         $($this).find('#lblB2BUrl span').text('');
         $($this).find('#lblAccountName span').text('');
         $($this).find('#lblSubAccountName span').text('');
@@ -385,7 +382,6 @@ function ChangeTypeChange(val, e, target) {
     } else {//發單、暫存夾
         BlockCount = agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom();
     }
-    //if (agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom() == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位
     if (BlockCount == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位
         $('#divTDGon1').addClass('d-none');
         $('#divTDGon3').addClass('d-none');
@@ -707,7 +703,7 @@ function initB2BAccountData(data, disableType) {
     GetB2BAccountList();//依照勾選資料產生FRM119_D1
 }
 
-//取得B2B帳號資訊勾選的清單(input版本)//2023.08.17 追加
+//取得B2B帳號資訊勾選的清單(input版本) 
 function GetB2BAccountList() {
     var dt = null;
     agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
