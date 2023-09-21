@@ -80,7 +80,6 @@
 
         }
     }
-    console.log('confirm_End');
 
     var resultData = TOPCO.ajax('../../Handlers/eForm119.ashx?method=DoTransaction', data['FormData']);
 
@@ -101,7 +100,6 @@
 //2023.09.01 追加FINISH抄寫功能
 function FinishHandle(d, topcoData) {
     var data = TOPCO.ajax('../../Handlers/eForm119.ashx?method=FinishHandle', topcoData['FormData']);
-    console.log(data);
     //return data.success === true;
     return data.checkType;
 }
@@ -473,7 +471,6 @@ function B2BNameInfoValueChange(val, e, target) {
     var realId = TOPCO.resetAutoComplete($table, rowNum);
     if (realId != '') $tr.find('div#divAtcB2BNameData #' + realId).removeClass('d-none');
     $tr.find('#hidChangeContactEmpNo').addClass('d-none');
-    console.log('b2bname:' + realId);
 }
 //公司/網域名稱-填值
 
@@ -544,7 +541,6 @@ function atcChangeContactValueChange(e, row, text) {//UcAtcChangeContact擴充�
 
 //暫存頁面autoComplete填值
 function initD3AutoComplete(data) {
-    console.log('init...');
     for (var i = 0; i < data.length; i++) {
         var $tr = $('#tableD3').find('tr #ddlChangeType:eq(' + i + ')').parent().parent().parent();
         var $table = $tr.find('div#divAtcB2BNameData table');
@@ -552,7 +548,6 @@ function initD3AutoComplete(data) {
         var rownum = rowd1num;
         var realId = TOPCO.resetAutoComplete($table, rownum);
         if (realId != '') $tr.find('div#divAtcB2BNameData #' + realId).removeClass('d-none');
-        console.log('initD3_B2B:' + realId);
 
         $('#tableD3').find('tr #divAtcB2BNameData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].B2BName);
         $('#tableD3').find('tr #lblContactEmpName:eq(' + i + ') span').text(data[i].ContactEmpName);
@@ -563,7 +558,6 @@ function initD3AutoComplete(data) {
         var rowNumAtcSourceData = rowd1NumAtcSourceData;
         var realIdAtcSourceData = TOPCO.resetAutoComplete($tableAtcSourceData, rowNumAtcSourceData);
         if (realIdAtcSourceData != '') $trAtcSourceData.find('div#divAtcChangeContact #' + realIdAtcSourceData).removeClass('d-none');
-        console.log('initD3_Change:' + realIdAtcSourceData);
         $('#tableD3').find('tr #divAtcChangeContact:eq(' + i + ') input[id *= _txt_Text]').val(data[i].ChangeContactEmpName);
     }
 }

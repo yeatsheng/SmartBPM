@@ -641,11 +641,9 @@
             //送件提交後事件 2023.09.01 追加FINISH關卡抄寫使用
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return;
-                if (agent.StepName.split('-')[0] === 'FINISH') {//測試FINIDH關卡抄寫回溯功能
-                    var dResult = FinishHandle(data, TOPCO.tempData);//正式使用
-                    console.log(dResult);
-                    return dResult;//正式使用
-                    //return false;//測試使用
+                if (agent.StepName.split('-')[0] === 'FINISH') { 
+                    var dResult = FinishHandle(data, TOPCO.tempData); 
+                    return dResult; 
                 }
             };
             TOPCO.FnsReady.push(function () {

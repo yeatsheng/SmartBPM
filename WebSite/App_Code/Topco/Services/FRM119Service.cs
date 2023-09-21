@@ -325,8 +325,8 @@ public class FRM119Service
                     }
                 }
 
-                ee.Rollback();//測試代碼
-                //ee.Commit();//正式使用
+                //ee.Rollback();//測試代碼
+                ee.Commit();//正式使用
                 return true;
             }
             catch (Exception ex)
@@ -863,8 +863,8 @@ public class FRM119Service
                     }
                 }
 
-                ee.Rollback();//測試使用    
-                //ee.Commit();//正式使用
+                //ee.Rollback();//測試使用    
+                ee.Commit();//正式使用
                 return true;
             }
             catch (Exception ex)
