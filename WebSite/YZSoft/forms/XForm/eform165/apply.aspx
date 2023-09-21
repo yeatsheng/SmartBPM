@@ -46,6 +46,8 @@
         if (Request["tid"] != null)
         {
             hfDataTid.Value = Request["tid"].ToString();
+            uceFormFileUpload.ReadOnly = true;
+            ucUsereFormHistory.ReadOnly = true;
         }
     }
 
