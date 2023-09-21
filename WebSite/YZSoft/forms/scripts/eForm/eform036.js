@@ -144,17 +144,34 @@ function validation(data) {
                     msg += (validateMsg['ChooseDataValue'] + '\n');
                     result = false;
                     if (msg != '') alert(msg);
-                    return false;
+                    return false;                  
                 }
 
-                if (systemid === '3' && systemsubid === '4' && changecolumntype === '4') {
-                    if ($.trim($source2.val()).indexOf('請選擇') != -1 || $.trim($change2.val()).indexOf('請選擇') != -1) {
+                if (systemid === '3' && (systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2')) {
+                    if ($newworktype.val() === '0') {
                         msg += (validateMsg['ChooseDataValue'] + '\n');
                         result = false;
                         if (msg != '') alert(msg);
                         return false;
                     }
+                    else {
+                        if ($changedata3.val() === '0') {
+                            msg += (validateMsg['ChooseDataValue'] + '\n');
+                            result = false;
+                            if (msg != '') alert(msg);
+                            return false;
+                        }
+                    }
                 }
+
+                //if (systemid === '3' && systemsubid === '4' && changecolumntype === '4') {
+                //    if ($.trim($source2.val()).indexOf('請選擇') != -1 || $.trim($change2.val()).indexOf('請選擇') != -1) {
+                //        msg += (validateMsg['ChooseDataValue'] + '\n');
+                //        result = false;
+                //        if (msg != '') alert(msg);
+                //        return false;
+                //    }
+                //}
 
                 if (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && changecolumntype === '7') {
                     if ($change.val() === '') {
@@ -165,15 +182,15 @@ function validation(data) {
                     }
                 }
 
-                if (systemid === '3' && (systemsubid === '3' || systemsubid === '4')) {
-                    if (changecolumntype === '3') {
-                        if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype.val() === '0') {
-                            msg += (validateMsg['ChooseDataValue'] + '\n');
-                            result = false;
-                            if (msg != '') alert(msg);
-                            return false;
-                        }
-                    }
+                //if (systemid === '3' && (systemsubid === '3' || systemsubid === '4')) {
+                //    if (changecolumntype === '3') {
+                //        if ($.trim($worktype.val()) === '' || $.trim($worktype.val()).indexOf('請選擇') != -1 || $newworktype.val() === '0') {
+                //            msg += (validateMsg['ChooseDataValue'] + '\n');
+                //            result = false;
+                //            if (msg != '') alert(msg);
+                //            return false;
+                //        }
+                //    }
                     //if (changecolumntype === '4') {
                     //    if ($.trim($oldworktype.val()) === $.trim($newworktype1.val())) {
                     //        msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
@@ -202,7 +219,7 @@ function validation(data) {
                     //        return false;
                     //    }
                     //}
-                }
+                //}
             }
             var issamechangecolumntype = changecolumntypearr.filter((el, index) => {
                 return changecolumntypearr.indexOf(el) !== index
@@ -450,6 +467,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     GetWorkHour($(target).parent().find('#ddlChangeData3'));
 
     $(target).parent().find('#txtChange textarea').val('');
+    $(target).parent().find('#ddlChangeData select').val('');
     $(target).parent().find('#hidChangeData1 textarea').val('');
     $(target).parent().find('#hidChangeData2 input').val('');
     $(target).parent().find('#hidNewCDeptNo input').val('');
@@ -1581,10 +1599,8 @@ function SetDate(target) {
 }
 function SetNewDate(target) {
     var val = $(target).val();
-    var now = new Date(); //當前日期
-    if (val === '' || val === undefined)
-        val = formatInputDate(now);
-    else
+    //var now = new Date(); //當前日期
+    if (val !== '' && val !== undefined)
         val = formatInputDate(new Date(val));
     $(target).parent().parent().parent().find('#hidChangeData1 textarea').val(val);
     var docdate = val.replace(/\//g, '');
