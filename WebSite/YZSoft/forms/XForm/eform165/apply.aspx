@@ -38,6 +38,7 @@
         hidPT_NationName.HiddenExpress = string.Format("javascript('NationValueChange',{0})", ddlPT_NationID.XDataBind);
 
         var nations = srv.GetNations();
+        ddlPT_NationID.Items.Add(new ListItem { Value = "", Text = "" });
         foreach (var item in nations)
         {
             ddlPT_NationID.Items.Add(new ListItem { Value = item.SID, Text = item.NationName });
@@ -94,7 +95,7 @@
                             <span id="lblContextTitle"><%=PageLangs.Get("eform165_Context", "說明")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtContext" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtContext" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
                         </div>
                     </div>
                     <br />

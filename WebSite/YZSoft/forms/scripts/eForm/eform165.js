@@ -61,6 +61,8 @@ function validation(data) {
         msg += validateMsg["fileUniqueValid"] + '\r\n';
     }
 
+    $('#lblTopicTitle').css('color', 'black');
+    $('#lblContextTitle').css('color', 'black');
     //檢查主旨&說明
     if (frm165['Topic'] == '' || frm165['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
         msg += validateMsg["txtTopicValue"] + '\r\n';
@@ -74,6 +76,11 @@ function validation(data) {
     //檢查專利明細
     for (var i = 0; i < frm165d1s.length; i++) {
         let frm165d1 = frm165d1s[i];
+        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(0).css('color', 'black');
+        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(1).css('color', 'black');
+        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(2).css('color', 'black');
+        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(3).css('color', 'black');
+        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(4).css('color', 'black');
 
         if (nationIDs.indexOf(frm165d1['PT_NationID']) == -1) {
             nationIDs.push(frm165d1['PT_NationID']);
