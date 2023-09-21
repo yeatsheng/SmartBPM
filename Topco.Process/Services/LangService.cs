@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
@@ -9,10 +10,12 @@ namespace Topco.Process
     {
         private readonly IDbService _dbSrv;
         private readonly ILogService _logSrv;
+        private readonly IConfigService _configSrv;
         public LangService()
         {
             _dbSrv = new DbAPService();
             _logSrv = new APLogService();
+            _configSrv = new ConfigService();
         }
         /// <summary>
         /// 取得多語系資料
@@ -36,7 +39,7 @@ namespace Topco.Process
 
                 using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
                 {
-                    resources = ee.Query<LangResource>(sql);
+                    resources = ee.Query<LangResource>(sql, sqlParams);
                 }
 
                 return resources.GroupBy(x => new { x.TitleKey, x.TitleValue }).ToDictionary(k => k.Key.TitleKey, v => v.Key.TitleValue);
@@ -45,7 +48,7 @@ namespace Topco.Process
             {
                 _logSrv.Log(LogLevel.Information, ex);
             }
-            return new Dictionary<string, string>();
+            return new Dictionary<string, string> ();
         }
         /// <summary>
         /// 取得實際語系的人名
@@ -56,15 +59,18 @@ namespace Topco.Process
         /// <returns></returns>
         public string GetUserNameFromLang(string cocode, string empno, string lang)
         {
+            var connString = _configSrv.GetConnString(new BatchClientService().GetConnection(), ConnStringEnum.JPSConnString.ToString(), out var providerName);
+            connString += ";Enlist=False;";
+
             var sql = "select empno,empnamec,empnamee from dcd003$master where cocode =:cocode and empno=:empno";
             var sqlParams = new
             {
                 cocode = cocode,
                 empno = empno,
             };
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            using (var ee = new DbService().CreateBaseExecutionEngineByString(DbServer.Oracle.ToString(), connString))
             {
-               var userInfo = ee.Query<UserInfo>(sql);
+                var userInfo = ee.Query<UserInfo>(sql, sqlParams);
 
                 if (!userInfo.Any()) return string.Empty;
 

@@ -14,7 +14,7 @@ namespace Topco.Process
     {
         private static readonly ILogService _logSrv = new APLogService();
         private static readonly IConfigService _configSrv = new ConfigService();
-
+        
         /// <summary>
         /// 取得對應的語系文字
         /// </summary>
@@ -46,7 +46,7 @@ namespace Topco.Process
         /// <returns></returns>
         public static string GetLangNameByEmpno(Context context, string empno)
         {
-            var cocode = GetLangByCoCode(Convert.ToString(context.FormDataSet["APP_EFORM_COMMON.Cocode"]));
+            var cocode = Convert.ToString(context.FormDataSet["APP_EFORM_COMMON.Cocode"]);
             var lang = GetLangByCoCode(cocode);
             var result = LangManager.GetUserName(cocode, empno, lang);
 
@@ -68,17 +68,13 @@ namespace Topco.Process
             var folio = Convert.ToString(context.FormDataSet["APP_EFORM_COMMON.Folio"]);
             var lang = GetLangByCoCode(cocode);
 
-            var prefixPageName = "eform{0}";
             var prefixTitleKey = "EFormName_{0}";
-
-            if (sysId == "WebERP") prefixPageName = "webERP{0}";
 
             if (sysId == "eForm") docType = forminstid.Replace(cocode, "").Substring(1, 3);
 
-            var pageName = string.Format(prefixPageName, docType);
             var titleKey = string.Format(prefixTitleKey, docType);
 
-            return TransTextByLang(projName: "BPM", pageName: pageName, titleKey: titleKey, lang: lang, cocode: cocode, transText: folio);
+            return TransTextByLang(titleKey: titleKey, lang: lang, cocode: cocode, transText: folio);
         }
         /// <summary>
         /// 取得對應的簽核歷程
@@ -94,20 +90,19 @@ namespace Topco.Process
 
             try
             {
-                var agree = LangManager.Get("BPM", "Mail", lang, "EForm_Action_AGREE", "同意");
-                var send = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_Send", "送件");
-                var reportTo = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_ReportTo", "上呈");
-                var understand = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_Understand", "瞭解");
-                var agent = LangManager.Get("BPM", "Mail", lang, "UcFlowMetro_Owner", "代理");
-                var appendSigns = LangManager.Get("BPM", "Mail", lang, "uceformapply_btnAppendSigns", "加簽");
-                var reject = LangManager.Get("BPM", "Mail", lang, "EForm_Action_REJECT", "退件");
+                var langManager = new LangManager("BPM", "Mail", lang);
+                var agree = langManager.GetText("EForm_Action_AGREE", "同意");
+                var send = langManager.GetText("UcFlowMetro_Send", "送件");
+                var reportTo = langManager.GetText("UcFlowMetro_ReportTo", "上呈");
+                var understand = langManager.GetText("UcFlowMetro_Understand", "瞭解");
+                var reject = langManager.GetText("EForm_Action_REJECT", "退件");
 
-                var signName = LangManager.Get("BPM", "Mail", lang, "sign", "簽名");
-                var actionName = LangManager.Get("BPM", "Mail", lang, "action", "動作");
-                var dateName = LangManager.Get("BPM", "Mail", lang, "historydate", "日期");
-                var memoName = LangManager.Get("BPM", "Mail", lang, "Memo", "備註");
-                var consignName = LangManager.Get("BPM", "Mail", lang, "uceformapply_btnAppendSigns", "加簽");
-                var agentName = LangManager.Get("BPM", "Mail", lang, "EForm_FlowMetro_Substitute", "代理");
+                var signName = langManager.GetText("sign", "簽名");
+                var actionName = langManager.GetText("action", "動作");
+                var dateName = langManager.GetText("historydate", "日期");
+                var memoName = langManager.GetText("Memo", "備註");
+                var consignName = langManager.GetText("uceformapply_btnAppendSigns", "加簽");
+                var agentName = langManager.GetText("EForm_FlowMetro_Substitute", "代理");
 
                 using (var ee = new DbAPService().CreateExecutionEngine(DAL.Services.DB.ConnStringEnum.BPMDBConnString))
                 {
@@ -173,8 +168,8 @@ namespace Topco.Process
 
                         if (step.NodeName == "開始") action = send;
 
-                        if (!string.IsNullOrEmpty(consignOwnerName)) name = string.Format("{0}({1}:{2})", consignOwnerName, appendSigns, ownerName);
-                        if (string.IsNullOrEmpty(consignOwnerName) && !string.IsNullOrEmpty(agentOwnerName1)) name = string.Format("{0}({1}:{2})", agentOwnerName1, agent, ownerName);
+                        if (!string.IsNullOrEmpty(consignOwnerName)) name = string.Format("{0}({1}:{2})", consignOwnerName, consignName, ownerName);
+                        if (string.IsNullOrEmpty(consignOwnerName) && !string.IsNullOrEmpty(agentOwnerName1)) name = string.Format("{0}({1}:{2})", agentOwnerName1, agentName, ownerName);
 
                         html.Append("<tr>");
                         html.AppendFormat("<td>{0}</td>", name);
@@ -300,24 +295,20 @@ namespace Topco.Process
         /// <summary>
         /// 取得對應的功能對應語系
         /// </summary>
-        /// <param name="projName">專案</param>
-        /// <param name="pageName">功能名稱</param>
         /// <param name="titleKey">詞彙對應編號</param>
         /// <param name="lang">語系</param>
         /// <param name="cocode">公司別</param>
         /// <param name="transText">欲翻譯的內容</param>
         /// <returns></returns>
-        private static string TransTextByLang(string projName, string pageName, string titleKey, string lang, string cocode, string transText)
+        private static string TransTextByLang(string titleKey, string lang, string cocode, string transText)
         {
             var sql = @"
                 DECLARE	 @Result nvarchar(max)
-                EXEC TOPCO_SYS.[dbo].[SP_TransTextByLang] @ProjName,@PageName,@TitleKey,@Lang,@CoCode,@TransText, @Result = @Result OUTPUT
+                EXEC TOPCO_SYS.[dbo].[SP_TransTextByLang] @TitleKey,@Lang,@CoCode,@TransText, @Result = @Result OUTPUT
                 SELECT	@Result 
             ";
             var sqlParams = new
             {
-                ProjName = projName,
-                PageName = pageName,
                 TitleKey = titleKey,
                 Lang = lang,
                 CoCode = cocode,
