@@ -1298,6 +1298,7 @@ function SourceValueChange(val, worktype, e, target) {
     $(target).parent().find('br').remove();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    var seq = $(target).parent().find('#ddlSourceData select option:selected').attr('seq');
     //if (val != '0' && (systemsubid === '3' || systemsubid === '4') && (changecolumntype == '3' || changecolumntype == '4' || changecolumntype == '5')) 
     if ((val != '0' && systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2'))
     {
@@ -1309,7 +1310,7 @@ function SourceValueChange(val, worktype, e, target) {
         $.each(data, function (k, v) {
             var worktypedata = '';
             if (systemsubid === '3') {
-                if (v.JOB_TYPE == val && val != '')
+                if (v.JOB_TYPE == val && val != '' && v.SEQ === seq)
                     worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
             }
             else {
@@ -1350,6 +1351,7 @@ function SourceValueChange(val, worktype, e, target) {
 function SourceValueChange1(val, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    var seq = $(target).parent().find('#ddlSourceData select option:selected').attr('seq');
     //if (val != '0' && changecolumntype == '5')
     if (val != '0' && (systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2'))
     {
@@ -1360,7 +1362,7 @@ function SourceValueChange1(val, e, target) {
         $(target).find('select').empty();
         $.each(data, function (k, v) {
             if (systemsubid === '3') {
-                if (v.JOB_TYPE == val && val != '')
+                if (v.JOB_TYPE == val && val != '' && v.SEQ === seq)
                     resultworkhour.add(v.WK_HOUR);
             }
             else {
