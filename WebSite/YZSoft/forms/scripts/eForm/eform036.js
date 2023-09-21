@@ -141,7 +141,7 @@ function validation(data) {
                 }
 
                 if ($.trim($source.val()).indexOf('請選擇') != -1 || $.trim($change.val()).indexOf('請選擇') != -1) {
-                    msg += (validateMsg['ChooseDataValue'] + '\n');
+                    msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
                     result = false;
                     if (msg != '') alert(msg);
                     return false;                  
@@ -149,14 +149,14 @@ function validation(data) {
 
                 if (systemid === '3' && (systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2')) {
                     if ($newworktype.val() === '0') {
-                        msg += (validateMsg['ChooseDataValue'] + '\n');
+                        msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
                         result = false;
                         if (msg != '') alert(msg);
                         return false;
                     }
                     else {
                         if ($changedata3.val() === '0') {
-                            msg += (validateMsg['ChooseDataValue'] + '\n');
+                            msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
                             return false;
