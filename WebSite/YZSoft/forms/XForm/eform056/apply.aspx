@@ -98,7 +98,10 @@
         else {
 
         }
-
+        foreach (ListItem listItem in rblApplyProveEmpStatusId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform056_ApplyProveEmpStatusId_{0}", listItem.Value), listItem.Text);
+        }
 
     }
     private void Bind(FRM056Service srv)
@@ -118,10 +121,6 @@
         int month = int.Parse(inputDate.Substring(4, 2));
         int day = int.Parse(inputDate.Substring(6, 2));
         int taiwaneseYear = year - 1911;
-        //var lbl1 = PageLangs.Get("EForm056_lbl1", "民國");
-        //var lbl2 = PageLangs.Get("EForm056_lbl2", "年");
-        //var lbl3 = PageLangs.Get("EForm056_lbl3", "月");
-        //var lbl4 = PageLangs.Get("EForm056_lbl4", "日");
         string formattedDate = year.ToString() + '/' + month.ToString() + '/' + day.ToString();
         tempStartServiceDate.Text = formattedDate + PageLangs.Get("EForm056_lblTitle1", "~現在");
     }

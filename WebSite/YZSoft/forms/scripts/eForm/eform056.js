@@ -88,16 +88,10 @@ function formatDateToTaiwanese(dateString) {
     if (dateString.length !== 8) {
         throw new Error("Invalid date format. The input should be in the format 'YYYYMMDD'.");
     }
-    //const year = parseInt(dateString.substr(0, 4), 10);
-    //const month = parseInt(dateString.substr(4, 2), 10);
-    //const day = parseInt(dateString.substr(6, 2), 10);
+
     const year = dateString.substring(0, 4);
     const month = dateString.substring(4, 6);
     const day = dateString.substring(6, 8);
-
-
-    // 使用字符串模板返回格式化后的日期
-    //return '${year}/${month}/${day}';
     return year + '/' + month + '/' + day;
 }
 
@@ -118,17 +112,8 @@ function approveToTaiwanese(dateString) {
 
     const ADdayVal = year + '/' + month + '/' + day;
     return ADdayVal;
-    //const taiwaneseYear = year - 1911; // 西元年份轉民國年份
-    //return '民國' + taiwaneseYear + '年' + month + '月' + day + '日';
 }
 function toTaiwaneseDate(adDate) {
-    debugger;
-    //var dateObj = new Date(adDate);
-    //var year = dateObj.getFullYear() - 1911;
-    //var month = ('0' + (dateObj.getMonth() + 1)).slice(-2);
-    //var day = ('0' + dateObj.getDate()).slice(-2);
-    //var starVal = '民國' + year + '年' + month + '月' + day + '日';
-
 
     var dateObj = new Date(adDate);
     var year = dateObj.getFullYear();
