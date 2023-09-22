@@ -244,7 +244,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidStartServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="tempStartServiceDate" runat="server"  Width="130px" ReadOnly="true" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="tempStartServiceDate" runat="server"  Width="230px" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="tempEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
