@@ -168,7 +168,7 @@ function validation(data) {
         result = false;
     }
 
-    if (frm106['FormInstID'] == "") {//無單號是新發單
+    if (frm106['FormInstID'] == "" || frm106['FormInstID'] == undefined) {//無單號是新發單
         if (frm106['ContractRequirementId'] != '2') {
             if (frm106['ContractTypeId'] == 'NOTK') {
                 if (frm106['ContractName'] == '') {
@@ -1636,46 +1636,103 @@ function OurSideItemIdValueChange(val, e, target) {
 }
 function OurSideIdentityIdValueChange(val, e, target) {
     var $hidContractTargetValue = $('#hidContractTarget input').val();
+    debugger;
 
-    if ($hidContractTargetValue == "產品、材料、設備") {
-        $("#div_all, [id^='div_']").hide(); // Hide all divs
-        if (val == "1") $("#div_1A").show();
-        else if (val == "2") $("#div_2A").show();
-        else if (val == "5") $("#div_5A").show();
-        else if (val == "3" || val == "4" || val == "6") $("#div_all").show();
-        else if (val == "6") $('#txtOurSideIdentity_OtherDesc input').attr('disabled', false);
-        // Handle other cases if needed
+    var radioButtons = document.querySelectorAll('input[type="radio"][name="rblContractTargetId"]');
+    var selectedrblContractTargetIdValue = ""; // 初始化选中的值为空字符串
+
+    // 遍历单选按钮元素
+    radioButtons.forEach(function (radioButton) {
+        if (radioButton.checked) {
+            selectedrblContractTargetIdValue = radioButton.value; // 如果单选按钮被选中，将其值赋给selectedValue变量
+        }
+    });
+
+
+    if (selectedrblContractTargetIdValue == "A") {
+        if (val == "1") {
+            $("#div_all, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_1A").show();
+        }
+        else if (val == "2") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_2A").show();
+        }
+        else if (val == "5") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_16k").hide();
+            $("#div_5A").show();
+        }
+        else if (val == "3" || val == "4" || val == "6") {
+            $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_all").show();
+        }
+        else if (val == "6") {
+            $('#txtOurSideIdentity_OtherDesc input').prop('disabled', false);
+        }
+        else {
+
+        }
     }
 
-    if ($hidContractTargetValue == "工程（包括拆分的材料包）") {
-        $("#div_all, [id^='div_']").hide(); // Hide all divs
-        if (val == "1") $("#div_1B").show();
-        else if (val == "2") $("#div_2B").show();
-        else if (val == "3" || val == "4" || val == "5" || val == "6") $("#div_all").show();
-        else alert("b else");
+    if (selectedrblContractTargetIdValue == "B") {
+        if (val == "1") {
+            $("#div_all, #div_1A, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_1B").show();
+        }
+        else if (val == "2") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_2B").show();
+        }
+        else if (val == "3" || val == "4" || val == "5" || val == "6") {
+            $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_all").show();
+        }
+        else {
+      
+        }
     }
 
-    if ($hidContractTargetValue == "顧問、勞務（例如環評環測、物流倉儲、廢棄物清除、維護保養、產學合作等）") {
-        $("#div_all, [id^='div_']").hide(); // Hide all divs
-        if (val == "1") $("#div_1C").show();
-        if (val == "2") $("#div_2C").show();
-        else if (val == "3" || val == "4" || val == "5" || val == "6") $("#div_all").show();
+    if (selectedrblContractTargetIdValue == "C") {
+        if (val == "1") {
+            $("#div_all, #div_1A, #div_1B, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_1C").show();
+        }
+        else if (val == "2") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_2C").show();
+        }
+        else if (val == "3" || val == "4" || val == "5" || val == "6") {
+            $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_all").show();
+        }
+        else {
+
+        }
     }
 
-    if ($hidContractTargetValue == "租賃建物、土地、設備等") {
-        $("#div_all, [id^='div_']").hide(); // Hide all divs
-        if (val == "3") $("#div_3D").show();
-        else $("#div_all").show();
+    if (selectedrblContractTargetIdValue == "D") {
+        if (val == "3") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_3D").show();
+        }
+        else {
+
+        }
     }
 
-    if ($hidContractTargetValue == "銀行、投資相關") {
-        $("#div_all, [id^='div_']").hide(); // Hide all divs
-        if (val == "4") $("#div_4E").show();
-        else $("#div_all").show();
+    if (selectedrblContractTargetIdValue == "E") {
+        if (val == "4") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_5A, #div_16k").hide();
+            $("#div_4E").show();
+        }
+        else {
+
+        }
     }
 
-    if ($hidContractTargetValue == "其他") {
+    if (selectedrblContractTargetIdValue == "F") {
         $("#div_all").show();
+        $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
     }
 
 
@@ -1690,6 +1747,7 @@ function OurSideIdentityIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+
 function ContractTypeIdValueChange(val, e, target) {
     if (val == "NOTK") {
         $('#rblContractTargetId_1 input').attr('disabled', false);
@@ -1825,65 +1883,192 @@ function ContractTargetIdValueChange(val, e, target) {
     debugger;
     var $hidOurSideIdentityValue = $('#hidOurSideIdentity input').val();
     var $rblOurSideIdentityIdValue = $('#rblOurSideIdentityId input').val();
-    
-    if ($hidOurSideIdentityValue == "客戶、業主、總包") {
-        $("#div_all, [id^='div_']").hide(); // Hide all divs
-        if (val == "A") $("#div_1A").show();
-        else if (val == "B") $("#div_1B").show();
-        else if (val == "C") $("#div_1C").show();
-        else if (val == "D" || val == "E" || val == "F") $("#div_all").show();
-        // Handle other cases if needed
-    }
 
-    if ($hidOurSideIdentityValue == "供應商、原廠、下包") {
-        $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+    //抓取對方身分值
+    var radioButtons = document.querySelectorAll('input[type="radio"][name="rblOurSideIdentityId"]');
+    var selectedrblOurSideIdentityIdValue = ""; // 初始化选中的值为空字符串
 
+    // 遍历单选按钮元素
+    radioButtons.forEach(function (radioButton) {
+        if (radioButton.checked) {
+            selectedrblOurSideIdentityIdValue = radioButton.value; // 如果单选按钮被选中，将其值赋给selectedValue变量
+        }
+    });
+
+
+    if (selectedrblOurSideIdentityIdValue == "1") {
         if (val == "A") {
-            $("#div_2A").show();
-        } else if (val == "B") {
-            $("#div_2B").show();
-        } else if (val == "C") {
-            $("#div_2C").show();
-        } else if (val == "D" || val == "E" || val == "F") {
+            $("#div_all").hide();
+            $("#div_1A").show();
+            $("#div_1B").hide();
+            $("#div_1C").hide();
+            $("#div_2A").hide();
+            $("#div_2B").hide();
+            $("#div_2C").hide();
+            $("#div_3D").hide();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else if (val == "B") {
+            $("#div_all").hide();
+            $("#div_1A").hide();
+            $("#div_1B").show();
+            $("#div_1C").hide();
+            $("#div_2A").hide();
+            $("#div_2B").hide();
+            $("#div_2C").hide();
+            $("#div_3D").hide();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else if (val == "C") {
+            $("#div_all").hide();
+            $("#div_1A").hide();
+            $("#div_1B").hide();
+            $("#div_1C").show();
+            $("#div_2A").hide();
+            $("#div_2B").hide();
+            $("#div_2C").hide();
+            $("#div_3D").hide();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else if (val == "D" || val == "E" || val == "F") {
             $("#div_all").show();
+            $("#div_1A").hide();
+            $("#div_1B").hide();
+            $("#div_1C").hide();
+            $("#div_2A").hide();
+            $("#div_2B").hide();
+            $("#div_2C").hide();
+            $("#div_3D").hide();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else {
+            // Handle other cases if needed
         }
     }
 
-    if ($hidOurSideIdentityValue == "租賃權利人（房東、設備所有權人）") {
-        $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
-
-        if (val == "D") {
-            $("#div_3D").show();
-        } else if (val == "A" || val == "B" || val == "C" || val == "E" || val == "F") {
+    if (selectedrblOurSideIdentityIdValue == "2") {//2
+        if (val == "A") {
+            $("#div_all").hide();
+            $("#div_1A").hide();
+            $("#div_1B").hide();
+            $("#div_1C").hide();
+            $("#div_2A").show();
+            $("#div_2B").hide();
+            $("#div_2C").hide();
+            $("#div_3D").hide();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else if (val == "B") {
+            $("#div_all").hide();
+            $("#div_1A").hide();
+            $("#div_1B").hide();
+            $("#div_1C").hide();
+            $("#div_2A").hide();
+            $("#div_2B").show();
+            $("#div_2C").hide();
+            $("#div_3D").hide();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else if (val == "C") {
+            $("#div_all").hide();
+            $("#div_1A").hide();
+            $("#div_1B").hide();
+            $("#div_1C").hide();
+            $("#div_2A").hide();
+            $("#div_2B").hide();
+            $("#div_2C").show();
+            $("#div_3D").hide();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else if (val == "D" || val == "E" || val == "F") {
             $("#div_all").show();
-        } else {
+            $("#div_1A").hide();
+            $("#div_1B").hide();
+            $("#div_1C").hide();
+            $("#div_2A").hide();
+            $("#div_2B").hide();
+            $("#div_2C").hide();
+            $("#div_3D").hide();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else {
+            // 处理其他情况的代码
+        }
+    }
+
+    if (selectedrblOurSideIdentityIdValue == "3") {//3
+        if (val == "D") {
+            $("#div_all").hide();
+            $("#div_1A").hide();
+            $("#div_1B").hide();
+            $("#div_1C").hide();
+            $("#div_2A").hide();
+            $("#div_2B").hide();
+            $("#div_2C").hide();
+            $("#div_3D").show();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else if (val == "A" || val == "B" || val == "C" || val == "E" || val == "F") {
+            $("#div_all").show();
+            $("#div_1A").hide();
+            $("#div_1B").hide();
+            $("#div_1C").hide();
+            $("#div_2A").hide();
+            $("#div_2B").hide();
+            $("#div_2C").hide();
+            $("#div_3D").hide();
+            $("#div_4E").hide();
+            $("#div_5A").hide();
+            $("#div_16k").hide();
+        }
+        else {
             alert("3D else");
         }
     }
 
-    if ($hidOurSideIdentityValue == "銀行、投資相關") {
-        $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
 
+    if (selectedrblOurSideIdentityIdValue == "4") {//4
         if (val == "E") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_4E").show();
-        } else if (val == "A" || val == "B" || val == "C" || val == "D" || val == "F") {
-            $("#div_all").show();
-        } else {
+        }
+        else if (val == "A" || val == "B" || val == "C" || val == "D" || val == "F") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").show();
+        }
+        else {
             alert("4E else");
         }
     }
 
-    if ($hidOurSideIdentityValue == "通路商") {
-        $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
-
+    if (selectedrblOurSideIdentityIdValue == "5") {//5
         if (val == "A") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_5A").show();
-        } else if (val == "B" || val == "C" || val == "D" || val == "E" || val == "F") {
-            $("#div_all").show();
+        }
+        else if (val == "B" || val == "C" || val == "D" || val == "E" || val == "F") {
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").show();
         }
     }
 
-    if ($hidOurSideIdentityValue == "其他") {
+    if (selectedrblOurSideIdentityIdValue == "6") {//6
         $("#div_all").show();
     }
 
