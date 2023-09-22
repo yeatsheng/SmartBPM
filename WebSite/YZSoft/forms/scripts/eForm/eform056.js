@@ -38,20 +38,7 @@ function approveDoTransaction(data) {
 
     return true;
 }
-
-
 function atcApplyProveEmpNoOnChange(e, row, text) {
-
-    var lblApplyProveEmpName = document.getElementById("lblApplyProveEmpName");
-    if (lblApplyProveEmpName) {
-        lblApplyProveEmpName.style.display = "none";
-    }
-
-    var txtNAame = document.getElementById("txtNAame");
-    if (txtNAame) {
-        txtNAame.style.display = "block";
-    }
-
     //切換人員塞入值
     var EMPNO = row.EMPNO;
     var EMPNAMEC = row.EMPNAMEC;
@@ -101,35 +88,53 @@ function formatDateToTaiwanese(dateString) {
     if (dateString.length !== 8) {
         throw new Error("Invalid date format. The input should be in the format 'YYYYMMDD'.");
     }
-    const year = parseInt(dateString.substr(0, 4), 10);
-    const month = parseInt(dateString.substr(4, 2), 10);
-    const day = parseInt(dateString.substr(6, 2), 10);
-    const taiwaneseYear = year - 1911; // 西元年份轉民國年份
-    return '民國' + taiwaneseYear + '年' + month + '月' + day + '日';
+    //const year = parseInt(dateString.substr(0, 4), 10);
+    //const month = parseInt(dateString.substr(4, 2), 10);
+    //const day = parseInt(dateString.substr(6, 2), 10);
+    const year = dateString.substring(0, 4);
+    const month = dateString.substring(4, 6);
+    const day = dateString.substring(6, 8);
+
+
+    // 使用字符串模板返回格式化后的日期
+    //return '${year}/${month}/${day}';
+    return year + '/' + month + '/' + day;
 }
+
 function formatDateToAD(dateString) {
     const year = dateString.substring(0, 4);
     const month = dateString.substring(4, 6);
     const day = dateString.substring(6, 8);
-    const ADdayVal = year + '-' + month + '-' + day + ' 00:00:00.000'; 
+    const ADdayVal = year + '/' + month + '/' + day ; 
     return ADdayVal;
 }
 
 
 function approveToTaiwanese(dateString) {
+    debugger;
     const year = parseInt(dateString.substr(0, 4), 10);
     const month = parseInt(dateString.substr(6, 2), 10);
     const day = parseInt(dateString.substr(8, 2), 10);
-    const taiwaneseYear = year - 1911; // 西元年份轉民國年份
-    return '民國' + taiwaneseYear + '年' + month + '月' + day + '日';
+
+    const ADdayVal = year + '/' + month + '/' + day;
+    return ADdayVal;
+    //const taiwaneseYear = year - 1911; // 西元年份轉民國年份
+    //return '民國' + taiwaneseYear + '年' + month + '月' + day + '日';
 }
 function toTaiwaneseDate(adDate) {
     debugger;
+    //var dateObj = new Date(adDate);
+    //var year = dateObj.getFullYear() - 1911;
+    //var month = ('0' + (dateObj.getMonth() + 1)).slice(-2);
+    //var day = ('0' + dateObj.getDate()).slice(-2);
+    //var starVal = '民國' + year + '年' + month + '月' + day + '日';
+
+
     var dateObj = new Date(adDate);
-    var year = dateObj.getFullYear() - 1911;
+    var year = dateObj.getFullYear();
     var month = ('0' + (dateObj.getMonth() + 1)).slice(-2);
     var day = ('0' + dateObj.getDate()).slice(-2);
-    var starVal = '民國' + year + '年' + month + '月' + day + '日';
+    var starVal = year + '/' + month + '/' + day;
     $('#tempStartServiceDate input').val(starVal);
 
     return starVal;
@@ -140,10 +145,11 @@ function toTaiwaneseEDate(adDate) {
         return "~現在";
     }
     var dateObj = new Date(adDate);
-    var year = dateObj.getFullYear() - 1911;
+    var year = dateObj.getFullYear();
     var month = ('0' + (dateObj.getMonth() + 1)).slice(-2);
     var day = ('0' + dateObj.getDate()).slice(-2);
-    var starVal = '~民國' + year + '年' + month + '月' + day + '日';
+    var starVal = '~' + year + '/' + month + '/' + day;
+    //var starVal = '~民國' + year + '年' + month + '月' + day + '日';
     $('#tempEndServiceDate input').val(starVal);
     return starVal;
 }

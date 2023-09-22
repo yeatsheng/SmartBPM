@@ -103,7 +103,7 @@
                             <%=PageLangs.Get("EForm056_BirthDate", "出生日期")%>
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="XLabel1" runat=server text="民國 ** 年 ** 月 ** 日"></aspxform:XLabel>
+                            <aspxform:XLabel ID="XLabel1" runat=server text="**** / ** / ** "></aspxform:XLabel>
                             <aspxform:XTextBox ID="txtBirthDate" runat="server" CssClass="w-100"  ReadOnly="true" ></aspxform:XTextBox>
                         </div>
                     </div>
@@ -144,7 +144,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidStartServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="tempStartServiceDate" runat="server" style='width: 20%' ReadOnly="true" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="tempStartServiceDate" runat="server" style='width: 15%' ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="tempEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>

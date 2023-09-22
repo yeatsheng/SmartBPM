@@ -36,7 +36,7 @@
             hidDestinationUserB.Text = DestinationUserBVal;
             var BirthDateStr = LoginUser.Birthday;
             DateTime BirthDate = DateTime.ParseExact(BirthDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
-            var formatBirthDate = BirthDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
+            var formatBirthDate = BirthDate.ToString("yyyy/MM/dd");
             txtBirthDate.Text = formatBirthDate;
 
             var BirthPlaceVal = srv.GetBirthPlace(LoginUser.UserID);
@@ -50,7 +50,7 @@
 
             var hireDateStr = LoginUser.HireDate;
             DateTime hireDate = DateTime.ParseExact(hireDateStr, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
-            var formattedDate = hireDate.ToString("yyyy-MM-dd HH:mm:ss.fff");
+            var formattedDate = hireDate.ToString("yyyy/MM/dd");
             txtStartServiceDate.Text = formattedDate;
         }
 
@@ -118,11 +118,11 @@
         int month = int.Parse(inputDate.Substring(4, 2));
         int day = int.Parse(inputDate.Substring(6, 2));
         int taiwaneseYear = year - 1911;
-        var lbl1 = PageLangs.Get("EForm056_lbl1", "民國");
-        var lbl2 = PageLangs.Get("EForm056_lbl2", "年");
-        var lbl3 = PageLangs.Get("EForm056_lbl3", "月");
-        var lbl4 = PageLangs.Get("EForm056_lbl4", "日");
-        string formattedDate = lbl1 + taiwaneseYear + lbl2 + month + lbl3 + day + lbl4;
+        //var lbl1 = PageLangs.Get("EForm056_lbl1", "民國");
+        //var lbl2 = PageLangs.Get("EForm056_lbl2", "年");
+        //var lbl3 = PageLangs.Get("EForm056_lbl3", "月");
+        //var lbl4 = PageLangs.Get("EForm056_lbl4", "日");
+        string formattedDate = year.ToString() + '/' + month.ToString() + '/' + day.ToString();
         tempStartServiceDate.Text = formattedDate + PageLangs.Get("EForm056_lblTitle1", "~現在");
     }
 
@@ -204,7 +204,7 @@
                             <%=PageLangs.Get("EForm056_BirthDate", "出生日期")%>
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="XLabel1" runat=server text="民國 ** 年 ** 月 ** 日"></aspxform:XLabel>
+                            <aspxform:XLabel ID="XLabel1" runat=server text="**** / ** / ** "></aspxform:XLabel>
                             <aspxform:XTextBox ID="txtBirthDate" runat="server" CssClass="w-100"  ReadOnly="true" ></aspxform:XTextBox>
                         </div>
                     </div>
@@ -245,7 +245,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidStartServiceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="tempStartServiceDate" runat="server"  Width="230px" ReadOnly="true" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="tempStartServiceDate" runat="server"  Width="130px" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtStartServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="tempEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtEndServiceDate" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
