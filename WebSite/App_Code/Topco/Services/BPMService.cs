@@ -425,7 +425,7 @@ public class BPMService
                     delete t
                     FROM BPMInstProcSteps t
                     INNER JOIN BPMInstProcSteps s on t.TaskID = s.TaskID and s.StepID = @stepid and s.HumanStep = 1
-                    where t.TaskID = @taskid and t.ReceiveAt > s.FinishAt and t.BelongConsignID is null
+                    where t.TaskID = @taskid and t.ReceiveAt >= s.FinishAt and t.BelongConsignID is null
                 ", sqlParams);
                 //刪除後續加簽資料
                 ee.Execute(@"
@@ -437,6 +437,11 @@ public class BPMService
                     update BPMDB.dbo.BPMInstProcSteps  set FinishAt=null,SelAction=null,HandlerAccount=null
                     where TaskID = @taskid and StepID = @stepid
                 ", sqlParams);
+                //回朔歸檔任務資訊
+                ee.Execute(@"
+                    update BPMDB.dbo.BPMInstTasks  set State = 'Running', FinishAt = null
+                    where TaskID = @taskid and State = 'Approved' 
+                ",sqlParams);
 
                 ee.Commit();
                 return true;
