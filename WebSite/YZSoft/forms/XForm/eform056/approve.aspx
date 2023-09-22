@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
     private string cocode;
     protected void Page_Load(object sender, EventArgs e)
@@ -23,11 +24,11 @@
         txtBirthDate.XDataBind = txtBirthDate.GetBPMBindingString(masterTable);
         txtBirthPlace.XDataBind = txtBirthPlace.GetBPMBindingString(masterTable);
         txtIDCard.XDataBind = txtIDCard.GetBPMBindingString(masterTable);
-        txtServiceUnit.XDataBind = txtServiceUnit.GetBPMBindingString(masterTable);
-        //lblServiceUnit.XDataBind = lblServiceUnit.GetBPMBindingString(masterTable);
-        txtJobTitle.XDataBind = txtJobTitle.GetBPMBindingString(masterTable);
+        //txtServiceUnit.XDataBind = txtServiceUnit.GetBPMBindingString(masterTable);
+        lblServiceUnit.XDataBind = lblServiceUnit.GetBPMBindingString(masterTable);
+        lblJobTitle.XDataBind = lblJobTitle.GetBPMBindingString(masterTable);
         txtStartServiceDate.XDataBind = txtStartServiceDate.GetBPMBindingString(masterTable);
-        txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
+        uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
         txtEndServiceDate.XDataBind = txtEndServiceDate.GetBPMBindingString(masterTable);
         hidDestinationUserB.XDataBind = hidDestinationUserB.GetBPMBindingString(masterTable);
         hidStartServiceDate.Express = string.Format("javascript('toTaiwaneseDate',{0})", txtStartServiceDate.XDataBind);
@@ -128,14 +129,13 @@
                             <%=PageLangs.Get("EForm056_ServiceUnit", "服務單位")%>
                         </div>
                         <div class="col-4 ContentB">
-                            
-                            <aspxform:XTextBox ID="txtServiceUnit" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblServiceUnit" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">	
                            <%=PageLangs.Get("EForm056_JobTitle", "職稱")%>
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtJobTitle" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblJobTitle" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -156,7 +156,8 @@
                             <%=PageLangs.Get("EForm056_Description", "用途說明")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
+                            <uc3:ucHtmlText ID="uctDescription" runat="server" />
+                            <%--<aspxform:XTextBox ID="txtDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>--%>
                         </div>
                     </div>
 
