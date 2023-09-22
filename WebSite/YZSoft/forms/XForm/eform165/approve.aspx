@@ -13,6 +13,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UCApproveType.ascx" TagName="ucApproveType" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -23,7 +24,7 @@
         uceFormHeader.FormName = PageLangs.Get("eform165_FormName", "專利新案申請單");
 
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
-        lblContext.XDataBind = lblContext.GetBPMBindingString(masterTable);
+        uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblPT_NationName.XDataBind = lblPT_NationName.GetBPMBindingString(d1Table);
@@ -82,7 +83,7 @@
                             <span><%=PageLangs.Get("eform165_Context", "說明")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblContext" runat="server"></aspxform:XLabel>
+                                <uc3:ucHtmlText ID="uctContext" runat="server" />
                         </div>
                     </div>
                     <br />
@@ -146,8 +147,8 @@
                     </table>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true" ReadOnly="true"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true"></uc3:uceFormFileUpload>
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true" ></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" ></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -184,6 +185,11 @@
                     }
                 }
             });
+
+            TOPCO.FnAttachmentsReady = function () {
+                var bpStation = $("#hidBpStation").val();
+                TOPCO.showAllAttachDel(false);
+            }
 
             validateMsg = {
                 txtTopicValue: '<%= PageLangs.Get("eform165_validate_txtTopicValue","主旨為必填！") %>',
