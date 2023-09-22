@@ -975,8 +975,24 @@ function RecedeTXN(data) {
 
 function Gist() {
    
-    var coCode = YZSoft.LoginUser.CoCode;
-    var FormName = validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();    
+    var tempData = $("#hfTempData").val();
+    var data;
+    var coCode;
+    if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
+        data = JSON.parse(tempData);
+        coCode = data.APP_EFORM_COMMON.Cocode;
+    }
+    else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
+        //退件的處理方式
+        data = Ext.decode(tempData);
+        coCode = data.APP_EFORM_COMMON.Cocode;
+    }
+    else {
+
+        coCode = YZSoft.LoginUser.CoCode;
+    }
+
+    var FormName = validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();
     $('#uceFormHeader_hidFolio input').val(FormName);
     
 }
