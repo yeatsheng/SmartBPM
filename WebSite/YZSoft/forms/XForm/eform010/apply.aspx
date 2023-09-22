@@ -57,9 +57,7 @@
         txtSealType_OtherDesc.XDataBind = txtSealType_OtherDesc.GetBPMBindingString(masterTable);
         txtAddOtherSealDesc.XDataBind = txtAddOtherSealDesc.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
-        //attBothScanDoc.XDataBind = attBothScanDoc.GetBPMBindingString(masterTable);
-        //uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable, colName: "BothScanDoc");
-        //uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
+
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -67,21 +65,17 @@
         hidDocumentType.Express = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
         hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeChange',{0})", ddlDocumentTypeId.XDataBind);
 
-        //chkReturnOriginalContractIdItem2.Express = string.Format("javascript('OriginalContractChange',{0})", chkReturnOriginalContractIdItem2.XDataBind);
-        //chkReturnOriginalContractIdItem2.HiddenExpress = string.Format("javascript('OriginalContractChange',{0})", chkReturnOriginalContractIdItem2.XDataBind);
+
         hidSealUseMethod.Express = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
         hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
         chkIsAddOtherSeal.HiddenExpress = string.Format("javascript('IsAddOtherSeal',{0})", chkIsAddOtherSeal.XDataBind);
         txtGist.HiddenExpress = string.Format("javascript('Gist',{0})", txtGist.XDataBind);
 
-        //string fileLink = string.Format("<a href=https://www.google.com/ target=blank>{1}</a>", "", "tttt");
-        //linkContractCode.Text = "測試";
-        //linkContractCode.
         if (Request["did"] != null)
         {
             hfTempDataDid.Value = Request["did"].ToString();
         }
-         else if (Request["tid"] != null)
+        else if (Request["tid"] != null)
         {
             hfDataTid.Value = Request["tid"].ToString();
             if (Request["pid"] != null)
@@ -109,14 +103,22 @@
             this.divSecondCaption.Visible = true;
         }
 
+
     }
     /// <summary>
     /// 資料繫結
     /// </summary>
     private void Bind(FRM010Service srv)
     {
-
-        ddlSealTypeId.DataSource = srv.GetSealType(LoginUser.CoCode,LoginUser.UserDeptNo);
+        var formData = GetFormData<Form010Data>();
+        if (formData != null)
+        {
+            ddlSealTypeId.DataSource = srv.GetSealType(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
+        }
+        else
+        {
+            ddlSealTypeId.DataSource = srv.GetSealType(LoginUser.CoCode, LoginUser.UserDeptNo);
+        }
         ddlSealTypeId.DataBind();
         ddlSealTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
 
