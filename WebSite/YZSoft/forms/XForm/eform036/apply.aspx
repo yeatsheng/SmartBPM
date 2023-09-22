@@ -141,6 +141,8 @@
         hidOldJobType.HiddenExpress = string.Format("javascript('JobTypeValueChange',{0})", ddlSourceData.XDataBind);
         hidSourceData1.Express = string.Format("javascript('SourceTextValueChange',{0})", ddlSourceData.XDataBind);
         hidSourceData1.HiddenExpress = string.Format("javascript('SourceTextValueChange',{0})", ddlSourceData.XDataBind);
+        hidData.Express = string.Format("javascript('SourceTextValueChange1',{0})", ddlSourceData.XDataBind);
+        hidData.HiddenExpress = string.Format("javascript('SourceTextValueChange1',{0})", ddlSourceData.XDataBind);
         hidReportSeriNo.HiddenExpress = string.Format("javascript('SerinoSeqValueGet',{0},\"serino\")", ddlSourceData.XDataBind);
         hidReportSeq.HiddenExpress = string.Format("javascript('SerinoSeqValueGet',{0},\"seq\")", ddlSourceData.XDataBind);
         hidSourceData2.Express = string.Format("javascript('OldWorkTypeValueChange',{0})", ddlOldWorkType.XDataBind);
@@ -160,6 +162,10 @@
         hidChangeData1.XDataBind = hidChangeData1.GetBPMBindingString(d2Table);
         hidChangeData2.XDataBind = hidChangeData2.GetBPMBindingString(d2Table);
         ddlChangeData3.XDataBind = ddlChangeData3.GetBPMBindingString(d2Table);
+
+        hidData.XDataBind = hidData.GetBPMBindingString(d2Table);
+
+        lblData.HiddenExpress = string.Format("javascript('ToHtmlbr',{0})", hidData.XDataBind);
     }
     /// <summary>
     /// 初始化多語系
@@ -435,6 +441,8 @@
                                                             <td class="table-light">
                                                                 <aspxform:XTextBox ID="txtSource" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetSourceData(this)"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblSource" runat="server" Text=""></aspxform:XLabel>
+                                                                <aspxform:XTextBox ID="hidData" runat="server" HiddenInput="true" TextMode="MultiLine"></aspxform:XTextBox>
+                                                                <aspxform:XLabel ID="lblData" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlSourceData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblSource" runat="server" RepeatDirection="Horizontal">
                                                                 </aspxform:XRadioButtonList>

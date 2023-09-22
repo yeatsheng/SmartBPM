@@ -798,6 +798,8 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         if (SystemId === '3' && SystemsubId === '3' && ChangeColumnType[i] === '3') {                            
                             SourceValueChange(OldJobType[i], OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
                         }
+                        if (ChangeColumnType[i] === '6')
+                            ToHtmlbr(TOPCO.toHtmlText(SourceData1[i]), '', $('#tableD1').find('tr #lblData:eq(' + i + ')'));
                     }
                     else if (source === 'AutoComplete') {
                         var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
@@ -1044,6 +1046,16 @@ function SourceTextValueChange(val, e, target) {
 
     return true;
 }
+function SourceTextValueChange1(val, e, target) {
+    var hasdnone = $(target).parent().find('#ddlSourceData').is('.d-none');
+    if (hasdnone === true) {
+        if ($(target).parent().find('#lblSource span').text() === '')
+            $(target).find('textarea').val('');
+        else
+            $(target).find('textarea').val(TOPCO.toHtmlText($(target).parent().find('#lblSource span').text()));
+    }
+    return true;
+}
 function ChangeTextValueChange(val, e, target) {
     var change = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').attr('change');
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
@@ -1142,7 +1154,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
         }
         else {
             $(target).addClass('d-none');
-            $(labelsource).show();
+            //$(labelsource).show();
             if (sourcedata === undefined || sourcedata === '') {
                 var resultmemojobdata = resultmemojob.values().next().value.workmemojobdata;
                 if (resultmemojobdata !== null)
@@ -1194,6 +1206,14 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
             }
         }        
     }   
+}
+function ToHtmlbr(val, e, target) {
+    var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    if (changecolumntype === '6') {
+        $(target).html(val);
+        return false;
+    }
+    return true;
 }
 //取得異動資料週數
 function GetReportNo(target,val) {
