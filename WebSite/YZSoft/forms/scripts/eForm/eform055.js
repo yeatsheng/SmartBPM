@@ -276,7 +276,6 @@ function validation(data) {
     return true;
 }
 function doTemporarySave(data) {
-    debugger;
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTemporarySave', data['FormData']);

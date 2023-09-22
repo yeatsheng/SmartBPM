@@ -7,6 +7,7 @@ TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     LogLevel: { Trace: 'Trace', Debug: 'Debug', Information: 'Information', Warning: 'Warning', Error: 'Error', Critical: 'Critical' },
     FnsReady: [],
+    FnAttachmentsReady: undefined,//附加檔案載入後事件
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
@@ -211,9 +212,16 @@ TOPCO = {
         var type = postData === undefined ? 'Get' : 'Post';
         var queryString = location.search.substring(1);
         var urlAppendSign = url.indexOf('?') < 0 ? '?' : '&';
+        var qParams = queryString.split('&');
 
         if (async === undefined) async = false;
-        if (url.indexOf(queryString) < 0) url += (urlAppendSign + queryString);
+
+        for (var i = 0; i < qParams.length; i++) {
+            var nv = qParams[i].split('=');
+            if (url.toUpperCase().indexOf(nv[0].toUpperCase()) >= 0) continue;
+
+            url += '&' + qParams[i];
+        }
 
         returnData = null;
         $.ajax({
@@ -521,7 +529,35 @@ TOPCO = {
         $('body').append(link);
         setTimeout(function () { TOPCO.gotoInBox(); }, 5000);
         $(link)[0].click();
-    }
+    },
+    showAllAttachDel: function (isShow, prefixId) {
+        var prefixSelector = '';
+
+        if (prefixId !== undefined) prefixSelector = 'div[id*="' + prefixId + '"] ';
+
+        var delSelector = prefixSelector + 'div[uploadid]';
+        var $del = $(delSelector).find('span.del.yz-xform-field-notprint');
+
+        if (isShow === true) {
+            $del.show();
+            return;
+        }
+        $del.hide();
+    },//是否顯示檔案刪除按鈕
+    showAttachDel: function (fileId, isShow) {
+        var selector = 'div[fileid="' + fileId + '"] span.del.yz-xform-field-notprint';
+        var $target = $(selector);
+
+        if (isShow === true) {
+            $target.show();
+            return;
+        }
+
+        $target.hide();
+    },//隱藏或顯示指定檔案編號的刪除按鈕
+    getBPStation: function () {
+        return agent.StepName.split('-')[0];
+    }//取得當前關卡編號
 };
 
 try {
