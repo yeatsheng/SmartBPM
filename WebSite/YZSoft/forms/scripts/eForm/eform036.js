@@ -798,7 +798,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         if (SystemId === '3' && SystemsubId === '3' && ChangeColumnType[i] === '3') {                            
                             SourceValueChange(OldJobType[i], OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
                         }
-                        if (ChangeColumnType[i] === '6')
+                        if (ChangeColumnType[i] === '6' || ChangeColumnType[i] === '7')
                             ToHtmlbr(TOPCO.toHtmlText(SourceData1[i]), '', $('#tableD1').find('tr #lblData:eq(' + i + ')'));
                     }
                     else if (source === 'AutoComplete') {
@@ -1191,7 +1191,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
             }
             else {
                 $(target).addClass('d-none');
-                $(labelsource).show();
+                //$(labelsource).show();
                 if (sourcedata === undefined || sourcedata === '') {
                     var resultmemomatedata = resultmemomate.values().next().value.workmemomatedata;
                     if (resultmemomatedata !== null)
@@ -1209,7 +1209,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
 }
 function ToHtmlbr(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
-    if (changecolumntype === '6') {
+    if (changecolumntype === '6' || changecolumntype === '7') {
         $(target).html(val);
         return false;
     }
