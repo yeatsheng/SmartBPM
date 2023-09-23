@@ -1169,7 +1169,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
         }
     }
     if (val == '7') {
-        var size = resultmemomate.size;
+        var size = resultserino.size;
         var datatext = '';
         if (parseInt(size) > 0) {
             if (parseInt(size) > 1) {
