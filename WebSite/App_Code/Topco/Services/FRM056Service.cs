@@ -75,23 +75,6 @@ public class FRM056Service
         return nextUsers;
     }
 
-    //    public DataTable GetApplyProve()
-    //    {
-
-    //        var sql = string.Format(@"
-    //                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
-    //                        from dcd003$master d003
-    //inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno
-    //                              where estatus = '1' and quitdate is null 
-    //                       order by d003.cocode,d003.deptno,d003.empno
-    //        ");
-    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //        {
-    //            return ee.ExecuteDataTable(sql);
-    //        }
-    //    }
-
-
     public DataTable GetApplyProve(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -276,8 +259,6 @@ ORDER BY E.QUITDATE DESC, E.XDATE DESC, E.XTIME DESC
                         INNER JOIN DCD002$MASTER D ON E.COCODE=D.COCODE AND E.DEPTNO=D.DEPTNO 
                         WHERE E.COCODE=:COCODE AND E.ESTATUS <> '3' AND E.QUITDATE IS NOT NULL
                         ORDER BY E.QUITDATE DESC, E.XDATE DESC, E.XTIME DESC
-
-
 ";
 
             var sqlParams = new
