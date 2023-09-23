@@ -23,11 +23,13 @@
         var masterTable = "FRM010";
         var srv = new FRM010Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_010", "用印申請單");
+        var _procSrv = new ProcessService();
         Title = formName;
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         uceFormFileUpload.ReadOnly = true;
         lblReminder.Visible = false;
+        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
         #region BPM綁定主表資料欄位
         lblIsGroupProject.XDataBind = lblIsGroupProject.GetBPMBindingString(masterTable);
@@ -125,6 +127,7 @@
             }
         }
         hfTempData.Value = GetJsonFormData<Form010Data>();
+        hidGroupChairman.Value = groupChairman;
 
         InitializeLang();
     }
@@ -156,7 +159,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20230920"></script>
+    <script src="../../scripts/eForm/eform010.js?20230923"></script>
 </head>
 <body>
     <form runat="server">
@@ -455,6 +458,8 @@
                     <input type="hidden" id="hfDataPid" runat="server">
                     <input type="hidden" id="hfDataTid" runat="server">
                     <input type="hidden" id="hfIsReject" runat="server" value = "N">
+                    <input type="hidden" id="hidDestinationUserD" runat="server">
+                    <input type="hidden" id="hidGroupChairman" runat="server">
 
                 </div>
             </footer>
