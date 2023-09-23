@@ -1,8 +1,4 @@
 ﻿var formId = "FRM056";
-$(document).ready(function () {
-
-});
-
 
 function applyDoTransaction(data) {
     TOPCO.tempData = data;

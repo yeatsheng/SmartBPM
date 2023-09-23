@@ -34,19 +34,6 @@
         hidStartServiceDate.Express = string.Format("javascript('toTaiwaneseDate',{0})", txtStartServiceDate.XDataBind);
         hidEndServiceDate.Express = string.Format("javascript('toTaiwaneseEDate',{0})", txtEndServiceDate.XDataBind);
     }
-
-
-    public static string ConvertToTaiwaneseDate(string inputDate)
-    {
-        int year = int.Parse(inputDate.Substring(0, 4));
-        int month = int.Parse(inputDate.Substring(5, 2));
-        int day = int.Parse(inputDate.Substring(8, 2));
-        int taiwaneseYear = year - 1911;
-        string formattedDate = "民國" + taiwaneseYear + "年" + month + "月" + day + "日";
-        return formattedDate;
-    }
-
-
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -157,7 +144,6 @@
                         </div>
                         <div class="col-10 ContentB">
                             <uc3:ucHtmlText ID="uctDescription" runat="server" />
-                            <%--<aspxform:XTextBox ID="txtDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>--%>
                         </div>
                     </div>
 
