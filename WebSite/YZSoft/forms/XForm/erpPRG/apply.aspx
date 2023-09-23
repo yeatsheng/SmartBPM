@@ -12,13 +12,12 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
     {
         uceFormHeader.FormName = PageLangs.Get("eformRGP_FormName", "庶務請購單");
-
-        uceFormApply.Visible = string.IsNullOrEmpty(this.did);
     }
 
 </script>
@@ -35,18 +34,18 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.js"></script>
-    <script src="../../scripts/eForm/eformPRG.js"></script>
+    <script src="../../scripts/eForm/erpPRG.js"></script>
 </head>
 <body>
     <form runat="server">
-        <div class="bpm-form" runat="server">
+        <div class="bpm-form d-none" runat="server">
             <header class="header">
                 <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <br />
+<%--                    <br />
                     <!-- 各表單內容 -->
                     <div id="divResult"></div>
                     <br />
@@ -55,65 +54,49 @@
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>--%>
                 </div>
             </section>
             <footer>
             </footer>
             <div>
             </div>
+            <%--<a id="lnkWebGUI" href="" target="_blank">WebGUI</a>--%>
         </div>
-        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
-        <script type="text/javascript">            
+        <script type="text/javascript">
             TOPCO.FnsReady.push(function () {
-                //表單載入後事件
+
                 var data = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0];
-                var params = {
-                    cocode: data.Cocode,
-                    forminstid: data.FormInstID,
-                    docType: data.DocType,
-                };
-                TOPCO.showLoading(true);
-                $.ajax({
-                    type: 'Get',
-                    url: '../../Handlers/eFormPRG.ashx?DateFormat=text&method=View',
-                    async: true,
-                    data: params,
-                    success: function (data) {
-                        var $target = $('div#divResult');
-                        $target.html('');
-                        $target.html($(TOPCO.convertToHTML(data)));
-                        TOPCO.showLoading(false);
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        console.log(errorThrown);
-                        TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
-                        TOPCO.showLoading(false);
-                    }
-                });
-            });
-
-            //送件提交後事件              
-            TOPCO.FnAfterPost = function (data) {
-                if (data.success === false) return;
-
-                if (agent.StepName.split('-')[0] === 'E') {
-                    return FinishHandle(data.TaskID);
+                if (TOPCO.getUrlParams().did === undefined) {
+                    var url = '/WebERP2/post.Gate.wgx?plugin=Topco.WebGUI.WebERP.GPP.PR_edit,Topco.WebGUI.WebERP&cocode=' + data.Cocode + '&FormInstSN=' + data.FormInstID + '&doc_type=' + data.DocType + '&sn=' + TOPCO.getUrlParams().pid;
+                    TOPCO.gotoWebGUI(url);
+                    return;
                 }
-            };
-            //退件給申請人事件
-            TOPCO.FnAfterRecedeApply = function (data) {
-                if (data.success === false) return;
 
-                return RecedeTXN(true);
-            };
-            //退件給非申請人事件
-            TOPCO.FnAfterRecedeOther = function (data) {
-                if (data.success === false) return;
-
-                return RecedeTXN(false);
-            };
+                //var params = {
+                //    cocode: data.Cocode,
+                //    forminstid: data.FormInstID,
+                //    docType: data.DocType,
+                //};
+                //TOPCO.showLoading(true);
+                //$.ajax({
+                //    type: 'Get',
+                //    url: '../../Handlers/eFormPRG.ashx?DateFormat=text&method=View',
+                //    async: true,
+                //    data: params,
+                //    success: function (data) {
+                //        var $target = $('div#divResult');
+                //        $target.html('');
+                //        $target.html($(TOPCO.convertToHTML(data)));
+                //        TOPCO.showLoading(false);
+                //    },
+                //    error: function (jqXHR, textStatus, errorThrown) {
+                //        console.log(errorThrown);
+                //        TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
+                //        TOPCO.showLoading(false);
+                //    }
+                //});
+            });
         </script>
     </form>
 </body>

@@ -228,6 +228,20 @@ public class ProcessService
         return GetNextUserId(users, initialUserId, currentUserId);
     }
     /// <summary>
+    /// 依照成本中心取得簽核流程資料
+    /// </summary>
+    /// <param name="formid"></param>
+    /// <param name="cocode">公司別</param>
+    /// <param name="cDeptno">成本中心</param>
+    /// <returns></returns>
+    public string GetFoodChainAllUsers(string formid, string bpChainId, string cocode, string cDeptno)
+    {
+        var initialUserId = GetLeader(cocode, cDeptno);
+        var initialDeptno = GetDeptno(cocode, initialUserId);
+
+        return GetFoodChainAllUsers(formid: formid, cocode: cocode, bpChainId: bpChainId, initialDeptno: initialDeptno, initialUserId: initialUserId);
+    }
+    /// <summary>
     /// 取得該申請人簽核流程資料
     /// </summary>
     /// <param name="formid"></param>
@@ -716,7 +730,6 @@ public class ProcessService
             return !string.IsNullOrEmpty(leader);
         }
     }
-
     /// <summary>
     /// 取得客製流程簽核路徑
     /// </summary>
@@ -942,23 +955,27 @@ public class ProcessService
             return ee.Query<BPChain>(sql, sqlParams).FirstOrDefault();
         }
     }
-    public int GetDeptLevel(string cocode, string deptno)
+    /// <summary>
+    /// 若下一位簽核人是母公司董事長，依照以下條件轉給集董
+    /// 符合下列任一條件時：電子表單簽核流程，直接由集董審查，不經崇越董事長
+    /// (1) 表單發起人部門符合（策略長室轄下）部門
+    /// (2) 表單發起人部門符合（儲備訓練部）且（服務公司：生活，生技，樂活）
+    /// </summary>
+    public string ChangeToGChairman(string coCode, string applyEmpNo, string currentUserId, string bpchainNextUser, string masterChairman, string groupChairman)
     {
-        var sql = "select dept_level from DCD002$Master where cocode= :cocode and deptno= :deptno";
-        var sqlParams = new
-        {
-            cocode = cocode,
-            deptno = deptno,
-        };
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            var result = ee.ExecuteScalar(sql, sqlParams);
-            var level = -1;
+        var is00G00Emp = BizDCD.Is00G00Emp(applyEmpNo);
 
-            if (result == null || int.TryParse(result.ToString(), out level)) return -1;
-
-            return level;
+        if (currentUserId.Equals(groupChairman))
+        {
+            return string.Empty;
         }
+
+        if (bpchainNextUser.Equals(masterChairman) && coCode.Equals("A") && is00G00Emp)
+        {
+            return groupChairman;
+        }
+
+        return bpchainNextUser;
     }
     public string GetLeader(string cocode, string deptno)
     {
@@ -972,7 +989,7 @@ public class ProcessService
         {
             var result = ee.ExecuteScalar(sql, sqlParams);
 
-            return result != null ? result.ToString() : string.Empty;
+            return Convert.ToString(result);
         }
     }
     /// <summary>
@@ -999,7 +1016,7 @@ public class ProcessService
     /// <summary>
     /// 20210304 by barbara:  舊FoodChain包含集董,並且另有appendUserId,所以組成新FoodChain,把集董放在最後簽核
     /// </summary>
-    public List<BPFoodChain> BPFoodChainAdd(List<BPFoodChain> soiurceList, List<BPFoodChain> addList)
+    List<BPFoodChain> BPFoodChainAdd(List<BPFoodChain> soiurceList, List<BPFoodChain> addList)
     {
         var sourceCount = soiurceList.Count;
         var newLength = sourceCount + 1;
@@ -1024,29 +1041,7 @@ public class ProcessService
 
         return result.ToList();
     }
-    /// <summary>
-    /// 若下一位簽核人是母公司董事長，依照以下條件轉給集董
-    /// 符合下列任一條件時：電子表單簽核流程，直接由集董審查，不經崇越董事長
-    /// (1) 表單發起人部門符合（策略長室轄下）部門
-    /// (2) 表單發起人部門符合（儲備訓練部）且（服務公司：生活，生技，樂活）
-    /// </summary>
-    public string ChangeToGChairman(string coCode, string applyEmpNo, string currentUserId, string bpchainNextUser, string masterChairman, string groupChairman)
-    {
-        var is00G00Emp = BizDCD.Is00G00Emp(applyEmpNo);
-
-        if (currentUserId.Equals(groupChairman))
-        {
-            return string.Empty;
-        }
-
-        if (bpchainNextUser.Equals(masterChairman) && coCode.Equals("A") && is00G00Emp)
-        {
-            return groupChairman;
-        }
-
-        return bpchainNextUser;
-    }
-    private bool IsUserNotInFoodChain(IEnumerable<BPFoodChain> foodChnList, string currentUserId, string appendUserId, BPCustomizedApproval custApproval)
+    bool IsUserNotInFoodChain(IEnumerable<BPFoodChain> foodChnList, string currentUserId, string appendUserId, BPCustomizedApproval custApproval)
     {
         var returnValue = true;
 
@@ -1068,5 +1063,38 @@ public class ProcessService
         }
 
         return returnValue;
+    }
+    int GetDeptLevel(string cocode, string deptno)
+    {
+        var sql = "select dept_level from DCD002$Master where cocode= :cocode and deptno= :deptno";
+        var sqlParams = new
+        {
+            cocode = cocode,
+            deptno = deptno,
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            var level = -1;
+
+            if (result == null || int.TryParse(result.ToString(), out level)) return -1;
+
+            return level;
+        }
+    }
+    string GetDeptno(string cocode, string empno)
+    {
+        var sql = "select deptno from dcd003$master where cocode =:cocode and empno =:empno";
+        var sqlParams = new
+        {
+            cocode = cocode,
+            empno = empno,
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            return Convert.ToString(result);
+        }
     }
 }

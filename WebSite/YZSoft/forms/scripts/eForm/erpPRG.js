@@ -4,7 +4,7 @@
 }
 function RecedeTXN(isToApply) {
     isToApply = isToApply === false ? false : true;
-    var url = '../../Handlers/eFormPRG.ashx?method=RecedeTXN';
+    var url = '../../Handlers/erpPRG.ashx?method=RecedeTXN';
     var postData = {
         CoCode: agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Cocode,
         Forminstid: agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID,
@@ -16,7 +16,7 @@ function RecedeTXN(isToApply) {
 }
 
 function FinishHandle(taskid) {
-    var url = '../../Handlers/eFormPRG.ashx?method=FinishHandle';
+    var url = '../../Handlers/erpPRG.ashx?method=FinishHandle';
     var postData = {
         taskid: taskid
     };
