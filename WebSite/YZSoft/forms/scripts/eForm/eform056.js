@@ -179,6 +179,7 @@ function formatInputDate(date) {
 
 function ApplyProveEmpStatusChange(val, e, target) { //切換離職、在職人員
     debugger;
+   
     $('#atcApplyProveEmpNo input').val('');
 
     if (val == 'N')//離職

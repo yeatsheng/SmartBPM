@@ -75,22 +75,45 @@ public class FRM056Service
         return nextUsers;
     }
 
-    public DataTable GetApplyProve()
-    {
+    //    public DataTable GetApplyProve()
+    //    {
 
-        var sql = string.Format(@"
-                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
-                        from dcd003$master d003
-inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno
-                              where estatus = '1' and quitdate is null 
-                       order by d003.cocode,d003.deptno,d003.empno
-        ");
+    //        var sql = string.Format(@"
+    //                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
+    //                        from dcd003$master d003
+    //inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno
+    //                              where estatus = '1' and quitdate is null 
+    //                       order by d003.cocode,d003.deptno,d003.empno
+    //        ");
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //        {
+    //            return ee.ExecuteDataTable(sql);
+    //        }
+    //    }
+
+
+    public DataTable GetApplyProve(string cocode)
+    {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            return ee.ExecuteDataTable(sql);
+            var sql = @" SELECT C.COABBV, E.DEPTNO, D.DEPTABBV, E.EMPNO, E.EMPNAMEC, E.BIRTHDAY, E.BIRTHPLACE, E.EMPID, E.DCLASS, E.DUTYSCRIPT, 
+E.GRP_HIREDATE, E.HIREDATE , ROUND((SYSDATE-(TO_DATE(E.HIREDATE,'yyyymmdd')-SLOSRV))/365) AS GRP_WORKYEARS, E.QUITDATE, 
+E.PRACTICE_COCODE, E.PRACTICE_DEPTNO 
+FROM DCD003$MASTER E 
+INNER JOIN DCD001$MASTER C ON E.COCODE=C.COCODE 
+INNER JOIN DCD002$MASTER D ON E.COCODE=D.COCODE AND E.DEPTNO=D.DEPTNO 
+WHERE E.COCODE=:COCODE AND E.ESTATUS <> '3' 
+ORDER BY E.QUITDATE DESC, E.XDATE DESC, E.XTIME DESC
+
+
+";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
-
     public string GetEndServiceDate(string empno)//撈離職日
     {
         var sql = string.Format(@"
@@ -228,43 +251,7 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
-    public DataTable GetStartServiceEmpnoList(string cocode)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            var sql = @"select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
-                        from dcd003$master d003　
-                          inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                              where estatus <> '3' and quitdate IS NULL
-                       order by d003.cocode,d003.deptno,d003.empno";
 
-            var sqlParams = new
-            {
-                cocode = cocode
-            };
-
-            return ee.ExecuteDataTable(sql, sqlParams); ;
-        }
-    }
-    public DataTable GetEmpnoList(string cocode)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-
-            var sql = @"select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no,d003.birthday,d003.birthplace,d003.EMPID,d003.dutyscript,d003.hiredate,d003.quitdate
-                        from dcd003$master d003　
-                          inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                              where d003.cocode in ('A','E','H','K','M','J07','L','J10')  and estatus <> '3' and quitdate IS NOT NULL
-                       order by d003.cocode,d003.deptno,d003.empno";
-
-            var sqlParams = new
-            {
-                cocode = cocode
-            };
-
-            return ee.ExecuteDataTable(sql, sqlParams); ;
-        }
-    }
     public string GetDeptNo(string cocode, string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -273,6 +260,56 @@ inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode 
             var sqlParams = new { cocode = cocode, empno = empno };
             var result = ee.ExecuteScalar(sql, sqlParams);
             return Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
+        }
+    }
+
+    public DataTable GetResignedPersonnelList(string cocode)//離職
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+
+            var sql = @" SELECT C.COABBV, E.DEPTNO, D.DEPTABBV, E.EMPNO, E.EMPNAMEC, E.BIRTHDAY, E.BIRTHPLACE, E.EMPID, E.DCLASS, E.DUTYSCRIPT, 
+                        E.GRP_HIREDATE, E.HIREDATE , ROUND((SYSDATE-(TO_DATE(E.HIREDATE,'yyyymmdd')-SLOSRV))/365) AS GRP_WORKYEARS, E.QUITDATE, 
+                        E.PRACTICE_COCODE, E.PRACTICE_DEPTNO 
+                        FROM DCD003$MASTER E 
+                        INNER JOIN DCD001$MASTER C ON E.COCODE=C.COCODE 
+                        INNER JOIN DCD002$MASTER D ON E.COCODE=D.COCODE AND E.DEPTNO=D.DEPTNO 
+                        WHERE E.COCODE=:COCODE AND E.ESTATUS <> '3' AND E.QUITDATE IS NOT NULL
+                        ORDER BY E.QUITDATE DESC, E.XDATE DESC, E.XTIME DESC
+
+
+";
+
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParams); ;
+        }
+    }
+    public DataTable GetStartServiceEmpnoList(string cocode)//在職
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @" SELECT C.COABBV, E.DEPTNO, D.DEPTABBV, E.EMPNO, E.EMPNAMEC, E.BIRTHDAY, E.BIRTHPLACE, E.EMPID, E.DCLASS, E.DUTYSCRIPT, 
+                    E.GRP_HIREDATE, E.HIREDATE , ROUND((SYSDATE-(TO_DATE(E.HIREDATE,'yyyymmdd')-SLOSRV))/365) AS GRP_WORKYEARS, E.QUITDATE, 
+                    E.PRACTICE_COCODE, E.PRACTICE_DEPTNO 
+                    FROM DCD003$MASTER E 
+                    INNER JOIN DCD001$MASTER C ON E.COCODE=C.COCODE 
+                    INNER JOIN DCD002$MASTER D ON E.COCODE=D.COCODE AND E.DEPTNO=D.DEPTNO 
+                    WHERE E.COCODE=:COCODE AND E.ESTATUS <> '3' AND E.QUITDATE IS NULL
+                    ORDER BY E.QUITDATE DESC, E.XDATE DESC, E.XTIME DESC
+
+
+";
+
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParams); ;
         }
     }
 }

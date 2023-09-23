@@ -75,6 +75,7 @@
         rblApplyProveEmpStatusId.XDataBind = rblApplyProveEmpStatusId.GetBPMBindingString(masterTable);
         hidDestinationUserB.XDataBind = hidDestinationUserB.GetBPMBindingString(masterTable);
 
+
         hidApplyProveEmpStatus.HiddenExpress = string.Format("javascript('ApplyProveEmpStatusChange',{0})", rblApplyProveEmpStatusId.XDataBind);
         Bind(srv);
 
@@ -106,8 +107,8 @@
     }
     private void Bind(FRM056Service srv)
     {
-        LoginUser.CoCode = "";
-        atcApplyProveEmpNo.DataSource = srv.GetApplyProve();
+        //LoginUser.CoCode = "";
+        atcApplyProveEmpNo.DataSource = srv.GetStartServiceEmpnoList(cocode);
         atcApplyProveEmpNo.DataBind();
     }
     private void ConvertToTaiwaneseDate()
