@@ -87,7 +87,7 @@
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
         }
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
-        lbl_Brief.Text = PageLangs.Get("EForm147_lblBrief", "*請提供需求稿件Brief");
+        lbl_Brief.Text = PageLangs.Get("EForm147_lblBrief", "*請提供需求稿件簡報(文案、尺寸、使用情境)");
         InitializeLang();
         Bind(srv);
     }
@@ -213,7 +213,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform147_CategoryID", "類別")%></span>
+                            <span><%=PageLangs.Get("eform147_CategoryID", "案件類別")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDropDownList ID="ddlCategoryID" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25" ></aspxform:XDropDownList>
@@ -260,13 +260,13 @@
                                     <span class="font-red">*</span><%= PageLangs.Get("eform147_Required","設計") %>
                                 </th>
                                 <th class="tg-0pky table-warning">
-                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredQty","數量") %>
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredQty","數量(份)") %>
                                 </th>
                                 <th class="tg-0pky table-secondary">
-                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_Placement","擺放位置") %>
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_Placement","規格/尺寸") %>
                                 </th>
                                 <th class="tg-0pky table-danger">
-                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象") %>
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象/擺放位置") %>
                                 </th>
                             </tr>
                         </thead>
@@ -328,13 +328,13 @@
                     <br />
 
                     <div class="not007" id="DesignRemark" style="display: none;">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption", "設計申請流程說明：")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption", "一、設計需求申請流程說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm147_caption_1", "1.請申請單位務必提供設計需求Brief作為附件，並主動與設計同仁溝通需求，以利進行設計編排。")%>
+                            <%=PageLangs.Get("EForm147_caption_1", "1.請申請單位務必提供設計需求簡報(文案、尺寸、使用情境)作為附件，並主動與設計同仁溝通需求，以利進行設計編排。")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm147_caption_2", "2.表格內容請填寫詳細，如未提供需求Brief、內容素材資訊不完整、不確定執行的案件需求，恕不受理。(請提早規劃、先上簽呈)。")%>
+                            <%=PageLangs.Get("EForm147_caption_2", "2.表格內容請填寫詳細，如未提供需求簡報、內容素材資訊不完整、不確定執行的案件需求，恕不受理。(請提早規劃、先上簽呈)")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_3", "3.設計確認後如需送印，申請單位需自行進行請採流程。")%>
@@ -343,12 +343,12 @@
                             <%=PageLangs.Get("EForm147_caption_4", "4.申請單位提出需求(須經部主管同意)→行銷部確認內容接單委派→設計交稿/校稿→稿件修改(如有需要，最多三校) →定稿完稿→檔案提供申請單位自行送印發包。")%>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm147_caption_5", "5.每次完稿後，將提供檔案予申請單位，行銷部將定期清理設計素材，請申請單位自行保管檔案，以利往後執行業務使用。行銷部即日起不再提供協尋過往設計稿件與素材之服務。")%>
+                            <%=PageLangs.Get("EForm147_caption_5", "5.每次完稿後，將提供完稿檔與申請單位歸檔留存，以利往後申請單位業務推展使用。行銷部將定期清理設計素材，不提供保管責任與協尋過往稿件與素材之服務。")%>
                         </p>
                     </div>
 
                     <div class="not007" id="photographyRemark" style="display: none;">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption2", "攝影需求申請流程說明：")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm147_caption2", "一、攝影需求申請流程說明：")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm147_caption_11", "1.先預約拍攝時間，不可臨時插隊，若撞期，請自行與其他單位協調拍攝時間。")%>
@@ -361,14 +361,16 @@
                         <span class='underline'><%=PageLangs.Get("EForm147_caption_312", "需自上午即開始拍攝，若因前置作業疏漏導致攝影師須加班，相關單位請支付加班費用，或擇日再拍。")%></span>
                         </p>
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm147_caption_41", "4.若有老闆交辦或緊急狀況，可例外處理，但需由行銷處主管同意。")%>
+                            <%=PageLangs.Get("EForm147_caption_41", "4.若有老闆交辦或緊急狀況，可例外處理，")%>
+                         <span class='underline'><%=PageLangs.Get("EForm147_caption_412", "但需由行銷處主管同意。")%></span>
+
                         </p>
                     </div>
                    
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
-                        <aspxform:XLabel ID="lbl_Brief" runat="server" Text="*請提供需求稿件Brief" style="text-align: left; color: red;"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lbl_Brief" runat="server" Text="*請提供需求稿件簡報(文案、尺寸、使用情境)" style="text-align: left; color: red;"></aspxform:XLabel>
 
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />

@@ -107,7 +107,7 @@ function approveDoTransaction(data, action) {
     return doTransactionresult;
 }
 
-function FormNeedIdValueChange(val, e, target) {
+function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
 
@@ -364,10 +364,10 @@ function chkProvideMaterialIdValueChange(val, e, target) {
     return true;
 }
 
-function CategoryValueChange(val, e, target) {//類別
+function CategoryValueChange(val, e, target) {//案件類別
     var CategoryID = $("#ddlCategoryID").val();
 
-    if (val === "10") {
+    if (val === "D") {//其他
         document.getElementById("txtCategoryOtherDesc").style.display = "block";
     }
     else {
