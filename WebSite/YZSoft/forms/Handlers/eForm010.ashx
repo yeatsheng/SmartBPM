@@ -38,7 +38,7 @@ public class eForm010 : YZServiceHandler
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
             case "D":
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 break;
             case "Finish":
                 break;
