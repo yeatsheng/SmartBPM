@@ -13,7 +13,7 @@ function applyDoTransaction(data) {
     var frm147 = data['FormData']['FRM147'];
     TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM147', 'DestinationUserE', resultData.DestinationUserE);
-
+    debugger;
     var Marketing = "Marketing_ContactPerson";
     var Photography = "Photography_ContactPerson";
     var MarketingLeader = "Marketing_ContactLeader";
@@ -108,10 +108,28 @@ function approveDoTransaction(data, action) {
 }
 
 function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
+    debugger;
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
 
-    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
+    //let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
+
+    //$('#ddlRequiredType select').empty();
+    //$('#ddlRequiredType select').append($('<option>').val('').text(''));
+
+    //for (var i = 0; i < options.length; i++) {
+    //    $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+    //}
+
+    //重新撈取ddlRequiredType  GetNeedIdValueCache
+
+    // 抓案件類別ABCD
+    var selectElement = document.getElementById('ext-element-18');
+    var selectedValue = selectElement.value;//ABC
+    var selectedIndex = selectElement.selectedIndex;
+    var selectedText = selectElement.options[selectedIndex].text;//中文
+    if (selectedValue == '') return;
+    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + selectedValue);
 
     $('#ddlRequiredType select').empty();
     $('#ddlRequiredType select').append($('<option>').val('').text(''));
@@ -183,6 +201,7 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
 let hasFormNeedIdValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
 
 function FormNeedIdValue(val, e, target) {
+    debugger;
     if (hasFormNeedIdValueExecuted) {
         FormNeedIdValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
         return; // 如果已经执行过，直接返回
@@ -365,7 +384,22 @@ function chkProvideMaterialIdValueChange(val, e, target) {
 }
 
 function CategoryValueChange(val, e, target) {//案件類別
+    debugger;
     var CategoryID = $("#ddlCategoryID").val();
+
+    //重新撈取ddlRequiredType  GetNeedIdValueCache
+    let ddlCategoryIDVal = val;
+    if (ddlCategoryIDVal == '') return;
+
+    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryIDVal);
+
+    $('#ddlRequiredType select').empty();
+    $('#ddlRequiredType select').append($('<option>').val('').text(''));
+
+    for (var i = 0; i < options.length; i++) {
+        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+    }
+
 
     if (val === "D") {//其他
         document.getElementById("txtCategoryOtherDesc").style.display = "block";
@@ -390,7 +424,7 @@ function addD1Row() {
 
 function addD1DID() {
     var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
-    var radioButtonList = document.querySelectorAll('input[name="rblFormNeedId"]');
+    var radioButtonList = document.querySelectorAll('input[name="rblFormNeedId"]');//不抓需求1、2，改抓案件類別ABCD
     var selectedValue = '';
 
     radioButtonList.forEach(function (radioButton) {
@@ -398,6 +432,12 @@ function addD1DID() {
             selectedValue = radioButton.value;
         }
     });
+
+    //// 抓案件類別ABCD
+    //var selectElement = document.getElementById('ext-element-18');
+    //var selectedValue = selectElement.value;//ABC
+    //var selectedIndex = selectElement.selectedIndex;
+    //var selectedText = selectElement.options[selectedIndex].text;//中文
 
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + selectedValue);
     var ddlRequiredType = document.getElementById('ddlRequiredType');

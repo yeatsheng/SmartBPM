@@ -83,7 +83,7 @@ public class FRM147Service
         }
     }
 
-    public DataTable GetR3TYPE(string RequiredTypeVal)
+    public DataTable GetR3TYPE(string RequiredTypeVal)//改成取得A、B..
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
