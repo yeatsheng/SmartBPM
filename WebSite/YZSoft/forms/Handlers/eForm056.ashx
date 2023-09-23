@@ -93,9 +93,9 @@ public class eForm056 : YZServiceHandler
         var cacheName = yzReq.GetString("cacheName", "");
         var cocode = yzReq.GetString("newcocode");
 
-        var Cocode = yzReq.GetString("CoCode");
-        var dt = _frmSrv.GetStartServiceEmpnoList(Cocode);
+        var Cocode = yzReq.GetString("CoCode","A");
+        var dt = _frmSrv.GetStartServiceEmpnoList(Cocode) ;
         HttpContext.Current.Session[cacheName] = dt;
     }
-    
+
 }
