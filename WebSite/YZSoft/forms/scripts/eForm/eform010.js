@@ -1,4 +1,4 @@
-﻿function DoTransaction(data) {
+﻿function DoTransaction(data, action) {
     debugger
     TOPCO.tempData = data;
     if (!validation(data)) return false;

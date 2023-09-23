@@ -128,6 +128,8 @@
         }
         hfTempData.Value = GetJsonFormData<Form010Data>();
         hidGroupChairman.Value = groupChairman;
+        hidDestinationUserD.Value = formData.FRM010.DestinationUserD;
+        
 
         InitializeLang();
     }
@@ -159,7 +161,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20230923"></script>
+    <script src="../../scripts/eForm/eform010.js?20230924"></script>
 </head>
 <body>
     <form runat="server">
@@ -473,9 +475,9 @@
                 return DoTransaction(data);
             }
 
-            TOPCO.FnBeforeSubmit = function (data) {
+            TOPCO.FnBeforeSubmit = function (data, action) {
                 //送件前事件
-                return DoTransaction(data);
+                return DoTransaction(data, action);
             }
 
             TOPCO.FnAfterRecedeApply = function (data) {
