@@ -1284,6 +1284,8 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').val('');
         $('#txtOurWorkContentSite input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
+        $('#txtOurWorkContent_OtherDesc input').val('');
+        
     }
     else if (val == "2") {
         $('#txtOurWorkContentDeviceName input').attr('disabled', true);
@@ -1296,6 +1298,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').val('');
         $('#txtOurWorkContentSite input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
+        $('#txtOurWorkContent_OtherDesc input').val('');
     }
     else if (val == "3") {
         $('#txtOurWorkContentDeviceName input').attr('disabled', true);
@@ -1307,6 +1310,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCaseFullName input').val('');
         $('#txtOurWorkContentDeviceName input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
+        $('#txtOurWorkContent_OtherDesc input').val('');
     }
     else if (val == "4") {
         $('#txtOurWorkContentDeviceName input').attr('disabled', true);
@@ -1318,6 +1322,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentDeviceName input').val('');
         $('#txtOurWorkContentCapacity input').val('');
         $('#txtOurWorkContentSite input').val('');
+        $('#txtOurWorkContent_OtherDesc input').val('');
     }
     else if (val == "5") {
         $('#txtOurWorkContentDeviceName input').attr('disabled', true);
@@ -1331,7 +1336,7 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').val('');
         $('#txtOurWorkContentSite input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
-
+        $('#txtOurWorkContent_OtherDesc input').val('');
     }
 
     else if (val == "6") {
