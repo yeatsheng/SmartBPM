@@ -100,11 +100,12 @@ function validation(data) {
                 var $changedata3 = $tr.find('#ddlChangeData3 select');
                 var $changename = $tr.find('#txtChangeColumnName input');
                 var $lblsource = $tr.find('#lblSource span');
+                var $seq = $tr.find('#hidReportSeq input');
                 var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
                 var rowd2Num = $tr.find('#gnoD2 span').html();
 
                 if (changecolumntype !== '0')
-                    changecolumntypearr.push(rowd1Num + '-' + changecolumntype + '-' + $source.val() + '-' + $oldworktype.val());
+                    changecolumntypearr.push(rowd1Num + '-' + changecolumntype + '-' + $source.val() + '-' + $seq.val());
 
                 //統一判斷hidSourceData1和hidChangeData1(異動工時例外(工時在ddlChangeData3))是否為空
                 if (($source.val() == '' && changecolumntype !== '7') || ($change.val() == '' && changecolumntype !== '5') || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
@@ -790,7 +791,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         $('#tableD1').find('tr #lblSource:eq(' + i + ')').show();
                         $('#tableD1').find('tr #lblSource:eq(' + i + ') span').text(SourceData1[i]);
                         if (SystemId === '3' && SystemsubId === '4' && ChangeColumnType[i] === '2')
-                            SourceValueChange('', OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
+                            SourceValueChange('', OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'), ReportSeq[i]);
                     }
                     else if (source === 'DropDownList') {
                         $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
@@ -1211,6 +1212,10 @@ function ToHtmlbr(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (changecolumntype === '6' || changecolumntype === '7') {
         $(target).html(val);
+        if (val !== '')
+            $(target).parent().parent().find('#txtChange').height($(target).height());
+        else
+            $(target).parent().parent().find('#txtChange').height('');
         return false;
     }
     return true;
@@ -1316,7 +1321,7 @@ function GetWorkItems(target,val) {
     });
 }
 //原始資料工作類別連動
-function SourceValueChange(val, worktype, e, target) {
+function SourceValueChange(val, worktype, e, target,reportseq) {
     $(target).parent().find('br').remove();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
@@ -1347,16 +1352,15 @@ function SourceValueChange(val, worktype, e, target) {
                 //}   
             }
             if (worktypedata !== '' && worktypedata !== undefined)
-                resultworktype.add(worktypedata);
+                resultworktype.add({ worktypedata: worktypedata, seq: v.SEQ });
             if (resultworktype.has(undefined)) resultworktype.delete(undefined);
         });
         resultworktype.forEach(function (value) {
-            var resultworktypedata = value.split('-');
-            $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(value));
+            var resultworktypedata = value.worktypedata.split('-');
+            $(target).find('select').append($('<option>').val(resultworktypedata[0]).text('(' + value.seq + ')' + value.worktypedata).attr('seq', value.seq));
         });
         if ((systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2')) {
-            if (systemsubid === '4' && changecolumntype === '2')
-                $(target).find('select').val(worktype);
+            $(target).find('select').find('option[seq=' + reportseq + ']').attr('selected', true);
             $(target).before('<br>');
             $(target).after('<br><br>');
             return false;
@@ -1375,6 +1379,7 @@ function SourceValueChange1(val, e, target) {
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     var seq = $(target).parent().find('#ddlSourceData select option:selected').attr('seq');
+    var seq1 = $(target).parent().find('#ddlOldWorkType select option:selected').attr('seq');
     //if (val != '0' && changecolumntype == '5')
     if (val != '0' && (systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2'))
     {
@@ -1390,7 +1395,7 @@ function SourceValueChange1(val, e, target) {
             }
             else {
                 //if (v.WK_TYPE == val && val != '')
-                if (v.WK_TYPE === val) {
+                if (v.WK_TYPE === val && val != '' && v.SEQ === seq1) {
                     resultworkhour.add(v.WK_HOUR);
                     $(target).parent().find('#hidReportSeq input').val(v.SEQ);
                 }
