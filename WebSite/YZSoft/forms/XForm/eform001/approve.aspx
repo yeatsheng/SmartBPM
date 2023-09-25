@@ -186,7 +186,20 @@
     </form>
 
     <script type="text/javascript">
+        //必填欄位
+        validateMsg = {
+            AttachListValue: '<%= PageLangs.Get("eform001_AttachLis","請附加出差申請表") %>',
+            dtpSBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert1","請填出差開始日期") %>',
+            dtpEBuisnessTripDateValue: '<%= PageLangs.Get("eform001_alert2","請填出差結束日期") %>',
+            rblAreaIdValue: '<%= PageLangs.Get("eform001_alert3","請選擇出差地區") %>',
+            txtBuisnessTripLocationValue: '<%= PageLangs.Get("eform001_alert4","請填寫出差地點") %>',
+            txtBuisnessTripListValue: '<%= PageLangs.Get("eform001_alert5","請填寫出差內容及建議事項") %>',
+            isOverValue: '<%= PageLangs.Get("eform001_alert6","出差期間大於一周，請確認出差期間是否正確!") %>',
+            isWorkingDaysCONFIRMValue: '<%= PageLangs.Get("eform001_alert7","出差啟程日期不可晚於出差回程日期!") %>',
+            starS: '<%= PageLangs.Get("eform001_starS","出差起始日：") %>',
+            starE: '<%= PageLangs.Get("eform001_starE","出差結束日：") %>',
 
+        };
     </script>
     
 </body>
