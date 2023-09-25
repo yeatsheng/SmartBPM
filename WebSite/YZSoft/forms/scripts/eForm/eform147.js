@@ -22,10 +22,13 @@ function applyDoTransaction(data) {
     if (FormNeedId === "1") {
         TOPCO.setFormValue('FRM147', 'ContactPersonBPRoleID', Marketing);
         TOPCO.setFormValue('FRM147', 'ContactLeaderBPRoleID', MarketingLeader);
+        TOPCO.setFormValue('FRM147', 'FormNeed', '申請設計');
+        
     }
     else {
         TOPCO.setFormValue('FRM147', 'ContactPersonBPRoleID', Photography);
         TOPCO.setFormValue('FRM147', 'ContactLeaderBPRoleID', PhotographyLeader);
+        TOPCO.setFormValue('FRM147', 'FormNeed', '申請攝影');
     }
 
     TOPCO.setFormValue(formId, "CategoryId", $("#ddlCategoryID option:selected").val());
@@ -271,7 +274,7 @@ function FormNeedIdValueApprove(val, e, target) {
 
         var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
         thElements.forEach(function (element) {
-            element.style.display = 'none';
+            $(element).hide();
 
         });
         // 获取所有具有 id 为 "lblPlacement_lblData" 的元素
@@ -280,12 +283,14 @@ function FormNeedIdValueApprove(val, e, target) {
         // 循环遍历这些元素并隐藏它们及其对应的 td 元素
         lblPlacementElements.forEach(function (element) {
             // 隐藏当前元素
-            element.style.display = "none";
+            $(element).hide();
+
 
             // 获取当前元素的父 td 元素并隐藏它
             var tdElement = element.closest("td");
             if (tdElement) {
-                tdElement.style.display = "none";
+                $(tdElement).hide();
+
             }
         });
 
@@ -301,17 +306,16 @@ function FormNeedIdValueApprove(val, e, target) {
 
         var thElements = document.querySelectorAll('th.tg-0pky.table-secondary');
         thElements.forEach(function (element) {
-            element.style.display = 'block';
-
+            $(element).show();
         });
 
         var lblPlacementElements = document.querySelectorAll('[id$="lblPlacement"]');
         lblPlacementElements.forEach(function (txtelement) {
             var tdElement = txtelement.closest('td.tg-0pky.table-light');
             if (tdElement) {
-                tdElement.style.display = 'block';
+                $(tdElement).show();
             }
-            txtelement.style.display = 'block';
+            $(txtelement).show();
         });
     }
 
