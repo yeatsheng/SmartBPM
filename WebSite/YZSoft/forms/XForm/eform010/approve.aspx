@@ -145,6 +145,9 @@
         }
         chkROCIdItem1.Text = PageLangs.Get("EForm010_ReturnOriginalContract_1", "掃描檔上傳本表單");
         chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
+        chkIsAddInvoiceSeal.Text = PageLangs.Get("EForm010_chkIsAddInvoiceSeal", "加簽其他章(請說明)");
+        chkIsAddOtherSeal.Text = PageLangs.Get("chkIsAddOtherSeal", "加簽發票章");      
+
         lblReminder.Text = PageLangs.Get("EForm010_Reminder", "（正本稽催）");
     }
 </script>
@@ -161,7 +164,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20230924"></script>
+    <script src="../../scripts/eForm/eform010.js?20230927"></script>
 </head>
 <body>
     <form runat="server">
@@ -215,10 +218,10 @@
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkIsAddInvoiceSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="1" Text="加簽發票章" />
+                                <aspxform:XCheckBox ID="chkIsAddInvoiceSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="1" Text="" Enabled="false"/>
                             </div>
                             <div class="col-12 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkIsAddOtherSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="1" Text="加簽其他章(請說明)" />
+                                <aspxform:XCheckBox ID="chkIsAddOtherSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="1" Text="" Enabled="false" />
                             </div>
                         </div>
                     </div>
@@ -408,18 +411,7 @@
                             <uc3:ucHtmlText ID="uctDescription" runat="server" />
                         </div>
                     </div>
-
-                    <%--                    <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("eform010_IsReportToChairman", "上呈集團董事長")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XRadioButtonList ID="rblIsReportToChairman" runat="server" RepeatDirection="Horizontal" Enabled="false">
-                                    <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
-                                    <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
-                                </aspxform:XRadioButtonList>
-                            </div>
-                        </div>--%>
+                    
                     <br />
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
@@ -472,11 +464,11 @@
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
-                return DoTransaction(data);
+                return DoTransaction(data, action);
             }
 
             TOPCO.FnBeforeSubmit = function (data, action) {
-                //送件前事件
+                //送件前事件            
                 return DoTransaction(data, action);
             }
 
@@ -486,12 +478,9 @@
             };
 
             TOPCO.FnsReady.push(function () {
-                //表單載入後事件    
-                $('input[name=rdoSealUseMethodId]').attr("disabled", true);
-                $('input[name=chkIsAddInvoiceSeal]').attr("disabled", true);
-                $('input[name=chkIsAddOtherSeal]').attr("disabled", true);
-                
-                return DoTransaction(data);
+                //表單載入後事件  
+                           
+                return DoTransaction(data, action);
             });
 
             validateMsg = {
@@ -502,7 +491,10 @@
                 OriginalContractValue3: '<%= PageLangs.Get("eform010_validate_OriginalContract_3","請勾選正本繳回歸檔!") %>',
                 SealCustodianValue: '<%= PageLangs.Get("eform010_validate_SealCustodian","實際歸還日為必填!") %>',
                 CompareDatesValue2: '<%= PageLangs.Get("eform010_validate_CompareDates_2","實際歸還日不能早於借出日期！") %>',
-            }
+            };
+
+            alert('test1');
+            $('input[name=rdoSealUseMethodId]').attr("disabled", true);          
 
             function linkContractCode(val, e, target) {
 

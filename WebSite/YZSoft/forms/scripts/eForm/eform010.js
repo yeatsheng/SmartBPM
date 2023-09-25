@@ -20,11 +20,11 @@
                     doTransactionresult = false;
                     return;
                 }
-                if (data.BpStation == "") {
+               // if (data.BpStation == "") {
                     TOPCO.setFormValue('FRM010', 'DestinationUserD', data.DestinationUserD);
                     TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
 
-                }
+               // }
 
             } catch (e) {
                 return false;
@@ -85,7 +85,7 @@ function validation(data) {
     var result = true;
     var frm010 = data['FormData']['FRM010'];
     var bpStation = $("#hidBpStation").val();
-
+    debugger
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     //有專案簽核時先檢核簽核類別再依序檢核各欄位
     if ($('#hidIsShowApproveType').val() == '') {
@@ -227,8 +227,8 @@ function validation(data) {
         var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
 
         if (isEnglishLetter) {
-            var result = atcAttachForm.replace(/^[^.]*\./, '');
-            targresultJS = result.substring(0, 3);
+            var resultJS = atcAttachForm.replace(/^[^.]*\./, '');
+            targresultJS = resultJS.substring(0, 3);
 
         } else {
             targresultJS = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
@@ -317,8 +317,8 @@ function validation(data) {
                     var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
 
                     if (isEnglishLetter) {
-                        var result = atcAttachForm.replace(/^[^.]*\./, '');
-                        targetresult = result.substring(0, 3);
+                        var atcAttachFormresult = atcAttachForm.replace(/^[^.]*\./, '');
+                        targetresult = atcAttachFormresult.substring(0, 3);
 
                     } else {
                         targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元

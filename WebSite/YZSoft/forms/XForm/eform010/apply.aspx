@@ -154,7 +154,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20230922"></script>
+    <script src="../../scripts/eForm/eform010.js?20230926"></script>
 </head>
 <body>
     <form runat="server">
@@ -435,9 +435,6 @@
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
-                    <%--<uc3:uceFormFileUpload id="uceBothScanDoc" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>--%>
-                         
-                    
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" IsShowOptionFiles="true" AfterShowUpFiles="afterShowUpFiles" OnClientSelectedValueChanged="formSelectedValueChanged"></uc3:ucUsereFormHistory>
 
                     <div id="divFirstCaption" runat="server" >
@@ -601,7 +598,7 @@
                                     if (parseInt(ContractuseTimes) > 0) {
 
                                         alert(validateMsg['ContractUsageCountValue'] + '\n');
-                                        alert('test');
+                                        
                                     }
                                     else {
 
