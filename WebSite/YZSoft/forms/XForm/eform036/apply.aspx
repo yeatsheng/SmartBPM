@@ -133,7 +133,10 @@
 
 
         ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0},'')", ddlSourceData.XDataBind);
-        ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
+        if (LoginUser.CoCode.Equals("H"))
+            ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
+        else
+            ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlOldWorkType.XDataBind);
         ddlNewWorkType0.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
         ddlNewWorkType1.HiddenExpress = string.Format("javascript('ChangeValueChange1',{0})", ddlSourceData.XDataBind);
 
@@ -207,7 +210,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform036.js?20230921001"></script>
+    <script src="../../scripts/eForm/eform036.js?20230925001"></script>
 
     <style>
         .btnStyle{

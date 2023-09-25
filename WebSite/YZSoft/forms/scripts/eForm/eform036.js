@@ -104,7 +104,7 @@ function validation(data) {
                 var rowd2Num = $tr.find('#gnoD2 span').html();
 
                 if (changecolumntype !== '0')
-                    changecolumntypearr.push(rowd1Num + '-' + changecolumntype);
+                    changecolumntypearr.push(rowd1Num + '-' + changecolumntype + '-' + $source.val() + '-' + $oldworktype.val());
 
                 //統一判斷hidSourceData1和hidChangeData1(異動工時例外(工時在ddlChangeData3))是否為空
                 if (($source.val() == '' && changecolumntype !== '7') || ($change.val() == '' && changecolumntype !== '5') || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
@@ -1344,7 +1344,6 @@ function SourceValueChange(val, worktype, e, target) {
                     //if (v.WK_TYPE == worktype)
                 worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
                 $(target).parent().find('#hidReportSeriNo input').val(v.SERINO);
-                $(target).parent().find('#hidReportSeq input').val(v.SEQ);
                 //}   
             }
             if (worktypedata !== '' && worktypedata !== undefined)
@@ -1356,6 +1355,8 @@ function SourceValueChange(val, worktype, e, target) {
             $(target).find('select').append($('<option>').val(resultworktypedata[0]).text(value));
         });
         if ((systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2')) {
+            if (systemsubid === '4' && changecolumntype === '2')
+                $(target).find('select').val(worktype);
             $(target).before('<br>');
             $(target).after('<br><br>');
             return false;
@@ -1389,7 +1390,10 @@ function SourceValueChange1(val, e, target) {
             }
             else {
                 //if (v.WK_TYPE == val && val != '')
+                if (v.WK_TYPE === val) {
                     resultworkhour.add(v.WK_HOUR);
+                    $(target).parent().find('#hidReportSeq input').val(v.SEQ);
+                }
             }
             if (resultworkhour.has(undefined)) resultworkhour.delete(undefined);
         });
@@ -1408,12 +1412,9 @@ function ChangeValueChange(val, e, target) {
     var projno = val;
     //if (val != '' && val != '0' && changecolumntype == '3')
     if ((systemsubid === '3' && changecolumntype == '3') || (systemsubid === '4' && changecolumntype == '2')) 
-    {
-        $(target).find('select').empty();
+    {      
         $(target).before('<br>');
         $(target).after('<br><br>');
-        $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
-        TOPCO.showLoading();
         GetWorkTypes(val, target, projno);
         return false;
     }
@@ -1432,9 +1433,6 @@ function ChangeValueChange1(val, e, target) {
     }
     var projno = newprojno === '' ? oldprojno : newprojno;
     if (val != '' && val != '0' && changecolumntype == '4') {
-        $(target).find('select').empty();
-        $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
-        TOPCO.showLoading();
         GetWorkTypes(val, target, projno);
         return false;
     }
@@ -1484,10 +1482,13 @@ function NewProjectValueChange(val, e, target) {
 }
 //取得異動資料工作類別
 function GetWorkTypes(workitem, target, projno, val) {
+    $(target).find('select').empty();
+    $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
     if (workitem === undefined || workitem === '')
         workitem = '0';
     if (projno === undefined || projno === '')
         projno = '0';
+    TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + workitem + '&ProjNo=' + projno,
