@@ -43,7 +43,7 @@
         hidProvideMaterial.XDataBind = hidProvideMaterial.GetBPMBindingString(masterTable);//已提供素材
 
 
-        hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryID.XDataBind);//類別
+        //hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryID.XDataBind);//類別
         hidProvideMaterial.HiddenExpress = string.Format("javascript('chkProvideMaterialIdValueChange',{0})", chkProvideMaterialId.XDataBind);
 
 
@@ -70,6 +70,7 @@
             lblApplyEmpNo_Right.Visible = false;
             //不然d1明細會被清空
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
+            hidCategory.HiddenExpress = string.Format("javascript('CategoryValue',{0})", ddlCategoryID.XDataBind);//類別
             hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
 
         }
@@ -77,6 +78,7 @@
             lblApplyEmpNo_Left.Visible = false;
             lblProofreaderNo.Visible = false;
             lblApplyEmpNo_Right.Visible = false;
+            hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
             hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
         }
         else
@@ -84,7 +86,8 @@
             lblApplyEmpNo_Left.Visible = true;
             lblProofreaderNo.Visible = true;
             lblApplyEmpNo_Right.Visible = true;
-            hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+            hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);//加上CategoryValue案件類別
+            hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryID.XDataBind);//類別
         }
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
         lbl_Brief.Text = PageLangs.Get("EForm147_lblBrief", "*請提供需求稿件簡報(文案、尺寸、使用情境)");
@@ -148,7 +151,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20230911001"></script>
+    <script src="../../scripts/eForm/eform147.js?20230925001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -216,8 +219,7 @@
                             <span><%=PageLangs.Get("eform147_CategoryID", "案件類別")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddlCategoryID" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25" ></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlCategoryID" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25" ></aspxform:XDropDownList>                        
                         <aspxform:XTextBox ID="txtCategoryOtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" style="display: none;"></aspxform:XTextBox>
                         </div>
                     </div>
@@ -390,6 +392,7 @@
             </div>
             <div Style="display: none">
                 <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true"></aspxform:XTextBox>
             </div>
             <div>
             </div>

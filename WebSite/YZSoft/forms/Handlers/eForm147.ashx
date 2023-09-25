@@ -159,23 +159,18 @@ public class eForm147 : YZServiceHandler
 
     }
 
-    public void GetDropDownOptions(HttpContext context)
-    {
-        List<string> inputValues = new List<string>
-        {
-            "單張DM",
-            "型錄(每面)",
-            "海報/吊旗",
-            // ... 其他值
-            "其他"
-        };
-
-    }
-    //class ddlInfo
+    //public void GetDropDownOptions(HttpContext context)
     //{
-    //    public bool success { get; set; }
-    //    public DataTable ddlFormNeed { get; set; }
+    //    List<string> inputValues = new List<string>
+    //    {
+    //        "單張DM",
+    //        "型錄(每面)",
+    //        "海報/吊旗",
+    //        // ... 其他值
+    //        "其他"
+    //    };
 
     //}
+
 
 }
