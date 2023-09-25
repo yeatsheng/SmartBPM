@@ -1116,7 +1116,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
         if (systemsubid === '3') {
             resultjobtype.forEach(function (value) {
                 var resultworkitemdata = value.workitemdata.split('-');
-                $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text(value.workitemdata).attr('serino', value.serino).attr('seq', value.seq));
+                $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text('(' + value.seq + ') ' + value.workitemdata).attr('serino', value.serino).attr('seq', value.seq));
             });
             if (oldjobtype !== undefined && oldjobtype !== '')
                 $(target).find('select').find('option[seq=' + reportseq + ']').attr('selected', true);
@@ -1212,10 +1212,6 @@ function ToHtmlbr(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
     if (changecolumntype === '6' || changecolumntype === '7') {
         $(target).html(val);
-        if (val !== '')
-            $(target).parent().parent().find('#txtChange').height($(target).height());
-        else
-            $(target).parent().parent().find('#txtChange').height('');
         return false;
     }
     return true;
@@ -1357,7 +1353,7 @@ function SourceValueChange(val, worktype, e, target,reportseq) {
         });
         resultworktype.forEach(function (value) {
             var resultworktypedata = value.worktypedata.split('-');
-            $(target).find('select').append($('<option>').val(resultworktypedata[0]).text('(' + value.seq + ')' + value.worktypedata).attr('seq', value.seq));
+            $(target).find('select').append($('<option>').val(resultworktypedata[0]).text('(' + value.seq + ') ' + value.worktypedata).attr('seq', value.seq));
         });
         if ((systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2')) {
             $(target).find('select').find('option[seq=' + reportseq + ']').attr('selected', true);

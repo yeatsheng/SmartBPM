@@ -421,7 +421,7 @@
                                                         <div id="divdata" class="d-none"></div>
                                                     </div>
                                                 </div>
-                                                <table class="table table-bordered" id="tableD2" runat="server">
+                                                <table class="table table-bordered h-100" id="tableD2" runat="server">
                                                     <thead class="table-secondary">
                                                         <tr>
                                                             <td class="table-warning" style="width:4%;"></td>
@@ -474,7 +474,7 @@
                                                                 <aspxform:XTextBox ID="hidReportSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
-                                                                <aspxform:XTextBox ID="txtChange" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="txtChange" runat="server" CssClass="w-100 h-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblChange" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlChangeData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                                                                 <aspxform:XDropDownList ID="ddlNewWorkType1" runat="server" CssClass="w-100" onchange="SetNewWTValue(this)"></aspxform:XDropDownList>
