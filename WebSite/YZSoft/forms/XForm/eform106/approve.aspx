@@ -1056,7 +1056,7 @@
                     </div>
 
                     <h2></h2>
-                    <p>（如上一欄位選"保密合約"，以下欄位是不可勾選的型態；如選 "非保密合約"，以下欄位呈現必須勾選的型態） </p>
+                    
 
                     <div class="row TBborder" id="div_ContractTarget">
                         <div class="col-2 Title bg-gray">

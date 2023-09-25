@@ -242,18 +242,13 @@ function validation(data) {
             }
 
 
-            if (frm106['OurResponsibilitiesId1A'] == '3') {
-                if (frm106['OurResponsibilitiesStartDate1A'] == '') {//開始
+            if (frm106['OurResponsibilitiesId1A'].includes('3')) {
+                if (frm106['OurResponsibilitiesStartDate1A'] == '' || frm106['OurResponsibilitiesEndDate1A'] == '') {//開始
                     msg += (validateMsg['dtpOurResponsibilitiesStartDate1AValue'] + '\n');
-                    result = false;
+                    result = false;      
                 }
             }
-            if (frm106['OurResponsibilitiesId1A'] == '3') {
-                if (frm106['OurResponsibilitiesEndDate1A'] == '') {//結束
-                    msg += (validateMsg['dtpOurResponsibilitiesStartDate1AValue'] + '\n');
-                    result = false;
-                }
-            }
+      
             if (frm106['QualityBasisId1A'] == '') {
                 msg += (validateMsg['chkQualityBasisId1AValue'] + '\n');
                 result = false;
@@ -2059,7 +2054,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").show();
         }
         else {
-            alert("4E else");
+
         }
     }
 
@@ -2348,7 +2343,7 @@ function TypeId2CValueChange(val, e, target) {
     if (val == "1") {
         $('#txtOurOrderContent textarea').attr('disabled', false);
         $('#rblNonOrderTypeId input').attr('disabled', true);
-        $('#txtInternalConsMatters input').attr('disabled', true);
+        $('#txtInternalConsMatters textarea').attr('disabled', true);
         $('#txtInternalConsFee input').attr('disabled', true);
         $('#txtInternalConsPaymentTerms input').attr('disabled', true);
         $('#dtpInternalConsStartDate input').prop('disabled', true);
@@ -2375,7 +2370,7 @@ function TypeId2CValueChange(val, e, target) {
 
         $('#txtOtherContent textarea').attr('disabled', true);
         $('#rblNonOrderTypeId input').val('');//清空
-        $('#txtInternalConsMatters input').val('');
+        $('#txtInternalConsMatters textarea').val('');
         $('#txtInternalConsFee input').val('');
         $('#txtInternalConsPaymentTerms input').val('');
         $('#dtpInternalConsStartDate input').val('');
@@ -2393,11 +2388,12 @@ function TypeId2CValueChange(val, e, target) {
         $('#rblNonOrderTypeId_1 input').attr('disabled', false);
         $('#rblNonOrderTypeId_2 input').attr('disabled', false);
         $('#rblNonOrderTypeId_3 input').attr('disabled', false);
+        $('#txtOtherContent textarea').val('');
         debugger;
         if (val == "2" && $hidNonOrderTypeValue == "內部顧問") {
             $('#txtOurOrderContent textarea').attr('disabled', true);
             $('#rblNonOrderTypeId input').attr('disabled', false);
-            $('#txtInternalConsMatters input').attr('disabled', false);
+            $('#txtInternalConsMatters textarea').attr('disabled', false);
             $('#txtInternalConsFee input').attr('disabled', false);
             $('#txtInternalConsPaymentTerms input').attr('disabled', false);
             document.getElementById('dtpInternalConsStartDate').disabled = false;
@@ -2430,7 +2426,7 @@ function TypeId2CValueChange(val, e, target) {
         else if (val == "2" && $hidNonOrderTypeValue == "產學合作") {
             $('#txtOurOrderContent textarea').attr('disabled', true);
             $('#rblNonOrderTypeId input').attr('disabled', true);
-            $('#txtInternalConsMatters input').attr('disabled', true);
+            $('#txtInternalConsMatters textarea').attr('disabled', true);
             $('#txtInternalConsFee input').attr('disabled', true);
             $('#txtInternalConsPaymentTerms input').attr('disabled', true);
             $('#dtpInternalConsStartDate input').attr('disabled', true);
@@ -2451,7 +2447,7 @@ function TypeId2CValueChange(val, e, target) {
 
             $('#txtOurOrderContent textarea').val('');
             $('#rblNonOrderTypeId input').val('');
-            $('#txtInternalConsMatters input').val('');
+            $('#txtInternalConsMatters textarea').val('');
             $('#txtInternalConsFee input').val('');
             $('#txtInternalConsPaymentTerms input').val('');
             $('#dtpInternalConsStartDate input').val('');
@@ -2461,7 +2457,7 @@ function TypeId2CValueChange(val, e, target) {
         else if (val == "2" && $hidNonOrderTypeValue == "其他") {
             $('#txtOurOrderContent textarea').attr('disabled', true);
             $('#rblNonOrderTypeId input').attr('disabled', true);
-            $('#txtInternalConsMatters input').attr('disabled', true);
+            $('#txtInternalConsMatters textarea').attr('disabled', true);
             $('#txtInternalConsFee input').attr('disabled', true);
             $('#txtInternalConsPaymentTerms input').attr('disabled', true);
             $('#dtpInternalConsStartDate input').attr('disabled', true);
@@ -2482,7 +2478,7 @@ function TypeId2CValueChange(val, e, target) {
 
             $('#txtOurOrderContent textarea').val('');
             $('#rblNonOrderTypeId input').val('');
-            $('#txtInternalConsMatters input').val('');
+            $('#txtInternalConsMatters textarea').val('');
             $('#txtInternalConsFee input').val('');
             $('#txtInternalConsPaymentTerms input').val('');
             $('#dtpInternalConsStartDate input').val('');
@@ -2507,7 +2503,7 @@ function TypeId2CValueChange(val, e, target) {
         $('#rblNonOrderTypeId input').attr('disabled', true);
         $('#txtOurOrderContent textarea').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', true);
-        $('#txtInternalConsMatters input').attr('disabled', true);
+        $('#txtInternalConsMatters textarea').attr('disabled', true);
         $('#txtInternalConsFee input').attr('disabled', true);
         $('#txtInternalConsPaymentTerms input').attr('disabled', true);
         $('#dtpInternalConsStartDate input').prop('disabled', true);
@@ -2527,7 +2523,7 @@ function TypeId2CValueChange(val, e, target) {
 
         $('#txtOurOrderContent textarea').val('');
         $('#rblNonOrderTypeId input').val('');
-        $('#txtInternalConsMatters input').val('');
+        $('#txtInternalConsMatters textarea').val('');
         $('#txtInternalConsFee input').val('');
         $('#txtInternalConsPaymentTerms input').val('');
         $('#dtpInternalConsStartDate input').val('');
@@ -2552,7 +2548,7 @@ function NonOrderTypeIdValueChange(val, e, target) {
         debugger;
         $('#txtOurOrderContent textarea').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', false);
-        $('#txtInternalConsMatters input').attr('disabled', false);
+        $('#txtInternalConsMatters textarea').attr('disabled', false);
         $('#txtInternalConsFee input').attr('disabled', false);
         $('#txtInternalConsPaymentTerms input').attr('disabled', false);
         document.getElementById('dtpInternalConsStartDate').disabled = false;
@@ -2586,7 +2582,7 @@ function NonOrderTypeIdValueChange(val, e, target) {
     else if (val == "2B") {
         $('#txtOurOrderContent textarea').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', true);
-        $('#txtInternalConsMatters input').attr('disabled', true);
+        $('#txtInternalConsMatters textarea').attr('disabled', true);
         $('#txtInternalConsFee input').attr('disabled', true);
         $('#txtInternalConsPaymentTerms input').attr('disabled', true);
         $('#dtpInternalConsStartDate text').attr('disabled', true);
@@ -2607,7 +2603,7 @@ function NonOrderTypeIdValueChange(val, e, target) {
 
         $('#txtOurOrderContent textarea').val('');
         $('#rblNonOrderTypeId input').val('');
-        $('#txtInternalConsMatters input').val('');
+        $('#txtInternalConsMatters textarea').val('');
         $('#txtInternalConsFee input').val('');
         $('#txtInternalConsPaymentTerms input').val('');
         $('#dtpInternalConsStartDate input').val('');
@@ -2618,7 +2614,7 @@ function NonOrderTypeIdValueChange(val, e, target) {
     else if (val == "2C") {
         $('#txtOurOrderContent textarea').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', true);
-        $('#txtInternalConsMatters input').attr('disabled', true);
+        $('#txtInternalConsMatters textarea').attr('disabled', true);
         $('#txtInternalConsFee input').attr('disabled', true);
         $('#txtInternalConsPaymentTerms input').attr('disabled', true);
         $('#dtpInternalConsStartDate input').attr('disabled', true);
@@ -2639,7 +2635,7 @@ function NonOrderTypeIdValueChange(val, e, target) {
 
         $('#txtOurOrderContent textarea').val('');
         $('#rblNonOrderTypeId input').val('');
-        $('#txtInternalConsMatters input').val('');
+        $('#txtInternalConsMatters textarea').val('');
         $('#txtInternalConsFee input').val('');
         $('#txtInternalConsPaymentTerms input').val('');
         $('#dtpInternalConsStartDate input').val('');
@@ -2686,6 +2682,11 @@ function LeaseSubjectMatterIdValueChange(val, e, target) {
 
     $txtLeaseSubjectMatter_OtherDesc.attr('disabled', val == "3" ? false : true);
 
+    // 清空txtLeaseSubjectMatter_OtherDesc的值，当val不等于3时
+    if (val != "3") {
+        $txtLeaseSubjectMatter_OtherDesc.val('');
+    }
+
     $rblLeasePurposeInputs.prop('checked', false).attr('disabled', true);
 
     //租賃標的選擇不動產(1)，底下承租目的($rblLeasePurposeInputs_1、2、3..)不開放點選
@@ -2696,6 +2697,28 @@ function LeaseSubjectMatterIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+
+//function LeaseSubjectMatterIdValueChange(val, e, target) {
+//    debugger;
+//    const $txtLeaseSubjectMatterAddress = $('#txtLeaseSubjectMatterAddress input');
+//    const $txtLeaseSubjectMatter_OtherDesc = $('#txtLeaseSubjectMatter_OtherDesc input');
+//    const $rblLeasePurposeInputs = $('[id^="rblLeasePurposeId_"] input');
+
+//    $txtLeaseSubjectMatterAddress.attr('disabled', val == "1" ? false : true);
+//    $txtLeaseSubjectMatterAddress.val(val != "3" ? '' : '');
+
+//    $txtLeaseSubjectMatter_OtherDesc.attr('disabled', val == "3" ? false : true);
+
+//    $rblLeasePurposeInputs.prop('checked', false).attr('disabled', true);
+
+//    //租賃標的選擇不動產(1)，底下承租目的($rblLeasePurposeInputs_1、2、3..)不開放點選
+//    if (val == "1") {
+//        $rblLeasePurposeInputs.attr('disabled', false);
+//    }
+
+//    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+//    return true;
+//}
 
 function LeasePurposeIdValueChange(val, e, target) {
     if (val == "5") {
@@ -2732,10 +2755,8 @@ function TypeId4EValueChange(val, e, target) {
         $('#txtCreditBankLineofCredit input').attr('disabled', true);
         $('#dtpCreditBankStartDate input').attr('disabled', true);
         $('#dtpCreditBankEndDate input').attr('disabled', true);
-
         $('#hidCreditBankGuar').attr('disabled', true);
-        $('#hidCreditBankGuar input').attr('disabled', true);
-
+        $('#hidCreditBankGuar input').attr('disabled', true)
         $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
 
 
@@ -2800,6 +2821,29 @@ function TypeId4EValueChange(val, e, target) {
         $('#txtCreditBankGuar_OtherDesc input').val('');
         $('#txtInvestmentRelatedDesc textarea').val('');
         $('#txtNonAccreditedBankDesc textarea').val('');
+
+        $('#txtNonAccreditedBankDesc textarea').attr('disabled', true);
+        $('#txtInvestmentRelatedDesc textarea').attr('disabled', true);
+        $('#txtCreditBankLineofCredit input').attr('disabled', true);
+        $('#dtpCreditBankStartDate input').attr('disabled', true);
+        $('#dtpCreditBankEndDate input').attr('disabled', true);
+        $('#hidCreditBankGuar').attr('disabled', true);
+        $('#hidCreditBankGuar input').attr('disabled', true)
+        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
+        document.getElementById('chkCreditBankGuarId_0').disabled = true;
+        document.getElementById('chkCreditBankGuarId_1').disabled = true;
+        document.getElementById('chkCreditBankGuarId_2').disabled = true;
+        document.getElementById('chkCreditBankGuarId_3').disabled = true;
+        $('#txtInvestmentRelatedDesc textarea').attr('disabled', true);
+        $('#txtCreditBankLineofCredit input').attr('disabled', true);
+        $('#dtpCreditBankStartDate input').attr('disabled', true);
+        $('#dtpCreditBankEndDate input').attr('disabled', true);
+        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
+        document.getElementById('chkCreditBankGuarId_0').disabled = true;
+        document.getElementById('chkCreditBankGuarId_1').disabled = true;
+        document.getElementById('chkCreditBankGuarId_2').disabled = true;
+        document.getElementById('chkCreditBankGuarId_3').disabled = true;
+        $('#txtNonAccreditedBankDesc textarea').attr('disabled', true);
     }
 
 

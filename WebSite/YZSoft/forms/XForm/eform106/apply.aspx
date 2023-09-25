@@ -650,7 +650,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202300922001"></script>
+    <script src="../../scripts/eForm/eform106.js?202300923001"></script>
 
     <style>
         .divFilerNoStyle { /*立案人div*/
@@ -1138,7 +1138,7 @@
                     </div>
 
                     <h2></h2>
-                    <p>（如上一欄位選"保密合約"，以下欄位是不可勾選的型態；如選 "非保密合約"，以下欄位呈現必須勾選的型態） </p>
+                    
 
                     <div class="row TBborder" id="div_ContractTarget">
                         <div class="col-2 Title bg-gray">
@@ -1158,7 +1158,7 @@
                             <aspxform:XTextBox ID="hidContractTarget" runat="server" HiddenInput="true" Style="visibility: hidden;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                             <div class="row">
                                 <div class="col-auto">
-                                    <aspxform:XTextBox ID="txtContractTarget_OtherDesc" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="1" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtContractTarget_OtherDesc" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
 
                                 </div>
                             </div>
@@ -2098,40 +2098,41 @@
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
 
-                                                <div class="DownText">
+                              
                                                     <aspxform:XLabel ID="XLabel28" runat="server" Text="顧問事項"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtInternalConsMatters" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
-                                                </div>
+                                                    <aspxform:XTextBox ID="txtInternalConsMatters" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                    <%--<aspxform:XTextBox ID="txtInternalConsMatters" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>--%>
+                                              
 
                                             </div>
 
                                         </div>
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
-                                                <div class="DownText">
+                                         
                                                     <aspxform:XLabel ID="XLabel29" runat="server" Text="顧問費"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtInternalConsFee" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
                                                     <p style="color: #831E16"><%=PageLangs.Get("EForm106_REMARK2C", "（請填「含」營業稅、代扣繳所得稅&二代健保費的金額）")%></p>
-                                                </div>
+                                           
                                             </div>
                                         </div>
 
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
-                                                <div class="DownText">
+                                            
                                                     <aspxform:XLabel ID="XLabel31" runat="server" Text="付款條件"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtInternalConsPaymentTerms" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
-                                                </div>
+                                           
                                             </div>
                                         </div>
                                         <div class="row Border-bottom">
                                             <div class="col-12 ContentA AlignL">
-                                                <div class="DownText">
+                                       
                                                     <aspxform:XLabel ID="XLabel32" runat="server" Text="期間，起"></aspxform:XLabel>
                                                     <aspxform:XDateTimePicker ID="dtpInternalConsStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                                     <aspxform:XLabel ID="XLabel33" runat="server" Text="，迄"></aspxform:XLabel>
                                                     <aspxform:XDateTimePicker ID="dtpInternalConsEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                </div>
+                                             
                                             </div>
                                         </div>
                                     </div>
