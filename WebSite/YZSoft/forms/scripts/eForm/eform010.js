@@ -781,11 +781,12 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                                 }
                             });
                         }
-
-                       
+                      
                         
-                            if (parseInt(ContractuseTimes) > 0) {
-
+                        if (parseInt(ContractuseTimes) > 0) {
+                                isShowOptionFiles = false;
+                                $('#ucUsereFormHistory_atcAttachForm_txt_Value').val('');
+                                $('#ucUsereFormHistory_atcAttachForm_txt_Text').val('');
                                 alert(validateMsg['ContractUsageCountValue'] + '\n');
 
                             }
@@ -825,7 +826,9 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                                         $('#divContractCode').hide();
                                     }
                                 } else {
-
+                                    isShowOptionFiles = false;
+                                    $('#ucUsereFormHistory_atcAttachForm_txt_Value').val('');
+                                    $('#ucUsereFormHistory_atcAttachForm_txt_Text').val('');
                                     alert(validateMsg['ChecklatestContractValue'] + '\n');
 
                                 }
