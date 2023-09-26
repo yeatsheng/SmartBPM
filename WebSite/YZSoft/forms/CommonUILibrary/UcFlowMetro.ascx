@@ -124,9 +124,9 @@
                     }
                     var $runnginTRs = $('table.SignTraceDefault tr.DataRow');
                     var extraDesc = $runnginTRs.find("td.StepNameCell:contains('(')").html();
-                    extraDesc = extraDesc.substring(extraDesc.indexOf('(') + 1).replace(')', '');
 
                     if (extraDesc === undefined || extraDesc === '') return;
+                    extraDesc = extraDesc.substring(extraDesc.indexOf('(') + 1).replace(')', '');
 
                     for (var i = 0; i < $runnginTRs.length; i++) {
                         var $runnginTR = $($runnginTRs[i]);
