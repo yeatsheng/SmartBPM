@@ -160,8 +160,8 @@ function atcAttachListOnChange(e, row, text) {
     $('#rblAreaId_1 input').prop('checked', isDomestic);
     $('#rblAreaId_2 input').prop('checked', !isDomestic);
 
-    $('#rblAreaId_1 input').prop('disabled', true).parent().addClass('disabled');
-    $('#rblAreaId_2 input').prop('disabled', true).parent().addClass('disabled');
+    //$('#rblAreaId_1 input').prop('disabled', true).parent().addClass('disabled');
+    //$('#rblAreaId_2 input').prop('disabled', true).parent().addClass('disabled');
 
     var SBuisnessTripDateValue = resultData.SbookingDate;
     var EBuisnessTripDateValue = resultData.EbookingDate;

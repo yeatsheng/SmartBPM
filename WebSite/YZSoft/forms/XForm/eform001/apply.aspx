@@ -28,7 +28,7 @@
 
         if (Request["did"] != null)//草稿
         {
-            rblAreaId.Enabled = false;//出差地區
+            //rblAreaId.Enabled = false;//出差地區
         }
 
 
