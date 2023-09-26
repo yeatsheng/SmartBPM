@@ -40,6 +40,7 @@
         lblDocumentType_OtherDesc.XDataBind = lblDocumentType_OtherDesc.GetBPMBindingString(masterTable);
         lblDocumentTypeId.XDataBind = lblDocumentTypeId.GetBPMBindingString(masterTable);
         linkContractCode.XDataBind = linkContractCode.GetBPMBindingString(masterTable);
+        hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
         hidReturnOriginalContractId.XDataBind = hidReturnOriginalContractId.GetBPMBindingString(masterTable);
         hidReturnOriginalContract.XDataBind = hidReturnOriginalContract.GetBPMBindingString(masterTable);
         rdoSealUseMethodId.XDataBind = rdoSealUseMethodId.GetBPMBindingString(masterTable);
@@ -70,6 +71,7 @@
         lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);
         lblAddOtherSealDesc.HiddenExpress = string.Format("javascript('AddOtherSealDesc',{0})", lblAddOtherSealDesc.XDataBind);
         hidReturnOriginalContractId.HiddenExpress = string.Format("javascript('ReturnOriginalContractId',{0})", hidReturnOriginalContractId.XDataBind);
+        hidContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", hidContractCode.XDataBind);
        
         hidBpStation.Value = bpStation;
 
@@ -164,7 +166,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20230928"></script>
+    <script src="../../scripts/eForm/eform010.js?202309261"></script>
 </head>
 <body>
     <form runat="server">
@@ -268,9 +270,11 @@
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-10 tr-box AlignL">
-                                <aspxform:XHyperLink ID="linkContractCode" runat="server" Target="_blank"></aspxform:XHyperLink>
-                                
+                                <aspxform:XHyperLink ID="linkContractCode" runat="server" Target="_blank"></aspxform:XHyperLink>                                                              
                             </div>
+                             <div class="col-10 tr-box AlignL" id="divhidContractCode">
+                                 <aspxform:XTextBox ID="hidContractCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                 </div>
                         </div>
                     </div>
 
@@ -493,27 +497,12 @@
                 CompareDatesValue2: '<%= PageLangs.Get("eform010_validate_CompareDates_2","實際歸還日不能早於借出日期！") %>',
             };
 
-            $('input[name=rdoSealUseMethodId]').attr("disabled", true);          
+            $('input[name=rdoSealUseMethodId]').attr("disabled", true);                    
 
-            function linkContractCode(val, e, target) {
+            function GetPreSiteURL() {
 
-                if (val != '') {
-                    $('#divContractCode').show();
-                    document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = val;
-                    var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
-                    link.removeAttribute('disabled');
-                    var coCode = YZSoft.LoginUser.CoCode;
-                    var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
-                    if (PreSiteURL != "" && PreSiteURL != undefined) {
-
-                        link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + val;
-                    }
-                }
-                else {
-
-                    $('#divContractCode').hide();
-                }
-
+                var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
+                return PreSiteURL;
             }
         </script>
     </form>

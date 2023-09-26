@@ -154,7 +154,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20230928"></script>
+    <script src="../../scripts/eForm/eform010.js?202309261"></script>
 </head>
 <body>
     <form runat="server">
@@ -543,124 +543,12 @@
                 SelectCoSignValue: '<%= PageLangs.Get("eform010_validate_SelectCoSign","請選擇會簽人員！") %>',
                 FormNameValue: '<%= PageLangs.Get("eform010_validate_FormName","用印申請單") %>',
             };
-        
-            document.addEventListener('DOMContentLoaded', function () {
-                var target = document.getElementById('ucUsereFormHistory_atcAttachForm_txt_Value');
-                debugger
-                if (target) {
-                    debugger
-                        var targetresult = '';
-                    var observer = new MutationObserver(function (mutations) {
-                        mutations.forEach(function (mutation) {
+                   
+            function GetPreSiteURL() {
 
-                            var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-                                                      
-                            if (atcAttachForm != "" && atcAttachForm != undefined) {
-
-                                var coCode = YZSoft.LoginUser.CoCode;
-                                var ContractCodeJS = '';
-                                var ContractuseTimes = '';
-                                var ChecklatestContract = '';
-
-                                if (coCode != "" && coCode != undefined) {
-
-                                    $.ajax({
-                                        type: 'Get',
-                                        url: '../../Handlers/eForm010.ashx?method=CountContractUse&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
-                                        async: false,
-                                        success: function (result) {
-                                            var data = JSON.parse(result);
-                                            ContractuseTimes = data;
-                                            return data.success;
-                                        },
-                                        error: function (jqXHR, textStatus, errorThrown) {
-                                        }
-                                    });
-                                   
-
-                                    $.ajax({
-                                        type: 'Get',
-                                        url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCodeJS,
-                                        async: false,
-                                        success: function (result) {
-                                            var data = JSON.parse(result);
-                                            ChecklatestContract = data;
-                                            return data.success;
-                                        },
-                                        error: function (jqXHR, textStatus, errorThrown) {
-                                        }
-                                    });
-                                }
-
-                                ContractCodeJS = $('#hidContractCode input').val();
-                                if (ContractCodeJS != '') {
-
-                                    if (parseInt(ContractuseTimes) > 0) {
-
-                                        alert(validateMsg['ContractUsageCountValue'] + '\n');
-                                        
-                                    }
-                                    else {
-
-                                        if (ChecklatestContract != "" && ChecklatestContract != undefined) {
-
-                                            var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
-
-                                            var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
-
-                                            if (isEnglishLetter) {
-                                                var result = atcAttachForm.replace(/^[^.]*\./, '');
-                                                targetresult = result.substring(0, 3);
-
-                                            } else {
-                                                targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
-
-                                            }
-
-                                            if (targetresult == '106' && ContractCodeJS != '' && ContractCodeJS != undefined) {
-                                                if (ContractuseTimes == '') { ContractuseTimes = '0' };
-                                                debugger
-                                                $('#divContractCode').show();
-                                                document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = ContractCodeJS + '[' + ContractuseTimes + ']';
-                                                
-                                                var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
-                                                link.removeAttribute('disabled');
-                                                var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
-                                                if (PreSiteURL != "" && PreSiteURL != undefined) {
-                                                    ////link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=J10&qsCode=2023020901';//測試
-                                                    link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + ContractCodeJS;
-                                                }
-                                            }
-                                            else {
-
-                                                $('#divContractCode').hide();
-                                            }
-                                        } else {
-
-                                            alert(validateMsg['ChecklatestContractValue'] + '\n');
-
-                                        }
-                                    }
-                                }
-                                else {
-                                                                     
-                                }
-                            }
-                            else {
-
-                                $('#divContractCode').hide();
-                            }
-                            });
-                        });
-                    
-                                 
-                        observer.observe(target, { attributes: true, childList: true, characterData: true });
-                    
-                } else {
-                    console.error('Cannot find the target element.');
-                }
-            });
-         
+                var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
+             return PreSiteURL;
+         }
            
         </script>
     </form>

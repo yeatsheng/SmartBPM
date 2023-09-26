@@ -1,5 +1,5 @@
 ﻿function DoTransaction(data, action) {
-    debugger
+   
     TOPCO.tempData = data;
     if (!validation(data)) return false;
     TOPCO.showLoading();
@@ -216,10 +216,8 @@ function validation(data) {
             result = false;
         }
     }
-
-    //var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+    
     var atcAttachForm = data.FormData.APP_EFORM_COMMON.AttachForm;
- debugger
     var coCode = YZSoft.LoginUser.CoCode;
     var targresultJS = '';
     if (atcAttachForm != "" && atcAttachForm != undefined) {
@@ -514,7 +512,7 @@ function SealTypeChange(val, e, target) {
                 error: function (jqXHR, textStatus, errorThrown) {
                 }
             });
-            debugger
+            
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + SealID + "");
         }
@@ -534,7 +532,7 @@ function SealTypeChange(val, e, target) {
                 error: function (jqXHR, textStatus, errorThrown) {
                 }
             });
-            debugger
+            
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + HRID + "");
         }
@@ -638,7 +636,7 @@ function SealUseMethodChange(val, e, target) {
         dtpExpectedReturnDate.classList.remove('yz-xform-field-disabled');
     
     }
-    debugger
+    
     $('#divSealUseMethod').hide();
 }
 
@@ -648,7 +646,7 @@ function OriginalContractChange(val, e, target) {
 
 //附加表單的檔案下載資訊處理完後
 function afterShowUpFiles(files) {
-    debugger
+
     var $btnUpload = $('#uceFormFileUpload_attAttachFiles input[type="file"]');
     $btnUpload.removeAttr('disabled');//移除按鈕鎖定
     
@@ -664,7 +662,7 @@ function afterShowUpFiles(files) {
 }
 
 function formSelectedValueChanged(obj, selectedRow, selectedText) {
-    debugger
+    
     //isShowOptionFiles = false; <= 關閉檔案帶入
     var coCode = YZSoft.LoginUser.CoCode;
     var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
@@ -720,7 +718,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
         });
 
         let str = $('#ucSelectCoSign_macCoSign').val();
-        debugger
+        
         if (str.includes(SealID)) {
 
             TOPCO.clearCosignUsers("")
@@ -729,8 +727,118 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + LSID + "");
         }
-       
+            
+            var targetresult = '';
+                           
+
+                    if (atcAttachForm != "" && atcAttachForm != undefined) {
+
+                        var coCode = YZSoft.LoginUser.CoCode;
+                        var ContractCodeJS = '';
+                        var ContractuseTimes = '';
+                        var ChecklatestContract = '';
+
+                        if (coCode != "" && coCode != undefined) {
+
+                            $.ajax({
+                                type: 'Get',
+                                url: '../../Handlers/eForm010.ashx?method=CountContractUse&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
+                                async: false,
+                                success: function (result) {
+                                    var data = JSON.parse(result);
+                                    ContractuseTimes = data;
+                                    return data.success;
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                }
+                            });
+
+
+                            $.ajax({
+                                type: 'Get',
+                                url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCodeJS,
+                                async: false,
+                                success: function (result) {
+                                    var data = JSON.parse(result);
+                                    ChecklatestContract = data;
+                                    return data.success;
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                }
+                            });
+
+                            $.ajax({
+                                type: 'Get',
+                                url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCodeJS,
+                                async: false,
+                                success: function (result) {
+                                    var data = JSON.parse(result);
+                                    ChecklatestContract = data;
+                                    return data.success;
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                }
+                            });
+                        }
+
+                       
+                        
+                            if (parseInt(ContractuseTimes) > 0) {
+
+                                alert(validateMsg['ContractUsageCountValue'] + '\n');
+
+                            }
+                            else {
+                                
+                                if (ChecklatestContract != "" && ChecklatestContract != undefined) {
+
+                                    var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
+
+                                    var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
+
+                                    if (isEnglishLetter) {
+                                        var result = atcAttachForm.replace(/^[^.]*\./, '');
+                                        targetresult = result.substring(0, 3);
+
+                                    } else {
+                                        targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
+
+                                    }
+
+                                    if (targetresult == '106' && ContractCode != '' && ContractCode != undefined) {
+                                        if (ContractuseTimes == '') { ContractuseTimes = '0' };
+                                        
+                                        $('#divContractCode').show();
+                                        document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = ContractCode + '[' + ContractuseTimes + ']';
+
+                                        var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
+                                        link.removeAttribute('disabled');
+                                        var PreSiteURL = GetPreSiteURL();
+                                        if (PreSiteURL != "" && PreSiteURL != undefined) {
+                                            
+                                            link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + ContractCode;
+                                        }
+                                    }
+                                    else {
+
+                                        $('#divContractCode').hide();
+                                    }
+                                } else {
+
+                                    alert(validateMsg['ChecklatestContractValue'] + '\n');
+
+                                }
+                            }
+                       
+                    }
+                    else {
+
+                        $('#divContractCode').hide();
+                    }
+                
+           
     }
+
    
 }
 
@@ -775,7 +883,7 @@ function ExpectedReturnDateformat(val, e, target) {
             var originalValueElement = lblExpectedReturnDateElement.querySelector('.yz-xform-field-ele.yz-xform-field-label');
             var originalValue = originalValueElement.textContent;
             if (originalValue != '') {
-                debugger
+                
                 var date = new Date(originalValue);
 
                 var year = date.getFullYear();
@@ -944,7 +1052,7 @@ function IsAddOtherSeal(val, e, target) {
                 error: function (jqXHR, textStatus, errorThrown) {
                 }
             });
-            debugger
+            
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + SealID + "");
         }
@@ -1002,7 +1110,6 @@ function Gist() {
 
 function ReturnOriginalContractId(val, e, target) {
 
-    debugger
     var tempData = $("#hfTempData").val();
     var data;
 
@@ -1027,6 +1134,29 @@ function ReturnOriginalContractId(val, e, target) {
                 chkROCIdItem2.checked = true;
             }
         }
+    }
+
+}
+
+function linkContractCode(val, e, target) {
+    
+    $('#divhidContractCode').hide();
+    
+    if (val != '') {
+        $('#divContractCode').show();
+        document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = val;
+        var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
+        link.removeAttribute('disabled');
+        var coCode = YZSoft.LoginUser.CoCode;
+        var PreSiteURL = GetPreSiteURL();
+        if (PreSiteURL != "" && PreSiteURL != undefined) {
+
+            link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + val;
+        }
+    }
+    else {
+
+        $('#divContractCode').hide();
     }
 
 }
