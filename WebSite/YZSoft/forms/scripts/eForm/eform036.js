@@ -96,6 +96,7 @@ function validation(data) {
                 var $newworktype = $tr.find('#ddlNewWorkType0 select');
                 var $newworktype1 = $tr.find('#ddlNewWorkType1 select');
                 var $sourcedata = $tr.find('#ddlSourceData select');
+                var $changedata = $tr.find('#ddlChangeData select');
                 var $sourcedata3 = $tr.find('#ddlSourceData3 select');
                 var $changedata3 = $tr.find('#ddlChangeData3 select');
                 var $changename = $tr.find('#txtChangeColumnName input');
@@ -104,8 +105,13 @@ function validation(data) {
                 var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
                 var rowd2Num = $tr.find('#gnoD2 span').html();
 
-                if (changecolumntype !== '0')
-                    changecolumntypearr.push(rowd1Num + '-' + changecolumntype + '-' + $source.val() + '-' + $seq.val());
+                if (changecolumntype !== '0') {
+                    if ((systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2'))
+                        changecolumntypearr.push(rowd1Num + '-' + changecolumntype + '-' + $source.val() + '-' + $seq.val());
+                    else
+                        changecolumntypearr.push(rowd1Num + '-' + changecolumntype + '-' + $source.val());
+                }
+
 
                 //統一判斷hidSourceData1和hidChangeData1(異動工時例外(工時在ddlChangeData3))是否為空
                 if (($source.val() == '' && changecolumntype !== '7') || ($change.val() == '' && changecolumntype !== '5') || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
@@ -124,15 +130,13 @@ function validation(data) {
 
                 if ($source.val() !== '' || $change.val() !== '') {
                     if ($.trim($source.val()) === $.trim($change.val())) {
-                        if ((systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2')) {
-                            if (($.trim($oldworktype.val()) === $.trim($newworktype.val())) && ($.trim($sourcedata3.val()) === $.trim($changedata3.val()))) {
-                                msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
-                                result = false;
-                                if (msg != '') alert(msg);
-                                return false;
-                            }
-                        }
-                        else {
+                        msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
+                        result = false;
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
+                    if ((systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2')) {
+                        if (($.trim($source.val()) === $.trim($change.val()) || $.trim($sourcedata.val()) === $.trim($changedata.val())) && ($.trim($oldworktype.val()) === $.trim($newworktype.val())) && ($.trim($sourcedata3.val()) === $.trim($changedata3.val()))) {
                             msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
@@ -652,7 +656,7 @@ function GetFormData(doctype,status) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, SourceData2, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo,ReportSeq,NewSetNo) {
+function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, SourceData2, SourceData3, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo,ReportSeq,NewSetNo) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -790,14 +794,19 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     else if (source === 'Label') {
                         $('#tableD1').find('tr #lblSource:eq(' + i + ')').show();
                         $('#tableD1').find('tr #lblSource:eq(' + i + ') span').text(SourceData1[i]);
-                        if (SystemId === '3' && SystemsubId === '4' && ChangeColumnType[i] === '2')
+                        if (SystemId === '3' && SystemsubId === '4' && ChangeColumnType[i] === '2') {
                             SourceValueChange('', OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'), ReportSeq[i]);
+                            $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').empty();
+                            $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').append($('<option>').val(SourceData3[i]).text(SourceData3[i].toFixed(1)));
+                        }                   
                     }
                     else if (source === 'DropDownList') {
                         $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')').show();
                         GetWorkItemData(ChangeColumnType[i], SourceData1[i], OldJobType[i], OldWorkType[i], ReportSeriNo[i], ReportSeq[i], $('#tableD1').find('tr #ddlSourceData:eq(' + i + ')'), $('#tableD1').find('tr #lblSource:eq(' + i + ')'));
                         if (SystemId === '3' && SystemsubId === '3' && ChangeColumnType[i] === '3') {                            
                             SourceValueChange(OldJobType[i], OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
+                            $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').empty();
+                            $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').append($('<option>').val(SourceData3[i]).text(SourceData3[i].toFixed(1)));
                         }
                         if (ChangeColumnType[i] === '6' || ChangeColumnType[i] === '7')
                             ToHtmlbr(TOPCO.toHtmlText(SourceData1[i]), '', $('#tableD1').find('tr #lblData:eq(' + i + ')'));

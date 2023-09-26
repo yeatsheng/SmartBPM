@@ -133,10 +133,10 @@
 
 
         ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0},'')", ddlSourceData.XDataBind);
-        if (LoginUser.CoCode.Equals("H"))
-            ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
+        if (LoginUser.CoCode.Equals("Z"))
+            ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlOldWorkType.XDataBind);            
         else
-            ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlOldWorkType.XDataBind);
+            ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
         ddlNewWorkType0.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
         ddlNewWorkType1.HiddenExpress = string.Format("javascript('ChangeValueChange1',{0})", ddlSourceData.XDataBind);
 
@@ -210,7 +210,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform036.js?20230926001"></script>
+    <script src="../../scripts/eForm/eform036.js?20230926002"></script>
 
     <style>
         .btnStyle{
@@ -585,6 +585,7 @@
                 var changecolumnname = [];
                 var sourcedata1 = [];
                 var sourcedata2 = [];
+                var sourcedata3 = [];
                 var changedata1 = [];
                 var changedata3 = [];
                 var oldjobtype = [];
@@ -634,6 +635,7 @@
                         changecolumnname.push(row['ChangeColumnName']);
                         sourcedata1.push(row['SourceData1']);
                         sourcedata2.push(row['SourceData2']);
+                        sourcedata3.push(row['SourceData3']);
                         changedata1.push(row['ChangeData1']);
                         changedata3.push(row['ChangeData3']);
                         oldjobtype.push(row['OldJobType']);
@@ -646,7 +648,7 @@
                         reportserino.push(row['ReportSeriNo']);
                         reportseq.push(row['ReportSeq']);
                     }
-                    GetControl($('#tableD2'), changecolumn, changecolumnname, sourcedata1, sourcedata2, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino, reportseq, newsetno);
+                    GetControl($('#tableD2'), changecolumn, changecolumnname, sourcedata1, sourcedata2, sourcedata3, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino, reportseq, newsetno);
                 }
             });
             validateMsg = {
