@@ -1219,11 +1219,11 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
 }
 function ToHtmlbr(val, e, target) {
     var changecolumntype = $(target).parent().parent().find('#ddlChangeColumnType select option:selected').val();
+    $(target).parent().parent().find('#txtChange textarea').removeAttr('style');
     if (changecolumntype === '6' || changecolumntype === '7') {
         $(target).html(val);
         return false;
     }
-    $(target).parent().parent().find('#txtChange textarea').removeAttr('style');
     return true;
 }
 //取得異動資料週數
