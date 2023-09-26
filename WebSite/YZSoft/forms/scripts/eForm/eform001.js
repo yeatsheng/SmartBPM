@@ -151,12 +151,12 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 
 //附加表單出差申請
 function atcAttachListOnChange(e, row, text) {
-
+    debugger;
     TOPCO.tempData = e;
     var COCODE = row.COCODE;
     var FORMINSTID = row.FORMINSTID;
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
-    var isDomestic = resultData.Area == "國內";
+    var isDomestic = resultData.AreaId == "1";
     $('#rblAreaId_1 input').prop('checked', isDomestic);
     $('#rblAreaId_2 input').prop('checked', !isDomestic);
 
