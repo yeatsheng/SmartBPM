@@ -1,11 +1,14 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Web;
+using System.IO;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
-
+using Topco.Utility.Services;
 /// <summary>
 /// FRM010Service 的摘要描述
 /// </summary>
@@ -13,6 +16,7 @@ public class FRM010Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
     private const string FORM_ID = "010";
 
     public FRM010Service(IDbService dbSrv)
@@ -601,6 +605,108 @@ public class FRM010Service
                                      ", cocode);
             return ee.ExecuteDataTable(sql);
         }
+    }
+
+    /// <summary>
+    /// 取得專案簽核的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationP(Form010Data formData, UserInfoModel loginUser)
+    {
+        var nextUser = "";
+        List<string> applylist = new List<string>();
+        List<string> projempnolist = new List<string>();
+        applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+        if (!string.IsNullOrEmpty(formData.FRM010.ProjNo))
+        {
+            string projData = GetProjectData(formData, loginUser);
+
+            if (projData.Contains("_"))
+            {
+                string projDataEmpnoList = projData.Split('_')[0];
+                string projDataMSG = projData.Split('_')[1];
+                if (!string.IsNullOrEmpty(projDataMSG))
+                {
+                    return "API_" + projDataMSG;
+                }
+                else
+                {
+                    projempnolist = projDataEmpnoList.Split(';').ToList(); //專案簽核人員資料
+                }
+            }
+
+            projempnolist = projData.Split(';').ToList(); //專案簽核人員資料
+
+            List<string> stationASigners = GetAllUsersInStationD(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
+            var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
+            projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
+            var projempno = string.Join(";", projlist);
+
+            nextUser = projempno;
+        }
+
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+
+    /// <summary>
+    /// 取得專案簽核人員資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    private string GetProjectData(Form010Data formData, UserInfoModel loginUser)
+    {
+        var empnos = "";
+        var msg = "";
+        var msgresult = "";
+        List<string> list = new List<string>();
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjEmpNo");
+        object postdata = new { ProjNo = formData.FRM010.ProjNo };
+        try
+        {
+            var postapi = _commonSrv.PostAPI(formData.APP_EFORM_COMMON.ApplyEmpNo, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    if (data["ResponseData"] != null)
+                    {
+                        var responsedata = data["ResponseData"].ToString();
+                        var ProjEmpNoData = JsonConvert.DeserializeObject<ProjEmpNoObj[]>(responsedata);
+                        foreach (var item in ProjEmpNoData)
+                        {
+                            list.Add(item.EmpNo);
+                        }
+                        empnos = string.Join(";", list);
+                    }
+                }
+            }
+            else
+            {
+                msg = result;
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            msg = ex.Message;
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+        if (!string.IsNullOrEmpty(msg))
+            msgresult = empnos + "_" + msg;
+        else
+            msgresult = empnos;
+
+        return msgresult;
     }
 
 }

@@ -21,8 +21,9 @@
                     return;
                 }
                
-                    TOPCO.setFormValue('FRM010', 'DestinationUserD', data.DestinationUserD);
-                    TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);           
+                TOPCO.setFormValue('FRM010', 'DestinationUserD', data.DestinationUserD);
+                TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
+                TOPCO.setFormValue('FRM010', 'DestinationUserP', data.DestinationUserP);
 
             } catch (e) {
                 return false;

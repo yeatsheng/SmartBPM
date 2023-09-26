@@ -9,5 +9,6 @@ public class FRM010DestinationUser
     public string BpStation { get; set; }
     public string DestinationUserD { get; set; }
     public string DestinationUserB { get; set; }
+    public string DestinationUserP { get; set; }
     public string SealTypeID { get; set; }
 }
