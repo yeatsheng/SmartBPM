@@ -1357,7 +1357,8 @@ function SourceValueChange(val, worktype, e, target,reportseq) {
             $(target).find('select').append($('<option>').val(resultworktypedata[0]).text('(' + value.seq + ') ' + value.worktypedata).attr('seq', value.seq));
         });
         if ((systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2')) {
-            $(target).find('select').find('option[seq=' + reportseq + ']').attr('selected', true);
+            if (systemsubid === '4' && changecolumntype === '2')
+                $(target).find('select').find('option[seq=' + reportseq + ']').attr('selected', true);
             $(target).before('<br>');
             $(target).after('<br><br>');
             return false;
