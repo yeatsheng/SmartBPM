@@ -27,6 +27,8 @@
         var cocode = LoginUser.CoCode;
         var cocodeName = LoginUser.CoAbbv;
         var formData = GetFormData<Form106Data>();
+        //rblContractRequirementId_3.Text = "既有合約(續約、增補、終止)-不接續案號 <span style='color: red;'>(上傳原約)</span>";
+        //rblContractRequirementId_3.Attributes["style"] = "color: red;";
 
         //var FormInstID = "";
         //FormInstID = formData.FRM106.FormInstID;
@@ -51,6 +53,7 @@
         txtContractName.XDataBind = txtContractName.GetBPMBindingString(masterTable);
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
+        txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
         //if (FormInstID == "" && bpStation == "")
         //{
 
@@ -466,6 +469,7 @@
             //需求區塊
             atcContractCode.Visible = true;
             rblContractRequirementId.Enabled = true;
+            ucSelectCoSign.Visible = false;
         }
         else
         {
@@ -650,9 +654,14 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202300923001"></script>
+    <script src="../../scripts/eForm/eform106.js?202300923002"></script>
 
     <style>
+        .XLabel46Style {
+            margin-left: -240px;
+            margin-top: 19px;
+ 
+        }
         .divFilerNoStyle { /*立案人div*/
             margin-left: 316px;
             margin-top: 10px;
@@ -965,7 +974,8 @@
                             <aspxform:XTextBox ID="txtSalesmanExtNo" runat="server" Style="width: 90px" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row TBborder">
+        
+<div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <div>
                                 <span class="font-red">*</span>
@@ -975,17 +985,22 @@
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-5">
+                                
                                 <aspxform:XTextBox ID="hidContractRequirement" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblContractRequirementId" runat="server" RepeatDirection="Vertical">
                                     <asp:ListItem Value="1" id="rblContractRequirementId_1" type="radio" name="ContractRequirementIdOptions" Text="新約(審閱、撰寫)" Selected="True"></asp:ListItem>
-                                    <asp:ListItem Value="3" id="rblContractRequirementId_3" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-不接續案號(上傳原約)"></asp:ListItem>
+                                    <asp:ListItem Value="3" id="rblContractRequirementId_3" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-不接續案號"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblContractRequirementId_2" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-接續前一案號"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
+                                
                             </div>
+                            
+                                                            
 
                             <div class="col-4" >
+                                <aspxform:XLabel ID="XLabel46" runat="server" Text="(上傳原約)" CssClass="XLabel46Style top-0 start-0" style="color: #831E16"></aspxform:XLabel>
                                 <div class="col-4" id="div_title1" >
-                                    <aspxform:XLabel ID="lblFilerNo" runat="server" Style="width: 100px;" ></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblFilerNo" runat="server" Style="width: 100px; text-align: right;" ></aspxform:XLabel>
                                 </div>
                                 <div class="col-8" style="text-align: right;">
                                     <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" 
@@ -1012,6 +1027,9 @@
                             </div>
                         </div>
                     </div>
+
+
+
 
 
                     <br />
@@ -2715,7 +2733,8 @@
             $(document).ready(function () {
                 valueText = {
                     titleFolioText: '<%= PageLangs.Get("eform106_titleFolioText", "合約撰擬及審閱單 - ")%>',
-                    OtherSideFullNameValueText: '<%= PageLangs.Get("eform106_OtherSideFullNameValueText", "保密")%>',
+                    OtherSideFullNameValueText: '<%= PageLangs.Get("eform106_OtherSideFullNameValueText", "保密合約")%>',
+                    ContractNameNOTKValueText: '<%= PageLangs.Get("eform106_ContractNameNOTKValueText", "非保密合約")%>',
                     NeedText: '<%= PageLangs.Get("eform205_MoreAccounts_YES", "需要")%>',
                     NotNeedText: '<%= PageLangs.Get("eform205_MoreAccounts_NO", "不需要")%>',
                 };
@@ -2743,7 +2762,7 @@
                     txtOurSideIdentity_OtherDescValue: '<%= PageLangs.Get("EForm106_OurSideIdentity_OtherDescValue","請填寫對方身分的其它") %>',
                     txtContractNameValue: '<%= PageLangs.Get("EForm106_ContractNameValue","選擇非保密合約，請填寫名稱") %>',
                     txtContractTargetIdValue: '<%= PageLangs.Get("EForm106_ContractTargetIdValue","選擇非保密合約，標的為必填") %>',
-
+                    txtContractTarget_OtherDescValue: '<%= PageLangs.Get("EForm106_ContractTarget_OtherDescValue","標的其他欄位必填") %>',
 
                 //1A
                     rblTransPatternId1AValue: '<%= PageLangs.Get("EForm106_TransPatternId1AValue","請選擇交易態樣") %>',

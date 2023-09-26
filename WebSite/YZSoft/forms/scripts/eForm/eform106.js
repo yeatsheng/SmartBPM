@@ -19,16 +19,28 @@ function applyDoTransaction(data) {
     
     var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
     var frm106 = data['FormData']['FRM106'];
-    var frm106d1row = '';
+    //var frm106d1row = '';
+    //for (var i = 0; i < 1000; i++) {
+    //    var frm106D1b = data['FormData']['FRM106_D1'][i];
+    //    if (frm106D1b != undefined) {
+    //        frm106d1row = frm106D1b['RelationRowGuid'];
+    //    }
+    //}
+    //for (var i = 0; i < frm106d1row; i++) {
+    //    var frm106D1 = data['FormData']['FRM106_D1'][i];
+    //    var OtherSideFullNameValue = frm106D1['OtherSideFullName']
+    //}
+    var frm106D1b;
+    var OtherSideFullNameValue = '';
+
     for (var i = 0; i < 1000; i++) {
-        var frm106D1b = data['FormData']['FRM106_D1'][i];
-        if (frm106D1b != undefined) {
-            frm106d1row = frm106D1b['RelationRowGuid'];
+        frm106D1b = data['FormData']['FRM106_D1'][i];
+        if (frm106D1b != undefined && frm106D1b['OtherSideFullName'] != undefined) {
+            if (OtherSideFullNameValue !== '') {
+                OtherSideFullNameValue += ', ';
+            }
+            OtherSideFullNameValue += frm106D1b['OtherSideFullName'];
         }
-    }
-    for (var i = 0; i < frm106d1row; i++) {
-        var frm106D1 = data['FormData']['FRM106_D1'][i];
-        var OtherSideFullNameValue = frm106D1['OtherSideFullName']
     }
 
 
@@ -44,12 +56,12 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
     if (ContractTypeId == "K") {
-        //var FolioK = titleFolio + OtherSideFullNameValue + "保密" ;
+        TOPCO.setFormValue('FRM106', 'ContractType', valueText["OtherSideFullNameValueText"]);
         var FolioK = titleFolio + OtherSideFullNameValue + valueText["OtherSideFullNameValueText"];
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioK);
     }
     else if (ContractTypeId == "NOTK") {
-
+        TOPCO.setFormValue('FRM106', 'ContractType', valueText["ContractNameNOTKValueText"]);
         if (OurSideIdentityId == "1" && ContractTargetId == "A") {
             var Folio1A = titleFolio + OtherSideFullNameValue + space + frm106['ContractName'] + space + frm106['TransPattern1A'] + space + frm106['TransPattern1A_OtherDesc'] + frm106['ProductName1A'];
             TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Folio1A);
@@ -71,11 +83,13 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Folio2B);
         }
         else {
-            TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+            var FolioAll = titleFolio + OtherSideFullNameValue;
+            TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioAll);
         }
     }
     else {
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+        var FolioAll = titleFolio + OtherSideFullNameValue;
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioAll);
     }
 
     var bpStation = $("#hfBpStation").val();
@@ -178,6 +192,12 @@ function validation(data) {
                 if (frm106['ContractTargetId'] == '') {
                     msg += (validateMsg['txtContractTargetIdValue'] + '\n');
                     result = false;
+                }
+                if (frm106['ContractTargetId'] == '6') {
+                    if (frm106['ContractTarget_OtherDesc'] == '') {
+                        msg += (validateMsg['txtContractTarget_OtherDescValue'] + '\n');
+                        result = false;
+                    }
                 }
             }
         }
@@ -1513,17 +1533,16 @@ function ContractRequirementIdValueChange(val, e, target) {
             document.getElementById("atcFilerNo").style.display = "none";
             document.getElementById("div_title1").style.display = "none";
             document.getElementById("CaseNumber").style.display = "none";
-
-                       
             document.getElementById("atcContractCode").style.display = "none";
-            $('#txtContractTarget_OtherDesc input').attr('disabled', true);
-            $('#txtContractTarget_OtherDesc input').val('');
-            $('#rblContractTargetId_1 input').prop('checked', false);
-            $('#rblContractTargetId_2 input').prop('checked', false);
-            $('#rblContractTargetId_3 input').prop('checked', false);
-            $('#rblContractTargetId_4 input').prop('checked', false);
-            $('#rblContractTargetId_5 input').prop('checked', false);
-            $('#rblContractTargetId_6 input').prop('checked', false);
+             //這對做甚麼用的? 會影響草稿顯示標的選項          
+            //$('#txtContractTarget_OtherDesc input').attr('disabled', true);
+            //$('#txtContractTarget_OtherDesc input').val('');
+            //$('#rblContractTargetId_1 input').prop('checked', false);
+            //$('#rblContractTargetId_2 input').prop('checked', false);
+            //$('#rblContractTargetId_3 input').prop('checked', false);
+            //$('#rblContractTargetId_4 input').prop('checked', false);
+            //$('#rblContractTargetId_5 input').prop('checked', false);
+            //$('#rblContractTargetId_6 input').prop('checked', false);
 
             if (FormInstID == "") {//新增判斷FormInstID空代表新發單，不含退件
                 //新約還要清空舊約有帶入的值(立案人、負責業務、合約編號)
@@ -1552,7 +1571,7 @@ function ContractRequirementIdValueChange(val, e, target) {
 }
 function ContractRequirementIdValue(val, e, target) {//需求載入時
     var bpStation = $("#hfBpStation").val();
-    if (bpStation == '' ) {
+    if (bpStation == '' ) {//發單 要加上退件
         if (val == "2") {//既有合約
             document.getElementById("atcFilerNo").style.display = "block";
             document.getElementById("div_title1").style.display = "block";
@@ -2928,7 +2947,7 @@ function GetFormatDate(val, stre, el) {
 function setValue() {
 
    
-    TOPCO.setFormValue(formId, 'QualityBasis2A', $("[name = 'chkQualityBasis2AId']:checked").val());//品質依據2a
+    //TOPCO.setFormValue(formId, 'QualityBasis2A', $("[name = 'chkQualityBasis2AId']:checked").val());//品質依據2a
 
 }
 
