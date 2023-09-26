@@ -1214,6 +1214,7 @@ function ToHtmlbr(val, e, target) {
         $(target).html(val);
         return false;
     }
+    $(target).parent().parent().find('#txtChange textarea').removeAttr('style');
     return true;
 }
 //取得異動資料週數
