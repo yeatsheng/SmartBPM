@@ -20,11 +20,9 @@
                     doTransactionresult = false;
                     return;
                 }
-               // if (data.BpStation == "") {
+               
                     TOPCO.setFormValue('FRM010', 'DestinationUserD', data.DestinationUserD);
-                    TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
-
-               // }
+                    TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);           
 
             } catch (e) {
                 return false;
@@ -40,32 +38,36 @@
   
     var divchkROCIdJS = document.getElementById('divchkROCId');
 
-    if (divchkROCIdJS.style.display != "none") {
-        debugger
-        var chkROCIdItem1 = document.querySelector('input[name="chkROCIdItem1"]');
-        var ischkROCIdItem1Checked = chkROCIdItem1.checked;
+    if (divchkROCIdJS != undefined) {
 
-        var chkROCIdItem2 = document.querySelector('input[name="chkROCIdItem2"]');
-        var ischkROCIdItem2Checked = chkROCIdItem2.checked;
-        var OriginalContractIdJS = '';
-        var OriginalContractJS = '';
+        if (divchkROCIdJS.style.display != "none") {
+            
+            var chkROCIdItem1 = document.querySelector('input[name="chkROCIdItem1"]');
+            var ischkROCIdItem1Checked = chkROCIdItem1.checked;
 
-        if (ischkROCIdItem1Checked) {
-            OriginalContractIdJS = '1;';
-            OriginalContractJS = validateMsg['OriginalContractValue1'];
-        }
-        if (ischkROCIdItem2Checked) {
-            OriginalContractIdJS += '2;';
-            OriginalContractJS += validateMsg['OriginalContractValue2'];
-        }
-        if (!ischkROCIdItem1Checked && !ischkROCIdItem2Checked) {
-            alert(validateMsg['OriginalContractValue3']);
-            return false;
-        }
+            var chkROCIdItem2 = document.querySelector('input[name="chkROCIdItem2"]');
+            var ischkROCIdItem2Checked = chkROCIdItem2.checked;
+            var OriginalContractIdJS = '';
+            var OriginalContractJS = '';
 
-        TOPCO.setFormValue('FRM010', 'ReturnOriginalContractId', OriginalContractIdJS);
-        TOPCO.setFormValue('FRM010', 'ReturnOriginalContract', OriginalContractJS);
-        
+            if (ischkROCIdItem1Checked) {
+                OriginalContractIdJS = '1;';
+                OriginalContractJS = validateMsg['OriginalContractValue1'];
+            }
+            if (ischkROCIdItem2Checked) {
+                OriginalContractIdJS += '2;';
+                OriginalContractJS += validateMsg['OriginalContractValue2'];
+            }
+            if (!ischkROCIdItem1Checked && !ischkROCIdItem2Checked) {
+                
+                alert(validateMsg['OriginalContractValue3']);
+                return false;
+            }
+
+            TOPCO.setFormValue('FRM010', 'ReturnOriginalContractId', OriginalContractIdJS);
+            TOPCO.setFormValue('FRM010', 'ReturnOriginalContract', OriginalContractJS);
+
+        }
     }
 
     //action為送件則略過集董簽核
@@ -215,7 +217,9 @@ function validation(data) {
         }
     }
 
-    var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+    //var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
+    var atcAttachForm = data.FormData.APP_EFORM_COMMON.AttachForm;
+ debugger
     var coCode = YZSoft.LoginUser.CoCode;
     var targresultJS = '';
     if (atcAttachForm != "" && atcAttachForm != undefined) {
@@ -639,18 +643,7 @@ function SealUseMethodChange(val, e, target) {
 }
 
 function OriginalContractChange(val, e, target) {
-    alert(val);
-    //if (val == '1') {
-
-    //    $('#hidReturnOriginalContractId input').val()
-    //}
-    //if (val == '2') {
-
-    //    $('#hidReturnOriginalContractId input').val()
-    //}
-    // $('#divReturnOriginalContract').hide();
-    alert('t');
-    debugger
+    
 }
 
 //附加表單的檔案下載資訊處理完後
@@ -951,7 +944,7 @@ function IsAddOtherSeal(val, e, target) {
                 error: function (jqXHR, textStatus, errorThrown) {
                 }
             });
-
+            debugger
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + SealID + "");
         }
