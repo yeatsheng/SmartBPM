@@ -54,10 +54,11 @@
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         lblSealType_OtherDesc.XDataBind = lblSealType_OtherDesc.GetBPMBindingString(masterTable);
         lblAddOtherSealDesc.XDataBind = lblAddOtherSealDesc.GetBPMBindingString(masterTable);
-        uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
-        
+        uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);     
         uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable, colName: "BothScanDoc");
-        uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
+        hidLegalEmpNo.XDataBind = hidLegalEmpNo.GetBPMBindingString(masterTable);
+        hidSalesmanEmpNo.XDataBind = hidSalesmanEmpNo.GetBPMBindingString(masterTable);
+        
         #endregion
 
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
@@ -149,7 +150,7 @@
         chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
         chkIsAddInvoiceSeal.Text = PageLangs.Get("EForm010_chkIsAddInvoiceSeal", "加簽其他章(請說明)");
         chkIsAddOtherSeal.Text = PageLangs.Get("chkIsAddOtherSeal", "加簽發票章");      
-
+        uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
         lblReminder.Text = PageLangs.Get("EForm010_Reminder", "（正本稽催）");
     }
 </script>
@@ -166,7 +167,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202309271"></script>
+    <script src="../../scripts/eForm/eform010.js?202309272"></script>
 </head>
 <body>
     <form runat="server">
@@ -413,6 +414,24 @@
                         </div>
                         <div class="col-10 ContentB">
                             <uc3:ucHtmlText ID="uctDescription" runat="server" />
+                        </div>
+                    </div>
+
+                    <div class="row TBborder" id="divLegalEmpNo" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("eform010_LegalEmpNo", "法務承辦")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="hidLegalEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder" id="divSalesmanEmpNo" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("eform010_SalesmanEmpNo", "法務承辦")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="hidSalesmanEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     

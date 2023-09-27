@@ -518,18 +518,29 @@ public class FRM010Service
         }
     }
 
-    public DataTable GetBPMLegalSales(string cocode, string FormInstID)
+    public DataTable GetBPMLegal(string cocode, string FormInstID)
     {//LegalEmpNo SalesmanEmpNo
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select LegalEmpNo+':'+SalesmanEmpNo as LSID from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
+                        select LegalEmpNo as LSID from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
                                      ", cocode, FormInstID);
             return ee.ExecuteDataTable(sql);
         }
     }
 
-    public DataTable GetK2LegalSales(string cocode, string FormInstID)
+    public DataTable GetBPMSales(string cocode, string FormInstID)
+    {//LegalEmpNo SalesmanEmpNo
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select SalesmanEmpNo as SalesID from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
+                                     ", cocode, FormInstID);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetK2Legal(string cocode, string FormInstID)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
@@ -540,12 +551,23 @@ public class FRM010Service
         }
     }
 
-    public DataTable GetEFLegalSales(string cocode, string FormInstID)
+    public DataTable GetEFLegal(string cocode, string FormInstID)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
             var sql = string.Format(@"
-                        select assignuser+':'+sempno as LSID from odmga106 where (cocode ='HXX' or cocode ='H01') and  odmga106002 ='{1}' 
+                        select assignuser as LSID from odmga106 where (cocode ='HXX' or cocode ='H01') and  odmga106002 ='{1}' 
+                                     ", cocode, FormInstID);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetEFSales(string cocode, string FormInstID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var sql = string.Format(@"
+                        select sempno as SalesID from odmga106 where (cocode ='HXX' or cocode ='H01') and  odmga106002 ='{1}' 
                                      ", cocode, FormInstID);
             return ee.ExecuteDataTable(sql);
         }

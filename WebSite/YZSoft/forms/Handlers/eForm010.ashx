@@ -209,21 +209,21 @@ public class eForm010 : YZServiceHandler
 
 
     /// <summary>
-    /// 取得合約表單法務及業務人員
+    /// 取得合約表單法務承辦
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    public string GetLegalSales(HttpContext context)
+    public string GetLegal(HttpContext context)
     {
 
         var coCode = context.Request.QueryString["cocode"];
         var FormInstID = context.Request.QueryString["FormInstID"];
 
-        DataTable BPMLegalSalesDT =_frmSrv.GetBPMLegalSales(coCode,FormInstID);
+        DataTable BPMLegalSalesDT =_frmSrv.GetBPMLegal(coCode,FormInstID);
 
-        DataTable K2LegalSalesDT =_frmSrv.GetK2LegalSales(coCode,FormInstID);
+        DataTable K2LegalSalesDT =_frmSrv.GetK2Legal(coCode,FormInstID);
 
-        DataTable EFLegalSalesDT =_frmSrv.GetEFLegalSales(coCode,FormInstID);
+        DataTable EFLegalSalesDT =_frmSrv.GetEFLegal(coCode,FormInstID);
 
         string tResult = "";
 
@@ -240,6 +240,38 @@ public class eForm010 : YZServiceHandler
         if (EFLegalSalesDT.Rows.Count > 0)
         {
             tResult = EFLegalSalesDT.Rows[0]["LSID"].ToString().Trim();
+        }
+
+        return tResult;
+    }
+
+        /// <summary>
+    /// 取得合約表單業務人員
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string GetSales(HttpContext context)
+    {
+
+        var coCode = context.Request.QueryString["cocode"];
+        var FormInstID = context.Request.QueryString["FormInstID"];
+
+        DataTable BPMLegalSalesDT =_frmSrv.GetBPMSales(coCode,FormInstID);
+
+
+        DataTable EFLegalSalesDT =_frmSrv.GetEFSales(coCode,FormInstID);
+
+        string tResult = "";
+
+        if (BPMLegalSalesDT.Rows.Count > 0)
+        {
+            tResult = BPMLegalSalesDT.Rows[0]["SalesID"].ToString().Trim();
+        }
+
+
+        if (EFLegalSalesDT.Rows.Count > 0)
+        {
+            tResult = EFLegalSalesDT.Rows[0]["SalesID"].ToString().Trim();
         }
 
         return tResult;

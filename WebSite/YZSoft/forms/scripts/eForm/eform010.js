@@ -670,6 +670,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
     var ContractCode = '';
     var LSID = '';
     var SealID = '';
+    var SalesID = '';
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm010.ashx?method=GetContractCode&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
@@ -694,11 +695,24 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
 
         $.ajax({
             type: 'Get',
-            url: '../../Handlers/eForm010.ashx?method=GetLegalSales&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
+            url: '../../Handlers/eForm010.ashx?method=GetLegal&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
             async: false,
             success: function (result) {
                 var data = JSON.parse(result);
                 LSID = data;
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm010.ashx?method=GetSales&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                SalesID = data;
                 return data.success;
             },
             error: function (jqXHR, textStatus, errorThrown) {
@@ -723,15 +737,17 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
         if (str.includes(SealID)) {
 
             TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + str + LSID + "");
+            TOPCO.appendCosignUsers("" + str + LSID +':'+ SalesID+ "");
         } else {
             TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + LSID + "");
+            TOPCO.appendCosignUsers("" + LSID +':'+ SalesID+ "");
         }
-            
+
+        $('#hidLegalEmpNo input').val(LSID);
+        $('#hidSalesmanEmpNo input').val(SalesID);
+
             var targetresult = '';
                            
-
                     if (atcAttachForm != "" && atcAttachForm != undefined) {
 
                         var coCode = YZSoft.LoginUser.CoCode;
