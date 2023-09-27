@@ -1064,7 +1064,7 @@ function IsAddOtherSeal(val, e, target) {
     else {
         $('#divAddOtherSealDesc').hide();
     }
-   
+    $('#divContractCode').hide();
 }
 
 function RecedeTXN(data) {
