@@ -167,7 +167,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202309272"></script>
+    <script src="../../scripts/eForm/eform010.js?202309273"></script>
 </head>
 <body>
     <form runat="server">
@@ -428,7 +428,7 @@
 
                     <div class="row TBborder" id="divSalesmanEmpNo" style="display:none">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform010_SalesmanEmpNo", "法務承辦")%>
+                            <%=PageLangs.Get("eform010_SalesmanEmpNo", "業務承辦")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidSalesmanEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>

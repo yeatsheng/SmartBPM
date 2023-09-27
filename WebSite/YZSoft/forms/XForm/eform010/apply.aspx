@@ -57,6 +57,8 @@
         txtSealType_OtherDesc.XDataBind = txtSealType_OtherDesc.GetBPMBindingString(masterTable);
         txtAddOtherSealDesc.XDataBind = txtAddOtherSealDesc.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
+        hidLegalEmpNo.XDataBind = hidLegalEmpNo.GetBPMBindingString(masterTable);
+        hidSalesmanEmpNo.XDataBind = hidSalesmanEmpNo.GetBPMBindingString(masterTable);
 
         #endregion
 
@@ -154,7 +156,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202309272"></script>
+    <script src="../../scripts/eForm/eform010.js?202309273"></script>
 </head>
 <body>
     <form runat="server">
@@ -429,6 +431,24 @@
                         </div>
                         <div class="col-10 ContentB">
                            <aspxform:XTextBox ID="txtDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder" id="divLegalEmpNo" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("eform010_LegalEmpNo", "法務承辦")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="hidLegalEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder" id="divSalesmanEmpNo" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("eform010_SalesmanEmpNo", "業務承辦")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="hidSalesmanEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <br />
