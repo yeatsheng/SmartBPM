@@ -75,6 +75,8 @@ public class eForm106 : YZServiceHandler
             if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
             {
                 _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
+                //_frmSrv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
+                    
 
             }
             if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號

@@ -446,8 +446,7 @@
         CaseNumber.HRef = url;
 
         XTextBox1.Text = cocodeName;
-        var extnoVal = srv.GetExtNo(LoginUser.UserID);
-        txtSalesmanExtNo.Text = extnoVal;
+
 
 
 
@@ -466,6 +465,8 @@
 
         if (bpStation.Equals(""))
         {
+            var extnoVal = srv.GetExtNo(LoginUser.UserID);
+            txtSalesmanExtNo.Text = extnoVal;
             //需求區塊
             atcContractCode.Visible = true;
             rblContractRequirementId.Enabled = true;
@@ -498,14 +499,16 @@
                 atcFilerNo.Visible = false;
                 if (Request["tid"] != null) //退件
                 {
+                    hfDataTid.Value = Request["tid"].ToString();
                     //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
-                    if (bpStation.Equals("B") || bpStation.Equals("A"))
+                    if (bpStation.Equals("B") || bpStation.Equals("A")|| bpStation.Equals(""))
                     {
                         srv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
                         //刪除
                     }
 
                 }
+
             }
 
             //if (Request["tid"] != null) //退件
@@ -2713,7 +2716,6 @@
             <div>
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
-                <input type="hidden" id="Hidden1" runat="server">
             </div>
 
             <div>

@@ -55,12 +55,12 @@ function applyDoTransaction(data) {
     var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
-    if (ContractTypeId == "K") {
+    if (ContractTypeId == "K") {//保密合約
         TOPCO.setFormValue('FRM106', 'ContractType', valueText["OtherSideFullNameValueText"]);
         var FolioK = titleFolio + OtherSideFullNameValue + valueText["OtherSideFullNameValueText"];
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioK);
     }
-    else if (ContractTypeId == "NOTK") {
+    else if (ContractTypeId == "NOTK") {//非保密合約
         TOPCO.setFormValue('FRM106', 'ContractType', valueText["ContractNameNOTKValueText"]);
         if (OurSideIdentityId == "1" && ContractTargetId == "A") {
             var Folio1A = titleFolio + OtherSideFullNameValue + space + frm106['ContractName'] + space + frm106['TransPattern1A'] + space + frm106['TransPattern1A_OtherDesc'] + frm106['ProductName1A'];
@@ -83,12 +83,12 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Folio2B);
         }
         else {
-            var FolioAll = titleFolio + OtherSideFullNameValue;
+            var FolioAll = titleFolio + OtherSideFullNameValue + frm106['ContractName'];
             TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioAll);
         }
     }
     else {
-        var FolioAll = titleFolio + OtherSideFullNameValue;
+        var FolioAll = titleFolio + OtherSideFullNameValue + frm106['ContractName'];
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioAll);
     }
 
