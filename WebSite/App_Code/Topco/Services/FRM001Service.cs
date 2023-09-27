@@ -136,7 +136,7 @@ public class FRM001Service
     public string GetEArea(string cocode, string FORMINSTID)
     {
 
-        var sql = "SELECT Area FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
+        var sql = "SELECT AreaId FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };

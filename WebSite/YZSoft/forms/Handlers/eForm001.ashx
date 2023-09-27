@@ -64,7 +64,7 @@ public class eForm001 : YZServiceHandler
             success = true,
             SbookingDate = _frmSrv.GetSDate(cocode,FORMINSTID),
             EbookingDate = _frmSrv.GetEDate(cocode,FORMINSTID),
-            Area = _frmSrv.GetEArea(cocode,FORMINSTID)
+            AreaId = _frmSrv.GetEArea(cocode,FORMINSTID)
         };
     }
     class RespData
@@ -80,6 +80,6 @@ public class eForm001 : YZServiceHandler
         public bool success { get; set; }
         public string SbookingDate { get; set; }
         public string EbookingDate { get; set; }
-        public string Area { get; set; }
+        public string AreaId { get; set; }
     }
 }
