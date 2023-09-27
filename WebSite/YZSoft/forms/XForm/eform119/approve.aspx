@@ -518,7 +518,7 @@
                                                 <aspxform:XLabel ID="lblChangeReasonTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <aspxform:XLabel ID="lblChangeReason" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblChangeReason" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
 
