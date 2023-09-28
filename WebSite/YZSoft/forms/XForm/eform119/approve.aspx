@@ -258,7 +258,7 @@
                                 <aspxform:XLabel ID="lblRemarksTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB m-0">
-                                <aspxform:XLabel ID="lblRemarks" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblRemarks" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--窗口申請執行之作業範圍(可複選)--%>
@@ -407,7 +407,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-9 ContentB">
-                                                <aspxform:XLabel ID="lblB2BUrl" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblB2BUrl" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <%--異動後B2B網址--%>
@@ -418,7 +418,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-9 ContentB">
-                                                <aspxform:XLabel ID="lblChangeB2BUrl" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblChangeB2BUrl" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <%--帳號總號-個別帳號--%>
@@ -430,7 +430,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-3 ContentB">
-                                                <aspxform:XLabel ID="lblAccountName" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblAccountName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                             <%--個別帳號--%>
                                             <div class="col-2 Title bg-gray ">
@@ -439,7 +439,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-3 ContentB">
-                                                <aspxform:XLabel ID="lblSubAccountName" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblSubAccountName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <%--異動後-帳號總號、異動後-個別帳號--%>
@@ -451,7 +451,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-3 ContentB">
-                                                <aspxform:XLabel ID="lblChangeAccountName" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblChangeAccountName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                             <%--異動後-個別帳號--%>
                                             <div class="col-2 Title bg-gray ">
@@ -460,7 +460,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-3 ContentB">
-                                                <aspxform:XLabel ID="lblChangeSubAccountName" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblChangeSubAccountName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <%--異動前窗口人員、異動前窗口Email--%>
@@ -472,7 +472,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-3 ContentB">
-                                                <aspxform:XLabel ID="lblContactEmpName" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblContactEmpName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                             <%--異動前-異動前窗口Email--%>
                                             <div class="col-2 Title bg-gray ">
@@ -481,7 +481,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-3 ContentB p-0">
-                                                <aspxform:XLabel ID="lblContactEmail" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblContactEmail" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <%--異動後窗口人員、異動後窗口Email--%>
@@ -493,7 +493,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-3 ContentB">
-                                                <aspxform:XLabel ID="lblChangeContactEmpName" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblChangeContactEmpName" runat="server" CssClass="text-break"></aspxform:XLabel>
 
                                                 <aspxform:XTextBox ID="hidChangeContactEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidChangeContactEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -508,7 +508,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-3 ContentB p-0">
-                                                <aspxform:XLabel ID="lblChangeContactEmail" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblChangeContactEmail" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <%--異動原因--%>
