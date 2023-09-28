@@ -32,19 +32,19 @@ public class eForm048 : YZServiceHandler
         var result = new FRM048DestinationUser();
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
-
+       // result.DestinationUserB = "";
         switch (bpStation)
         {
-           case "A":
-                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+            case "A":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
             default:
                 break;
         }
 
         return result;
-    } 
-     public object AHandle(HttpContext context)
+    }
+    public object AHandle(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form048Data>();
@@ -52,8 +52,8 @@ public class eForm048 : YZServiceHandler
         result.DestinationUserFinishA=_frmSrv.SetDataStationA(formData);
 
         return result;
-    }    
-     public object BHandle(HttpContext context)
+    }
+    public object BHandle(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form048Data>();
@@ -61,5 +61,5 @@ public class eForm048 : YZServiceHandler
         result.DestinationUserFinishB=_frmSrv.SetDataStationB(formData);
 
         return result;
-    }    
+    }
 }

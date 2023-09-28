@@ -96,7 +96,7 @@ function approvevalidation(data, Station) {
         else {
                 if (!Status) {//判斷前面主管是否有評語
                     if ($("div[id=txtObj_Comment]").eq(i - 1).find('input').val() == "") {//沒評語
-                        if (Number($("div[id=txtObj_Comment]").eq(i - 1).find('input').val()) >= 85) {//有沒有分數>=85
+                        if (Number($("div[id=hidObj_score]").eq(i - 1).find('input').val()) >= 85) {//有沒有分數>=85
                             //err
                             msg += validateMsg['NoObj_CommentValue'] + '\n';
                             if (msg != '') alert(msg);
@@ -251,6 +251,10 @@ function CalManager_Score() {
         $("div[name=score]").hide();
         $("div[name=memo]").hide();
     }
+    else if (Station.value() < 0) {
+        $("div[name=score]").hide();
+        $("div[name=memo]").hide();
+    }
     else {
         $("label[name=lblscore]").hide();
         $("label[name=lblmemo]").hide();
@@ -311,10 +315,64 @@ function CalManager_Score() {
         $("div[id=hidObj_class]").eq(Station.value()).find('input')[0].value = lblclass;
     }
 }
-function ShowETitle() {
+function ApplyShowETitle() {
     debugger;
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
-    var Station = $("#hidStation input").val();
+    var Station = numeral(Number($("#hidStation input").val())).add(-1);
+    //var Station = $("#hidStation input").val();
+
+    for (var i = 0; i < d2length; i++) {
+        if (i == 0) {
+            $("div[id=lblFaceTitle]").eq(i).find('span')[0].innerText = $("div[id=txtFaceETitle1_1]").find('input').val();
+        }
+        else if (i == 1) {
+            $("div[id=lblFaceTitle]").eq(i).find('span')[0].innerText = $("div[id=txtFaceETitle1_2]").find('input').val();
+        }
+        else {
+            $("div[id=lblFaceTitle]").eq(i).find('span')[0].innerText = $("div[id=txtFaceETitle1_3]").find('input').val();
+        }
+
+    }
+    $("div[id=txtObj_Comment]").eq(1).hide();
+    $("div[id=txtObj_Comment]").eq(2).hide();
+    //for (var i = 0; i < d2length; i++) {
+    //    $("div[id=txtGObj_score]").eq(i).hide();
+
+    //    if (i < Number(Station.value())) {
+    //        $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
+    //        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
+    //        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
+    //    }
+    //    else if (i == Number(Station.value())) {//該關卡開填寫評語
+    //        $("div[id=txtObj_Comment]").eq(i).show();
+    //        $("div[id=lblObj_Comment]").eq(i).hide();
+    //        if (Number(Station.value()) >= 2) {//間接主管需填分數
+    //            $("div[id=txtGObj_score]").eq(i).show();
+    //            $("div[id=lblObj_score]").eq(i).hide();
+
+    //        }
+    //    }
+    //    else if (Number(Station.value()) < 0) {
+    //        $("div[id=txtObj_Comment]").eq(i).hide();
+    //        $("div[id=lblObj_Comment]").eq(i).show();
+    //        $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
+    //        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
+    //        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
+    //    }
+    //    else {
+    //        $("div[id=txtObj_Comment]").eq(i).hide();
+    //        $("div[id=lblObj_Comment]").eq(i).show();
+    //    }
+
+
+    //}
+
+}
+function ApproveShowETitle() {
+    debugger;
+    var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
+    var Station = numeral(Number($("#hidStation input").val())).add(-1);
+    //var Station = $("#hidStation input").val();
     
     for (var i = 0; i < d2length; i++) {
         if (i == 0) {
@@ -331,28 +389,66 @@ function ShowETitle() {
 
     for (var i = 0; i < d2length; i++) {
         $("div[id=txtGObj_score]").eq(i).hide();
+        $("div[id=txtObj_Comment]").eq(i).hide();
+        $("div[id=lblObj_Comment]").eq(i).hide();
+        $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
+        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
+        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
+        if (Number(Station.value()) < 0) {//歸檔
+            $("div[id=lblObj_Comment]").eq(i).show();
 
-        if (i < Number(Station) - 1) {
-            $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
-            $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
-            $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
         }
-        if (i == Number(Station)-1) {
-            $("div[id=txtObj_Comment]").eq(i).show();
-            $("div[id=lblObj_Comment]").eq(i).hide();
-            if (Number(Station) >=3) {
-                $("div[id=txtGObj_score]").eq(i).show();
-                $("div[id=lblObj_score]").eq(i).hide();
+        else if (Number(Station.value()) == 1) {//直屬主管
+            $("div[id=lblObj_score]").eq(0).show();
+            $("div[id=lblObj_class]").eq(0).show();
+            $("div[id=lblObj_Comment]").eq(0).show();
+            $("div[id=lblObj_score]").eq(1).show();
+            $("div[id=lblObj_class]").eq(1).show();
+            $("div[id=txtObj_Comment]").eq(1).show();
+        }
+        else {//間接主管
+                if (i == Number(Station.value())) {
+                    $("div[id=txtGObj_score]").eq(i).show();
+                    $("div[id=lblObj_score]").eq(i).hide();
+                    $("div[id=txtObj_Comment]").eq(i).show();
+                }
+                else if (i < Number(Station.value())) {
+                    $("div[id=lblObj_Comment]").eq(i).show();
+                }
+
+
 
             }
-        }
-        else {
-            $("div[id=txtObj_Comment]").eq(i).hide();
-            $("div[id=lblObj_Comment]").eq(i).show();
-            
-        }
-        
     }
+    //    if (i < Number(Station.value())) {
+    //    if (i < Number(Station.value())) {
+    //        $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
+    //        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
+    //        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
+    //    }
+    //    else if (i == Number(Station.value())) {//該關卡開填寫評語
+    //        $("div[id=txtObj_Comment]").eq(i).show();
+    //        $("div[id=lblObj_Comment]").eq(i).hide();
+    //        if (Number(Station.value()) >= 2) {//間接主管需填分數
+    //            $("div[id=txtGObj_score]").eq(i).show();
+    //            $("div[id=lblObj_score]").eq(i).hide();
+
+    //        }
+    //    }
+    //    else if (Number(Station.value())<0) {
+    //        $("div[id=txtObj_Comment]").eq(i).hide();
+    //        $("div[id=lblObj_Comment]").eq(i).show();
+    //        $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
+    //        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
+    //        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
+    //    }
+    //    else {
+    //        $("div[id=txtObj_Comment]").eq(i).hide();
+    //        $("div[id=lblObj_Comment]").eq(i).show();
+    //    }
+        
+        
+    //}
 
 }
 function saveMBOItem(data) {

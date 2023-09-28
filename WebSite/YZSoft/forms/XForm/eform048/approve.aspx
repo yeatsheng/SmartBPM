@@ -146,7 +146,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?2023091111112121"></script>
+    <script src="../../scripts/eForm/eform048.js?20230911111122121132121"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
     .hidden {
@@ -209,7 +209,7 @@
                                 <aspxform:XLabel ID="lblWt_faceTitleD" runat="server"></aspxform:XLabel>
                             </a>
                             <a href="javascript:FaceShow('E');">
-                                <b class="TitleRcolorDBlue">F
+                                <b class="TitleRcolorDBlue">E
                                    
                                 </b>    
                                  <aspxform:XLabel ID="lblWt_faceTitleE" runat="server"></aspxform:XLabel>
@@ -813,10 +813,15 @@
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
-            ShowETitle();
+            ApproveShowETitle();
             CalManager_Score();
         });
-           
+            TOPCO.FnAfterPost = function (data) {
+                if (data.success === false) return false;
+                if (agent.StepName.split('-')[0] === 'B') {
+                    return BHandle(TOPCO.tempData);
+                }
+            };
             validateMsg = {
                 NoscoreValue: '<%= PageLangs.Get("eform048_validate_Nomanager_scoreValue","主管初評為必填！") %>',
                 NoObj_scoreValue: '<%= PageLangs.Get("eform048_validate_NoObj_scoreValue","考績總分為必填！") %>',

@@ -145,7 +145,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20230911111112121111111121112111111111111112"></script>
+    <script src="../../scripts/eForm/eform048.js?202309111111121211111211111112"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
@@ -252,7 +252,7 @@
                                                 <td class="tg-0pky Tb-middle"><%#Eval("KPI_des") %></td>
                                                 <td class="tg-0pky bg-light-gray Tb-middle"><%# Convert.ToDouble(Eval("auto_score")).ToString() %></td>
                                                 <td class="tg-0pky bg-yellow align-middle">
-                                                    <aspxform:XTextBox ID="txtself_score" Name="score" TextAlign="Right" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_score") %>' onchange="CalSelf_Score()"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtself_score" Name="score" TextAlign="Right" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#string.IsNullOrEmpty(Eval("self_score").ToString())? "":Convert.ToDouble(Eval("self_score")).ToString() %>' onchange="CalSelf_Score()"></aspxform:XTextBox>
                                                 </td>
                                                 <td class="tg-0pky bg-red"><%#Eval("manager_score") %></td>
                                                 <td class="tg-0pky Tb-middle">
@@ -354,7 +354,7 @@
                                                 <td class="tg-0pky bg-light-gray Tb-middle"><%#Convert.ToDouble(Eval("auto_score")).ToString() %></td>
                                                 <td class="tg-0pky bg-yellow">
                                                    
-                                                    <aspxform:XTextBox ID="txtself_score" Name="score" runat="server" TextAlign="Right" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_score") %>' onchange="CalSelf_Score()"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtself_score" Name="score" runat="server" TextAlign="Right" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#string.IsNullOrEmpty(Eval("self_score").ToString())? "":Convert.ToDouble(Eval("self_score")).ToString() %>' onchange="CalSelf_Score()"></aspxform:XTextBox>
                                                 </td>
                                                 <td class="tg-0pky bg-red Tb-middle"><%#Eval("manager_score") %></td>
                                                 <td class="tg-0pky Tb-middle">
@@ -789,7 +789,7 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                ShowETitle();
+                ApplyShowETitle();
                 CalSelf_Score();
                // TOPCO.lockRejectForm();
             });
