@@ -273,6 +273,12 @@ TOPCO = {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
 
+        //避免時間差處理兩次
+        TOPCO.FnAttachmentsReady = function () {
+            TOPCO.showAllAttachDel(false);
+        };
+        TOPCO.showAllAttachDel(false);
+
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);

@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
@@ -9,10 +10,12 @@ namespace Topco.Process
     {
         private readonly IDbService _dbSrv;
         private readonly ILogService _logSrv;
+        private readonly IConfigService _configSrv;
         public LangService()
         {
             _dbSrv = new DbAPService();
             _logSrv = new APLogService();
+            _configSrv = new ConfigService();
         }
         /// <summary>
         /// 取得多語系資料
@@ -26,45 +29,67 @@ namespace Topco.Process
             try
             {
                 var resources = new List<LangResource>().AsEnumerable();
-                var sql = @"
-                SELECT [TitleKey],[zh_TW],[zh_CN],[en_US],[ja_JP]
-                FROM [TOPCO_SYS].[dbo].[APP_LANG_RESOURCE]
-                where TitleKey in (SELECT [TitleKey] FROM [TOPCO_SYS].[dbo].[APP_LANG_PROJ] where ProjName = 'BPM' and PageName = 'Mail')
-            ";
+                var sql = "[TOPCO_SYS].[dbo].[SP_GetLangInfo] @ProjName,@PageName,@Lang,@CoCode = NULL,@OutType = NULL";
+                var sqlParams = new
+                {
+                    ProjName = projName,
+                    PageName = pageName,
+                    Lang = lang,
+                };
+
                 using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
                 {
-                    resources = ee.Query<LangResource>(sql);
+                    resources = ee.Query<LangResource>(sql, sqlParams);
                 }
 
-                switch (lang)
-                {
-                    case "zh_TW":
-                        return resources.ToDictionary(k => k.TitleKey, v => v.zh_TW);
-                    case "zh_CN":
-                        return resources.ToDictionary(k => k.TitleKey, v => v.zh_CN);
-                    case "en_US":
-                        return resources.ToDictionary(k => k.TitleKey, v => v.en_US);
-                    case "ja_JP":
-                        return resources.ToDictionary(k => k.TitleKey, v => v.ja_JP);
-                    default:
-                        _logSrv.Log(LogLevel.Information, "無此語系:" + lang);
-                        return resources.ToDictionary(k => k.TitleKey, v => v.zh_TW);
-                }
+                return resources.GroupBy(x => new { x.TitleKey, x.TitleValue }).ToDictionary(k => k.Key.TitleKey, v => v.Key.TitleValue);
             }
             catch (System.Exception ex)
             {
                 _logSrv.Log(LogLevel.Information, ex);
             }
-            return new Dictionary<string, string>();
+            return new Dictionary<string, string> ();
+        }
+        /// <summary>
+        /// 取得實際語系的人名
+        /// </summary>
+        /// <param name="cocode"></param>
+        /// <param name="empno"></param>
+        /// <param name="lang"></param>
+        /// <returns></returns>
+        public string GetUserNameFromLang(string cocode, string empno, string lang)
+        {
+            var connString = _configSrv.GetConnString(new BatchClientService().GetConnection(), ConnStringEnum.JPSConnString.ToString(), out var providerName);
+            connString += ";Enlist=False;";
+
+            var sql = "select empno,empnamec,empnamee from dcd003$master where cocode =:cocode and empno=:empno";
+            var sqlParams = new
+            {
+                cocode = cocode,
+                empno = empno,
+            };
+            using (var ee = new DbService().CreateBaseExecutionEngineByString(DbServer.Oracle.ToString(), connString))
+            {
+                var userInfo = ee.Query<UserInfo>(sql, sqlParams);
+
+                if (!userInfo.Any()) return string.Empty;
+
+                if (lang == "en_US") return userInfo.FirstOrDefault().empnamee;
+
+                return userInfo.FirstOrDefault().empnamec;
+            }
         }
     }
 
     class LangResource
     {
         public string TitleKey { get; set; }
-        public string zh_TW { get; set; }
-        public string zh_CN { get; set; }
-        public string en_US { get; set; }
-        public string ja_JP { get; set; }
+        public string TitleValue { get; set; }
+    }
+    class UserInfo
+    {
+        public string empno { get; set; }
+        public string empnamec { get; set; }
+        public string empnamee { get; set; }
     }
 }
