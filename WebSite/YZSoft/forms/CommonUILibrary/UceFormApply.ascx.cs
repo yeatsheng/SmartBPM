@@ -29,6 +29,20 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         set { _hasPrint = value; }
     }
     /// <summary>
+    /// 隱藏/顯是控件
+    /// </summary>
+    public override bool Visible
+    {
+        get
+        {
+            return base.Visible;
+        }
+        set
+        {
+            base.Visible = value;
+        }
+    }
+    /// <summary>
     /// 是否顯示送件按鈕
     /// </summary>
     public bool HasApprove
