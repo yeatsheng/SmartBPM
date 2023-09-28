@@ -18,18 +18,10 @@ function applyDoTransaction(data) {
     if (!validation(data)) return false;
     
     var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
+    //var resultDataFrm106 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransactionFRM106', data['FormData']);
+    
     var frm106 = data['FormData']['FRM106'];
-    //var frm106d1row = '';
-    //for (var i = 0; i < 1000; i++) {
-    //    var frm106D1b = data['FormData']['FRM106_D1'][i];
-    //    if (frm106D1b != undefined) {
-    //        frm106d1row = frm106D1b['RelationRowGuid'];
-    //    }
-    //}
-    //for (var i = 0; i < frm106d1row; i++) {
-    //    var frm106D1 = data['FormData']['FRM106_D1'][i];
-    //    var OtherSideFullNameValue = frm106D1['OtherSideFullName']
-    //}
+
     var frm106D1b;
     var OtherSideFullNameValue = '';
 
@@ -116,6 +108,7 @@ function applyDoTransaction(data) {
                 //將要寫入的資料補充進去
                 TOPCO.setFormValue('FRM106', 'DestinationUserA', data.DestinationUserA);
                 TOPCO.setFormValue('FRM106', 'DestinationUserL', data.DestinationUserL);
+                //TOPCO.setFormValue('FRM106', 'AfterInsertContractCode', data.AfterInsertContractCode);
                 
             } catch (e) {
                 return false;
@@ -128,6 +121,31 @@ function applyDoTransaction(data) {
             return false;
         }
     });
+
+    //$.ajax({
+    //    type: 'Post',
+    //    url: '../../Handlers/eForm106.ashx?DateFormat=text&method=DoTransactionFRM106',
+    //    async: false,
+    //    data: JSON.stringify(data['FormData']),
+    //    success: function (resultFrm106) {
+
+    //        try {
+    //            var data = JSON.parse(resultFrm106);
+    //            //將要寫入的資料補充進去
+    //            //TOPCO.setFormValue('FRM106', 'AfterInsertContractCode', resultFrm106);
+
+    //        } catch (e) {
+    //            return false;
+    //        }
+
+    //        TOPCO.showLoading(false);
+    //    },
+    //    error: function (jqXHR, textStatus, errorThrown) {
+    //        TOPCO.showLoading(false);
+    //        return false;
+    //    }
+    //});
+
     return true;
 }
 

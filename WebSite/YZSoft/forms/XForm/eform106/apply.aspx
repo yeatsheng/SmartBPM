@@ -497,17 +497,40 @@
                 lblContractUseTimes.Visible = false;
                 lblFilerNo.Visible = false;
                 atcFilerNo.Visible = false;
-                if (Request["tid"] != null) //退件
+                if (Request["tid"] != null) // 退件
                 {
                     hfDataTid.Value = Request["tid"].ToString();
-                    //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
-                    if (bpStation.Equals("B") || bpStation.Equals("A")|| bpStation.Equals(""))
+                    // 如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
+                    if (bpStation.Equals("B") || bpStation.Equals("A") || bpStation.Equals(""))
                     {
-                        srv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
-                        //刪除
+                        var deletedId = srv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
+        
+                        // 检查返回的值是否有效
+                        if (deletedId != 0)
+                        {
+                            // 可以进行转换
+                            decimal lastDeletedId = Convert.ToDecimal(deletedId);
+                            // 其他操作...
+                        }
+                        else
+                        {
+                            // 处理无效的返回值
+                        }
                     }
-
                 }
+
+
+                //if (Request["tid"] != null) //退件
+                //{
+                //    hfDataTid.Value = Request["tid"].ToString();
+                //    //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
+                //    if (bpStation.Equals("B") || bpStation.Equals("A")|| bpStation.Equals(""))
+                //    {
+                //        srv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
+                //        //刪除
+                //    }
+
+                //}
 
             }
 

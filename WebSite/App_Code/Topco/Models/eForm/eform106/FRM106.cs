@@ -15,8 +15,8 @@ public class FRM106
     public string ContractUseTimes { get; set; }
 
     public string ContractRequirementId { get; set; }
-    
 
+    public string AfterInsertContractCode { get; set; }
     /// <summary>
     /// 會簽人員關卡所有簽核人，工號以分號間隔開，ex:02042;xxxx
     /// </summary>

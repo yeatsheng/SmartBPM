@@ -311,76 +311,26 @@ GROUP BY FormInstID
         }
     }
 
-
-    //「需求（上傳審閱文件）」非選擇"既有合約(續約、增補、終止)-接續前一案號"且(退回申請人(啟單頁面) 或退回會簽人員(A) 關卡或退回法務主管(B) 關卡)：刪除合約資料
-    public decimal DELETE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
-    {
-        try
-        {
-            decimal lastDeletedId = 0; // 初始化為0
-
-            var sql = @"
-            DELETE FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] 
-            OUTPUT DELETED.Code -- 返回已刪除資料的ContractID
-            WHERE[Code] = @Code AND[CoCode] = @CoCode";
-
-            foreach (var detail in formData.FRM106_D1)
-            {
-                var sqlParams = new
-                {
-                    /*Title = formData.FRM106.ContractName,*/ // 如果選擇保密合約，ContractName就是空
-                    //Code = formData.FRM106.ContractName,
-                    Code = "TEST",
-                    CoCode = formData.APP_EFORM_COMMON.Cocode,
-                };
-
-                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-                {
-                    lastDeletedId = Convert.ToDecimal(ee.ExecuteScalar(sql, sqlParams));
-
-                    //lastDeletedId = ee.ExecuteScalar<decimal>(sql, sqlParams);
-                    // 执行删除操作并将返回的ContractID赋值给lastDeletedId
-                }
-            }
-
-            return lastDeletedId; // 返回最后一次删除操作的ContractID
-        }
-        catch (Exception ex)
-        {
-            //_logSrv.Log(LogLevel.Information, ex);
-        }
-        return 0; // 删除操作失败时返回0
-    }
-
-
-    //public decimal DELETE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
+    //private string lastInsertedCode = null; // 在类级别定义 lastInsertedCode 变量
+    //public string INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     //{
     //    try
     //    {
-    //        decimal lastDeletedId = 0; // 初始化為0
+    //        //string lastInsertedCode = null; // 初始化為null
 
     //        var insertSql = @"
-    //        INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
-    //        -- (這裡放入你的插入列和值)
-    //        OUTPUT INSERTED.ContractID -- 返回插入資料的ContractID
-    //        VALUES (@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);";
+    //    DECLARE @InsertedCode NVARCHAR(255); -- 声明一个变量来存储插入的 Code 值
 
+    //    INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+    //    ([Title], [CurrentVersion], [CoCode], [ApplyDeptNo], [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
+    //    VALUES (@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);
 
-    //        //lastInsertedCode
+    //    SET @InsertedCode = (SELECT TOP 1 Code FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE [Title] = @Title AND [CoCode] = @CoCode ORDER BY [Code] DESC);
 
-    //        var deleteSql = @"
-    //        DELETE FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
-    //        OUTPUT DELETED.Code -- 返回已刪除資料的ContractID
-    //        WHERE [Code] = @Code AND [CoCode] = @CoCode;";
+    //    SELECT @InsertedCode;"; // 返回插入的 Code 值
 
     //        foreach (var detail in formData.FRM106_D1)
     //        {
-    //            //var sqlParams = new
-    //            //{
-    //            //    Title = formData.FRM106.ContractName, // 如果選擇保密合約，ContractName就是空
-    //            //    CoCode = formData.APP_EFORM_COMMON.Cocode,
-    //            //    // 其他插入和刪除所需的參數值
-    //            //};
     //            var sqlParams = new
     //            {
     //                Title = formData.FRM106.ContractName,
@@ -400,215 +350,76 @@ GROUP BY FormInstID
     //                EscalationPeriod = "3",
     //                SignetStatus = "4",
     //                XStatus = "0",
-
-    //                XUser = loginUser.UserID,//規格說明寫入目前簽核人，但insert只會發生在關卡b，所以只會寫入01302，導致後續新單撈取案號為空
+    //                XUser = loginUser.UserID,
     //                XUserName = loginUser.UserName,
     //                XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-
-
     //            };
 
     //            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
     //            {
-    //                // 插入新資料
-    //                //var insertedId = ee.ExecuteScalar<decimal>(insertSql, sqlParams);
-    //                object insertedIdObj = ee.ExecuteScalar(insertSql, sqlParams);
-    //                decimal insertedId = 0; // 初始化為0，或者可以使用其他默認值
-
-    //                if (insertedIdObj != null && decimal.TryParse(insertedIdObj.ToString(), out insertedId))
-    //                {
-    //                    // 插入成功並且轉換成功，insertedId 現在包含了返回的 decimal 值
-    //                }
-    //                else
-    //                {
-    //                    // 插入失敗或無法轉換，請處理錯誤
-    //                }
-
-
-    //                // 如果插入成功，再刪除舊資料
-    //                if (insertedId > 0)
-    //                {
-    //                    lastDeletedId = Convert.ToDecimal(ee.ExecuteScalar(deleteSql, sqlParams));
-    //                    //lastDeletedId = ee.ExecuteScalar<decimal>(deleteSql, sqlParams);
-    //                }
-
+    //                // 執行插入操作並獲取已插入的Code值
+    //                lastInsertedCode = ee.ExecuteScalar<string>(insertSql, sqlParams);
+    //                //執行的地方也要改用ee.ExecuteScalar(sql, sqlParams);這種有回傳值的 單純execute不會回傳值
     //            }
     //        }
 
-    //        return lastDeletedId; // 返回最後一次刪除操作的ContractID
+    //        return lastInsertedCode; // 返回最後一次插入操作的Code值
     //    }
     //    catch (Exception ex)
     //    {
     //        //_logSrv.Log(LogLevel.Information, ex);
     //    }
-    //    return 0; // 刪除操作失敗時返回0
+    //    return null; // 插入操作失敗時返回null
     //}
 
-    public string INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
-    {
-        try
-        {
-            string lastInsertedCode = null; // 初始化為null
-
-            var insertSql = @"
-            INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
-            ([Title], [CurrentVersion], [CoCode], [ApplyDeptNo], [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
-            OUTPUT INSERTED.Code -- 返回插入資料的Code
-            INTO #InsertedContractCode
-            VALUES (@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);
-            
-            SELECT TOP 1 Code FROM #InsertedContractCode;";
-
-            foreach (var detail in formData.FRM106_D1)
-            {
-                var sqlParams = new
-                {
-                    Title = formData.FRM106.ContractName,
-                    Object = detail.OtherSideFullName,
-                    CurrentVersion = "1",
-                    CoCode = formData.APP_EFORM_COMMON.Cocode,
-                    ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                    ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
-                    ApplyUser = formData.FRM106.SalesmanEmpNo,
-                    ApplyUserName = formData.FRM106.SalesmanEmpName,
-                    LegalTaker = formData.FRM106.LegalEmpNo,
-                    LegalTakerName = formData.FRM106.LegalEmpName,
-                    ApplyDate = DateTime.Now.Date,
-                    Type = "1",
-                    Memo = string.Empty,
-                    EscalationDate = null as DateTime?,
-                    EscalationPeriod = "3",
-                    SignetStatus = "4",
-                    XStatus = "0",
-                    XUser = loginUser.UserID,
-                    XUserName = loginUser.UserName,
-                    XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-                };
-
-                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-                {
-                    // 執行插入操作並獲取已插入的Code值
-                    lastInsertedCode = ee.ExecuteScalar<string>(insertSql, sqlParams);
-                }
-            }
-
-            return lastInsertedCode; // 返回最後一次插入操作的Code值
-        }
-        catch (Exception ex)
-        {
-            //_logSrv.Log(LogLevel.Information, ex);
-        }
-        return null; // 插入操作失敗時返回null
-    }
-
-
-
-
-    //public bool DELETE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
+    ////「需求（上傳審閱文件）」非選擇"既有合約(續約、增補、終止)-接續前一案號"且(退回申請人(啟單頁面) 或退回會簽人員(A) 關卡或退回法務主管(B) 關卡)：刪除合約資料
+    //public decimal DELETE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     //{
     //    try
     //    {
-    //        var sql = @"
-    //                DELETE FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE[Title] = @Title AND[CoCode] = @CoCode
+    //        decimal lastDeletedId = 0; // 初始化為0
 
-    //";
+    //        var sql = @"
+    //        DELETE FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]       
+    //        WHERE[Code] = @Code AND [CoCode] = @CoCode";
+
     //        foreach (var detail in formData.FRM106_D1)
     //        {
     //            var sqlParams = new
     //            {
-    //                Title = formData.FRM106.ContractName, //如果選擇保密合約，ContractName就是空
+    //                /*Title = formData.FRM106.ContractName,*/ // 如果選擇保密合約，ContractName就是空
+    //                //Code = formData.FRM106.ContractName,
+    //                //Code = "TEST",
+    //                Code = lastInsertedCode, // 使用上一次插入操作返回的Code值
     //                CoCode = formData.APP_EFORM_COMMON.Cocode,
     //            };
 
     //            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
     //            {
-    //                return ee.Execute(sql, sqlParams) > 0;
+    //                lastDeletedId = Convert.ToDecimal(ee.ExecuteScalar(sql, sqlParams));
+
+    //                //lastDeletedId = ee.ExecuteScalar<decimal>(sql, sqlParams);
+    //                // 执行删除操作并将返回的ContractID赋值给lastDeletedId
     //            }
     //        }
+
+    //        return lastDeletedId; // 返回最后一次删除操作的ContractID
     //    }
     //    catch (Exception ex)
     //    {
     //        //_logSrv.Log(LogLevel.Information, ex);
     //    }
-    //    return false;
+    //    return 0; // 删除操作失败时返回0
     //}
 
 
-    //法務主管(B)關卡且「合約案號」為空：送單後寫入合約資料
+    
+
+    
 
 
 
-    //    public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
-    //    {
-    //        try
-    //        {
-    //            var sql = @"
-    //                INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]([Title], [CurrentVersion], [CoCode], [ApplyDeptNo], 
-    //[ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], 
-    //[SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
-    //VALUES(@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, 
-    //@ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, 
-    //@SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime)
-
-    //";
-
-    //            foreach (var detail in formData.FRM106_D1)
-    //            {
-    //                var sqlParams = new
-    //                {
-    //                    Title = formData.FRM106.ContractName,
-    //                    Object = detail.OtherSideFullName,
-    //                    CurrentVersion = "1",
-    //                    CoCode = formData.APP_EFORM_COMMON.Cocode,
-    //                    ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-    //                    ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
-    //                    ApplyUser = formData.FRM106.SalesmanEmpNo,
-    //                    ApplyUserName = formData.FRM106.SalesmanEmpName,
-    //                    LegalTaker = formData.FRM106.LegalEmpNo,
-    //                    LegalTakerName = formData.FRM106.LegalEmpName,
-    //                    ApplyDate = DateTime.Now.Date,
-    //                    Type = "1",
-    //                    Memo = string.Empty,
-    //                    EscalationDate = null as DateTime?,
-    //                    EscalationPeriod = "3",
-    //                    SignetStatus = "4",
-    //                    XStatus = "0",
-
-    //                    XUser = loginUser.UserID,//規格說明寫入目前簽核人，但insert只會發生在關卡b，所以只會寫入01302，導致後續新單撈取案號為空
-    //                    XUserName = loginUser.UserName,
-    //                    XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-
-
-    //                };
-
-    //                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //                {
-    //                    return ee.Execute(sql, sqlParams) > 0;
-    //                    //var result = ee.Execute(sql, sqlParams);
-    //                    //if (result > 0)
-    //                    //{
-    //                    //    // 插入成功，獲取識別值
-    //                    //    //var lastInsertedId = ee.ExecuteScalar<decimal>("SELECT SCOPE_IDENTITY()");
-    //                    //    var lastInsertedId = ee.ExecuteScalar("SELECT SCOPE_IDENTITY()");
-
-    //                    //    return lastInsertedId();
-    //                    //}
-    //                    //else
-    //                    //{
-    //                    //    return 0; // 插入失敗
-    //                    //}
-
-    //                }
-    //            }
-    //        }
-    //        catch (Exception ex)
-    //        {
-    //            //_logSrv.Log(LogLevel.Information, ex);
-    //        }
-    //        return false;
-    //    }
-
-    //法務主管(B)關卡 且 「需求」選擇”既有合約(續約、增補、終止)-接續前一案號”：送單後更新合約的用印狀態為4(審核中)
+   
     public bool UPDATE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
         try
@@ -643,5 +454,126 @@ GROUP BY FormInstID
         return false;
     }
 
+
+
+    //private string lastInsertedCode = null; // Declare it at the class level
+
+    public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
+    {
+        string lastInsertedCode = null; // 在方法的開頭定義
+
+        try
+        {
+            var insertSql = @"
+        DECLARE @InsertedCode NVARCHAR(255); -- 声明一个变量来存储插入的 Code 值
+        INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+        ([Title], [CurrentVersion], [CoCode], [ApplyDeptNo], [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
+        VALUES (@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);
+       
+SET @InsertedCode = 
+(SELECT TOP 1 Code FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] 
+WHERE [Title] = @Title AND [CoCode] = @CoCode ORDER BY [Code] DESC);
+
+        SELECT @InsertedCode;"; // 返回插入的 Code 值
+
+//SELECT SCOPE_IDENTITY();
+            foreach (var detail in formData.FRM106_D1)
+            {
+                var sqlParams1 = new
+                {
+                    Title = formData.FRM106.ContractName,
+                    Object = detail.OtherSideFullName,
+                    CurrentVersion = "1",
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                    ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
+                    ApplyUser = formData.FRM106.SalesmanEmpNo,
+                    ApplyUserName = formData.FRM106.SalesmanEmpName,
+                    LegalTaker = formData.FRM106.LegalEmpNo,
+                    LegalTakerName = formData.FRM106.LegalEmpName,
+                    ApplyDate = DateTime.Now.Date,
+                    Type = "1",
+                    Memo = string.Empty,
+                    EscalationDate = null as DateTime?,
+                    EscalationPeriod = "3",
+                    SignetStatus = "4",
+                    XStatus = "0",
+                    XUser = loginUser.UserID,
+                    XUserName = loginUser.UserName,
+                    XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                };
+
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+                {
+                    lastInsertedCode = ee.ExecuteScalar<string>(insertSql, sqlParams1);
+                }
+
+            }
+
+
+            //UPDATE FRM106
+            //SET AfterInsertContractCode = '20230999'
+            //WHERE CoCode = 'A' AND FormInstID = 'A.106.23.00237';
+
+            var updatesql = @"
+            UPDATE [TOPCO_BPM].[dbo].[FRM106]
+            SET [AfterInsertContractCode] = @InsertedCode
+            WHERE [FormInstID] = @FormInstID AND [CoCode] = @CoCode
+        ";
+
+            var sqlParams = new
+            {
+                FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                CoCode = formData.APP_EFORM_COMMON.Cocode,
+                InsertedCode = lastInsertedCode,
+
+            };
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                return ee.Execute(updatesql, sqlParams) > 0;
+            }
+
+        }
+        catch (Exception ex)
+        {
+            //_logSrv.Log(LogLevel.Information, ex);
+        }
+        //return lastInsertedCode;
+        return false;
+    }
+
+    public decimal DELETE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
+    {
+        try
+        {
+            decimal lastDeletedId = 0; // 初始化為0
+
+            var sql = @"
+        DELETE FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]       
+        WHERE[Code] = @Code AND [CoCode] = @CoCode";
+
+            foreach (var detail in formData.FRM106_D1)
+            {
+                var sqlParams = new
+                {
+                    Code = formData.FRM106.AfterInsertContractCode, // 本次新增欄位
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                };
+
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+                {
+                    lastDeletedId = Convert.ToDecimal(ee.ExecuteScalar(sql, sqlParams));
+                }
+            }
+
+            return lastDeletedId; // 返回最后一次删除操作的ContractID
+        }
+        catch (Exception ex)
+        {
+            //_logSrv.Log(LogLevel.Information, ex);
+        }
+        return 0; // 删除操作失败时返回0
+    }
 
 }
