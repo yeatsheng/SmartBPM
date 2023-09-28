@@ -378,6 +378,8 @@
                                                 <div id="divFormData">
                                                     <aspxform:XDropDownList ID="ddlFormInstID" runat="server" CssClass="w-75"></aspxform:XDropDownList>
                                                     <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_Choose", "選擇")%></button>
+                                                    <div id="divworkitem" class="d-none"></div>
+                                                    <div id="divworktype" class="d-none"></div>
                                                 </div>
                                             </td>
                                         </tr>
@@ -418,7 +420,7 @@
                                                         <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidOldWeekNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidProjectNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <div id="divdata" class="d-none"></div>
+                                                        <div id="divdata" class="d-none"></div>                                                        
                                                     </div>
                                                 </div>
                                                 <table class="table table-bordered h-100" id="tableD2" runat="server">

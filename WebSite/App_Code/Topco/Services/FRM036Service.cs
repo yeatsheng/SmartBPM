@@ -812,17 +812,17 @@ public class FRM036Service
             }
             var sqlParams = new { cocode = cocode, empno = empno, docdate = date, projno = projno, reportno = reportno };
             var result = ee.ExecuteDataTable(sql, sqlParams);
-            DataColumn dc = new DataColumn();
-            DataColumn dd = new DataColumn();
-            dc.ColumnName = "LAYER_DESC1";
-            dd.ColumnName = "LAYER_DESC2";
-            result.Columns.Add(dc);
-            result.Columns.Add(dd);
-            foreach (DataRow row in result.Rows)
-            {
-                row["LAYER_DESC1"] = GetWorkItemName(cocode, empno, row["JOB_TYPE"].ToString(), loginUser.UserPwd);
-                row["LAYER_DESC2"] = GetWorkTypeName(cocode, empno, row["JOB_TYPE"].ToString(), row["WK_TYPE"].ToString(), loginUser.UserPwd);
-            }
+            //DataColumn dc = new DataColumn();
+            //DataColumn dd = new DataColumn();
+            //dc.ColumnName = "LAYER_DESC1";
+            //dd.ColumnName = "LAYER_DESC2";
+            //result.Columns.Add(dc);
+            //result.Columns.Add(dd);
+            //foreach (DataRow row in result.Rows)
+            //{
+            //    row["LAYER_DESC1"] = GetWorkItemName(cocode, empno, row["JOB_TYPE"].ToString(), loginUser.UserPwd);
+            //    row["LAYER_DESC2"] = GetWorkTypeName(cocode, empno, row["JOB_TYPE"].ToString(), row["WK_TYPE"].ToString(), loginUser.UserPwd);
+            //}
             return result;
         }
     }
@@ -997,6 +997,7 @@ public class FRM036Service
     /// <returns></returns>
     public DataTable GetWorkItems(UserInfoModel loginUser)
     {
+        var stopwatch = Stopwatch.StartNew();
         var result = string.Empty;
         var dt = new DataTable();
         dt.Clear();
@@ -1040,7 +1041,8 @@ public class FRM036Service
             _logSrv.Log(LogLevel.Information, ex);
         }
 
-
+        stopwatch.Stop();
+        _logSrv.Log(LogLevel.Information, "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
         return dt;
     }
     /// <summary>
@@ -1051,13 +1053,16 @@ public class FRM036Service
     /// <returns></returns>
     public DataTable GetWorkTypes(UserInfoModel loginUser,string workitemno,string projno)
     {
+        var stopwatch = Stopwatch.StartNew();
+        workitemno = workitemno == "0" ? "" : workitemno;
+        projno = projno == "0" ? "" : projno;
         var result = string.Empty;
         var cocode = loginUser.CoCode;
         var dt = new DataTable();
         dt.Clear();
         dt.Columns.Add("LAYER_NO2");
         dt.Columns.Add("LAYER_DESC2");
-        dt.Columns.Add("SetNo");
+        dt.Columns.Add("SETNO");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var APIName = cocode.Equals("Z") ? "GetZWorkTypes" : "GetWorkTypes";
@@ -1086,7 +1091,7 @@ public class FRM036Service
                             DataRow row = dt.NewRow();
                             row["LAYER_NO2"] = cocode.Equals("Z") ? item.NO : item.LAYER_NO2;
                             row["LAYER_DESC2"] = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
-                            row["SetNo"] = cocode.Equals("Z") ? item.SetNo : "";
+                            row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
                             dt.Rows.Add(row);
                         }
                     }
@@ -1102,7 +1107,8 @@ public class FRM036Service
             _logSrv.Log(LogLevel.Information, ex);
         }
 
-
+        stopwatch.Stop();
+        _logSrv.Log(LogLevel.Information, "GetWorkTypes所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
         return dt;
     }
     /// <summary>
@@ -1856,7 +1862,7 @@ class WorkTypes
     public string LAYER_DESC2 { get; set; }
     public string NO { get; set; }
     public string DSC { get; set; }
-    public string SetNo { get; set; }
+    public string SETNO { get; set; }
 }
 
 class OriSignUsers

@@ -292,6 +292,7 @@ function SystemValueChange(val, e, target) {
     if (val === '3') {
         $('input[name=rblReportClass]')[0].checked = true;
         $('.Report').removeClass('d-none');
+        GetWorkItemsAllData();
     }
     else {
         $('input[name=rblReportClass]').prop('checked', false);
@@ -499,8 +500,8 @@ function ChangeControlTypeValueChange(val, type, e, target) {
                         $(target).parent().find('#ddlChangeData3').removeClass('d-none');
                 }
                 if (val == '3') {
-                    $(target).parent().find('#ddlChangeData3').removeClass('d-none');
                     GetWorkItems(target);
+                    $(target).parent().find('#ddlChangeData3').removeClass('d-none');
                 }
                 if (val == '4') {
                     return true;
@@ -551,6 +552,8 @@ function ReportClassValueChange(val, e, target) {
             $('#lblWeekTitle').addClass('d-none');
             $('#divWeekNoShow').removeClass('d-none');
             $('#divD1').addClass('d-none');
+            if (val === '3' || val === '4')
+                GetWorkTypesAllData();
         }
         else if (val === '2') {
             $('#divWeekNoShow').addClass('d-none');
@@ -1111,8 +1114,8 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
         return;
 
     $.each(data, function (k, v) {
-        var workitemdata = v.JOB_TYPE + '-' + v.LAYER_DESC1;
-        var worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
+        var workitemdata = v.JOB_TYPE;
+        var worktypedata = v.WK_TYPE;
         resultjobtype.add({ workitemdata : workitemdata , serino : v.SERINO , seq : v.SEQ });
         resultmemojob.add({ workmemojobdata: v.MEMO_JOB, serino: v.SERINO });
         resultmemomate.add({ workmemomatedata: v.MEMO_MATE, serino: v.SERINO });
@@ -1124,8 +1127,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
         $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
         if (systemsubid === '3') {
             resultjobtype.forEach(function (value) {
-                var resultworkitemdata = value.workitemdata.split('-');
-                $(target).find('select').append($('<option>').val(resultworkitemdata[0]).text('(' + value.seq + ') ' + value.workitemdata).attr('serino', value.serino).attr('seq', value.seq));
+                $(target).find('select').append($('<option>').val(value.workitemdata).text('(' + value.seq + ') ' + value.workitemdata + '-' + GetWorkItemName(value.workitemdata)).attr('serino', value.serino).attr('seq', value.seq));
             });
             if (oldjobtype !== undefined && oldjobtype !== '')
                 $(target).find('select').find('option[seq=' + reportseq + ']').attr('selected', true);
@@ -1301,30 +1303,67 @@ function GetProjects(target, querydate, val) {
     });
 }
 //取得異動資料工作項目
-function GetWorkItems(target,val) {
-    $(target).find('select').empty();
-    $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
+function GetWorkItemsAllData() {
     TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetWorkItems',
         success: function (result) {
-            var data = JSON.parse(result);
-
-            $.each(data, function (k, v) {
-                $(target).find('select').append($('<option>').val(v.LAYER_NO1).text(v.LAYER_NO1 + '-' + v.LAYER_DESC1));
+            var div = $('#divworkitem');
+            jQuery.data(div, {
+                resultdata: result
             });
+            $(div).text(jQuery.data(div).resultdata);
             TOPCO.showLoading(false);
-            if (val === undefined || val === '')
-                $(target).find('select').val('0');
-            else
-                $(target).find('select').val(val);
         },
         error: function (jqXHR, textStatus, errorThrown) {
             TOPCO.showLoading(false);
             alert(queryFormError);
         }
     });
+}
+function GetWorkItems(target, val) {
+    $(target).find('select').empty();
+    $(target).find('select').append($('<option>').val('').text(validateMsg['Choose']));
+    var data = $('#divworkitem').text();
+    if (data != '')
+        var workitemdata = JSON.parse(data);
+    else
+        return;
+    //TOPCO.showLoading();
+    //$.ajax({
+    //    type: 'Get',
+    //    url: '../../Handlers/eForm036.ashx?method=GetWorkItems',
+    //    success: function (result) {
+    //        var data = JSON.parse(result);
+
+    $.each(workitemdata, function (k, v) {
+        $(target).find('select').append($('<option>').val(v.LAYER_NO1).text(v.LAYER_NO1 + '-' + v.LAYER_DESC1));
+    });
+/*            TOPCO.showLoading(false);*/
+    if (val === undefined || val === '')
+        $(target).find('select').val('0');
+    else
+        $(target).find('select').val(val);       
+    //    },
+    //    error: function (jqXHR, textStatus, errorThrown) {
+    //        TOPCO.showLoading(false);
+    //        alert(queryFormError);
+    //    }
+    //});
+}
+function GetWorkItemName(workitemno) {
+    var result;
+    var data = $('#divworkitem').text();
+    if (data != '')
+        var workitemdata = JSON.parse(data);
+    else
+        return;    
+    $.each(workitemdata, function (k, v) {
+        if (workitemno === v.LAYER_NO1)
+            result = v.LAYER_DESC1;
+    });
+    return result;
 }
 //原始資料工作類別連動
 function SourceValueChange(val, worktype, e, target,reportseq) {
@@ -1344,7 +1383,7 @@ function SourceValueChange(val, worktype, e, target,reportseq) {
             var worktypedata = '';
             if (systemsubid === '3') {
                 if (v.JOB_TYPE == val && val != '' && v.SEQ === seq)
-                    worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
+                    worktypedata = v.WK_TYPE + '-' + GetWorkTypeName(v.WK_TYPE, $(target));
             }
             else {
                 //if (val != '') {
@@ -1353,7 +1392,7 @@ function SourceValueChange(val, worktype, e, target,reportseq) {
                 //}
                 //else {
                     //if (v.WK_TYPE == worktype)
-                worktypedata = v.WK_TYPE + '-' + v.LAYER_DESC2;
+                worktypedata = v.WK_TYPE + '-' + GetWorkTypeName(v.WK_TYPE, $(target),v.JOB_TYPE);
                 $(target).parent().find('#hidReportSeriNo input').val(v.SERINO);
                 //}   
             }
@@ -1492,6 +1531,46 @@ function NewProjectValueChange(val, e, target) {
         $(target).find('input').val('');
     return true;
 }
+function GetWorkTypesAllData() {
+    var workitem = '0';
+    var projno = '0';
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + workitem + '&ProjNo=' + projno,
+        success: function (result) {
+            var div = $('#divworktype');
+            jQuery.data(div, {
+                resultdata: result
+            });
+            $(div).text(jQuery.data(div).resultdata);
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+}
+function GetWorkTypeName(worktypeno, target , setno) {
+    var result;
+    var data = $('#divworktype').text();
+    if (data != '')
+        var worktypedata = JSON.parse(data);
+    else
+        return;
+    $.each(worktypedata, function (k, v) {
+        if (setno === undefined || setno === '') {
+            if (worktypeno === v.LAYER_NO2)
+                result = v.LAYER_DESC2;
+        }
+        else {
+            if (worktypeno === v.LAYER_NO2 && setno === v.SETNO)
+                result = v.LAYER_DESC2;
+        }
+    });
+    return result;
+}
 //取得異動資料工作類別
 function GetWorkTypes(workitem, target, projno, val) {
     $(target).find('select').empty();
@@ -1509,7 +1588,7 @@ function GetWorkTypes(workitem, target, projno, val) {
 
             $.each(data, function (k, v) {
                 if (v.LAYER_NO2 !== undefined)
-                    $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2).attr('setno', v.SetNo));
+                    $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2).attr('setno', v.SETNO));
             });
             TOPCO.showLoading(false);
             if (val === undefined || val === '')
