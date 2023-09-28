@@ -1,4 +1,4 @@
-﻿<%@ WebHandler Language="C#" Class="eFormPRG" %>
+﻿<%@ WebHandler Language="C#" Class="erpPRG" %>
 
 
 using System.Web;
@@ -26,7 +26,7 @@ public class erpPRG : YZServiceHandler
         var forminstid = request.GetString("forminstid", string.Empty);
         var docType = request.GetString("docType", string.Empty);
 
-        var html = _shareSrv.ConvertUserCtrlToHtml("/eformPRG/MasterView.ascx", new
+        var html = _shareSrv.ConvertUserCtrlToHtml("/erpPRG/MasterView.ascx", new
         {
             CoCode = cocode,
             FormInstID = forminstid,

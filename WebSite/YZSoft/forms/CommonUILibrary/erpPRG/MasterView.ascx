@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="MasterView.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_eformPRG_MasterView" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="MasterView.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_erpPRG_MasterView" %>
 
 <div class="row TBborder">
     <div class="col-12 Title bg-gray LineR"><%= PageLangs.Get("PurchasingReason", "請購事由") %></div>

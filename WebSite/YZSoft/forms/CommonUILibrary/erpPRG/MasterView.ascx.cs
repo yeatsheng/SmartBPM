@@ -7,7 +7,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Topco.DAL.Services.DB;
 
-public partial class YZSoft_forms_CommonUILibrary_eformPRG_MasterView : BaseUserControl
+public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserControl
 {
     private readonly ERPService _erpSrv;
     private readonly ERPPRGService _frmmSrv;
@@ -17,7 +17,7 @@ public partial class YZSoft_forms_CommonUILibrary_eformPRG_MasterView : BaseUser
     public string FormInstID { get; set; }
     public string DocType { get; set; }
 
-    public YZSoft_forms_CommonUILibrary_eformPRG_MasterView()
+    public YZSoft_forms_CommonUILibrary_erpPRG_MasterView()
     {
         _erpSrv = new ERPService(LoginUser.Language);
         _dbSrv = new DbService();

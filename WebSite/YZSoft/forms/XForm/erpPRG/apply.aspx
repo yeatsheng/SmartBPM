@@ -72,30 +72,6 @@
                     TOPCO.gotoWebGUI(url);
                     return;
                 }
-
-                //var params = {
-                //    cocode: data.Cocode,
-                //    forminstid: data.FormInstID,
-                //    docType: data.DocType,
-                //};
-                //TOPCO.showLoading(true);
-                //$.ajax({
-                //    type: 'Get',
-                //    url: '../../Handlers/eFormPRG.ashx?DateFormat=text&method=View',
-                //    async: true,
-                //    data: params,
-                //    success: function (data) {
-                //        var $target = $('div#divResult');
-                //        $target.html('');
-                //        $target.html($(TOPCO.convertToHTML(data)));
-                //        TOPCO.showLoading(false);
-                //    },
-                //    error: function (jqXHR, textStatus, errorThrown) {
-                //        console.log(errorThrown);
-                //        TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
-                //        TOPCO.showLoading(false);
-                //    }
-                //});
             });
         </script>
     </form>
