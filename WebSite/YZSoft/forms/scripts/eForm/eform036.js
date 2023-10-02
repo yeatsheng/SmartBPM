@@ -292,7 +292,8 @@ function SystemValueChange(val, e, target) {
     if (val === '3') {
         $('input[name=rblReportClass]')[0].checked = true;
         $('.Report').removeClass('d-none');
-        GetWorkItemsAllData();
+        if (YZSoft.LoginUser.CoCode === 'H')
+            GetWorkItemsAllData();
     }
     else {
         $('input[name=rblReportClass]').prop('checked', false);
