@@ -130,7 +130,7 @@
         lblFaceDTitle5_2.Text = dtMBOFaceD.Rows[0]["abs07_score"].ToString();
         lblFaceDTitle6_2.Text = dtMBOFaceD.Rows[0]["non_leave_score"].ToString();
 
-        hidStation.Text = srv.GetaStation(formData);
+        hidStation.Text = srv.GetaStation(formData,LoginUser.UserID);
     }
 </script>
 <!DOCTYPE html>
@@ -146,7 +146,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20230911111122121132121"></script>
+    <script src="../../scripts/eForm/eform048.js?202309111"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
     .hidden {

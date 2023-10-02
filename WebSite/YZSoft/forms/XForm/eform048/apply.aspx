@@ -129,7 +129,7 @@
         lblFaceDTitle4_2.Text = dtMBOFaceD.Rows[0]["abs06_score"].ToString();
         lblFaceDTitle5_2.Text = dtMBOFaceD.Rows[0]["abs07_score"].ToString();
         lblFaceDTitle6_2.Text = dtMBOFaceD.Rows[0]["non_leave_score"].ToString();
-        hidStation.Text = srv.GetaStation(formData);
+        hidStation.Text = srv.GetaStation(formData,LoginUser.UserID);
     }
 </script>
 <!DOCTYPE html>
@@ -145,7 +145,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?202309111111121211111211111112"></script>
+    <script src="../../scripts/eForm/eform048.js?2023091111"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
@@ -254,7 +254,7 @@
                                                 <td class="tg-0pky bg-yellow align-middle">
                                                     <aspxform:XTextBox ID="txtself_score" Name="score" TextAlign="Right" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#string.IsNullOrEmpty(Eval("self_score").ToString())? "":Convert.ToDouble(Eval("self_score")).ToString() %>' onchange="CalSelf_Score()"></aspxform:XTextBox>
                                                 </td>
-                                                <td class="tg-0pky bg-red"><%#Eval("manager_score") %></td>
+                                                <td class="tg-0pky bg-red align-middle"><%#string.IsNullOrEmpty(Eval("manager_score").ToString())? "":Convert.ToDouble(Eval("manager_score")).ToString() %></td>
                                                 <td class="tg-0pky Tb-middle">
                                                     <aspxform:XLabel name="weight" runat="server" CssClass="font-LBlue FS20" Text='<%#Eval("s_weight") %>'></aspxform:XLabel>
                                                         %
@@ -352,11 +352,11 @@
                                                 <td class="tg-0pky Tb-middle"><%#Eval("Obj_des") %></textarea></td>
                                                 <td class="tg-0pky Tb-middle"><%#Eval("KPI_des") %></td>
                                                 <td class="tg-0pky bg-light-gray Tb-middle"><%#Convert.ToDouble(Eval("auto_score")).ToString() %></td>
-                                                <td class="tg-0pky bg-yellow">
+                                                <td class="tg-0pky bg-yellow align-middle">
                                                    
                                                     <aspxform:XTextBox ID="txtself_score" Name="score" runat="server" TextAlign="Right" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#string.IsNullOrEmpty(Eval("self_score").ToString())? "":Convert.ToDouble(Eval("self_score")).ToString() %>' onchange="CalSelf_Score()"></aspxform:XTextBox>
                                                 </td>
-                                                <td class="tg-0pky bg-red Tb-middle"><%#Eval("manager_score") %></td>
+                                                <td class="tg-0pky bg-red Tb-middle"><%#string.IsNullOrEmpty(Eval("manager_score").ToString())? "":Convert.ToDouble(Eval("manager_score")).ToString() %></td>
                                                 <td class="tg-0pky Tb-middle">
                                                     <aspxform:XLabel name="weight" runat="server" CssClass="font-LBlue FS20" Text='<%#Eval("s_weight") %>'></aspxform:XLabel>%
                                                 </td>
@@ -714,7 +714,7 @@
                                <aspxform:XTextBox ID="hidObj_class" runat="server" HiddenInput="true"></aspxform:XTextBox>
                            </td>
                            <td class="tg-0pky bg-LYellow">
-                                <aspxform:XTextBox ID="txtObj_Comment" runat="server"  CssClass="form-control BPMelementA w-100"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtObj_Comment" runat="server"  CssClass="form-control BPMelementA w-100 ContentB"></aspxform:XTextBox>
                            </td>
                        </tr>
                       

@@ -20,7 +20,7 @@
             TOPCO.setFormValue('FRM048', key, val);
         }
     }
-
+   // TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM206.Topic);
     return true;
 }
 function approveDoTransaction(data) {
@@ -190,19 +190,22 @@ function CalSelf_Score() {
         var realval = Number(score[i].value);
         if (score[i].value != '') {
             if (isNaN(realval) == true) {
-                score[i].value = "0";
+                score[i].value = "";
             }
         }
         else {
-            score[i].value = "0";
+            score[i].value = "";
         }
-        $("div[id=txtself_score]").eq(i).find('input')[0].value = score[i].value;
+        if (score[i].value != "") {
+            $("div[id=txtself_score]").eq(i).find('input')[0].value = score[i].value;
+
+            var finishscore = Math.round(Number(score[i].value) * 100) / 100;
+            if (finishscore > 100)
+                finishscore = 100;
+            score[i].value = finishscore;
+            Total.add(finishscore * Number(sWeights[i].innerText) * 0.01);
+        }
         $("div[id=txtself_memo]").eq(i).find('input')[0].value = memo[i].value;
-        var finishscore = Math.round(Number(score[i].value) * 100) / 100;
-        if (finishscore > 100)
-            finishscore = 100;
-        score[i].value = finishscore;
-        Total.add(finishscore * Number(sWeights[i].innerText) * 0.01);
     }
     var Totalscore = Math.round(Number(Total.value()) * 100) / 100;
     $("div[id=lblObj_score]").eq(0).find('span')[0].innerText = Totalscore;
@@ -263,22 +266,24 @@ function CalManager_Score() {
             var realval = Number(score[i].value);
             if (score[i].value != '') {
                 if (isNaN(realval) == true) {
-                    score[i].value = "0";
+                    score[i].value = "";
                 }
             }
             else {
-                score[i].value = "0";
+                score[i].value = "";
             }
-            $("div[id=txtmanager_score]").eq(i).find('input')[0].value = score[i].value;
+            if (score[i].value != "") {
+                $("div[id=txtmanager_score]").eq(i).find('input')[0].value = score[i].value;
+
+                var finishscore = Math.round(Number(score[i].value) * 100) / 100;
+                if (finishscore > 100)
+                    finishscore = 100;
+                score[i].value = finishscore;
+                Total.add(finishscore * Number(sWeights[i].innerText) * 0.01);
+            }
             $("div[id=txtmanager_memo]").eq(i).find('input')[0].value = memo[i].value;
-            var finishscore = Math.round(Number(score[i].value) * 100) / 100;
-            if (finishscore > 100)
-                finishscore = 100;
-            score[i].value = finishscore;
-            Total.add(finishscore * Number(sWeights[i].innerText) * 0.01);
         }
         var Totalscore = Math.round(Number(Total.value()) * 100) / 100;
-        //$("div[id=lblObj_score]").eq(1).find('span')[].innerText = Totalscore;
 
         $("div[id=lblObj_score]").eq(Station.value()).find('span')[0].innerText = Totalscore;
         $("div[id=hidObj_score]").eq(Station.value()).find('input')[0].value = Totalscore;
@@ -308,8 +313,6 @@ function CalManager_Score() {
         else if (TotalNumber < 68 && TotalNumber >= 60) {
             lblclass = "丙";
         }
-
-        //  $("div[id=lblObj_class]").eq(1).find('span')[Station.value()].innerText = lblclass;
 
         $("div[id=lblObj_class]").eq(Station.value()).find('span')[0].innerText = lblclass;
         $("div[id=hidObj_class]").eq(Station.value()).find('input')[0].value = lblclass;

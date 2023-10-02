@@ -37,7 +37,7 @@ public class FRM048Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-    public string GetaStation(Form048Data formData)
+    public string GetaStation(Form048Data formData,string empno)
     {
 
         DataTable D2 = new DataTable();
@@ -51,7 +51,7 @@ public class FRM048Service
 
             for (int i = 0; i < D2.Rows.Count; i++)
             {
-                if (D2.Rows[i]["Obj_score"].ToString() == "")
+                if (D2.Rows[i]["Supervisor"].ToString() == empno)
                 {
                     Doc_seq = i + 1;
                     break;
