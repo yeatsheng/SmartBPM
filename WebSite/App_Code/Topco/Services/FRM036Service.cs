@@ -963,18 +963,26 @@ public class FRM036Service
                 if (jsonTextReader.Read())
                 {
                     var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseData"] != null)
+                    if (!data["ResponseNo"].Equals("0000"))
                     {
-                        var responsedata = data["ResponseData"].ToString();
-                        var resultData = JsonConvert.DeserializeObject<Projects[]>(responsedata);
-                        foreach (var item in resultData)
+                        _logSrv.Log(LogLevel.Information, APIName + "  " + data["ResponseNa"].ToString());
+                    }
+                    else
+                    {
+                        if (data["ResponseData"] != null)
                         {
-                            DataRow row = dt.NewRow();
-                            row["PROJNO"] = item.PROJNO;
-                            row["DSC"] = item.DSC;
-                            dt.Rows.Add(row);
+                            var responsedata = data["ResponseData"].ToString();
+                            var resultData = JsonConvert.DeserializeObject<Projects[]>(responsedata);
+                            foreach (var item in resultData)
+                            {
+                                DataRow row = dt.NewRow();
+                                row["PROJNO"] = item.PROJNO;
+                                row["DSC"] = item.DSC;
+                                dt.Rows.Add(row);
+                            }
                         }
                     }
+
                 }
             }
             else
@@ -1017,16 +1025,23 @@ public class FRM036Service
                 if (jsonTextReader.Read())
                 {
                     var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseData"] != null)
+                    if (!data["ResponseNo"].Equals("0000"))
                     {
-                        var responsedata = data["ResponseData"].ToString();
-                        var resultData = JsonConvert.DeserializeObject<WorkItems[]>(responsedata);
-                        foreach (var item in resultData)
+                        _logSrv.Log(LogLevel.Information, "GetWorkItems  " + data["ResponseNa"].ToString());
+                    }
+                    else
+                    {
+                        if (data["ResponseData"] != null)
                         {
-                            DataRow row = dt.NewRow();
-                            row["LAYER_NO1"] = item.LAYER_NO1;
-                            row["LAYER_DESC1"] = item.LAYER_DESC1;
-                            dt.Rows.Add(row);
+                            var responsedata = data["ResponseData"].ToString();
+                            var resultData = JsonConvert.DeserializeObject<WorkItems[]>(responsedata);
+                            foreach (var item in resultData)
+                            {
+                                DataRow row = dt.NewRow();
+                                row["LAYER_NO1"] = item.LAYER_NO1;
+                                row["LAYER_DESC1"] = item.LAYER_DESC1;
+                                dt.Rows.Add(row);
+                            }
                         }
                     }
                 }
@@ -1082,17 +1097,24 @@ public class FRM036Service
                 if (jsonTextReader.Read())
                 {
                     var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseData"] != null)
+                    if (!data["ResponseNo"].Equals("0000"))
                     {
-                        var responsedata = data["ResponseData"].ToString();
-                        var resultData = JsonConvert.DeserializeObject<WorkTypes[]>(responsedata);
-                        foreach (var item in resultData)
+                        _logSrv.Log(LogLevel.Information, APIName + "  " + data["ResponseNa"].ToString());
+                    }
+                    else
+                    {
+                        if (data["ResponseData"] != null)
                         {
-                            DataRow row = dt.NewRow();
-                            row["LAYER_NO2"] = cocode.Equals("Z") ? item.NO : item.LAYER_NO2;
-                            row["LAYER_DESC2"] = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
-                            row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
-                            dt.Rows.Add(row);
+                            var responsedata = data["ResponseData"].ToString();
+                            var resultData = JsonConvert.DeserializeObject<WorkTypes[]>(responsedata);
+                            foreach (var item in resultData)
+                            {
+                                DataRow row = dt.NewRow();
+                                row["LAYER_NO2"] = cocode.Equals("Z") ? item.NO : item.LAYER_NO2;
+                                row["LAYER_DESC2"] = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
+                                row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
+                                dt.Rows.Add(row);
+                            }
                         }
                     }
                 }
