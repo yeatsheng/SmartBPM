@@ -486,7 +486,7 @@
                 CaseNumber.Visible = true;
                 lblContractUseTimes.Visible = true;
 
-                //PageInit(srv);
+                PageInit(srv);
             }
             if (ContractRequirementId == "3" || ContractRequirementId == "1")
             {
@@ -683,11 +683,13 @@
     <script src="../../scripts/eForm/eform106.js?202300923002"></script>
 
     <style>
-        .XLabel46Style {
+        /*.XLabel46Style {
             margin-left: -240px;
             margin-top: 19px;
  
-        }
+        }*/
+
+
         .divFilerNoStyle { /*立案人div*/
             margin-left: 316px;
             margin-top: 10px;
@@ -1011,20 +1013,17 @@
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-5">
-                                
                                 <aspxform:XTextBox ID="hidContractRequirement" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblContractRequirementId" runat="server" RepeatDirection="Vertical">
                                     <asp:ListItem Value="1" id="rblContractRequirementId_1" type="radio" name="ContractRequirementIdOptions" Text="新約(審閱、撰寫)" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblContractRequirementId_3" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-不接續案號"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblContractRequirementId_2" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-接續前一案號"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                
                             </div>
-                            
+                            <aspxform:XLabel ID="XLabel46" runat="server" Text="(上傳原約)" CssClass="XLabel46Style top-0 start-0" style="color: #831E16"></aspxform:XLabel>
                                                             
 
                             <div class="col-4" >
-                                <aspxform:XLabel ID="XLabel46" runat="server" Text="(上傳原約)" CssClass="XLabel46Style top-0 start-0" style="color: #831E16"></aspxform:XLabel>
                                 <div class="col-4" id="div_title1" >
                                     <aspxform:XLabel ID="lblFilerNo" runat="server" Style="width: 100px; text-align: right;" ></aspxform:XLabel>
                                 </div>
