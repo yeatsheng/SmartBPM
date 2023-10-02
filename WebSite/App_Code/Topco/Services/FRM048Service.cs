@@ -150,17 +150,17 @@ public class FRM048Service
                 other.BeginTransaction();
                 string sql = "";
                 string TimeNow = DateTime.Now.ToString("yyyyMMdd HH:mm:ss");
-                sql = string.Format("UPDATE from dmb005 SET V_START_DATE='{1}', V_STATUS='{2}',V_LAST_UPDATED='{3}',V_LAST_UPDATETIME='{4}',SIGNSELF='{5}',LAST_SIGN='{6}' where obj_no = '{0}'",
-                    FRM048Main.Rows[0]["Obj_no"].ToString(), TimeNow, "N",formData.APP_EFORM_COMMON.ApplyEmpName, TimeNow, D2.Rows[0]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.ApplyEmpNo+"-"+ D2.Rows[0]["Obj_score"].ToString());
+                sql = string.Format("UPDATE dmb005 SET V_START_DATE=sysdate, V_STATUS='{1}',V_LAST_UPDATED='{2}',V_LAST_UPDATEDTIME=sysdate,SIGNSELF='{3}',LAST_SIGN='{4}' where obj_no = '{0}'",
+                    FRM048Main.Rows[0]["Obj_no"].ToString(), "N",formData.APP_EFORM_COMMON.ApplyEmpName, D2.Rows[0]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.ApplyEmpNo+"-"+ D2.Rows[0]["Obj_score"].ToString());
                 other.Execute(sql);
 
                 for (int i = 0; i < D1.Rows.Count; i++)
                 {
-                    sql = string.Format("UPDATE from dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',SERINO='{4}' where obj_no = '{0}' and doc_seq='{1}'",
+                    sql = string.Format("UPDATE dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',SERINO='{4}' where obj_no = '{0}' and doc_seq='{1}'",
                         FRM048Main.Rows[0]["Obj_no"].ToString(), D1.Rows[i]["Doc_seq"].ToString(), D1.Rows[i]["self_score"].ToString(), D1.Rows[i]["self_memo"].ToString(), formData.APP_EFORM_COMMON.FormInstID);
                     other.Execute(sql);
                 }
-                sql = string.Format("UPDATE from dhr625 SET OBJ_SCORE='{1}', OBJ_CLASS='{2}',OBJ_COMMENT='{3}',SERINO='{4}' where obj_no = '{0}' and doc_seq='001'",
+                sql = string.Format("UPDATE dhr625 SET OBJ_SCORE='{1}', OBJ_CLASS='{2}',OBJ_COMMENT='{3}',SERINO='{4}' where obj_no = '{0}' and doc_seq='001'",
                        FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[0]["Obj_score"].ToString(), D2.Rows[0]["Obj_class"].ToString(), D2.Rows[0]["Obj_Comment"].ToString(), formData.APP_EFORM_COMMON.FormInstID);
                 other.Execute(sql);
 
@@ -196,6 +196,7 @@ public class FRM048Service
 
 
                 //check now B station
+                
                 for (int i = 0; i < D2.Rows.Count; i++)
                 {
                     if (D2.Rows[i]["Obj_score"].ToString() == "")
@@ -207,7 +208,7 @@ public class FRM048Service
                 {//歸檔
                     ee.BeginTransaction();
                     Status = "P";
-                    sql = string.Format("UPDATE from [TOPCO].[dbo].[EVALUATION_FORMID_MAPPING] SET Status='{1}' where ProcInstID = '{0}'",formData.FRM048.TaskID, Status);
+                    sql = string.Format("UPDATE [TOPCO].[dbo].[EVALUATION_FORMID_MAPPING] SET Status='{1}' where ProcInstID = '{0}'",formData.APP_EFORM_COMMON.TaskID, Status);
                     ee.Execute(sql);
                     ee.Commit();
                 }
@@ -230,13 +231,13 @@ public class FRM048Service
        
                 if (Doc_seq == 0)
                 {//歸檔
-                    sql = string.Format("UPDATE from dmb005 SET V_END_DATE='{1}', V_STATUS='{2}',V_LAST_UPDATED='{3}',V_LAST_UPDATETIME='{4}',LAST_SIGN='{5}',SIGNUSER{6}='{5}',V_MEMO{8}='{9}' where obj_no = '{0}'",
-                    FRM048Main.Rows[0]["Obj_no"].ToString(), TimeNow, Status, D2.Rows[Doc_seq-1]["Super_name"].ToString(), TimeNow, D2.Rows[Doc_seq - 1]["Supervisor"].ToString() + "-" + D2.Rows[D2.Rows.Count - 1]["Obj_score"].ToString(), (D2.Rows.Count - 1).ToString("00"), (D2.Rows.Count - 1).ToString(), D2.Rows[D2.Rows.Count-1]["Obj_Comment"].ToString());
+                    sql = string.Format("UPDATE dmb005 SET V_END_DATE=sysdate, V_STATUS='{1}',V_LAST_UPDATED='{2}',V_LAST_UPDATEDTIME=sysdate,LAST_SIGN='{3}',SIGNUSER{4}='{3}',V_MEMO{5}='{6}' where obj_no = '{0}'",
+                    FRM048Main.Rows[0]["Obj_no"].ToString(), Status, D2.Rows[D2.Rows.Count - 1]["Super_name"].ToString(), D2.Rows[D2.Rows.Count - 1]["Supervisor"].ToString() + "-" + D2.Rows[D2.Rows.Count - 1]["Obj_score"].ToString(), (D2.Rows.Count - 1).ToString("00"), (D2.Rows.Count - 1).ToString(), D2.Rows[D2.Rows.Count-1]["Obj_Comment"].ToString());
                 }
                 else
                 {
-                    sql = string.Format("UPDATE from dmb005 SET V_START_DATE='{1}', V_STATUS='{2}',V_LAST_UPDATED='{3}',V_LAST_UPDATETIME='{4}',SIGNSELF='{5},'LAST_SIGN='{6}',SIGNUSER{7}='{6}',V_MEMO{8}='{9}' where obj_no = '{0}'",
-                   FRM048Main.Rows[0]["Obj_no"].ToString(), TimeNow, Status, D2.Rows[Doc_seq - 1]["Super_name"].ToString(), TimeNow, D2.Rows[Doc_seq-1]["Obj_score"].ToString(), D2.Rows[Doc_seq - 1]["Supervisor"].ToString() + "-" + D2.Rows[Doc_seq-1]["Obj_score"].ToString(), (Doc_seq - 1).ToString("00"), (Doc_seq - 1).ToString(), D2.Rows[Doc_seq - 1]["Obj_Comment"].ToString());
+                    sql = string.Format("UPDATE dmb005 SET V_START_DATE=sysdate, V_STATUS='{1}',V_LAST_UPDATED='{2}',V_LAST_UPDATEDTIME=sysdate,SIGNSELF='{3}',LAST_SIGN='{4}',SIGNUSER{5}='{4}',V_MEMO{6}='{7}' where obj_no = '{0}'",
+                   FRM048Main.Rows[0]["Obj_no"].ToString(), Status, D2.Rows[Doc_seq - 1]["Super_name"].ToString(), D2.Rows[Doc_seq-1]["Obj_score"].ToString(), D2.Rows[Doc_seq - 1]["Supervisor"].ToString() + "-" + D2.Rows[Doc_seq-1]["Obj_score"].ToString(), (Doc_seq - 1).ToString("00"), (Doc_seq - 1).ToString(), D2.Rows[Doc_seq - 1]["Obj_Comment"].ToString());
                 }
                 other.Execute(sql);
 
@@ -244,12 +245,12 @@ public class FRM048Service
                 {
                     if (Doc_seq == 0)
                     {//歸檔
-                        sql = string.Format("UPDATE from dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',MANAGER_SCORE='{4}',MANAGER_MEMO='{5}',STATUS='{6}' where obj_no = '{0}' and doc_seq='{1}'",
+                        sql = string.Format("UPDATE dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',MANAGER_SCORE='{4}',MANAGER_MEMO='{5}',STATUS='{6}' where obj_no = '{0}' and doc_seq='{1}'",
                      FRM048Main.Rows[0]["Obj_no"].ToString(), D1.Rows[i]["Doc_seq"].ToString(), D1.Rows[i]["self_score"].ToString(), D1.Rows[i]["self_memo"].ToString(), D1.Rows[i]["manager_score"].ToString(), D1.Rows[i]["manager_memo"].ToString(), Status);
                     }
                     else
                     {
-                        sql = string.Format("UPDATE from dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',MANAGER_SCORE='{4}',MANAGER_MEMO='{5}',,SERINO='{6}' where obj_no = '{0}' and doc_seq='{1}'",
+                        sql = string.Format("UPDATE dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',MANAGER_SCORE='{4}',MANAGER_MEMO='{5}',SERINO='{6}' where obj_no = '{0}' and doc_seq='{1}'",
                       FRM048Main.Rows[0]["Obj_no"].ToString(), D1.Rows[i]["Doc_seq"].ToString(), D1.Rows[i]["self_score"].ToString(), D1.Rows[i]["self_memo"].ToString(), D1.Rows[i]["manager_score"].ToString(), D1.Rows[i]["manager_memo"].ToString(), formData.APP_EFORM_COMMON.FormInstID);
                     }
                        
@@ -259,12 +260,12 @@ public class FRM048Service
                 {
                     if (Doc_seq == 0)
                     {//歸檔
-                        sql = string.Format("UPDATE from dhr625 SET OBJ_SCORE='{2}', OBJ_CLASS='{3}',OBJ_COMMENT='{4}',STATUS='{5}' where obj_no = '{0}' and doc_seq='{1}'",
+                        sql = string.Format("UPDATE dhr625 SET OBJ_SCORE='{2}', OBJ_CLASS='{3}',OBJ_COMMENT='{4}',STATUS='{5}' where obj_no = '{0}' and doc_seq='{1}'",
                        FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[i]["Doc_seq"].ToString(), D2.Rows[i]["Obj_score"].ToString(), D2.Rows[i]["Obj_class"].ToString(), D2.Rows[i]["Obj_Comment"].ToString(), Status);
                     }
                     else
                     {
-                        sql = string.Format("UPDATE from dhr625 SET OBJ_SCORE='{2}', OBJ_CLASS='{3}',OBJ_COMMENT='{4}',SERINO='{5}' where obj_no = '{0}' and doc_seq='{1}'",
+                        sql = string.Format("UPDATE dhr625 SET OBJ_SCORE='{2}', OBJ_CLASS='{3}',OBJ_COMMENT='{4}',SERINO='{5}' where obj_no = '{0}' and doc_seq='{1}'",
                         FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[i]["Doc_seq"].ToString(), D2.Rows[i]["Obj_score"].ToString(), D2.Rows[i]["Obj_class"].ToString(), D2.Rows[i]["Obj_Comment"].ToString(), formData.APP_EFORM_COMMON.FormInstID);
                     }
                     other.Execute(sql);

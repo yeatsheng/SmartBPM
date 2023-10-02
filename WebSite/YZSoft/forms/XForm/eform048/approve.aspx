@@ -75,6 +75,9 @@
         lblWt_faceDHelp.Text = PageLangs.Get("eform048_Attendance_directions", "出勤補充說明");
         lblWt_faceEHelp.Text = PageLangs.Get("eform048_Performance_appraisal_directions", "考績補充說明");
 
+        hidObj_year.XDataBind = hidObj_year.GetBPMBindingString(masterTable);
+        hidObj_ver.XDataBind = hidObj_ver.GetBPMBindingString(masterTable);
+
         tableD1.SetGridAttr(d1Table);
         txtDoc_seq.XDataBind = txtDoc_seq.GetBPMBindingString(d1Table);
         txtFace.XDataBind = txtFace.GetBPMBindingString(d1Table);
@@ -146,7 +149,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?202309111"></script>
+    <script src="../../scripts/eForm/eform048.js?20231002"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
     .hidden {
@@ -784,7 +787,8 @@
                      <aspxform:XTextBox ID="txtFaceETitle1_2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="txtFaceETitle1_3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidStation" runat="server" HiddenInput="true"></aspxform:XTextBox>
-
+                     <aspxform:XTextBox ID="hidObj_year" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidObj_ver" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <!-- 各表單內容 -->
                     <div class="mt-4">                   
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>

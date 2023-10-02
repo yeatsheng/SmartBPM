@@ -1,11 +1,9 @@
 ﻿function applyDoTransaction(data) {
     var bpStation = $("#hidBpStation").val();
-    debugger;
+
     if (!applyvalidation(data, bpStation)) return false;
 
     TOPCO.tempData = data;
-   // saveMBOItem(data);
- 
 
     var resultData = TOPCO.ajax('../../Handlers/eForm048.ashx?method=DoTransaction', data['FormData']);
 
@@ -20,12 +18,16 @@
             TOPCO.setFormValue('FRM048', key, val);
         }
     }
-   // TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM206.Topic);
+    var VerTemp = "年終";
+    if (data.FormData.FRM048.Obj_ver == "A") {
+        VerTemp = "年中";
+    }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM048.Obj_year + "年度" + VerTemp + "考核自評表");
     return true;
 }
 function approveDoTransaction(data) {
     var bpStation = $("#hidBpStation").val();
-    debugger;
+
     var Station = $("#hidStation input").val();
     if (Station == 2) {
         if (!applyvalidation(data, Station)) return false;
@@ -50,7 +52,11 @@ function approveDoTransaction(data) {
             TOPCO.setFormValue('FRM048', key, val);
         }
     }
-
+    var VerTemp = "年終";
+    if (data.FormData.FRM048.Obj_ver == "A") {
+        VerTemp = "年中";
+    }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM048.Obj_year + "年度" + VerTemp + "考核自評表");
     return true;
 }
 function applyvalidation(data, bpStation) {
@@ -75,7 +81,7 @@ function applyvalidation(data, bpStation) {
     return result;
 }
 function approvevalidation(data, Station) {
-    debugger;
+
     var msg = '';
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var Status = false;
@@ -114,22 +120,24 @@ function approvevalidation(data, Station) {
     return true;
 }
 function AHandle(tempData) {
+
     var resultData = TOPCO.ajax('../../Handlers/eForm048.ashx?method=AHandle', tempData['FormData']);
-    if (resultData.AHandle == "") {
+    if (resultData.DestinationUserFinishA == "") {
         return false;
     }
     return true;
 }
 function BHandle(tempData) {
+
     var resultData = TOPCO.ajax('../../Handlers/eForm048.ashx?method=BHandle', tempData['FormData']);
-    if (resultData.BHandle == "") {
+    if (resultData.DestinationUserFinishB == "") {
         return false;
     }
     return true;
 }
 
 function FaceABShow(TEMP) {
-    debugger;
+
     var rowspanValue = $("#id_" + TEMP).attr("rowspan");
     if (rowspanValue == 2) {
         $("#id_" + TEMP).attr("rowspan", "1");
@@ -175,7 +183,6 @@ function FaceShow(Temp) {
     
 }
 function CalSelf_Score() {
-    debugger;
 
     let score = $("div[name=score] input");
     let sWeights = $("div[name=weight] span");
@@ -183,8 +190,7 @@ function CalSelf_Score() {
 
     var rows = score.length;
     var Total = numeral(0);
-         //   $("div[id=txtself_score]").eq(i).find('input')[0].value = score[i].value;
-     //   $("div[id=txtself_memo]").eq(i).find('input')[0].value = memo[i].value;
+
     for (var i = 0; i < rows; i++) {
 
         var realval = Number(score[i].value);
@@ -242,7 +248,7 @@ function CalSelf_Score() {
     $("div[id=hidObj_class]").eq(0).find('input')[0].value = lblclass;
 }
 function CalManager_Score() {
-    debugger;
+
     var Station = numeral(Number($("#hidStation input").val())).add(-1);
     let score = $("div[name=score] input");
    
@@ -319,10 +325,10 @@ function CalManager_Score() {
     }
 }
 function ApplyShowETitle() {
-    debugger;
+
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var Station = numeral(Number($("#hidStation input").val())).add(-1);
-    //var Station = $("#hidStation input").val();
+
 
     for (var i = 0; i < d2length; i++) {
         if (i == 0) {
@@ -338,44 +344,14 @@ function ApplyShowETitle() {
     }
     $("div[id=txtObj_Comment]").eq(1).hide();
     $("div[id=txtObj_Comment]").eq(2).hide();
-    //for (var i = 0; i < d2length; i++) {
-    //    $("div[id=txtGObj_score]").eq(i).hide();
-
-    //    if (i < Number(Station.value())) {
-    //        $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
-    //        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
-    //        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
-    //    }
-    //    else if (i == Number(Station.value())) {//該關卡開填寫評語
-    //        $("div[id=txtObj_Comment]").eq(i).show();
-    //        $("div[id=lblObj_Comment]").eq(i).hide();
-    //        if (Number(Station.value()) >= 2) {//間接主管需填分數
-    //            $("div[id=txtGObj_score]").eq(i).show();
-    //            $("div[id=lblObj_score]").eq(i).hide();
-
-    //        }
-    //    }
-    //    else if (Number(Station.value()) < 0) {
-    //        $("div[id=txtObj_Comment]").eq(i).hide();
-    //        $("div[id=lblObj_Comment]").eq(i).show();
-    //        $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
-    //        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
-    //        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
-    //    }
-    //    else {
-    //        $("div[id=txtObj_Comment]").eq(i).hide();
-    //        $("div[id=lblObj_Comment]").eq(i).show();
-    //    }
-
-
-    //}
+   
 
 }
 function ApproveShowETitle() {
-    debugger;
+
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var Station = numeral(Number($("#hidStation input").val())).add(-1);
-    //var Station = $("#hidStation input").val();
+
     
     for (var i = 0; i < d2length; i++) {
         if (i == 0) {
@@ -423,68 +399,10 @@ function ApproveShowETitle() {
 
             }
     }
-    //    if (i < Number(Station.value())) {
-    //    if (i < Number(Station.value())) {
-    //        $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
-    //        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
-    //        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
-    //    }
-    //    else if (i == Number(Station.value())) {//該關卡開填寫評語
-    //        $("div[id=txtObj_Comment]").eq(i).show();
-    //        $("div[id=lblObj_Comment]").eq(i).hide();
-    //        if (Number(Station.value()) >= 2) {//間接主管需填分數
-    //            $("div[id=txtGObj_score]").eq(i).show();
-    //            $("div[id=lblObj_score]").eq(i).hide();
-
-    //        }
-    //    }
-    //    else if (Number(Station.value())<0) {
-    //        $("div[id=txtObj_Comment]").eq(i).hide();
-    //        $("div[id=lblObj_Comment]").eq(i).show();
-    //        $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
-    //        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
-    //        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
-    //    }
-    //    else {
-    //        $("div[id=txtObj_Comment]").eq(i).hide();
-    //        $("div[id=lblObj_Comment]").eq(i).show();
-    //    }
-        
-        
-    //}
+   
 
 }
-function saveMBOItem(data) {
-    debugger;
-    var d1length = agent.FormTablesByName.FRM048_D1.Rows.length;
-    let score = $("div[name=score] input");
-    let memo = $("div[name=memo] input");
-    for (var i = 0; i < d1length; i++) {
-        agent.FormTablesByName.FRM048_D1.Rows[i].self_score = score[i].value;
-        agent.FormTablesByName.FRM048_D1.Rows[i].self_memo = memo[i].value;
-     //   $("div[id=txtself_score]").eq(i).find('input')[0].value = score[i].value;
-     //   $("div[id=txtself_memo]").eq(i).find('input')[0].value = memo[i].value;
-    }
-    
-}
 
-
-
-
-function GetNumber(i) {
-    if (i > 9) {
-        return i;
-    }
-    else {
-        return '0' + i;
-    }
-}
-function GetDate(val, str, el) {
-    var Obj_score = $("div[id=lblObj_score]").eq(i).find('span')[0].innerText;
-    if (Obj_score == "" || Obj_score=="0")
-    debugger;
-    return val;
-} 
 function txtObjscore(val, str, el) {
     debugger;
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;

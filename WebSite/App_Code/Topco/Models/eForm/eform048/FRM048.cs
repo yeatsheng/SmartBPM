@@ -4,7 +4,10 @@
 		public string CoCode { get; set; }
 		public string FormInstID { get; set; }
 
-		public string Obj_no { get; set; }	
+		public string Obj_no { get; set; }
+        public string Obj_year { get; set; }
+        public string Obj_ver { get; set; }
+      
 
 }
 public class FRM048_D1

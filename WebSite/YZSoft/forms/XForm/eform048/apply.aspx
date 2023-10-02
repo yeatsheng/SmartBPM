@@ -79,6 +79,10 @@
         lblWt_faceDHelp.Text = PageLangs.Get("eform048_Attendance_directions", "出勤補充說明");
         lblWt_faceEHelp.Text = PageLangs.Get("eform048_Performance_appraisal_directions", "考績補充說明");
 
+        
+        hidObj_year.XDataBind = hidObj_year.GetBPMBindingString(masterTable);
+        hidObj_ver.XDataBind = hidObj_ver.GetBPMBindingString(masterTable);
+
         tableD1.SetGridAttr(d1Table);
         txtDoc_seq.XDataBind = txtDoc_seq.GetBPMBindingString(d1Table);
         txtself_score.XDataBind = txtself_score.GetBPMBindingString(d1Table);
@@ -89,8 +93,6 @@
         lblSuper_name.XDataBind = lblSuper_name.GetBPMBindingString(d2Table);
         hidObj_score.XDataBind = hidObj_score.GetBPMBindingString(d2Table);
         hidObj_class.XDataBind = hidObj_class.GetBPMBindingString(d2Table);
-      //  lblObj_score.XDataBind = lblObj_score.GetBPMBindingString(d2Table);
-       // lblObj_class.XDataBind = lblObj_class.GetBPMBindingString(d2Table);
         txtObj_Comment.XDataBind = txtObj_Comment.GetBPMBindingString(d2Table);
     }
     protected void PageInit(FRM048Service srv, Form048Data formData)
@@ -145,7 +147,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?2023091111"></script>
+    <script src="../../scripts/eForm/eform048.js?20231002"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
@@ -754,6 +756,7 @@
                              <tfoot>
                              </tfoot>
                          </table>
+                     
                     </div>
                    
                     <!-----FaceE標題------>
@@ -761,6 +764,8 @@
                      <aspxform:XTextBox ID="txtFaceETitle1_2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="txtFaceETitle1_3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidStation" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidObj_year" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                      <aspxform:XTextBox ID="hidObj_ver" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <!-----共用控件------>
                     <div class="mt-4">
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
@@ -791,7 +796,6 @@
                 //表單載入後事件
                 ApplyShowETitle();
                 CalSelf_Score();
-               // TOPCO.lockRejectForm();
             });
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return false;
