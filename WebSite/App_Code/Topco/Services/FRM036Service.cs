@@ -826,6 +826,8 @@ public class FRM036Service
             return result;
         }
     }
+
+    #region 原本使用取得工作項目、工作類別中文名稱
     /// <summary>
     /// 取得工作項目中文名稱
     /// </summary>
@@ -834,50 +836,50 @@ public class FRM036Service
     /// <param name="workitemno"></param>
     /// <param name="pwd"></param>
     /// <returns></returns>
-    private string GetWorkItemName(string cocode,string empno , string workitemno, string pwd)
-    {
-        var stopwatch = Stopwatch.StartNew();
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItemName");
-        object postdata = new { CoCode = cocode, WorkItemNo = workitemno };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseData"] != null)
-                    {
-                        var responsedata = data["ResponseData"].ToString();
-                        var resultData = JsonConvert.DeserializeObject<WorkItem[]>(responsedata);
-                        foreach(var item in resultData)
-                        {
-                            result = item.LAYER_DESC1;
-                        }
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
+    //private string GetWorkItemName(string cocode,string empno , string workitemno, string pwd)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItemName");
+    //    object postdata = new { CoCode = cocode, WorkItemNo = workitemno };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseData"] != null)
+    //                {
+    //                    var responsedata = data["ResponseData"].ToString();
+    //                    var resultData = JsonConvert.DeserializeObject<WorkItem[]>(responsedata);
+    //                    foreach(var item in resultData)
+    //                    {
+    //                        result = item.LAYER_DESC1;
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
 
-        stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, "GetWorkItemName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, "GetWorkItemName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
 
-        return result;
-    }
+    //    return result;
+    //}
     /// <summary>
     /// 取得工作類別中文名稱
     /// </summary>
@@ -886,55 +888,57 @@ public class FRM036Service
     /// <param name="worktypeno"></param>
     /// <param name="pwd"></param>
     /// <returns></returns>
-    private string GetWorkTypeName(string cocode, string empno,string setno, string worktypeno, string pwd)
-    {
-        var stopwatch = Stopwatch.StartNew();
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("Z") ? "GetZWorkTypeName" : "GetWorkTypeName";
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { };
-        if (cocode.Equals("Z"))
-            postdata = new { CoCode = cocode, SetNo = setno, WorkTypeNo = worktypeno };
-        else
-            postdata = new { CoCode = cocode, WorkTypeNo = worktypeno };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseData"] != null)
-                    {
-                        var responsedata = data["ResponseData"].ToString();
-                        var resultData = JsonConvert.DeserializeObject<WorkType[]>(responsedata);
-                        foreach (var item in resultData)
-                        {
-                            result = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
-                        }
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
+    //private string GetWorkTypeName(string cocode, string empno,string setno, string worktypeno, string pwd)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "GetZWorkTypeName" : "GetWorkTypeName";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { };
+    //    if (cocode.Equals("Z"))
+    //        postdata = new { CoCode = cocode, SetNo = setno, WorkTypeNo = worktypeno };
+    //    else
+    //        postdata = new { CoCode = cocode, WorkTypeNo = worktypeno };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseData"] != null)
+    //                {
+    //                    var responsedata = data["ResponseData"].ToString();
+    //                    var resultData = JsonConvert.DeserializeObject<WorkType[]>(responsedata);
+    //                    foreach (var item in resultData)
+    //                    {
+    //                        result = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
 
-        stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, "GetWorkTypeName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, "GetWorkTypeName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
 
-        return result;
-    }
+    //    return result;
+    //}
+    #endregion
+
     /// <summary>
     /// 取得異動資料專案編號資訊
     /// </summary>
@@ -944,15 +948,17 @@ public class FRM036Service
     public DataTable GetProjects(UserInfoModel loginUser,string querydate)
     {
         var result = string.Empty;
+        var cocode = loginUser.CoCode;
         var dt = new DataTable();
         dt.Clear();
         dt.Columns.Add("PROJNO");
         dt.Columns.Add("DSC");
+        dt.Columns.Add("SETNO");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var APIName = loginUser.CoCode.Equals("Z") ? "GetZProjects" : "GetProjects";
+        var APIName = cocode.Equals("Z") ? "GetZProjects" : "GetProjects";
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { CoCode = loginUser.CoCode, EmpNo = loginUser.UserID, QueryDate = querydate };
+        object postdata = new { CoCode = cocode, EmpNo = loginUser.UserID, QueryDate = querydate };
         try
         {
             var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
@@ -978,6 +984,7 @@ public class FRM036Service
                                 DataRow row = dt.NewRow();
                                 row["PROJNO"] = item.PROJNO;
                                 row["DSC"] = item.DSC;
+                                row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
                                 dt.Rows.Add(row);
                             }
                         }
@@ -1872,6 +1879,7 @@ class Projects
 {
     public string PROJNO { get; set; }
     public string DSC { get; set; }
+    public string SETNO { get; set; }
 }
 class WorkItems
 {

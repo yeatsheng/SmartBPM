@@ -292,8 +292,7 @@ function SystemValueChange(val, e, target) {
     if (val === '3') {
         $('input[name=rblReportClass]')[0].checked = true;
         $('.Report').removeClass('d-none');
-        if (YZSoft.LoginUser.CoCode === 'H')
-            GetWorkItemsAllData();
+        GetWorkItemsAllData();
     }
     else {
         $('input[name=rblReportClass]').prop('checked', false);
@@ -846,7 +845,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                                     GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, NewProj[i]);
                                     if (SystemsubId === '4') {
                                         $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
-                                        GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewProj[i], NewWorkType[i]);
+                                        GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewProj[i], NewWorkType[i], NewSetNo[i]);
                                         $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
                                         GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
                                     }
@@ -1289,7 +1288,7 @@ function GetProjects(target, querydate, val) {
             var data = JSON.parse(result);
 
             $.each(data, function (k, v) {
-                $(target).find('select').append($('<option>').val(v.PROJNO).text(v.PROJNO + '-' + v.DSC));
+                $(target).find('select').append($('<option>').val(v.PROJNO).text(v.PROJNO + '-' + v.DSC).attr('setno',v.SETNO));
             });
             TOPCO.showLoading(false);
             if (val === undefined || val === '')
@@ -1553,7 +1552,7 @@ function GetWorkTypesAllData() {
         }
     });
 }
-function GetWorkTypeName(worktypeno, target , setno) {
+function GetWorkTypeName(worktypeno, target, setno) {
     var result;
     var data = $('#divworktype').text();
     if (data != '')
@@ -1573,7 +1572,9 @@ function GetWorkTypeName(worktypeno, target , setno) {
     return result;
 }
 //取得異動資料工作類別
-function GetWorkTypes(workitem, target, projno, val) {
+function GetWorkTypes(workitem, target, projno, val, newsetno) {
+    var projsetno = $(target).parent().find('#ddlChangeData select option:selected').attr('setno') === undefined ? newsetno : $(target).parent().find('#ddlChangeData select option:selected').attr('setno');
+    var cocode = YZSoft.LoginUser.CoCode;
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
     if (workitem === undefined || workitem === '')
@@ -1588,8 +1589,17 @@ function GetWorkTypes(workitem, target, projno, val) {
             var data = JSON.parse(result);
 
             $.each(data, function (k, v) {
-                if (v.LAYER_NO2 !== undefined)
-                    $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2).attr('setno', v.SETNO));
+                if (v.LAYER_NO2 !== undefined && v.LAYER_NO2 !== '') {
+                    if (cocode === 'Z') {
+                        if (projsetno === v.SETNO)
+                            $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2).attr('setno', v.SETNO));
+                    }
+                    else {
+                        if (workitem !== '0')
+                            $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2).attr('setno', v.SETNO));
+                    }                      
+                }
+                    
             });
             TOPCO.showLoading(false);
             if (val === undefined || val === '')
