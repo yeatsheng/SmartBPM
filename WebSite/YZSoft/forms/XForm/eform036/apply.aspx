@@ -138,7 +138,6 @@
         else
             ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
         ddlNewWorkType0.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
-        ddlNewWorkType1.HiddenExpress = string.Format("javascript('ChangeValueChange1',{0})", ddlSourceData.XDataBind);
 
         hidOldJobType.Express = string.Format("javascript('JobTypeValueChange',{0})", ddlSourceData.XDataBind);
         hidOldJobType.HiddenExpress = string.Format("javascript('JobTypeValueChange',{0})", ddlSourceData.XDataBind);
@@ -479,7 +478,6 @@
                                                                 <aspxform:XTextBox ID="txtChange" runat="server" CssClass="w-100 h-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>
                                                                 <aspxform:XLabel ID="lblChange" runat="server" Text=""></aspxform:XLabel>
                                                                 <aspxform:XDropDownList ID="ddlChangeData" runat="server" CssClass="w-100"></aspxform:XDropDownList>
-                                                                <aspxform:XDropDownList ID="ddlNewWorkType1" runat="server" CssClass="w-100" onchange="SetNewWTValue(this)"></aspxform:XDropDownList>
                                                                 <aspxform:XRadioButtonList ID="rblChange" runat="server" RepeatDirection="Horizontal">
                                                                 </aspxform:XRadioButtonList>
                                                                 <aspxform:XCheckBox ID="chkChange" runat="server" Value="" Text="" />
