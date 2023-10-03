@@ -222,138 +222,145 @@
 
                     </div>
                     <div class="mb-4" id="dviApplyType1">
-                        <%--B2B帳號(可複選)--%>
-                        <div class="row TBborder" runat="server">
-                            <div class="col-2 Title bg-gray p-0">
-                                <div class="container">
-                                    <div class="row-fluid justify-content-center inline">
-                                        <span class="font-red ">*</span>
-                                        <aspxform:XLabel ID="lblB2BTitle1" runat="server"></aspxform:XLabel>
-                                    </div>
-                                    <div class="row-fluid justify-content-center">
-                                        <aspxform:XLabel ID="lblB2BTitle2" runat="server"></aspxform:XLabel>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-10 ContentB table-responsive ">
-                                <asp:Repeater ID="rptB2BAccount" runat="server">
-                                    <HeaderTemplate>
-                                        <table class="table table-bordered B2BNameTable m-1" style="width: 100%">
-                                            <tr class="fw-bold" style="background-color: rgb(80,124,209)">
-                                                <td class="col-1 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table1", "選取")%></td>
-                                                <td class="col-2 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table2", "公司/網域名稱")%></td>
-                                                <td class="col-5 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table3", "B2B網址")%></td>
-                                                <td class="col-2 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table4", "帳號總號")%></td>
-                                                <td class="col-2 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table5", "個別帳號")%></td>
-                                            </tr>
-                                    </HeaderTemplate>
-                                    <ItemTemplate>
-                                        <tr class="">
-                                            <td class="align-middle text-center">
-                                                <div class="form-check d-flex justify-content-center d-flex align-items-center">
-                                                    <input class="form-check-input" type="checkbox" id='<%# "cbxB2BAccount_" + Container.ItemIndex %>'
-                                                        name='<%# "cbxB2BAccount_" + Container.ItemIndex %>' value='<%# Eval("B2BUrl") %>' />
+                        <table class="table table-bordered " id="table2" runat="server" style="width: 100%; margin-top: -1px">
+                            <tbody>
+                                <tr>
+                                    <td class="p-0">
+                                        <%--B2B帳號(可複選)--%>
+                                        <div class="row TBborder" runat="server">
+                                            <div class="col-2 Title bg-gray p-0">
+                                                <div class="container">
+                                                    <div class="row-fluid justify-content-center inline">
+                                                        <span class="font-red ">*</span>
+                                                        <aspxform:XLabel ID="lblB2BTitle1" runat="server"></aspxform:XLabel>
+                                                    </div>
+                                                    <div class="row-fluid justify-content-center">
+                                                        <aspxform:XLabel ID="lblB2BTitle2" runat="server"></aspxform:XLabel>
+                                                    </div>
                                                 </div>
-                                            </td>
-                                            <td>
-                                                <label class="mr-2 text-break text-center" for='<%# "lblB2BName_" + Container.ItemIndex %>'><%# Eval("B2BName") %></label>
-                                            </td>
-                                            <td>
-                                                <label class="mr-2 text-break text-center" for='<%# "lblB2BUrl_" + Container.ItemIndex %>'><%# Eval("B2BUrl") %></label>
-                                            </td>
-                                            <td>
-                                                <label class="mr-2 text-break text-center" for='<%# "lblAccountName_" + Container.ItemIndex %>'><%# Eval("AccountName") %></label>
-                                            </td>
-                                            <td>
-                                                <label class="mr-2 text-break text-center" for='<%# "lblSubAccountName_" + Container.ItemIndex %>'><%# Eval("SubAccountName") %></label>
-                                            </td>
-                                        </tr>
-                                    </ItemTemplate>
-                                    <FooterTemplate>
-                                        </table>
-                                    </FooterTemplate>
-                                </asp:Repeater>
-                            </div>
-                        </div>
-                        <%--申請人Email--%>
-                        <div class="row TBborder" runat="server">
-                            <div class="col-2 Title bg-gray ">
-                                <aspxform:XLabel ID="lblApplyEmailTitle" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblApplyEmail" runat="server" CssClass="text-break"></aspxform:XLabel>
-                            </div>
-                        </div>
-                        <%--備註--%>
-                        <div class="row TBborder" runat="server">
-                            <div class="col-2 Title bg-gray ">
-                                <aspxform:XLabel ID="lblRemarksTitle" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-10 ContentB m-0">
-                                <aspxform:XTextBox ID="txtRemarks" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                            </div>
-                        </div>
-                        <%--窗口申請執行之作業範圍(可複選)--%>
-                        <div class="row TBborder" runat="server">
-                            <div class="col-2 Title bg-gray ">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
-                            </div>
-                            <%--一、接收、確認/回覆資訊--%>
-                            <div class="col-5 ContentB">
-                                <div class="col-12 text-left pl-0">
-                                    <aspxform:XTextBox ID="hidWorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
-                                    <aspxform:XLabel ID="lblWorkScopeName1" runat="server">一、接收、確認/回覆資訊</aspxform:XLabel>
-                                    <asp:Repeater ID="rptWorkScope1" runat="server">
-                                        <HeaderTemplate>
-                                            <table>
-                                        </HeaderTemplate>
-                                        <ItemTemplate>
-                                            <tr>
-                                                <td class="align-middle text-left" style="padding-left: 5px">
-                                                    <div class="form-check form-check-inline d-flex align-items-center ">
-                                                        <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
-                                                            name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            </table>
+                                            </div>
+                                            <div class="col-10 ContentB table-responsive ">
+                                                <asp:Repeater ID="rptB2BAccount" runat="server">
+                                                    <HeaderTemplate>
+                                                        <table class="table table-bordered B2BNameTable m-1" style="width: 100%">
+                                                            <tr class="fw-bold" style="background-color: rgb(80,124,209)">
+                                                                <td class="col-1 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table1", "選取")%></td>
+                                                                <td class="col-2 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table2", "公司/網域名稱")%></td>
+                                                                <td class="col-5 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table3", "B2B網址")%></td>
+                                                                <td class="col-2 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table4", "帳號總號")%></td>
+                                                                <td class="col-2 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table5", "個別帳號")%></td>
+                                                            </tr>
+                                                    </HeaderTemplate>
+                                                    <ItemTemplate>
+                                                        <tr class="">
+                                                            <td class="align-middle text-center">
+                                                                <div class="form-check d-flex justify-content-center d-flex align-items-center">
+                                                                    <input class="form-check-input" type="checkbox" id='<%# "cbxB2BAccount_" + Container.ItemIndex %>'
+                                                                        name='<%# "cbxB2BAccount_" + Container.ItemIndex %>' value='<%# Eval("B2BUrl") %>' />
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <label class="mr-2 text-break text-center" for='<%# "lblB2BName_" + Container.ItemIndex %>'><%# Eval("B2BName") %></label>
+                                                            </td>
+                                                            <td>
+                                                                <label class="mr-2 text-break text-center" for='<%# "lblB2BUrl_" + Container.ItemIndex %>'><%# Eval("B2BUrl") %></label>
+                                                            </td>
+                                                            <td>
+                                                                <label class="mr-2 text-break text-center" for='<%# "lblAccountName_" + Container.ItemIndex %>'><%# Eval("AccountName") %></label>
+                                                            </td>
+                                                            <td>
+                                                                <label class="mr-2 text-break text-center" for='<%# "lblSubAccountName_" + Container.ItemIndex %>'><%# Eval("SubAccountName") %></label>
+                                                            </td>
+                                                        </tr>
+                                                    </ItemTemplate>
+                                                    <FooterTemplate>
+                                                        </table>
+                                                    </FooterTemplate>
+                                                </asp:Repeater>
+                                            </div>
+                                        </div>
+                                        <%--申請人Email--%>
+                                        <div class="row TBborder" runat="server">
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblApplyEmailTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-10 ContentB">
+                                                <aspxform:XLabel ID="lblApplyEmail" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                        <%--備註--%>
+                                        <div class="row TBborder" runat="server">
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblRemarksTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-10 ContentB m-0">
+                                                <aspxform:XTextBox ID="txtRemarks" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                            </div>
+                                        </div>
+                                        <%--窗口申請執行之作業範圍(可複選)--%>
+                                        <div class="row TBborder" runat="server">
+                                            <div class="col-2 Title bg-gray ">
+                                                <span class="font-red">*</span>
+                                                <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <%--一、接收、確認/回覆資訊--%>
+                                            <div class="col-5 ContentB">
+                                                <div class="col-12 text-left pl-0">
+                                                    <aspxform:XTextBox ID="hidWorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="lblWorkScopeName1" runat="server">一、接收、確認/回覆資訊</aspxform:XLabel>
+                                                    <asp:Repeater ID="rptWorkScope1" runat="server">
+                                                        <HeaderTemplate>
+                                                            <table>
+                                                        </HeaderTemplate>
+                                                        <ItemTemplate>
+                                                            <tr>
+                                                                <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
+                                                                    <div class="form-check form-check-inline d-flex align-items-center ">
+                                                                        <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
+                                                                            name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
+                                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </ItemTemplate>
+                                                        <FooterTemplate>
+                                                            </table>
                                        
-                                        </FooterTemplate>
-                                    </asp:Repeater>
-                                </div>
-                            </div>
-                            <%--二、查詢資訊”--%>
-                            <div class="col-5 ContentB">
-                                <div class="col-12 text-left pl-0">
-                                    <aspxform:XTextBox ID="hidWorkScopeID2" runat="server" HiddenInput="true">2</aspxform:XTextBox>
-                                    <aspxform:XLabel ID="lblWorkScopeName2" runat="server">二、查詢資訊</aspxform:XLabel>
-                                    <asp:Repeater ID="rptWorkScope2" runat="server">
-                                        <HeaderTemplate>
-                                            <table>
-                                        </HeaderTemplate>
-                                        <ItemTemplate>
-                                            <tr>
-                                                <td class="align-middle text-left" style="padding-left: 5px">
-                                                    <div class="form-check form-check-inline  d-flex align-items-center">
-                                                        <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope2_" + Container.ItemIndex %>' name='<%# "cbxWorkScope2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            </table>
+                                                        </FooterTemplate>
+                                                    </asp:Repeater>
+                                                </div>
+                                            </div>
+                                            <%--二、查詢資訊”--%>
+                                            <div class="col-5 ContentB">
+                                                <div class="col-12 text-left pl-0">
+                                                    <aspxform:XTextBox ID="hidWorkScopeID2" runat="server" HiddenInput="true">2</aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="lblWorkScopeName2" runat="server">二、查詢資訊</aspxform:XLabel>
+                                                    <asp:Repeater ID="rptWorkScope2" runat="server">
+                                                        <HeaderTemplate>
+                                                            <table>
+                                                        </HeaderTemplate>
+                                                        <ItemTemplate>
+                                                            <tr>
+                                                                <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
+                                                                    <div class="form-check form-check-inline  d-flex align-items-center">
+                                                                        <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope2_" + Container.ItemIndex %>' name='<%# "cbxWorkScope2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
+                                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </ItemTemplate>
+                                                        <FooterTemplate>
+                                                            </table>
                                        
-                                        </FooterTemplate>
-                                    </asp:Repeater>
-                                </div>
-                            </div>
-                        </div>
-
+                                                        </FooterTemplate>
+                                                    </asp:Repeater>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
 
 
@@ -482,7 +489,7 @@
                                                     <font id="lblChangeB2BUrlTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeB2BUrlTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeB2BUrlTitle2", "B2B網址")%>
                                                 </span>
                                             </div>
-                                            <div class="col-9 ContentB">
+                                            <div class="col-10 ContentB">
                                                 <aspxform:XTextBox ID="txtChangeB2BUrl" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                             </div>
                                         </div>
