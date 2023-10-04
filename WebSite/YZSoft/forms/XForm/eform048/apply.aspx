@@ -45,7 +45,7 @@
         lblFaceCTitle5.Text = PageLangs.Get("eform048_GREAT_DEMERIT", "大過");
         lblFaceCTitle6.Text = PageLangs.Get("eform048_DEMERIT", "小過");
         lblFaceCTitle7.Text = PageLangs.Get("eform048_WARNING", "申誡");
-        lblFaceCTitle8.Text = PageLangs.Get("eform007_Total", "合計");
+        lblFaceCTitle8.Text = PageLangs.Get("eform048_sumtotal", "合計");
         lblFaceCTitle1_1.Text = PageLangs.Get("eform048_Rewards_Punishments_record", "獎懲記錄");
         lblFaceCTitle1_2.Text = PageLangs.Get("eform048_AD_Score", "加扣考績總分");
         lblFaceDTitle1.Text = PageLangs.Get("eform048_AttendanceItems", "出勤項目");
@@ -54,7 +54,7 @@
         lblFaceDTitle4.Text = PageLangs.Get("eform048_Late", "遲到早退(次)");
         lblFaceDTitle5.Text = PageLangs.Get("eform048_Absenteeism", "曠職(小時)");
         lblFaceDTitle6.Text = PageLangs.Get("eform048_PerfectAttendance", "全勤");
-        lblFaceDTitle7.Text = PageLangs.Get("eform007_Total", "合計");
+        lblFaceDTitle7.Text = PageLangs.Get("eform048_sumtotal", "合計");
         lblFaceDTitle1_1.Text = PageLangs.Get("eform048_AttendanceRecord", "出勤記錄");
         lblFaceDTitle1_2.Text = PageLangs.Get("eform048_AD_Score", "加扣考績總分");
         lblFaceDTitle1_3.Text = PageLangs.Get("eform048_ActivityRecord", "活動記錄");
@@ -62,13 +62,13 @@
         lblFaceDTitle2_4.Text = PageLangs.Get("eform048_official_business", "公務");
         lblFaceDTitle3_4.Text = PageLangs.Get("eform048_Special", "特休");
         lblFaceDTitle4_4.Text = PageLangs.Get("eform048_administrative_leave", "行政假");
-        lblFaceDTitle5_4.Text = PageLangs.Get("eform048_sick_leave", "事病假");
-        lblFaceDTitle6_4.Text = PageLangs.Get("eform021_DocNo_13", "其他");
+        lblFaceDTitle5_4.Text = PageLangs.Get("eform048_personal_sick_leave", "事病假");
+        lblFaceDTitle6_4.Text = PageLangs.Get("eform048_other", "其他");
         lblFaceDTitle7_4.Text = PageLangs.Get("eform048_AD_Score", "加扣考績總分");
-        lblFaceDTitle8_4.Text = PageLangs.Get("eform005_Context", "說明");
+        lblFaceDTitle8_4.Text = PageLangs.Get("eform048_Context", "說明");
         lblFaceDTitle1_5.Text = PageLangs.Get("eform048_No_events", "無重大會議或活動紀錄！");
         lblFaceETitle1.Text = PageLangs.Get("eform048_AssessmentLevel", "考核層級");
-        lblFaceETitle2.Text = PageLangs.Get("eform055_name", "姓名");
+        lblFaceETitle2.Text = PageLangs.Get("eform048_name", "姓名");
         lblFaceETitle3.Text = PageLangs.Get("eform048_Performance_appraisal", "考績總分");
         lblFaceETitle4.Text = PageLangs.Get("eform048_Rating", "考績評等");
         lblFaceETitle5.Text = PageLangs.Get("eform048_Supervisor_comments", "主管評語");
@@ -241,7 +241,7 @@
                                         <td class="tg-0pky"><%=PageLangs.Get("eform038_titleKPIDes_A", "KPI目標")%></td>
                                         <td class="tg-0pky" style="width: 8%;"><%=PageLangs.Get("eform048_Computer_scoring", "電腦評分")%></td>
                                         <td class="tg-0pky" style="width: 8%;"><%=PageLangs.Get("eform048_Self_assessment", "自評")%></td>
-                                        <td class="tg-0pky" style="width: 8%;"><%=PageLangs.Get("eform055_manager_score", "主管初評")%></td>
+                                        <td class="tg-0pky" style="width: 8%;"><%=PageLangs.Get("eform048_manager_score", "主管初評")%></td>
                                         <td class="tg-0pky" style="width: 7%;"><%=PageLangs.Get("eform038_sweight", "權重")%></td>
                                         <td class="tg-0pky" style="width: 5%;"><%=PageLangs.Get("eform038_status", "狀態")%></td>
                                     </tr>
@@ -347,7 +347,7 @@
                                         <td class="tg-0pky"><%=PageLangs.Get("eform038_titleKPIDes_B", "行為表現目標")%></td>
                                         <td class="tg-0pky" style="width: 8%;"><%=PageLangs.Get("eform048_Computer_scoring", "電腦評分")%></td>
                                         <td class="tg-0pky" style="width: 8%;"><%=PageLangs.Get("eform048_Self_assessment", "自評")%></td>
-                                        <td class="tg-0pky" style="width: 8%;"><%=PageLangs.Get("eform055_manager_score", "主管初評")%></td>
+                                        <td class="tg-0pky" style="width: 8%;"><%=PageLangs.Get("eform048_manager_score", "主管初評")%></td>
                                         <td class="tg-0pky" style="width: 7%;"><%=PageLangs.Get("eform038_sweight", "權重")%></td>
                                         <td class="tg-0pky" style="width: 5%;"><%=PageLangs.Get("eform038_status", "狀態")%></td>
                                     </tr>
@@ -549,16 +549,16 @@
                                 </span>
                                 <ul style="padding:0; margin-top:10px;">
                                     <li class="lineTop row">
-                                       <div class="col-3">1.<%=PageLangs.Get("eform061_sick_leave", "病假")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Attendance_directions2_2", "每日扣考績總分0.2分(請假時數未達半日者，以半日計算)。")%></div>
+                                       <div class="col-3">1.<%=PageLangs.Get("eform048_sick_leave", "病假")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Attendance_directions2_2", "每日扣考績總分0.2分(請假時數未達半日者，以半日計算)。")%></div>
                                     </li>
                                     <li class="lineTop row">
-                                       <div class="col-3">2.<%=PageLangs.Get("eform061_personal_leave", "事假")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Attendance_directions3_2", "每日扣考績總分0.3分(請假時數未達半日者，以半日計算)。")%></div>
+                                       <div class="col-3">2.<%=PageLangs.Get("eform048_personal_leave", "事假")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Attendance_directions3_2", "每日扣考績總分0.3分(請假時數未達半日者，以半日計算)。")%></div>
                                     </li>
                                     <li class="lineTop row">
                                         <div class="col-3">3.<%=PageLangs.Get("eform048_Attendance_directions4_1", "遲到早退")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Attendance_directions4_2", "第1~20次每次扣考績總分0.1分，第21次起每次扣考績總分0.2分。")%></div>
                                      </li>
                                      <li class="lineTop row">
-                                        <div class="col-3">4.<%=PageLangs.Get("eform061_absence", "曠職")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Attendance_directions5_2", "一日扣考績總分3分(未滿一日者扣1.5分)。")%></div>
+                                        <div class="col-3">4.<%=PageLangs.Get("eform048_absence", "曠職")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Attendance_directions5_2", "一日扣考績總分3分(未滿一日者扣1.5分)。")%></div>
                                      </li>
                                      <li class="lineTop row">
                                         <div class="col-3">5.<%=PageLangs.Get("eform048_PerfectAttendance", "全勤")%> :</div> <div class="col">
@@ -683,16 +683,16 @@
                                    <div class="col-2"><%=PageLangs.Get("eform048_Performance_directions2_1", "優")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions2_4", "考核成績有很多方面超過要求標準，成績在95(含)以上者。")%></div>
                                 </li>
                                 <li class="lineTop row">
-                                   <div class="col-2"><%=PageLangs.Get("eform055_A", "甲")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions3_2", "考核成績各方面均達到要求標準，成績在80(含)~94.99者，並細分為甲上、甲、甲下。")%></div>
+                                   <div class="col-2"><%=PageLangs.Get("eform048_A", "甲")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions3_2", "考核成績各方面均達到要求標準，成績在80(含)~94.99者，並細分為甲上、甲、甲下。")%></div>
                                 </li>
                                 <li class="lineTop row">
-                                    <div class="col-2"><%=PageLangs.Get("eform055_B", "乙")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions4_2", "考核成績大部分達到要求標準，少部份努力改善即可達到，成績在68(含)~79.99者，並細分為乙上、 乙、乙下。")%></div>
+                                    <div class="col-2"><%=PageLangs.Get("eform048_B", "乙")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions4_2", "考核成績大部分達到要求標準，少部份努力改善即可達到，成績在68(含)~79.99者，並細分為乙上、 乙、乙下。")%></div>
                                  </li>
                                  <li class="lineTop row">
-                                    <div class="col-2"><%=PageLangs.Get("eform055_C", "丙")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions5_2", "考核成績僅少部份達到要求標準，大部分未達到要求標準，經警告而未改善，成績在60(含)~67.99者。")%></div>
+                                    <div class="col-2"><%=PageLangs.Get("eform048_C", "丙")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions5_2", "考核成績僅少部份達到要求標準，大部分未達到要求標準，經警告而未改善，成績在60(含)~67.99者。")%></div>
                                  </li>
                                  <li class="lineTop row">
-                                    <div class="col-2"><%=PageLangs.Get("eform055_D", "丁")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions6_2", "考核成績完全未達要求標準，經警告而未改善，成績在59.99以下者，並直接解聘。")%></div>
+                                    <div class="col-2"><%=PageLangs.Get("eform048_D", "丁")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions6_2", "考核成績完全未達要求標準，經警告而未改善，成績在59.99以下者，並直接解聘。")%></div>
                                  </li>
                             </ul>
                         </div>
