@@ -27,15 +27,15 @@
                 if (resultDataEmpQuit == null) {
                     return false;
                 }
-
                 for (var i = 0; i < frm119_D3.length; i++) {
                     if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm119_D3[i]['ContactEmpNo']) {
                         var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//避免夾暫存重複加入
                         if (resultDataEmpQuit.indexOf(frm119_D3[i]['ContactEmpNo']) != -1 && CosignUserArray.indexOf(frm119_D3[i]['ContactEmpNo']) == -1) {
-                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
+                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
                                 CosignUser: frm119_D3[i]['ContactEmpNo'],
                                 CosignUserName: frm119_D3[i]['ContactEmpName']
                             });
+
                         }
 
                     }
