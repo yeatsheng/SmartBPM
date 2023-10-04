@@ -94,7 +94,7 @@ function validation(data, bpStation) {
             $('#dtpDeferDateS').focus();
             return false;
         }
-        if (specificDateS >= specificDateE) {//截止日小於起始日
+        if (specificDateS > specificDateE) {//截止日小於起始日
             msg += validateMsg['GreaterDeferESDateValue'] + '\n';
             $("div[id=lblDeferDateTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
@@ -123,6 +123,11 @@ function FinishHandle(tempData) {
 }
 
 function ApplyShowUI() {
+    $("input[name='rdoApplyType1']").next().css("vertical-align", "bottom");
+    $("input[name='rdoApplyType2']").next().css("vertical-align", "bottom");
+    $("input[name='rdoReportClass1']").next().css("vertical-align", "bottom");
+    $("input[name='rdoReportClass2']").next().css("vertical-align", "bottom");
+
     var ApplyType = $("div[id=txtApplyType]").find('input').val();
     var ReportClass = $("div[id=txtReportClass]").find('input').val();
     if (ApplyType == '1') {
@@ -351,6 +356,11 @@ function GetFormatDate(val, stre, el) {
     return false;
 }
 function ApproveShowUI() {
+    $("input[name='rdoApplyType1']").next().css("vertical-align", "bottom");
+    $("input[name='rdoApplyType2']").next().css("vertical-align", "bottom");
+    $("input[name='rdoReportClass1']").next().css("vertical-align", "bottom");
+    $("input[name='rdoReportClass2']").next().css("vertical-align", "bottom");
+
     var ApplyType = agent.FormTablesByName.FRM095.Rows[0].ApplyType;
     var ReportClass = agent.FormTablesByName.FRM095.Rows[0].ReportClass;
     var WriteDateTemp = agent.FormTablesByName.FRM095.Rows[0].WriteDate;
