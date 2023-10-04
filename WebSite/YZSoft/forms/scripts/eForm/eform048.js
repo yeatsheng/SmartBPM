@@ -1,4 +1,5 @@
 ﻿function applyDoTransaction(data) {
+
     var bpStation = $("#hidBpStation").val();
 
     if (!applyvalidation(data, bpStation)) return false;
@@ -136,23 +137,50 @@ function BHandle(tempData) {
     return true;
 }
 
-function FaceABShow(TEMP) {
+function FaceAShow(TEMP,idx) {
+
+    let score = $("a[name=linkA] i");
+       
+    var rowspanValue = $("#id_" + TEMP).attr("rowspan");
+    if (rowspanValue == 2) {
+        $("#id_" + TEMP).attr("rowspan", "1");
+
+        $('tr[id=' + TEMP + ']').hide();
+        $(score[Number(idx)]).addClass('fa-chevron-down');
+        $(score[Number(idx)]).removeClass('fa-chevron-up');
+    }
+    else {
+        $("#id_" + TEMP).attr("rowspan", "2");
+
+        $('tr[id=' + TEMP + ']').show();     
+        $(score[Number(idx)]).removeClass('fa-chevron-down');
+        $(score[Number(idx)]).addClass('fa-chevron-up');
+    }
+   
+}
+function FaceBShow(TEMP, idx) {
+
+    let score = $("a[name=linkB] i");
 
     var rowspanValue = $("#id_" + TEMP).attr("rowspan");
     if (rowspanValue == 2) {
         $("#id_" + TEMP).attr("rowspan", "1");
 
         $('tr[id=' + TEMP + ']').hide();
+        $(score[Number(idx)]).addClass('fa-chevron-down');
+        $(score[Number(idx)]).removeClass('fa-chevron-up');
     }
     else {
         $("#id_" + TEMP).attr("rowspan", "2");
 
         $('tr[id=' + TEMP + ']').show();
+        $(score[Number(idx)]).removeClass('fa-chevron-down');
+        $(score[Number(idx)]).addClass('fa-chevron-up');
     }
-   
+
 }
 function FaceShow(Temp) {
-    debugger;
+
     $("div[id=ShowA]").hide();
     $("div[id=ShowB]").hide();
     $("div[id=ShowC]").hide();
@@ -404,7 +432,7 @@ function ApproveShowETitle() {
 }
 
 function txtObjscore(val, str, el) {
-    debugger;
+
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var realval = Number(val);
     if (val != '') {

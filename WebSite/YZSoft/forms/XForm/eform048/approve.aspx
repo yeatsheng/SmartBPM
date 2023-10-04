@@ -24,11 +24,11 @@
         var formData = GetFormData<Form048Data>();
         uceFormHeader.FormName = PageLangs.Get("eform048_FormName", "考核自評表");
         PageInit(srv, formData);
-        lblWt_faceTitleA.Text = PageLangs.Get("eform038_target_achieve", "目標達成")+ " 70%";
-        lblWt_faceTitleB.Text = PageLangs.Get("eform038_behavior_perf", "行為表現") +" 30%";
-        lblWt_faceTitleC.Text =PageLangs.Get("eform048_Rewards_Punishments", "獎懲表現");
-        lblWt_faceTitleD.Text =PageLangs.Get("eform048_Attendance", "出勤表現");
-        lblWt_faceTitleE.Text =PageLangs.Get("eform048_Performance_appraisal", "考績總分");
+        lblWt_faceTitleA.InnerText = PageLangs.Get("eform038_target_achieve", "目標達成")+ " 70%";
+        lblWt_faceTitleB.InnerText = PageLangs.Get("eform038_behavior_perf", "行為表現") +" 30%";
+        lblWt_faceTitleC.InnerText =PageLangs.Get("eform048_Rewards_Punishments", "獎懲表現");
+        lblWt_faceTitleD.InnerText =PageLangs.Get("eform048_Attendance", "出勤表現");
+        lblWt_faceTitleE.InnerText =PageLangs.Get("eform048_Performance_appraisal", "考績總分");
         lblWt_faceA.Text = PageLangs.Get("eform038_target_achieve", "目標達成")+ " 70%";
         lblWt_faceB.Text = PageLangs.Get("eform038_behavior_perf", "行為表現") +" 30%";
         lblWt_faceC.Text = PageLangs.Get("eform048_Rewards_Punishments", "獎懲表現");
@@ -149,7 +149,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20231002"></script>
+    <script src="../../scripts/eForm/eform048.js?20231004"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
     .hidden {
@@ -189,33 +189,33 @@
                         <div class="col-10 LeftTitle">   
                             <a href="javascript:FaceShow('A');">
                                 <b class="TitleRcolorLBlue">A
-                                    
+                                     <label ID="lblWt_faceTitleA" runat="server"></label>
                                 </b>       
-                                <aspxform:XLabel ID="lblWt_faceTitleA" runat="server" ></aspxform:XLabel>
+                                
                             </a>
                             <a href="javascript:FaceShow('B');">
                                 <b class="TitleRcolorOrange">B
-                                    
+                                     <label ID="lblWt_faceTitleB" runat="server"></label>
                                 </b>    
-                                 <aspxform:XLabel ID="lblWt_faceTitleB" runat="server"></aspxform:XLabel>
+                                 
                             </a>
                             <a href="javascript:FaceShow('C');">
                                 <b class="TitleRcolorLGreen">C
-                                   
+                                   <label ID="lblWt_faceTitleC" runat="server"></label>
                                 </b>       
-                                 <aspxform:XLabel ID="lblWt_faceTitleC" runat="server"></aspxform:XLabel>
+                                
                             </a>
                             <a href="javascript:FaceShow('D');">
                                 <b class="TitleRcolorLPurple">D
-                                    
+                                     <label ID="lblWt_faceTitleD" runat="server"></label>
                                 </b>   
-                                <aspxform:XLabel ID="lblWt_faceTitleD" runat="server"></aspxform:XLabel>
+                               
                             </a>
                             <a href="javascript:FaceShow('E');">
                                 <b class="TitleRcolorDBlue">E
-                                   
+                                    <label ID="lblWt_faceTitleE" runat="server"></label>
                                 </b>    
-                                 <aspxform:XLabel ID="lblWt_faceTitleE" runat="server"></aspxform:XLabel>
+                                 
                             </a>
                         </div> 
                         <div class="col RightTitle">   
@@ -257,7 +257,8 @@
                                                 </td>
                                                 <td class="tg-0pky bg-red align-middle">
                                                     <label Name="lblscore" runat="server" ><%#string.IsNullOrEmpty(Eval("manager_score").ToString())? "":Convert.ToDouble(Eval("manager_score")).ToString() %></label>
-                                                     <aspxform:XTextBox ID="txtmanager_score" Name="score" TextAlign="Right" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_score") %>' onchange="CalManager_Score()"></aspxform:XTextBox>
+ 
+                                                     <aspxform:XTextBox ID="txtmanager_score" Name="score" runat="server" CssClass="form-control BPMelementA w-100 ContentB" Text='<%#Eval("manager_score") %>' onchange="CalManager_Score()"></aspxform:XTextBox>
                                          
                                                 </td>
                                                 <td class="tg-0pky Tb-middle">
@@ -265,7 +266,8 @@
                                                         %
                                                    </td>
                                                 <td class="tg-0pky Tb-middle">
-                                                    <a href="javascript:FaceABShow('<%# "collapseA" + Container.ItemIndex %>');"  class="btn btn-default btn-xs btn-more b-btn1" ><i class="fa fa-chevron-down"></i></a>
+                                                    <a href="javascript:FaceAShow('<%# "collapseA" + Container.ItemIndex %>','<%# Container.ItemIndex%>');" name="linkA" class="btn btn-default btn-xs btn-more b-btn1" ><i class="fa fa-chevron-up"></i></a>
+                                                   
                                                   
                                                 </td>
                                             </tr>
@@ -278,7 +280,10 @@
                                                                  <td class="tg-0pky" colspan="2"><%=PageLangs.Get("eform038_titleKPI", "評量標準")%></td>
                                                              </tr>
                                                              <tr>
-                                                                 <td class="tg-0pky TableText Tb-top" colspan="2" rowspan="3"><%#Eval("plan_memo") %></td>
+                                                                 <td class="tg-0pky TableText Tb-top" colspan="2" rowspan="3">
+                                                                      <%#Eval("plan_memo").ToString().Replace("\r\n", "<br />") %>
+
+                                                                 </td>
                                                                  <td class="tg-0pky bg-min-gray Tb-middle" style="width: 12%;"><%=PageLangs.Get("eform038_titleStanda_A", "挑戰")%>(100)</td>
                                                                  <td class="tg-0pky TableText" style="width: 29%;"><%#Eval("standa_a") %></td>
                                                              </tr>
@@ -364,15 +369,16 @@
                                                 </td>
                                                 <td class="tg-0pky bg-red align-middle">
                                                     <label Name="lblscore" runat="server" ><%#string.IsNullOrEmpty(Eval("manager_score").ToString())? "":Convert.ToDouble(Eval("manager_score")).ToString() %></label>
-                                                    <aspxform:XTextBox ID="txtmanager_score" Name="score" TextAlign="Right" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_score") %>' onchange="CalManager_Score()"></aspxform:XTextBox>
+                       
+                                                    <aspxform:XTextBox ID="txtmanager_score" Name="score"  runat="server" CssClass="form-control BPMelementA w-100 ContentB" Text='<%#Eval("manager_score") %>' onchange="CalManager_Score()"></aspxform:XTextBox>
 
                                                 </td>
                                                 <td class="tg-0pky Tb-middle">
                                                     <aspxform:XLabel name="weight" runat="server" CssClass="font-LBlue FS20" Text='<%#Eval("s_weight") %>'></aspxform:XLabel>%
                                                 </td>
                                                 <td class="tg-0pky Tb-middle">
-                                                  <a href="javascript:FaceABShow('<%# "collapseB" + Container.ItemIndex %>');"  class="btn btn-default btn-xs btn-more b-btn1" ><i class="fa fa-chevron-down"></i></a>
-                                                 
+                                    
+                                                  <a href="javascript:FaceBShow('<%# "collapseB" + Container.ItemIndex %>','<%# Container.ItemIndex%>');" name="linkB" class="btn btn-default btn-xs btn-more b-btn1" ><i class="fa fa-chevron-up"></i></a>
                                                 </td>
                                             </tr>
                                            <tr id='<%# "collapseB" + Container.ItemIndex %>'>
@@ -384,7 +390,10 @@
                                                                 <td class="tg-0pky" colspan="2"><%=PageLangs.Get("eform038_titleKPI", "評量標準")%></td>
                                                             </tr>
                                                             <tr>
-                                                                <td class="tg-0pky TableText Tb-top" colspan="2" rowspan="3"><%#Eval("plan_memo") %></td>
+                                                                <td class="tg-0pky TableText Tb-top" colspan="2" rowspan="3">
+                                                                     <%#Eval("plan_memo").ToString().Replace("\r\n", "<br />") %>
+
+                                                                </td>
                                                                 <td class="tg-0pky bg-min-gray Tb-middle" style="width: 12%;"><%=PageLangs.Get("eform038_titleStanda_A", "挑戰")%>(100)</td>
                                                                 <td class="tg-0pky TableText" style="width: 29%;"><%#Eval("standa_a") %></td>
                                                             </tr>
