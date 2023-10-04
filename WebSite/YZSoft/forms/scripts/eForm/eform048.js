@@ -27,16 +27,14 @@
     return true;
 }
 function approveDoTransaction(data) {
+
     var bpStation = $("#hidBpStation").val();
 
     var Station = $("#hidStation input").val();
     if (Station == 2) {
         if (!applyvalidation(data, Station)) return false;
-    }
-    else {
-        if (!approvevalidation(data, Station)) return false;
-    }
-
+    }    
+    if (!approvevalidation(data, Station)) return false;
     TOPCO.tempData = data;
 
 
@@ -87,7 +85,7 @@ function approvevalidation(data, Station) {
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var Status = false;
     for (var i = 2; i <= d2length; i++) {
-        if (i < Station) {//第一主管
+        if (i <= Station) {//第一主管
             if ($("div[id=txtObj_Comment]").eq(i - 1).find('input').val() == "") {//沒評語
                 if (Number($("div[id=hidObj_score]").eq(i - 1).find('input').val()) >= 85) {//有沒有分數>=85
                     //err
@@ -288,7 +286,7 @@ function CalManager_Score() {
         $("div[name=score]").hide();
         $("div[name=memo]").hide();
     }
-    else if (Station.value() < 0) {
+    else if (Station.value() < 1) {
         $("div[name=score]").hide();
         $("div[name=memo]").hide();
     }
@@ -401,7 +399,7 @@ function ApproveShowETitle() {
         $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
         $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
         $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
-        if (Number(Station.value()) < 0) {//歸檔
+        if (Number(Station.value()) <= 0) {//歸檔
             $("div[id=lblObj_Comment]").eq(i).show();
 
         }
