@@ -121,31 +121,6 @@ function applyDoTransaction(data) {
             return false;
         }
     });
-
-    //$.ajax({
-    //    type: 'Post',
-    //    url: '../../Handlers/eForm106.ashx?DateFormat=text&method=DoTransactionFRM106',
-    //    async: false,
-    //    data: JSON.stringify(data['FormData']),
-    //    success: function (resultFrm106) {
-
-    //        try {
-    //            var data = JSON.parse(resultFrm106);
-    //            //將要寫入的資料補充進去
-    //            //TOPCO.setFormValue('FRM106', 'AfterInsertContractCode', resultFrm106);
-
-    //        } catch (e) {
-    //            return false;
-    //        }
-
-    //        TOPCO.showLoading(false);
-    //    },
-    //    error: function (jqXHR, textStatus, errorThrown) {
-    //        TOPCO.showLoading(false);
-    //        return false;
-    //    }
-    //});
-
     return true;
 }
 

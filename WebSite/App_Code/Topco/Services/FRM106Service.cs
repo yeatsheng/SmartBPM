@@ -66,50 +66,7 @@ public class FRM106Service
         }
     }
 
-    //    public DataTable GetSalesmanEmpNo(string empno, string cocode)
-    //    {
-    //        var sql = "";
-    //        if (empno == "01257" || empno == "03092")
-    //        {
-    //            // 可撈取崇越(A)和蘇州崇越(Z)的所有在職同仁
-    //            sql = string.Format(@"
-    //            SELECT d002.deptabbv, d002.deptno, d003.empnamec, d003.empno, d003.ext_no
-    //            FROM dcd003$master d003
-    //            INNER JOIN dcd002$master d002 ON d002.status = '1' 
-    //                AND d002.cocode = d003.cocode 
-    //                AND d002.deptno = d003.deptno
-    //            WHERE (cocode = :cocode OR cocode IN ('A', 'Z')) 
-    //                AND estatus <> '3' 
-    //                AND quitdate IS NULL 
-    //            ORDER BY d003.cocode, d003.deptno, d003.empno
-    //");
-
-
-
-    //        }
-    //        else
-    //        {
-    //            sql = string.Format(@"SELECT d002.deptabbv, d002.deptno, d003.empnamec, d003.empno, d003.ext_no
-    //            FROM dcd003$master d003
-    //            INNER JOIN dcd002$master d002 ON d002.status = '1' 
-    //                AND d002.cocode = d003.cocode 
-    //                AND d002.deptno = d003.deptno
-    //            WHERE cocode = :cocode 
-    //                AND estatus <> '3' 
-    //                AND quitdate IS NULL 
-    //            ORDER BY d003.cocode, d003.deptno, d003.empno
-    //");
-
-    //        }
-
-    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //        {
-    //            var sqlParams = new { cocode = cocode };
-    //            return ee.ExecuteDataTable(sql, sqlParams);
-    //        }
-    //    }
-
-    //起始分機
+   
     public string GetExtNo(string empno)
     {
         var sql = string.Format(@"
@@ -123,26 +80,9 @@ public class FRM106Service
         }
     }
 
-
-
-    //    public string GetExtNo(string empno)
-    //    {
-    //        var sql = string.Format(@"
-    //                        select d003.ext_no from dcd003$master d003 where d003.empno='{0}'
-    //", empno);
-
-    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //        {
-    //            var result = ee.ExecuteScalar(sql);
-    //            return result.ToString();
-    //        }
-
-    //    }
-
     //綁定立案人(撈取申請人所有下屬)
     public DataTable GetFiler(string empno, string cocode)
     {
-        //eq.Query = "select distinct empno || empnamec as name,empno from dcd003$master where leader='" + userid + "' and cocode='" + this.eFormRuntime.CoCode + "' and (quitdate is null or to_char(sysdate - interval '90' day,'yyyymmdd') <= quitdate) order by empno";
         var sql = string.Format(@"
                                 select d003.empnamec,d003.empno,d003.cocode
                                 from dcd003$master d003
@@ -274,12 +214,6 @@ order by d003.empno
 
     public string GetCnt(string CoCode, string ContractCode)
     {
-        //    var sql = @"
-        //    SELECT COUNT(*) AS CNT FROM FRM106
-        //    WHERE CoCode = @CoCode AND ContractCode = @ContractCode
-        //";
-
-
         var sql = @"SELECT COUNT(*) AS CNT FROM 
 (SELECT FormInstID FROM FRM106 
 WHERE CoCode=@CoCode AND ContractCode=@ContractCode
@@ -311,115 +245,6 @@ GROUP BY FormInstID
         }
     }
 
-    //private string lastInsertedCode = null; // 在类级别定义 lastInsertedCode 变量
-    //public string INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
-    //{
-    //    try
-    //    {
-    //        //string lastInsertedCode = null; // 初始化為null
-
-    //        var insertSql = @"
-    //    DECLARE @InsertedCode NVARCHAR(255); -- 声明一个变量来存储插入的 Code 值
-
-    //    INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
-    //    ([Title], [CurrentVersion], [CoCode], [ApplyDeptNo], [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
-    //    VALUES (@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);
-
-    //    SET @InsertedCode = (SELECT TOP 1 Code FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE [Title] = @Title AND [CoCode] = @CoCode ORDER BY [Code] DESC);
-
-    //    SELECT @InsertedCode;"; // 返回插入的 Code 值
-
-    //        foreach (var detail in formData.FRM106_D1)
-    //        {
-    //            var sqlParams = new
-    //            {
-    //                Title = formData.FRM106.ContractName,
-    //                Object = detail.OtherSideFullName,
-    //                CurrentVersion = "1",
-    //                CoCode = formData.APP_EFORM_COMMON.Cocode,
-    //                ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-    //                ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
-    //                ApplyUser = formData.FRM106.SalesmanEmpNo,
-    //                ApplyUserName = formData.FRM106.SalesmanEmpName,
-    //                LegalTaker = formData.FRM106.LegalEmpNo,
-    //                LegalTakerName = formData.FRM106.LegalEmpName,
-    //                ApplyDate = DateTime.Now.Date,
-    //                Type = "1",
-    //                Memo = string.Empty,
-    //                EscalationDate = null as DateTime?,
-    //                EscalationPeriod = "3",
-    //                SignetStatus = "4",
-    //                XStatus = "0",
-    //                XUser = loginUser.UserID,
-    //                XUserName = loginUser.UserName,
-    //                XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-    //            };
-
-    //            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //            {
-    //                // 執行插入操作並獲取已插入的Code值
-    //                lastInsertedCode = ee.ExecuteScalar<string>(insertSql, sqlParams);
-    //                //執行的地方也要改用ee.ExecuteScalar(sql, sqlParams);這種有回傳值的 單純execute不會回傳值
-    //            }
-    //        }
-
-    //        return lastInsertedCode; // 返回最後一次插入操作的Code值
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        //_logSrv.Log(LogLevel.Information, ex);
-    //    }
-    //    return null; // 插入操作失敗時返回null
-    //}
-
-    ////「需求（上傳審閱文件）」非選擇"既有合約(續約、增補、終止)-接續前一案號"且(退回申請人(啟單頁面) 或退回會簽人員(A) 關卡或退回法務主管(B) 關卡)：刪除合約資料
-    //public decimal DELETE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
-    //{
-    //    try
-    //    {
-    //        decimal lastDeletedId = 0; // 初始化為0
-
-    //        var sql = @"
-    //        DELETE FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]       
-    //        WHERE[Code] = @Code AND [CoCode] = @CoCode";
-
-    //        foreach (var detail in formData.FRM106_D1)
-    //        {
-    //            var sqlParams = new
-    //            {
-    //                /*Title = formData.FRM106.ContractName,*/ // 如果選擇保密合約，ContractName就是空
-    //                //Code = formData.FRM106.ContractName,
-    //                //Code = "TEST",
-    //                Code = lastInsertedCode, // 使用上一次插入操作返回的Code值
-    //                CoCode = formData.APP_EFORM_COMMON.Cocode,
-    //            };
-
-    //            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //            {
-    //                lastDeletedId = Convert.ToDecimal(ee.ExecuteScalar(sql, sqlParams));
-
-    //                //lastDeletedId = ee.ExecuteScalar<decimal>(sql, sqlParams);
-    //                // 执行删除操作并将返回的ContractID赋值给lastDeletedId
-    //            }
-    //        }
-
-    //        return lastDeletedId; // 返回最后一次删除操作的ContractID
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        //_logSrv.Log(LogLevel.Information, ex);
-    //    }
-    //    return 0; // 删除操作失败时返回0
-    //}
-
-
-    
-
-    
-
-
-
-   
     public bool UPDATE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
         try
@@ -472,7 +297,7 @@ GROUP BY FormInstID
        
 SET @InsertedCode = 
 (SELECT TOP 1 Code FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] 
-WHERE [Title] = @Title AND [CoCode] = @CoCode ORDER BY [Code] DESC);
+WHERE [Title] = @Title AND [CoCode] = @CoCode AND [ApplyUser] = @ApplyUser ORDER BY [Code] DESC);
 
         SELECT @InsertedCode;"; // 返回插入的 Code 值
 
@@ -509,11 +334,6 @@ WHERE [Title] = @Title AND [CoCode] = @CoCode ORDER BY [Code] DESC);
                 }
 
             }
-
-
-            //UPDATE FRM106
-            //SET AfterInsertContractCode = '20230999'
-            //WHERE CoCode = 'A' AND FormInstID = 'A.106.23.00237';
 
             var updatesql = @"
             UPDATE [TOPCO_BPM].[dbo].[FRM106]

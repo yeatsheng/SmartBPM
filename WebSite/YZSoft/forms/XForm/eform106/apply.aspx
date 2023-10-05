@@ -519,36 +519,7 @@
                     }
                 }
 
-
-                //if (Request["tid"] != null) //退件
-                //{
-                //    hfDataTid.Value = Request["tid"].ToString();
-                //    //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
-                //    if (bpStation.Equals("B") || bpStation.Equals("A")|| bpStation.Equals(""))
-                //    {
-                //        srv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
-                //        //刪除
-                //    }
-
-                //}
-
             }
-
-            //if (Request["tid"] != null) //退件
-            //{
-            //    //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
-            //    if (ContractRequirementId == "3" || ContractRequirementId == "1")
-            //    {
-            //        if (bpStation.Equals("B") || bpStation.Equals("A"))
-            //        {
-            //            srv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
-            //            //刪除
-            //        }
-
-            //    }
-
-            //}
-
 
         }
 
@@ -680,16 +651,9 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202300923002"></script>
+    <script src="../../scripts/eForm/eform106.js?202301005001"></script>
 
     <style>
-        /*.XLabel46Style {
-            margin-left: -240px;
-            margin-top: 19px;
- 
-        }*/
-
-
         .divFilerNoStyle { /*立案人div*/
             margin-left: 316px;
             margin-top: 10px;
