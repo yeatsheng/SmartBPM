@@ -725,7 +725,8 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                     }
 
                     var source = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('source');
-                    var change = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('change');                    
+                    var change = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('change');
+                    var sourcedata3 = SourceData3[i] !== undefined && SourceData3[i] !== '' ? SourceData3[i].toFixed(1) : SourceData3[i];
                     if (source === 'TextBox') {
                         $('#tableD1').find('tr #txtSource:eq(' + i + ')').show();
                         $('#tableD1').find('tr #txtSource:eq(' + i + ') textarea').val(SourceData1[i]);
@@ -736,7 +737,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         if (SystemId === '3' && SystemsubId === '4' && ChangeColumnType[i] === '2') {
                             SourceValueChange('', OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'), ReportSeq[i]);
                             $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').empty();
-                            $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').append($('<option>').val(SourceData3[i]).text(SourceData3[i].toFixed(1)));
+                            $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').append($('<option>').val(SourceData3[i]).text(sourcedata3));
                         }                   
                     }
                     else if (source === 'DropDownList') {
@@ -745,7 +746,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         if (SystemId === '3' && SystemsubId === '3' && ChangeColumnType[i] === '3') {                            
                             SourceValueChange(OldJobType[i], OldWorkType[i], '', $('#tableD1').find('tr #ddlOldWorkType:eq(' + i + ')'));
                             $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').empty();
-                            $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').append($('<option>').val(SourceData3[i]).text(SourceData3[i].toFixed(1)));
+                            $('#tableD1').find('tr #ddlSourceData3:eq(' + i + ')').find('select').append($('<option>').val(SourceData3[i]).text(sourcedata3));
                         }
                         if (ChangeColumnType[i] === '6' || ChangeColumnType[i] === '7')
                             ToHtmlbr(TOPCO.toHtmlText(SourceData1[i]), '', $('#tableD1').find('tr #lblData:eq(' + i + ')'));
@@ -1287,11 +1288,16 @@ function SourceValueChange(val, worktype, e, target,reportseq) {
         $.each(data, function (k, v) {
             var worktypedata = '';
             if (systemsubid === '3') {
-                if (v.JOB_TYPE == val && val != '' && v.SEQ === seq)
-                    worktypedata = v.WK_TYPE + '-' + GetWorkTypeName(v.WK_TYPE, $(target));
+                if (v.JOB_TYPE == val && val != '' && v.SEQ === seq) {
+                    var worktypename = GetWorkTypeName(v.WK_TYPE, $(target));
+                    if (worktypename === undefined) return;
+                    worktypedata = v.WK_TYPE + '-' + worktypename;
+                }
             }
             else {
-                worktypedata = v.WK_TYPE + '-' + GetWorkTypeName(v.WK_TYPE, $(target),v.JOB_TYPE);
+                var worktypename = GetWorkTypeName(v.WK_TYPE, $(target), v.JOB_TYPE);
+                if (worktypename === undefined) return;
+                worktypedata = v.WK_TYPE + '-' + worktypename;
                 $(target).parent().find('#hidReportSeriNo input').val(v.SERINO);
             }
             if (worktypedata !== '' && worktypedata !== undefined)
