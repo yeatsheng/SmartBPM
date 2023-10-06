@@ -35,15 +35,15 @@ function DoTransaction(data) {
     var isOverValue = "";
     isOverValue = isWorkingDaysGreaterThan5(frm001['SBuisnessTripDate'], frm001['EBuisnessTripDate']);
 
-    if (isOverValue === true) {
-        var starS = frm001['SBuisnessTripDate'];
-        starS = starS.split(' ')[0];
-        var starE = frm001['EBuisnessTripDate'];
-        starE = starE.split(' ')[0];
-        var msgTRUE = (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
+    if (isOverValue === true) {//後續再開啟
+        //var starS = frm001['SBuisnessTripDate'];
+        //starS = starS.split(' ')[0];
+        //var starE = frm001['EBuisnessTripDate'];
+        //starE = starE.split(' ')[0];
+        //var msgTRUE = (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
 
-        var isConfirm = confirm(msgTRUE);
-        if (!isConfirm) return false;
+        //var isConfirm = confirm(msgTRUE);
+        //if (!isConfirm) return false;
     }
 
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=DoTransaction', data['FormData']);
@@ -151,17 +151,17 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 
 //附加表單出差申請
 function atcAttachListOnChange(e, row, text) {
-
+    debugger;
     TOPCO.tempData = e;
     var COCODE = row.COCODE;
     var FORMINSTID = row.FORMINSTID;
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
-    var isDomestic = resultData.Area == "國內";
+    var isDomestic = resultData.AreaId == "1";
     $('#rblAreaId_1 input').prop('checked', isDomestic);
     $('#rblAreaId_2 input').prop('checked', !isDomestic);
 
-    $('#rblAreaId_1 input').prop('disabled', true).parent().addClass('disabled');
-    $('#rblAreaId_2 input').prop('disabled', true).parent().addClass('disabled');
+    //$('#rblAreaId_1 input').prop('disabled', true).parent().addClass('disabled');
+    //$('#rblAreaId_2 input').prop('disabled', true).parent().addClass('disabled');
 
     var SBuisnessTripDateValue = resultData.SbookingDate;
     var EBuisnessTripDateValue = resultData.EbookingDate;
