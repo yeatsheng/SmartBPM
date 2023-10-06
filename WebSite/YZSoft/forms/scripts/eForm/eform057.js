@@ -1,0 +1,111 @@
+﻿function doTransaction(data) {
+    TOPCO.tempData = data;
+
+    if (!validation(data)) return false;
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm057.ashx?method=DoTransaction', data['FormData']);
+
+    if (resultData != null) {
+        if (resultData.updateDMB005Result == false) {
+            alert(resultMsg["DMB005Failed"]);
+            return false;
+        }
+    }
+    return false;
+}
+function validation(data) {
+    debugger;
+    let alertMsg = '';
+
+    TOPCO.tempData = data;
+
+    alertMsg = '';
+
+    var frm057_d1 = data['FormData']['FRM057_D1'];
+    var loginUser = $('#hfLoginUser').val();
+    var commentExistBefore = false;
+    for (var i = 0; i < frm057_d1.length; i++) {
+        if (frm057_d1[i]["Comment"].length > 0) {
+            commentExistBefore = true;
+        }
+        if (frm057_d1[i]["Signuser"] == loginUser) {
+            if (frm057_d1[i]["Score"].length == 0) {
+                alertMsg = validateMsg["txtScoreValue"];
+            }
+            if (frm057_d1[i]["Score"] >= 85 && frm057_d1[i]["Comment"].length == 0 && !commentExistBefore) {
+                alertMsg = validateMsg["CommentRequired"];
+            }
+            break;
+        }
+    }
+
+    if (alertMsg.length > 0) {
+        alert(alertMsg);
+        return false;
+    }
+    return true;
+}
+function doTemporarySave(data) {
+    TOPCO.tempData = data;
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm057.ashx?method=DoTemporarySave', data['FormData']);
+
+    if (resultData != null) {
+        //暫存更新DMB005成功後須顯示完成字樣
+        if (resultData.updateDMB005Result == true) {
+            alert(resultMsg["DMB005Success"]);
+        }
+        else {
+            alert(resultMsg["DMB005Failed"]);
+        }
+    }
+    return true;
+}
+function checkDecimal(trigger) {
+    // Define a regular expression pattern for decimal numbers
+    var value = trigger.value;
+
+    if (value != null) {
+        value = value.replace(/[^\d.]/g, "").replace(/^\./g, "").replace(/\.{2,}/g, ".").replace(".", "$#$").replace(/\./g, "").replace("$#$", ".");
+    }
+
+    document.getElementById(trigger.id).value = value;
+}
+function ChangeGradeByScore(trigger) {
+    debugger;
+    var score = trigger.parentElement.parentElement.querySelector('input').value
+    trigger.parentElement.parentElement.parentElement.querySelector('#lblGrade').innerHTML = GetGradeByScore(score);
+}
+function GetGradeByScore(score) {
+    if (score == '' || score == undefined) return '';
+    let score_value = numeral(score).value();
+    let grade = '';
+    if (score_value >= 95) {
+        grade = "優";
+    }
+    else if (score_value >= 90 && score_value < 95) {
+        grade = "甲上";
+    }
+    else if (score_value >= 85 && score_value < 90) {
+        grade = "甲";
+    }
+    else if (score_value >= 80 && score_value < 85) {
+        grade = "甲下";
+    }
+    else if (score_value >= 76 && score_value < 80) {
+        grade = "乙上";
+    }
+    else if (score_value >= 72 && score_value < 76) {
+        grade = "乙";
+    }
+    else if (score_value >= 68 && score_value < 72) {
+        grade = "乙下";
+    }
+    else if (score_value >= 60 && score_value < 68) {
+        grade = "丙";
+    }
+    else if (score_value < 60) {
+        grade = "丁";
+    }
+    return grade;
+}
