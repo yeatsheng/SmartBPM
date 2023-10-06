@@ -22,10 +22,7 @@
         var srv = new FRM048Service(_dbSrv);
 
         var formData = GetFormData<Form048Data>();
-         if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
-         {            
-             uceFormApply.HasSave = true;
-         }
+        
         uceFormHeader.FormName = PageLangs.Get("eform048_FormName", "考核自評表");
         PageInit(srv, formData);
         lblWt_faceTitleA.InnerText = PageLangs.Get("eform038_target_achieve", "目標達成")+ " 70%";
@@ -94,6 +91,13 @@
         hidObj_score.XDataBind = hidObj_score.GetBPMBindingString(d2Table);
         hidObj_class.XDataBind = hidObj_class.GetBPMBindingString(d2Table);
         txtObj_Comment.XDataBind = txtObj_Comment.GetBPMBindingString(d2Table);
+        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
+            {
+                hidIsBatchHandler.Text = "true";
+                uceFormApply.HasSave = true;
+                uceFormApply.HasApprove = false;
+            }
+        
     }
     protected void PageInit(FRM048Service srv, Form048Data formData)
     {
@@ -147,7 +151,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20231004"></script>
+    <script src="../../scripts/eForm/eform048.js?20231005"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
@@ -736,7 +740,7 @@
 
                    
                    
-            </div>
+            
                     <div style="display: none;"> <!---->
                          <table id="tableD1" runat="server" class="w-100">
                              <tbody>
@@ -776,7 +780,7 @@
                     <aspxform:XTextBox ID="hidObj_year" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidObj_ver" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidObj_no" runat="server" HiddenInput="true"></aspxform:XTextBox>
-
+                    <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <!-----共用控件------>
                     <div class="mt-4">
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
@@ -785,6 +789,7 @@
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
+    </div>
                 </div>
             </SECTION>
             <FOOTER>
@@ -807,6 +812,9 @@
                 //表單載入後事件
                 ApplyShowETitle();
                 CalSelf_Score();
+                if ($('#hidIsBatchHandler input').val() == 'true') {
+                    $('#Custom_Approve_XButton').removeClass('d-none');
+                }
             });
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return false;

@@ -149,7 +149,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20231004"></script>
+    <script src="../../scripts/eForm/eform048.js?20231005"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
     .hidden {
@@ -749,7 +749,7 @@
 
                    
                    
-            </div>
+           
                     <div style="display: none;"> <!---->
                          <table id="tableD1" runat="server" class="w-100">
                              <tbody>
@@ -806,6 +806,7 @@
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
+ </div>
                 </div>
             </SECTION>
             <FOOTER>
@@ -838,7 +839,7 @@
             validateMsg = {
                 NoscoreValue: '<%= PageLangs.Get("eform048_validate_Nomanager_scoreValue","主管初評為必填！") %>',
                 NoObj_scoreValue: '<%= PageLangs.Get("eform048_validate_NoObj_scoreValue","考績總分為必填！") %>',
-                NoObj_CommentValue: '<%= PageLangs.Get("eform048_validate_NoObj_CommentValue","評分為甲以上需要填寫評分說明！") %>',
+                NoObj_CommentValue: '<%= PageLangs.Get("eform048_validate_NoObj_CommentValue","評等為甲以上需要填寫主管評語！") %>',
             };
         </script>
     </form>

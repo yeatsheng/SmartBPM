@@ -149,17 +149,29 @@ public class FRM048Service
             {
                 other.BeginTransaction();
                 string sql = "";
-                string TimeNow = DateTime.Now.ToString("yyyyMMdd HH:mm:ss");
+               //dmb005
                 sql = string.Format("UPDATE dmb005 SET V_START_DATE=sysdate, V_STATUS='{1}',V_LAST_UPDATED='{2}',V_LAST_UPDATEDTIME=sysdate,SIGNSELF='{3}',LAST_SIGN='{3}',XUSER='{4}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
                     FRM048Main.Rows[0]["Obj_no"].ToString(), "N",formData.APP_EFORM_COMMON.ApplyEmpName, formData.APP_EFORM_COMMON.ApplyEmpNo+"-"+ D2.Rows[0]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.ApplyEmpNo);
                 other.Execute(sql);
-
+                //dhr621
+                sql = string.Format("UPDATE dhr621 SET TOTAL_SCORE='{1}',SERINO='{2}',XUSER='{3}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
+                    FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[0]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo);
+                other.Execute(sql);
+                //dhr622
                 for (int i = 0; i < D1.Rows.Count; i++)
                 {
                     sql = string.Format("UPDATE dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',SERINO='{4}',XUSER='{5}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}' and doc_seq='{1}'",
                         FRM048Main.Rows[0]["Obj_no"].ToString(), D1.Rows[i]["Doc_seq"].ToString(), D1.Rows[i]["self_score"].ToString(), D1.Rows[i]["self_memo"].ToString(), formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo);
                     other.Execute(sql);
                 }
+                //dhr623/dhr624
+                for (int i = 3; i <= 4; i++)
+                {
+                    sql = string.Format("UPDATE dhr62{3} SET SERINO='{1}',XUSER='{2}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
+                        FRM048Main.Rows[0]["Obj_no"].ToString(), formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo,i.ToString());
+                    other.Execute(sql);
+                }
+                //dhr625
                 sql = string.Format("UPDATE dhr625 SET OBJ_SCORE='{1}', OBJ_CLASS='{2}',OBJ_COMMENT='{3}',SERINO='{4}',XUSER='{5}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}' and doc_seq='001'",
                        FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[0]["Obj_score"].ToString(), D2.Rows[0]["Obj_class"].ToString(), D2.Rows[0]["Obj_Comment"].ToString(), formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo);
                 other.Execute(sql);
@@ -230,7 +242,7 @@ public class FRM048Service
                 other.BeginTransaction();
                 string sql = "";
                 string TimeNow = DateTime.Now.ToString("yyyyMMdd HH:mm:ss");
-       
+                //dmb005
                 if (Doc_seqIdx == D2.Rows.Count - 1)
                 {//歸檔
                     sql = string.Format("UPDATE dmb005 SET V_END_DATE=sysdate, V_STATUS='{1}',V_LAST_UPDATED='{2}',V_LAST_UPDATEDTIME=sysdate,LAST_SIGN='{3}',SIGNUSER{4}='{3}',V_MEMO{5}='{6}',XUSER='{7}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
@@ -243,6 +255,20 @@ public class FRM048Service
                 }
                 other.Execute(sql);
 
+                //dhr621
+                if (Doc_seqIdx == D2.Rows.Count - 1)
+                {//歸檔
+                    sql = string.Format("UPDATE dhr621 SET TOTAL_SCORE='{1}',SERINO='{2}',STATUS='P' ,XUSER='{3}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
+                    FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[D2.Rows.Count - 1]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString());
+                }
+                else
+                {
+                    sql = string.Format("UPDATE dhr621 SET TOTAL_SCORE='{1}',SERINO='{2}',XUSER='{3}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
+                   FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[Doc_seqIdx]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString());
+                }
+                other.Execute(sql);
+
+                //dhr622
                 for (int i = 0; i < D1.Rows.Count; i++)
                 {
                     if (Doc_seqIdx == D2.Rows.Count - 1)
@@ -258,6 +284,23 @@ public class FRM048Service
                        
                     other.Execute(sql);
                 }
+                
+                //dhr623/dhr624
+                for (int i = 3; i <= 4; i++)
+                {
+                    if (Doc_seqIdx == D2.Rows.Count - 1)
+                    {//歸檔
+                        sql = string.Format("UPDATE dhr62{3} SET SERINO='{1}',STATUS='P',XUSER='{2}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
+                        FRM048Main.Rows[0]["Obj_no"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString(), i.ToString());
+                    }
+                    else
+                    {
+                        sql = string.Format("UPDATE dhr62{3} SET SERINO='{1}',XUSER='{2}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
+                       FRM048Main.Rows[0]["Obj_no"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString(), i.ToString());
+                    }
+                    other.Execute(sql);
+                }
+                //dhr625
                 for (int i = 0; i < D2.Rows.Count; i++)
                 {
                     if (Doc_seqIdx == D2.Rows.Count - 1)

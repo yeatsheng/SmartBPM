@@ -33,8 +33,10 @@ function approveDoTransaction(data) {
     var Station = $("#hidStation input").val();
     if (Station == 2) {
         if (!applyvalidation(data, Station)) return false;
-    }    
-    if (!approvevalidation(data, Station)) return false;
+    }
+    else {
+        if (!approvevalidation(data, Station)) return false;
+    }
     TOPCO.tempData = data;
 
 
@@ -77,6 +79,15 @@ function applyvalidation(data, bpStation) {
         if (msg != '') alert(msg);
         return false;
     }
+    if (bpStation == 2) {
+        if (Number($("div[id=hidObj_score]").eq(bpStation - 1).find('input').val()) >= 85) {
+            if ($("div[id=txtObj_Comment]").eq(bpStation - 1).find('input').val() == "") {
+                msg += validateMsg['NoObj_CommentValue'] + '\n';
+                if (msg != '') alert(msg);
+                return false;
+            }
+        }
+    }
     return result;
 }
 function approvevalidation(data, Station) {
@@ -84,38 +95,58 @@ function approvevalidation(data, Station) {
     var msg = '';
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var Status = false;
-    for (var i = 2; i <= d2length; i++) {
-        if (i <= Station) {//第一主管
-            if ($("div[id=txtObj_Comment]").eq(i - 1).find('input').val() == "") {//沒評語
-                if (Number($("div[id=hidObj_score]").eq(i - 1).find('input').val()) >= 85) {//有沒有分數>=85
-                    //err
-                    msg += validateMsg['NoObj_CommentValue'] + '\n';
-                    if (msg != '') alert(msg);
-                    return false;
-                }
-            }
-            else {//有評語
-                Status = true;
-            }
-        }
-        else {
-                if (!Status) {//判斷前面主管是否有評語
-                    if ($("div[id=txtObj_Comment]").eq(i - 1).find('input').val() == "") {//沒評語
-                        if (Number($("div[id=hidObj_score]").eq(i - 1).find('input').val()) >= 85) {//有沒有分數>=85
-                            //err
-                            msg += validateMsg['NoObj_CommentValue'] + '\n';
-                            if (msg != '') alert(msg);
-                            return false;
-                        }
-                    }
-                }
-            if ($("div[id=hidObj_score]").eq(i - 1).find('input').val() == "") {
+    if ($("div[id=hidObj_score]").eq(Station - 1).find('input').val() == "") {
                 msg += validateMsg['NoObj_scoreValue'] + '\n';
                 if (msg != '') alert(msg);
                 return false;
+    }
+    //有沒有分數>=85
+    if (Number($("div[id=hidObj_score]").eq(Station - 1).find('input').val()) >= 85) {
+        for (var i = 2; i <= d2length; i++) {
+            if ($("div[id=txtObj_Comment]").eq(i - 1).find('input').val() != "") {
+                Status = true;
+                break;
             }
         }
-    }   
+        //沒評語
+        if (!Status) {
+            msg += validateMsg['NoObj_CommentValue'] + '\n';
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
+    //for (var i = 2; i <= d2length; i++) {
+    //    if (i <= Station) {//第一主管
+    //        if ($("div[id=txtObj_Comment]").eq(i - 1).find('input').val() == "") {//沒評語
+    //            if (Number($("div[id=hidObj_score]").eq(i - 1).find('input').val()) >= 85) {//有沒有分數>=85
+    //                //err
+    //                msg += validateMsg['NoObj_CommentValue'] + '\n';
+    //                if (msg != '') alert(msg);
+    //                return false;
+    //            }
+    //        }
+    //        else {//有評語
+    //            Status = true;
+    //        }
+    //    }
+    //    else {
+    //            if (!Status) {//判斷前面主管是否有評語
+    //                if ($("div[id=txtObj_Comment]").eq(i - 1).find('input').val() == "") {//沒評語
+    //                    if (Number($("div[id=hidObj_score]").eq(i - 1).find('input').val()) >= 85) {//有沒有分數>=85
+    //                        //err
+    //                        msg += validateMsg['NoObj_CommentValue'] + '\n';
+    //                        if (msg != '') alert(msg);
+    //                        return false;
+    //                    }
+    //                }
+    //            }
+    //        if ($("div[id=hidObj_score]").eq(i - 1).find('input').val() == "") {
+    //            msg += validateMsg['NoObj_scoreValue'] + '\n';
+    //            if (msg != '') alert(msg);
+    //            return false;
+    //        }
+    //    }
+    //}   
     return true;
 }
 function AHandle(tempData) {
