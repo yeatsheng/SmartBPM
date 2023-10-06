@@ -435,7 +435,7 @@
         XLabel16.Text= PageLangs.Get("EForm106_Exclusive", "獨家");
         XLabel17.Text= PageLangs.Get("EForm106_IsCAOCP", "我方可否經營競爭性商品");
         XLabel19.Text= PageLangs.Get("EForm106_CommAgencyTaxComm", "「未稅」佣金=");
-        XLabel23.Text= PageLangs.Get("EForm106_OrderAmount", "訂單金額");
+        XLabel23.Text= PageLangs.Get("EForm106_OrderAmount", "訂單金額 X");
         XLabel22.Text= PageLangs.Get("EForm106_PaymentTerms", "付款條件");
         XLabel21.Text= PageLangs.Get("EForm106_CommAgencyEffect", "如對方隱匿客戶訂單，效果");
         XLabel11.Text= PageLangs.Get("EForm106_AuthorizedArea", "授權區域");
@@ -1595,7 +1595,7 @@
                                 <%=PageLangs.Get("EForm106_ProductOriginalFactoryOrMfr", "產品原廠製造商（如簽約對象非原廠")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" CssClass="w-100"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2691,6 +2691,11 @@
 
                     //1C
                     rblOurWorkContentIdValue: '<%= PageLangs.Get("EForm106_OurWorkContentIdValueValue","請選擇我方工作內容") %>',
+                    txtOurWorkContentDeviceName: '<%= PageLangs.Get("EForm106_OurWorkContentDeviceName","請填寫設備名稱") %>',
+                    txtOurWorkContentCaseFullName: '<%= PageLangs.Get("EForm106_OurWorkContentCaseFullName","請填寫案場全名") %>',
+                    txtOurWorkContentCapacity: '<%= PageLangs.Get("EForm106_OurWorkContentCapacity","請填寫容量或廠址") %>',
+                    txtOurWorkContentCorTreatmentPlant: '<%= PageLangs.Get("EForm106_OurWorkContentCorTreatmentPlant","請填寫對應處理場") %>',
+
                     txtOurWorkContent_OtherDesc: '<%= PageLangs.Get("EForm106_OurWorkContent_OtherDesc","請填寫其他說明") %>',
                     dtpStartDate1CValue: '<%= PageLangs.Get("EForm106_StartDate1CValueValue","請選擇日期") %>',
                     txtExtaxTotalPrice1CValue: '<%= PageLangs.Get("EForm106_ExtaxTotalPrice1CValue","請填寫總價（未稅）") %>',
@@ -2701,9 +2706,11 @@
                     //2A
                     rblTransPatternId2AValue: '<%= PageLangs.Get("EForm106_TransPatternId2AValue","請選擇交易態樣") %>',
                     allOtherDescValue: '<%= PageLangs.Get("EForm106_allOtherDescValue","請填寫其他說明") %>',
+                    txtSpotDistributionAuthArea_OtherDescValue: '<%= PageLangs.Get("EForm106_SpotDistributionAuthArea_OtherDescValue","請填寫其他說明") %>',
+
                     txtProductName2AValue: '<%= PageLangs.Get("EForm106_ProductName2AValue","請填寫產品名（大類通稱，非料號）") %>',
                     txtPaymentTerms2AValue: '<%= PageLangs.Get("EForm106_PaymentTerms2AValue","請選擇付款條件") %>',
-
+                    txtProductOriginalFactoryOrMfrValue: '<%= PageLangs.Get("EForm106_ProductOriginalFactoryOrMfrValue","請填寫產品原廠製造商（如簽約對象非原廠)") %>',
 
                     chkQualityBasis2AIdValue: '<%= PageLangs.Get("EForm106_QualityBasis2AIdValue","請選擇品質依據") %>',
                     chkSpotDistributionAuthAreaIdValue: '<%= PageLangs.Get("EForm106_SpotDistributionAuthAreaIdValue","請選擇授權區域") %>',

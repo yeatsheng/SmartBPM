@@ -1,7 +1,5 @@
 ﻿var formId = "FRM106";
 window.onload = function () {
-    debugger;
-
     // 要設置藍色顏色的所有 radio 按鈕的名稱
     var radioNames = ["OurSideIdentityOptions", "ContractTypeIdOptions", "ContractTargetOptions"];
 
@@ -55,7 +53,6 @@ function applyDoTransaction(data) {
     }
 
 
-    debugger;
     var OurSideIdentityId = frm106['OurSideIdentityId'];//對方身分
     var ContractTargetId = frm106['ContractTargetId'];//標的
     var ContractTypeId = frm106['ContractTypeId'];//保密非保密(NOTK/K)
@@ -103,15 +100,27 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioAll);
     }
 
+    debugger;
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '') {
+        //var originalTextElement = document.getElementById('lblContractUseTimes');
+        //var value = originalTextElement.textContent;
+        //var cleanedValue = value.replace(/"|\\/g, '');
+        //var targetNumber = parseFloat(cleanedValue);
+
+
         var originalTextElement = document.getElementById('lblContractUseTimes');
         var value = originalTextElement.textContent;
-        var cleanedValue = value.replace(/"|\\/g, '');
+        var cleanedValue = value.replace(/[\[\]"]/g, ''); // 移除方括號和雙引號
         var targetNumber = parseFloat(cleanedValue);
+
         //寫入筆數
         //targetTextElement.value = value;
         TOPCO.setFormValue('FRM106', 'ContractUseTimes', targetNumber);
+
+
+
+
     }
     
 
@@ -141,6 +150,7 @@ function applyDoTransaction(data) {
         }
     });
     return true;
+ 
 }
 
 function addD1Row() {
@@ -415,6 +425,30 @@ function validation(data) {
                 msg += (validateMsg['rblOurWorkContentIdValue'] + '\n');
                 result = false;
             }
+            if (frm106['OurWorkContentId'] == '1') {
+                if (frm106['OurWorkContentDeviceName'] == '') {
+                    msg += (validateMsg['txtOurWorkContentDeviceName'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['OurWorkContentId'] == '2') {
+                if (frm106['OurWorkContentCaseFullName'] == '') {
+                    msg += (validateMsg['txtOurWorkContentCaseFullName'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['OurWorkContentId'] == '3') {
+                if (frm106['OurWorkContentCapacity'] == '' || frm106['OurWorkContentSite'] == '') {
+                    msg += (validateMsg['txtOurWorkContentCapacity'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['OurWorkContentId'] == '4') {
+                if (frm106['OurWorkContentCorTreatmentPlant'] == '') {
+                    msg += (validateMsg['txtOurWorkContentCorTreatmentPlant'] + '\n');
+                    result = false;
+                }
+            }
             if (frm106['OurWorkContentId'] == '6') {
                 if (frm106['txtOurWorkContent_OtherDesc'] == '') {
                     msg += (validateMsg['OurWorkContent_OtherDesc'] + '\n');
@@ -459,7 +493,7 @@ function validation(data) {
                 msg += (validateMsg['rblTransPatternId2AValue'] + '\n');
                 result = false;
             }
-            if (frm106['TransPatternId2A'] == '4') {
+            if (frm106['TransPatternId2A'] == '5') {
                 if (frm106['TransPattern2A_OtherDesc'] == '') {
                     msg += (validateMsg['allOtherDescValue'] + '\n');
                     result = false;
@@ -469,11 +503,12 @@ function validation(data) {
             if (frm106['TransPatternId2A'] == '1') {
                 if (frm106['SpotDistributionAuthAreaId'] == '') {
                     msg += (validateMsg['chkSpotDistributionAuthAreaIdValue'] + '\n');
+                    
                     result = false;
                 }
                 if (frm106['SpotDistributionAuthAreaId'] == '7') {
-                    if (frm106['QualityBasis2A_OtherDesc'] == '') {
-                        msg += (validateMsg['allOtherDescValue'] + '\n');
+                    if (frm106['SpotDistributionAuthArea_OtherDesc'] == '') {//QualityBasis2A_OtherDesc
+                        msg += (validateMsg['txtSpotDistributionAuthArea_OtherDescValue'] + '\n');
                         result = false;
                     }
                 }
@@ -1062,7 +1097,6 @@ function OurResponsibilitiesId1AValueChange(val, e, target) {
         $('#txtOurResponsibilities1A_OtherDesc input').attr('disabled', true);
         $('#txtOurResponsibilities1A_OtherDesc input').val('');
     }
-    debugger;
     if (value.includes("3")) {
         //var showDateS = document.getElementById("dtpOurResponsibilitiesStartDate1A") + '~';
         //showDateS.style.display = "block";
@@ -1104,7 +1138,6 @@ function IsSetLimitofOurTotalLiability1AValueChange(val, e, target) {
 
 //1b
 function IsJointBiddingOrContractingValueChange(val, e, target) {
-    debugger;    
     if (val == "Y") {
         document.getElementById("lbl_1bremind").style.display = "block";     
     }
@@ -1514,18 +1547,20 @@ function TransPatternId2AValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
-function ContractRequirementIdValueChange(val, e, target) {
+function ContractRequirementIdValueChange(val, e, target) { //需求
     debugger;
     var bpStation = $("#hfBpStation").val();
     var FormInstID = document.getElementById("uceFormApplyInfoHR_lblFormInstID");
+    //如果可以在js判斷退件狀態，可以在js控制將案號顯示
 
     if (bpStation == '') {
         if (val == "2") {
             document.getElementById("atcFilerNo").style.display = "block";
             document.getElementById("div_title1").style.display = "block";
+            document.getElementById("div_title2").style.display = "block";
             $('#CaseNumber input').attr('disabled', false);
             document.getElementById("CaseNumber").style.display = "block";
-                   
+
             document.getElementById("atcContractCode").style.display = "block";
             $('#rblContractTypeId_2 input').prop('checked', true);
             $('#rblContractTypeId_2 input').attr('disabled', false);
@@ -1541,12 +1576,12 @@ function ContractRequirementIdValueChange(val, e, target) {
 
 
         }
-        if (val == "1" || val =="3") {
+        if (val == "1" || val == "3") {
             document.getElementById("atcFilerNo").style.display = "none";
             document.getElementById("div_title1").style.display = "none";
             document.getElementById("CaseNumber").style.display = "none";
             document.getElementById("atcContractCode").style.display = "none";
-             //這對做甚麼用的? 會影響草稿顯示標的選項          
+            //這對做甚麼用的? 會影響草稿顯示標的選項          
             //$('#txtContractTarget_OtherDesc input').attr('disabled', true);
             //$('#txtContractTarget_OtherDesc input').val('');
             //$('#rblContractTargetId_1 input').prop('checked', false);
@@ -1555,7 +1590,7 @@ function ContractRequirementIdValueChange(val, e, target) {
             //$('#rblContractTargetId_4 input').prop('checked', false);
             //$('#rblContractTargetId_5 input').prop('checked', false);
             //$('#rblContractTargetId_6 input').prop('checked', false);
-
+            debugger;
             if (FormInstID == "") {//新增判斷FormInstID空代表新發單，不含退件
                 //新約還要清空舊約有帶入的值(立案人、負責業務、合約編號)
                 //$('#atcFilerNo input').val('');
@@ -1570,18 +1605,59 @@ function ContractRequirementIdValueChange(val, e, target) {
                 document.getElementById("lblContractUseTimes").innerHTML = '';
             }
 
-            
+
         }
         else {
 
+
         }
     }
-    
+
+    else {
+        if (val == "1" || val == "3") {
+            debugger;
+            // 获取要隐藏的<div>元素
+            var divToHide = document.getElementById("div_atcContractCode");
+
+            // 隐藏<div>元素
+            divToHide.style.display = "none";
+
+
+            document.getElementById("div_title1").style.display = "none";
+            document.getElementById("div_title2").style.display = "none";
+
+            //document.getElementById("div_title1").style.display = "none";
+            //document.getElementById("div_title2").style.display = "none";
+            //document.getElementById("div_atcContractCode").style.display = "none";
+            //$("#div_title1").hide();
+            //$("#div_title2").hide();
+
+            //$("#div_atcContractCode").hide();
+        }
+        else {
+            //簽核時、選項是2
+            document.getElementById("div_atcContractCode").style.display = "none";
+
+            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                lblContractUseTimes.textContent = `[${textContent}]`;
+            }
+
+        }
+    }
     
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 function ContractRequirementIdValue(val, e, target) {//需求載入時
+    debugger;
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '' ) {//發單 要加上退件
         if (val == "2") {//既有合約
@@ -1590,8 +1666,8 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             $('#CaseNumber input').attr('disabled', false);
             document.getElementById("CaseNumber").style.display = "block";
 
-            //$('#lblContractUseTimes input').attr('disabled', false);
-            //document.getElementById("lblContractUseTimes").style.display = "block";
+            $('#lblContractUseTimes input').attr('disabled', false);
+            document.getElementById("lblContractUseTimes").style.display = "block";
             
             document.getElementById("atcContractCode").style.display = "block";
 
@@ -1614,6 +1690,8 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             document.getElementById("div_title1").style.display = "none";
             document.getElementById("CaseNumber").style.display = "none";
             document.getElementById("atcContractCode").style.display = "none";
+            document.getElementById("lblContractUseTimes").style.display = "none";
+            
 
         }
     }
@@ -1667,8 +1745,6 @@ function OurSideItemIdValueChange(val, e, target) {
 }
 function OurSideIdentityIdValueChange(val, e, target) {
     var $hidContractTargetValue = $('#hidContractTarget input').val();
-    debugger;
-
     var radioButtons = document.querySelectorAll('input[type="radio"][name="rblContractTargetId"]');
     var selectedrblContractTargetIdValue = ""; // 初始化选中的值为空字符串
 
@@ -1911,7 +1987,6 @@ function ContractTypeIdValue(val, e, target) {
     return true;
 }
 function ContractTargetIdValueChange(val, e, target) {
-    debugger;
     var $hidOurSideIdentityValue = $('#hidOurSideIdentity input').val();
     var $rblOurSideIdentityIdValue = $('#rblOurSideIdentityId input').val();
 
@@ -2420,7 +2495,6 @@ function TypeId2CValueChange(val, e, target) {
         $('#rblNonOrderTypeId_2 input').attr('disabled', false);
         $('#rblNonOrderTypeId_3 input').attr('disabled', false);
         $('#txtOtherContent textarea').val('');
-        debugger;
         if (val == "2" && $hidNonOrderTypeValue == "內部顧問") {
             $('#txtOurOrderContent textarea').attr('disabled', true);
             $('#rblNonOrderTypeId input').attr('disabled', false);
@@ -2576,7 +2650,6 @@ function TypeId2CValueChange(val, e, target) {
 
 function NonOrderTypeIdValueChange(val, e, target) {
     if (val == "2A") {
-        debugger;
         $('#txtOurOrderContent textarea').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', false);
         $('#txtInternalConsMatters textarea').attr('disabled', false);
@@ -2703,7 +2776,6 @@ function IndustryUnivCoopIPRIdValueChange(val, e, target) {
 }
 //3d
 function LeaseSubjectMatterIdValueChange(val, e, target) {
-    debugger;
     const $txtLeaseSubjectMatterAddress = $('#txtLeaseSubjectMatterAddress input');
     const $txtLeaseSubjectMatter_OtherDesc = $('#txtLeaseSubjectMatter_OtherDesc input');
     const $rblLeasePurposeInputs = $('[id^="rblLeasePurposeId_"] input');
@@ -2765,7 +2837,6 @@ function LeasePurposeIdValueChange(val, e, target) {
 //4e
 
 function TypeId4EValueChange(val, e, target) {
-    debugger;
     if (val == "1") {
         $('#txtCreditBankLineofCredit input').attr('disabled', false);
         $('#dtpCreditBankStartDate input').attr('disabled', false);
@@ -3002,7 +3073,6 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
 }
 //立案人
 function atcSelectEmpnoOnChange(e, row, text) {
-    debugger;
     var $table = $('#atcContractCode');
     TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
     var empno = '';
@@ -3051,15 +3121,20 @@ function atcContractCodeOnChange(e, row, text) {
     
     // 點選完核約案號後隐藏atcContractCode的选项，重新點選立案人會在顯示合約案號選項
     div_atcContractCode.style.display = "none";
-
 }
 
 function ajaxCallback(response) {
+    debugger;
+    //console.log(response); // 输出返回值到控制台
+    //document.getElementById("lblContractUseTimes").innerHTML = response;
     console.log(response); // 输出返回值到控制台
-    document.getElementById("lblContractUseTimes").innerHTML = response;
+    // 去掉 \ 和 "，并在数字前后加上 []
+    const cleanedResponse = `[${response.replace(/\\/g, '').replace(/"/g, '')}]`;
+    document.getElementById("lblContractUseTimes").textContent = cleanedResponse;
 }
 
 function sendAjaxRequest(url, callback) {
+    debugger;
     var xhr = new XMLHttpRequest();
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {

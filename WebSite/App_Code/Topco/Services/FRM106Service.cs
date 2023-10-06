@@ -337,7 +337,7 @@ WHERE [Title] = @Title AND [CoCode] = @CoCode AND [ApplyUser] = @ApplyUser ORDER
 
             var updatesql = @"
             UPDATE [TOPCO_BPM].[dbo].[FRM106]
-            SET [AfterInsertContractCode] = @InsertedCode
+            SET [ContractCode] = @InsertedCode, [AfterInsertContractCode] = @InsertedCode
             WHERE [FormInstID] = @FormInstID AND [CoCode] = @CoCode
         ";
 

@@ -404,7 +404,7 @@
         XLabel16.Text= PageLangs.Get("EForm106_Exclusive", "獨家");
         XLabel17.Text= PageLangs.Get("EForm106_IsCAOCP", "我方可否經營競爭性商品");
         XLabel19.Text= PageLangs.Get("EForm106_CommAgencyTaxComm", "「未稅」佣金=");
-        XLabel23.Text= PageLangs.Get("EForm106_OrderAmount", "訂單金額");
+        XLabel23.Text= PageLangs.Get("EForm106_OrderAmount", "訂單金額 X");
         XLabel22.Text= PageLangs.Get("EForm106_PaymentTerms", "付款條件");
         XLabel21.Text= PageLangs.Get("EForm106_CommAgencyEffect", "如對方隱匿客戶訂單，效果");
         XLabel11.Text= PageLangs.Get("EForm106_AuthorizedArea", "授權區域");
@@ -471,6 +471,12 @@
             atcContractCode.Visible = true;
             rblContractRequirementId.Enabled = true;
             ucSelectCoSign.Visible = false;
+            if (Request["tid"] != null) // 退件要在bpstation=空的地方
+            {
+                var ww123 = "";
+                
+            }
+
         }
         else
         {
@@ -478,13 +484,23 @@
 
             //var formData = GetFormData<Form106Data>();
             var ContractRequirementId = formData.FRM106.ContractRequirementId;
+            var ContractUseTimes = formData.FRM106.ContractUseTimes;
             if (ContractRequirementId != null && ContractRequirementId == "2")
             {
                 atcContractCode.Visible = false;
                 rblContractRequirementId.Enabled = false;
                 atcFilerNo.Enabled = false;
-                CaseNumber.Visible = true;
+                // CaseNumber.Visible = true;
                 lblContractUseTimes.Visible = true;
+
+
+                //// 判断元素是否有值
+                //if (!string.IsNullOrEmpty(ContractUseTimes))
+                //{
+                //    // 在有值的情况下，添加 [] 并重新设置文本值
+                //    lblContractUseTimes.Text = "[" + ContractUseTimes + "]";
+                //}
+
 
                 PageInit(srv);
             }
@@ -493,10 +509,11 @@
                 atcContractCode.Visible = false;
                 rblContractRequirementId.Enabled = false;
                 atcFilerNo.Enabled = false;
-                CaseNumber.Visible = false;
-                lblContractUseTimes.Visible = false;
+                //CaseNumber.Visible = false;
+                //lblContractUseTimes.Visible = false;
                 lblFilerNo.Visible = false;
                 atcFilerNo.Visible = false;
+                PageInit(srv);
                 if (Request["tid"] != null) // 退件
                 {
                     hfDataTid.Value = Request["tid"].ToString();
@@ -504,7 +521,7 @@
                     if (bpStation.Equals("B") || bpStation.Equals("A") || bpStation.Equals(""))
                     {
                         var deletedId = srv.DELETE_CONTRACTCONTRACT(formData, LoginUser);
-        
+
                         // 检查返回的值是否有效
                         if (deletedId != 0)
                         {
@@ -651,9 +668,15 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301005002"></script>
+    <script src="../../scripts/eForm/eform106.js?202301006002"></script>
 
     <style>
+        .XLabel46Style {
+            margin-left: 90px;
+            margin-top: -88px;
+ 
+        }
+
         .divFilerNoStyle { /*立案人div*/
             margin-left: 316px;
             margin-top: 10px;
@@ -967,7 +990,7 @@
                         </div>
                     </div>
         
-<div class="row TBborder">
+                    <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                             <div>
                                 <span class="font-red">*</span>
@@ -975,47 +998,53 @@
                                 <p style="color: #831E16"><%=PageLangs.Get("EForm106_UploadContractRequirement","(上傳審閱文件)") %></p>
                                 </div>
                         </div>
-                        <div class="col-10 ContentB">
-                            <div class="col-5">
-                                <aspxform:XTextBox ID="hidContractRequirement" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <div class="col-10 ContenB">
+                            <aspxform:XTextBox ID="hidContractRequirement" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblContractRequirementId" runat="server" RepeatDirection="Vertical">
                                     <asp:ListItem Value="1" id="rblContractRequirementId_1" type="radio" name="ContractRequirementIdOptions" Text="新約(審閱、撰寫)" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblContractRequirementId_3" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-不接續案號"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblContractRequirementId_2" type="radio" name="ContractRequirementIdOptions" Text="既有合約(續約、增補、終止)-接續前一案號"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                            </div>
                             <aspxform:XLabel ID="XLabel46" runat="server" Text="(上傳原約)" CssClass="XLabel46Style top-0 start-0" style="color: #831E16"></aspxform:XLabel>
-                                                            
-
-                            <div class="col-4" >
-                                <div class="col-4" id="div_title1" >
-                                    <aspxform:XLabel ID="lblFilerNo" runat="server" Style="width: 100px; text-align: right;" ></aspxform:XLabel>
-                                </div>
-                                <div class="col-8" style="text-align: right;">
-                                    <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" 
+                       
+                      
+                                    
+                                    <div class="row">
+                                            <div class=" w-15" id="div_title1">
+                                                <aspxform:XLabel ID="lblFilerNo" runat="server"  ></aspxform:XLabel>
+                                            </div>
+                                            <div class=" w-15" id="div_title2">
+                                                <div class="DownText" >
+                                                    <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" 
                                         OnClientSelectedValueChanged="atcSelectEmpnoOnChange" style="text-align: right;">
                                     </cc1:AutoComplete>
                                     <input type="hidden" id="hfAcSelectEmpnoCacheName" runat="server" />
-                                </div>
-                            </div>
-                            <div class="col-">
-                                <div class="col-8" runat="server" id="div_atcContractCode">
-                                    <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="ContractCode" TextField="ContractCode" SearchField="ContractCode,ContractName" OnClientSelectedValueChanged="atcContractCodeOnChange">
+                                              
+                                                </div>
+                                            </div>
+                                   <div class=" w-15" id="div_atcContractCode">
+                                     <cc1:AutoComplete ID="atcContractCode" runat="server" ValueField="ContractCode" TextField="ContractCode" SearchField="ContractCode,ContractName" OnClientSelectedValueChanged="atcContractCodeOnChange">
                                         <Columns>
                                             <cc1:AutoCompleteColumn BaseFieldName="ContractCode" Title="案件編號" Width="100px" />
                                             <cc1:AutoCompleteColumn BaseFieldName="ContractName" Title="案件名稱" Width="100px" />
                                         </Columns>
                                     </cc1:AutoComplete>
-                                </div>
-                                <div class="col-4">
-                                    <a href="url2" runat="server" id="CaseNumber" CssClass="CaseNumberstyle" style="width: 100px;"></a>
-                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle top-0 start-0 " Text="" style="color: red;"></aspxform:XLabel>
+                             
+                                            </div>
+                                            <div class="col-3">
+                                                <div class="DownText">
+                                                    <a href="url2" runat="server" id="CaseNumber" ></a>
+                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server"  Text="" style="color: red;"></aspxform:XLabel>
 
-                               </div>
-
-                            </div>
-                        </div>
+                                                </div>
+                                            </div>
                     </div>
+                        </div>
+
+                    </div>
+
+
+                    
 
 
 
@@ -1681,7 +1710,7 @@
                                 <%=PageLangs.Get("EForm106_ProductOriginalFactoryOrMfr", "產品原廠製造商（如簽約對象非原廠)")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" CssClass="w-100"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2790,6 +2819,12 @@
 
                     //1C
                     rblOurWorkContentIdValue: '<%= PageLangs.Get("EForm106_OurWorkContentIdValueValue","請選擇我方工作內容") %>',
+                    txtOurWorkContentDeviceName: '<%= PageLangs.Get("EForm106_OurWorkContentDeviceName","請填寫設備名稱") %>',
+                    txtOurWorkContentCaseFullName: '<%= PageLangs.Get("EForm106_OurWorkContentCaseFullName","請填寫案場全名") %>',
+                    txtOurWorkContentCapacity: '<%= PageLangs.Get("EForm106_OurWorkContentCapacity","請填寫容量或廠址") %>',
+                    txtOurWorkContentCorTreatmentPlant: '<%= PageLangs.Get("EForm106_OurWorkContentCorTreatmentPlant","請填寫對應處理場") %>',
+
+
                     txtOurWorkContent_OtherDesc: '<%= PageLangs.Get("EForm106_OurWorkContent_OtherDesc","請填寫其他說明") %>',
                     dtpStartDate1CValue: '<%= PageLangs.Get("EForm106_StartDate1CValueValue","請選擇日期") %>',
                     txtExtaxTotalPrice1CValue: '<%= PageLangs.Get("EForm106_ExtaxTotalPrice1CValue","請填寫總價（未稅）") %>',
@@ -2800,8 +2835,11 @@
                     //2A
                     rblTransPatternId2AValue: '<%= PageLangs.Get("EForm106_TransPatternId2AValue","請選擇交易態樣") %>',
                     allOtherDescValue: '<%= PageLangs.Get("EForm106_allOtherDescValue","請填寫其他說明") %>',
+                    txtSpotDistributionAuthArea_OtherDescValue: '<%= PageLangs.Get("EForm106_allOtherDescValue","請填寫其他說明") %>',
+
                     txtProductName2AValue: '<%= PageLangs.Get("EForm106_ProductName2AValue","請填寫產品名（大類通稱，非料號）") %>',
                     txtPaymentTerms2AValue: '<%= PageLangs.Get("EForm106_PaymentTerms2AValue","請選擇付款條件") %>',
+                    txtProductOriginalFactoryOrMfrValue: '<%= PageLangs.Get("EForm106_ProductOriginalFactoryOrMfrValue","請填寫產品原廠製造商（如簽約對象非原廠)") %>',
 
 
                     chkQualityBasis2AIdValue: '<%= PageLangs.Get("EForm106_QualityBasis2AIdValue","請選擇品質依據") %>',
