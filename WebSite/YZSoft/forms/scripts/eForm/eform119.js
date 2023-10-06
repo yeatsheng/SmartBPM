@@ -13,6 +13,7 @@
 
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
         if (frm119.ApplyType == '2') {//異動資料時才補足
             var frm119_D3 = data['FormData']['FRM119_D3'];
