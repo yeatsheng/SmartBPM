@@ -187,7 +187,7 @@
                         <table class="table table-bordered" id="table1" runat="server" style="width: 100%">
                             <tr class="p-0 border-0">
                                 <td class="TBborder d-none" id="divTDGon1" style="width: 10px">
-                                    <aspxform:XLabel ID="XLabel1" runat="server" CssClass="invisible">01</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblGon1" runat="server" CssClass="invisible">01</aspxform:XLabel>
                                 </td>
                                 <td class="col-auto p-0" id="divTDGon2">
                                     <div class="row TBborder " runat="server">

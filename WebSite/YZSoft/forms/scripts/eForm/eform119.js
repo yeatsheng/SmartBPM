@@ -53,7 +53,7 @@
 
                     }
                 }
-                
+
             }
         }
     }
@@ -407,6 +407,9 @@ function ChangeTypeChange(val, e, target) {
         $('#tableD3').find('#divGno').removeClass('d-none');
         $('#tableD3').find('#divDel').removeClass('d-none');
     }
+    //UI控制
+    $('#lblGon1 span').text(BlockCount);
+
     //清除切換異動作業時的控件變數與狀態
     if (val == '1') {//異動窗口人員
         $($this).find('#lblB2BUrlTitle1').addClass('d-none');
@@ -477,7 +480,7 @@ function B2BNameInfoValueChange(val, e, target) {
     var $tr = $(target).parent().parent();
     var $table = $tr.find('div#divAtcB2BNameData table');
     var rowd3Num = $tr.parent().parent().find('#gnoD3 span').html();
-    var rowNum = rowd3Num;
+    var rowNum = parseInt(rowd3Num) + delCount;
     var realId = TOPCO.resetAutoComplete($table, rowNum);
     if (realId != '') $tr.find('div#divAtcB2BNameData #' + realId).removeClass('d-none');
     $tr.find('#hidChangeContactEmpNo').addClass('d-none');
@@ -523,7 +526,7 @@ function ChangeContactEmpNoValueChange(val, e, target) {
     var $tr = $(target).parent().parent();
     var $table = $tr.find('div#divAtcChangeContact table');
     var rowd3Num = $tr.parent().parent().find('#gnoD3 span').html();
-    var rowNum = rowd3Num;
+    var rowNum = parseInt(rowd3Num) + delCount;
     var realId = TOPCO.resetAutoComplete($table, rowNum);
     if (realId != '') $tr.find('div#divAtcChangeContact #' + realId).removeClass('d-none');
     $tr.find('#hidChangeContactEmpNo').addClass('d-none');
@@ -570,6 +573,7 @@ function initD3AutoComplete(data) {
         if (realIdAtcSourceData != '') $trAtcSourceData.find('div#divAtcChangeContact #' + realIdAtcSourceData).removeClass('d-none');
         $('#tableD3').find('tr #divAtcChangeContact:eq(' + i + ') input[id *= _txt_Text]').val(data[i].ChangeContactEmpName);
     }
+    $('#lblGon1 span').text(data.length); 
 }
 
 
@@ -579,12 +583,14 @@ function addD3Row() {
     grid.appendBlock(0);//增加1行明細
 }
 //異動明細-刪除
+var delCount = 0;//紀錄目前刪除數量
 function delD3Row(obj) {
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     var grid = agent.findGridFromTableName('', 'FRM119_D3');
     grid.deleteBlocks(index - 1, 1);
-
+    delCount++;
+    $('#lblGon1 span').text(agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom()); 
 
     if (agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom() == '1') {//UI控制
         $('#divTDGon1').addClass('d-none');
