@@ -121,10 +121,10 @@
                             <tr>
                                 <th class="pt-0 pl-0 pb-0 pr-0">
                                     <div class="row TBborder">
-                                        <div class="col-2 Title bg-gray">
+                                        <div class="col-2 Title bg-gray LineR">
                                             <%=PageLangs.Get("eform057_", "主管姓名")%>
                                         </div>
-                                        <div class="col-2 Title bg-gray">
+                                        <div class="col-2 Title bg-gray LineR">
                                             <%=PageLangs.Get("eform057_", "考核評分")%>
                                         </div>
                                         <div class="col-8 Title bg-gray">
@@ -139,7 +139,7 @@
                             <tr class="bg-white">
                                 <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div class="row TBborder">
-                                        <div class="col-2 ContentA AlignC">
+                                        <div class="col-2 ContentA AlignC LineR">
                                             <div style="display: none;">
                                                 <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                                 <aspxform:XLabel ID="lblSupervisor" runat="server"></aspxform:XLabel>
@@ -148,7 +148,7 @@
                                             <aspxform:XLabel ID="lblSupervisorName" runat="server"></aspxform:XLabel>
                                             <aspxform:XLabel ID="lblSupervisorDutyScript" runat="server"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-2 ContentA AlignC">
+                                        <div class="col-2 ContentA AlignC LineR">
                                             <div class="row">
                                                 <div class="col-6 ContentA AlignC">
                                                     <aspxform:XTextBox ID="txtScore" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10" onkeyup="ChangeGradeByScore(this);"></aspxform:XTextBox>
@@ -170,36 +170,36 @@
                         <%=PageLangs.Get("eform057_", "績效考核分數及等級劃分如下表")%>：
                     </h2>
                     <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "等級")%></div>
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "優")%></div>
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "甲上")%></div>
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "甲")%></div>
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "甲下")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "等級")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "優")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "甲上")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "甲")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "甲下")%></div>
                         <div class="col-2 Title bg-gray">--</div>
                     </div>
                     <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "分數範圍")%></div>
-                        <div class="col-2 ContentA AlignC">95</div>
-                        <div class="col-2 ContentA AlignC">90-94.99</div>
-                        <div class="col-2 ContentA AlignC">85-89.99</div>
-                        <div class="col-2 ContentA AlignC">80-84.99</div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "分數範圍")%></div>
+                        <div class="col-2 ContentA AlignC LineR">95</div>
+                        <div class="col-2 ContentA AlignC LineR">90-94.99</div>
+                        <div class="col-2 ContentA AlignC LineR">85-89.99</div>
+                        <div class="col-2 ContentA AlignC LineR">80-84.99</div>
                         <div class="col-2 ContentA AlignC">--</div>
                     </div>
                     <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "等級")%></div>
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "乙上")%></div>
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "乙")%></div>
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "乙下")%></div>
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "丙")%></div>
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "丁")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "等級")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "乙上")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "乙")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "乙下")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "丙")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "丁")%></div>
                     </div>
                     <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform057_", "分數範圍")%></div>
-                        <div class="col-2 ContentA AlignC">76-79.99</div>
-                        <div class="col-2 ContentA AlignC">72-75.99</div>
-                        <div class="col-2 ContentA AlignC">68-71.99</div>
-                        <div class="col-2 ContentA AlignC">60-67.99</div>
-                        <div class="col-2 ContentA AlignC">59.99以下</div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_", "分數範圍")%></div>
+                        <div class="col-2 ContentA AlignC LineR">76-79.99</div>
+                        <div class="col-2 ContentA AlignC LineR">72-75.99</div>
+                        <div class="col-2 ContentA AlignC LineR">68-71.99</div>
+                        <div class="col-2 ContentA AlignC LineR">60-67.99</div>
+                        <div class="col-2 ContentA AlignC LineR">59.99以下</div>
                     </div>
                     <br />
                     <p class="ListText"><%=PageLangs.Get("eform057_", "優： 考核成績有很多方面超過要求標準，成績在95(含)以上者。")%></p>

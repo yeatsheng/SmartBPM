@@ -14,7 +14,6 @@
     return false;
 }
 function validation(data) {
-    debugger;
     let alertMsg = '';
 
     TOPCO.tempData = data;
@@ -72,7 +71,6 @@ function checkDecimal(trigger) {
     document.getElementById(trigger.id).value = value;
 }
 function ChangeGradeByScore(trigger) {
-    debugger;
     var score = trigger.parentElement.parentElement.querySelector('input').value
     trigger.parentElement.parentElement.parentElement.querySelector('#lblGrade').innerHTML = GetGradeByScore(score);
 }
