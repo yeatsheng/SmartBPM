@@ -17,6 +17,17 @@
         if (frm119.ApplyType == '2') {//異動資料時才補足
             var frm119_D3 = data['FormData']['FRM119_D3'];
             if (frm119_D3.length > 0) {
+                var tempCosign = TOPCO.tempData.FormData.APP_EFORM_COSIGN;
+
+                if (tempCosign.length > 0) {//移除暫存時的窗口人員,避免暫存前窗口人員與暫存後窗口人員不一樣
+                    var oldFRM119_D3 = agent.FormTablesByName['FRM119_D3'].Rows;//暫存前窗口人員
+                    var oldContactEmpNoArray = $.map(oldFRM119_D3, function (item) { return item.ContactEmpNo; })//取得物件的每個陣列值
+                    TOPCO.tempData.FormData.APP_EFORM_COSIGN = tempCosign.filter(function (item) {//排除前次的窗口人員，並取出額外加簽的會簽人員名單
+                        return !oldContactEmpNoArray.includes(item.CosignUser);
+                    });
+                }
+
+
                 var ContactEmpNoArray = $.map(frm119_D3, function (item) { return item.ContactEmpNo; })//取得物件的每個陣列值
                 var resultDistinctArray = Array.from(new Set(ContactEmpNoArray));//排除重複的值
                 var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
@@ -31,7 +42,8 @@
                     if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm119_D3[i]['ContactEmpNo']) {
                         var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//避免夾暫存重複加入
                         if (resultDataEmpQuit.indexOf(frm119_D3[i]['ContactEmpNo']) != -1 && CosignUserArray.indexOf(frm119_D3[i]['ContactEmpNo']) == -1) {
-                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
+                            //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
+                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(i, 0, {
                                 CosignUser: frm119_D3[i]['ContactEmpNo'],
                                 CosignUserName: frm119_D3[i]['ContactEmpName']
                             });
@@ -40,6 +52,7 @@
 
                     }
                 }
+                
             }
         }
     }
