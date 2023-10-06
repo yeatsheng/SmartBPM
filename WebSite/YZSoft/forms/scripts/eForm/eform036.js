@@ -1290,13 +1290,13 @@ function SourceValueChange(val, worktype, e, target,reportseq) {
             if (systemsubid === '3') {
                 if (v.JOB_TYPE == val && val != '' && v.SEQ === seq) {
                     var worktypename = GetWorkTypeName(v.WK_TYPE, $(target));
-                    if (worktypename === undefined) return;
+                    if (worktypename === undefined) GetWorkTypeName(v.WK_TYPE, $(target));
                     worktypedata = v.WK_TYPE + '-' + worktypename;
                 }
             }
             else {
                 var worktypename = GetWorkTypeName(v.WK_TYPE, $(target), v.JOB_TYPE);
-                if (worktypename === undefined) return;
+                if (worktypename === undefined) GetWorkTypeName(v.WK_TYPE, $(target), v.JOB_TYPE);
                 worktypedata = v.WK_TYPE + '-' + worktypename;
                 $(target).parent().find('#hidReportSeriNo input').val(v.SERINO);
             }
