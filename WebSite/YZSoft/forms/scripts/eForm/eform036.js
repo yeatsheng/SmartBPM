@@ -243,7 +243,6 @@ function SystemValueChange(val, e, target) {
     if (val === '3') {
         $('input[name=rblReportClass]')[0].checked = true;
         $('.Report').removeClass('d-none');
-        GetWorkItemsAllData();
     }
     else {
         $('input[name=rblReportClass]').prop('checked', false);
@@ -490,8 +489,6 @@ function ReportClassValueChange(val, e, target) {
             $('#lblWeekTitle').addClass('d-none');
             $('#divWeekNoShow').removeClass('d-none');
             $('#divD1').addClass('d-none');
-            if (val === '3' || val === '4')
-                GetWorkTypesAllData();
         }
         else if (val === '2') {
             $('#divWeekNoShow').addClass('d-none');
@@ -783,7 +780,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                                 GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, NewProj[i]);
                                 if (SystemsubId === '4') {
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
-                                    GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewProj[i], NewWorkType[i], NewSetNo[i]);
+                                    GetWorkTypes('', $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i], NewSetNo[i]);
                                     $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
                                     GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
                                 }
@@ -791,7 +788,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                             if (SystemsubId === '3' && ChangeColumnType[i] === '3') {
                                 GetWorkItems($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewJobType[i]);
                                 $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
-                                GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), '', NewWorkType[i]);
+                                GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i]);
                                 $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
                                 GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
                             }
@@ -1225,26 +1222,6 @@ function GetProjects(target, querydate, val) {
         }
     });
 }
-//取得異動資料工作項目
-function GetWorkItemsAllData() {
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetWorkItems',
-        success: function (result) {
-            var div = $('#divworkitem');
-            jQuery.data(div, {
-                resultdata: result
-            });
-            $(div).text(jQuery.data(div).resultdata);
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
-}
 function GetWorkItems(target, val) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('').text(validateMsg['Choose']));
@@ -1292,13 +1269,11 @@ function SourceValueChange(val, worktype, e, target,reportseq) {
             if (systemsubid === '3') {
                 if (v.JOB_TYPE == val && val != '' && v.SEQ === seq) {
                     var worktypename = GetWorkTypeName(v.WK_TYPE, $(target));
-                    if (worktypename === undefined) GetWorkTypeName(v.WK_TYPE, $(target));
                     worktypedata = v.WK_TYPE + '-' + worktypename;
                 }
             }
             else {
                 var worktypename = GetWorkTypeName(v.WK_TYPE, $(target), v.JOB_TYPE);
-                if (worktypename === undefined) GetWorkTypeName(v.WK_TYPE, $(target), v.JOB_TYPE);
                 worktypedata = v.WK_TYPE + '-' + worktypename;
                 $(target).parent().find('#hidReportSeriNo input').val(v.SERINO);
             }
@@ -1363,7 +1338,7 @@ function ChangeValueChange(val, e, target) {
     {      
         $(target).before('<br>');
         $(target).after('<br><br>');
-        GetWorkTypes(val, target, projno);
+        GetWorkTypes(val, target);
         return false;
     }
     return true;
@@ -1408,27 +1383,6 @@ function NewProjectValueChange(val, e, target) {
         $(target).find('input').val('');
     return true;
 }
-function GetWorkTypesAllData() {
-    var workitem = '0';
-    var projno = '0';
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + workitem + '&ProjNo=' + projno,
-        success: function (result) {
-            var div = $('#divworktype');
-            jQuery.data(div, {
-                resultdata: result
-            });
-            $(div).text(jQuery.data(div).resultdata);
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
-}
 function GetWorkTypeName(worktypeno, target, setno) {
     var result;
     var data = $('#divworktype').text();
@@ -1442,53 +1396,40 @@ function GetWorkTypeName(worktypeno, target, setno) {
                 result = v.LAYER_DESC2;
         }
         else {
-            if (worktypeno === v.LAYER_NO2 && setno === v.SETNO)
-                result = v.LAYER_DESC2;
+            if (worktypeno === v.NO && setno === v.SETNO)
+                result = v.DSC;
         }
     });
     return result;
 }
 //取得異動資料工作類別
-function GetWorkTypes(workitem, target, projno, val, newsetno) {
+function GetWorkTypes(workitem, target, val, newsetno) {
     var projsetno = $(target).parent().find('#ddlChangeData select option:selected').attr('setno') === undefined ? newsetno : $(target).parent().find('#ddlChangeData select option:selected').attr('setno');
     var cocode = YZSoft.LoginUser.CoCode;
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
-    if (workitem === undefined || workitem === '')
-        workitem = '0';
-    if (projno === undefined || projno === '')
-        projno = '0';
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetWorkTypes&WorkItemNo=' + workitem + '&ProjNo=' + projno,
-        success: function (result) {
-            var data = JSON.parse(result);
 
-            $.each(data, function (k, v) {
-                if (v.LAYER_NO2 !== undefined && v.LAYER_NO2 !== '') {
-                    if (cocode === 'Z') {
-                        if (projsetno === v.SETNO)
-                            $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2).attr('setno', v.SETNO));
-                    }
-                    else {
-                        if (workitem !== '0')
-                            $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2).attr('setno', v.SETNO));
-                    }                      
-                }
-                    
-            });
-            TOPCO.showLoading(false);
-            if (val === undefined || val === '')
-                $(target).find('select').val('0');
-            else
-                $(target).find('select').val(val);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
+    var data = $('#divworktype').text();
+    if (data != '')
+        var worktypedata = JSON.parse(data);
+    else
+        return;
+
+    $.each(worktypedata, function (k, v) {
+        if (cocode === 'Z') {
+            if (v.NO !== undefined && v.NO !== '' && projsetno === v.SETNO)
+                $(target).find('select').append($('<option>').val(v.NO).text(v.NO + '-' + v.DSC).attr('setno', v.SETNO));
+        }
+        else {
+            //工作類別代碼移除數字就可以跟工作項目代碼做比對
+            if (v.LAYER_NO2 !== undefined && v.LAYER_NO2 !== '' && workitem !== '0' && workitem === v.LAYER_NO2.replace(/\d/g, ''))
+                $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2));
         }
     });
+    if (val === undefined || val === '')
+        $(target).find('select').val('0');
+    else
+        $(target).find('select').val(val);
 }
 //取得異動資料工時
 function GetWorkHour(target, val) {

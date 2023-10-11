@@ -1010,14 +1010,14 @@ public class FRM036Service
     /// </summary>
     /// <param name="loginUser"></param>
     /// <returns></returns>
-    public DataTable GetWorkItems(UserInfoModel loginUser)
+    public string GetWorkItems(UserInfoModel loginUser)
     {
         var stopwatch = Stopwatch.StartNew();
         var result = string.Empty;
-        var dt = new DataTable();
-        dt.Clear();
-        dt.Columns.Add("LAYER_NO1");
-        dt.Columns.Add("LAYER_DESC1");
+        //var dt = new DataTable();
+        //dt.Clear();
+        //dt.Columns.Add("LAYER_NO1");
+        //dt.Columns.Add("LAYER_DESC1");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItems");
@@ -1040,15 +1040,15 @@ public class FRM036Service
                     {
                         if (data["ResponseData"] != null)
                         {
-                            var responsedata = data["ResponseData"].ToString();
-                            var resultData = JsonConvert.DeserializeObject<WorkItems[]>(responsedata);
-                            foreach (var item in resultData)
-                            {
-                                DataRow row = dt.NewRow();
-                                row["LAYER_NO1"] = item.LAYER_NO1;
-                                row["LAYER_DESC1"] = item.LAYER_DESC1;
-                                dt.Rows.Add(row);
-                            }
+                            result = data["ResponseData"].ToString();
+                            //var resultData = JsonConvert.DeserializeObject<WorkItems[]>(responsedata);
+                            //foreach (var item in resultData)
+                            //{
+                            //    DataRow row = dt.NewRow();
+                            //    row["LAYER_NO1"] = item.LAYER_NO1;
+                            //    row["LAYER_DESC1"] = item.LAYER_DESC1;
+                            //    dt.Rows.Add(row);
+                            //}
                         }
                     }
                 }
@@ -1065,7 +1065,7 @@ public class FRM036Service
 
         stopwatch.Stop();
         _logSrv.Log(LogLevel.Information, "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-        return dt;
+        return result;
     }
     /// <summary>
     /// 取得異動資料工作類別資訊
@@ -1073,18 +1073,18 @@ public class FRM036Service
     /// <param name="loginUser"></param>
     /// <param name="workitemno"></param>
     /// <returns></returns>
-    public DataTable GetWorkTypes(UserInfoModel loginUser,string workitemno,string projno)
+    public string GetWorkTypes(UserInfoModel loginUser,string workitemno,string projno)
     {
         var stopwatch = Stopwatch.StartNew();
         workitemno = workitemno == "0" ? "" : workitemno;
         projno = projno == "0" ? "" : projno;
         var result = string.Empty;
         var cocode = loginUser.CoCode;
-        var dt = new DataTable();
-        dt.Clear();
-        dt.Columns.Add("LAYER_NO2");
-        dt.Columns.Add("LAYER_DESC2");
-        dt.Columns.Add("SETNO");
+        //var dt = new DataTable();
+        //dt.Clear();
+        //dt.Columns.Add("LAYER_NO2");
+        //dt.Columns.Add("LAYER_DESC2");
+        //dt.Columns.Add("SETNO");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var APIName = cocode.Equals("Z") ? "GetZWorkTypes" : "GetWorkTypes";
@@ -1112,16 +1112,16 @@ public class FRM036Service
                     {
                         if (data["ResponseData"] != null)
                         {
-                            var responsedata = data["ResponseData"].ToString();
-                            var resultData = JsonConvert.DeserializeObject<WorkTypes[]>(responsedata);
-                            foreach (var item in resultData)
-                            {
-                                DataRow row = dt.NewRow();
-                                row["LAYER_NO2"] = cocode.Equals("Z") ? item.NO : item.LAYER_NO2;
-                                row["LAYER_DESC2"] = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
-                                row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
-                                dt.Rows.Add(row);
-                            }
+                            result = data["ResponseData"].ToString();
+                            //var resultData = JsonConvert.DeserializeObject<WorkTypes[]>(responsedata);
+                            //foreach (var item in resultData)
+                            //{
+                            //    DataRow row = dt.NewRow();
+                            //    row["LAYER_NO2"] = cocode.Equals("Z") ? item.NO : item.LAYER_NO2;
+                            //    row["LAYER_DESC2"] = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
+                            //    row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
+                            //    dt.Rows.Add(row);
+                            //}
                         }
                     }
                 }
@@ -1138,7 +1138,7 @@ public class FRM036Service
 
         stopwatch.Stop();
         _logSrv.Log(LogLevel.Information, "GetWorkTypes所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-        return dt;
+        return result;
     }
     /// <summary>
     /// 取得接案人資料

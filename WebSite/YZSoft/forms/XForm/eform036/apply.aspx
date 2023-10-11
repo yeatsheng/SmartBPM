@@ -49,6 +49,9 @@
             rblReportClass.Items.Add(new ListItem("蘇州工程日誌", "4"));
         }
 
+        divworkitem.InnerHtml = srv.GetWorkItems(LoginUser);
+        divworktype.InnerHtml = srv.GetWorkTypes(LoginUser, "0", "0");
+
         // 多國語處理
         InitializeLang();
 
@@ -134,7 +137,7 @@
 
         ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0},'')", ddlSourceData.XDataBind);
         if (LoginUser.CoCode.Equals("Z"))
-            ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlOldWorkType.XDataBind);            
+            ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlOldWorkType.XDataBind);
         else
             ddlSourceData3.HiddenExpress = string.Format("javascript('SourceValueChange1',{0})", ddlSourceData.XDataBind);
         ddlNewWorkType0.HiddenExpress = string.Format("javascript('ChangeValueChange',{0})", ddlChangeData.XDataBind);
@@ -377,8 +380,8 @@
                                                 <div id="divFormData">
                                                     <aspxform:XDropDownList ID="ddlFormInstID" runat="server" CssClass="w-75"></aspxform:XDropDownList>
                                                     <button class="btn btn-secondary" type="button" onclick="addD1Row();"><%=PageLangs.Get("EForm036_Choose", "選擇")%></button>
-                                                    <div id="divworkitem" class="d-none"></div>
-                                                    <div id="divworktype" class="d-none"></div>
+                                                    <div id="divworkitem" class="d-none" runat="server"></div>
+                                                    <div id="divworktype" class="d-none" runat="server"></div>
                                                 </div>
                                             </td>
                                         </tr>
