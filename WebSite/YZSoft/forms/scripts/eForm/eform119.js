@@ -184,6 +184,14 @@ function validationD2(data) {
             if (frm119_D2[i]['WorkScopeID'] == '1' && frm119_D2[i]['WorkScopeItemID'] == '10' && frm119_D2[i]['WorkScopeItemName'] == '') checkCount1++;
             if (frm119_D2[i]['WorkScopeID'] == '2' && frm119_D2[i]['WorkScopeItemID'] == '10' && frm119_D2[i]['WorkScopeItemName'] == '') checkCount2++;
         }
+        if (checkCount1 > 0 && checkCount2>0) {
+            msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
+            result = false;
+            $("div[id=lblWorkScopeName1]").find('span').addClass('font-red');
+            $("div[id=lblWorkScopeName2]").find('span').addClass('font-red');
+            if (msg != '')
+                return msg;
+        }
         if (checkCount1 > 0) {
             msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
             result = false;
