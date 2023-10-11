@@ -99,7 +99,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform057.js?20231006"></script>
+    <script src="../../scripts/eForm/eform057.js?20231011001"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -154,7 +154,7 @@
                                                     <aspxform:XTextBox ID="txtScore" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10" onkeyup="ChangeGradeByScore(this);"></aspxform:XTextBox>
                                                 </div>
                                                 <div class="col-6 ContentA AlignC">
-                                                    <span id="lblGrade"></span>
+                                                    <span id="lblGrade">-</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -245,9 +245,10 @@
                     var row = agent.findGridFromTableName('', 'FRM057_D1').Blocks[i]
                     var rowSignuser = row.Eles[1].getValue();
                     ChangeGradeByScore(row.Eles[5].dom);
+                    debugger;
                     if (rowSignuser != loginUser) {
                         row.Eles[5].dom.querySelector('input').setAttribute("readonly", "");
-                        row.Eles[6].dom.querySelector('input').setAttribute("readonly", "");
+                        row.Eles[6].dom.querySelector('textarea').setAttribute("readonly", "");
                     }
                 }
             });

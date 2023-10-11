@@ -75,9 +75,9 @@ function ChangeGradeByScore(trigger) {
     trigger.parentElement.parentElement.parentElement.querySelector('#lblGrade').innerHTML = GetGradeByScore(score);
 }
 function GetGradeByScore(score) {
-    if (score == '' || score == undefined) return '';
+    if (score == '' || score == undefined) return '-';
     let score_value = numeral(score).value();
-    let grade = '';
+    let grade = '-';
     if (score_value >= 95) {
         grade = "優";
     }
