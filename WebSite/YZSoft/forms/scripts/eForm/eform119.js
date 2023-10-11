@@ -184,7 +184,7 @@ function validationD2(data) {
             if (frm119_D2[i]['WorkScopeID'] == '1' && frm119_D2[i]['WorkScopeItemID'] == '10' && frm119_D2[i]['WorkScopeItemName'] == '') checkCount1++;
             if (frm119_D2[i]['WorkScopeID'] == '2' && frm119_D2[i]['WorkScopeItemID'] == '10' && frm119_D2[i]['WorkScopeItemName'] == '') checkCount2++;
         }
-        if (checkCount1 > 0 && checkCount2>0) {
+        if (checkCount1 > 0 && checkCount2 > 0) {
             msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
             result = false;
             $("div[id=lblWorkScopeName1]").find('span').addClass('font-red');
@@ -417,7 +417,13 @@ function ChangeTypeChange(val, e, target) {
     }
     //UI控制
     $('#lblGon1 span').text(BlockCount);
-
+    if (BlockCount.toString().length == 1) {
+        $('#lblGon1 span').text('0');
+    } else if (BlockCount.toString().length == 2) {
+        $('#lblGon1 span').text('99');
+    } else {
+        $('#lblGon1 span').text(BlockCount.length);
+    }
     //清除切換異動作業時的控件變數與狀態
     if (val == '1') {//異動窗口人員
         $($this).find('#lblB2BUrlTitle1').addClass('d-none');
@@ -581,7 +587,13 @@ function initD3AutoComplete(data) {
         if (realIdAtcSourceData != '') $trAtcSourceData.find('div#divAtcChangeContact #' + realIdAtcSourceData).removeClass('d-none');
         $('#tableD3').find('tr #divAtcChangeContact:eq(' + i + ') input[id *= _txt_Text]').val(data[i].ChangeContactEmpName);
     }
-    $('#lblGon1 span').text(data.length); 
+    if (data.length.toString().length == 1) {
+        $('#lblGon1 span').text('0');
+    } else if (data.length.toString().length == 2) {
+        $('#lblGon1 span').text('99');
+    } else {
+        $('#lblGon1 span').text(data.length);
+    }
 }
 
 
@@ -598,8 +610,15 @@ function delD3Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM119_D3');
     grid.deleteBlocks(index - 1, 1);
     delCount++;
-    $('#lblGon1 span').text(agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom()); 
+    var gonCount = agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom();
 
+    if (gonCount.toString().length == 1) {
+        $('#lblGon1 span').text('0');
+    } else if (gonCount.toString().length == 2) {
+        $('#lblGon1 span').text('99');
+    } else {
+        $('#lblGon1 span').text(gonCount.length);
+    }
     if (agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom() == '1') {//UI控制
         $('#divTDGon1').addClass('d-none');
         $('#divTDGon3').addClass('d-none');
