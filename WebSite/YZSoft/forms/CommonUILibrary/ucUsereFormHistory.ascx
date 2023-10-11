@@ -12,7 +12,11 @@
     </div>
     <aspxform:XTextBox ID="hidAttachFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
 </div>
-
+<style>
+    #divUsereFormHistory table.tbAuto{
+        display: block !important;
+    }
+</style>
 <script>
     isShowOptionFiles = '<%= IsShowOptionFiles %>'.toLowerCase() == 'true';
     function UsereFormHistoryOnChange(e, row, text) {
