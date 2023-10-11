@@ -1,6 +1,9 @@
 ﻿function doTransaction(data) {
     TOPCO.tempData = data;
 
+    for (var i = 0; i < data.FormData.FRM057_D1.length; i++) {
+        data.FormData.FRM057_D1[i].Grade = GetGradeByScore(data.FormData.FRM057_D1[i].Score);
+    }
     if (!validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm057.ashx?method=DoTransaction', data['FormData']);
@@ -11,7 +14,7 @@
             return false;
         }
     }
-    return false;
+    return true;
 }
 function validation(data) {
     let alertMsg = '';
@@ -47,6 +50,9 @@ function validation(data) {
 function doTemporarySave(data) {
     TOPCO.tempData = data;
 
+    for (var i = 0; i < data.FormData.FRM057_D1.length; i++) {
+        data.FormData.FRM057_D1[i].Grade = GetGradeByScore(data.FormData.FRM057_D1[i].Score);
+    }
     var resultData = TOPCO.ajax('../../Handlers/eForm057.ashx?method=DoTemporarySave', data['FormData']);
 
     if (resultData != null) {
@@ -72,12 +78,12 @@ function checkDecimal(trigger) {
 }
 function ChangeGradeByScore(trigger) {
     var score = trigger.parentElement.parentElement.querySelector('input').value
-    trigger.parentElement.parentElement.parentElement.querySelector('#lblGrade').innerHTML = GetGradeByScore(score);
+    trigger.parentElement.parentElement.parentElement.querySelector('#lblGrade span').innerHTML = GetGradeByScore(score);
 }
 function GetGradeByScore(score) {
-    if (score == '' || score == undefined) return '-';
+    if (score == '' || score == undefined) return '-----';
     let score_value = numeral(score).value();
-    let grade = '-';
+    let grade = '-----';
     if (score_value >= 95) {
         grade = "優";
     }
