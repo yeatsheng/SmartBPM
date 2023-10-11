@@ -34,6 +34,7 @@
         //FormInstID = formData.FRM106.FormInstID;
 
         #region BPM綁定主表資料欄位
+        lblCoCodeName.XDataBind = lblCoCodeName.GetBPMBindingString(masterTable);
         lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
         chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
         hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
@@ -314,6 +315,7 @@
         rblLeaseSubjectMatterId.XDataBind = rblLeaseSubjectMatterId.GetBPMBindingString(masterTable);
         hidLeaseSubjectMatter.XDataBind = hidLeaseSubjectMatter.GetBPMBindingString(masterTable);
         txtLeaseSubjectMatterAddress.XDataBind = txtLeaseSubjectMatterAddress.GetBPMBindingString(masterTable);
+        txtLeaseSubjectMatter_OtherDesc.XDataBind = txtLeaseSubjectMatter_OtherDesc.GetBPMBindingString(masterTable);
         rblLeasePurposeId.XDataBind = rblLeasePurposeId.GetBPMBindingString(masterTable);
         hidLeasePurpose.XDataBind = hidLeasePurpose.GetBPMBindingString(masterTable);
         txtLeasePurpose_OtherDesc.XDataBind = txtLeasePurpose_OtherDesc.GetBPMBindingString(masterTable);
@@ -326,7 +328,7 @@
         txtOtherDesc3D.XDataBind = txtOtherDesc3D.GetBPMBindingString(masterTable);
 
         hidLeaseSubjectMatter.HiddenExpress = string.Format("javascript('LeaseSubjectMatterIdValueChange',{0})", rblLeaseSubjectMatterId.XDataBind);
-        hidLeasePurpose.HiddenExpress = string.Format("javascript('LeasePurposeIdValueChange',{0})", rblLeasePurposeId.XDataBind);
+        //hidLeasePurpose.HiddenExpress = string.Format("javascript('LeasePurposeIdValueChange',{0})", rblLeasePurposeId.XDataBind);
 
 
         //（4 + E）區塊
@@ -445,7 +447,8 @@
         var url = preSiteURL + "/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit, Topco.Contract&cocode=A&qsCocode=" + cocode + "&qsCode=" + code;
         CaseNumber.HRef = url;
 
-        XTextBox1.Text = cocodeName;
+        //XTextBox1.Text = cocodeName;
+        lblCoCodeName.Text = cocodeName;
 
 
 
@@ -474,7 +477,7 @@
             if (Request["tid"] != null) // 退件要在bpstation=空的地方
             {
                 var ww123 = "";
-                
+
             }
 
         }
@@ -668,7 +671,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301006002"></script>
+    <script src="../../scripts/eForm/eform106.js?202301006004"></script>
 
     <style>
         .XLabel46Style {
@@ -1063,7 +1066,8 @@
                                     <%=PageLangs.Get("EForm106_OUR", "我方")%>
                                 </div>
                                 <div class="col-3 ContentB BrText">
-                                    <aspxform:XTextBox ID="XTextBox1" runat="server" Style="width: 90px" ReadOnly="true"></aspxform:XTextBox>
+                                    <aspxform:XLabel ID="lblCoCodeName" runat="server" Enabled="false"></aspxform:XLabel>
+                                    
                                 </div>
                                 <div class="col-8 ContentB BrText">
                                     <aspxform:XTextBox ID="hidOurSideItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1395,6 +1399,7 @@
                                     <asp:ListItem Text="太陽能核備作業辦理" Value="4" />
                                     <asp:ListItem Text="保固期間" Value="5" />
                                 </aspxform:XCheckBoxList>
+
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
                                 <span id="dtpdash1b" runat="server" Style="display: none">~</span>
                             <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
@@ -2089,7 +2094,7 @@
                                     <asp:ListItem Value="2" id="rblTypeId2C_2" type="radio" name="TypeId2COptions" Text="非接單後的發包"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XLabel ID="XLabel6" runat="server" Text="("></aspxform:XLabel>
-
+                                <aspxform:XTextBox ID="hidNonOrderType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblNonOrderTypeId" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="2A" id="rblNonOrderTypeId_1" type="radio" name="NonOrderTypeIdOptions" Text="內部顧問"></asp:ListItem>
                                     <asp:ListItem Value="2B" id="rblNonOrderTypeId_2" type="radio" name="NonOrderTypeIdOptions" Text="產學合作"></asp:ListItem>
@@ -2097,7 +2102,7 @@
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="txtNonOrder_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="XLabel58" runat="server" Text=" )"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="hidNonOrderType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                
                             </div>
                         </div>
 
@@ -2276,7 +2281,7 @@
                                 <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtOtherDesc2C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherDesc2C" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -2293,7 +2298,7 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidLeaseSubjectMatter" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblLeaseSubjectMatterId" runat="server" RepeatDirection="Vertical">
-                                    <asp:ListItem Value="1" id="rblLeaseSubjectMatterId_1" type="radio" name="LeaseSubjectMatterIdOptions" Text="不動產 ，地址"></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblLeaseSubjectMatterId_1" type="radio" name="LeaseSubjectMatterIdOptions" Text="不動產"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblLeaseSubjectMatterId_2" type="radio" name="LeaseSubjectMatterIdOptions" Text="設備"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblLeaseSubjectMatterId_3" type="radio" name="LeaseSubjectMatterIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
@@ -2766,7 +2771,7 @@
                     AttachFilesValue_2B: '<%= PageLangs.Get("EForm106_AttachFilesValue_2B","「有填寫「發包內容」：請上傳報採購單和報價單!」") %>',
                     AttachFilesValue_2C1: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C1","「有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!」") %>',
                     AttachFilesValue_2C2: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C2","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
-                    AttachFilesValue_2C3: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C3","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
+                    AttachFilesValue_2C3: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C3","選擇其他發包內容：上傳報價單、採購單和我方採購單!") %>',
                     AttachFilesValue_3D: '<%= PageLangs.Get("EForm106_AttachFilesValue_3D","「租賃標的物」選擇不動產：請上傳謄本、產權證明!」") %>',
                     AttachFilesValue_5A: '<%= PageLangs.Get("EForm106_AttachFilesValue_5A","「請上傳 報價單/商品提報單!」") %>',
                     atcLegalEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇法務承辦") %>',
@@ -2783,6 +2788,7 @@
 
                 //1A
                     rblTransPatternId1AValue: '<%= PageLangs.Get("EForm106_TransPatternId1AValue","請選擇交易態樣") %>',
+                    TransPattern1A_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
                     txtProductName1AValue: '<%= PageLangs.Get("EForm106_ProductName1AValue","產品名（大類通稱，非料號）為必填") %>',
                     txtSupplierValue: '<%= PageLangs.Get("EForm106_SupplierValue","供應商為必填") %>',
                     rblDeliveryDateAndPriceIdValue: '<%= PageLangs.Get("EForm106_DeliveryDateAndPriceIdValue","交期、價格為必填") %>',
@@ -2790,11 +2796,16 @@
                     txtDeliveryDateAndPriceExtaxPriceValue: '<%= PageLangs.Get("EForm106_DeliveryDateAndPriceExtaxPriceValue","選擇單次交易請填寫未稅金額") %>',
                     txtDeliveryDateAndPrice_OtherDescValue: '<%= PageLangs.Get("EForm106_DeliveryDateAndPrice_OtherDescValue","請填寫其他") %>',
                     chkOurResponsibilitiesId1AValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesId1AValue","請選擇我方責任事項") %>',
+                    OtherDesc: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
+
                     dtpOurResponsibilitiesStartDate1AValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesStartDate1AValue","請填寫保固期間") %>',
                     chkQualityBasisId1AValue: '<%= PageLangs.Get("EForm106_QualityBasisId1AValue","請選擇品質依據") %>',
                     txtQualityBasis1A_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
                     rblIsHasCustomerUsePeriodValue: '<%= PageLangs.Get("EForm106_IsHasCustomerUsePeriodValue","請選擇如為寄庫交易，客戶領用期限") %>',
                     rblIsSetLimitofOurTotalLiability1AValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability1AValue","請選擇是否設定我方總賠償責任上限") %>',
+
+
+                    txtCustomerUsePeriodAfterDeliveryDescValue: '<%= PageLangs.Get("EForm106_CustomerUsePeriodAfterDeliveryDesc","請填寫客戶領用期限") %>',
                     txtLimitofOurTotalLiabilityDesc1AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc1A","請填寫上限") %>',
                     //1B
                     txtProjectNameValue: '<%= PageLangs.Get("EForm106_ProjectNameValue","請填寫工程名稱") %>',
@@ -2847,10 +2858,12 @@
                     rblIsSpotDistributionExclusiveValue: '<%= PageLangs.Get("EForm106_IsSpotDistributionExclusiveValue","請填寫現品經銷是否獨家") %>',
                     rblSpotDistributionExclusiveItemIdValue: '<%= PageLangs.Get("EForm106_SpotDistributionExclusiveItemIdValue","現品經銷若是獨家請選擇") %>',
                     rblIsSpotDistributionOperateCompetProdValue: '<%= PageLangs.Get("EForm106_IsSpotDistributionOperateCompetProdValue","請選擇我方可否經營競爭性商品") %>',
-                    txtSpotDistributionOperateCompetProdDescValue: '<%= PageLangs.Get("EForm106_SpotDistributionOperateCompetProdDescValue","不可，請說明同意受限原因") %>',
+                    txtSpotDistributionOperateCompetProdDescValue: '<%= PageLangs.Get("EForm106_OperateCompetProdDescValue","不可，請說明同意受限原因") %>',
 
                     rblIsCommAgencyOperateCompetitiveProdValue: '<%= PageLangs.Get("EForm106_DescValue","請選擇我方可否經營競爭性商品") %>',
                     rblCommAgencyTaxCommIdValue: '<%= PageLangs.Get("EForm106_CommAgencyTaxCommIdValue","請選擇含稅未稅") %>',
+                    CommAgencyExtaxOrderAmountValue: '<%= PageLangs.Get("EForm106_CommAgencyExtaxOrderAmountValue","請填寫未稅訂單金額%") %>',
+
                     rblCommAgencyPaymentTermId2AValue: '<%= PageLangs.Get("EForm106_PaymentTerms2AValue","請選擇付款條件") %>',
                     txtCommAgencyPaymentTerm2A_OtherDescValue: '<%= PageLangs.Get("EForm106_CommAgencyPaymentTerm2A_OtherDescValue","佣金代理付款條件請填寫其他") %>',
                     txtCommAgencyEffectValue: '<%= PageLangs.Get("EForm106_CommAgencyEffectValue","如對方隱匿客戶訂單，效果") %>',
@@ -2860,7 +2873,10 @@
                     txtProcurementOrOEMUntaxedAmount: '<%= PageLangs.Get("EForm106_ProcurementOrOEMUntaxedAmount","請填寫單次交易合約,「未稅」金額") %>',
                     rblIsSetLiquidatedDamagesValue: '<%= PageLangs.Get("EForm106_IsSetLiquidatedDamagesValue","請選擇是否需設定逾期違約金") %>',
                     txtLiquidatedDamagesDailyPercentValue: '<%= PageLangs.Get("EForm106_LiquidatedDamagesDailyPercentValue","請填寫每日多少百分比") %>',
-
+                    chkOtherSideResponsibilitiesIdValue: '<%= PageLangs.Get("EForm106_OtherSideResponsibilitiesIdValue","請選擇對方責任事項") %>',
+                    check12A: '<%= PageLangs.Get("EForm106_check12AValue","請填寫交貨幾個月內製造產品") %>',
+                    check22A: '<%= PageLangs.Get("EForm106_check22AValue","請填寫驗收後幾個月保固") %>',
+                    check32A: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
 
                     //2b
                     txtOwnerProjectNameValue: '<%= PageLangs.Get("EForm106_OwnerProjectNameValue","請填寫對應業主工程名稱") %>',
@@ -2880,7 +2896,7 @@
 
                     //3D
                     rblLeaseSubjectMatterIdValue: '<%= PageLangs.Get("EForm106_LeaseSubjectMatterIdValue","請選擇租賃標的物") %>',
-                    rblLeasePurposeIdValueValue: '<%= PageLangs.Get("EForm106_LeasePurposeIdValueValue","請選擇承租目的") %>',
+                    rblLeasePurposeIdValue: '<%= PageLangs.Get("EForm106_LeasePurposeIdValueValue","請選擇承租目的") %>',
                     txtMonthlyRentValue: '<%= PageLangs.Get("EForm106_MonthlyRentValue","月租金為必填") %>',
                     txtMonthlyRentTotalRentValue: '<%= PageLangs.Get("EForm106_MonthlyRentTotalRentValueValue","契約期間總租金為必填") %>',
                     txtDepositValue: '<%= PageLangs.Get("EForm106_DepositValue","押金為必填") %>',
@@ -2891,6 +2907,7 @@
                     rblTypeId4EValue: '<%= PageLangs.Get("EForm106_TypeId4EValue","請選擇類型") %>',
                     txtCreditBankLineofCreditValue: '<%= PageLangs.Get("EForm106_CreditBankLineofCreditValue","請填寫授信額度") %>',
                     chkCreditBankGuarIdValue: '<%= PageLangs.Get("EForm106_CreditBankGuarIdValue","請選擇擔保") %>',
+                    txtCreditBankGuar_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
                     txtNonAccreditedBankDescValue: '<%= PageLangs.Get("EForm106_NonAccreditedBankDescValue","請填寫需求說明") %>',
                     txtInvestmentRelatedDescValue: '<%= PageLangs.Get("EForm106_InvestmentRelatedDescValue","請填寫投資條件及架構") %>',
                     //5A
@@ -2899,7 +2916,7 @@
                     txtChannelExtractionValue: '<%= PageLangs.Get("EForm106_ChannelExtractionValue","請填寫通路抽成") %>',
                     rblOurInvoiceObjectIdValue: '<%= PageLangs.Get("EForm106_OurInvoiceObjectIdValue","請選擇我方發票開立對象") %>',
                     rblIsSetLimitofOurTotalLiability5AValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability5AValue","是否設定我方總賠償責任上限") %>',
-                    txtLimitofOurTotalLiabilityDesc5AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc5A","請填寫我方發票開立對象上限") %>',
+                    txtLimitofOurTotalLiabilityDesc5AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc5A","請填寫我方總賠償責任上限") %>',
                     //16k保密合約
                     txtExpectedCooperationContentValue: '<%= PageLangs.Get("EForm106_ExpectedCooperationContentValue","請填寫雙方預期合作內容") %>',
                     txtOurInfoValue: '<%= PageLangs.Get("EForm106_OurInfoValue","請填寫我方可能提供的資訊") %>',

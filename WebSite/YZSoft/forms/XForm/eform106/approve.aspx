@@ -75,6 +75,7 @@
             }
 
         #region BPM綁定主表資料欄位
+        lblCoCodeName.XDataBind = lblCoCodeName.GetBPMBindingString(masterTable);
         lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
         chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
         hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
@@ -348,6 +349,7 @@
         rblLeaseSubjectMatterId.XDataBind = rblLeaseSubjectMatterId.GetBPMBindingString(masterTable);
         hidLeaseSubjectMatter.XDataBind = hidLeaseSubjectMatter.GetBPMBindingString(masterTable);
         txtLeaseSubjectMatterAddress.XDataBind = txtLeaseSubjectMatterAddress.GetBPMBindingString(masterTable);
+        txtLeaseSubjectMatter_OtherDesc.XDataBind = txtLeaseSubjectMatter_OtherDesc.GetBPMBindingString(masterTable);
         rblLeasePurposeId.XDataBind = rblLeasePurposeId.GetBPMBindingString(masterTable);
         hidLeasePurpose.XDataBind = hidLeasePurpose.GetBPMBindingString(masterTable);
         txtLeasePurpose_OtherDesc.XDataBind = txtLeasePurpose_OtherDesc.GetBPMBindingString(masterTable);
@@ -598,8 +600,8 @@
         }
 
         .txtOurSideItemStyle { /*關企共簽text*/
-            margin-left: 170px;
-            margin-top: -58px;
+            margin-left: 323px;
+            margin-top: -52px;
         }
         .txtStyle { /*標的使用text*/
             margin-left: 130px;
@@ -960,7 +962,7 @@
                                     <%=PageLangs.Get("EForm106_OUR", "我方")%>
                                 </div>
                                 <div class="col-3 ContentB BrText">
-                                    <%=PageLangs.Get("EForm106_automatic", "(系統依表單別自動帶入)")%>
+                                    <aspxform:XLabel ID="lblCoCodeName" runat="server" Enabled="false"></aspxform:XLabel>
                                 </div>
                                 <div class="col-8 ContentB BrText">
                                     <aspxform:XTextBox ID="hidOurSideItem" runat="server" HiddenInput="true" ></aspxform:XTextBox>
@@ -2638,7 +2640,7 @@
                     AttachFilesValue_2B: '<%= PageLangs.Get("EForm106_AttachFilesValue_2B","「有填寫「發包內容」：請上傳報採購單和報價單!」") %>',
                     AttachFilesValue_2C1: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C1","「有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!」") %>',
                     AttachFilesValue_2C2: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C2","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
-                    AttachFilesValue_2C3: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C3","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
+                    AttachFilesValue_2C3: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C3","選擇其他發包內容：上傳報價單、採購單和我方採購單!") %>',
                     AttachFilesValue_3D: '<%= PageLangs.Get("EForm106_AttachFilesValue_3D","「租賃標的物」選擇不動產：請上傳謄本、產權證明!」") %>',
                     AttachFilesValue_5A: '<%= PageLangs.Get("EForm106_AttachFilesValue_5A","「請上傳 報價單/商品提報單!」") %>',
                     atcLegalEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇法務承辦") %>',
@@ -2662,12 +2664,15 @@
                     txtDeliveryDateAndPriceExtaxPriceValue: '<%= PageLangs.Get("EForm106_DeliveryDateAndPriceExtaxPriceValue","選擇單次交易請填寫未稅金額") %>',
                     txtDeliveryDateAndPrice_OtherDescValue: '<%= PageLangs.Get("EForm106_DeliveryDateAndPrice_OtherDescValue","請填寫其他") %>',
                     chkOurResponsibilitiesId1AValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesId1AValue","請選擇我方責任事項") %>',
+                    OtherDesc: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
                     dtpOurResponsibilitiesStartDate1AValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesStartDate1AValue","請填寫保固期間") %>',
                     chkQualityBasisId1AValue: '<%= PageLangs.Get("EForm106_QualityBasisId1AValue","請選擇品質依據") %>',
                     txtQualityBasis1A_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
                     rblIsHasCustomerUsePeriodValue: '<%= PageLangs.Get("EForm106_IsHasCustomerUsePeriodValue","請選擇如為寄庫交易，客戶領用期限") %>',
                     rblIsSetLimitofOurTotalLiability1AValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability1AValue","請選擇是否設定我方總賠償責任上限") %>',
+                    txtCustomerUsePeriodAfterDeliveryDescValue: '<%= PageLangs.Get("EForm106_CustomerUsePeriodAfterDeliveryDesc","請填寫客戶領用期限") %>',
                     txtLimitofOurTotalLiabilityDesc1AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc1A","請填寫上限") %>',
+
                     //1B
                     txtProjectNameValue: '<%= PageLangs.Get("EForm106_ProjectNameValue","請填寫工程名稱") %>',
                     rblIsJointBiddingOrContractingValue: '<%= PageLangs.Get("EForm106_IsJointBiddingOrContractingValue","請選擇是否為共同投標、聯合承攬") %>',
@@ -2717,10 +2722,11 @@
                     rblIsSpotDistributionExclusiveValue: '<%= PageLangs.Get("EForm106_IsSpotDistributionExclusiveValue","請填寫現品經銷是否獨家") %>',
                     rblSpotDistributionExclusiveItemIdValue: '<%= PageLangs.Get("EForm106_SpotDistributionExclusiveItemIdValue","現品經銷若是獨家請選擇") %>',
                     rblIsSpotDistributionOperateCompetProdValue: '<%= PageLangs.Get("EForm106_IsSpotDistributionOperateCompetProdValue","請選擇我方可否經營競爭性商品") %>',
-                    txtSpotDistributionOperateCompetProdDescValue: '<%= PageLangs.Get("EForm106_SpotDistributionOperateCompetProdDescValue","不可，請說明同意受限原因") %>',
+                    txtSpotDistributionOperateCompetProdDescValue: '<%= PageLangs.Get("EForm106_OperateCompetProdDescValue","不可，請說明同意受限原因") %>',
 
                     rblIsCommAgencyOperateCompetitiveProdValue: '<%= PageLangs.Get("EForm106_DescValue","請選擇我方可否經營競爭性商品") %>',
                     rblCommAgencyTaxCommIdValue: '<%= PageLangs.Get("EForm106_CommAgencyTaxCommIdValue","請選擇含稅未稅") %>',
+                    CommAgencyExtaxOrderAmountValue: '<%= PageLangs.Get("EForm106_CommAgencyExtaxOrderAmountValue","請填寫未稅訂單金額%") %>',
                     rblCommAgencyPaymentTermId2AValue: '<%= PageLangs.Get("EForm106_PaymentTerms2AValue","請選擇付款條件") %>',
                     txtCommAgencyPaymentTerm2A_OtherDescValue: '<%= PageLangs.Get("EForm106_CommAgencyPaymentTerm2A_OtherDescValue","佣金代理付款條件請填寫其他") %>',
                     txtCommAgencyEffectValue: '<%= PageLangs.Get("EForm106_CommAgencyEffectValue","如對方隱匿客戶訂單，效果") %>',
@@ -2750,7 +2756,7 @@
 
                     //3D
                     rblLeaseSubjectMatterIdValue: '<%= PageLangs.Get("EForm106_LeaseSubjectMatterIdValue","請選擇租賃標的物") %>',
-                    rblLeasePurposeIdValueValue: '<%= PageLangs.Get("EForm106_LeasePurposeIdValueValue","請選擇承租目的") %>',
+                    rblLeasePurposeIdValue: '<%= PageLangs.Get("EForm106_LeasePurposeIdValueValue","請選擇承租目的") %>',
                     txtMonthlyRentValue: '<%= PageLangs.Get("EForm106_MonthlyRentValue","月租金為必填") %>',
                     txtMonthlyRentTotalRentValue: '<%= PageLangs.Get("EForm106_MonthlyRentTotalRentValueValue","契約期間總租金為必填") %>',
                     txtDepositValue: '<%= PageLangs.Get("EForm106_DepositValue","押金為必填") %>',
@@ -2769,7 +2775,7 @@
                     txtChannelExtractionValue: '<%= PageLangs.Get("EForm106_ChannelExtractionValue","請填寫通路抽成") %>',
                     rblOurInvoiceObjectIdValue: '<%= PageLangs.Get("EForm106_OurInvoiceObjectIdValue","請選擇我方發票開立對象") %>',
                     rblIsSetLimitofOurTotalLiability5AValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability5AValue","是否設定我方總賠償責任上限") %>',
-                    txtLimitofOurTotalLiabilityDesc5AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc5A","請填寫我方發票開立對象上限") %>',
+                    txtLimitofOurTotalLiabilityDesc5AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc5A","請填寫我方總賠償責任上限") %>',
                     //16k保密合約
                     txtExpectedCooperationContentValue: '<%= PageLangs.Get("EForm106_ExpectedCooperationContentValue","請填寫雙方預期合作內容") %>',
                     txtOurInfoValue: '<%= PageLangs.Get("EForm106_OurInfoValue","請填寫我方可能提供的資訊") %>',

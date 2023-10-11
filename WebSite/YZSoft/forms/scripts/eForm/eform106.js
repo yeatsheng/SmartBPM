@@ -58,6 +58,76 @@ function applyDoTransaction(data) {
     var ContractTypeId = frm106['ContractTypeId'];//保密非保密(NOTK/K)
     var space = ' ';
 
+    
+    debugger;
+    //rblTypeId2C非接單後發包=2,NonOrderType function無法儲存
+    var TypeId2C = frm106['TypeId2C'];
+    if (TypeId2C == "2") {
+        
+        var NonOrderType = frm106['NonOrderType'];
+        var NonOrderTypeId = frm106['NonOrderTypeId'];
+        if (NonOrderTypeId == "2A") {
+            TOPCO.setFormValue('FRM106', "NonOrderType", "內部顧問");
+        }
+        if (NonOrderTypeId == "2B") {
+
+            TOPCO.setFormValue('FRM106', "NonOrderType", "產學合作");
+        }
+        if (NonOrderTypeId == "2C") {
+
+            TOPCO.setFormValue('FRM106', "NonOrderType", "其他");
+        }
+    }
+
+    //1B
+    if (OurSideIdentityId == "1" && ContractTargetId == "B") {
+       
+    }
+    //3D
+    if (OurSideIdentityId == "3" && ContractTargetId == "D") {
+        var LeaseSubjectMatterId = frm106['LeaseSubjectMatterId'];
+        if (LeaseSubjectMatterId == "1") {
+            TOPCO.setFormValue('FRM106', "LeaseSubjectMatter", "不動產");
+        }
+        
+    }
+    debugger;
+    //5A
+    if (OurSideIdentityId === "5" && ContractTargetId === "A") {
+        var OurInvoiceObjectId = frm106['OurInvoiceObjectId'];
+        var OurInvoiceObject = '';
+
+        switch (OurInvoiceObjectId) {
+            case "1":
+                OurInvoiceObject = "通路商";
+                break;
+            case "2":
+                OurInvoiceObject = "消費者";
+                break;
+            case "3":
+                OurInvoiceObject = "其他";
+                break;
+            default:
+            // 如果OurInvoiceObjectId不符合上述情況，你可以在這裡處理一個預設值。
+        }
+
+        if (OurInvoiceObject !== '') {
+            TOPCO.setFormValue('FRM106', "OurInvoiceObject", OurInvoiceObject);
+        }
+    }
+
+    //if (OurSideIdentityId == "5" && ContractTargetId == "A") {
+    //    var OurInvoiceObjectId = frm106['OurInvoiceObjectId'];
+    //    if (OurInvoiceObjectId == "1") {
+    //        TOPCO.setFormValue('FRM106', "OurInvoiceObject", "通路商");
+    //    }
+    //    if (OurInvoiceObjectId == "2") {
+    //        TOPCO.setFormValue('FRM106', "OurInvoiceObject", "消費者");
+    //    }
+    //    if (OurInvoiceObjectId == "3") {
+    //        TOPCO.setFormValue('FRM106', "OurInvoiceObject", "其他");
+    //    }
+    //}
 
     /*var titleFolio = "合約撰擬及審閱單 - ";*/
     var titleFolio = valueText["titleFolioText"];
@@ -241,6 +311,12 @@ function validation(data) {
                 msg += (validateMsg['rblTransPatternId1AValue'] + '\n');
                 result = false;
             }
+            if (frm106['TransPatternId1A'] == '4') {
+                if (frm106['TransPattern1A_OtherDesc'] == '') {
+                    msg += (validateMsg['TransPattern1A_OtherDescValue'] + '\n');
+                    result = false;
+                }
+            }
             if (frm106['ProductName1A'] == '') {
                 msg += (validateMsg['txtProductName1AValue'] + '\n');
                 result = false;
@@ -282,7 +358,12 @@ function validation(data) {
                 msg += (validateMsg['chkOurResponsibilitiesId1AValue'] + '\n');
                 result = false;
             }
-
+            if (frm106['OurResponsibilitiesId1A'].includes('4')) {
+                if (frm106['OurResponsibilities1A_OtherDesc'] == '') {
+                    msg += (validateMsg['OtherDesc'] + '\n'); //請填寫其他
+                    result = false;
+                }
+            }
 
             if (frm106['OurResponsibilitiesId1A'].includes('3')) {
                 if (frm106['OurResponsibilitiesStartDate1A'] == '' || frm106['OurResponsibilitiesEndDate1A'] == '') {//開始
@@ -305,13 +386,20 @@ function validation(data) {
                 msg += (validateMsg['rblIsHasCustomerUsePeriodValue'] + '\n');
                 result = false;
             }
+            debugger;
             if (frm106['IsSetLimitofOurTotalLiability1A'] == '') {
                 msg += (validateMsg['rblIsSetLimitofOurTotalLiability1AValue'] + '\n');
                 result = false;
             }
+            if (frm106['IsHasCustomerUsePeriod'] == 'Y') {//如為寄庫交易，客戶領用期限
+                if (frm106['CustomerUsePeriodAfterDeliveryDesc'] == '') {
+                    msg += (validateMsg['txtCustomerUsePeriodAfterDeliveryDescValue'] + '\n');
+                    result = false;
+                }
+            }
             if (frm106['IsSetLimitofOurTotalLiability1A'] == 'Y') {
                 if (frm106['LimitofOurTotalLiabilityDesc1A'] == '') {
-                    msg += (validateMsg['txtLimitofOurTotalLiabilityDesc1A'] + '\n');
+                    msg += (validateMsg['txtLimitofOurTotalLiabilityDesc1AValue'] + '\n'); //請填寫上限
                     result = false;
                 }
             }
@@ -489,6 +577,7 @@ function validation(data) {
 
         //2a
         else if (frm106['OurSideIdentityId'] == '2' && frm106['ContractTargetId'] == 'A') {
+            debugger;
             if (frm106['TransPatternId2A'] == '') {
                 msg += (validateMsg['rblTransPatternId2AValue'] + '\n');
                 result = false;
@@ -676,6 +765,30 @@ function validation(data) {
                     result = false;
                 }
             }
+            //對方責任事項
+            if (frm106['OtherSideResponsibilitiesId'] == '') {
+                msg += (validateMsg['chkOtherSideResponsibilitiesIdValue'] + '\n');
+                result = false;
+            }
+            if (frm106['OtherSideResponsibilitiesId'].includes('3')) {
+                if (frm106['OtherSideResponsibilitiesAfterAcceptMonth'] == '') {
+                    msg += (validateMsg['check12A'] + '\n'); //請填寫交貨幾個月內製造
+                    result = false;
+                }
+            }
+            if (frm106['OtherSideResponsibilitiesId'].includes('4')) {
+                if (frm106['OtherSideResponsibilitiesDeliveryMonth'] == '') {
+                    msg += (validateMsg['check22A'] + '\n'); //請填寫驗收後幾個月保固
+                    result = false;
+                }
+            }
+            if (frm106['OtherSideResponsibilitiesId'].includes('5')) {
+                if (frm106['OtherSideResponsibilities_OtherDesc'] == '') {
+                    msg += (validateMsg['check32A'] + '\n'); //請填寫其他
+                    result = false;
+                }
+            }
+
         }
 
         //2b
@@ -781,8 +894,8 @@ function validation(data) {
                     msg += (validateMsg['txtOtherContentValue'] + '\n');
                     result = false;
                 }
-                if (attachmentCount < 1) {
-                    msg += (validateMsg['AttachFilesValue_2C3'] + '\n');
+                if (attachmentCount < 3) {
+                    msg += (validateMsg['AttachFilesValue_2C3'] + '\n');//（上傳報價單、採購單和我方採購單）
                     result = false;
                 }
             }
@@ -851,6 +964,12 @@ function validation(data) {
                     msg += (validateMsg['chkCreditBankGuarIdValue'] + '\n');
                     result = false;
                 }
+                if (frm106['CreditBankGuarId'] == '4') {
+                    if (frm106['CreditBankGuar_OtherDesc'] == '') {
+                        msg += (validateMsg['txtCreditBankGuar_OtherDescValue'] + '\n');
+                        result = false;
+                    }
+                }
             }
             if (frm106['TypeId4E'] == '2') {
                 if (frm106['NonAccreditedBankDesc'] == '') {
@@ -868,6 +987,7 @@ function validation(data) {
 
         //5A
         else if (frm106['OurSideIdentityId'] == '5' && frm106['ContractTargetId'] == 'A') {
+            debugger;
             if (frm106['TransPatternId5A'] == '') {
                 msg += (validateMsg['rblTransPatternId5AValue'] + '\n');
                 result = false;
@@ -878,7 +998,7 @@ function validation(data) {
                     result = false;
                 }
             }
-            if (frm106['chkAccessTypeId'] == '') {
+            if (frm106['AccessTypeId'] == '') {
                 msg += (validateMsg['chkAccessTypeIdValue'] + '\n');
                 result = false;
             }
@@ -2442,6 +2562,7 @@ function IsSetLiquidatedDamagesValueChange(val, e, target) {
 
 //2c
 function TypeId2CValueChange(val, e, target) {
+    debugger;
     var $hidContractTargetValue = $('#hidContractTarget input').val();
     var $hidNonOrderTypeValue = $('#hidNonOrderType input').val();
     var $ddlNonOrderTypeValue = $('#ddlNonOrderType input').val();
@@ -2649,6 +2770,7 @@ function TypeId2CValueChange(val, e, target) {
 
 
 function NonOrderTypeIdValueChange(val, e, target) {
+    debugger;
     if (val == "2A") {
         $('#txtOurOrderContent textarea').attr('disabled', true);
         $('#rblNonOrderTypeId input').attr('disabled', false);
@@ -2758,7 +2880,7 @@ function NonOrderTypeIdValueChange(val, e, target) {
         $('#txtNonOrder_OtherDesc input').attr('disabled', true);
     }
 
-
+    debugger;
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
@@ -2776,6 +2898,8 @@ function IndustryUnivCoopIPRIdValueChange(val, e, target) {
 }
 //3d
 function LeaseSubjectMatterIdValueChange(val, e, target) {
+    debugger;
+    
     const $txtLeaseSubjectMatterAddress = $('#txtLeaseSubjectMatterAddress input');
     const $txtLeaseSubjectMatter_OtherDesc = $('#txtLeaseSubjectMatter_OtherDesc input');
     const $rblLeasePurposeInputs = $('[id^="rblLeasePurposeId_"] input');
@@ -2824,6 +2948,7 @@ function LeaseSubjectMatterIdValueChange(val, e, target) {
 //}
 
 function LeasePurposeIdValueChange(val, e, target) {
+    debugger;
     if (val == "5") {
         $('#txtLeasePurpose_OtherDesc input').attr('disabled', false);
     }
@@ -2984,6 +3109,7 @@ function TransPatternId5AValueChange(val, e, target) {
 }
 
 function AccessTypeIdValueChange(val, e, target) {
+    debugger;
     var selectedValues = [];
     $(target).parent().find(':checked').each(function () {
         selectedValues.push($(this).next('label:first').html());
@@ -2992,6 +3118,7 @@ function AccessTypeIdValueChange(val, e, target) {
     return true;
 }
 function OurInvoiceObjectIdValueChange(val, e, target) {
+    debugger;
     $('#txtOurInvoiceObject_OtherDesc input').attr('disabled', val !== "3");
     if (val !== "3") {
         $('#txtOurInvoiceObject_OtherDesc input').val('');
