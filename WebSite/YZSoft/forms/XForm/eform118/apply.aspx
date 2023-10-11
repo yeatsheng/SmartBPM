@@ -173,7 +173,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform118.js?20230607001"></script>
+    <script src="../../scripts/eForm/eform118.js?20230607002"></script>
 </head>
 <body>
     <form runat="server">
@@ -231,7 +231,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblContactEmpTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-4 ContentB">
+                            <div class="col-4 ContentB d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcContact" TextField="empnamec" ValueField="empno"
                                     runat="server" SearchField="deptno,deptabbv,empno,empnamec" OnClientSelectedValueChanged="atcContactValueChange">
                                     <Columns>
@@ -443,6 +443,11 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
+        <style>
+            .tbAuto {
+                height: 38.6px !important
+            }
+        </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件

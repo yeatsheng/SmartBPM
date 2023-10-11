@@ -135,7 +135,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform118.js?20230607001"></script>
+    <script src="../../scripts/eForm/eform118.js?20230607002"></script>
 </head>
 <body>
     <form runat="server">
@@ -355,6 +355,7 @@
             }
 
             TOPCO.FnsReady.push(function () {
+               
                 //表單載入後事件
                 validateMsg = {
 
@@ -395,7 +396,9 @@
                 if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
                     init_WorkScopeItemData(agent['FormTablesByName']['FRM118_D1'].Rows, true);
                 }
-
+                $("input:radio[name^='rblPassCanChange']").closest('table').removeClass('yz-xform-field-disabled');
+                $("input:radio[name^='rblPersonalUse']").closest('table').removeClass('yz-xform-field-disabled');
+               
             });
         </script>
     </form>

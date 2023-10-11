@@ -13,7 +13,7 @@
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd',true);//依照當前順序簽核
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
         //若申請人與窗口人員不同且會簽人員不包含窗口人員，會簽人員欄位第一位插入窗口人員
         if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm118['ContactEmpNo'] && cosignusers.indexOf(frm118['ContactEmpNo']) == -1) {
             TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(0, 0, {
@@ -31,7 +31,7 @@
     if (resultData == null) {
         return false;
     }
- 
+
     //更新各節點簽核人員
     for (let i = 0; i < Object.keys(resultData).length; i++) {
         var key = Object.keys(resultData)[i];
@@ -302,7 +302,7 @@ function init_WorkScopeItemData(data, disableType) {
 ///取得窗口申請執行之作業範圍勾選的清單(input版本)
 function GetCheckBoxListInput() {
     var dt = null;
-    agent.findGridFromTableName('', 'FRM118_D1').clearBlocks();
+    if (agent.findGridFromTableName('', 'FRM118_D1') != undefined) agent.findGridFromTableName('', 'FRM118_D1').clearBlocks();
     var dt1 = $("input:checkbox[name^='cbxWorkScope1']:checked").map(function () {
         var WorkScopeIDValue = $('#hidWorkScopeID1 input').val();
         var WorkScopeNameValue = $('#lblWorkScopeName1 span').text();
@@ -331,7 +331,7 @@ function GetCheckBoxListInput() {
     dt = $.merge(dt1, dt2);
     var checkCount1 = 0;
     var checkCount2 = 0;
-    if (dt.length > 0) {
+    if (dt.length > 0 && agent.findGridFromTableName('', 'FRM118_D1') != undefined) {
         for (var i = 0; i < dt.length; i++) {
             if (dt[i].WorkScopeID == '1' && dt[i].WorkScopeItemID == '10') checkCount1++;
             if (dt[i].WorkScopeID == '2' && dt[i].WorkScopeItemID == '10') checkCount2++;
