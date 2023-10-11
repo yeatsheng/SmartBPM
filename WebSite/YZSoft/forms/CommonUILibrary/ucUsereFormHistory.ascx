@@ -14,10 +14,10 @@
 </div>
 
 <script>
+    isShowOptionFiles = '<%= IsShowOptionFiles %>'.toLowerCase() == 'true';
     function UsereFormHistoryOnChange(e, row, text) {
         $('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);
-
-        isShowOptionFiles = '<%= IsShowOptionFiles %>'.toLowerCase() == 'true';
+        
         if (window['<%= OnClientSelectedValueChanged %>'] !== undefined) window['<%= OnClientSelectedValueChanged %>'](e, row, text);
 
         showOptionFiles(e, row, text);
