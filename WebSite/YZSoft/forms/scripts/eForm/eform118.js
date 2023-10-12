@@ -296,7 +296,6 @@ function init_WorkScopeItemData(data, disableType) {
         }
 
     }
-    GetCheckBoxListInput();//依照勾選資料產生FRM118_D1
 }
 
 ///取得窗口申請執行之作業範圍勾選的清單(input版本)
@@ -331,15 +330,17 @@ function GetCheckBoxListInput() {
     dt = $.merge(dt1, dt2);
     var checkCount1 = 0;
     var checkCount2 = 0;
-    if (dt.length > 0 && agent.findGridFromTableName('', 'FRM118_D1') != undefined) {
+    if (dt.length > 0) {
         for (var i = 0; i < dt.length; i++) {
             if (dt[i].WorkScopeID == '1' && dt[i].WorkScopeItemID == '10') checkCount1++;
             if (dt[i].WorkScopeID == '2' && dt[i].WorkScopeItemID == '10') checkCount2++;
-            agent.findGridFromTableName('', 'FRM118_D1').appendBlock(0);
-            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[1].setValue(dt[i].WorkScopeID);
-            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[2].setValue(dt[i].WorkScopeName);
-            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[3].setValue(dt[i].WorkScopeItemID);
-            agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[4].setValue(dt[i].WorkScopeItemName);
+            if (agent.findGridFromTableName('', 'FRM118_D1') != undefined) {
+                agent.findGridFromTableName('', 'FRM118_D1').appendBlock(0);
+                agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[1].setValue(dt[i].WorkScopeID);
+                agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[2].setValue(dt[i].WorkScopeName);
+                agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[3].setValue(dt[i].WorkScopeItemID);
+                agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[4].setValue(dt[i].WorkScopeItemName);
+            }
         }
     }
 
