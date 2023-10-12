@@ -945,8 +945,9 @@ public class FRM036Service
     /// <param name="loginUser"></param>
     /// <param name="querydate"></param>
     /// <returns></returns>
-    public DataTable GetProjects(UserInfoModel loginUser,string querydate)
+    public DataTable GetProjects(UserInfoModel loginUser,string querydate,string type)
     {
+        var stopwatch = Stopwatch.StartNew();
         var result = string.Empty;
         var cocode = loginUser.CoCode;
         var dt = new DataTable();
@@ -1002,7 +1003,8 @@ public class FRM036Service
             _logSrv.Log(LogLevel.Information, ex);
         }
 
-
+        stopwatch.Stop();
+        _logSrv.Log(LogLevel.Information, type + " GetProjects所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
         return dt;
     }
     /// <summary>

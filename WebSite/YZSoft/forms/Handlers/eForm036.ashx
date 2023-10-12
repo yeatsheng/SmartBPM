@@ -170,7 +170,8 @@ public class eForm036 : YZServiceHandler
     {
         var yz = new YZRequest(context);
         var QueryDate = yz.GetString("QueryDate");
-        return _frmSrv.GetProjects(LoginUser, QueryDate);
+        var Type = yz.GetString("Type");
+        return _frmSrv.GetProjects(LoginUser, QueryDate, Type);
     }
     //public object GetWorkItems(HttpContext context)
     //{

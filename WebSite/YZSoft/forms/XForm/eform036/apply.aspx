@@ -422,7 +422,8 @@
                                                         <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidOldWeekNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidProjectNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <div id="divdata" class="d-none"></div>                                                        
+                                                        <div id="divdata" class="d-none"></div>   
+                                                        <div id="divprojdata" class="d-none"></div>
                                                     </div>
                                                 </div>
                                                 <table class="table table-bordered h-100" id="tableD2" runat="server">
@@ -626,6 +627,7 @@
                                 var projdate = row['OldDocDate'];
                                 var projno = row['ProjectNo'];
                                 var reportno = row['ReportNo'];
+                                GetProjData($("div[id=divprojdata]").eq(i), projdate, '暫存載入', false);
                                 GetWorkData(projdate, projno, $("div[id=divdata]").eq(i), reportno);
                             }           
                         }       

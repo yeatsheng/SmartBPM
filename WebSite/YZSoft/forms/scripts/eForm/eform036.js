@@ -439,7 +439,8 @@ function ChangeControlTypeValueChange(val, type, e, target) {
             if (systemsubid == '3' || systemsubid == '4') {
                 $(target).find('select').empty();
                 if (val == '2') {
-                    GetProjects(target, date);
+                    GetProjData($(target).parent().parent().parent().parent().parent().find('#divprojdata'), date, '異動欄位', true);
+                    GetProjects(target);
                     if (systemsubid === '4')
                         $(target).parent().find('#ddlChangeData3').removeClass('d-none');
                 }
@@ -774,10 +775,8 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         if (SystemId === '3') {
                             if (SystemsubId === '2')
                                 GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewWeek[i]);
-                            if (ChangeColumnType[i] === '2') {
-                                var $div = $.trim($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text());
-                                var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-                                GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, NewProj[i]);
+                            if ((SystemsubId === '3' || SystemsubId === '4') && ChangeColumnType[i] === '2') {
+                                GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewProj[i]);
                                 if (SystemsubId === '4') {
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
                                     GetWorkTypes('', $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i], NewSetNo[i]);
@@ -862,6 +861,7 @@ function addD1Row() {
             $("div[id=hidProjectNo]").eq(length).find('input').val(projno); //專案編號
             $("div[id=hidOldDocDate]").eq(length).find('input').val(projdate); //原日報日期
             GetWorkData(projdate, projno, $("div[id=divdata]").eq(length), $('#ddlFormInstID').find('select option:selected').val());
+            GetProjData($("div[id=divprojdata]").eq(length), projdate, '選擇', true);
         }
     }
 
@@ -1196,31 +1196,40 @@ function GetWorkData(date, projno, target,reportno) {
         }
     });
 }
+function GetProjData(target, querydate, type, async) {
+    if ($(target).text() === undefined || $(target).text() === '') {
+        TOPCO.showLoading();
+        $.ajax({
+            type: 'Get',
+            async: async,
+            url: '../../Handlers/eForm036.ashx?method=GetProjects&QueryDate=' + querydate + '&Type=' + type,
+            success: function (result) {
+                $(target).text(result);
+                TOPCO.showLoading(false);
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                TOPCO.showLoading(false);
+                alert(queryFormError);
+            }
+        });
+    }
+}
 //取得專案名稱
-function GetProjects(target, querydate, val) {
+function GetProjects(target, val) {
     $(target).find('select').empty();
-    $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm036.ashx?method=GetProjects&QueryDate='+querydate,
-        success: function (result) {
-            var data = JSON.parse(result);
-
-            $.each(data, function (k, v) {
-                $(target).find('select').append($('<option>').val(v.PROJNO).text(v.PROJNO + '-' + v.DSC).attr('setno',v.SETNO));
-            });
-            TOPCO.showLoading(false);
-            if (val === undefined || val === '')
-                $(target).find('select').val('0');
-            else
-                $(target).find('select').val(val);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
+    $(target).find('select').append($('<option>').val('').text(validateMsg['Choose']));
+    var data = $(target).parent().parent().parent().parent().parent().find('#divprojdata').text();
+    if (data != '')
+        var projdata = JSON.parse(data);
+    else
+        return;
+    $.each(projdata, function (k, v) {
+        $(target).find('select').append($('<option>').val(v.PROJNO).text(v.PROJNO + '-' + v.DSC).attr('setno', v.SETNO));
     });
+    if (val === undefined || val === '')
+        $(target).find('select').val('0');
+    else
+        $(target).find('select').val(val);
 }
 function GetWorkItems(target, val) {
     $(target).find('select').empty();
