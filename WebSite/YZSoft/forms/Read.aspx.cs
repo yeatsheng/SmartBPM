@@ -14,6 +14,7 @@ using BPM.Client;
 using System.Linq;
 using Topco.DAL;
 using Topco.Utility.Services;
+using System.Diagnostics;
 
 public partial class Forms_Read : System.Web.UI.Page
 {
@@ -57,17 +58,29 @@ public partial class Forms_Read : System.Web.UI.Page
 
         var allowProj = new System.Collections.Generic.List<string> { "/BPM", "/EFORM", "/EFNET", "/WEBROOT", "/WEBERP2" };
         var fromUrl = Context.Request.UrlReferrer.AbsoluteUri.ToUpper();
-
-        if (!allowProj.Any(x => fromUrl.Contains(x))) return;//沒有符合的專案
-
         var tid = new YZRequest(Context).GetInt32("tid", -1);
+        var logSrv = new LogService();
+
+        if (!allowProj.Any(x => fromUrl.Contains(x)))
+        {
+            logSrv.Log(LogLevel.Information, string.Format("非限定專案嘗試開啟表單(tid:{0})，對象：{1}", tid, tamSrv.LoginUser.UserID));
+            return;
+        }
+
         var configSrv = new ConfigService();
         var bpmClientSrv = new BPMClientService();
         var bpmSrv = new BPMService();
 
-        using (var conn = bpmClientSrv.GetConnection(configSrv.GetSetting("BPMServerName"), configSrv.GetSetting("BPMServerUID"), configSrv.GetSetting("BPMServerPWD"), configSrv.GetSetting("BPMServerPort")))
+        try
         {
-            bpmSrv.TaskPublic(conn, tid, tamSrv.LoginUser.UserID);
+            using (var conn = bpmClientSrv.GetConnection(configSrv.GetSetting("BPMServerName"), configSrv.GetSetting("BPMServerUID"), configSrv.GetSetting("BPMServerPWD"), configSrv.GetSetting("BPMServerPort")))
+            {
+                bpmSrv.TaskPublic(conn, tid, tamSrv.LoginUser.UserID);
+            }
+        }
+        catch (Exception ex)
+        {
+            logSrv.Log(LogLevel.Error, ex, string.Format("開放表單(tid:{0})權限失敗，對象：{1}", tid, tamSrv.LoginUser.UserID));
         }
     }
 }
