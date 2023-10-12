@@ -439,8 +439,8 @@ function ChangeControlTypeValueChange(val, type, e, target) {
             if (systemsubid == '3' || systemsubid == '4') {
                 $(target).find('select').empty();
                 if (val == '2') {
-                    GetProjData($(target).parent().parent().parent().parent().parent().find('#divprojdata'), date, '異動欄位', true);
-                    GetProjects(target);
+                    GetProjData(date, '異動欄位', true);
+                    GetProjects(target,date);
                     if (systemsubid === '4')
                         $(target).parent().find('#ddlChangeData3').removeClass('d-none');
                 }
@@ -776,7 +776,9 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                             if (SystemsubId === '2')
                                 GetReportNo($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewWeek[i]);
                             if ((SystemsubId === '3' || SystemsubId === '4') && ChangeColumnType[i] === '2') {
-                                GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), NewProj[i]);
+                                var $div = $.trim($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')').parent().parent().parent().parent().parent().find('#lblChangeInfo span').text());
+                                var docdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
+                                GetProjects($('#tableD1').find('tr #ddlChangeData:eq(' + i + ')'), docdate, NewProj[i]);
                                 if (SystemsubId === '4') {
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
                                     GetWorkTypes('', $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i], NewSetNo[i]);
@@ -861,7 +863,7 @@ function addD1Row() {
             $("div[id=hidProjectNo]").eq(length).find('input').val(projno); //專案編號
             $("div[id=hidOldDocDate]").eq(length).find('input').val(projdate); //原日報日期
             GetWorkData(projdate, projno, $("div[id=divdata]").eq(length), $('#ddlFormInstID').find('select option:selected').val());
-            GetProjData($("div[id=divprojdata]").eq(length), projdate, '選擇', true);
+            GetProjData(projdate, '選擇', true);
         }
     }
 
@@ -1196,15 +1198,18 @@ function GetWorkData(date, projno, target,reportno) {
         }
     });
 }
-function GetProjData(target, querydate, type, async) {
-    if ($(target).text() === undefined || $(target).text() === '') {
+function GetProjData(querydate, type, async) {
+    if ($('#' + querydate).text() === undefined || $('#' + querydate).text() === '') {
         TOPCO.showLoading();
         $.ajax({
             type: 'Get',
             async: async,
             url: '../../Handlers/eForm036.ashx?method=GetProjects&QueryDate=' + querydate + '&Type=' + type,
             success: function (result) {
-                $(target).text(result);
+                $("<div/>", {
+                    "id": querydate,
+                    "text": result
+                }).appendTo("#divprojdata");
                 TOPCO.showLoading(false);
             },
             error: function (jqXHR, textStatus, errorThrown) {
@@ -1215,10 +1220,10 @@ function GetProjData(target, querydate, type, async) {
     }
 }
 //取得專案名稱
-function GetProjects(target, val) {
+function GetProjects(target,querydate, val) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('').text(validateMsg['Choose']));
-    var data = $(target).parent().parent().parent().parent().parent().find('#divprojdata').text();
+    var data = $('#' + querydate).text();
     if (data != '')
         var projdata = JSON.parse(data);
     else
