@@ -591,6 +591,12 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_ContractRequirementId_{0}", listItem.Value), listItem.Text);
         }
+        //1B
+        foreach (ListItem listItem in chkOurResponsibilitiesId1B.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_OurResponsibilitiesId1B_{0}", listItem.Value), listItem.Text);
+        }
+
         //2a
         foreach (ListItem listItem in rblProcurementOrOEMDeliveryDateId.Items)
         {
@@ -671,7 +677,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301006004"></script>
+    <script src="../../scripts/eForm/eform106.js?202301012001"></script>
 
     <style>
         .XLabel46Style {
@@ -1397,7 +1403,7 @@
                                     <asp:ListItem Text="材料採購 " Value="2" />
                                     <asp:ListItem Text="施工" Value="3" />
                                     <asp:ListItem Text="太陽能核備作業辦理" Value="4" />
-                                    <asp:ListItem Text="保固期間" Value="5" />
+                                    <asp:ListItem Text="保固" Value="5" />
                                 </aspxform:XCheckBoxList>
 
                                 <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
@@ -2756,6 +2762,7 @@
                 valueText = {
                     titleFolioText: '<%= PageLangs.Get("eform106_titleFolioText", "合約撰擬及審閱單 - ")%>',
                     OtherSideFullNameValueText: '<%= PageLangs.Get("eform106_OtherSideFullNameValueText", "保密合約")%>',
+                    ConfidentialValueText: '<%= PageLangs.Get("eform106_ConfidentialValueText", "保密")%>',
                     ContractNameNOTKValueText: '<%= PageLangs.Get("eform106_ContractNameNOTKValueText", "非保密合約")%>',
                     NeedText: '<%= PageLangs.Get("eform205_MoreAccounts_YES", "需要")%>',
                     NotNeedText: '<%= PageLangs.Get("eform205_MoreAccounts_NO", "不需要")%>',
@@ -2777,7 +2784,6 @@
                     atcLegalEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇法務承辦") %>',
                     Notice2Value: '<%= PageLangs.Get("EForm106_Notice2","「其他人仍有上傳附檔，按同意後申請人可能忽視意見，直接歸檔，確定要按同意?」") %>',
 
-                    
                     atcSalesmanEmpNoValue: '<%= PageLangs.Get("EForm106_SELECTEmpNoValue","請選擇負責業務") %>',
                     chkOurSideItemIdAValue: '<%= PageLangs.Get("EForm106_OurSideItemIdAValue","正確未勾選") %>',
                     txtOurSideIdentityIdValue: '<%= PageLangs.Get("EForm106_OurSideIdentityIdValue","請選擇對方身分") %>',
@@ -2785,6 +2791,7 @@
                     txtContractNameValue: '<%= PageLangs.Get("EForm106_ContractNameValue","選擇非保密合約，請填寫名稱") %>',
                     txtContractTargetIdValue: '<%= PageLangs.Get("EForm106_ContractTargetIdValue","選擇非保密合約，標的為必填") %>',
                     txtContractTarget_OtherDescValue: '<%= PageLangs.Get("EForm106_ContractTarget_OtherDescValue","標的其他欄位必填") %>',
+                    chkContractTypeValue: '<%= PageLangs.Get("EForm106_chkContractTypeValue","請選擇文件") %>',
 
                 //1A
                     rblTransPatternId1AValue: '<%= PageLangs.Get("EForm106_TransPatternId1AValue","請選擇交易態樣") %>',
@@ -2813,6 +2820,7 @@
                     chkOurResponsibilitiesId1BValue: '<%= PageLangs.Get("EForm106_OurResponsibilitiesId1AValue","請選擇我方責任事項") %>',
                     DateRange: '<%= PageLangs.Get("EForm106_DateRange","請選擇期間") %>',
                     dtpStartDate1BValue: '<%= PageLangs.Get("EForm106_StartDate1BValue","請填寫完整工期") %>',
+                    checkAllDate: '<%= PageLangs.Get("EForm106_checkAllDateValue","請確認工期，完工日、試車期、預計驗收通過日不可早於開工日") %>',
                     txtCurrentProjectProgressValue: '<%= PageLangs.Get("EForm106_CurrentProjectProgressValue","請填寫目前工程進度") %>',
                     txtExtaxTotalPrice1BValue: '<%= PageLangs.Get("EForm106_ExtaxTotalPrice1BValue","請填寫「未稅」總價") %>',
                     rblPricingModelIdValue: '<%= PageLangs.Get("EForm106_PricingModelIdValue","請選擇計價模式") %>',
@@ -2837,7 +2845,8 @@
 
 
                     txtOurWorkContent_OtherDesc: '<%= PageLangs.Get("EForm106_OurWorkContent_OtherDesc","請填寫其他說明") %>',
-                    dtpStartDate1CValue: '<%= PageLangs.Get("EForm106_StartDate1CValueValue","請選擇日期") %>',
+                    dtpStartDate1CValue: '<%= PageLangs.Get("EForm106_StartDate1CValue","請選擇日期") %>',
+                    checkdateSE: '<%= PageLangs.Get("EForm106_checkdateSEValue","日期結束日不可小於起始日") %>',
                     txtExtaxTotalPrice1CValue: '<%= PageLangs.Get("EForm106_ExtaxTotalPrice1CValue","請填寫總價（未稅）") %>',
                     allPaymentTermsValue: '<%= PageLangs.Get("EForm106_allPaymentTermsValue","請填寫付款條件") %>',
                     rblIsSetLimitofOurTotalLiability1CValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability1CValue","請選擇設定我方總賠償責任上限") %>',

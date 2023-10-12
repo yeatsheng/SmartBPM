@@ -281,7 +281,89 @@ GROUP BY FormInstID
 
 
 
-    //private string lastInsertedCode = null; // Declare it at the class level
+
+
+    //    public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
+    //    {
+    //        string lastInsertedCode = null; // 在方法的開頭定義
+
+    //        try
+    //        {
+    //            var insertSql = @"
+    //        DECLARE @InsertedCode NVARCHAR(255); -- 声明一个变量来存储插入的 Code 值
+    //        INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+    //        ([Title], [CurrentVersion], [CoCode], [ApplyDeptNo], [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
+    //        VALUES (@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);
+
+    //SET @InsertedCode = 
+    //(SELECT TOP 1 Code FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] 
+    //WHERE [Title] = @Title AND [CoCode] = @CoCode AND [ApplyUser] = @ApplyUser ORDER BY [Code] DESC);
+
+    //        SELECT @InsertedCode;"; // 返回插入的 Code 值
+
+    ////SELECT SCOPE_IDENTITY();
+    //            foreach (var detail in formData.FRM106_D1)
+    //            {
+    //                var sqlParams1 = new
+    //                {
+    //                    Title = formData.FRM106.ContractName,
+    //                    Object = detail.OtherSideFullName,
+    //                    CurrentVersion = "1",
+    //                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                    ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+    //                    ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
+    //                    ApplyUser = formData.FRM106.SalesmanEmpNo,
+    //                    ApplyUserName = formData.FRM106.SalesmanEmpName,
+    //                    LegalTaker = formData.FRM106.LegalEmpNo,
+    //                    LegalTakerName = formData.FRM106.LegalEmpName,
+    //                    ApplyDate = DateTime.Now.Date,
+    //                    Type = "1",
+    //                    Memo = string.Empty,
+    //                    EscalationDate = null as DateTime?,
+    //                    EscalationPeriod = "3",
+    //                    SignetStatus = "4",
+    //                    XStatus = "0",
+    //                    XUser = loginUser.UserID,
+    //                    XUserName = loginUser.UserName,
+    //                    XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+    //                };
+
+    //                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //                {
+    //                    lastInsertedCode = ee.ExecuteScalar<string>(insertSql, sqlParams1);
+    //                }
+
+    //            }
+
+    //            var updatesql = @"
+    //            UPDATE [TOPCO_BPM].[dbo].[FRM106]
+    //            SET [ContractCode] = @InsertedCode, [AfterInsertContractCode] = @InsertedCode
+    //            WHERE [FormInstID] = @FormInstID AND [CoCode] = @CoCode
+    //        ";
+
+    //            var sqlParams = new
+    //            {
+    //                FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+    //                CoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                InsertedCode = lastInsertedCode,
+
+    //            };
+
+    //            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //            {
+    //                return ee.Execute(updatesql, sqlParams) > 0;
+    //            }
+
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            //_logSrv.Log(LogLevel.Information, ex);
+    //        }
+    //        //return lastInsertedCode;
+    //        return false;
+    //    }
+
+
 
     public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
@@ -289,51 +371,61 @@ GROUP BY FormInstID
 
         try
         {
+            //            var insertSql = @"
+            //        DECLARE @InsertedCode NVARCHAR(255); -- 声明一个变量来存储插入的 Code 值
+            //        INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+            //        ([Title],[Object], [CurrentVersion], [CoCode], [ApplyDeptNo], [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
+            //        VALUES (@Title, @Object, @CurrentVersion, @CoCode, @ApplyDeptNo, @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);
+
+            //SET @InsertedCode = 
+            //(SELECT TOP 1 Code FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] 
+            //WHERE [Title] = @Title AND [CoCode] = @CoCode AND [ApplyUser] = @ApplyUser ORDER BY [Code] DESC);
+
+            //        SELECT @InsertedCode;"; // 返回插入的 Code 值
+
+
+            // 构建逗号分隔的Object列表
+            var objectList = string.Join(", ", formData.FRM106_D1.Select(detail => detail.OtherSideFullName));
+
             var insertSql = @"
-        DECLARE @InsertedCode NVARCHAR(255); -- 声明一个变量来存储插入的 Code 值
-        INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
-        ([Title], [CurrentVersion], [CoCode], [ApplyDeptNo], [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
-        VALUES (@Title, @CurrentVersion, @CoCode, @ApplyDeptNo, @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);
-       
-SET @InsertedCode = 
-(SELECT TOP 1 Code FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] 
-WHERE [Title] = @Title AND [CoCode] = @CoCode AND [ApplyUser] = @ApplyUser ORDER BY [Code] DESC);
+            DECLARE @InsertedCode NVARCHAR(255);
+            INSERT INTO [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+            ([Title], [Object], [CurrentVersion], [CoCode], [ApplyDeptNo], [ApplyDeptName], [ApplyUser], [ApplyUserName], [LegalTaker], [LegalTakerName], [ApplyDate], [Type], [Memo], [EscalationDate], [EscalationPeriod], [SignetStatus], [XStatus], [XUser], [XUserName], [XDatetime])
+            VALUES (@Title, @Object, @CurrentVersion, @CoCode, @ApplyDeptNo, @ApplyDeptName, @ApplyUser, @ApplyUserName, @LegalTaker, @LegalTakerName, @ApplyDate, @Type, @Memo, @EscalationDate, @EscalationPeriod, @SignetStatus, @XStatus, @XUser, @XUserName, @XDatetime);
+            SET @InsertedCode = (SELECT TOP 1 Code FROM [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT] WHERE [Title] = @Title AND [CoCode] = @CoCode AND [ApplyUser] = @ApplyUser ORDER BY [Code] DESC);
+            SELECT @InsertedCode;";
 
-        SELECT @InsertedCode;"; // 返回插入的 Code 值
 
-//SELECT SCOPE_IDENTITY();
-            foreach (var detail in formData.FRM106_D1)
+            var sqlParams1 = new
             {
-                var sqlParams1 = new
-                {
-                    Title = formData.FRM106.ContractName,
-                    Object = detail.OtherSideFullName,
-                    CurrentVersion = "1",
-                    CoCode = formData.APP_EFORM_COMMON.Cocode,
-                    ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                    ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
-                    ApplyUser = formData.FRM106.SalesmanEmpNo,
-                    ApplyUserName = formData.FRM106.SalesmanEmpName,
-                    LegalTaker = formData.FRM106.LegalEmpNo,
-                    LegalTakerName = formData.FRM106.LegalEmpName,
-                    ApplyDate = DateTime.Now.Date,
-                    Type = "1",
-                    Memo = string.Empty,
-                    EscalationDate = null as DateTime?,
-                    EscalationPeriod = "3",
-                    SignetStatus = "4",
-                    XStatus = "0",
-                    XUser = loginUser.UserID,
-                    XUserName = loginUser.UserName,
-                    XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-                };
+                Title = formData.FRM106.ContractName,
+                Object = objectList,
+                CurrentVersion = "1",
+                CoCode = formData.APP_EFORM_COMMON.Cocode,
+                ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
+                ApplyUser = formData.FRM106.SalesmanEmpNo,
+                ApplyUserName = formData.FRM106.SalesmanEmpName,
+                LegalTaker = formData.FRM106.LegalEmpNo,
+                LegalTakerName = formData.FRM106.LegalEmpName,
+                ApplyDate = DateTime.Now.Date,
+                Type = "1",
+                Memo = string.Empty,
+                EscalationDate = null as DateTime?,
+                EscalationPeriod = "3",
+                SignetStatus = "4",
+                XStatus = "0",
+                XUser = loginUser.UserID,
+                XUserName = loginUser.UserName,
+                XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+            };
 
-                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-                {
-                    lastInsertedCode = ee.ExecuteScalar<string>(insertSql, sqlParams1);
-                }
-
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                lastInsertedCode = ee.ExecuteScalar<string>(insertSql, sqlParams1);
             }
+
+            
 
             var updatesql = @"
             UPDATE [TOPCO_BPM].[dbo].[FRM106]
@@ -362,7 +454,6 @@ WHERE [Title] = @Title AND [CoCode] = @CoCode AND [ApplyUser] = @ApplyUser ORDER
         //return lastInsertedCode;
         return false;
     }
-
     public decimal DELETE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
         try
