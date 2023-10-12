@@ -434,6 +434,13 @@
         lblTitl12_5A.Text= PageLangs.Get("EForm106_lblTitl5upper", "為上限");
         lblUpload1_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
         lblUpload2_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
+        //1C我方工作內容
+        XLabel38.Text= PageLangs.Get("EForm106_lblOurWorkContent1_1C", "(案場全名");
+        XLabel48.Text= PageLangs.Get("EForm106_lblOurWorkContent2_1C", "(設備名稱");
+        XLabel1.Text= PageLangs.Get("EForm106_lblOurWorkContent3_1C", "(容量");
+        XLabel30.Text= PageLangs.Get("EForm106_lblOurWorkContent4_1C", "廠址");
+        XLabel35.Text= PageLangs.Get("EForm106_lblOurWorkContent5_1C", "(對應處理廠");
+
         #endregion
 
 
@@ -864,6 +871,24 @@
             padding: 0px;
             height: 22px;
         }
+        .lblbrackets1Style { /*設備名稱括弧*/
+            margin-left: 313px;
+            margin-top: -1px;
+            padding: 0px;
+            height: 22px;
+        }
+        .lblXLabel48Style { /*設備名稱lbl*/
+            margin-left: 138px;
+            margin-top: -1px;
+            padding: 0px;
+            height: 22px;
+        }
+        .lblbrackets2Style { /*案場全名括弧*/
+            margin-left: 324px;
+            margin-top: 22px;
+            padding: 0px;
+            height: 22px;
+        }
         .lblOurWorkContentCaseFullNameStyle { /*案場全名lbl*/
             margin-left: 151px;
             margin-top: 22px;
@@ -895,9 +920,21 @@
             padding: 0px;
             height: 22px;
         }
+        .lblbrackets3Style { /*場址後面括弧*/
+            margin-left: 410px;
+            margin-top: 45px;
+            padding: 0px;
+            height: 22px;
+        }
         .lblOurWorkContentSiteStyle { /*場址lbl*/
             margin-left: 271px;
             margin-top: 45px;
+            padding: 0px;
+            height: 22px;
+        }
+        .lblbrackets4Style { /*對應處理後面括弧*/
+            margin-left: 320px;
+            margin-top: 67px;
             padding: 0px;
             height: 22px;
         }
@@ -916,12 +953,6 @@
 
 
         .txtLeaseSubjectMatterAddressStyle { /*3d租賃標的物：地址text*/
-            /*margin-left: 190px;
-            margin-bottom: 47px;
-            padding: 0px;
-            height: 25px;
-            width: 200px;*/
-
             border-width: 200px;
             margin-left: 190px;
             margin-bottom: 47px;
@@ -1610,7 +1641,7 @@
                             <div class="col-10 ContenC">
                                 <aspxform:XTextBox ID="hidOurWorkContent" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblOurWorkContentId" runat="server" RepeatDirection="Vertical">
-                                    <asp:ListItem Value="1" id="rblOurWorkContentId_1" type="radio" name="OurWorkContentIdOptions" Text="設備相關服務 設備名稱"></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblOurWorkContentId_1" type="radio" name="OurWorkContentIdOptions" Text="設備相關服務"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblOurWorkContentId_2" type="radio" name="OurWorkContentIdOptions" Text="環境評估、監測"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblOurWorkContentId_3" type="radio" name="OurWorkContentIdOptions" Text="太陽能維運"></asp:ListItem>
                                     <asp:ListItem Value="4" id="rblOurWorkContentId_4" type="radio" name="OurWorkContentIdOptions" Text="廢棄物清除"></asp:ListItem>
@@ -1619,17 +1650,24 @@
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="txtOurWorkContent_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="txtOurWorkContentDeviceName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentDeviceNameStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="XLabel38" runat="server" Text="案場全名" CssClass="lblOurWorkContentCaseFullNameStyle position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel38" runat="server" Text="(案場全名" CssClass="lblOurWorkContentCaseFullNameStyle position-absolute top-0 start-0"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtOurWorkContentCaseFullName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentCaseFullNameStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                
-                                
-                                <aspxform:XLabel ID="XLabel1" runat="server" Text="容量" CssClass="lblOurWorkContentCapacityStyle position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel48" runat="server" Text="(設備名稱" CssClass="lblXLabel48Style position-absolute top-0 start-0"></aspxform:XLabel>
+
+                                <aspxform:XLabel ID="XLabel1" runat="server" Text="(容量" CssClass="lblOurWorkContentCapacityStyle position-absolute top-0 start-0"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtOurWorkContentCapacity" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentCapacityStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="XLabel30" runat="server" Text="廠址" CssClass="lblOurWorkContentSiteStyle position-absolute top-0 start-0"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtOurWorkContentSite" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentSiteStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                
-                                <aspxform:XLabel ID="XLabel35" runat="server" Text="對應處理廠" CssClass="lblCorTreatmentPlantStyle position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel35" runat="server" Text="(對應處理廠" CssClass="lblCorTreatmentPlantStyle position-absolute top-0 start-0"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtOurWorkContentCorTreatmentPlant" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtCorTreatmentPlantStyle position-absolute top-0 start-0"></aspxform:XTextBox>                           
+                            
+                                <aspxform:XLabel ID="lblbrackets1" runat="server" text=")" CssClass="lblbrackets1Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblbrackets2" runat="server" text=")" CssClass="lblbrackets2Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblbrackets3" runat="server" text=")" CssClass="lblbrackets3Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblbrackets4" runat="server" text=")" CssClass="lblbrackets4Style position-absolute top-0 start-0"></aspxform:XLabel>
+
+                            
                             </div>
                         </div>
                         <div class="row TBborder">
