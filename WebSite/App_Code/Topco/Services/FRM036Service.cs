@@ -1004,7 +1004,7 @@ public class FRM036Service
         }
 
         stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, type + " GetProjects所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+        _logSrv.Log(LogLevel.Information, type + "_" + loginUser.UserID + "_" + querydate + " GetProjects所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
         return dt;
     }
     /// <summary>
