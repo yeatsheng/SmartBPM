@@ -296,6 +296,7 @@ function init_WorkScopeItemData(data, disableType) {
         }
 
     }
+    GetCheckBoxListInput();//依照勾選資料產生FRM118_D1
 }
 
 ///取得窗口申請執行之作業範圍勾選的清單(input版本)
@@ -352,12 +353,18 @@ function GetCheckBoxListInput() {
         $('#txtWorkScopeItemName2').prop('disabled', true);
         $('#txtWorkScopeItemName2').val('')
     };
+    if (agent.urlParams.tid != undefined) {
+        $('#txtWorkScopeItemName1').prop('disabled', true);//鎖定
+        $('#txtWorkScopeItemName2').prop('disabled', true);//鎖定
+    }
     //退件鎖定
     if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//非發單和暫存
         var lockType = true;//鎖定
         $('#txtWorkScopeItemName1').prop('disabled', true);//鎖定
         $('#txtWorkScopeItemName2').prop('disabled', true);//鎖定
     }
+
+
 }
 function CheckAccountInfo(url, account, subAccount) {
     var data = { FRM118: { Url: url, Account: account, SubAccount: subAccount } };
