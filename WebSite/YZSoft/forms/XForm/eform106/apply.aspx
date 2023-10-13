@@ -27,11 +27,6 @@
         var cocode = LoginUser.CoCode;
         var cocodeName = LoginUser.CoAbbv;
         var formData = GetFormData<Form106Data>();
-        //rblContractRequirementId_3.Text = "既有合約(續約、增補、終止)-不接續案號 <span style='color: red;'>(上傳原約)</span>";
-        //rblContractRequirementId_3.Attributes["style"] = "color: red;";
-
-        //var FormInstID = "";
-        //FormInstID = formData.FRM106.FormInstID;
 
         #region BPM綁定主表資料欄位
         lblCoCodeName.XDataBind = lblCoCodeName.GetBPMBindingString(masterTable);
@@ -55,10 +50,6 @@
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
-        //if (FormInstID == "" && bpStation == "")
-        //{
-
-        //}
         hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
 
         hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
@@ -492,7 +483,6 @@
             ucSelectCoSign.Visible = false;
             if (Request["tid"] != null) // 退件要在bpstation=空的地方
             {
-                var ww123 = "";
 
             }
             lblSalesmanEmpName.Visible = false;
@@ -525,15 +515,6 @@
                 atcFilerNo.Enabled = false;
                 // CaseNumber.Visible = true;
                 lblContractUseTimes.Visible = true;
-
-
-                //// 判断元素是否有值
-                //if (!string.IsNullOrEmpty(ContractUseTimes))
-                //{
-                //    // 在有值的情况下，添加 [] 并重新设置文本值
-                //    lblContractUseTimes.Text = "[" + ContractUseTimes + "]";
-                //}
-
 
                 PageInit(srv);
             }
@@ -598,12 +579,9 @@
         //法務承辦
         atcLegalEmpNo.DataSource = srv.GetLegal();
         atcLegalEmpNo.DataBind();//沒有sql，邏輯法務承辦人員的資料來源：崇越(A)法務室(部門代號00192)的所有在職同仁
-
         //負責業務
         atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID, LoginUser.CoCode);
         atcSalesmanEmpNo.DataBind();
-
-
         //立案人
         atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
         atcFilerNo.DataBind();
@@ -712,6 +690,10 @@
         foreach (ListItem listItem in rblIsSetLimitofOurTotalLiability1C.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_IsSetLimitofOurTotalLiability1C_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsJointBiddingOrContracting.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_EForm106_rbl_{0}", listItem.Value), listItem.Text);
         }
 
         //2a
@@ -3170,6 +3152,13 @@
 
             });
 
+            TOPCO.FnBeforeDraft = function (data) {
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnBeforeSubmit = function (data) {
+                return applyDoTransaction(data);
+            }
 
             TOPCO.FnsReady.push(function () {
                 debugger;

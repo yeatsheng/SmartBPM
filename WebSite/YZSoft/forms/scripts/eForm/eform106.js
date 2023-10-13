@@ -19,13 +19,7 @@ window.onload = function () {
 };
 
 $(document).ready(function () {
-    TOPCO.FnBeforeDraft = function (data) {
-        return applyDoTransaction(data);
-    }
-
-    TOPCO.FnBeforeSubmit = function (data) {
-        return applyDoTransaction(data);
-    }
+    
 });
 
 
@@ -114,19 +108,6 @@ function applyDoTransaction(data) {
         }
     }
 
-    //if (OurSideIdentityId == "5" && ContractTargetId == "A") {
-    //    var OurInvoiceObjectId = frm106['OurInvoiceObjectId'];
-    //    if (OurInvoiceObjectId == "1") {
-    //        TOPCO.setFormValue('FRM106', "OurInvoiceObject", "通路商");
-    //    }
-    //    if (OurInvoiceObjectId == "2") {
-    //        TOPCO.setFormValue('FRM106', "OurInvoiceObject", "消費者");
-    //    }
-    //    if (OurInvoiceObjectId == "3") {
-    //        TOPCO.setFormValue('FRM106', "OurInvoiceObject", "其他");
-    //    }
-    //}
-
     /*var titleFolio = "合約撰擬及審閱單 - ";*/
     var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
@@ -171,12 +152,6 @@ function applyDoTransaction(data) {
 
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '') {
-        //var originalTextElement = document.getElementById('lblContractUseTimes');
-        //var value = originalTextElement.textContent;
-        //var cleanedValue = value.replace(/"|\\/g, '');
-        //var targetNumber = parseFloat(cleanedValue);
-
-
         var originalTextElement = document.getElementById('lblContractUseTimes');
         var value = originalTextElement.textContent;
         var cleanedValue = value.replace(/[\[\]"]/g, ''); // 移除方括號和雙引號
@@ -185,10 +160,6 @@ function applyDoTransaction(data) {
         //寫入筆數
         //targetTextElement.value = value;
         TOPCO.setFormValue('FRM106', 'ContractUseTimes', targetNumber);
-
-
-
-
     }
     
 
@@ -1742,15 +1713,7 @@ function ContractRequirementIdValueChange(val, e, target) { //需求
             document.getElementById("div_title1").style.display = "none";
             document.getElementById("CaseNumber").style.display = "none";
             document.getElementById("atcContractCode").style.display = "none";
-            //這對做甚麼用的? 會影響草稿顯示標的選項          
-            //$('#txtContractTarget_OtherDesc input').attr('disabled', true);
-            //$('#txtContractTarget_OtherDesc input').val('');
-            //$('#rblContractTargetId_1 input').prop('checked', false);
-            //$('#rblContractTargetId_2 input').prop('checked', false);
-            //$('#rblContractTargetId_3 input').prop('checked', false);
-            //$('#rblContractTargetId_4 input').prop('checked', false);
-            //$('#rblContractTargetId_5 input').prop('checked', false);
-            //$('#rblContractTargetId_6 input').prop('checked', false);
+
             if (FormInstID == "") {//新增判斷FormInstID空代表新發單，不含退件
                 //新約還要清空舊約有帶入的值(立案人、負責業務、合約編號)
                 //$('#atcFilerNo input').val('');
@@ -1780,18 +1743,8 @@ function ContractRequirementIdValueChange(val, e, target) { //需求
 
             // 隐藏<div>元素
             divToHide.style.display = "none";
-
-
             document.getElementById("div_title1").style.display = "none";
             document.getElementById("div_title2").style.display = "none";
-
-            //document.getElementById("div_title1").style.display = "none";
-            //document.getElementById("div_title2").style.display = "none";
-            //document.getElementById("div_atcContractCode").style.display = "none";
-            //$("#div_title1").hide();
-            //$("#div_title2").hide();
-
-            //$("#div_atcContractCode").hide();
         }
         else {
             //簽核時、選項是2
@@ -2959,28 +2912,6 @@ function LeaseSubjectMatterIdValueChange(val, e, target) {
     return true;
 }
 
-//function LeaseSubjectMatterIdValueChange(val, e, target) {
-//    debugger;
-//    const $txtLeaseSubjectMatterAddress = $('#txtLeaseSubjectMatterAddress input');
-//    const $txtLeaseSubjectMatter_OtherDesc = $('#txtLeaseSubjectMatter_OtherDesc input');
-//    const $rblLeasePurposeInputs = $('[id^="rblLeasePurposeId_"] input');
-
-//    $txtLeaseSubjectMatterAddress.attr('disabled', val == "1" ? false : true);
-//    $txtLeaseSubjectMatterAddress.val(val != "3" ? '' : '');
-
-//    $txtLeaseSubjectMatter_OtherDesc.attr('disabled', val == "3" ? false : true);
-
-//    $rblLeasePurposeInputs.prop('checked', false).attr('disabled', true);
-
-//    //租賃標的選擇不動產(1)，底下承租目的($rblLeasePurposeInputs_1、2、3..)不開放點選
-//    if (val == "1") {
-//        $rblLeasePurposeInputs.attr('disabled', false);
-//    }
-
-//    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-//    return true;
-//}
-
 function LeasePurposeIdValueChange(val, e, target) {
     if (val == "5") {
         $('#txtLeasePurpose_OtherDesc input').attr('disabled', false);
@@ -3184,14 +3115,6 @@ function GetFormatDate(val, stre, el) {
     return false;
 }
 
-//儲存發起表單欄位值
-function setValue() {
-
-   
-    //TOPCO.setFormValue(formId, 'QualityBasis2A', $("[name = 'chkQualityBasis2AId']:checked").val());//品質依據2a
-
-}
-
 
 function atcLegalEmpNoOnChange(e, row, text) {
     var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
@@ -3268,23 +3191,16 @@ function atcContractCodeOnChange(e, row, text) {
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNAME);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
 
-
-
     var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + COCODE + '&ContractCode=' + ContractCode;
-    //TOPCO.ajax(url);
-    //TOPCO.ajax(url, ajaxCallback);
+
     sendAjaxRequest(url, ajaxCallback);
-    //TOPCO.ajax(url);
-    
+  
     // 點選完核約案號後隐藏atcContractCode的选项，重新點選立案人會在顯示合約案號選項
     div_atcContractCode.style.display = "none";
 }
 
 function ajaxCallback(response) {
-    //console.log(response); // 输出返回值到控制台
-    //document.getElementById("lblContractUseTimes").innerHTML = response;
     console.log(response); // 输出返回值到控制台
-    // 去掉 \ 和 "，并在数字前后加上 []
     const cleanedResponse = `[${response.replace(/\\/g, '').replace(/"/g, '')}]`;
     document.getElementById("lblContractUseTimes").textContent = cleanedResponse;
 }

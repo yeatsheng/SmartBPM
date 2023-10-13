@@ -105,6 +105,7 @@
 
         //負責業務
         lblSalesmanEmpName.XDataBind = lblSalesmanEmpName.GetBPMBindingString(masterTable);
+        lblSalesmanEmpNo.XDataBind = lblSalesmanEmpNo.GetBPMBindingString(masterTable);
         txtSalesmanExtNo.XDataBind = txtSalesmanExtNo.GetBPMBindingString(masterTable);
         //法務承辦 法務主管(B)關卡顯示
         atcLegalEmpNo.XDataBindText = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpName");
@@ -501,8 +502,6 @@
     {
         atcLegalEmpNo.DataSource = srv.GetLegal();
         atcLegalEmpNo.DataBind();//沒有sql，邏輯法務承辦人員的資料來源：崇越(A)法務室(部門代號00192)的所有在職同仁
-        //atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID);
-        //atcSalesmanEmpNo.DataBind();
         atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
         atcFilerNo.DataBind();
     }
@@ -608,6 +607,10 @@
         foreach (ListItem listItem in rblIsSetLimitofOurTotalLiability1C.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_IsSetLimitofOurTotalLiability1C_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsJointBiddingOrContracting.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_EForm106_rbl_{0}", listItem.Value), listItem.Text);
         }
 
         //2a
@@ -760,7 +763,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301005001"></script>
+    <script src="../../scripts/eForm/eform106.js?202301013001"></script>
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
 
@@ -1092,7 +1095,11 @@
                             <%=PageLangs.Get("EForm106_SalesmanEmpNo", "負責業務")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XLabel ID="lblSalesmanEmpName" runat="server" Text="Label"></aspxform:XLabel>                      
+                            <%--<aspxform:XLabel ID="lblSalesmanEmpName" runat="server" Text="Label"></aspxform:XLabel>--%>   
+                            <aspxform:XLabel ID="lblSalesmanEmpName" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSalesmanEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSalesmanEmpNo" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSalesmanEmpNo_Right" runat="server" Text=")"></aspxform:XLabel>
                         </div>
 
 
@@ -3006,7 +3013,13 @@
 
             });
 
+            TOPCO.FnBeforeDraft = function (data) {
+                //return applyDoTransaction(data);
+            }
 
+            TOPCO.FnBeforeSubmit = function (data) {
+                //return applyDoTransaction(data);
+            }
             TOPCO.FnsReady.push(function () {
                 //atcSelectEmpnoOnChange();
 

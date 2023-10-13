@@ -75,8 +75,6 @@ public class eForm106 : YZServiceHandler
             string ContractCodeValue = formData.FRM106.ContractCode;
             if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
             {
-                //_frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
-                //result.AfterInsertContractCode = _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
                 try
                 {
                     _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
@@ -100,43 +98,6 @@ public class eForm106 : YZServiceHandler
 
         return result;
     }
-
-    //public string DoTransactionFRM106(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form106Data>();
-    //    var result = new FRM106DestinationUser(); //關卡相關
-    //    var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
-    //    result.BpStation = bpStation;
-    //    var FormInstID = formData.FRM106.FormInstID;
-    //    var resultFrm106 = new FRM106(); //主表
-    //    var value106 = "TESTHADLERS";
-
-    //    if (bpStation == "B")//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
-    //    {
-    //        string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
-    //        string ContractCodeValue = formData.FRM106.ContractCode;
-    //        if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
-    //        {
-    //            _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
-    //            //value106 = _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
-    //            //resultFrm106.AfterInsertContractCode = _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
-
-    //        }
-    //        if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
-    //        {
-    //            _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
-
-    //        }
-
-    //    }
-    //    //return resultFrm106;
-    //    return value106;
-
-    //}
-
-
-
 
     //主要是將自動完成的CatchName換掉，來達到資料的替換
     public void GetFrom(HttpContext context)
