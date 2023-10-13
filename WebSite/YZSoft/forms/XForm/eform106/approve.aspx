@@ -460,11 +460,17 @@
         XLabel34.Text= PageLangs.Get("EForm106_CreditBankStartDate", "授信期間，起");
         XLabel36.Text= PageLangs.Get("EForm106_ENDDate", "，迄");
         XLabel43.Text= PageLangs.Get("EForm106_Guar", "擔保");
-        //XLabel46.Text= PageLangs.Get("EForm106_Upload5a", "[上傳報價單/商品提報單]");
+        //XLabel46.Text= PageLangs.Get("EForm106_Upload5a", "(上傳原約)");
         lblTitl11_5A.Text= PageLangs.Get("EForm106_lblTitl4by", "以");
         lblTitl12_5A.Text= PageLangs.Get("EForm106_lblTitl5upper", "為上限");
         lblUpload1_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
         lblUpload2_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
+        
+        //1B
+        XLabel3.Text= PageLangs.Get("EForm106_lblDate1b1", "開工日");
+        XLabel2.Text= PageLangs.Get("EForm106_lblDate1b2", "完工日");
+        XLabel4.Text= PageLangs.Get("EForm106_lblDate1b3", "試車期");
+        XLabel5.Text= PageLangs.Get("EForm106_lblDate1b4", "預計驗收通過日");
         //1C我方工作內容
         XLabel38.Text= PageLangs.Get("EForm106_lblOurWorkContent1_1C", "(案場全名");
         XLabel48.Text= PageLangs.Get("EForm106_lblOurWorkContent2_1C", "(設備名稱");
@@ -511,29 +517,174 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_ContractRequirementId_{0}", listItem.Value), listItem.Text);
         }
+        //對方身分
+        foreach (ListItem listItem in rblOurSideIdentityId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_OurSideIdentityId_{0}", listItem.Value), listItem.Text);
+        }
+        //標的
+        foreach (ListItem listItem in rblContractTargetId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_ContractTargetId_{0}", listItem.Value), listItem.Text);
+        }
+
+        foreach (ListItem listItem in chkOurSideItemId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_OurSideItemId_{0}", listItem.Value), listItem.Text);
+        }
+        //1A
+        foreach (ListItem listItem in rblTransPatternId1A.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_TransPatternId1A_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblDeliveryDateAndPriceId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_DeliveryDateAndPriceId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkOurResponsibilitiesId1A.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_OurResponsibilitiesId1A_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkQualityBasisId1A.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_QualityBasisId1A_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsHasCustomerUsePeriod.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsHasCustomerUsePeriod_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsSetLimitofOurTotalLiability1A.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsSetLimitofOurTotalLiability1A_{0}", listItem.Value), listItem.Text);
+        }
+
+        //1B
+        foreach (ListItem listItem in chkOurResponsibilitiesId1B.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_OurResponsibilitiesId1B_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblPricingModelId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_PricingModelId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsHasOwnerPaymentItem.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsHasOwnerPaymentItem_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsOwnerPaymentItemNotedInTheQuotation.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsOwnerPaymentItemNotedInTheQuotation_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkPerfBondId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_PerfBondId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkPerfBondProjectPeriod.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_PerfBondProjectPeriod_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkPerfBondWarranty.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_PerfBondWarranty_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsAgreeLiquidatedDamages.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsAgreeLiquidatedDamages_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsSetLimitofOurTotalLiability1B.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsSetLimitofOurTotalLiability1B_{0}", listItem.Value), listItem.Text);
+        }
+        //1C
+        foreach (ListItem listItem in rblOurWorkContentId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_OurWorkContentId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsSetLimitofOurTotalLiability1C.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsSetLimitofOurTotalLiability1C_{0}", listItem.Value), listItem.Text);
+        }
+
         //2a
         foreach (ListItem listItem in rblProcurementOrOEMDeliveryDateId.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_ProcurementOrOEMDeliveryDateId_{0}", listItem.Value), listItem.Text);
         }
+        //2A交易態樣
         foreach (ListItem listItem in rblTransPatternId2A.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_TransPatternId2A_{0}", listItem.Value), listItem.Text);
         }
-        foreach (ListItem listItem in rblProcurementOrOEMPriceItemId.Items)
+        foreach (ListItem listItem in chkQualityBasis2AId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_QualityBasis2AId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkSpotDistributionAuthAreaId.Items)//授權區域
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_SpotDistributionAuthAreaId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsSpotDistributionExclusive.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsSpotDistributionExclusive_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblSpotDistributionExclusiveItemId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_SpotDistributionExclusiveItemId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsSpotDistributionOperateCompetProd.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsSpotDistributionOperateCompetProd_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkCommAgencyAuthorizedAreaId.Items)//授權區域
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_SpotDistributionAuthAreaId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsCommAgencyExclusive.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsCommAgencyExclusive_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsCommAgencyOperateCompetitiveProd.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_rbl_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblCommAgencyTaxCommId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_rblCommAgencyTaxCommId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblCommAgencyPaymentTermId2A.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_CommAgencyPaymentTermId2A_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblProcurementOrOEMDeliveryDateId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_ProcurementOrOEMDeliveryDateId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblProcurementOrOEMPriceItemId.Items)//價格
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_ProcurementOrOEMPriceItemId_{0}", listItem.Value), listItem.Text);
         }
+        foreach (ListItem listItem in chkOtherSideResponsibilitiesId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_OtherSideResponsibilitiesId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblIsSetLiquidatedDamages.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_rbl_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblCommAgencyExclusiveItemId.Items)//獨家
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_SpotDistributionExclusiveItemId_{0}", listItem.Value), listItem.Text);
+        }
         //2C
-        foreach (ListItem listItem in rblTypeId2C.Items)
+        foreach (ListItem listItem in rblTypeId2C.Items)//我方接單後的發包
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_TypeId2C_{0}", listItem.Value), listItem.Text);
         }
-        foreach (ListItem listItem in rblNonOrderTypeId.Items)
+        foreach (ListItem listItem in rblNonOrderTypeId.Items)//內部顧問
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_NonOrderTypeId_{0}", listItem.Value), listItem.Text);
         }
-        foreach (ListItem listItem in rblIndustryUnivCoopIPRId.Items)
+        foreach (ListItem listItem in rblIndustryUnivCoopIPRId.Items)//成果的智財權
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_IndustryUnivCoopIPRId_{0}", listItem.Value), listItem.Text);
         }
@@ -541,6 +692,16 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_LeaseSubjectMatterId_{0}", listItem.Value), listItem.Text);
         }
+        //3D
+        foreach (ListItem listItem in rblLeaseSubjectMatterId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_LeaseSubjectMatterId_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in rblLeasePurposeId.Items)//不動產承租目的
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_LeasePurposeId_{0}", listItem.Value), listItem.Text);
+        }
+
         //4e
         foreach (ListItem listItem in rblTypeId4E.Items)
         {
@@ -566,6 +727,11 @@
         foreach (ListItem listItem in rblIsSetLimitofOurTotalLiability5A.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_IsSetLimitofOurTotalLiability5A_{0}", listItem.Value), listItem.Text);
+        }
+        //16K
+        foreach (ListItem listItem in rblIsProvidedToThirdParty.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_rbl_{0}", listItem.Value), listItem.Text);
         }
         //EX
         foreach (ListItem listItem in chkQualityBasis2AId.Items)
@@ -2484,7 +2650,7 @@
                                     <asp:ListItem Value="2" id="rblOurInvoiceObjectId_2" type="radio" name="OurInvoiceObjectIdOptions" Text="消費者"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblOurInvoiceObjectId_3" type="radio" name="OurInvoiceObjectIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtOurInvoiceObject_OtherDesc" CssClass="txtOurInvoiceObjectStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOurInvoiceObject_OtherDesc" CssClass="txtOurInvoiceObjectStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -2628,7 +2794,7 @@
                     </div>
 
                     <div class="not007">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm112_caption", "本表單屬機密性文件，表單之申請人及其階層主管方可列印/複製內容/附檔，會簽人員等需列印或複製本表單者，敬請 提報[機密文件複製申請表]申請，感謝配合。")%>
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm106_caption", "本表單屬機密性文件，表單之申請人及其階層主管方可列印/複製內容/附檔，會簽人員等需列印或複製本表單者，敬請 提報[機密文件複製申請表]申請，感謝配合。")%>
                         </h2>
                             </div>
 
