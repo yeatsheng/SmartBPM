@@ -3110,6 +3110,9 @@
 
                     //3D
                     rblLeaseSubjectMatterIdValue: '<%= PageLangs.Get("EForm106_LeaseSubjectMatterIdValue","請選擇租賃標的物") %>',
+                    txtLeaseSubjectMatterAddressValue: '<%= PageLangs.Get("EForm106_LeaseSubjectMatterAddressValue","請填寫地址") %>',
+                    txtLeaseSubjectMatter_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
+
                     rblLeasePurposeIdValue: '<%= PageLangs.Get("EForm106_LeasePurposeIdValueValue","請選擇承租目的") %>',
                     txtMonthlyRentValue: '<%= PageLangs.Get("EForm106_MonthlyRentValue","月租金為必填") %>',
                     txtMonthlyRentTotalRentValue: '<%= PageLangs.Get("EForm106_MonthlyRentTotalRentValueValue","契約期間總租金為必填") %>',

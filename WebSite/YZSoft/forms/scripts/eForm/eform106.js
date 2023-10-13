@@ -924,13 +924,19 @@ function validation(data) {
                 msg += (validateMsg['rblLeaseSubjectMatterIdValue'] + '\n');
                 result = false;
             }
-            if (frm106['LeaseSubjectMatterId'] == '1') {
-                if (frm106['LeasePurposeId'] == '') {
-                    msg += (validateMsg['rblLeasePurposeIdValue'] + '\n');
+            if (frm106['LeaseSubjectMatterId'] == '1') {//租賃標的物
+                if (frm106['LeaseSubjectMatterAddress'] == '') {//地址 txtLeaseSubjectMatterAddress
+                    msg += (validateMsg['txtLeaseSubjectMatterAddressValue'] + '\n');
                     result = false;
                 }
                 if (attachmentCount < 2) {
                     msg += (validateMsg['AttachFilesValue_3D'] + '\n');
+                    result = false;
+                }
+            }
+            if (frm106['LeaseSubjectMatterId'] == '3') {//租賃標的物
+                if (frm106['LeaseSubjectMatter_OtherDesc'] == '') {
+                    msg += (validateMsg['txtLeaseSubjectMatter_OtherDescValue'] + '\n');
                     result = false;
                 }
             }
@@ -2427,7 +2433,9 @@ function IsSpotDistributionExclusiveValueChange(val, e, target) {
         $('#rblSpotDistributionExclusiveItemId_3 input').attr('disabled', false);
     }
     else {
-
+        $('#rblSpotDistributionExclusiveItemId_1 input').attr('disabled', true);
+        $('#rblSpotDistributionExclusiveItemId_2 input').attr('disabled', true);
+        $('#rblSpotDistributionExclusiveItemId_3 input').attr('disabled', true);
     }
 
 }
