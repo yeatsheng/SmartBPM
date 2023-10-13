@@ -2910,33 +2910,34 @@ function IndustryUnivCoopIPRIdValueChange(val, e, target) {
 }
 //3d
 function LeaseSubjectMatterIdValueChange(val, e, target) {
-   
-    const $txtLeaseSubjectMatterAddress = $('#txtLeaseSubjectMatterAddress input');
-    const $txtLeaseSubjectMatter_OtherDesc = $('#txtLeaseSubjectMatter_OtherDesc input');
+
     const $rblLeasePurposeInputs = $('[id^="rblLeasePurposeId_"] input');
-
-    $txtLeaseSubjectMatterAddress.attr('disabled', val == "1" ? false : true);
-    $txtLeaseSubjectMatterAddress.val(val != "3" ? '' : '');
-
-    $txtLeaseSubjectMatter_OtherDesc.attr('disabled', val == "3" ? false : true);
-
-    // 清空txtLeaseSubjectMatter_OtherDesc的值，当val不等于3时
-    if (val != "3") {
-        $txtLeaseSubjectMatter_OtherDesc.val('');
-    }
-
-    $rblLeasePurposeInputs.prop('checked', false).attr('disabled', true);
-
-    //租賃標的選擇不動產(1)，底下承租目的($rblLeasePurposeInputs_1、2、3..)不開放點選
     if (val == "1") {
-        $rblLeasePurposeInputs.attr('disabled', false);
+        $('#txtLeaseSubjectMatterAddress input').attr('disabled', false);
+        $('#txtLeaseSubjectMatter_OtherDesc input').val('');
+        //租賃標的選擇不動產(1)，底下承租目的($rblLeasePurposeInputs_1、2、3..)開放點選
+        $rblLeasePurposeInputs.attr('disabled', false);//選1，不動產承租目的可以點選
+    }
+    else if (val == "3") {
+        $('#txtLeaseSubjectMatterAddress input').attr('disabled', true);
+        $('#txtLeaseSubjectMatterAddress input').val('');//清空
+        $('#txtLeaseSubjectMatter_OtherDesc input').attr('disabled', false);
+        $rblLeasePurposeInputs.prop('checked', false).attr('disabled', true);
+    }
+    else {
+        $('#txtLeaseSubjectMatterAddress input').attr('disabled', true);
+        $('#txtLeaseSubjectMatter_OtherDesc input').attr('disabled', true);
+        $('#txtLeaseSubjectMatterAddress input').val('');
+        $('#txtLeaseSubjectMatter_OtherDesc input').val('');
+        $rblLeasePurposeInputs.prop('checked', false).attr('disabled', true);
     }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
 
-function LeasePurposeIdValueChange(val, e, target) {
+function LeasePurposeIdValueChange(val, e, target) {//不動產承租目的
+    debugger;
     if (val == "5") {
         $('#txtLeasePurpose_OtherDesc input').attr('disabled', false);
     }

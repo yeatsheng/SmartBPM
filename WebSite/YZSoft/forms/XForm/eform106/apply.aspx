@@ -318,8 +318,8 @@
         dtpLeaseEndDate.XDataBind = dtpLeaseEndDate.GetBPMBindingString(masterTable);
         txtOtherDesc3D.XDataBind = txtOtherDesc3D.GetBPMBindingString(masterTable);
 
-        hidLeaseSubjectMatter.HiddenExpress = string.Format("javascript('LeaseSubjectMatterIdValueChange',{0})", rblLeaseSubjectMatterId.XDataBind);
-        //hidLeasePurpose.HiddenExpress = string.Format("javascript('LeasePurposeIdValueChange',{0})", rblLeasePurposeId.XDataBind);
+        hidLeasePurpose.HiddenExpress = string.Format("javascript('LeasePurposeIdValueChange',{0})", rblLeasePurposeId.XDataBind);//不動產承租目的
+        hidLeaseSubjectMatter.HiddenExpress = string.Format("javascript('LeaseSubjectMatterIdValueChange',{0})", rblLeaseSubjectMatterId.XDataBind);//租賃標的物
 
 
         //（4 + E）區塊
