@@ -162,11 +162,25 @@
                         <div class="col-2 ContentA AlignC LineR">59.99以下</div>
                     </div>
                     <br />
-                    <p class="ListText"><%=PageLangs.Get("eform057_A_double_plus_Standard", "優： 考核成績有很多方面超過要求標準，成績在95(含)以上者。")%></p>
-                    <p class="ListText"><%=PageLangs.Get("eform057_A_standard", "甲： 考核成績各方面均達到要求標準，成績在80(含)~94.99者，並細分為甲上、甲、甲下。")%></p>
-                    <p class="ListText"><%=PageLangs.Get("eform057_B_standard", "乙： 考核成績大部分達要求標準，少部份努力改善即可達到，成績在68(含)~79.99者，並細分乙上、乙、乙下。")%></p>
-                    <p class="ListText"><%=PageLangs.Get("eform057_C_standard", "丙： 考核成績僅少部份達到要求標準，大部分未達到要求標準，經警告而未改善，成績在60(含)~67.99者。")%></p>
-                    <p class="ListText"><%=PageLangs.Get("eform057_D_standard", "丁： 考核成績完全未達要求標準，經警告而未改善，成績在59.99以下者，並直接解聘。")%></p>
+                    <div class="modal-body TF font-red">
+                        <ul style="padding: 0; margin-top: 10px;">
+                            <li class="linetop linePD row">
+                                <div class="col"><%=PageLangs.Get("eform057_A_double_plus_Standard", "優： 考核成績有很多方面超過要求標準，成績在95(含)以上者。")%></div>
+                            </li>
+                            <li class="linetop linePD row">
+                                <div class="col"><%=PageLangs.Get("eform057_A_standard", "甲： 考核成績各方面均達到要求標準，成績在80(含)~94.99者，並細分為甲上、甲、甲下。")%></div>
+                            </li>
+                            <li class="linetop linePD row">
+                                <div class="col"><%=PageLangs.Get("eform057_B_standard", "乙： 考核成績大部分達要求標準，少部份努力改善即可達到，成績在68(含)~79.99者，並細分乙上、乙、乙下。")%></div>
+                            </li>
+                            <li class="linetop linePD row">
+                                <div class="col"><%=PageLangs.Get("eform057_C_standard", "丙： 考核成績僅少部份達到要求標準，大部分未達到要求標準，經警告而未改善，成績在60(含)~67.99者。")%></div>
+                            </li>
+                            <li class="linetop linebottom linePD row">
+                                <div class="col"><%=PageLangs.Get("eform057_D_standard", "丁： 考核成績完全未達要求標準，經警告而未改善，成績在59.99以下者，並直接解聘。")%></div>
+                            </li>
+                        </ul>
+                    </div>
                     <br />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
