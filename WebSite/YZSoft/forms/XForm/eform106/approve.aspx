@@ -512,6 +512,11 @@
     /// </summary>
     private void InitializeLang()
     {
+        //文件
+        foreach (ListItem listItem in rblContractTypeId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_ContractTypeId_{0}", listItem.Value), listItem.Text);
+        }
         //需求
         foreach (ListItem listItem in rblContractRequirementId.Items)
         {

@@ -495,11 +495,25 @@
                 var ww123 = "";
 
             }
+            lblSalesmanEmpName.Visible = false;
+            lblSalesmanEmpNo_Left.Visible = false;
+            lblSalesmanEmpNo.Visible = false;
+            lblSalesmanEmpNo_Right.Visible = false;
 
         }
         else
         {
-            atcSalesmanEmpNo.Enabled = false;
+            atcSalesmanEmpNo.Enabled = false;//負責業務非發單不可選
+            atcSalesmanEmpNo.Visible = false;//負責業務非發單不可見
+    
+            lblSalesmanEmpName.XDataBind = lblSalesmanEmpName.GetBPMBindingString(masterTable);
+            lblSalesmanEmpNo.XDataBind = lblSalesmanEmpNo.GetBPMBindingString(masterTable);
+            lblSalesmanEmpName.Visible = true;
+            lblSalesmanEmpNo_Left.Visible = true;
+            lblSalesmanEmpNo.Visible = true;
+            lblSalesmanEmpNo_Right.Visible = true;
+
+
 
             //var formData = GetFormData<Form106Data>();
             var ContractRequirementId = formData.FRM106.ContractRequirementId;
@@ -602,6 +616,11 @@
     /// </summary>
     private void InitializeLang()
     {
+        //文件
+        foreach (ListItem listItem in rblContractTypeId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_ContractTypeId_{0}", listItem.Value), listItem.Text);
+        }
         //需求
         foreach (ListItem listItem in rblContractRequirementId.Items)
         {
@@ -1181,6 +1200,10 @@
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcSalesmanEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcSalesmanEmpNoOnChange">
                             </cc1:AutoComplete>
+                            <aspxform:XLabel ID="lblSalesmanEmpName" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSalesmanEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSalesmanEmpNo" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSalesmanEmpNo_Right" runat="server" Text=")"></aspxform:XLabel>
                         </div>
 
 
