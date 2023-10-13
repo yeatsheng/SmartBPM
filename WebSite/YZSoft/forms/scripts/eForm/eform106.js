@@ -16,6 +16,22 @@ window.onload = function () {
     if (ddlPriority !== null) {
         ddlPriority.disabled = true;
     }
+
+    //var ddlPriority = document.getElementById('ext-element-6');
+
+    //// 添加事件监听器来监视下拉选择框的变化
+    //ddlPriority.addEventListener('change', function () {
+    //    // 检查元素是否存在
+    //    if (ddlPriority) {
+    //        ddlPriority.addEventListener('change', function () {
+    //            if (ddlPriority.value === '0') {
+    //                ddlPriority.disabled = true;
+    //            } else {
+    //                ddlPriority.disabled = false;
+    //            }
+    //        });
+    //    }
+    //});
 };
 
 $(document).ready(function () {
