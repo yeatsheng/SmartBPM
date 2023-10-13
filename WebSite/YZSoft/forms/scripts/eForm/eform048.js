@@ -1,4 +1,14 @@
-﻿function applyDoTransaction(data) {
+﻿function applySave(data) {
+    
+    TOPCO.tempData = data;
+    var VerTemp = "年終";
+    if (data.FormData.FRM048.Obj_ver == "A") {
+        VerTemp = "年中";
+    }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM048.Obj_year + "年度" + VerTemp + "考核自評表");
+    return true;
+}
+function applyDoTransaction(data) {
 
     var bpStation = $("#hidBpStation").val();
 
