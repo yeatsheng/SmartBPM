@@ -155,18 +155,6 @@
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
-    .hidden {
-        display: none;
-    }
-    .tdPlanMemo {
-        width: 50%;
-    }
-    .table{
-        table-layout: fixed;
-    }
-    .faceWeight{
-        padding-bottom: 5px;
-    }
     .b-btn1 {
         border: 1px solid #ccc;
         padding: 5px 9px;
