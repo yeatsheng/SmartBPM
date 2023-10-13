@@ -37,20 +37,36 @@
         UcAtcChange.CoCode = LoginUser.CoCode;
         UcAtcChange.DataBind();
 
+        var workitem = srv.GetWorkItems(LoginUser);
+        var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
+
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
         {
             rblReportClass.Items.Add(new ListItem("建越工程日誌", "3"));
+            //建越工程日誌第一支呼叫的API，取不到值，做重整動作
+            if (workitem.Contains("基礎連接已關閉"))
+                Response.AddHeader("Refresh", "0");
+            else
+                divworkitem.InnerHtml = workitem;
+            divworktype.InnerHtml = worktype;
         }
 
         //登入者為蘇州公司人員，動態加入蘇州工程日誌選項
         if (LoginUser.CoCode.Equals("Z"))
         {
             rblReportClass.Items.Add(new ListItem("蘇州工程日誌", "4"));
+            //蘇州工程日誌第一支呼叫的API，取不到值，做重整動作
+            if (worktype.Contains("基礎連接已關閉"))
+                Response.AddHeader("Refresh", "0");
+            else
+                divworktype.InnerHtml = worktype;
         }
 
-        divworkitem.InnerHtml = srv.GetWorkItems(LoginUser);
-        divworktype.InnerHtml = srv.GetWorkTypes(LoginUser, "0", "0");
+        if (Request["did"] != null)
+        {
+            hidTempDataDid.Value = Request["did"].ToString();
+        }
 
         // 多國語處理
         InitializeLang();
@@ -561,6 +577,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidTempDataDid" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>

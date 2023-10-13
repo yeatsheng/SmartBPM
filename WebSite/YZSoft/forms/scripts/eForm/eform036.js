@@ -534,7 +534,8 @@ function GetFormData(doctype,status) {
 
     if (doctype !== undefined && doctype !== '') return;
 
-    TOPCO.showLoading();
+    if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+        TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetFormData&Type=' + type + '&CoCode=' + cocode + '&EmpNo=' + empno + '&FormID=' + formid + '&StartDate=' + start + '&EndDate=' + end + '&FormInstID=' + forminstid + '&Date=' + date + '&Systemsubid=' + systemsubid,
@@ -608,7 +609,8 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
     var systemsubid = $('#ddlSystemId select').val() == '3' ? $("input:radio[name='rblReportClass']:checked").val() : '*';
     if (cocode == "" && systemid == "" && systemsubid == "") return;
 
-    TOPCO.showLoading();
+    if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+        TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?method=GetControl&CoCode=' + cocode + '&SystemId=' + systemid + '&SystemSubId=' + systemsubid,
@@ -909,7 +911,8 @@ function GetDocType(val, CoCode, str, el) {
     var systemid = val;
     if (cocode == "" || empno == "" || systemid == "") return;
 
-    TOPCO.showLoading();
+    if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+        TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm036.ashx?DateFormat=text&method=GetDocType&CoCode=' + cocode + '&Empno=' + empno + '&SystemId=' + systemid,
@@ -1177,7 +1180,9 @@ function GetReportNo(target,val) {
 function GetWorkData(date, projno, target,reportno) {
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
-    TOPCO.showLoading();
+
+    if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+        TOPCO.showLoading();
     var params = { CoCode: cocode, EmpNo: empno, DocDate: date, ProjNo: projno, ReportNo: reportno };
     $.ajax({
         type: 'POST',
@@ -1200,7 +1205,8 @@ function GetWorkData(date, projno, target,reportno) {
 }
 function GetProjData(querydate, type, async) {
     if ($('#' + querydate).text() === undefined || $('#' + querydate).text() === '') {
-        TOPCO.showLoading();
+        if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+            TOPCO.showLoading();
         $.ajax({
             type: 'Get',
             async: async,
@@ -1436,7 +1442,7 @@ function GetWorkTypes(workitem, target, val, newsetno) {
         }
         else {
             //工作類別代碼移除數字就可以跟工作項目代碼做比對
-            if (v.LAYER_NO2 !== undefined && v.LAYER_NO2 !== '' && workitem !== '0' && workitem === v.LAYER_NO2.replace(/\d/g, ''))
+            if (v.LAYER_NO2 !== undefined && v.LAYER_NO2 !== '' && workitem !== '' && workitem === v.LAYER_NO2.replace(/\d/g, ''))
                 $(target).find('select').append($('<option>').val(v.LAYER_NO2).text(v.LAYER_NO2 + '-' + v.LAYER_DESC2));
         }
     });
