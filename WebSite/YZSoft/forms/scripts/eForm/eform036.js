@@ -502,7 +502,7 @@ function ReportClassValueChange(val, e, target) {
     return true;
 }
 //取得原資料(查詢鈕事件觸發)
-function GetFormData(doctype,status) {
+function GetFormData(doctype,status,temp) {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
     var type = $('#ddlSystemId select').val();
@@ -534,7 +534,7 @@ function GetFormData(doctype,status) {
 
     if (doctype !== undefined && doctype !== '') return;
 
-    if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+    if (temp === undefined || temp === '')
         TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -596,7 +596,7 @@ function GetFormData(doctype,status) {
     });
 }
 //取得控件資料，由設定表R3帶出對應控件及暫存後顯示資料(選擇鈕及加入異動資料鈕觸發)
-function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, SourceData2, SourceData3, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo,ReportSeq,NewSetNo) {
+function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, SourceData2, SourceData3, ChangeData1, ChangeData3, OldJobType, NewJobType, OldWorkType, NewWorkType,NewWeek,NewProj, SystemId, SystemsubId,ReportSeriNo,ReportSeq,NewSetNo,temp) {
     var count = 0;
     var table = obj;
     if ($(obj).attr('id') !== 'tableD2') {
@@ -609,7 +609,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
     var systemsubid = $('#ddlSystemId select').val() == '3' ? $("input:radio[name='rblReportClass']:checked").val() : '*';
     if (cocode == "" && systemid == "" && systemsubid == "") return;
 
-    if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+    if (temp === undefined || temp === '')
         TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -905,13 +905,13 @@ function delD1Row(obj) {
     grid.deleteBlocks(index - 1, 1);
 }
 //電子表單、WEB-ERP-表單類別資料
-function GetDocType(val, CoCode, str, el) {
+function GetDocType(val, CoCode,temp, str, el) {
     var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : CoCode;
     var empno = YZSoft.LoginUser.Account;
     var systemid = val;
     if (cocode == "" || empno == "" || systemid == "") return;
 
-    if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+    if (temp === undefined || temp === '')
         TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -1177,11 +1177,11 @@ function GetReportNo(target,val) {
     });
 }
 //取得工作資料
-function GetWorkData(date, projno, target,reportno) {
+function GetWorkData(date, projno, target, reportno, temp) {
     var cocode = YZSoft.LoginUser.CoCode;
     var empno = YZSoft.LoginUser.Account;
 
-    if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+    if (temp === undefined || temp === '')
         TOPCO.showLoading();
     var params = { CoCode: cocode, EmpNo: empno, DocDate: date, ProjNo: projno, ReportNo: reportno };
     $.ajax({
@@ -1203,9 +1203,9 @@ function GetWorkData(date, projno, target,reportno) {
         }
     });
 }
-function GetProjData(querydate, type, async) {
+function GetProjData(querydate, type, async,temp) {
     if ($('#' + querydate).text() === undefined || $('#' + querydate).text() === '') {
-        if ($('#hidTempDataDid').val() === '' || $('#hidTempDataDid').val() === undefined)
+        if (temp === undefined || temp === '')
             TOPCO.showLoading();
         $.ajax({
             type: 'Get',

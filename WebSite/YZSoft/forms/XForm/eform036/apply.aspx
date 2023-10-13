@@ -63,11 +63,6 @@
                 divworktype.InnerHtml = worktype;
         }
 
-        if (Request["did"] != null)
-        {
-            hidTempDataDid.Value = Request["did"].ToString();
-        }
-
         // 多國語處理
         InitializeLang();
 
@@ -577,7 +572,6 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
-                <input type="hidden" id="hidTempDataDid" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -629,8 +623,8 @@
                 if ((systemid === '0' || systemid === '6') && platformid === '0')
                     $('#txtPlatFormName input').val(master['PlatFormName']);
                 if (d1length > 0) {
-                    GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode);
-                    GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType'],'Y');
+                    GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode, true);
+                    GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType'], 'Y', true);
 
                     if (systemid === '2' || systemid === '4') {
                         $('#atcDocType_txt_Text').attr('disabled', true);
@@ -644,8 +638,8 @@
                                 var projdate = row['OldDocDate'];
                                 var projno = row['ProjectNo'];
                                 var reportno = row['ReportNo'];
-                                GetProjData(projdate, '暫存載入', false);
-                                GetWorkData(projdate, projno, $("div[id=divdata]").eq(i), reportno);
+                                GetProjData(projdate, '暫存載入', false, true);
+                                GetWorkData(projdate, projno, $("div[id=divdata]").eq(i), reportno, true);
                             }           
                         }       
                     }
@@ -670,7 +664,7 @@
                         reportserino.push(row['ReportSeriNo']);
                         reportseq.push(row['ReportSeq']);
                     }
-                    GetControl($('#tableD2'), changecolumn, changecolumnname, sourcedata1, sourcedata2, sourcedata3, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino, reportseq, newsetno);
+                    GetControl($('#tableD2'), changecolumn, changecolumnname, sourcedata1, sourcedata2, sourcedata3, changedata1, changedata3, oldjobtype, newjobtype, oldworktype, newworktype, newweek, newproj, systemid, systemsubid, reportserino, reportseq, newsetno, true);
                 }
             });
             validateMsg = {
