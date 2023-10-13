@@ -10,7 +10,7 @@ window.onload = function () {
             radioButton.style.color = 'blue';
         });
     });
-
+    debugger;
     // 禁用
     var ddlPriority = document.getElementById('ext-element-6');
     if (ddlPriority !== null) {
