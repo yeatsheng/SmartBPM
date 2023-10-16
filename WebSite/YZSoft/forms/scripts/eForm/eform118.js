@@ -267,8 +267,8 @@ function init_txtWorkScopeItemName(workScopeID) {
     //$input.attr('BorderColor', '#DCDCDC').attr('BorderWidth', '1')
     $input.addClass('BPMelementA').addClass('form-control');
     $input.css('display', 'inline');
-    $input.css('padding-left', '4px');
-    $input.css('padding-right', '4px');
+    $input.css('padding-left', '6px');
+    $input.css('padding-right', '6px');
     $div.append($input);
     $("input:checkbox[name^='cbxWorkScope" + workScopeID + "'][value='" + 10 + "']").parent().append($div);
 }
