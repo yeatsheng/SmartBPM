@@ -94,7 +94,7 @@
         string eformID = "118";
 
         ///取得窗口申請執行之作業範圍
-       string workScopeID1 = hidWorkScopeID1.Text;
+        string workScopeID1 = hidWorkScopeID1.Text;
         System.Data.DataTable dtWorkScopeSource_1 = new System.Data.DataTable();
         dtWorkScopeSource_1 = srv.GetWorkScope(workScopeID1, eformID);
         if (dtWorkScopeSource_1.Rows.Count > 0)
@@ -244,8 +244,8 @@
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblPersonalUseTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XRadioButtonList ID="rblPersonalUse" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                            <div class="col-10 ContentB align-items-center">
+                                <aspxform:XRadioButtonList ID="rblPersonalUse" runat="server" RepeatDirection="Horizontal" Enabled="false" RepeatLayout="Flow" CssClass="AutpoRadioList">
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="hidPersonalUseName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -343,6 +343,13 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
+        <style>
+            .AutpoRadioList {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
@@ -355,7 +362,7 @@
             }
 
             TOPCO.FnsReady.push(function () {
-               
+
                 //表單載入後事件
                 validateMsg = {
 
