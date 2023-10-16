@@ -233,7 +233,7 @@
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblPassFormatTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-4 ContentB">
+                            <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblPassFormatName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidPassFormat" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
