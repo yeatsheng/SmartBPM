@@ -205,8 +205,8 @@
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblPassCanChangeTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XRadioButtonList ID="rblPassCanChange" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                            <div class="col-10 ContentB align-items-center pl-3">
+                                <aspxform:XRadioButtonList ID="rblPassCanChange" runat="server" RepeatDirection="Horizontal" Enabled="false" RepeatLayout="Flow" CssClass="AutpoRadioList">
                                 </aspxform:XRadioButtonList>
                             </div>
                         </div>
@@ -244,7 +244,7 @@
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblPersonalUseTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB align-items-center">
+                            <div class="col-10 ContentB align-items-center pl-3">
                                 <aspxform:XRadioButtonList ID="rblPersonalUse" runat="server" RepeatDirection="Horizontal" Enabled="false" RepeatLayout="Flow" CssClass="AutpoRadioList">
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="hidPersonalUseName" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -403,10 +403,8 @@
                 if (agent['FormTablesByName']['FRM118_D1'].Rows.length > 0) {
                     init_WorkScopeItemData(agent['FormTablesByName']['FRM118_D1'].Rows, true);
                 }
-                $("input:radio[name^='rblPassCanChange']").closest('table').removeClass('yz-xform-field-disabled');
-                $("input:radio[name^='rblPersonalUse']").closest('table').removeClass('yz-xform-field-disabled');
-                //$('#txtWorkScopeItemName1').prop('disabled', true);//鎖定
-                //$('#txtWorkScopeItemName2').prop('disabled', true);//鎖定
+                $("input:radio[name^='rblPassCanChange']").parent().parent().removeClass('yz-xform-field-disabled');
+                $("input:radio[name^='rblPersonalUse']").parent().parent().removeClass('yz-xform-field-disabled');
             });
         </script>
     </form>
