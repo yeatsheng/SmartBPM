@@ -151,7 +151,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20231013"></script>
+    <script src="../../scripts/eForm/eform048.js?20231015"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
@@ -717,7 +717,7 @@
                                <aspxform:XTextBox ID="hidObj_class" runat="server" HiddenInput="true"></aspxform:XTextBox>
                            </td>
                            <td class="tg-0pky bg-LYellow">
-                                <aspxform:XTextBox ID="txtObj_Comment" runat="server"  CssClass="form-control BPMelementA w-100 ContentB"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtObj_Comment" runat="server"  CssClass="w-100 bg-white" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                            </td>
                        </tr>
                       

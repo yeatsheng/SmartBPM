@@ -93,6 +93,7 @@
         hidObj_class.XDataBind = hidObj_class.GetBPMBindingString(d2Table);
         txtObj_Comment.XDataBind = txtObj_Comment.GetBPMBindingString(d2Table);
         txtGObj_score.XDataBind = txtGObj_score.GetBPMBindingString(d2Table);
+        uctObj_Comment.XDataBind = uctObj_Comment.GetBPMBindingString(d2Table);
         hidObj_score.Express = string.Format("javascript('txtObjscore',{0})", txtGObj_score.XDataBind);
 
     }
@@ -149,7 +150,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20231013"></script>
+    <script src="../../scripts/eForm/eform048.js?20231015"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
     .b-btn1 {
@@ -287,7 +288,8 @@
                                                                  <td class="tg-0pky bg-yellow Tb-middle" style="width:15%;"><%=PageLangs.Get("eform048_Self_assessment_instructions", "自評說明")%>
                                                                     </td>
                                                                  <td class="tg-0pky TableText" colspan="3">
-                                                                     <aspxform:XLabel ID="lblmemo" runat="server" Text='<%#Eval("self_memo") %>'></aspxform:XLabel>
+                                                                       <label ID="lblmemo" runat="server" style="word-break:break-all;word-wrap:break-word" ><%#Eval("self_memo") %></label>
+                                                                   
                                                                  </td>
                                                              </tr>
                                                              <tr>
@@ -295,7 +297,7 @@
 
                                                                  </td>
                                                                  <td class="tg-0pky TableText" colspan="3">
-                                                                     <label Name="lblmemo" runat="server" ><%#Eval("manager_memo") %></label>
+                                                                     <label Name="lblmemo" runat="server" style="word-break:break-all;word-wrap:break-word"><%#Eval("manager_memo") %></label>
                                                                      <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400"></aspxform:XTextBox>
                                                                    
                                                                  </td>
@@ -398,7 +400,7 @@
                                                                     <%=PageLangs.Get("eform048_Self_assessment_instructions", "自評說明")%>
                                                                 </td>
                                                                 <td class="tg-0pky TableText" colspan="3">
-                                                                    <aspxform:XLabel ID="lblmemo" runat="server" Text='<%#Eval("self_memo") %>'></aspxform:XLabel>
+                                                                     <label ID="lblmemo" runat="server" style="word-break:break-all;word-wrap:break-word"><%#Eval("self_memo") %></label>
                                                                      
                                                                 </td>
                                                             </tr>
@@ -407,7 +409,7 @@
                                                                     <%=PageLangs.Get("eform048_Supervisor_comments", "主管評語")%>
                                                                 </td>
                                                                 <td class="tg-0pky TableText" colspan="3">
-                                                                    <label Name="lblmemo" runat="server" ><%#Eval("manager_memo") %></label>
+                                                                    <label Name="lblmemo" runat="server" style="word-break:break-all;word-wrap:break-word"><%#Eval("manager_memo") %></label>
                                                                     <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
@@ -725,8 +727,9 @@
                               
                            </td>
                            <td class="tg-0pky bg-LYellow">
-                                <aspxform:XLabel ID="lblObj_Comment" runat="server" ></aspxform:XLabel>
-                                <aspxform:XTextBox ID="txtObj_Comment" runat="server"  CssClass="form-control BPMelementA w-100 ContentB"></aspxform:XTextBox>
+                                 <uc3:ucHtmlText ID="uctObj_Comment" runat="server" />    
+                               
+                                <aspxform:XTextBox ID="txtObj_Comment" runat="server"  CssClass="w-100 bg-white" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                            </td>
                        </tr>
                       

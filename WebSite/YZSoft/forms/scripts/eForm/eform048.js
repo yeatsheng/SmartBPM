@@ -415,7 +415,7 @@ function ApplyShowETitle() {
 
 }
 function ApproveShowETitle() {
-
+    debugger;
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var Station = numeral(Number($("#hidStation input").val())).add(-1);
 
@@ -436,18 +436,17 @@ function ApproveShowETitle() {
     for (var i = 0; i < d2length; i++) {
         $("div[id=txtGObj_score]").eq(i).hide();
         $("div[id=txtObj_Comment]").eq(i).hide();
-        $("div[id=lblObj_Comment]").eq(i).hide();
+        $("div[id=uctObj_Comment_lblData]").eq(i).hide();
         $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
         $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
-        $("div[id=lblObj_Comment]").eq(i).find('span')[0].innerText = $("div[id=txtObj_Comment]").eq(i).find('input').val();
         if (Number(Station.value()) <= 0) {//歸檔
-            $("div[id=lblObj_Comment]").eq(i).show();
+            $("div[id=uctObj_Comment_lblData]").eq(i).show();
 
         }
         else if (Number(Station.value()) == 1) {//直屬主管
             $("div[id=lblObj_score]").eq(0).show();
             $("div[id=lblObj_class]").eq(0).show();
-            $("div[id=lblObj_Comment]").eq(0).show();
+            $("div[id=uctObj_Comment_lblData]").eq(0).show();
             $("div[id=lblObj_score]").eq(1).show();
             $("div[id=lblObj_class]").eq(1).show();
             $("div[id=txtObj_Comment]").eq(1).show();
@@ -459,7 +458,7 @@ function ApproveShowETitle() {
                     $("div[id=txtObj_Comment]").eq(i).show();
                 }
                 else if (i < Number(Station.value())) {
-                    $("div[id=lblObj_Comment]").eq(i).show();
+                    $("div[id=uctObj_Comment_lblData]").eq(i).show();
                 }
 
 
