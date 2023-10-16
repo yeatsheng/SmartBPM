@@ -1,10 +1,14 @@
 ﻿using BPM.Client;
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Data;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.UI;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
@@ -15,10 +19,12 @@ public class SharedService
 {
     private readonly IDbService _dbSrv;
     private readonly ILogService _logSrv;
+    private readonly BPMService _bpmSrv;
     public SharedService()
     {
         _dbSrv = new DbService();
         _logSrv = new LogService();
+        _bpmSrv = new BPMService(_dbSrv);
     }
 
     /// <summary>
@@ -353,5 +359,207 @@ public class SharedService
         {
             return ee.Query<AttachFileModel>(sql, sqlParams);
         }
+    }
+    /// <summary>
+    /// 將指定使用者控件轉換輸出成html格式
+    /// </summary>
+    /// <param name="ctrlPath"></param>
+    /// <param name="ctrlProps"></param>
+    /// <param name="ctrlPrefixPath"></param>
+    /// <returns></returns>
+    public string ConvertUserCtrlToHtml(string ctrlPath, object ctrlProps = null, string ctrlPrefixPath = "~/YZSoft/forms/CommonUILibrary")
+    {
+        var uc = new UserControl();
+        var fullPath = ctrlPrefixPath + ctrlPath;
+        var ctrl = uc.LoadControl(fullPath);//載入對應的控件
+        var html = string.Empty;
+
+        if (ctrlProps != null)
+        {
+            var ctrlType = ctrl.GetType();
+            var props = ctrlProps.GetType().GetProperties();
+            foreach (var prop in props)
+            {
+                var name = prop.Name;
+                var value = prop.GetValue(ctrlProps, null);
+                ctrlType.GetProperty(prop.Name).SetValue(ctrl, value, null);
+            }
+        }
+
+        ctrl.DataBind();
+        using (var myTextWriter = new StringWriter(new StringBuilder()))
+        using (var myWriter = new HtmlTextWriter(myTextWriter))
+        {
+            ctrl.RenderControl(myWriter);//輸出控件html格式
+            html = myTextWriter.ToString();
+        }
+
+        return html;
+    }
+    /// <summary>
+    /// 針對特定表單刪除後資料同步處理
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <exception cref="MissingMethodException"></exception>
+    public void DoExtAfterFormDelete(int taskId)
+    {
+        var className = string.Empty;
+        try
+        {
+            var procName = _bpmSrv.GetProcessNameByTaskId(taskId);
+            className = string.Format("{0}Service", procName.Replace("eform", "FRM"));
+            var type = Type.GetType(className);
+
+            if (type == null) return;
+
+            var methodInfo = type.GetMethod("AfterFormDelete");
+
+            if (methodInfo == null) return;
+
+            var methodParams = methodInfo.GetParameters();
+
+            if (methodParams.Length == 0) throw new Exception("方法參數不符合規範");
+
+            if (methodParams.FirstOrDefault().ParameterType != typeof(int)) throw new Exception("方法參數不符合規範");
+
+            var instance = Activator.CreateInstance(type);
+            var parameters = new List<object>();
+
+            parameters.Add(taskId);
+
+            methodInfo.Invoke(instance, parameters.ToArray());
+        }
+        catch (MissingMethodException mmex)
+        {
+            throw new MissingMethodException(string.Format("表單刪除後資料同步處理失敗({0})：{1}", className, mmex.Message));
+        }
+        catch (NotImplementedException)
+        {
+
+        }
+    }
+
+    public DataTable GetFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
+    {
+        var extraBPMSQL = string.Empty;
+        var extraK2SQL = string.Empty;
+        var extraEFSQL = string.Empty;
+        var dt = new DataTable();
+
+        if (assignForms != null && assignForms.Any())
+        {
+            var formatData = assignForms.Select(x => string.Format("'{0}'", x));
+            extraBPMSQL += string.Format(" and ISNULL(e.docType,SUBSTRING(REPLACE(e.FormInstID,e.cocode+'.',''),1,3)) in ({0})", string.Join(",", formatData));
+            extraK2SQL += string.Format(" and DocID in ({0})", string.Join(",", formatData));
+            //extraEFSQL += string.Format(" and resdd001 in ({0})", string.Join(",", formatData));
+            extraEFSQL += " and 1 <> 1 ";
+        }
+
+        var sql = string.Empty;
+
+        try
+        {
+            #region BPM & K2
+            sql = string.Format(@"
+            with BPM_BASE as (
+	            SELECT e.TaskID,e.Cocode, e.FormInstID,CONVERT(varchar(20), SDateTime, 120) + ' ' + e.ApplyEmpName+':: '+ + e.Folio as Folio,SDateTime
+	            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+	            inner join BPMInstTasks t on t.TaskID = e.TaskID
+	            WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State=N'Approved' {0}
+            ),
+            BPM_STEP as (
+	            select s.TaskID,max(s.StepID) as StepID
+	            from BPM_BASE
+	            inner join BPMInstProcSteps s on BPM_BASE.TaskID = s.TaskID
+	            group by s.TaskID
+            ),
+            BPM as (
+	            select BPM_BASE.Cocode as 'CoCode',BPM_BASE.FormInstID,BPM_BASE.Folio,BPM_BASE.SDateTime,'/BPM/yzsoft/forms/Read.aspx?tid=' + Convert(varchar,BPM_BASE.TaskID)  as 'ItemClient'
+	            from BPM_BASE
+	            inner join BPM_STEP on BPM_BASE.TaskID = BPM_STEP.TaskID
+            ),
+            K2 as (
+	            SELECT CoCode,eFormInstID as 'FormInstID', CONVERT(varchar(20), SDateTime, 120) + ' ' + eFormInstFolio  AS 'Folio',SDateTime,ItemClient + '?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as 'ItemClient'
+	            FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+	            WHERE eFormAction = 'START' AND eFormStatus = 'FILED' AND CoCode = @Cocode AND SUser = @SUser {1}
+            )
+            select * from BPM
+            union
+            select * from K2
+        ", extraBPMSQL, extraK2SQL);
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+            {
+                dt = ee.ExecuteDataTable(sql, new
+                {
+                    Cocode = cocode,
+                    SUser = empno
+                });
+
+                if (!dt.Columns.Contains("SDateTime"))
+                {
+                    _logSrv.Log(LogLevel.Information, string.Format("附加表單BPM & K2查無SDateTime紀錄 Cocode:{0} SUser:{1} {2}", cocode, empno, sql));
+                }
+            }
+            #endregion
+
+            #region EF
+            sql = string.Format(@"
+                with A as (
+	                SELECT DISTINCT 
+                        replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak1.resak015 else resda.resda065 END,1,3),'XX','') as cocode,
+		                resdd001 DocID,
+		                CASE WHEN substring(resdd001, 1, 3) = 'TEI' THEN resda031 ELSE resda031 END eFormInstFolio,
+		                resdd002 eFormInstID,
+		                replace(replace(replace(replace(replace(replace(resdd001,'TEI',''),'_ODMHXX1','H'),'_ODMHXX','H'),'_ODM1','J'),'_ODM','J'),'ODM','')+'.'+SUBSTRING(resdd.CREATE_DATE,3,2)+'.'+SUBSTRING(resdd002,len(resdd002)-7,8) as formatEFormInstID,
+		                resdd003 flowNo,
+		                resdd004 branchNo,
+		                resdd005 serialNo,
+		                resdd006 ApproveNo,
+                        resak1.resak002 AS SUserName,
+		                Convert(DateTime, resda015) SDateTime
+	                FROM resdd AS resdd with(nolock)    
+	                INNER JOIN resda AS resda ON resdd001 = resda001 AND resdd002 = resda002
+	                LEFT JOIN resak AS resak1 ON resda016 = resak1.resak001
+	                WHERE (resak1.resak001 = @USERID) AND (resda021 IN ('2','3','4')) {0}
+                )
+                SELECT 
+                cocode as CoCode,formatEFormInstID AS 'FormInstID' ,CONVERT(varchar(20), max(SDateTime), 120)+' '+max(SUserName)+'::'+max(A.eFormInstFolio) AS 'Folio' ,
+                max(SDateTime) AS 'SDateTime','/EFNET/sso/sso_entry.aspx?Action=EIP&FormStatus=Display&ProgramId='+max(A.DocID)+'&SheetNo='+eFormInstID as 'ItemClient'
+                FROM A
+                where LEN(isnull(formatEFormInstID,'')) > 0 AND A.cocode = @Cocode
+                GROUP BY A.DocID,A.eFormInstID,A.formatEFormInstID,cocode  
+            ", extraEFSQL);
+            using (var ee = _dbSrv.CreateExecutionEngine("EasyFlowConnString"))
+            {
+                var dtEF = ee.ExecuteDataTable(sql, new
+                {
+                    Cocode = cocode,
+                    USERID = empno
+                });
+
+                dt.Columns["FormInstID"].MaxLength = 200;
+                dt.Columns["ItemClient"].MaxLength = 500;
+                dt.Merge(dtEF);
+
+                if (!dt.Columns.Contains("SDateTime"))
+                {
+                    _logSrv.Log(LogLevel.Information, string.Format("附加表單EasyFlow查無SDateTime紀錄 Cocode:{0} SUser:{1} {2}",
+                        cocode, empno, sql));
+                }
+            }
+            #endregion
+
+            var dv = dt.DefaultView;
+
+            if (dt.Columns.Contains("SDateTime")) dv.Sort = "SDateTime DESC";
+
+            return dv.ToTable();
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+        return dt;        
     }
 }

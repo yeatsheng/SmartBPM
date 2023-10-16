@@ -83,6 +83,18 @@ public class Shared : YZServiceHandler
                             throw bpmEx;
                     }
                 }
+
+                try
+                {
+                    _sharedSrv.DoExtAfterFormDelete(data.taskid.Value);
+                }
+                catch (Exception ex)
+                {
+                    _bpmSrv.CancelDelete(data.taskid.Value);
+                    throw ex;
+                }
+                return null;
+
             }
 
             if (!string.IsNullOrEmpty(data.dfaftid))
@@ -165,34 +177,7 @@ public class Shared : YZServiceHandler
         }
     }
     /// <summary>
-    /// 公開指定表單給登入對象
-    /// </summary>
-    /// <param name="context"></param>
-    public void TaskPublic(HttpContext context)
-    {
-        try
-        {
-            var yzReq = new YZRequest(context);
-            var data = yzReq.GetFromPostData<TaskPublicModel>();
-
-            if (!data.TaskIDs.Any()) return;
-
-            using (var conn = _bpmClientSrv.GetConnection(_configSrv.GetSetting("BPMServerName"), _configSrv.GetSetting("BPMServerUID"), _configSrv.GetSetting("BPMServerPWD"), _configSrv.GetSetting("BPMServerPort")))
-            {
-                foreach (var taskid in data.TaskIDs)
-                {
-                    _bpmSrv.TaskPublic(conn, taskid, LoginUser.UserID);
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
-        }
-    }
-
-    /// <summary>
-    /// 公開指定表單給登入對象
+    /// 取得對應的表單簽核歷程
     /// </summary>
     /// <param name="context"></param>
     public object SignHistory(HttpContext context)
@@ -280,5 +265,38 @@ public class Shared : YZServiceHandler
             _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
         }
         return null;
+    }
+    /// <summary>
+    /// 將剛發出的流程回朔至指定流程
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object StepRollBack(HttpContext context)
+    {
+        var taskId = string.Empty;
+        var stepId = string.Empty;
+        var result = new Result
+        {
+            success = false,
+            msg = PageLangs.Get("StepRollBackException", "流程處理失敗，請通知資訊單位人員")
+        };
+
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var data = yzReq.GetFromPostData<TaskInfoModel>();
+
+            taskId = Convert.ToString(data.TaskID.Value);
+            stepId = Convert.ToString(data.StepID.Value);
+
+            if (_bpmSrv.StepRollBack(data.TaskID.Value, data.StepID.Value)) return new Result { success = true };
+
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Warning, ex, string.Format("TaskID={0},StepID={1}", taskId, stepId));
+        }
+
+        return result;
     }
 }

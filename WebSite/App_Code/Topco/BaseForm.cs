@@ -218,10 +218,10 @@ public class BaseForm : System.Web.UI.Page
                 }
             }
 
-            ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.HiddenPostResultMessage={0}</script>",
+            ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>if(typeof(YZSoft) != 'undefined' && YZSoft.TOPCO !== undefined) YZSoft.TOPCO.HiddenPostResultMessage={0}</script>",
                hasSendFormMsg("0", PageName.Substring(PageName.Length - 3), LoginUser.CoCode, LoginUser.UserID).ToString().ToLower()));
 
-            ClientScript.RegisterStartupScript(this.GetType(), "FormID", string.Format(@"<script>YZSoft.TOPCO.FORMID='{0}'</script>", FormID));
+            ClientScript.RegisterStartupScript(this.GetType(), "FormID", string.Format(@"<script>if(typeof(YZSoft) != 'undefined' && YZSoft.TOPCO !== undefined) YZSoft.TOPCO.FORMID='{0}'</script>", FormID));
         }
         catch (Exception ex)
         {
