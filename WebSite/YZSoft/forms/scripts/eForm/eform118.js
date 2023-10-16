@@ -267,6 +267,8 @@ function init_txtWorkScopeItemName(workScopeID) {
     //$input.attr('BorderColor', '#DCDCDC').attr('BorderWidth', '1')
     $input.addClass('BPMelementA').addClass('form-control');
     $input.css('display', 'inline');
+    $input.css('padding-left', '4px');
+    $input.css('padding-right', '4px');
     $div.append($input);
     $("input:checkbox[name^='cbxWorkScope" + workScopeID + "'][value='" + 10 + "']").parent().append($div);
 }
@@ -281,14 +283,14 @@ function init_WorkScopeItemData(data, disableType) {
     $("input:checkbox[name^='cbxWorkScope2']").prop('disabled', disableType);
     for (var i = 0; i < data.length; i++) {
         if (data[i].WorkScopeID == '1') {
-            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true);
+            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).css('opacity','1');
             if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
                 $('#txtWorkScopeItemName1').prop('disabled', disableType);
                 $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
             }
         }
         if (data[i].WorkScopeID == '2') {
-            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).prop('disabled', disableType);
+            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).prop('disabled', disableType).css('opacity','1');
             if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
                 $('#txtWorkScopeItemName2').prop('disabled', disableType);
                 $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
