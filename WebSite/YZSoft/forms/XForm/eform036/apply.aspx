@@ -37,12 +37,12 @@
         UcAtcChange.CoCode = LoginUser.CoCode;
         UcAtcChange.DataBind();
 
-        var workitem = srv.GetWorkItems(LoginUser);
-        var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
 
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
         {
+            var workitem = srv.GetWorkItems(LoginUser);
+            var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
             rblReportClass.Items.Add(new ListItem("建越工程日誌", "3"));
             //建越工程日誌第一支呼叫的API，取不到值，做重整動作
             if (workitem.Contains("基礎連接已關閉"))
@@ -55,6 +55,7 @@
         //登入者為蘇州公司人員，動態加入蘇州工程日誌選項
         if (LoginUser.CoCode.Equals("Z"))
         {
+            var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
             rblReportClass.Items.Add(new ListItem("蘇州工程日誌", "4"));
             //蘇州工程日誌第一支呼叫的API，取不到值，做重整動作
             if (worktype.Contains("基礎連接已關閉"))
