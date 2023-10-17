@@ -470,24 +470,22 @@ function ApproveShowETitle() {
 }
 
 function txtObjscore(val, str, el) {
+    var caseidx = Number($("#hidStation input").val()) - 1;
 
-    var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var realval = Number(val);
     if (val != '') {
         if (isNaN(realval) == true) {
-            val = "0";
+            val = "";
+            $("div[id=txtGObj_score]").eq(caseidx).find('input').val(val);
+            return val;
         }
     }
-    else {
-        val = "0";
-    }
+   
     var finishscore = Math.round(Number(val) * 100) / 100;
     if (finishscore > 100) {
         finishscore = 100;
-        val = 100;
-        for (var i = 0; i < d2length; i++) {
-            $("div[id=txtGObj_score]").eq(i).find('input').val(finishscore);
-        }
+        val = 100;       
+        $("div[id=txtGObj_score]").eq(caseidx).find('input').val(finishscore);       
     }
        
 
@@ -517,12 +515,8 @@ function txtObjscore(val, str, el) {
     else if (TotalNumber < 68 && TotalNumber >= 60) {
         lblclass = "丙";
     }
-    for (var i = 0; i < d2length; i++) {
-        if (agent.FormTablesByName.FRM048_D2.Rows[i].Obj_class == '') {
-            $("div[id=hidObj_class]").eq(i).find('input').val(lblclass);
-            $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = lblclass;
-        }
-    }
+    $("div[id=hidObj_class]").eq(caseidx).find('input').val(lblclass);
+    $("div[id=lblObj_class]").eq(caseidx).find('span')[0].innerText = lblclass;
     return val;
 }
 
