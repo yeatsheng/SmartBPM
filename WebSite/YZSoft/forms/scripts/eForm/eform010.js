@@ -400,6 +400,10 @@ function validation(data) {
             }
         });
     }
+
+
+    if (bpStation == 'K') {
+    }
     
     return result;
 }
@@ -565,7 +569,7 @@ function SealTypeChange(val, e, target) {
 }
 
 function DocumentTypeChange(val, e, target) {
-
+    debugger
     var bpStation = $("#hidBpStation").val();
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     if (val == '14') {
@@ -1140,20 +1144,21 @@ function ReturnOriginalContractId(val, e, target) {
         data = Ext.decode(tempData);
     }
     if (data.FRM010.ReturnOriginalContractId != "" && data.FRM010.ReturnOriginalContractId != undefined) {
-
-        if (data.FRM010.ReturnOriginalContractId.indexOf("1") == 0) {
+        debugger
+        if (data.FRM010.ReturnOriginalContractId.includes("1")) {
 
             if (chkROCIdItem1) {
                 chkROCIdItem1.checked = true;
             }
         }
-
-        if (data.FRM010.ReturnOriginalContractId.indexOf("2") == 0) {
+        
+        if (data.FRM010.ReturnOriginalContractId.includes("2")) {
 
             if (chkROCIdItem2) {
                 chkROCIdItem2.checked = true;
             }
         }
+        
     }
 
 }
