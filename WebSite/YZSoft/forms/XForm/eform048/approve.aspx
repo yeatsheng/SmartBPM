@@ -133,8 +133,14 @@
         lblFaceDTitle4_2.Text = dtMBOFaceD.Rows[0]["abs06_score"].ToString();
         lblFaceDTitle5_2.Text = dtMBOFaceD.Rows[0]["abs07_score"].ToString();
         lblFaceDTitle6_2.Text = dtMBOFaceD.Rows[0]["non_leave_score"].ToString();
-
-        hidStation.Text = srv.GetaStation(formData,LoginUser.UserID);
+        if (Request["tid"] != null && Request["pid"] != null)
+        {
+           hidStation.Text = srv.GetaStation(formData, LoginUser.UserID);
+        }
+        else
+        {
+             hidStation.Text = "0";            
+        }
     }
 </script>
 <!DOCTYPE html>
