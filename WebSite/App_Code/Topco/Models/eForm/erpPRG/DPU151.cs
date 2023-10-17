@@ -7,7 +7,7 @@ public class DPU151
     public string TRANS_TYPE { get; set; }
     public string STATUS { get; set; }
     public string TCLOSE { get; set; }
-    public short? PRTCNT { get; set; }
+    public decimal? PRTCNT { get; set; }
     public string DOC_DATE { get; set; }
     public string ADD_EMPNO { get; set; }
     public string ADD_DEPTNO { get; set; }
@@ -29,7 +29,7 @@ public class DPU151
     public string PAYM { get; set; }
     public string PAYM_MEMO { get; set; }
     public string CURR { get; set; }
-    public double? EXRATE { get; set; }
+    public decimal? EXRATE { get; set; }
     public string CUNO { get; set; }
     public string LST_CUNO { get; set; }
     public string LST_ADRSEQ { get; set; }

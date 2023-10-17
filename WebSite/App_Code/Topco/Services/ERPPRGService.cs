@@ -22,17 +22,19 @@ public class ERPPRGService : TriggerEvent
     {
         _logSrv = new LogService();
         _dbSrv = new DbService();
-        _procSrv = new ProcessService();
+        _procSrv = new ProcessService();        
     }
     public ERPPRGService(IDbService dbSrv)
     {
         _logSrv = new LogService();
         _dbSrv = dbSrv;
+        _procSrv = new ProcessService();
     }
     public ERPPRGService(IDbService dbSrv, ILogService logSrv)
     {
         _logSrv = logSrv;
         _dbSrv = dbSrv;
+        _procSrv = new ProcessService();
     }
     /// <summary>
     /// 退件ERP資料異動處置
