@@ -415,7 +415,7 @@ function ApplyShowETitle() {
 
 }
 function ApproveShowETitle() {
-    debugger;
+
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var Station = numeral(Number($("#hidStation input").val())).add(-1);
 
