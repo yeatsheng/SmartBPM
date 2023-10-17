@@ -135,7 +135,7 @@ function validation(data) {
                         }
                     }
                     else {
-                        if ($.trim($source.val()) === $.trim($change.val())) {
+                        if ($.trim($source.val()) === $.trim($change.val()) && !(systemid === '1' && changecolumntype === '1')) {
                             msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
                             result = false;
                             if (msg != '') alert(msg);
@@ -323,10 +323,13 @@ function SourceControlTypeValueChange(val, type, e, target) {
     var $oldweekno = $(target).parent().parent().parent().parent().parent().find('#hidOldWeekNo input').val();
     var $oldprojectno = $(target).parent().parent().parent().parent().parent().find('#hidProjectNo input').val();
 
+    $(target).parent().find('#txtSource textarea').val('');
+    $(target).parent().parent().find('#txtChangeColumnName input').val('');
     $(target).parent().find('#hidSourceData1 textarea').val('');
     $(target).parent().find('#hidSourceData2 input').val('');
     $(target).parent().find('#hidOldCDeptNo input').val('');
     $(target).parent().find('#hidOldCDeptAbbv input').val('');
+    $(target).parent().parent().find('div#divAtcSourceData table input').val('');
     if (val !== '3') {
         $(target).parent().find('#hidOldJobType input').val('');
         $(target).parent().find('#ddlOldWorkType select').val('');
@@ -425,6 +428,7 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     $(target).parent().find('#hidNewCDeptAbbv input').val('');
     $(target).parent().find('#hidNewJobType input').val('');
     $(target).parent().find('#hidNewWorkType input').val('');
+    $(target).parent().parent().find('div#divAtcChangeData table input').val('');
     if (systemsubid !== '2')
         $(target).parent().find('#hidNewWeek input').val('');
     if (val !== '2')

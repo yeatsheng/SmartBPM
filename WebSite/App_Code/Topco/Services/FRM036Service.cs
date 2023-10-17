@@ -68,6 +68,13 @@ public class FRM036Service
                 if (formData.FRM036.SystemId.Equals("1"))
                 {
                     result = GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo).ToList();
+                    foreach (var d2 in formData.FRM036_D2)
+                    {
+                        if (d1.DocSeq == d2.ItemDocSeq)
+                        {
+                            result = result.Union(GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, d2.OldCDeptNo, d2.NewCDeptNo)).Distinct().ToList();
+                        }
+                    }
                 }
                 if (formData.FRM036.SystemId.Equals("4"))
                 {
@@ -110,6 +117,13 @@ public class FRM036Service
                 if (formData.FRM036.SystemId.Equals("1"))
                 {
                     result = result.Union(GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo)).ToList();
+                    foreach (var d2 in formData.FRM036_D2)
+                    {
+                        if (d1.DocSeq == d2.ItemDocSeq)
+                        {
+                            result = result.Union(GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, d2.OldCDeptNo, d2.NewCDeptNo)).Distinct().ToList();
+                        }
+                    }
                 }
                 if (formData.FRM036.SystemId.Equals("4"))
                 {
