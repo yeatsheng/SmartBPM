@@ -177,34 +177,7 @@ public class Shared : YZServiceHandler
         }
     }
     /// <summary>
-    /// 公開指定表單給登入對象
-    /// </summary>
-    /// <param name="context"></param>
-    public void TaskPublic(HttpContext context)
-    {
-        try
-        {
-            var yzReq = new YZRequest(context);
-            var data = yzReq.GetFromPostData<TaskPublicModel>();
-
-            if (!data.TaskIDs.Any()) return;
-
-            using (var conn = _bpmClientSrv.GetConnection(_configSrv.GetSetting("BPMServerName"), _configSrv.GetSetting("BPMServerUID"), _configSrv.GetSetting("BPMServerPWD"), _configSrv.GetSetting("BPMServerPort")))
-            {
-                foreach (var taskid in data.TaskIDs)
-                {
-                    _bpmSrv.TaskPublic(conn, taskid, LoginUser.UserID);
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
-        }
-    }
-
-    /// <summary>
-    /// 公開指定表單給登入對象
+    /// 取得對應的表單簽核歷程
     /// </summary>
     /// <param name="context"></param>
     public object SignHistory(HttpContext context)

@@ -237,7 +237,7 @@ public class ProcessService
     /// <param name="initialUserId"></param>
     /// <param name="appendUserId"></param>
     /// <returns></returns>
-    public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "")
+    public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "", FoodChainModeType modeType = FoodChainModeType.eForm)
     {
         var foodChnDeptno = GetMatchDeptnoFromFoodChhn(cocode: cocode, empno: initialUserId, deptno: initialDeptno);
 
@@ -254,7 +254,8 @@ public class ProcessService
             bpChainId: bpChainId,
             initialDeptno: initialDeptno,
             initialUserId: initialUserId,
-            appendUserId: appendUserId
+            appendUserId: appendUserId,
+            modeType: modeType
         );
         var result = users.Select(x => x).ToList();
         var custApproval = GetBPCustomizedApproval(cocode, initialUserId, formid);
@@ -313,7 +314,7 @@ public class ProcessService
     /// <param name="initialUserId"></param>
     /// <param name="appendUserId"></param>
     /// <returns></returns>
-    private List<string> GetFoodChainPureAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "")
+    private List<string> GetFoodChainPureAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "", FoodChainModeType modeType = FoodChainModeType.eForm)
     {
         var currentUserId = initialUserId;
         var custApproval = GetBPCustomizedApproval(cocode, currentUserId, formid);
@@ -362,8 +363,9 @@ public class ProcessService
     /// <param name="initialUserId"></param>
     /// <param name="currentUserId"></param>
     /// <param name="appendUserId"></param>
+    /// <param name="modeType">流程模式</param>
     /// <returns></returns>
-    private string GetFoodChainPureNextUser(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string currentUserId, string appendUserId = "")
+    private string GetFoodChainPureNextUser(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string currentUserId, string appendUserId = "", FoodChainModeType modeType = FoodChainModeType.eForm)
     {
         var returnValue = string.Empty;
 
@@ -381,7 +383,7 @@ public class ProcessService
 
         BPFoodChain foodchn = null;
         List<BPFoodChain> foodchnList_New = null;
-        var bpchain = GetBPChainFromSQL(cocode, bpChainId);
+        var bpchain = GetBPChainFromSQL(cocode, bpChainId, modeType);
         var handleType = (BPChainHandleType)(int.Parse(bpchain.HandleType));
         var HaveGroupChain = false; //20210304 by barbara: 判斷FoodChain是否有集董(false:FoodChain無集董,true:FoodChain有集董)
         var groupChairman = _bpm.GetBPRoleUser(cocode, "GroupChairman");
@@ -584,9 +586,9 @@ public class ProcessService
                 }
 
                 //發起人的主管的部門層級
-                var ranklevel_i = -1;
+                var ranklevel_i = int.Parse(foodchnList.FirstOrDefault().SURANK);
                 //目前人員部門層級
-                var ranklevel_c = -1;
+                var ranklevel_c = int.Parse(foodchn.SURANK);
 
                 //2.判斷發起人的主管的部門層級與目前人員的部門層級共差幾級
                 //目前我們實際ADM_Rank 6級以下直接跳到9級, 所以應用時要注意.
@@ -658,7 +660,8 @@ public class ProcessService
                bpChainId: bpChainId,
                initialDeptno: initialDeptno,
                initialUserId: initialUserId,
-               currentUserId: returnValue
+               currentUserId: returnValue,
+               modeType: modeType
             );
         }
 
@@ -921,8 +924,9 @@ public class ProcessService
     /// </summary>
     /// <param name="cocode">公司碼</param>
     /// <param name="bpChainId">BPChain ID</param>
+    /// <param name="modeType">流程模式</param>
     /// <returns></returns>
-    public BPChain GetBPChainFromSQL(string cocode, string bpChainId)
+    public BPChain GetBPChainFromSQL(string cocode, string bpChainId, FoodChainModeType modeType = FoodChainModeType.eForm)
     {
         var sql = "select * from APP_BPCHAIN where CoCode = @CoCode and BPChainID = @BPChainID";
         var sqlParams = new
@@ -930,7 +934,11 @@ public class ProcessService
             CoCode = cocode,
             BPChainID = bpChainId
         };
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        var connStrEnum = ConnStringEnum.SYSDBConnString;
+
+        if (modeType == FoodChainModeType.WebERP) connStrEnum = ConnStringEnum.EIPDBConnString;
+
+        using (var ee = _dbSrv.CreateExecutionEngine(connStrEnum))
         {
             return ee.Query<BPChain>(sql, sqlParams).FirstOrDefault();
         }

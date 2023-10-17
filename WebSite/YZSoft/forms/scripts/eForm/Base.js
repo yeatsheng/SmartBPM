@@ -212,9 +212,16 @@ TOPCO = {
         var type = postData === undefined ? 'Get' : 'Post';
         var queryString = location.search.substring(1);
         var urlAppendSign = url.indexOf('?') < 0 ? '?' : '&';
+        var qParams = queryString.split('&');
 
         if (async === undefined) async = false;
-        if (url.indexOf(queryString) < 0) url += (urlAppendSign + queryString);
+
+        for (var i = 0; i < qParams.length; i++) {
+            var nv = qParams[i].split('=');
+            if (url.toUpperCase().indexOf(nv[0].toUpperCase()) >= 0) continue;
+
+            url += '&' + qParams[i];
+        }
 
         returnData = null;
         $.ajax({
@@ -265,6 +272,12 @@ TOPCO = {
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
+
+        //避免時間差處理兩次
+        TOPCO.FnAttachmentsReady = function () {
+            TOPCO.showAllAttachDel(false);
+        };
+        TOPCO.showAllAttachDel(false);
 
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
@@ -684,20 +697,6 @@ agent.on({
                 targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
             }, 10);
 
-            //將附加表單開放給簽核人員檢視
-            if (TOPCO.getUrlParams().pid != undefined
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
-                var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
-                var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
-                if (!isNaN(taskId)) {
-                    var postData = {
-                        TaskIDs: []
-                    };
-                    postData.TaskIDs.push(taskId);
-                    TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
-                }
-            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }
