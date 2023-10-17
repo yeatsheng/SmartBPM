@@ -1010,15 +1010,20 @@ function ChangeTextValueChange(val, e, target) {
 }
 //明細內自動完成事件
 function atcCostCentreOnChange(e, row, text) {
+    var dept;
+    if (text === undefined) return;
+    dept = text.split(' ');
+    var deptno = dept[0];
+    var deptname = dept[1];
     if (e.target.id.indexOf('Source') != -1) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidSourceData1 textarea').val(text);
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidOldCDeptNo input').val(row.DEPTNO);
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidOldCDeptAbbv input').val(row.DEPTABBV);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidOldCDeptNo input').val(deptno);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidOldCDeptAbbv input').val(deptname);
     }
     else if (e.target.id.indexOf('Change') != -1) {
         $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidChangeData1 textarea').val(text);
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidNewCDeptNo input').val(row.DEPTNO);
-        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(row.DEPTABBV);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().find('#hidNewCDeptNo input').val(deptno);
+        $('#' + e.target.id).parent().parent().parent().parent().parent().parent().parent().find('#hidNewCDeptAbbv input').val(deptname);
     }
 }
 //建越、蘇州工程日誌取得資料
