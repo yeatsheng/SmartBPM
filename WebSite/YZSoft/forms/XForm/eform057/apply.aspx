@@ -109,10 +109,10 @@
                                         </div>
                                         <div class="col-2 ContentA AlignC LineR">
                                             <div class="row">
-                                                <div class="col-6 ContentA AlignC">
-                                                    <aspxform:XTextBox ID="txtScore" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10" onkeyup="ChangeGradeByScore(this);"></aspxform:XTextBox>
+                                                <div class="col-5 ContentA AlignC">
+                                                    <aspxform:XTextBox ID="txtScore" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-20" onkeyup="ChangeGradeByScore(this);"></aspxform:XTextBox>
                                                 </div>
-                                                <div class="col-6 ContentA AlignC">
+                                                <div class="col-7 ContentA AlignC">
                                                     <aspxform:XLabel ID="lblGrade" runat="server"></aspxform:XLabel>
                                                 </div>
                                             </div>
