@@ -925,8 +925,8 @@ function GetDocType(val, CoCode,temp, str, el) {
                 if (result.indexOf('errorMessage') < 0) {
                     var $divAtcDocType = $('#divAtcDocType');
                     $divAtcDocType.html(TOPCO.convertToHTML(result));
-                    $divAtcDocType.find('table input[id *= _txt_Text]').val(agent.FormTablesByName.FRM036.Rows[0]['DocTypeName']);
-                    $divAtcDocType.find('table input[id *= _txt_Value]').val(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
+                    //$divAtcDocType.find('table input[id *= _txt_Text]').val(agent.FormTablesByName.FRM036.Rows[0]['DocTypeName']);
+                    //$divAtcDocType.find('table input[id *= _txt_Value]').val(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
                     TOPCO.showLoading(false);
                     return;
                 }
