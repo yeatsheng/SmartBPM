@@ -45,10 +45,10 @@
             var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
             rblReportClass.Items.Add(new ListItem("建越工程日誌", "3"));
             //建越工程日誌第一支呼叫的API，取不到值，做重整動作
-            if (workitem.Contains("基礎連接已關閉"))
-                Response.AddHeader("Refresh", "0");
-            else
-                divworkitem.InnerHtml = workitem;
+            //if (workitem.Contains("基礎連接已關閉"))
+            //    Response.AddHeader("Refresh", "0");
+            //else
+            divworkitem.InnerHtml = workitem;
             divworktype.InnerHtml = worktype;
         }
 
@@ -58,10 +58,10 @@
             var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
             rblReportClass.Items.Add(new ListItem("蘇州工程日誌", "4"));
             //蘇州工程日誌第一支呼叫的API，取不到值，做重整動作
-            if (worktype.Contains("基礎連接已關閉"))
-                Response.AddHeader("Refresh", "0");
-            else
-                divworktype.InnerHtml = worktype;
+            //if (worktype.Contains("基礎連接已關閉"))
+            //    Response.AddHeader("Refresh", "0");
+            //else
+            divworktype.InnerHtml = worktype;
         }
 
         // 多國語處理

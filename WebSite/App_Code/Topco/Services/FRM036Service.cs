@@ -1030,10 +1030,6 @@ public class FRM036Service
     {
         var stopwatch = Stopwatch.StartNew();
         var result = string.Empty;
-        //var dt = new DataTable();
-        //dt.Clear();
-        //dt.Columns.Add("LAYER_NO1");
-        //dt.Columns.Add("LAYER_DESC1");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItems");
@@ -1041,37 +1037,27 @@ public class FRM036Service
         try
         {
             var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (!data["ResponseNo"].Equals("0000"))
-                    {
-                        _logSrv.Log(LogLevel.Information, "GetWorkItems  " + data["ResponseNa"].ToString());
-                    }
-                    else
-                    {
-                        if (data["ResponseData"] != null)
-                        {
-                            result = data["ResponseData"].ToString();
-                            //var resultData = JsonConvert.DeserializeObject<WorkItems[]>(responsedata);
-                            //foreach (var item in resultData)
-                            //{
-                            //    DataRow row = dt.NewRow();
-                            //    row["LAYER_NO1"] = item.LAYER_NO1;
-                            //    row["LAYER_DESC1"] = item.LAYER_DESC1;
-                            //    dt.Rows.Add(row);
-                            //}
-                        }
-                    }
-                }
-            }
-            else
+            if (!postapi)
             {
                 _logSrv.Log(LogLevel.Information, result);
+                _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            }
+            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+            jsonTextReader.SupportMultipleContent = true;
+            if (jsonTextReader.Read())
+            {
+                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                if (!data["ResponseNo"].Equals("0000"))
+                {
+                    _logSrv.Log(LogLevel.Information, "GetWorkItems  " + data["ResponseNa"].ToString());
+                }
+                else
+                {
+                    if (data["ResponseData"] != null)
+                    {
+                        result = data["ResponseData"].ToString();
+                    }
+                }
             }
         }
         catch (Exception ex)
@@ -1096,11 +1082,6 @@ public class FRM036Service
         projno = projno == "0" ? "" : projno;
         var result = string.Empty;
         var cocode = loginUser.CoCode;
-        //var dt = new DataTable();
-        //dt.Clear();
-        //dt.Columns.Add("LAYER_NO2");
-        //dt.Columns.Add("LAYER_DESC2");
-        //dt.Columns.Add("SETNO");
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var APIName = cocode.Equals("Z") ? "GetZWorkTypes" : "GetWorkTypes";
@@ -1113,38 +1094,27 @@ public class FRM036Service
         try
         {
             var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (!data["ResponseNo"].Equals("0000"))
-                    {
-                        _logSrv.Log(LogLevel.Information, APIName + "  " + data["ResponseNa"].ToString());
-                    }
-                    else
-                    {
-                        if (data["ResponseData"] != null)
-                        {
-                            result = data["ResponseData"].ToString();
-                            //var resultData = JsonConvert.DeserializeObject<WorkTypes[]>(responsedata);
-                            //foreach (var item in resultData)
-                            //{
-                            //    DataRow row = dt.NewRow();
-                            //    row["LAYER_NO2"] = cocode.Equals("Z") ? item.NO : item.LAYER_NO2;
-                            //    row["LAYER_DESC2"] = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
-                            //    row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
-                            //    dt.Rows.Add(row);
-                            //}
-                        }
-                    }
-                }
-            }
-            else
+            if (!postapi)
             {
                 _logSrv.Log(LogLevel.Information, result);
+                _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            }
+            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+            jsonTextReader.SupportMultipleContent = true;
+            if (jsonTextReader.Read())
+            {
+                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                if (!data["ResponseNo"].Equals("0000"))
+                {
+                    _logSrv.Log(LogLevel.Information, APIName + "  " + data["ResponseNa"].ToString());
+                }
+                else
+                {
+                    if (data["ResponseData"] != null)
+                    {
+                        result = data["ResponseData"].ToString();
+                    }
+                }
             }
         }
         catch (Exception ex)
