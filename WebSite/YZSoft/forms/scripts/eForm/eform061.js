@@ -203,6 +203,7 @@ function computeScores() {
         let scoreValue = numeral(score)._value;
         BScore += scoreValue;
     }
+    BScore = BScore.toFixed(1);
     $('#divBpartTotal').html(BScore);
     $('#divTotal').html(BScore - AScore);
 }

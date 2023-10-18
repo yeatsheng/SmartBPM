@@ -422,8 +422,10 @@ public class BPMService
 
                 //刪除後續流程資料(非同關卡)
                 ee.Execute(@"
-                    delete BPMDB.dbo.BPMInstProcSteps
-                    where TaskID = @taskid and StepID > @stepid and NodeName not in (select NodeName from BPMDB.dbo.BPMInstProcSteps where StepID=@stepid and TaskID = @taskid)
+                    delete t
+                    FROM BPMInstProcSteps t
+                    INNER JOIN BPMInstProcSteps s on t.TaskID = s.TaskID and s.StepID = @stepid and s.HumanStep = 1
+                    where t.TaskID = @taskid and t.ReceiveAt >= s.FinishAt and t.BelongConsignID is null
                 ", sqlParams);
                 //刪除後續加簽資料
                 ee.Execute(@"
@@ -435,6 +437,11 @@ public class BPMService
                     update BPMDB.dbo.BPMInstProcSteps  set FinishAt=null,SelAction=null,HandlerAccount=null
                     where TaskID = @taskid and StepID = @stepid
                 ", sqlParams);
+                //回朔歸檔任務資訊
+                ee.Execute(@"
+                    update BPMDB.dbo.BPMInstTasks  set State = 'Running', FinishAt = null
+                    where TaskID = @taskid and State = 'Approved' 
+                ",sqlParams);
 
                 ee.Commit();
                 return true;

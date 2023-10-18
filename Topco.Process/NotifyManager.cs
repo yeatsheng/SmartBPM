@@ -24,7 +24,12 @@ namespace Topco.Process
             {
                 var allSteps = BPMTask.GetAllHumanSteps(taskId);
                 var applyAccount = allSteps.FirstOrDefault(x => x.NodeName == "開始")?.HandlerAccount;
-                var handlerAccounts = allSteps.Where(x => !string.IsNullOrEmpty(x.HandlerAccount)).Select(x => x.HandlerAccount).Distinct().ToList();
+                var handlerAccounts = allSteps
+                    .Where(x => !string.IsNullOrEmpty(x.HandlerAccount))
+                    .Where(x => x.SelAction.StartsWith("sysRecede") || x.SelAction == "sysJump" || !x.SelAction.StartsWith("sys"))//排除掉運維操作後的紀錄
+                    .Select(x => x.HandlerAccount)
+                    .Distinct()
+                    .ToList();
 
                 foreach (var handlerAccount in handlerAccounts)
                 {
