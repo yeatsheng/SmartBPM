@@ -234,15 +234,15 @@
                 DMB005Failed:'<%= PageLangs.Get("eform057_update_dmb005_failed","儲存失敗!") %>',
             };
             grade_langs = {
-                grade_A_double_plus = '<%= PageLangs.Get("eform_evaluation_A_double_plus","優等") %>',
-                grade_A_plus = '<%= PageLangs.Get("eform_evaluation_A_plus","甲上") %>',
-                grade_A = '<%= PageLangs.Get("eform_evaluation_A","甲") %>',
-                grade_A_minus = '<%= PageLangs.Get("eform_evaluation_A_minus","甲下") %>',
-                grade_B_plus = '<%= PageLangs.Get("eform_evaluation_B_plus","乙上") %>',
-                grade_B = '<%= PageLangs.Get("eform_evaluation_B","乙") %>',
-                grade_B_minus = '<%= PageLangs.Get("eform_evaluation_B_minus","乙下") %>',
-                grade_C = '<%= PageLangs.Get("eform_evaluation_C","丙") %>',
-                grade_D = '<%= PageLangs.Get("eform_evaluation_D","丁") %>'
+                grade_A_double_plus: '<%= PageLangs.Get("eform_evaluation_A_double_plus","優") %>',
+                grade_A_plus: '<%= PageLangs.Get("eform_evaluation_A_plus","甲上") %>',
+                grade_A: '<%= PageLangs.Get("eform_evaluation_A","甲") %>',
+                grade_A_minus: '<%= PageLangs.Get("eform_evaluation_A_minus","甲下") %>',
+                grade_B_plus: '<%= PageLangs.Get("eform_evaluation_B_plus","乙上") %>',
+                grade_B: '<%= PageLangs.Get("eform_evaluation_B","乙") %>',
+                grade_B_minus: '<%= PageLangs.Get("eform_evaluation_B_minus","乙下") %>',
+                grade_C: '<%= PageLangs.Get("eform_evaluation_C","丙") %>',
+                grade_D: '<%= PageLangs.Get("eform_evaluation_D","丁") %>'
             };
         </script>
     </form>
