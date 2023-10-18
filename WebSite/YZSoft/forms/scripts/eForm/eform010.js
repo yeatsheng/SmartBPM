@@ -242,7 +242,7 @@ function validation(data) {
     if (bpStation == '') {
         if (targresultJS == '106') {
 
-            if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+            if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1') || $('#ddlDocumentTypeId select').val().startsWith('Z.1') || $('#ddlDocumentTypeId select').val().startsWith('Z.2')) {
 
                 var FormFileUploadlen = data.FormData.APP_EFORM_COMMON.AttachFiles.split(';').length;
 
@@ -262,7 +262,7 @@ function validation(data) {
         }
         else {
 
-            if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
+            if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1') || $('#ddlDocumentTypeId select').val().startsWith('Z.1') || $('#ddlDocumentTypeId select').val().startsWith('Z.2')) {
 
                 msg += (validateMsg['PromptInfValue2'] + '\n');
                 result = false;
@@ -300,8 +300,6 @@ function validation(data) {
         
     }
 
-
-    if (msg != '') alert(msg);
 
     if (bpStation == '') {
 
@@ -403,8 +401,23 @@ function validation(data) {
 
 
     if (bpStation == 'K') {
+        
+        var chkROCIdItem1 = document.querySelector('input[name="chkROCIdItem1"]');
+        var ischkROCIdItem1Checked = chkROCIdItem1.checked;
+
+        if (ischkROCIdItem1Checked) {
+
+            var BothScanDoc = frm010.BothScanDoc;
+            if (BothScanDoc == '') {
+
+                msg += (validateMsg['NoAttachedValue'] + '\n');
+                result = false;
+            }
+        }
     }
-    
+
+    if (msg != '') alert(msg);
+
     return result;
 }
 

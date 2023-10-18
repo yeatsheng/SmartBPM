@@ -167,7 +167,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20231016"></script>
+    <script src="../../scripts/eForm/eform010.js?20231017"></script>
 </head>
 <body>
     <form runat="server">
@@ -514,6 +514,7 @@
                 OriginalContractValue3: '<%= PageLangs.Get("eform010_validate_OriginalContract_3","請勾選正本繳回歸檔!") %>',
                 SealCustodianValue: '<%= PageLangs.Get("eform010_validate_SealCustodian","實際歸還日為必填!") %>',
                 CompareDatesValue2: '<%= PageLangs.Get("eform010_validate_CompareDates_2","實際歸還日不能早於借出日期！") %>',
+                NoAttachedValue: '<%= PageLangs.Get("eform010_validate_NoAttached","請上傳附加檔案！") %>',
             };
 
             $('input[name=rdoSealUseMethodId]').attr("disabled", true);                    
