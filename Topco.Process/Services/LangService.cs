@@ -62,21 +62,24 @@ namespace Topco.Process
             var connString = _configSrv.GetConnString(new BatchClientService().GetConnection(), ConnStringEnum.JPSConnString.ToString(), out var providerName);
             connString += ";Enlist=False;";
 
-            var sql = "select empno,empnamec,empnamee from dcd003$master where cocode =:cocode and empno=:empno";
+            var sql = "select cocode,empno,empnamec,empnamee from dcd003$master where empno=:empno";
             var sqlParams = new
             {
-                cocode = cocode,
                 empno = empno,
             };
             using (var ee = new DbService().CreateBaseExecutionEngineByString(DbServer.Oracle.ToString(), connString))
             {
-                var userInfo = ee.Query<UserInfo>(sql, sqlParams);
+                var userInfos = ee.Query<UserInfo>(sql, sqlParams);
 
-                if (!userInfo.Any()) return string.Empty;
+                if (!userInfos.Any()) return string.Empty;
 
-                if (lang == "en_US") return userInfo.FirstOrDefault().empnamee;
+                var userInfo = userInfos.FirstOrDefault(x => x.cocode == cocode);
 
-                return userInfo.FirstOrDefault().empnamec;
+                if (userInfo == null) userInfo = userInfos.FirstOrDefault();//無對應的公司別人事資料時，改抓其他公司的
+
+                if (lang == "en_US") return userInfo.empnamee;
+
+                return userInfo.empnamec;
             }
         }
     }
@@ -88,6 +91,7 @@ namespace Topco.Process
     }
     class UserInfo
     {
+        public string cocode { get; set; }
         public string empno { get; set; }
         public string empnamec { get; set; }
         public string empnamee { get; set; }
