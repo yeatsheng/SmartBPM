@@ -153,23 +153,23 @@ function countingRemarkedInDeptInfo(deptno) {
         let empno = empscores[i].id.replace('score_', '');
         let score = empscores[i].querySelectorAll("input")[0].value;
         let grade = GetGradeByScore(score);
-        if (grade == CommonMsg["A_double_plus"]) {
+        if (grade == grade_langs["grade_A_double_plus"]) {
             count_s++;
             count_total++;
         }
-        else if (grade.indexOf(CommonMsg["A"]) > -1) {
+        else if (grade.indexOf(grade_langs["grade_A"]) > -1) {
             count_a++;
             count_total++
         }
-        else if (grade.indexOf(CommonMsg["B"]) > -1) {
+        else if (grade.indexOf(grade_langs["grade_B"]) > -1) {
             count_b++;
             count_total++
         }
-        else if (grade.indexOf(CommonMsg["C"]) > -1) {
+        else if (grade.indexOf(grade_langs["grade_C"]) > -1) {
             count_c++;
             count_total++;
         }
-        else if (grade.indexOf(CommonMsg["D"]) > -1) {
+        else if (grade.indexOf(grade_langs["grade_D"]) > -1) {
             count_d++;
             count_total++;
         }
@@ -190,31 +190,31 @@ function GetGradeByScore(score) {
     let score_value = numeral(score).value();
     let grade = '';
     if (score_value >= 95) {
-        grade = CommonMsg["A_double_plus"];
+        grade = grade_langs["grade_A_double_plus"];
     }
     else if (score_value >= 90 && score_value < 95) {
-        grade = CommonMsg["A_plus"];
+        grade = grade_langs["grade_A_plus"];
     }
     else if (score_value >= 85 && score_value < 90) {
-        grade = CommonMsg["A"];
+        grade = grade_langs["grade_A"];
     }
     else if (score_value >= 80 && score_value < 85) {
-        grade = CommonMsg["A_minus"];
+        grade = grade_langs["grade_A_minus"];
     }
     else if (score_value >= 76 && score_value < 80) {
-        grade = CommonMsg["B_plus"];
+        grade = grade_langs["grade_B_plus"];
     }
     else if (score_value >= 72 && score_value < 76) {
-        grade = CommonMsg["B"];
+        grade = grade_langs["grade_B"];
     }
     else if (score_value >= 68 && score_value < 72) {
-        grade = CommonMsg["B_minus"];
+        grade = grade_langs["grade_B_minus"];
     }
     else if (score_value >= 60 && score_value < 68) {
-        grade = CommonMsg["C"];
+        grade = grade_langs["grade_C"];
     }
     else if (score_value < 60) {
-        grade = CommonMsg["D"];
+        grade = grade_langs["grade_D"];
     }
     return grade;
 }
@@ -237,7 +237,7 @@ function CheckScoreAndRemark() {
             }
         }
         if (score >= 85 && remark.length == 0 && !hasOtherRemark) {
-            msg += empno + empname + resultMsg["RemarkRequired"]+ '\r\n';
+            msg += empno + empname + resultMsg["RemarkRequired"] + '\r\n';
         }
         if (score.length == 0) {
             msg += empno + empname + resultMsg["ScoreEmpty"] + '\r\n';

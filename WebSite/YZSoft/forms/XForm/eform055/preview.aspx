@@ -177,39 +177,39 @@
         var grade = "";
         if (score_value >= 95)
         {
-            grade = PageLangs.Get("eform055_A_double_plus", "優");
+            grade = PageLangs.Get("eform_evaluation_A_double_plus", "優");
         }
         else if (score_value >= 90 && score_value < 95)
         {
-            grade = PageLangs.Get("eform055_A_plus", "甲上");
+            grade = PageLangs.Get("eform_evaluation_A_plus", "甲上");
         }
         else if (score_value >= 85 && score_value < 90)
         {
-            grade = PageLangs.Get("eform055_A", "甲");
+            grade = PageLangs.Get("eform_evaluation_A", "甲");
         }
         else if (score_value >= 80 && score_value < 85)
         {
-            grade = PageLangs.Get("eform055_A_minus", "甲下");
+            grade = PageLangs.Get("eform_evaluation_A_minus", "甲下");
         }
         else if (score_value >= 76 && score_value < 80)
         {
-            grade = PageLangs.Get("eform055_B_plus", "乙上");
+            grade = PageLangs.Get("eform_evaluation_B_plus", "乙上");
         }
         else if (score_value >= 72 && score_value < 76)
         {
-            grade = PageLangs.Get("eform055_B", "乙");
+            grade = PageLangs.Get("eform_evaluation_B", "乙");
         }
         else if (score_value >= 68 && score_value < 72)
         {
-            grade = PageLangs.Get("eform055_B_minus", "乙下");
+            grade = PageLangs.Get("eform_evaluation_B_minus", "乙下");
         }
         else if (score_value >= 60 && score_value < 68)
         {
-            grade = PageLangs.Get("eform055_C", "丙");
+            grade = PageLangs.Get("eform_evaluation_C", "丙");
         }
         else if (score_value < 60)
         {
-            grade = PageLangs.Get("eform055_D", "丁");
+            grade = PageLangs.Get("eform_evaluation_D", "丁");
         }
         return grade;
     }
@@ -613,16 +613,16 @@
             TOPCO.FnsReady.push(function () {
                 ////表單載入後事件
             });
-            CommonMsg = {
-                A_double_plus: '<%= PageLangs.Get("eform055_A_double_plus", "優") %>',
-                A_plus: '<%= PageLangs.Get("eform055_A_plus", "甲上") %>',
-                A: '<%= PageLangs.Get("eform055_A", "甲") %>',
-                A_minus: '<%= PageLangs.Get("eform055_A_minus", "甲下") %>',
-                B_plus: '<%= PageLangs.Get("eform055_B_plus", "乙上") %>',
-                B: '<%= PageLangs.Get("eform055_B", "乙") %>',
-                B_minus: '<%= PageLangs.Get("eform055_B_minus", "乙下") %>',
-                C: '<%= PageLangs.Get("eform055_C", "丙") %>',
-                D: '<%= PageLangs.Get("eform055_D", "丁") %>'
+            grade_langs = {
+                grade_A_double_plus: '<%= PageLangs.Get("eform_evaluation_A_double_plus","優") %>',
+                grade_A_plus: '<%= PageLangs.Get("eform_evaluation_A_plus","甲上") %>',
+                grade_A: '<%= PageLangs.Get("eform_evaluation_A","甲") %>',
+                grade_A_minus: '<%= PageLangs.Get("eform_evaluation_A_minus","甲下") %>',
+                grade_B_plus: '<%= PageLangs.Get("eform_evaluation_B_plus","乙上") %>',
+                grade_B: '<%= PageLangs.Get("eform_evaluation_B","乙") %>',
+                grade_B_minus: '<%= PageLangs.Get("eform_evaluation_B_minus","乙下") %>',
+                grade_C: '<%= PageLangs.Get("eform_evaluation_C","丙") %>',
+                grade_D: '<%= PageLangs.Get("eform_evaluation_D","丁") %>'
             };
         </script>
     </form>
