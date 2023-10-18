@@ -1,11 +1,11 @@
 ﻿function applySave(data) {
     
     TOPCO.tempData = data;
-    var VerTemp = "年終";
+    var VerTemp = validateMsg['EndOfYearValue'];
     if (data.FormData.FRM048.Obj_ver == "A") {
-        VerTemp = "年中";
+        VerTemp = validateMsg['MidYearValue'];
     }
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM048.Obj_year + "年度" + VerTemp + "考核自評表");
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM048.Obj_year + validateMsg['YearValue'] + VerTemp + validateMsg['FormHeaderValue']);
     return true;
 }
 function applyDoTransaction(data) {
@@ -29,11 +29,11 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('FRM048', key, val);
         }
     }
-    var VerTemp = "年終";
+    var VerTemp = validateMsg['EndOfYearValue'];
     if (data.FormData.FRM048.Obj_ver == "A") {
-        VerTemp = "年中";
+        VerTemp = validateMsg['MidYearValue'];
     }
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM048.Obj_year + "年度" + VerTemp + "考核自評表");
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM048.Obj_year + validateMsg['YearValue'] + VerTemp + validateMsg['FormHeaderValue']);
     return true;
 }
 function approveDoTransaction(data) {
@@ -63,11 +63,11 @@ function approveDoTransaction(data) {
             TOPCO.setFormValue('FRM048', key, val);
         }
     }
-    var VerTemp = "年終";
+    var VerTemp = validateMsg['EndOfYearValue'];
     if (data.FormData.FRM048.Obj_ver == "A") {
-        VerTemp = "年中";
+        VerTemp = validateMsg['MidYearValue'];
     }
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM048.Obj_year + "年度" + VerTemp + "考核自評表");
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM048.Obj_year + validateMsg['YearValue'] + VerTemp + validateMsg['FormHeaderValue']);
     return true;
 }
 function applyvalidation(data, bpStation) {
@@ -125,38 +125,7 @@ function approvevalidation(data, Station) {
             return false;
         }
     }
-    //for (var i = 2; i <= d2length; i++) {
-    //    if (i <= Station) {//第一主管
-    //        if ($("div[id=txtObj_Comment]").eq(i - 1).find('input').val() == "") {//沒評語
-    //            if (Number($("div[id=hidObj_score]").eq(i - 1).find('input').val()) >= 85) {//有沒有分數>=85
-    //                //err
-    //                msg += validateMsg['NoObj_CommentValue'] + '\n';
-    //                if (msg != '') alert(msg);
-    //                return false;
-    //            }
-    //        }
-    //        else {//有評語
-    //            Status = true;
-    //        }
-    //    }
-    //    else {
-    //            if (!Status) {//判斷前面主管是否有評語
-    //                if ($("div[id=txtObj_Comment]").eq(i - 1).find('input').val() == "") {//沒評語
-    //                    if (Number($("div[id=hidObj_score]").eq(i - 1).find('input').val()) >= 85) {//有沒有分數>=85
-    //                        //err
-    //                        msg += validateMsg['NoObj_CommentValue'] + '\n';
-    //                        if (msg != '') alert(msg);
-    //                        return false;
-    //                    }
-    //                }
-    //            }
-    //        if ($("div[id=hidObj_score]").eq(i - 1).find('input').val() == "") {
-    //            msg += validateMsg['NoObj_scoreValue'] + '\n';
-    //            if (msg != '') alert(msg);
-    //            return false;
-    //        }
-    //    }
-    //}   
+   
     return true;
 }
 function AHandle(tempData) {
@@ -285,30 +254,30 @@ function CalSelf_Score() {
     $("div[id=hidObj_score]").eq(0).find('input')[0].value= Totalscore;
 
     var TotalNumber = Totalscore;
-    var lblclass = "丁";
+    var lblclass = validateMsg['DValue'];
     if (TotalNumber >= 95) {
-        lblclass = "優";
+        lblclass = validateMsg['A_double_plusValue']; 
     }
     else if (TotalNumber < 95 && TotalNumber >= 90) {
-        lblclass = "甲上";
+        lblclass = validateMsg['A_plusValue'];
     }
     else if (TotalNumber < 90 && TotalNumber >= 85) {
-        lblclass = "甲";
+        lblclass = validateMsg['AValue'];
     }
     else if (TotalNumber < 85 && TotalNumber >= 80) {
-        lblclass = "甲下";
+        lblclass = validateMsg['A_minusValue'];
     }
     else if (TotalNumber < 80 && TotalNumber >= 76) {
-        lblclass = "乙上";
+        lblclass = validateMsg['B_plusValue'];
     }
     else if (TotalNumber < 76 && TotalNumber >= 72) {
-        lblclass = "乙";
+        lblclass = validateMsg['BValue'];
     }
     else if (TotalNumber < 72 && TotalNumber >= 68) {
-        lblclass = "乙下";
+        lblclass = validateMsg['B_minusValue'];
     }
     else if (TotalNumber < 68 && TotalNumber >= 60) {
-        lblclass = "丙";
+        lblclass = validateMsg['CValue'];
     }
 
     $("div[id=lblObj_class]").eq(0).find('span')[0].innerText = lblclass;
@@ -361,30 +330,30 @@ function CalManager_Score() {
         $("div[id=lblObj_score]").eq(Station.value()).find('span')[0].innerText = Totalscore;
         $("div[id=hidObj_score]").eq(Station.value()).find('input')[0].value = Totalscore;
         var TotalNumber = Totalscore;
-        var lblclass = "丁";
+        var lblclass = validateMsg['DValue'];
         if (TotalNumber >= 95) {
-            lblclass = "優";
+            lblclass = validateMsg['A_double_plusValue'];
         }
         else if (TotalNumber < 95 && TotalNumber >= 90) {
-            lblclass = "甲上";
+            lblclass = validateMsg['A_plusValue'];
         }
         else if (TotalNumber < 90 && TotalNumber >= 85) {
-            lblclass = "甲";
+            lblclass = validateMsg['AValue'];
         }
         else if (TotalNumber < 85 && TotalNumber >= 80) {
-            lblclass = "甲下";
+            lblclass = validateMsg['A_minusValue'];
         }
         else if (TotalNumber < 80 && TotalNumber >= 76) {
-            lblclass = "乙上";
+            lblclass = validateMsg['B_plusValue'];
         }
         else if (TotalNumber < 76 && TotalNumber >= 72) {
-            lblclass = "乙";
+            lblclass = validateMsg['BValue'];
         }
         else if (TotalNumber < 72 && TotalNumber >= 68) {
-            lblclass = "乙下";
+            lblclass = validateMsg['B_minusValue'];
         }
         else if (TotalNumber < 68 && TotalNumber >= 60) {
-            lblclass = "丙";
+            lblclass = validateMsg['CValue'];
         }
 
         $("div[id=lblObj_class]").eq(Station.value()).find('span')[0].innerText = lblclass;
@@ -490,30 +459,30 @@ function txtObjscore(val, str, el) {
        
 
     var TotalNumber = finishscore;
-    var lblclass = "丁";
+    var lblclass = validateMsg['DValue'];
     if (TotalNumber >= 95) {
-        lblclass = "優";
+        lblclass = validateMsg['A_double_plusValue'];
     }
     else if (TotalNumber < 95 && TotalNumber >= 90) {
-        lblclass = "甲上";
+        lblclass = validateMsg['A_plusValue'];
     }
     else if (TotalNumber < 90 && TotalNumber >= 85) {
-        lblclass = "甲";
+        lblclass = validateMsg['AValue'];
     }
     else if (TotalNumber < 85 && TotalNumber >= 80) {
-        lblclass = "甲下";
+        lblclass = validateMsg['A_minusValue'];
     }
     else if (TotalNumber < 80 && TotalNumber >= 76) {
-        lblclass = "乙上";
+        lblclass = validateMsg['B_plusValue'];
     }
     else if (TotalNumber < 76 && TotalNumber >= 72) {
-        lblclass = "乙";
+        lblclass = validateMsg['BValue'];
     }
     else if (TotalNumber < 72 && TotalNumber >= 68) {
-        lblclass = "乙下";
+        lblclass = validateMsg['B_minusValue'];
     }
     else if (TotalNumber < 68 && TotalNumber >= 60) {
-        lblclass = "丙";
+        lblclass = validateMsg['CValue'];
     }
     $("div[id=hidObj_class]").eq(caseidx).find('input').val(lblclass);
     $("div[id=lblObj_class]").eq(caseidx).find('span')[0].innerText = lblclass;

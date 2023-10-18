@@ -812,7 +812,20 @@
                 }
             };
             validateMsg = {
-                NoscoreValue: '<%= PageLangs.Get("eform048_validate_NoscoreValue","自評分數為必填！") %>',                 
+                NoscoreValue: '<%= PageLangs.Get("eform048_validate_NoscoreValue","自評分數為必填！") %>',   
+                FormHeaderValue: 'PageLangs.Get("eform048_FormName", "考核自評表") %>',   
+                YearValue: 'PageLangs.Get("eform048_Year", "年度") %>',  
+                MidYearValue: 'PageLangs.Get("eform048_Mid_Year", "年中") %>',  
+                EndOfYearValue: 'PageLangs.Get("eform048_End_of_year", "年終") %>',  
+                A_double_plusValue: 'PageLangs.Get("eform_evaluation_A_double_plus", "優") %>', 
+                A_plusValue: 'PageLangs.Get("eform_evaluation_A_plus", "甲上") %>', 
+                AValue: 'PageLangs.Get("eform_evaluation_A", "甲") %>', 
+                A_minusValue: 'PageLangs.Get("eform_evaluation_A_minus", "甲下") %>', 
+                B_plusValue: 'PageLangs.Get("eform_evaluation_B_plus", "乙上") %>', 
+                BValue: 'PageLangs.Get("eform_evaluation_B", "乙") %>', 
+                B_minusValue: 'PageLangs.Get("eform_evaluation_B_minus", "乙下") %>', 
+                CValue: 'PageLangs.Get("eform_evaluation_C", "丙") %>', 
+                DValue: 'PageLangs.Get("eform_evaluation_D", "丁") %>', 
                 };
         </script>
     </form>
