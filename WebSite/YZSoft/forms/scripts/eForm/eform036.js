@@ -589,7 +589,8 @@ function GetFormData(doctype,status,temp) {
                     else if (systemsubid === '3' || systemsubid === '4')
                         formdata = '(' + v.REPORT_NO + ') ' + v.ORIDATA;
                 }
-                $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl).attr('weekno', resultweekno).attr('projno', resultprojno));
+                if (formdata.indexOf(undefined) === -1)
+                    $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl).attr('weekno', resultweekno).attr('projno', resultprojno));
             });
             TOPCO.showLoading(false);
         },
@@ -690,11 +691,14 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
 
             //暫存後顯示資料
             if (ChangeColumnType != undefined) {
-                $('#divD1').removeClass('d-none');
-                if (systemid === '2' || systemid === '4') {
-                    $('#atcDocType_txt_Text').attr('disabled', true);
-                    $('#atcDocType').css('background-color', '#e9ecef');
+                var $divAtcDocType = $('#divAtcDocType');
+                if (temp === true && (systemid === '2' || systemid === '4')) {
+                    $divAtcDocType.find('table input[id *= _txt_Text]').attr('disabled', true);
+                    $divAtcDocType.find('table').css('background-color', '#e9ecef');
+                    $divAtcDocType.find('table input[id *= _txt_Text]').val(agent.FormTablesByName.FRM036.Rows[0]['DocTypeName']);
                 }
+
+                $('#divD1').removeClass('d-none');
 
                 $('[id=tableD2]').each(function () {
                     $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
@@ -922,11 +926,8 @@ function GetDocType(val, CoCode,temp, str, el) {
         url: '../../Handlers/eForm036.ashx?DateFormat=text&method=GetDocType&CoCode=' + cocode + '&Empno=' + empno + '&SystemId=' + systemid,
         success: function (result) {
             try {
-                if (result.indexOf('errorMessage') < 0) {
-                    var $divAtcDocType = $('#divAtcDocType');
+                if (result.indexOf('errorMessage') < 0) {                    
                     $divAtcDocType.html(TOPCO.convertToHTML(result));
-                    //$divAtcDocType.find('table input[id *= _txt_Text]').val(agent.FormTablesByName.FRM036.Rows[0]['DocTypeName']);
-                    //$divAtcDocType.find('table input[id *= _txt_Value]').val(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
                     TOPCO.showLoading(false);
                     return;
                 }

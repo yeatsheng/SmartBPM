@@ -625,12 +625,7 @@
                     $('#txtPlatFormName input').val(master['PlatFormName']);
                 if (d1length > 0) {
                     GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode, true);
-                    GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType'], 'Y', true);
-
-                    if (systemid === '2' || systemid === '4') {
-                        $('#atcDocType_txt_Text').attr('disabled', true);
-                        $('#atcDocType').css('background-color', '#e9ecef');
-                    }
+                    GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType'], 'Y', true);                    
 
                     if (systemid === '3') {
                         if (systemsubid == '3' || systemsubid == '4') {
