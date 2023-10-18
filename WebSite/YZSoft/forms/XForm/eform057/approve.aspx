@@ -140,9 +140,9 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_Score_Interval_Title", "分數範圍")%></div>
                         <div class="col-2 ContentA AlignC LineR">95</div>
-                        <div class="col-2 ContentA AlignC LineR">90-94.99</div>
-                        <div class="col-2 ContentA AlignC LineR">85-89.99</div>
-                        <div class="col-2 ContentA AlignC LineR">80-84.99</div>
+                        <div class="col-2 ContentA AlignC LineR">90-94.9</div>
+                        <div class="col-2 ContentA AlignC LineR">85-89.9</div>
+                        <div class="col-2 ContentA AlignC LineR">80-84.9</div>
                         <div class="col-2 ContentA AlignC">--</div>
                     </div>
                     <div class="row TBborder">
@@ -155,11 +155,11 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_Score_Interval_Title", "分數範圍")%></div>
-                        <div class="col-2 ContentA AlignC LineR">76-79.99</div>
-                        <div class="col-2 ContentA AlignC LineR">72-75.99</div>
-                        <div class="col-2 ContentA AlignC LineR">68-71.99</div>
-                        <div class="col-2 ContentA AlignC LineR">60-67.99</div>
-                        <div class="col-2 ContentA AlignC LineR">59.99以下</div>
+                        <div class="col-2 ContentA AlignC LineR">76-79.9</div>
+                        <div class="col-2 ContentA AlignC LineR">72-75.9</div>
+                        <div class="col-2 ContentA AlignC LineR">68-71.9</div>
+                        <div class="col-2 ContentA AlignC LineR">60-67.9</div>
+                        <div class="col-2 ContentA AlignC LineR">59.9以下</div>
                     </div>
                     <br />
                     <div class="modal-body TF font-red">
@@ -183,7 +183,6 @@
                     </div>
                     <br />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>

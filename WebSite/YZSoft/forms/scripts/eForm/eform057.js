@@ -113,3 +113,12 @@ function GetGradeByScore(score) {
     }
     return grade;
 }
+function checkScore(trigger) {
+    var value = trigger.querySelector('input').value
+    if (!/^\d+[.]?[1-9]?$/.test(value)) {
+        trigger.querySelector('input').value = /\d+[.]?[1-9]?/.exec(value);
+    }
+    if (value > 100) {
+        trigger.querySelector('input').value = '100';
+    }
+}
