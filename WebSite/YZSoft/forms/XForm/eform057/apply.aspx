@@ -158,7 +158,7 @@
                         <div class="col-2 ContentA AlignC LineR">72-75.9</div>
                         <div class="col-2 ContentA AlignC LineR">68-71.9</div>
                         <div class="col-2 ContentA AlignC LineR">60-67.9</div>
-                        <div class="col-2 ContentA AlignC LineR">59.9<%=PageLangs.Get("eform057_Score_Under", "以下")%></div>
+                        <div class="col-2 ContentA AlignC LineR">59.9<%=PageLangs.Get("eform057_Score_Below", "以下")%></div>
                     </div>
                     <br />
                     <div class="modal-body TF font-red">

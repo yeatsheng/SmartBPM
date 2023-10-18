@@ -139,7 +139,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_Score_Interval_Title", "分數範圍")%></div>
-                        <div class="col-2 ContentA AlignC LineR">95</div>
+                        <div class="col-2 ContentA AlignC LineR">95<%=PageLangs.Get("eform057_Score_Over", "(含)以上")%></div>
                         <div class="col-2 ContentA AlignC LineR">90-94.9</div>
                         <div class="col-2 ContentA AlignC LineR">85-89.9</div>
                         <div class="col-2 ContentA AlignC LineR">80-84.9</div>
@@ -159,7 +159,7 @@
                         <div class="col-2 ContentA AlignC LineR">72-75.9</div>
                         <div class="col-2 ContentA AlignC LineR">68-71.9</div>
                         <div class="col-2 ContentA AlignC LineR">60-67.9</div>
-                        <div class="col-2 ContentA AlignC LineR">59.9以下</div>
+                        <div class="col-2 ContentA AlignC LineR">59.9<%=PageLangs.Get("eform057_Score_Below", "以下")%></div>
                     </div>
                     <br />
                     <div class="modal-body TF font-red">
