@@ -236,15 +236,25 @@ public class ProcessService
     /// <param name="initialUserId"></param>
     /// <param name="appendUserId"></param>
     /// <returns></returns>
-    public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "")
+    public string GetFoodChainAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "", FoodChainModeType modeType = FoodChainModeType.eForm)
     {
+        var foodChnDeptno = GetMatchDeptnoFromFoodChhn(cocode: cocode, empno: initialUserId, deptno: initialDeptno);
+
+        if (foodChnDeptno != initialDeptno)
+        {
+            _logSrv.Log(LogLevel.Information, string.Format("【Flow】該員({0})部門代號({1})抓不到組織架構資料，改用部門代號({2})進行簽核(表單代碼:{3}, 公司別:{4},簽核層級:{5})",
+                initialUserId, initialDeptno, foodChnDeptno, formid, cocode, bpChainId));
+            initialDeptno = foodChnDeptno;
+        }
+
         var users = GetFoodChainPureAllUsers(
             formid: formid,
             cocode: cocode,
             bpChainId: bpChainId,
             initialDeptno: initialDeptno,
             initialUserId: initialUserId,
-            appendUserId: appendUserId
+            appendUserId: appendUserId,
+            modeType: modeType
         );
         var result = users.Select(x => x).ToList();
         var custApproval = GetBPCustomizedApproval(cocode, initialUserId, formid);
@@ -303,7 +313,7 @@ public class ProcessService
     /// <param name="initialUserId"></param>
     /// <param name="appendUserId"></param>
     /// <returns></returns>
-    private List<string> GetFoodChainPureAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "")
+    private List<string> GetFoodChainPureAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "", FoodChainModeType modeType = FoodChainModeType.eForm)
     {
         var currentUserId = initialUserId;
         var custApproval = GetBPCustomizedApproval(cocode, currentUserId, formid);
@@ -352,8 +362,9 @@ public class ProcessService
     /// <param name="initialUserId"></param>
     /// <param name="currentUserId"></param>
     /// <param name="appendUserId"></param>
+    /// <param name="modeType">流程模式</param>
     /// <returns></returns>
-    private string GetFoodChainPureNextUser(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string currentUserId, string appendUserId = "")
+    private string GetFoodChainPureNextUser(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string currentUserId, string appendUserId = "", FoodChainModeType modeType = FoodChainModeType.eForm)
     {
         var returnValue = string.Empty;
 
@@ -371,7 +382,7 @@ public class ProcessService
 
         BPFoodChain foodchn = null;
         List<BPFoodChain> foodchnList_New = null;
-        var bpchain = GetBPChainFromSQL(cocode, bpChainId);
+        var bpchain = GetBPChainFromSQL(cocode, bpChainId, modeType);
         var handleType = (BPChainHandleType)(int.Parse(bpchain.HandleType));
         var HaveGroupChain = false; //20210304 by barbara: 判斷FoodChain是否有集董(false:FoodChain無集董,true:FoodChain有集董)
         var groupChairman = _bpm.GetBPRoleUser(cocode, "GroupChairman");
@@ -500,11 +511,11 @@ public class ProcessService
                     returnValue = string.Empty;
                     break;
                 }
-                var currentUseridRank = currentFoodchn.SURANK; 
+                var currentUseridRank = currentFoodchn.SURANK;
                 #endregion
 
                 #region 下一位使用者簽核層級未達，目前使用者亦未滿足條件
-                if (int.Parse(foodchn.SURANK) > int.Parse(bpchain.TargetRankType) 
+                if (int.Parse(foodchn.SURANK) > int.Parse(bpchain.TargetRankType)
                     && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))
                 {
                     //回傳currentUser的主管
@@ -514,8 +525,8 @@ public class ProcessService
                 #endregion
 
                 #region 目前使用者亦未滿足條件
-                if ((int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType) 
-                    && int.Parse(foodchn.SURANK) >= int.Parse(bpchain.TargetRankType)) 
+                if ((int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType)
+                    && int.Parse(foodchn.SURANK) >= int.Parse(bpchain.TargetRankType))
                     && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))
                 {
                     //回傳currentUser的主管
@@ -527,7 +538,7 @@ public class ProcessService
                 #region 相鄰兩個層級相同, 且等於應簽層級
                 if ((int.Parse(foodchn.ADM_RANK) > int.Parse(bpchain.TargetRankType)
                     && int.Parse(foodchn.SURANK) == int.Parse(bpchain.TargetRankType))
-                    && int.Parse(currentUseridRank) == int.Parse(bpchain.TargetRankType))                   
+                    && int.Parse(currentUseridRank) == int.Parse(bpchain.TargetRankType))
                 {
                     //回傳currentUser的主管
                     returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
@@ -536,8 +547,8 @@ public class ProcessService
                 #endregion
 
                 #region 下一個使用者大於條件，目前使用者小於條件
-                if (int.Parse(foodchn.SURANK) < int.Parse(bpchain.TargetRankType)                         
-                    && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))              
+                if (int.Parse(foodchn.SURANK) < int.Parse(bpchain.TargetRankType)
+                    && int.Parse(currentUseridRank) > int.Parse(bpchain.TargetRankType))
                 {
                     ////回傳currentUser的主管
                     returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
@@ -552,7 +563,7 @@ public class ProcessService
                     ////回傳currentUser的主管
                     returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     break;
-                } 
+                }
                 #endregion
 
                 returnValue = string.Empty;
@@ -574,9 +585,9 @@ public class ProcessService
                 }
 
                 //發起人的主管的部門層級
-                var ranklevel_i = -1;
+                var ranklevel_i = int.Parse(foodchnList.FirstOrDefault().SURANK);
                 //目前人員部門層級
-                var ranklevel_c = -1;
+                var ranklevel_c = int.Parse(foodchn.SURANK);
 
                 //2.判斷發起人的主管的部門層級與目前人員的部門層級共差幾級
                 //目前我們實際ADM_Rank 6級以下直接跳到9級, 所以應用時要注意.
@@ -648,12 +659,29 @@ public class ProcessService
                bpChainId: bpChainId,
                initialDeptno: initialDeptno,
                initialUserId: initialUserId,
-               currentUserId: returnValue
+               currentUserId: returnValue,
+               modeType: modeType
             );
         }
 
         return returnValue;
 
+    }
+    /// <summary>
+    /// 依照現行簽核架構抓取當前實際部門資料(因應組織異動情況)
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <param name="deptno">部門代號</param>
+    /// <returns></returns>
+    private string GetMatchDeptnoFromFoodChhn(string cocode, string empno, string deptno)
+    {
+        var foodchn = GetFoodChain(cocode: cocode, userId: empno);
+        var deptnos = foodchn.Select(x => x.DEPTNO).Distinct();
+
+        if (deptnos.Any(x => x == deptno)) return deptno;
+
+        return deptnos.FirstOrDefault();
     }
     #endregion
 
@@ -895,8 +923,9 @@ public class ProcessService
     /// </summary>
     /// <param name="cocode">公司碼</param>
     /// <param name="bpChainId">BPChain ID</param>
+    /// <param name="modeType">流程模式</param>
     /// <returns></returns>
-    public BPChain GetBPChainFromSQL(string cocode, string bpChainId)
+    public BPChain GetBPChainFromSQL(string cocode, string bpChainId, FoodChainModeType modeType = FoodChainModeType.eForm)
     {
         var sql = "select * from APP_BPCHAIN where CoCode = @CoCode and BPChainID = @BPChainID";
         var sqlParams = new
@@ -904,7 +933,11 @@ public class ProcessService
             CoCode = cocode,
             BPChainID = bpChainId
         };
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        var connStrEnum = ConnStringEnum.SYSDBConnString;
+
+        if (modeType == FoodChainModeType.WebERP) connStrEnum = ConnStringEnum.EIPDBConnString;
+
+        using (var ee = _dbSrv.CreateExecutionEngine(connStrEnum))
         {
             return ee.Query<BPChain>(sql, sqlParams).FirstOrDefault();
         }
@@ -934,6 +967,27 @@ public class ProcessService
         {
             cocode = cocode,
             deptno = deptno,
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+    /// <summary>
+    /// 取得人員的直屬主管
+    /// </summary>
+    /// <param name="coCode">公司別</param>
+    /// <param name="empNo">工號</param>
+    /// <returns>直屬主管</returns>
+    public string GetLeaderFromEmployee(string coCode, string empNo)
+    {
+        var sql = "select leader from DCD003$Master where cocode= :cocode and empno= :empno";
+        var sqlParams = new
+        {
+            cocode = coCode,
+            empno = empNo,
         };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {

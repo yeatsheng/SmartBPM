@@ -338,6 +338,9 @@ Ext.define('YZSoft.forms.field.Attachments', {
                 me.updateValue();
 
                 var matchCrlId = me.dom.id.split('_')[0];
+
+                if (TOPCO.HandlerUploadDelBtn !== undefined && TOPCO.HandlerUploadDelBtn[matchCrlId] !== undefined) TOPCO.HandlerUploadDelBtn[matchCrlId](action.result.files, me.dom);
+
                 if (TOPCO.ShowUploaderInfo === undefined || TOPCO.ShowUploaderInfo[matchCrlId] === undefined) return;
 
                 TOPCO.ShowUploaderInfo[matchCrlId](action.result.files, me.dom);

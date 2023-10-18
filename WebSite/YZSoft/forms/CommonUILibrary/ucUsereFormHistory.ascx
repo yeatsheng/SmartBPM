@@ -21,18 +21,20 @@
 <script>
     function UsereFormHistoryOnChange(e, row, text) {
         $('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);
-        <% if (!string.IsNullOrEmpty(OnClientSelectedValueChanged))
-    { %>        
-            "<%= OnClientSelectedValueChanged %>(e, row, text)";
-        <% } %>
+        if (window['<%= OnClientSelectedValueChanged %>'] !== undefined) window['<%= OnClientSelectedValueChanged %>'](e, row, text);
     }
 
     function setAttachLink(val, constructor, dom) {
         var $a = $(dom).find('a');
-
+       
         if (val.indexOf('/EFNET/') === 0) val = '<%= EasyFlowURL  %>' + val + '&UserId=<%= LoginUser.UserID %>&Key=<%= EasyFlowId %>';
 
+        if (agent.FormTablesByName.APP_EFORM_COMMON === undefined) return false;
+
         var text = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormName'];
+
+        if (text === undefined || text === null) return false;
+
         if (text.indexOf(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm']) < 0) {
             text += ('(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm'] + ')');
         }

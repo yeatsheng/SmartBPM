@@ -7,10 +7,13 @@ TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     LogLevel: { Trace: 'Trace', Debug: 'Debug', Information: 'Information', Warning: 'Warning', Error: 'Error', Critical: 'Critical' },
     FnsReady: [],
+    FnAttachmentsReady: undefined,//附加檔案載入後事件
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
     FnAfterSave: undefined,//暫存後事件
+    FnAfterRecedeApply: undefined,// 退回申請人後事件
+    FnAfterRecedeOther: undefined,//退回指定退件人後事件
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () {
@@ -102,7 +105,7 @@ TOPCO = {
             var fileid = $(el).attr('fileid');
             var filename = $(el).attr('filename');
             if (fileid === undefined) return;
-          
+
             filesInfo.push({
                 fileid: fileid,
                 filename: filename,
@@ -209,9 +212,16 @@ TOPCO = {
         var type = postData === undefined ? 'Get' : 'Post';
         var queryString = location.search.substring(1);
         var urlAppendSign = url.indexOf('?') < 0 ? '?' : '&';
+        var qParams = queryString.split('&');
 
         if (async === undefined) async = false;
-        if (url.indexOf(queryString) < 0) url += (urlAppendSign + queryString);
+
+        for (var i = 0; i < qParams.length; i++) {
+            var nv = qParams[i].split('=');
+            if (url.toUpperCase().indexOf(nv[0].toUpperCase()) >= 0) continue;
+
+            url += '&' + qParams[i];
+        }
 
         returnData = null;
         $.ajax({
@@ -263,6 +273,12 @@ TOPCO = {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
 
+        //避免時間差處理兩次
+        TOPCO.FnAttachmentsReady = function () {
+            TOPCO.showAllAttachDel(false);
+        };
+        TOPCO.showAllAttachDel(false);
+
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
         $('textarea').attr('disabled', true);
@@ -312,6 +328,7 @@ TOPCO = {
         }
     },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
+        if (msg === undefined) return;
         TOPCO.initSwal(function () {
             msg = msg.replaceAll('\n', '<br>');
             Swal.fire({
@@ -495,7 +512,58 @@ TOPCO = {
         $acTableObj.find('input').val('');
         $result.remove();
         AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
-    }//清空自動完成舊資料來源選項(配合CacheName)
+    },//清空自動完成舊資料來源選項(配合CacheName)
+    stepRollBack: function () {
+
+        var info = TOPCO.getUrlParams();
+        var postData = {
+            TaskID: info.tid,
+            StepID: info.pid,
+        };
+
+        TOPCO.showLoading(true);
+        TOPCO.ajax('../../Handlers/Shared.ashx?method=StepRollBack', postData);
+        TOPCO.showLoading(false);
+    },//將剛發出的流程回朔
+    gotoWebGUI: function (url) {
+        var link = $('<a>', {
+            href: url,
+            target: '_blank',
+            text: 'Link Text',
+            class: 'd-none'
+        });
+        $('body').append(link);
+        setTimeout(function () { TOPCO.gotoInBox(); }, 5000);
+        $(link)[0].click();
+    },
+    showAllAttachDel: function (isShow, prefixId) {
+        var prefixSelector = '';
+
+        if (prefixId !== undefined) prefixSelector = 'div[id*="' + prefixId + '"] ';
+
+        var delSelector = prefixSelector + 'div[uploadid]';
+        var $del = $(delSelector).find('span.del.yz-xform-field-notprint');
+
+        if (isShow === true) {
+            $del.show();
+            return;
+        }
+        $del.hide();
+    },//是否顯示檔案刪除按鈕
+    showAttachDel: function (fileId, isShow) {
+        var selector = 'div[fileid="' + fileId + '"] span.del.yz-xform-field-notprint';
+        var $target = $(selector);
+
+        if (isShow === true) {
+            $target.show();
+            return;
+        }
+
+        $target.hide();
+    },//隱藏或顯示指定檔案編號的刪除按鈕
+    getBPStation: function () {
+        return agent.StepName.split('-')[0];
+    }//取得當前關卡編號
 };
 
 try {
@@ -574,20 +642,6 @@ agent.on({
                 targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
             }, 10);
 
-            //將附加表單開放給簽核人員檢視
-            if (TOPCO.getUrlParams().pid != undefined
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
-                var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
-                var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
-                if (!isNaN(taskId)) {
-                    var postData = {
-                        TaskIDs: []
-                    };
-                    postData.TaskIDs.push(taskId);
-                    TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
-                }
-            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }
@@ -702,7 +756,15 @@ agent.on({
 
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
-        if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
+        if (TOPCO.FnAfterPost !== undefined && TOPCO.FnAfterPost(info) === false) {
+            try {
+                TOPCO.stepRollBack();
+            } catch (e) {
+                TOPCO.log(TOPCO.LogLevel.Warning, `送件後異動資料異常，流程回朔失敗(TaskID:${info.TaskID},StepID:${urlParams.pid})`);
+                throw e;
+            }
+            throw new Error('送件後異動資料異常，流程回朔');
+        }
     },
     afterSave: function (actioName, result) {
         if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);

@@ -60,6 +60,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
     /// 是否顯示上傳者資訊
     /// </summary>
     public bool IsShowUploader { get; set; }
+    /// <summary>
+    /// 是否顯示上傳時間
+    /// </summary>
+    public bool IsShowUploadTime { get; set; }
 
     public string FileTypes
     {
