@@ -85,31 +85,31 @@ function GetGradeByScore(score) {
     let score_value = numeral(score).value();
     let grade = '-----';
     if (score_value >= 95) {
-        grade = "優";
+        grade = grade_langs["grade_A_double_plus"];
     }
     else if (score_value >= 90 && score_value < 95) {
-        grade = "甲上";
+        grade = grade_langs["grade_A_plus"];
     }
     else if (score_value >= 85 && score_value < 90) {
-        grade = "甲";
+        grade = grade_langs["grade_A"];
     }
     else if (score_value >= 80 && score_value < 85) {
-        grade = "甲下";
+        grade = grade_langs["grade_A_minus"];
     }
     else if (score_value >= 76 && score_value < 80) {
-        grade = "乙上";
+        grade = grade_langs["grade_B_plus"];
     }
     else if (score_value >= 72 && score_value < 76) {
-        grade = "乙";
+        grade = grade_langs["grade_B"];
     }
     else if (score_value >= 68 && score_value < 72) {
-        grade = "乙下";
+        grade = grade_langs["grade_B_minus"];
     }
     else if (score_value >= 60 && score_value < 68) {
-        grade = "丙";
+        grade = grade_langs["grade_C"];
     }
     else if (score_value < 60) {
-        grade = "丁";
+        grade = grade_langs["grade_D"];
     }
     return grade;
 }

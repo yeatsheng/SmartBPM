@@ -130,10 +130,10 @@
                     </h2>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_Grade", "等級")%></div>
-                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform055_A_double_plus", "優")%></div>
-                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform055_A_plus", "甲上")%></div>
-                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform055_A", "甲")%></div>
-                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform055_A_minus", "甲下")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform_evaluation_A_double_plus", "優")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform_evaluation_A_plus", "甲上")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform_evaluation_A", "甲")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform_evaluation_A_minus", "甲下")%></div>
                         <div class="col-2 Title bg-gray">--</div>
                     </div>
                     <div class="row TBborder">
@@ -146,11 +146,11 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_Grade", "等級")%></div>
-                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform055_B_plus", "乙上")%></div>
-                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform055_B", "乙")%></div>
-                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform055_B_minus", "乙下")%></div>
-                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform055_C", "丙")%></div>
-                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform055_D", "丁")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform_evaluation_B_plus", "乙上")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform_evaluation_B", "乙")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform_evaluation_B_minus", "乙下")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform_evaluation_C", "丙")%></div>
+                        <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform_evaluation_D", "丁")%></div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray LineR"><%=PageLangs.Get("eform057_Score_Interval_Title", "分數範圍")%></div>
@@ -232,6 +232,17 @@
             resultMsg = {
                 DMB005Success:'<%= PageLangs.Get("eform057_update_dmb005_success","儲存成功!") %>',
                 DMB005Failed:'<%= PageLangs.Get("eform057_update_dmb005_failed","儲存失敗!") %>',
+            };
+            grade_langs = {
+                grade_A_double_plus = '<%= PageLangs.Get("eform_evaluation_A_double_plus","優等") %>',
+                grade_A_plus = '<%= PageLangs.Get("eform_evaluation_A_plus","甲上") %>',
+                grade_A = '<%= PageLangs.Get("eform_evaluation_A","甲") %>',
+                grade_A_minus = '<%= PageLangs.Get("eform_evaluation_A_minus","甲下") %>',
+                grade_B_plus = '<%= PageLangs.Get("eform_evaluation_B_plus","乙上") %>',
+                grade_B = '<%= PageLangs.Get("eform_evaluation_B","乙") %>',
+                grade_B_minus = '<%= PageLangs.Get("eform_evaluation_B_minus","乙下") %>',
+                grade_C = '<%= PageLangs.Get("eform_evaluation_C","丙") %>',
+                grade_D = '<%= PageLangs.Get("eform_evaluation_D","丁") %>'
             };
         </script>
     </form>
