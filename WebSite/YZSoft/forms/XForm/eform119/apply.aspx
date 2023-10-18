@@ -182,7 +182,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform119.js?20231006004"></script>
+    <script src="../../scripts/eForm/eform119.js?20231006005"></script>
 
 </head>
 <body>
@@ -456,7 +456,7 @@
                                             <div class="col-2 Title bg-gray ">
                                                 <span class="font-red">*</span>
                                                 <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
-                                            </div>
+                                            </div> 
                                             <div class="col-10 ContentB">
                                                 <div id="divAtcB2BNameData" class="w-100 d-flex align-items-center">
                                                     <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo" />
@@ -473,7 +473,7 @@
                                         <%--B2B網址--%>
                                         <div class="row TBborder" runat="server" id="divB2BUrl">
                                             <div class="col-2 Title bg-gray ">
-                                                <span id="lblB2BUrlTitle2" class="fw-bold">
+                                                <span id="lblB2BUrlTitle2" class="fw-bold pt-1 pb-1">
                                                     <font id="lblB2BUrlTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblB2BUrlTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblB2BUrlTitle2", "B2B網址")%>
                                                 </span>
                                             </div>
@@ -485,7 +485,7 @@
                                         <div class="row TBborder" runat="server" id="divChangeB2BUrl">
                                             <div class="col-2 Title bg-gray ">
                                                 <span class="font-red">*</span>
-                                                <span id="lblChangeB2BUrlTitle2" class="fw-bold">
+                                                <span id="lblChangeB2BUrlTitle2" class="fw-bold pt-1 pb-1">
                                                     <font id="lblChangeB2BUrlTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeB2BUrlTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeB2BUrlTitle2", "B2B網址")%>
                                                 </span>
                                             </div>
@@ -497,20 +497,20 @@
                                         <div class="row TBborder" runat="server" id="divAccountName">
                                             <%--帳號總號--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <span id="lblAccountNameTitle2" class="fw-bold">
+                                                <span id="lblAccountNameTitle2" class="fw-bold pt-1 pb-1">
                                                     <font id="lblAccountNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblAccountNameTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblAccountNameTitle2", "帳號總號")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblAccountName" runat="server"></aspxform:XLabel>
                                             </div>
                                             <%--個別帳號--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <span id="lblSubAccountNameTitle2" class="fw-bold">
+                                                <span id="lblSubAccountNameTitle2" class="fw-bold pt-1 pb-1">
                                                     <font id="lblSubAccountNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblSubAccountNameTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblSubAccountNameTitle2", "個別帳號")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblSubAccountName" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
@@ -519,21 +519,21 @@
                                             <%--異動後-帳號總號--%>
                                             <div class="col-2 Title bg-gray ">
                                                 <span class="font-red">*</span>
-                                                <span id="lblChangeAccountNameTitle2" class="fw-bold">
+                                                <span id="lblChangeAccountNameTitle2" class="fw-bold pt-1 pb-1">
                                                     <font id="lblChangeAccountNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeAccountNameTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeAccountNameTitle2", "帳號總號")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-4 ContentB">
                                                 <aspxform:XTextBox ID="txtChangeAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                             </div>
                                             <%--異動後-個別帳號--%>
                                             <div class="col-2 Title bg-gray ">
                                                 <span class="font-red">*</span>
-                                                <span id="lblChangeSubAccountNameTitle2" class="fw-bold">
+                                                <span id="lblChangeSubAccountNameTitle2" class="fw-bold pt-1 pb-1">
                                                     <font id="lblChangeSubAccountNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeSubAccountNameTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeSubAccountNameTitle2", "個別帳號")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-4 ContentB">
                                                 <aspxform:XTextBox ID="txtChangeSubAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                             </div>
                                         </div>
@@ -545,16 +545,16 @@
                                                     <font id="lblContactEmpNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblContactEmpNameTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblContactEmpNameTitle2", "窗口人員")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblContactEmpName" runat="server"></aspxform:XLabel>
                                             </div>
                                             <%--異動前-異動前窗口Email--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <span id="lblContactEmailTitle2" class="fw-bold">
+                                                <span id="lblContactEmailTitle2" class="fw-bold pt-1 pb-1">
                                                     <font id="lblContactEmailTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblContactEmailTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblContactEmailTitle2", "窗口Email")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblContactEmail" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
@@ -567,7 +567,7 @@
                                                     <font id="lblChangeContactEmpTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeContactEmpTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeContactEmpTitle2", "窗口人員")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-4 ContentB">
                                                 <div id="divAtcChangeContact" class="w-100 d-flex align-items-center">
                                                     <uc3:UcAtcChangeContact runat="server" ID="UcAtcChangeContact" />
                                                 </div>
@@ -579,11 +579,11 @@
                                             </div>
                                             <%--異動後窗口Email--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <span id="lblChangeContactEmailTitle2" class="fw-bold">
+                                                <span id="lblChangeContactEmailTitle2" class="fw-bold pt-1 pb-1">
                                                     <font id="lblChangeContactEmailTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeContactEmailTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeContactEmailTitle2", "窗口Email")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB">
+                                            <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblChangeContactEmail" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
