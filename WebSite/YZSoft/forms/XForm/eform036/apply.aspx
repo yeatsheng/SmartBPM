@@ -624,7 +624,7 @@
                 if ((systemid === '0' || systemid === '6') && platformid === '0')
                     $('#txtPlatFormName input').val(master['PlatFormName']);
                 if (d1length > 0) {
-                    GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode, true);
+                    GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode, '', '', true);
                     GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType'], 'Y', true);                    
 
                     if (systemid === '3') {
