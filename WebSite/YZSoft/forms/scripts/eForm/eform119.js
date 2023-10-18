@@ -641,6 +641,8 @@ function init_txtWorkScopeItemName(workScopeID) {
     //$input.attr('BorderColor', '#DCDCDC').attr('BorderWidth', '1')
     $input.addClass('BPMelementA').addClass('form-control');
     $input.css('display', 'inline');
+    $input.css('padding-left', '6px');
+    $input.css('padding-right', '6px');
     $div.append($input);
     $("input:checkbox[name^='cbxWorkScope" + workScopeID + "'][value='" + 10 + "']").parent().append($div);
 }
@@ -655,14 +657,14 @@ function init_WorkScopeItemData(data, disableType) {
     $("input:checkbox[name^='cbxWorkScope2']").prop('disabled', disableType);
     for (var i = 0; i < data.length; i++) {
         if (data[i].WorkScopeID == '1') {
-            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true);
+            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).css('opacity', '1');
             if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
                 $('#txtWorkScopeItemName1').prop('disabled', disableType);
                 $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
             }
         }
         if (data[i].WorkScopeID == '2') {
-            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).prop('disabled', disableType);
+            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).prop('disabled', disableType).css('opacity', '1');
             if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
                 $('#txtWorkScopeItemName2').prop('disabled', disableType);
                 $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
@@ -727,6 +729,10 @@ function GetCheckBoxListInput() {
         $('#txtWorkScopeItemName2').prop('disabled', true);
         $('#txtWorkScopeItemName2').val('')
     };
+    if (agent.urlParams.tid != undefined) {
+        $('#txtWorkScopeItemName1').prop('disabled', true);//鎖定
+        $('#txtWorkScopeItemName2').prop('disabled', true);//鎖定
+    }
     //退件鎖定
     if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//非發單和暫存
         var lockType = true;//鎖定
@@ -767,11 +773,13 @@ function GetB2BAccountList() {
 
     if (dt.length > 0) {
         for (var i = 0; i < dt.length; i++) {
-            agent.findGridFromTableName('', 'FRM119_D1').appendBlock(0);
-            agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[1].setValue(dt[i].B2BName);
-            agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[2].setValue(dt[i].B2BUrl);
-            agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[3].setValue(dt[i].AccountName);
-            agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[4].setValue(dt[i].SubAccountName);
+            if (agent.findGridFromTableName('', 'FRM118_D1') != undefined) {
+                agent.findGridFromTableName('', 'FRM119_D1').appendBlock(0);
+                agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[1].setValue(dt[i].B2BName);
+                agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[2].setValue(dt[i].B2BUrl);
+                agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[3].setValue(dt[i].AccountName);
+                agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[4].setValue(dt[i].SubAccountName);
+            }
         }
     }
 

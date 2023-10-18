@@ -458,7 +458,7 @@
                                                 <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <div id="divAtcB2BNameData" class="w-100">
+                                                <div id="divAtcB2BNameData" class="w-100 d-flex align-items-center">
                                                     <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo" />
                                                 </div>
                                                 <aspxform:XTextBox ID="atcB2BName" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -554,7 +554,7 @@
                                                     <font id="lblContactEmailTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblContactEmailTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblContactEmailTitle2", "窗口Email")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB p-0">
+                                            <div class="col-3 ContentB">
                                                 <aspxform:XLabel ID="lblContactEmail" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
@@ -568,7 +568,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-3 ContentB">
-                                                <div id="divAtcChangeContact" class="w-100">
+                                                <div id="divAtcChangeContact" class="w-100 d-flex align-items-center">
                                                     <uc3:UcAtcChangeContact runat="server" ID="UcAtcChangeContact" />
                                                 </div>
                                                 <aspxform:XTextBox ID="hidChangeContactEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -583,7 +583,7 @@
                                                     <font id="lblChangeContactEmailTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeContactEmailTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeContactEmailTitle2", "窗口Email")%>
                                                 </span>
                                             </div>
-                                            <div class="col-3 ContentB p-0">
+                                            <div class="col-3 ContentB">
                                                 <aspxform:XLabel ID="lblChangeContactEmail" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
