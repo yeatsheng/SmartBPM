@@ -208,7 +208,7 @@
                                             <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25">
+                                            <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25 dllH">
                                             </aspxform:XDropDownList>
                                             <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
@@ -446,7 +446,7 @@
                                                 <aspxform:XLabel ID="lblChangeTypeTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <aspxform:XDropDownList ID="ddlChangeType" runat="server" CssClass="w-25">
+                                                <aspxform:XDropDownList ID="ddlChangeType" runat="server" CssClass="w-25 dllH">
                                                 </aspxform:XDropDownList>
                                                 <aspxform:XTextBox ID="hidChangeTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
@@ -456,10 +456,10 @@
                                             <div class="col-2 Title bg-gray ">
                                                 <span class="font-red">*</span>
                                                 <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
-                                            </div> 
+                                            </div>
                                             <div class="col-10 ContentB">
                                                 <div id="divAtcB2BNameData" class="w-100 d-flex align-items-center">
-                                                    <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo" />
+                                                    <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo"  />
                                                 </div>
                                                 <aspxform:XTextBox ID="atcB2BName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidContactCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -650,7 +650,7 @@
             }
 
             .table-responsive {
-                max-height: 200px;
+                max-height: 400px;
             }
 
             .B2BNameTable tr:nth-child(even) {
@@ -660,6 +660,11 @@
             .B2BNameTable tr:nth-child(odd) {
                 background-color: white;
             }
+            .dllH{
+                height:36px!important;
+            }
+
+
         </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
