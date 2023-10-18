@@ -220,6 +220,8 @@
                     if (rowSignuser != loginUser) {
                         row.Eles[5].dom.querySelector('input').setAttribute("readonly", "");
                         row.Eles[7].dom.querySelector('textarea').setAttribute("readonly", "");
+                        row.Eles[5].dom.querySelector('input').setAttribute("disabled", "");
+                        row.Eles[7].dom.querySelector('textarea').setAttribute("disabled", "");
                     }
                 }
             });
