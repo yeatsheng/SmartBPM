@@ -67,83 +67,145 @@ public class FRM216Service
         return nextUser;
     }
 
-    public DataTable GetAttachForm028(string empno, string cocode)
+
+    //生產公司別
+    public DataTable GetProdCompany(IExecutionEngine ee)
     {
-        return _sharedSrv.GetFormHistoryList(cocode, empno, new List<string> { "028" });
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'ProdCompanyID') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
     }
+    //生產單位
+    public DataTable GetProdDept(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'ProdDeptID') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+    //GetProdDept
+    public DataTable GetMatSource(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'MatSource') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+
+    //水產加工CAS需求
+    public DataTable GetAquaProdCASReq(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'AquaProdCASReq') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+    //計價單位
+    public DataTable GetPriceUnit(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'PriceUnit') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+    //調理品加工CAS需求
+    public DataTable GetPrepFoodCASReq(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'PrepFoodCASReq') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+    //客供原料
+    public DataTable GetCustMat(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'CustMat') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+    //產品溫層
+    public DataTable GetProdTempZone(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'ProdTempZone') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+    //客供標籤
+    public DataTable GetCustLabel(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'CustLabel') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+    //八大
+    public DataTable GetEightNutri(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'EightNutri') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+    //內銷/外銷
+    public DataTable GetSalesType(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'SalesType') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+    //內袋包材
+    public DataTable GetBagMat(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'InnerBagMat') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
+
+
+
+}
 
 
         
-    public DataTable GetFiler(string cocode, string FORMINSTID)
-    {
-        var sql = string.Format(@"
-                                SELECT SbookingDate,EbookingDate,Area FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
-        ", cocode, FORMINSTID);
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
-        {
-            var sqlParams = new {cocode = cocode, FormInstID = FORMINSTID};
-            return ee.ExecuteDataTable(sql, sqlParams); ;
-            //return ee.ExecuteDataTable(sql);
-        }
-    }
-    //sql為空執行sql2
-    public string GetALLDate(string cocode, string FORMINSTID)
-    {
-        var sql = string.Format(@"SELECT SbookingDate FROM [TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'",
-                                 cocode, FORMINSTID);
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
-        {
-            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
-            var result = ee.ExecuteScalar(sql, sqlParams);
-
-            if (result == null) // 判断结果是否为空 || result == DBNull.Value
-            {
-                var sql2 = string.Format(@"SELECT SbookingDate FROM [TOPCO_BPM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'",
-                                 cocode, FORMINSTID);
-                var result2 = ee.ExecuteScalar(sql2, sqlParams);
-                return result2.ToString();
-            }
-
-            return result.ToString();
-        }
-    }
-
-
-    public string GetSDate(string cocode, string FORMINSTID)
-    {
-        var sql = "SELECT SbookingDate FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
-        {
-            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
-            var result = ee.ExecuteScalar(sql, sqlParams);
-            return result.ToString();
-        }
-
-    }
-    public string GetEDate(string cocode, string FORMINSTID)
-    {
-        var sql = "SELECT EbookingDate FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
-        {
-            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
-            var result = ee.ExecuteScalar(sql, sqlParams);
-            return result.ToString();
-        }
-
-    }
-    public string GetEArea(string cocode, string FORMINSTID)
-    {
-
-        var sql = "SELECT AreaId FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
-        {
-            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
-            var result = ee.ExecuteScalar(sql, sqlParams);
-            return result.ToString();
-        }
-    }
-
-   
-}
+    

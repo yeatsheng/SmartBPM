@@ -36,7 +36,6 @@ function DoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM216', 'DestinationUserA', resultData.DestinationUserA);
     
-    TOPCO.setFormValue('FRM216', 'Area', labelText);
 
     if (bpStation === "") {
         TOPCO.setFormValue('FRM216', 'DestinationUserB', resultData.cosignusers);
@@ -74,48 +73,6 @@ function validation(data) {
     return msg == '' ;
 }
 
-function genBuisnessTripDate(val, stre, el) {
-
-    var sDate = $('#hidSBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
-    var eDate = $('#hidEBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
-
-    $(el).parent().append(sDate + '~' + eDate);
-
-    return true;
-}
-//檢查工作日
-function isWorkingDaysGreaterThan5(SBuisnessTripDate, EBuisnessTripDate) {
-
-    var count = 0;
-    var currentDate = new Date(SBuisnessTripDate);
-    var targetDate = new Date(EBuisnessTripDate);
-    if (currentDate > targetDate) {
-        return false;
-    }
-
-
-    while (currentDate <= targetDate) {
-        if (currentDate.getDay() !== 0 && currentDate.getDay() !== 6) {
-            count++;
-        }
-
-        currentDate.setDate(currentDate.getDate() + 1);
-    }
-    return count > 5;
-
-}
-
-
-function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
-    var count = 0;
-    var currentDate = new Date(SBuisnessTripDate);
-    var targetDate = new Date(EBuisnessTripDate);
-    if (currentDate > targetDate) {
-        return false;
-    }
-
-    return true;
-}
 
 function formatTripDate(dateValue) {
     var date = new Date(dateValue);
@@ -137,25 +94,116 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
-
-function AreaIdValueChange(val, e, target) {
-
-    // 获取所有的radio元素
-    const radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
-
-    // 遍历每个radio元素
-    radioElements.forEach(radio => {
-        // 判断radio是否被选中
-        if (radio.checked) {
-            // 获取radio后面的label文本内容
-            const label = radio.nextElementSibling;
-            if (label && label.tagName === 'LABEL') {
-                const labelText = label.textContent;
-                //console.log(labelText); // 输出"國內"或"國外"
-            }
-        }
-    });
-
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+//ex
+function SystemValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
+}
+
+function ProdCompanyIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function ProdDeptIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function MatSourceIDValueChange(val, e, target) {
+    debugger;
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function AquaProdCASReqIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function PriceUnitIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function PrepFoodCASReqIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function CustMatIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function ProdTempZoneIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function CustLabelIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function EightNutriValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function addD1Row() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D1');//取得BPM明細物件
+    grid.appendBlock(0);//增加一行明細
+}
+
+function delD1Row(obj) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D1');//取得BPM明細物件
+    var $btn = $(obj);//取得所按下的刪除按鈕物件
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
+    grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+}
+
+function addD2Row() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D2');
+    grid.appendBlock(0);
+}
+
+function delD2Row(obj) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D2');
+    var $btn = $(obj);
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());
+    grid.deleteBlocks(no - 1, 1);
+}
+function addD3Row() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D3');
+    grid.appendBlock(0);
+}
+
+function delD3Row(obj) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D3');
+    var $btn = $(obj);
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());
+    grid.deleteBlocks(no - 1, 1);
+}
+function addD4Row() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D4');
+    grid.appendBlock(0);
+}
+
+function delD4Row(obj) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D4');
+    var $btn = $(obj);
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());
+    grid.deleteBlocks(no - 1, 1);
+}
+function addD5Row() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D5');
+    grid.appendBlock(0);
+}
+
+function delD5Row(obj) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D5');
+    var $btn = $(obj);
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());
+    grid.deleteBlocks(no - 1, 1);
 }

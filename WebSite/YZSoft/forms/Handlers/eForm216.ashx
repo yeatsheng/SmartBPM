@@ -52,21 +52,6 @@ public class eForm216 : YZServiceHandler
         };
     }
 
-    public object GetSDate(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var FORMINSTID = yzReq.GetString("FORMINSTID");
-        var cocode = yzReq.GetString("COCODE");
-
-
-        return new BookingInfo
-        {
-            success = true,
-            SbookingDate = _frmSrv.GetSDate(cocode,FORMINSTID),
-            EbookingDate = _frmSrv.GetEDate(cocode,FORMINSTID),
-            AreaId = _frmSrv.GetEArea(cocode,FORMINSTID)
-        };
-    }
     class RespData
     {
         public bool success { get; set; }
@@ -75,11 +60,4 @@ public class eForm216 : YZServiceHandler
 
     }
 
-    class BookingInfo
-    {
-        public bool success { get; set; }
-        public string SbookingDate { get; set; }
-        public string EbookingDate { get; set; }
-        public string AreaId { get; set; }
-    }
 }
