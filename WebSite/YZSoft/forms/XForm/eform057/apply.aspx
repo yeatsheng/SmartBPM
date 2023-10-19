@@ -39,7 +39,6 @@
         lblSupervisorDutyScript.XDataBind = lblSupervisorDutyScript.GetBPMBindingString(d1Table, colName: "DutyScript");
 
         txtScore.XDataBind = txtScore.GetBPMBindingString(d1Table);
-        lblGrade.XDataBind = lblGrade.GetBPMBindingString(d1Table);
         txtComment.XDataBind = txtComment.GetBPMBindingString(d1Table);
 
         hfLoginUser.Value = _tamSrv.LoginUser.UserID;
@@ -58,7 +57,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform057.js?20231018001"></script>
+    <script src="../../scripts/eForm/eform057.js?20231018002"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -109,11 +108,11 @@
                                         </div>
                                         <div class="col-2 ContentA AlignC LineR">
                                             <div class="row">
-                                                <div class="col-5 ContentA AlignC">
+                                                <div class="col-6 ContentA AlignC">
                                                     <aspxform:XTextBox ID="txtScore" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-20" onkeyup="checkScore(this);ChangeGradeByScore(this);"></aspxform:XTextBox>
                                                 </div>
-                                                <div class="col-7 ContentA AlignC">
-                                                    <aspxform:XLabel ID="lblGrade" runat="server"></aspxform:XLabel>
+                                                <div class="col-6 ContentA AlignC">
+                                                    <span id="lblGrade"></span>
                                                 </div>
                                             </div>
                                         </div>
@@ -219,9 +218,9 @@
                     ChangeGradeByScore(row.Eles[5].dom);
                     if (rowSignuser != loginUser) {
                         row.Eles[5].dom.querySelector('input').setAttribute("readonly", "");
-                        row.Eles[7].dom.querySelector('textarea').setAttribute("readonly", "");
+                        row.Eles[6].dom.querySelector('textarea').setAttribute("readonly", "");
                         row.Eles[5].dom.querySelector('input').setAttribute("disabled", "");
-                        row.Eles[7].dom.querySelector('textarea').setAttribute("disabled", "");
+                        row.Eles[6].dom.querySelector('textarea').setAttribute("disabled", "");
                     }
                 }
             });

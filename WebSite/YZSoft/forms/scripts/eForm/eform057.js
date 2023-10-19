@@ -78,7 +78,7 @@ function checkDecimal(trigger) {
 }
 function ChangeGradeByScore(trigger) {
     var score = trigger.parentElement.parentElement.querySelector('input').value
-    trigger.parentElement.parentElement.parentElement.querySelector('#lblGrade span').innerHTML = GetGradeByScore(score);
+    trigger.parentElement.parentElement.parentElement.querySelector('#lblGrade').innerHTML = GetGradeByScore(score);
 }
 function GetGradeByScore(score) {
     if (score == '' || score == undefined) return '-----';
@@ -121,4 +121,7 @@ function checkScore(trigger) {
     if (value > 100) {
         trigger.querySelector('input').value = '100';
     }
+}
+function getGradeApprove(score, trigger) {
+    trigger.dom.querySelector('span').innerHTML = GetGradeByScore(score);
 }

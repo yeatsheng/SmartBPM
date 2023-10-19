@@ -40,7 +40,7 @@
         lblSupervisorDutyScript.XDataBind = lblSupervisorDutyScript.GetBPMBindingString(d1Table, colName: "DutyScript");
 
         lblScore.XDataBind = lblScore.GetBPMBindingString(d1Table);
-        lblGrade.XDataBind = lblGrade.GetBPMBindingString(d1Table);
+        lblGrade.HiddenExpress = string.Format("javascript('getGradeApprove',{0})", lblScore.XDataBind);
         uctComment.XDataBind = uctComment.GetBPMBindingString(d1Table);
 
         hfLoginUser.Value = _tamSrv.LoginUser.UserID;
@@ -59,7 +59,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform057.js?20231011001"></script>
+    <script src="../../scripts/eForm/eform057.js?20231019002"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -202,6 +202,17 @@
         <script type="text/javascript">
             TOPCO.FnsReady.push(function () {
             });
+            grade_langs = {
+                grade_A_double_plus: '<%= PageLangs.Get("eform_evaluation_A_double_plus","優") %>',
+                grade_A_plus: '<%= PageLangs.Get("eform_evaluation_A_plus","甲上") %>',
+                grade_A: '<%= PageLangs.Get("eform_evaluation_A","甲") %>',
+                grade_A_minus: '<%= PageLangs.Get("eform_evaluation_A_minus","甲下") %>',
+                grade_B_plus: '<%= PageLangs.Get("eform_evaluation_B_plus","乙上") %>',
+                grade_B: '<%= PageLangs.Get("eform_evaluation_B","乙") %>',
+                grade_B_minus: '<%= PageLangs.Get("eform_evaluation_B_minus","乙下") %>',
+                grade_C: '<%= PageLangs.Get("eform_evaluation_C","丙") %>',
+                grade_D: '<%= PageLangs.Get("eform_evaluation_D","丁") %>'
+            };
         </script>
     </form>
 </body>
