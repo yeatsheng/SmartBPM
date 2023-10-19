@@ -229,6 +229,7 @@ function SystemValueChange(val, e, target) {
     }
     //電子表單、WEB-EEP、EF
     if (val === '2' || val === '1' || val === '4') {
+        GetDocType(val,$('#hidStatus').val());
         $('.EForm').removeClass('d-none');
         if (val === '1')
             $('#weberpexp').removeClass('d-none');
@@ -270,6 +271,7 @@ function SystemValueChange(val, e, target) {
         $('#divD1').addClass('d-none');
         $('#tableData').removeClass('d-none');
     }
+    $('#hidStatus').val('');
     return true;
 }
 function PlatValueChange(val, e, target) {
@@ -614,7 +616,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
     var systemsubid = $('#ddlSystemId select').val() == '3' ? $("input:radio[name='rblReportClass']:checked").val() : '*';
     if (cocode == "" && systemid == "" && systemsubid == "") return;
 
-    if (temp === undefined || temp === '')
+    /*if (temp === undefined || temp === '')*/
         TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -915,13 +917,12 @@ function delD1Row(obj) {
     grid.deleteBlocks(index - 1, 1);
 }
 //電子表單、WEB-ERP-表單類別資料
-function GetDocType(val, CoCode, str, el, temp) {
-    var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : CoCode;
+function GetDocType(val, status) {
+    var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : $('#hidCoCode').val();
     var empno = YZSoft.LoginUser.Account;
     var systemid = val;
     if (cocode == "" || empno == "" || systemid == "") return;
-
-    if (temp === undefined || temp === '')
+/*    if (temp === undefined || temp === '')*/
         TOPCO.showLoading();
     $.ajax({
         type: 'Get',
@@ -931,18 +932,8 @@ function GetDocType(val, CoCode, str, el, temp) {
                 if (result.indexOf('errorMessage') < 0) {
                     var $divAtcDocType = $('#divAtcDocType');
                     $divAtcDocType.html(TOPCO.convertToHTML(result));
-                    if (systemid === '2' || systemid === '4') {
-                        if (temp === true) {
-                            $divAtcDocType.find('table input[id *= _txt_Text]').val(agent.FormTablesByName.FRM036.Rows[0]['DocTypeName']);
-                            $divAtcDocType.find('table input[id *= _txt_Text]').attr('disabled', true);
-                            $divAtcDocType.find('table').css('background-color', '#e9ecef');
-                        }
-                        else {
-                            $divAtcDocType.find('table input[id *= _txt_Text]').attr('disabled', false);
-                            $divAtcDocType.find('table').css('background-color', '#fff');
-                        }
-                    }
-                    TOPCO.showLoading(false);
+                    if (status === '')
+                        TOPCO.showLoading(false);
                     return;
                 }
 
@@ -950,7 +941,8 @@ function GetDocType(val, CoCode, str, el, temp) {
                 var data = JSON.parse(result);
                 if (typeof (JSON.parse(result)) == 'object') {
                     alert(data.errorMessage);
-                    TOPCO.showLoading(false);
+                    if (status === '')
+                        TOPCO.showLoading(false);
                     return;
                 }
 

@@ -23,6 +23,8 @@
         var d2Table = "FRM036_D2";
         var srv = new FRM036Service(_dbSrv);
 
+        hidCoCode.Value = LoginUser.CoCode;
+
         ddlSystemId.DataSource = srv.GetSystem(LoginUser.CoCode);
         ddlSystemId.DataBind();
         ddlSystemId.Items.Insert(0, "");
@@ -77,7 +79,7 @@
         ddlPlatFormId.XDataBind = ddlPlatFormId.GetBPMBindingString(masterTable);
         hidPlatFormName.XDataBind = hidPlatFormName.GetBPMBindingString(masterTable);
 
-        ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
+        //ddlSystemId.HiddenExpress = string.Format("javascript('GetDocType',{0})", ddlSystemId.XDataBind);
 
         hidSystemName.HiddenExpress = string.Format("javascript('SystemValueChange',{0})", ddlSystemId.XDataBind);
         hidReportClassName.Express = string.Format("javascript('ReportClassValueChange',{0})", rblReportClass.XDataBind);
@@ -573,6 +575,8 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidCoCode" runat="server">
+                <input type="hidden" id="hidStatus" value="Temp">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -624,7 +628,7 @@
                 if ((systemid === '0' || systemid === '6') && platformid === '0')
                     $('#txtPlatFormName input').val(master['PlatFormName']);
                 if (d1length > 0) {
-                    GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode, '', '', true);
+                    //GetDocType(agent.FormTablesByName.FRM036.Rows[0]['SystemId'], YZSoft.LoginUser.CoCode, '', '', true);
                     GetFormData(agent.FormTablesByName.FRM036.Rows[0]['DocType'], 'Y', true);                    
 
                     if (systemid === '3') {
