@@ -253,35 +253,8 @@ function CalSelf_Score() {
     $("div[id=lblObj_score]").eq(0).find('span')[0].innerText = Totalscore;
     $("div[id=hidObj_score]").eq(0).find('input')[0].value= Totalscore;
 
-    var TotalNumber = Totalscore;
-    var lblclass = validateMsg['DValue'];
-    if (TotalNumber >= 95) {
-        lblclass = validateMsg['A_double_plusValue']; 
-    }
-    else if (TotalNumber < 95 && TotalNumber >= 90) {
-        lblclass = validateMsg['A_plusValue'];
-    }
-    else if (TotalNumber < 90 && TotalNumber >= 85) {
-        lblclass = validateMsg['AValue'];
-    }
-    else if (TotalNumber < 85 && TotalNumber >= 80) {
-        lblclass = validateMsg['A_minusValue'];
-    }
-    else if (TotalNumber < 80 && TotalNumber >= 76) {
-        lblclass = validateMsg['B_plusValue'];
-    }
-    else if (TotalNumber < 76 && TotalNumber >= 72) {
-        lblclass = validateMsg['BValue'];
-    }
-    else if (TotalNumber < 72 && TotalNumber >= 68) {
-        lblclass = validateMsg['B_minusValue'];
-    }
-    else if (TotalNumber < 68 && TotalNumber >= 60) {
-        lblclass = validateMsg['CValue'];
-    }
+    $("div[id=lblObj_class]").eq(0).find('span')[0].innerText = CalClass(Totalscore);
 
-    $("div[id=lblObj_class]").eq(0).find('span')[0].innerText = lblclass;
-    $("div[id=hidObj_class]").eq(0).find('input')[0].value = lblclass;
 }
 function CalManager_Score() {
 
@@ -329,35 +302,9 @@ function CalManager_Score() {
 
         $("div[id=lblObj_score]").eq(Station.value()).find('span')[0].innerText = Totalscore;
         $("div[id=hidObj_score]").eq(Station.value()).find('input')[0].value = Totalscore;
-        var TotalNumber = Totalscore;
-        var lblclass = validateMsg['DValue'];
-        if (TotalNumber >= 95) {
-            lblclass = validateMsg['A_double_plusValue'];
-        }
-        else if (TotalNumber < 95 && TotalNumber >= 90) {
-            lblclass = validateMsg['A_plusValue'];
-        }
-        else if (TotalNumber < 90 && TotalNumber >= 85) {
-            lblclass = validateMsg['AValue'];
-        }
-        else if (TotalNumber < 85 && TotalNumber >= 80) {
-            lblclass = validateMsg['A_minusValue'];
-        }
-        else if (TotalNumber < 80 && TotalNumber >= 76) {
-            lblclass = validateMsg['B_plusValue'];
-        }
-        else if (TotalNumber < 76 && TotalNumber >= 72) {
-            lblclass = validateMsg['BValue'];
-        }
-        else if (TotalNumber < 72 && TotalNumber >= 68) {
-            lblclass = validateMsg['B_minusValue'];
-        }
-        else if (TotalNumber < 68 && TotalNumber >= 60) {
-            lblclass = validateMsg['CValue'];
-        }
 
-        $("div[id=lblObj_class]").eq(Station.value()).find('span')[0].innerText = lblclass;
-        $("div[id=hidObj_class]").eq(Station.value()).find('input')[0].value = lblclass;
+        $("div[id=lblObj_class]").eq(Station.value()).find('span')[0].innerText = CalClass(Totalscore);
+
     }
 }
 function ApplyShowETitle() {
@@ -407,7 +354,13 @@ function ApproveShowETitle() {
         $("div[id=txtObj_Comment]").eq(i).hide();
         $("div[id=uctObj_Comment_lblData]").eq(i).hide();
         $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
-        $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = $("div[id=hidObj_class]").eq(i).find('input').val();
+        if ($("div[id=hidObj_score]").eq(i).find('input').val() != "") {
+            var Score = Number($("div[id=hidObj_score]").eq(i).find('input').val());
+            if (isNaN(Score) == false) {
+                $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = CalClass(Score);
+            }
+        }
+       
         if (Number(Station.value()) <= 0) {//歸檔
             $("div[id=uctObj_Comment_lblData]").eq(i).show();
 
@@ -457,7 +410,10 @@ function txtObjscore(val, str, el) {
         $("div[id=txtGObj_score]").eq(caseidx).find('input').val(finishscore);       
     }
        
-
+    $("div[id=lblObj_class]").eq(caseidx).find('span')[0].innerText = CalClass(finishscore);
+    return val;
+}
+function CalClass(finishscore) {
     var TotalNumber = finishscore;
     var lblclass = validateMsg['DValue'];
     if (TotalNumber >= 95) {
@@ -484,9 +440,7 @@ function txtObjscore(val, str, el) {
     else if (TotalNumber < 68 && TotalNumber >= 60) {
         lblclass = validateMsg['CValue'];
     }
-    $("div[id=hidObj_class]").eq(caseidx).find('input').val(lblclass);
-    $("div[id=lblObj_class]").eq(caseidx).find('span')[0].innerText = lblclass;
-    return val;
+    return lblclass;
 }
 
 

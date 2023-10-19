@@ -89,7 +89,6 @@
         tableD2.SetGridAttr(d2Table);
         lblSuper_name.XDataBind = lblSuper_name.GetBPMBindingString(d2Table);
         hidObj_score.XDataBind = hidObj_score.GetBPMBindingString(d2Table);
-        hidObj_class.XDataBind = hidObj_class.GetBPMBindingString(d2Table);
         txtObj_Comment.XDataBind = txtObj_Comment.GetBPMBindingString(d2Table);
         if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
             {
@@ -151,7 +150,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20231015"></script>
+    <script src="../../scripts/eForm/eform048.js?20231019"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
@@ -698,25 +697,25 @@
                        <table id="tableD2" runat="server" class="table table-bordered">
                         <thead>
                             <tr class="bg-min-DBlue">
-                                <th class="tg-0pky" style="width:15%;"><aspxform:XLabel ID="lblFaceETitle1" runat="server"></aspxform:XLabel></th>
+                                <th class="tg-0pky" style="width:5%;"><aspxform:XLabel ID="lblFaceETitle1" runat="server"></aspxform:XLabel></th>
                                 <th class="tg-0pky"><aspxform:XLabel ID="lblFaceETitle2" runat="server"></aspxform:XLabel></th>
                                 <th class="tg-0pky"><aspxform:XLabel ID="lblFaceETitle3" runat="server"></aspxform:XLabel></th>
                                 <th class="tg-0pky"><aspxform:XLabel ID="lblFaceETitle4" runat="server"></aspxform:XLabel></th>
-                                <th class="tg-0pky" style="width:50%;"><aspxform:XLabel ID="lblFaceETitle5" runat="server"></aspxform:XLabel></th>
+                                <th class="tg-0pky"><aspxform:XLabel ID="lblFaceETitle5" runat="server"></aspxform:XLabel></th>
                             </tr>
                             </thead>
                        <tbody>
                        <!--項目1-->
                        <tr class="bg-white">
                            <td class="tg-0pky Tb-middle bg-DBlue" style="width:15%;"><aspxform:XLabel ID="lblFaceTitle" runat="server"></aspxform:XLabel></td>
-                           <td class="tg-0pky"><aspxform:XLabel ID="lblSuper_name" runat="server"></aspxform:XLabel></td>
+                           <td class="tg-0pky" style="width:10%;"><aspxform:XLabel ID="lblSuper_name" runat="server"></aspxform:XLabel></td>
                            <td class="tg-0pky"><aspxform:XLabel ID="lblObj_score" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidObj_score" runat="server" HiddenInput="true"></aspxform:XTextBox>
                            </td>
-                           <td class="tg-0pky"><aspxform:XLabel ID="lblObj_class" runat="server"></aspxform:XLabel>
-                               <aspxform:XTextBox ID="hidObj_class" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                           <td class="tg-0pky"  style="width:10%;"><aspxform:XLabel ID="lblObj_class" runat="server"></aspxform:XLabel>
+                              
                            </td>
-                           <td class="tg-0pky bg-LYellow">
+                           <td class="tg-0pky bg-LYellow" style="width:50%;">
                                 <aspxform:XTextBox ID="txtObj_Comment" runat="server"  CssClass="w-100 bg-white" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                            </td>
                        </tr>
