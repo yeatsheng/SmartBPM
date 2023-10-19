@@ -773,7 +773,7 @@ function GetB2BAccountList() {
 
     if (dt.length > 0) {
         for (var i = 0; i < dt.length; i++) {
-            if (agent.findGridFromTableName('', 'FRM118_D1') != undefined) {
+            if (agent.findGridFromTableName('', 'FRM119_D1') != undefined) {
                 agent.findGridFromTableName('', 'FRM119_D1').appendBlock(0);
                 agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[1].setValue(dt[i].B2BName);
                 agent.findGridFromTableName('', 'FRM119_D1').Blocks[i].Eles[2].setValue(dt[i].B2BUrl);
