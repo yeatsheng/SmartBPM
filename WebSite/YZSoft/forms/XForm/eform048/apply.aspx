@@ -672,19 +672,19 @@
                             </span>
                             <ul style="padding:0; margin-top:10px;">
                                 <li class="lineTop row">
-                                   <div class="col-2"><%=PageLangs.Get("eform048_Performance_directions2_1", "優")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions2_4", "考核成績有很多方面超過要求標準，成績在95(含)以上者。")%></div>
+                                   <div class="col-2"><%=PageLangs.Get("eform_evaluation_A_double_plus", "優")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_A_double_plus_Standard", "考核成績有很多方面超過要求標準，成績在95(含)以上者。")%></div>
                                 </li>
                                 <li class="lineTop row">
-                                   <div class="col-2"><%=PageLangs.Get("eform048_A", "甲")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions3_2", "考核成績各方面均達到要求標準，成績在80(含)~94.99者，並細分為甲上、甲、甲下。")%></div>
+                                   <div class="col-2"><%=PageLangs.Get("eform_evaluation_A", "甲")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_A_standard", "考核成績各方面均達到要求標準，成績在80(含)~94.99者，並細分為甲上、甲、甲下。")%></div>
                                 </li>
                                 <li class="lineTop row">
-                                    <div class="col-2"><%=PageLangs.Get("eform048_B", "乙")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions4_2", "考核成績大部分達到要求標準，少部份努力改善即可達到，成績在68(含)~79.99者，並細分為乙上、 乙、乙下。")%></div>
+                                    <div class="col-2"><%=PageLangs.Get("eform_evaluation_B", "乙")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_B_standard", "考核成績大部分達到要求標準，少部份努力改善即可達到，成績在68(含)~79.99者，並細分為乙上、 乙、乙下。")%></div>
                                  </li>
                                  <li class="lineTop row">
-                                    <div class="col-2"><%=PageLangs.Get("eform048_C", "丙")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions5_2", "考核成績僅少部份達到要求標準，大部分未達到要求標準，經警告而未改善，成績在60(含)~67.99者。")%></div>
+                                    <div class="col-2"><%=PageLangs.Get("eform_evaluation_C", "丙")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_C_standard", "考核成績僅少部份達到要求標準，大部分未達到要求標準，經警告而未改善，成績在60(含)~67.99者。")%></div>
                                  </li>
                                  <li class="lineTop row">
-                                    <div class="col-2"><%=PageLangs.Get("eform048_D", "丁")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions6_2", "考核成績完全未達要求標準，經警告而未改善，成績在59.99以下者，並直接解聘。")%></div>
+                                    <div class="col-2"><%=PageLangs.Get("eform_evaluation_D", "丁")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_D_standard", "考核成績完全未達要求標準，經警告而未改善，成績在59.99以下者，並直接解聘。")%></div>
                                  </li>
                             </ul>
                         </div>
