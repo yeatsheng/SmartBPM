@@ -224,10 +224,10 @@
                                     </thead>
                                     <tbody>
                                         <tr class="">
-                                            <td class="align-middle text-center">
+                                            <td class="align-middle text-left">
                                                 <aspxform:XLabel ID="hidB2BName" runat="server"></aspxform:XLabel>
                                             </td>
-                                            <td class="align-middle text-center">
+                                            <td class="align-middle text-left">
                                                 <aspxform:XLabel ID="hidB2BUrl" runat="server"></aspxform:XLabel>
                                             </td>
                                             <td class="align-middle text-center">

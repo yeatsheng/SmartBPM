@@ -207,8 +207,8 @@
                                         <div class="col-2 Title bg-gray" id="divApplyTypeTitle">
                                             <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-10 ContentB">
-                                            <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25 dllH">
+                                        <div class="col-10 ContentB d-flex align-items-center">
+                                            <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25 dllH ">
                                             </aspxform:XDropDownList>
                                             <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
@@ -259,17 +259,17 @@
                                                                         name='<%# "cbxB2BAccount_" + Container.ItemIndex %>' value='<%# Eval("B2BUrl") %>' />
                                                                 </div>
                                                             </td>
-                                                            <td>
-                                                                <label class="mr-2 text-break text-center" for='<%# "lblB2BName_" + Container.ItemIndex %>'><%# Eval("B2BName") %></label>
+                                                            <td class="align-middle text-left">
+                                                                <label class="mr-2 text-break" for='<%# "lblB2BName_" + Container.ItemIndex %>'><%# Eval("B2BName") %></label>
                                                             </td>
-                                                            <td>
-                                                                <label class="mr-2 text-break text-center" for='<%# "lblB2BUrl_" + Container.ItemIndex %>'><%# Eval("B2BUrl") %></label>
+                                                            <td class="align-middle text-left">
+                                                                <label class="mr-2 text-break" for='<%# "lblB2BUrl_" + Container.ItemIndex %>'><%# Eval("B2BUrl") %></label>
                                                             </td>
-                                                            <td>
-                                                                <label class="mr-2 text-break text-center" for='<%# "lblAccountName_" + Container.ItemIndex %>'><%# Eval("AccountName") %></label>
+                                                            <td class="align-middle">
+                                                                <label class="mr-2 text-break" for='<%# "lblAccountName_" + Container.ItemIndex %>'><%# Eval("AccountName") %></label>
                                                             </td>
-                                                            <td>
-                                                                <label class="mr-2 text-break text-center" for='<%# "lblSubAccountName_" + Container.ItemIndex %>'><%# Eval("SubAccountName") %></label>
+                                                            <td class="align-middle">
+                                                                <label class="mr-2 text-break" for='<%# "lblSubAccountName_" + Container.ItemIndex %>'><%# Eval("SubAccountName") %></label>
                                                             </td>
                                                         </tr>
                                                     </ItemTemplate>
@@ -445,7 +445,7 @@
                                                 <span class="font-red">*</span>
                                                 <aspxform:XLabel ID="lblChangeTypeTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-10 ContentB">
+                                            <div class="col-10 ContentB d-flex align-items-center">
                                                 <aspxform:XDropDownList ID="ddlChangeType" runat="server" CssClass="w-25 dllH">
                                                 </aspxform:XDropDownList>
                                                 <aspxform:XTextBox ID="hidChangeTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
