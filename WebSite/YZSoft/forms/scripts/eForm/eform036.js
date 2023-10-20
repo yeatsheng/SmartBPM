@@ -517,7 +517,7 @@ function GetFormData(doctype,status,temp) {
     var formid = "0";
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     if (type !== '3') {
-        formid = doctype != undefined ? doctype : $('#hidDocType input').val() != '' ? $('#hidDocType input').val() : $('input[id*=atcDocType_txt_Value]').val() != '' ? $('input[id*=atcDocType_txt_Value]').val() : '0';
+        formid = doctype != undefined ? doctype : $('#hidDocType input').val() != undefined && $('#hidDocType input').val() != '' ? $('#hidDocType input').val() : $('input[id*=atcDocType_txt_Value]').val() != '' ? $('input[id*=atcDocType_txt_Value]').val() : '0';
         systemsubid = '0';
     }
     var start = $('#dtpStartDate').val();
