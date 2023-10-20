@@ -592,7 +592,7 @@ function GetFormData(doctype,status,temp) {
                         formdata = '(' + v.REPORT_NO + ') ' + v.ORIDATA;
                 }
                 if (formdata.indexOf(undefined) === -1)
-                    $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('url', resulturl).attr('weekno', resultweekno).attr('projno', resultprojno));
+                    $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('cocode', resultcocode).attr('docno', resultforminstid).attr('folio', resultfolio).attr('url', resulturl).attr('weekno', resultweekno).attr('projno', resultprojno));
             });
             TOPCO.showLoading(false);
         },
@@ -881,11 +881,10 @@ function addD1Row() {
         }
     }
 
-    var str = $('#ddlFormInstID').find('select option:selected').text().split(' ');
     if ($('#ddlSystemId select').val() === '2' || $('#ddlSystemId select').val() === '1' || $('#ddlSystemId select').val() === '4') {
-        $("div[id=hidFormCoCode]").eq(length).find('input').val(str[0].replace('(', '').replace(')', ''));
-        $("div[id=hidFormDocNo]").eq(length).find('input').val(str[1]);
-        $("div[id=hidFormFolio]").eq(length).find('input').val(str[2]);
+        $("div[id=hidFormCoCode]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('cocode'));
+        $("div[id=hidFormDocNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('docno'));
+        $("div[id=hidFormFolio]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('folio'));
         $("div[id=hidFormUrl]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('url'));
         $("div[id=hidDocType]").eq(length).find('input').val($('#atcDocType_txt_Value').val());
         $("div[id=hidDocTypeName]").eq(length).find('input').val($('#atcDocType_txt_Text').val());
