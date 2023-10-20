@@ -704,6 +704,12 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
 
                 $('#divD1').removeClass('d-none');
 
+                var arr = ['', '1', '2', '3', '4'];
+                //ERP、TT、POS系統(暫存重開會出現移除鈕列，做隱藏)
+                if (systemid === '0' || systemid === '6' || arr.indexOf(systemid) === -1) {
+                    $('#divChangeInfo').addClass('d-none');
+                }
+
                 $('[id=tableD2]').each(function () {
                     $(this).find('tr:eq(0) td:last').addClass('d-none'); //標題列
                     $(this).find('tr:eq(1) td:last').addClass('d-none'); //第一筆
@@ -728,6 +734,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         if (ChangeColumnType[i] === '0') {
                             $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').addClass('d-none');
                             $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').removeClass('d-none');
+                            $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ')').removeClass('pt-3');
                         }
                         else {
                             $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').removeClass('d-none');
