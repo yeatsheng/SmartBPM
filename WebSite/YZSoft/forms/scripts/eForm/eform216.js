@@ -1,45 +1,23 @@
 ﻿var formId = "FRM216";
 $(document).ready(function () { 
-    TOPCO.FnBeforeDraft = function (data) {
-        //暫存前事件
-        return DoTransaction(data);
-    }
-    
-    TOPCO.FnBeforeSubmit = function (data) {
-        //送件前事件
-        return DoTransaction(data);
-    }
+
 });
 
 function DoTransaction(data) {
+    debugger;
     TOPCO.tempData = data;
 
-    var bpStation = $("#hidBpStation").val();
+    //var bpStation = $("#hidBpStation").val();
 
     if (!validation(data)) return false;
 
-    var radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
-    var labelText = '';
-    radioElements.forEach(radio => {
-        // 判断radio是否被選中
-        if (radio.checked) {
-            // 取得radio后面的label元素
-            var label = radio.nextElementSibling;
-            if (label && label.tagName === 'LABEL') {
-                labelText = label.textContent;
-            }
-        }
-    });
-
-
-
-    var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);
-    TOPCO.setFormValue('FRM216', 'DestinationUserA', resultData.DestinationUserA);
+    //var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);
+    //TOPCO.setFormValue('FRM216', 'DestinationUserA', resultData.DestinationUserA);
     
 
-    if (bpStation === "") {
-        TOPCO.setFormValue('FRM216', 'DestinationUserB', resultData.cosignusers);
-    }
+    //if (bpStation === "") {
+    //    TOPCO.setFormValue('FRM216', 'DestinationUserB', resultData.cosignusers);
+    //}
 
 
     return true;
@@ -47,23 +25,23 @@ function DoTransaction(data) {
 
 
 function validation(data) {
-
+    debugger;
     //if (validateMsg === undefined) return true;
     var msg = '';
     var msgTRUE = '';
     var frm216 = data['FormData']['FRM216'];
 
-    if (frm216['AttachList'] == '') {
-        msg += (validateMsg['AttachListValue'] + '\n');
-        result = false;
-    }
+    //if (frm216['AttachList'] == '') {
+    //    msg += (validateMsg['AttachListValue'] + '\n');
+    //    result = false;
+    //}
 
 
 
-    if (frm216['SBuisnessTripDate'] == '') {
-        msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
-        result = false;
-    }
+    //if (frm216['SBuisnessTripDate'] == '') {
+    //    msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
+    //    result = false;
+    //}
 
     
   
@@ -74,31 +52,31 @@ function validation(data) {
 }
 
 
-function formatTripDate(dateValue) {
-    var date = new Date(dateValue);
-    var year = date.getFullYear();
-    var month = String(date.getMonth() + 1).padStart(2, '0');
-    var day = String(date.getDate()).padStart(2, '0');
-    return year + '/' + month + '/' + day;
-}
+//function formatTripDate(dateValue) {
+//    var date = new Date(dateValue);
+//    var year = date.getFullYear();
+//    var month = String(date.getMonth() + 1).padStart(2, '0');
+//    var day = String(date.getDate()).padStart(2, '0');
+//    return year + '/' + month + '/' + day;
+//}
 
-//格式化日期字串為yyyy-MM-dd
-function formatInputDate(date) {
-    var year = date.getFullYear();
-    var mon = date.getMonth() + 1;
-    var day = date.getDate();
+////格式化日期字串為yyyy-MM-dd
+//function formatInputDate(date) {
+//    var year = date.getFullYear();
+//    var mon = date.getMonth() + 1;
+//    var day = date.getDate();
 
-    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
-}
-function GetFormatDate(val, stre, el) {
-    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
-    return false;
-}
-//ex
-function SystemValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}
+//    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+//}
+//function GetFormatDate(val, stre, el) {
+//    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+//    return false;
+//}
+////ex
+//function SystemValueChange(val, e, target) {
+//    $(target).find('input').val($(target).parent().find('select option:selected').text());
+//    return true;
+//}
 
 function ProdCompanyIDValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
@@ -141,6 +119,49 @@ function EightNutriValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+
+function SalesTypeValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function InnerBagMatValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function TrayValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function LabelTypeIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function QtyOrPackIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function ForeignPackMatIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function ForeignLabelIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function ReqPriceUnitIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function RawTempZoneIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function CustTempZoneIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+
+
 function addD1Row() {
     debugger;
     var grid = agent.findGridFromTableName('', 'FRM216_D1');//取得BPM明細物件

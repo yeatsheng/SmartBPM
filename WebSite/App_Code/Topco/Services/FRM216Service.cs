@@ -198,11 +198,55 @@ public class FRM216Service
                             WHERE (FieldID = 'InnerBagMat') AND (Status = 'Y')
                             ORDER BY OrderNo
          ");
-
         return ee.ExecuteDataTable(sql);
     }
-
-
+    //托盤
+    public DataTable GetTray(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'Tray') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+        return ee.ExecuteDataTable(sql);
+    }
+    //標籤種類
+    public DataTable GetLabelType(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'LabelType') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+        return ee.ExecuteDataTable(sql);
+    }
+    public DataTable GetQtyOrPack(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'QtyOrPack') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+        return ee.ExecuteDataTable(sql);
+    }
+    public DataTable GetForeignPackMatID(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'ForeignPackMat') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+        return ee.ExecuteDataTable(sql);
+    }
+    public DataTable GetForeignLabelID(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'ForeignLabel') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+        return ee.ExecuteDataTable(sql);
+    }
 
 }
 
