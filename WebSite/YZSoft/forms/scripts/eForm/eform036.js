@@ -1018,6 +1018,11 @@ function ChangeTextValueChange(val, e, target) {
 
     return true;
 }
+//為了防止表單類別選完後查詢沒按選擇，又再選其他表單類別，鑽漏洞
+function atcDocTypeOnChange(e, row, text) {
+    $('#ddlFormInstID select').empty();
+    $('#ddlFormInstID select').append($('<option>').val('').text(validateMsg['Choose']));
+}
 //明細內自動完成事件
 function atcCostCentreOnChange(e, row, text) {
     var dept;
