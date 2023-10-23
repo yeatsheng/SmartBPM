@@ -47,7 +47,7 @@ public class eForm216 : YZServiceHandler
         return new RespData
         {
             success = true,
-            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
+            DestinationUserD = _frmSrv.GetAllUsersInStationD(formData),
             cosignusers = _frmSrv.GetAllUsersInStationB(formData),
         };
     }
@@ -55,9 +55,10 @@ public class eForm216 : YZServiceHandler
     class RespData
     {
         public bool success { get; set; }
-        public string DestinationUserA { get; set; }
+        public string DestinationUserD { get; set; }
         public string cosignusers { get; set; }
 
     }
 
+    
 }

@@ -251,6 +251,14 @@
         txtReceiverName.XDataBind = txtReceiverName.GetBPMBindingString(masterTable);
         txtReceiverPhone.XDataBind = txtReceiverPhone.GetBPMBindingString(masterTable);
 
+
+        hidAquaProd.HiddenExpress = string.Format("javascript('AquaProdValueChange',{0})", chkAquaProd.XDataBind);//水產品
+        hidPrepFood.HiddenExpress = string.Format("javascript('PrepFoodValueChange',{0})", chkPrepFood.XDataBind);//調理品
+        
+        hidOEM.HiddenExpress = string.Format("javascript('OEMValueChange',{0})", chkOEM.XDataBind);//代工
+        hidprocessing.HiddenExpress = string.Format("javascript('processingValueChange',{0})", chkprocessing.XDataBind);//加工
+
+
         #endregion
 
         #region BPM綁定明細表資料欄位
@@ -341,7 +349,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform216.js?20231020002"></script>
+     <script src="../../scripts/eForm/eform216.js?20231023005"></script>
 <style>
 .pink-background {
         background-color: #f8d7da;
@@ -426,6 +434,9 @@
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XCheckBox ID="chkAquaProd" runat="server" checkedValue="1" class="form-check-input" />
                              <aspxform:XCheckBox ID="chkPrepFood" runat="server" checkedValue="1" class="form-check-input" />
+                           <aspxform:XTextBox ID="hidAquaProd" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
+                           <aspxform:XTextBox ID="hidPrepFood" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
+
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm216_VisitCustomer", "需求類型")%>
@@ -433,11 +444,14 @@
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XCheckBox ID="chkOEM" runat="server" checkedValue="1" class="form-check-input" />
                             <aspxform:XCheckBox ID="chkprocessing" runat="server" checkedValue="1" class="form-check-input" />
+                           <aspxform:XTextBox ID="hidOEM" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
+                           <aspxform:XTextBox ID="hidprocessing" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
+
                         </div>
                     </div>
 
 
-                    <div class="table-responsive-sm" id="div_change1" style="display:block;">
+                    <div class="table-responsive-sm" id="div_change1" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title blue-background text-center">
                             <%=PageLangs.Get("EForm216_AquaticProductsProcessing", "水產加工-需求資料")%>
@@ -496,7 +510,7 @@
                     </div>
 
                 </div>
-                    <div class="table-responsive-sm" id="div_change2" style="display:block;">
+                    <div class="table-responsive-sm" id="div_change2" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title green-background text-center">
                             <%=PageLangs.Get("EForm216_VisitCustomer", "調理品加工-需求資料")%>
@@ -559,7 +573,7 @@
                     </div>
                 </div>
 
-                    <div class="table-responsive-sm" id="div_change3" style="display:block;">
+                    <div class="table-responsive-sm" id="div_change3" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title pink-background text-center">
                             <%=PageLangs.Get("EForm216_VisitCustomer", "調理品代工-需求資料")%>
@@ -733,7 +747,7 @@
                     </div> 
                         
                 </div>
-                    <div class="table-responsive-sm" id="div_change21" style="display:block;">
+                    <div class="table-responsive-sm" id="div_change21" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title green-background text-center">
                             <%=PageLangs.Get("EForm216_d2RawMat", "主原料內容")%>
@@ -797,7 +811,7 @@
                     </div> 
             
                 </div>
-                <div class="table-responsive-sm" id="div_change31" style="display:block;">
+                <div class="table-responsive-sm" id="div_change31" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title pink-background text-center">
                             <%=PageLangs.Get("EForm216_d3CustRawMat", "客供原物料")%>
@@ -1159,7 +1173,7 @@
                         </div>
                     </div>  --%>               
                 </div>
-                    <div class="table-responsive-sm" id="div_change32" style="display:block;">
+                    <div class="table-responsive-sm" id="div_change32" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title pink-background text-center">
                             <%=PageLangs.Get("EForm216_PaymentCalculation", "付款及計日條件")%>
@@ -1207,7 +1221,7 @@
                         </div>
                     </div>
                 </div>
-                    <div class="table-responsive-sm" id="div_change33" style="display:block;">
+                    <div class="table-responsive-sm" id="div_change33" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title pink-background text-center">
                             <%=PageLangs.Get("EForm216_ShippingInformation", "貨運及出貨資料")%>
@@ -1299,6 +1313,10 @@
 
         };
 
+        valueText = {
+            checkboxalert: '<%= PageLangs.Get("eform216_checkboxalert", "需求類別只能選一項")%>',
+
+        };
     </script>   
 </body>
 </html>

@@ -24,10 +24,24 @@ public class FRM216Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationA(Form216Data formData)
+    public string GetAllUsersInStationD(Form216Data formData)
     {
         var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
         var bpChainId = "";
+        var ApplyDeptNOValue = "";
+        // 生產公司別ddlProdCompanyID、生產單位產線ddlProdDeptID
+
+        //公司別J17且需求類別勾選調理品(PrepFood=1)時,由取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-6(部經理級)
+        //公司別J07且需求類別勾選水產品(chkAquaProd=1)時,取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-4(副總經理級)
+        //公司別J07且需求類別勾選水產品(chkAquaProd=1)時,取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-4(副總經理級
+        //公司別J07且需求類別勾選調理品(PrepFood=1)時,取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-4(副總經理級)」
+        List<int> pmcIds = new List<int>();
+        if (formData.FRM216.PrepFood.Equals("1"))
+        {
+            //pmcIds = GetR2_PmcIDsInStation(ee);
+            bpChainId = "supers-6";//公司別J17只會有B1央廚產線(R2表)
+
+        }
 
         if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z") || formData.APP_EFORM_COMMON.Cocode.StartsWith("P"))
         {
@@ -52,6 +66,28 @@ public class FRM216Service
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
+    }
+    //B1央廚產線-調理品
+    public string GetR2_PmcIDInStation(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                SELECT PmcID
+                FROM FRM216_R2
+                WHERE (Location ='B1央廚產線') AND (Status = 'Y') AND (ProdLine ='PrepFood') AND (CoCode ='J17')
+ ");
+        var dataTable = ee.ExecuteDataTable(sql);
+
+        if (dataTable.Rows.Count > 0)
+        {
+            var row = dataTable.Rows[0];
+            if (row["PmcID"] != DBNull.Value)
+            {
+                return row["PmcID"].ToString();
+            }
+        }
+
+        // 如果没有匹配的数据，您可以选择返回一个默认字符串，或者根据您的需求进行处理
+        return string.Empty; // 或者其他适当的默认字符串
     }
 
 
@@ -247,6 +283,8 @@ public class FRM216Service
          ");
         return ee.ExecuteDataTable(sql);
     }
+    
+
 
 }
 
