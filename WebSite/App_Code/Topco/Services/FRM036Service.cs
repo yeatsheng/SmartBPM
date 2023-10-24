@@ -1720,10 +1720,10 @@ public class FRM036Service
         var deptno = receiveempnodata.deptno;
         var empno = receiveempnodata.empno;
         var empnamec = receiveempnodata.empnamec;
-        var plan_date2 = DateTime.Now.AddDays(30).ToString("yyyyMMdd");
-        if (!string.IsNullOrEmpty(formData.FRM036.FinishDate) && Convert.ToDateTime(formData.FRM036.FinishDate) > DateTime.Now.AddDays(30))
+        var plan_date2 = Convert.ToDateTime(formData.FRM036.FinishDate).ToString("yyyyMMdd");
+        if (!string.IsNullOrEmpty(formData.FRM036.FinishDate) && Convert.ToDateTime(formData.FRM036.FinishDate) < DateTime.Now.AddDays(1))
         {
-            plan_date2 = Convert.ToDateTime(formData.FRM036.FinishDate).ToString("yyyyMMdd");
+            plan_date2 = DateTime.Now.AddDays(1).ToString("yyyyMMdd");
         }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
