@@ -15,7 +15,50 @@
     if ($('#hidBpStation').val() == '') {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
-        if (frm119.ApplyType == '2') {//異動資料時才補足
+
+
+        if (frm119.ApplyType == '1') {//使用者帳號
+            var frm119_D1 = getFRM119_D1();
+            if (frm119_D1.length > 0) {
+                var tempCosign = TOPCO.tempData.FormData.APP_EFORM_COSIGN;
+
+                if (tempCosign.length > 0) {//移除暫存時的窗口人員,避免暫存前窗口人員與暫存後窗口人員不一樣
+                    var oldFRM119_D1 = frm119_D1;//取得當前的窗口人員清單
+                    var oldContactEmpNoArray = $.map(oldFRM119_D1, function (item) { return item.ContactEmpNo; })//取得物件的每個陣列值
+                    TOPCO.tempData.FormData.APP_EFORM_COSIGN = tempCosign.filter(function (item) {//排除前次的窗口人員，並取出額外加簽的會簽人員名單
+                        return !oldContactEmpNoArray.includes(item.CosignUser);
+                    });
+                }
+
+
+                var ContactEmpNoArray = $.map(frm119_D1, function (item) { return item.ContactEmpNo; })//取得物件的每個陣列值
+             
+                var resultDistinctArray = Array.from(new Set(ContactEmpNoArray));//排除重複的值
+                var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
+                //resultNullArray.push('04936');//離職測試
+                //排除離職人員
+                var dataContactEmp = { FRM119_D3ContactEmpList: { CoCode: YZSoft.LoginUser.CoCode, ContactEmpList: resultNullArray.toString() } };
+                var resultDataEmpQuit = TOPCO.ajax('../../Handlers/eForm119.ashx?method=GetIsEmployeeQuit', dataContactEmp);
+                if (resultDataEmpQuit == null) {
+                    return false;
+                }
+                var pos = 0;//避免額外加簽人員陣列位置<窗口人員(i)的陣列位置導致額外加簽人員順序>窗口人員順序
+                for (var i = 0; i < frm119_D1.length; i++) {
+                    if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm119_D1[i]['ContactEmpNo']) {
+                        var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得額外加簽人員
+                        if (resultDataEmpQuit.indexOf(frm119_D1[i]['ContactEmpNo']) != -1 && CosignUserArray.indexOf(frm119_D1[i]['ContactEmpNo']) == -1) {//將窗口人員(排除空白、離職、重複)及排除額外加簽人員
+                            //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
+                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
+                                CosignUser: frm119_D1[i]['ContactEmpNo'],
+                                CosignUserName: frm119_D1[i]['ContactEmpName']
+                            });
+                            pos++;
+                        }
+
+                    }
+                }
+            }
+        } else if (frm119.ApplyType == '2') {//異動資料
             var frm119_D3 = data['FormData']['FRM119_D3'];
             if (frm119_D3.length > 0) {
                 var tempCosign = TOPCO.tempData.FormData.APP_EFORM_COSIGN;
@@ -39,16 +82,17 @@
                 if (resultDataEmpQuit == null) {
                     return false;
                 }
+                var pos = 0;//避免額外加簽人員陣列位置<窗口人員(i)的陣列位置導致額外加簽人員順序>窗口人員順序
                 for (var i = 0; i < frm119_D3.length; i++) {
                     if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm119_D3[i]['ContactEmpNo']) {
-                        var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//避免夾暫存重複加入
-                        if (resultDataEmpQuit.indexOf(frm119_D3[i]['ContactEmpNo']) != -1 && CosignUserArray.indexOf(frm119_D3[i]['ContactEmpNo']) == -1) {
+                        var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得額外加簽人員
+                        if (resultDataEmpQuit.indexOf(frm119_D3[i]['ContactEmpNo']) != -1 && CosignUserArray.indexOf(frm119_D3[i]['ContactEmpNo']) == -1) {//將窗口人員(排除空白、離職、重複)及排除額外加簽人員
                             //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
-                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(i, 0, {
+                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
                                 CosignUser: frm119_D3[i]['ContactEmpNo'],
                                 CosignUserName: frm119_D3[i]['ContactEmpName']
                             });
-
+                            pos++;
                         }
 
                     }
@@ -783,6 +827,23 @@ function GetB2BAccountList() {
         }
     }
 
+}
+//取得B2B帳號資訊勾選的清單(含ContactEmpNo版本)
+function getFRM119_D1() {
+    var dt = $("input:checkbox[name^='cbxB2BAccount']:checked").map(function () {
+        var $target = $(this).closest('tr').find('label');
+        var B2BNameValue = $($target[0]).text();
+        var B2BUrlValue = $($target[1]).text();
+        var AccountNameValue = $($target[2]).text();
+        var SubAccountNameValue = $($target[3]).text();
+        var ContactEmpNoValue = $($target[4]).text();
+        var ContactEmpNameValue = $($target[5]).text();
+
+        var temp = '';
+        temp = { 'B2BName': B2BNameValue, 'B2BUrl': B2BUrlValue, 'AccountName': AccountNameValue, 'SubAccountName': SubAccountNameValue, 'ContactEmpNo': ContactEmpNoValue, 'ContactEmpName': ContactEmpNameValue }
+        return temp;
+    });
+    return dt;
 }
 
 //判斷是否為數字

@@ -80,7 +80,7 @@ public class FRM119Service
         {
             var sqlParams = new { cocode = cocode };
             var sql = string.Format(@"
-                                    SELECT B2BName, AccountName, SubAccountName, B2BUrl, ContactEmpNo
+                                    SELECT B2BName, AccountName, SubAccountName, B2BUrl, ContactEmpNo,ContactEmpName
                                     FROM FRM118_R1 
                                     WHERE COCODE = @cocode AND PERSONALUSE in ('A','B') 
                                     ORDER BY B2BName

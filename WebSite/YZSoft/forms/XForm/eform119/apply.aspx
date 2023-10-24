@@ -182,7 +182,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform119.js?20231006006"></script>
+    <script src="../../scripts/eForm/eform119.js?20231006008"></script>
 
 </head>
 <body>
@@ -249,6 +249,8 @@
                                                                 <td class="col-5 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table3", "B2B網址")%></td>
                                                                 <td class="col-2 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table4", "帳號總號")%></td>
                                                                 <td class="col-2 text-center text-break text-white"><%=PageLangs.Get("eform119_D1Table5", "個別帳號")%></td>
+                                                                <td class="col-2 text-center text-break text-white d-none"><%=PageLangs.Get("eform119_D1Table6", "窗口人員")%></td>
+                                                                <td class="col-2 text-center text-break text-white d-none"><%=PageLangs.Get("eform119_D1Table7", "窗口人員姓名")%></td>
                                                             </tr>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
@@ -270,6 +272,12 @@
                                                             </td>
                                                             <td class="align-middle">
                                                                 <label class="mr-2 text-break" for='<%# "lblSubAccountName_" + Container.ItemIndex %>'><%# Eval("SubAccountName") %></label>
+                                                            </td>
+                                                            <td class="align-middle d-none">
+                                                                <label class="mr-2 text-break" for='<%# "lblContactEmpNo_" + Container.ItemIndex %>'><%# Eval("ContactEmpNo") %></label>
+                                                            </td>
+                                                            <td class="align-middle d-none">
+                                                                <label class="mr-2 text-break" for='<%# "lblContactEmpName_" + Container.ItemIndex %>'><%# Eval("ContactEmpName") %></label>
                                                             </td>
                                                         </tr>
                                                     </ItemTemplate>
@@ -459,7 +467,7 @@
                                             </div>
                                             <div class="col-10 ContentB">
                                                 <div id="divAtcB2BNameData" class="w-100 d-flex align-items-center">
-                                                    <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo"  />
+                                                    <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo" />
                                                 </div>
                                                 <aspxform:XTextBox ID="atcB2BName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidContactCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -660,11 +668,10 @@
             .B2BNameTable tr:nth-child(odd) {
                 background-color: white;
             }
-            .dllH{
-                height:36px!important;
+
+            .dllH {
+                height: 36px !important;
             }
-
-
         </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
