@@ -140,7 +140,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform036.js?20230717001"></script>
+    <script src="../../scripts/eForm/eform036.js?20231024001"></script>
 </head>
 <body>
     <form runat="server">
@@ -289,14 +289,14 @@
                                                         <aspxform:XLabel ID="lblChangeColumnName" runat="server"></aspxform:XLabel>
                                                         <aspxform:XTextBox ID="hidChangeColumnType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
-                                                    <td class="table-light">
+                                                    <td class="table-light align-middle">
                                                         <uc3:ucHtmlText ID="uctSourceData1" runat="server" />
                                                         <uc3:ucHtmlText ID="uctSourceData" runat="server" />
                                                         <uc3:ucHtmlText ID="uctSourceDataA" runat="server" />
                                                         <aspxform:XTextBox ID="hidSourceData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XTextBox ID="hidSourceData3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
-                                                    <td class="bg-red">
+                                                    <td class="bg-red align-middle">
                                                         <uc3:ucHtmlText ID="uctChangeData1" runat="server" />
                                                         <uc3:ucHtmlText ID="uctChangeData" runat="server" />
                                                         <uc3:ucHtmlText ID="uctChangeDataA" runat="server" />

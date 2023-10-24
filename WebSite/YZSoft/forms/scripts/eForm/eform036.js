@@ -1580,6 +1580,7 @@ function SourceDataValue(val, reportclass, type, e, target) {
 
 function ChangeDataValue(val, reportclass, type, e, target) {
     $(target).parent().find('#uctChangeData_lblData').addClass('d-none');
+    $(target).parent().find('#uctChangeDataA_lblData').addClass('d-none');
     if ((reportclass === '3' && type === '3') || (reportclass === '4' && type === '2')) {
         $(target).parent().find('#uctChangeData_lblData').text($(target).parent().find('#hidChangeData2 input').val());
         $(target).parent().find('#uctChangeDataA_lblData').text($(target).parent().find('#hidChangeData3 input').val());
