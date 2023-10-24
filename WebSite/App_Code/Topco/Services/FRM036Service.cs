@@ -1740,7 +1740,7 @@ public class FRM036Service
                 plan_desc_c = formData.FRM036.Remark,
                 plan_date1 = DateTime.Now.ToString("yyyyMMdd"),
                 plan_date2 = plan_date2,
-                sopno = "50",
+                sopno = "51",
                 plan_sub = GetXMLPlan(),
                 xuser = "SYSTEM",
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
@@ -1818,7 +1818,7 @@ public class FRM036Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
-            var sql = string.Format(@"select NAME from tpm_sop_detail where sopno = 50");
+            var sql = string.Format(@"select NAME from tpm_sop_detail where sopno = 51");
             var result = ee.Query<SopName>(sql);
             return result;
         }
@@ -1839,7 +1839,7 @@ public class FRM036Service
                 ee.Execute(sql, new
                 {
                     PLANNO = planno,
-                    SOPNO = "50",
+                    SOPNO = "51",
                     SOP_CODE = d1.NAME,
                     WORK_ID = workid
                 });
