@@ -11,8 +11,8 @@ function DoTransaction(data) {
 
     if (!validation(data)) return false;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);
-    TOPCO.setFormValue('FRM216', 'DestinationUserD', resultData.DestinationUserD);
+    //var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);
+    //TOPCO.setFormValue('FRM216', 'DestinationUserD', resultData.DestinationUserD);
     
 
     //if (bpStation === "") {
@@ -31,20 +31,173 @@ function validation(data) {
     var msgTRUE = '';
     var frm216 = data['FormData']['FRM216'];
 
-    //if (frm216['AttachList'] == '') {
-    //    msg += (validateMsg['AttachListValue'] + '\n');
-    //    result = false;
-    //}
+    if (frm216['AquaProd'] == '0' ) {
+        if (frm216['PrepFood'] == '0') {
+            msg += (validateMsg['CheckPrepFoodValue'] + '\n');
+            result = false;
+        }
+    }
 
+    if (frm216['AquaProd'] == '1' && frm216['processing'] == '1') {//chkAquaProd水產+加工chkprocessing
+        //CAS需求 
+        if (frm216['AquaProdCASReqID'] == '') {
+            msg += (validateMsg['chooseCASValue'] + '\n');
+            result = false;
+        }
 
+    }
+    else if (frm216['PrepFood'] == '1' && frm216['OEM'] == '1') {//PrepFood調理+代工chkOEM
+        if (frm216['ProdName'] == '') {
+            msg += (validateMsg['txtProdNameValue'] + '\n');
+            result = false;
+        }
+        if (frm216['ProductSpec'] == '') {
+            msg += (validateMsg['txtProductSpecValue'] + '\n');
+            result = false;
+        }
+        if (frm216['CustMatID'] == '') {
+            msg += (validateMsg['ddlCustMatIDValue'] + '\n');
+            result = false;
+        }
+        if (frm216['CustPackID'] == '') {
+            msg += (validateMsg['ddlCustPackIDValue'] + '\n');
+            result = false;
+        }
+        if (frm216['ReqQty'] == '') {
+            msg += (validateMsg['txtReqQtyValue'] + '\n');
+            result = false;
+        }
+        if (frm216['ProdTempZoneID'] == '') {
+            msg += (validateMsg['ddlProdTempZoneIDValue'] + '\n');
+            result = false;
+        }
+        if (frm216['CustLabelID'] == '') {
+            msg += (validateMsg['ddlCustLabelIDValue'] + '\n');
+            result = false;
+        }
+        if (frm216['EightNutriID'] == '') {
+            msg += (validateMsg['ddlEightNutriIDValue'] + '\n');
+            result = false;
+        }
+        if (frm216['PrepOEMProdBased'] == '') {
+            msg += (validateMsg['chkPrepOEMProdBasedValue'] + '\n');
+            result = false;
+        }
+        if (frm216['XXXX'] == '') {
+            msg += (validateMsg['XXX Value'] + '\n');
+            result = false;
+        }
 
-    //if (frm216['SBuisnessTripDate'] == '') {
-    //    msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
-    //    result = false;
-    //}
+        
 
+    }
+    else if (frm216['PrepFood'] == '1' && frm216['processing'] == '1') {//PrepFood調理+加工processing
+        
+        if (frm216['FinProdName'] == '') {
+            msg += (validateMsg['txtFinProdNameValue'] + '\n');
+            result = false;
+        }
+        if (frm216['FinProdSpec'] == '') {
+            msg += (validateMsg['txtFinProdSpecValue'] + '\n');
+            result = false;
+        }
+        if (frm216['PriceUnitID'] == '') {
+            msg += (validateMsg['ddlPriceUnitIDValue'] + '\n');
+            result = false;
+        }
+        if (frm216['PrepFoodCASReqID'] == '') {
+            msg += (validateMsg['chooseCASValue'] + '\n');
+            result = false;
+        }
+        
+    }
+    else {
+
+    }
+
+    //其餘必填欄位
     
-  
+    if (frm216['AquaProdClickDesc'] == '1') {
+        if (frm216['AquaProdDesc'] == '') {
+            msg += (validateMsg['txtAquaProdDescValue'] + '\n');
+            result = false;
+        }
+    }
+    
+    if (frm216['PrepProdClickDesc'] == '1') {
+        if (frm216['PrepProdDesc'] == '') {
+            msg += (validateMsg['txtAquaProdDescValue'] + '\n');
+            result = false;
+        }
+    }
+    
+    if (frm216['PrepOEMProdClickDesc'] == '1') {
+        if (frm216['PrepOEMProdDesc'] == '') {
+            msg += (validateMsg['txtAquaProdDescValue'] + '\n');
+            result = false;
+        }
+    }
+
+    var frm216d1row = 0; // 将frm216d1row初始化为0，表示暂时没有有效行数
+
+    for (var i = 0; i < 1000; i++) {
+        var frm216D1b = data['FormData']['FRM216_D1'][i];
+        if (frm216D1b != undefined) {
+            frm216d1row++; // 每次找到有效数据时，增加frm216d1row的值
+        }
+    }
+
+    for (var i = 0; i < frm216d1row; i++) {
+        var frm216D1 = data['FormData']['FRM216_D1'][i];
+
+        if (frm216D1['ReqSalesTarget'] == '') {//銷售對象
+            debugger;
+            msg += ('[需求規格與重量]序號:' + parseInt(i + 1) + '' + validateMsg['txtReqSalesTargetValue'] + '\n');
+            result = false;
+        }
+        if (frm216D1['ReqSalesSchedule'] == '') {//預計銷售日程
+            msg += ('[需求規格與重量]序號:' + parseInt(i + 1) + '' + validateMsg['txtReqSalesScheduleValue'] + '\n');
+            result = false;
+        }
+    }
+
+    if (frm216['PrepFood'] == '1' && frm216['OEM'] == '1') {
+        var frm216d3row = 0; // 将frm216d3row初始化为0，表示暂时没有有效行数
+
+        for (var i = 0; i < 1000; i++) {
+            var frm216D3b = data['FormData']['FRM216_D3'][i];
+            if (frm216D3b != undefined) {
+                frm216d3row++; // 每次找到有效数据时，增加frm216d3row的值
+
+                // 在这里创建一个新的frm216D3对象，以便在后续的代码中使用
+                var frm216D3 = frm216D3b;
+
+                // 在这里进行frm216D3的属性检查和其他操作
+                if (frm216D3['CustRawMat'] == '') {
+                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustRawMatValue'] + '\n');
+                    result = false;
+                }
+                if (frm216D3['CustMatName'] == '') {
+                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustMatNameValue'] + '\n');
+                    result = false;
+                }
+                if (frm216D3['CustTempZoneID'] == '') {//溫層
+                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['ddlCustTempZoneIDValue'] + '\n');
+                    result = false;
+                }
+                if (frm216D3['CustQty'] == '') {//數量
+                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustQtyValue'] + '\n');
+                    result = false;
+                }
+                if (frm216D3['CustArrivalDate'] == '') {//到貨日
+                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustArrivalDateValue'] + '\n');
+                    result = false;
+                }
+            }
+        }
+    }
+
+
 
     if (msg != '') alert(msg + msgTRUE);
 
@@ -106,6 +259,10 @@ function PrepFoodCASReqIDValueChange(val, e, target) {
     return true;
 }
 function CustMatIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function CustPackIDValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }

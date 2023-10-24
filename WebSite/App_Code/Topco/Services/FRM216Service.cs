@@ -182,6 +182,17 @@ public class FRM216Service
 
         return ee.ExecuteDataTable(sql);
     }
+    //客供包材
+    public DataTable GetCustPack(IExecutionEngine ee)
+    {
+        var sql = string.Format(@"
+                        SELECT StoredValue, DisplayValue FROM FRM216_R1
+                            WHERE (FieldID = 'CustPack') AND (Status = 'Y')
+                            ORDER BY OrderNo
+         ");
+
+        return ee.ExecuteDataTable(sql);
+    }
     //產品溫層
     public DataTable GetProdTempZone(IExecutionEngine ee)
     {

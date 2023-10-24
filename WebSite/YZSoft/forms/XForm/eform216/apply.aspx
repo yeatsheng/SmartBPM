@@ -28,6 +28,10 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         hidBpStation.Value = bpStation;
+        var CoAbbv = LoginUser.CoAbbv;
+        var CoCode = LoginUser.CoCode;
+        lblReqDept.Text = CoAbbv;
+        lblReqCompanyID.Text = CoAbbv;
 
         // 多國語處理
         InitializeLang();
@@ -110,6 +114,12 @@
             ddlCustMatID.DataSource = srv.GetCustMat(ee);
             ddlCustMatID.DataBind();
             hidCustMat.HiddenExpress = string.Format("javascript('CustMatIDValueChange',{0})", ddlCustMatID.XDataBind);
+            //客供包材
+            ddlCustPackID.XDataBind = ddlCustMatID.GetBPMBindingString(masterTable);
+            hidCustPack.XDataBind = hidCustPack.GetBPMBindingString(masterTable);
+            ddlCustPackID.DataSource = srv.GetCustMat(ee);
+            ddlCustPackID.DataBind();
+            hidCustPack.HiddenExpress = string.Format("javascript('CustPackIDValueChange',{0})", ddlCustPackID.XDataBind);
 
             //產品溫層
             ddlProdTempZoneID.XDataBind = ddlProdTempZoneID.GetBPMBindingString(masterTable);
@@ -223,7 +233,7 @@
         txtPrepProdRemark.XDataBind = txtPrepProdRemark.GetBPMBindingString(masterTable);
         txtProdName.XDataBind = txtProdName.GetBPMBindingString(masterTable);
         txtProductSpec.XDataBind = txtProductSpec.GetBPMBindingString(masterTable);
-        txtCustPack.XDataBind = txtCustPack.GetBPMBindingString(masterTable);
+
         txtReqQty.XDataBind = txtReqQty.GetBPMBindingString(masterTable);
         chkPrepOEMProdBased.XDataBind = chkPrepOEMProdBased.GetBPMBindingString(masterTable);
         chkPrepOEMProdClickDesc.XDataBind = chkPrepOEMProdClickDesc.GetBPMBindingString(masterTable);
@@ -349,7 +359,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform216.js?20231023005"></script>
+     <script src="../../scripts/eForm/eform216.js?20231024001"></script>
 <style>
 .pink-background {
         background-color: #f8d7da;
@@ -387,8 +397,7 @@
                             <%=PageLangs.Get("EForm216_ReqDept", "需求單位")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-
-                       
+                       <aspxform:XLabel ID="lblReqDept" runat=server text=""></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm216_ExpCompleteDate", "期望完成日")%>
@@ -402,7 +411,7 @@
                             <%=PageLangs.Get("EForm216_ReqCompany", "需求公司別")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XLabel ID="lblReqCompanyID" runat=server text="Label"></aspxform:XLabel>  
+                            <aspxform:XLabel ID="lblReqCompanyID" runat=server text=""></aspxform:XLabel>  
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm216_VisitCustomer", "最晚交期日")%>
@@ -609,7 +618,8 @@
                             <%=PageLangs.Get("EForm216_CustPack", "客供包材")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtCustPack" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlCustPackID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
+                             <aspxform:XTextBox ID="hidCustPack" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>  
                     <div class="row TBborder">
@@ -648,7 +658,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_VisitCompany", "八大營養標示代送檢驗")%>
+                            <%=PageLangs.Get("EForm216_EightNutri", "八大營養標示代送檢驗")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XDropDownList ID="ddlEightNutriID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
@@ -656,13 +666,13 @@
                         </div>
                         <div class="col-6 ContentA AlignL">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "備註:檢驗費用為5000元(未稅)，檢驗單位收貨後7-10個工作天。")%>
+                            <%=PageLangs.Get("EForm216_mark1", "備註:檢驗費用為5000元(未稅)，檢驗單位收貨後7-10個工作天。")%>
                         </div>
                         
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm216_VisitCompany", "期望加工與生產方式(含主產出與副產品)")%>
+                            <%=PageLangs.Get("EForm216_Remark1", "期望加工與生產方式(含主產出與副產品)")%>
                         </div>
                         <div class="col-10 ContentA AlignL">
                             <aspxform:XCheckBox ID="chkPrepOEMProdBased" runat="server" checkedValue="1" class="form-check-input" />
@@ -1309,8 +1319,31 @@
 
         //必填欄位
         validateMsg = {
+            
+            CheckPrepFoodValue: '<%= PageLangs.Get("eform216_CheckPrepFoodValue", "需求類別必填")%>',
+            chooseCASValue: '<%= PageLangs.Get("eform216_chooseCASValue", "請選擇CAS需求")%>',
+            txtFinProdNameValue: '<%= PageLangs.Get("eform216_FinProdNameValue", "成品名稱必填")%>',
+            txtFinProdSpecValue: '<%= PageLangs.Get("eform216_FinProdSpecValue", "成品規格必填")%>',
+            ddlPriceUnitIDValue: '<%= PageLangs.Get("eform216_PriceUnitIDValue", "計價單位必填")%>',
+            txtProdNameValue: '<%= PageLangs.Get("eform216_ProdNameValue", "產品名稱必填")%>',
+            txtProductSpecValue: '<%= PageLangs.Get("eform216_ProductSpecValue", "產品規格必填")%>',
+            ddlCustMatIDValue: '<%= PageLangs.Get("eform216_CustMatIDValue", "客供原料必填")%>',
+            ddlCustPackIDValue: '<%= PageLangs.Get("eform216_CustPackIDValue", "客供包材必填")%>',
+            txtReqQtyValue: '<%= PageLangs.Get("eform216_ReqQtyValue", "需求數量必填")%>',
+            ddlProdTempZoneIDValue: '<%= PageLangs.Get("eform216_ProdTempZoneIDValue", "產品溫層必填")%>',
+            ddlCustLabelIDValue: '<%= PageLangs.Get("eform216_CustLabelIDValue", "客供標籤必填")%>',
+            ddlEightNutriIDValue: '<%= PageLangs.Get("eform216_EightNutriIDValue", "八大營養標示代送檢驗必填必填")%>',
+            chkPrepOEMProdBasedValue: '<%= PageLangs.Get("eform216_PrepOEMProdBasedValue", "期望加工與生產方式(含主產出與副產品)必填")%>',
+            txtAquaProdDescValue: '<%= PageLangs.Get("eform216_AquaProdDescValue", "請填寫:期望加工與生產方式-說明")%>',
 
-
+            txtReqSalesTargetValue: '<%= PageLangs.Get("eform216_ReqSalesTargetValue", "銷售對象必填")%>',
+            txtReqSalesScheduleValue: '<%= PageLangs.Get("eform216_ReqSalesScheduleValueValue", "預計銷售日程必填")%>',
+            txtCustRawMatValue: '<%= PageLangs.Get("eform216_CustRawMatValue", "客供原料必填")%>',
+            txtCustMatNameValue: '<%= PageLangs.Get("eform216_CustMatNameValueValue", "原料名稱必填")%>',
+            txtCustArrivalDateValue: '<%= PageLangs.Get("eform216_txtCustArrivalDateValue", "客供原料到貨日必填")%>',
+            ddlCustTempZoneIDValue: '<%= PageLangs.Get("eform216_CustTempZoneIDValue", "溫層必填")%>',
+            txtCustQtyValue: '<%= PageLangs.Get("eform216_CustQtyValue", "數量必填")%>',
+            
         };
 
         valueText = {
