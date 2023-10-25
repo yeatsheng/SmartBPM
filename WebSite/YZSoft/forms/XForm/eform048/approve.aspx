@@ -156,7 +156,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20231016"></script>
+    <script src="../../scripts/eForm/eform048.js?20231019"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
     .b-btn1 {
@@ -683,22 +683,22 @@
                                 
                             </span>
                             <ul style="padding:0; margin-top:10px;">
-                                <li class="lineTop row">
-                                   <div class="col-2"><%=PageLangs.Get("eform048_Performance_directions2_1", "優")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions2_4", "考核成績有很多方面超過要求標準，成績在95(含)以上者。")%></div>
-                                </li>
-                                <li class="lineTop row">
-                                   <div class="col-2"><%=PageLangs.Get("eform048_A", "甲")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions3_2", "考核成績各方面均達到要求標準，成績在80(含)~94.99者，並細分為甲上、甲、甲下。")%></div>
-                                </li>
-                                <li class="lineTop row">
-                                    <div class="col-2"><%=PageLangs.Get("eform048_B", "乙")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions4_2", "考核成績大部分達到要求標準，少部份努力改善即可達到，成績在68(含)~79.99者，並細分為乙上、 乙、乙下。")%></div>
-                                 </li>
-                                 <li class="lineTop row">
-                                    <div class="col-2"><%=PageLangs.Get("eform048_C", "丙")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions5_2", "考核成績僅少部份達到要求標準，大部分未達到要求標準，經警告而未改善，成績在60(含)~67.99者。")%></div>
-                                 </li>
-                                 <li class="lineTop row">
-                                    <div class="col-2"><%=PageLangs.Get("eform048_D", "丁")%> :</div> <div class="col"><%=PageLangs.Get("eform048_Performance_directions6_2", "考核成績完全未達要求標準，經警告而未改善，成績在59.99以下者，並直接解聘。")%></div>
-                                 </li>
-                            </ul>
+                             <li class="lineTop row">
+                                <div class="col-2"><%=PageLangs.Get("eform_evaluation_A_double_plus", "優")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_A_double_plus_Standard", "考核成績有很多方面超過要求標準，成績在95(含)以上者。")%></div>
+                             </li>
+                             <li class="lineTop row">
+                                <div class="col-2"><%=PageLangs.Get("eform_evaluation_A", "甲")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_A_standard", "考核成績各方面均達到要求標準，成績在80(含)~94.99者，並細分為甲上、甲、甲下。")%></div>
+                             </li>
+                             <li class="lineTop row">
+                                 <div class="col-2"><%=PageLangs.Get("eform_evaluation_B", "乙")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_B_standard", "考核成績大部分達到要求標準，少部份努力改善即可達到，成績在68(含)~79.99者，並細分為乙上、 乙、乙下。")%></div>
+                              </li>
+                              <li class="lineTop row">
+                                 <div class="col-2"><%=PageLangs.Get("eform_evaluation_C", "丙")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_C_standard", "考核成績僅少部份達到要求標準，大部分未達到要求標準，經警告而未改善，成績在60(含)~67.99者。")%></div>
+                              </li>
+                              <li class="lineTop row">
+                                 <div class="col-2"><%=PageLangs.Get("eform_evaluation_D", "丁")%> :</div> <div class="col"><%=PageLangs.Get("eform_evaluation_D_standard", "考核成績完全未達要求標準，經警告而未改善，成績在59.99以下者，並直接解聘。")%></div>
+                              </li>
+                         </ul>
                         </div>
                         </div>
                     </div>
@@ -710,29 +710,29 @@
                        <table id="tableD2" runat="server" class="table table-bordered">
                         <thead>
                             <tr class="bg-min-DBlue">
-                                <th class="tg-0pky" style="width:15%;"><aspxform:XLabel ID="lblFaceETitle1" runat="server"></aspxform:XLabel></th>
+                                <th class="tg-0pky" style="width:5%;"><aspxform:XLabel ID="lblFaceETitle1" runat="server"></aspxform:XLabel></th>
                                 <th class="tg-0pky"><aspxform:XLabel ID="lblFaceETitle2" runat="server"></aspxform:XLabel></th>
                                 <th class="tg-0pky"><aspxform:XLabel ID="lblFaceETitle3" runat="server"></aspxform:XLabel></th>
                                 <th class="tg-0pky"><aspxform:XLabel ID="lblFaceETitle4" runat="server"></aspxform:XLabel></th>
-                                <th class="tg-0pky" style="width:50%;"><aspxform:XLabel ID="lblFaceETitle5" runat="server"></aspxform:XLabel></th>
+                                <th class="tg-0pky"><aspxform:XLabel ID="lblFaceETitle5" runat="server"></aspxform:XLabel></th>
                             </tr>
                             </thead>
                        <tbody>
                        <!--項目1-->
                        <tr class="bg-white">
                            <td class="tg-0pky Tb-middle bg-DBlue" style="width:15%;"><aspxform:XLabel ID="lblFaceTitle" runat="server"></aspxform:XLabel></td>
-                           <td class="tg-0pky"><aspxform:XLabel ID="lblSuper_name" runat="server"></aspxform:XLabel></td>
+                           <td class="tg-0pky" style="width:10%;"><aspxform:XLabel ID="lblSuper_name" runat="server"></aspxform:XLabel></td>
                            <td class="tg-0pky">
                                <aspxform:XLabel ID="lblObj_score" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidObj_score" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                <aspxform:XTextBox ID="txtGObj_score" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                            </td>
-                           <td class="tg-0pky">
+                           <td class="tg-0pky" style="width:10%;">
                                <aspxform:XLabel ID="lblObj_class" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidObj_class" runat="server" HiddenInput="true"></aspxform:XTextBox>
                               
                            </td>
-                           <td class="tg-0pky bg-LYellow">
+                           <td class="tg-0pky bg-LYellow"  style="width:50%;">
                                  <uc3:ucHtmlText ID="uctObj_Comment" runat="server" />    
                                
                                 <aspxform:XTextBox ID="txtObj_Comment" runat="server"  CssClass="w-100 bg-white" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -837,6 +837,19 @@
                 NoscoreValue: '<%= PageLangs.Get("eform048_validate_Nomanager_scoreValue","主管初評為必填！") %>',
                 NoObj_scoreValue: '<%= PageLangs.Get("eform048_validate_NoObj_scoreValue","考績總分為必填！") %>',
                 NoObj_CommentValue: '<%= PageLangs.Get("eform048_validate_NoObj_CommentValue","評等為甲以上需要填寫主管評語！") %>',
+                FormHeaderValue: '<%=PageLangs.Get("eform048_FormName", "考核自評表") %>',
+                YearValue: '<%=PageLangs.Get("eform048_Year", "年度") %>',
+                MidYearValue: '<%=PageLangs.Get("eform048_Mid_Year", "年中") %>',
+                EndOfYearValue: '<%=PageLangs.Get("eform048_End_of_year", "年終") %>',
+                A_double_plusValue: '<%=PageLangs.Get("eform_evaluation_A_double_plus", "優") %>',
+                A_plusValue: '<%=PageLangs.Get("eform_evaluation_A_plus", "甲上") %>',
+                AValue: '<%=PageLangs.Get("eform_evaluation_A", "甲") %>', 
+                A_minusValue: '<%=PageLangs.Get("eform_evaluation_A_minus", "甲下") %>', 
+                B_plusValue: '<%=PageLangs.Get("eform_evaluation_B_plus", "乙上") %>', 
+                BValue: '<%=PageLangs.Get("eform_evaluation_B", "乙") %>', 
+                B_minusValue: '<%=PageLangs.Get("eform_evaluation_B_minus", "乙下") %>', 
+                CValue: '<%=PageLangs.Get("eform_evaluation_C", "丙") %>', 
+                DValue: '<%=PageLangs.Get("eform_evaluation_D", "丁") %>', 
             };
         </script>
     </form>
