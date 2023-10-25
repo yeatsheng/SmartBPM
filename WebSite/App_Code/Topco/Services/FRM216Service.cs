@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using Topco.DAL.Services.DB;
 
 /// <summary>
@@ -26,70 +27,293 @@ public class FRM216Service
     /// <returns></returns> 
     public string GetAllUsersInStationD(Form216Data formData)
     {
-        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
-        var bpChainId = "";
-        var ApplyDeptNOValue = "";
-        // 生產公司別ddlProdCompanyID、生產單位產線ddlProdDeptID
+        var bpChainId = "supers-5";
+        var appendUserId = "";
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId); ;
+
+
+        var PrepFood = formData.FRM216.PrepFood;
+        //把ApplyDeptNO替換成生管部門(PmcDeptID)、APP_EFORM_COMMON.ApplyEmpNoc換成生管角色(PmcID)
+        // 生產公司別ddlProdCompanyID、生產單位產線ddlProdDeptID(ProdDeptID=1,彌陀)(ProdDeptID=龍德)
 
         //公司別J17且需求類別勾選調理品(PrepFood=1)時,由取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-6(部經理級)
+        if (formData.FRM216.PrepFood.Equals("1") && formData.FRM216.ProdCompanyID.Equals("J17"))
+        {
+            var pmcInfo = GetB1PrepFoodJ17Pmc();
+            var PmcID = pmcInfo.PmcID;
+            var PmcDeptID = pmcInfo.PmcDeptID;
+            bpChainId = "supers-6";
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, PmcDeptID, PmcID, appendUserId);
+        }
         //公司別J07且需求類別勾選水產品(chkAquaProd=1)時,取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-4(副總經理級)
+        if (formData.FRM216.AquaProd.Equals("1") && formData.FRM216.ProdCompanyID.Equals("J07") && formData.FRM216.ProdDeptID.Equals("2")) {
+            var pmcInfo = GetLongAquaProdJ07Pmc();
+            var PmcID = pmcInfo.PmcID;
+            var PmcDeptID = pmcInfo.PmcDeptID;
+            bpChainId = "supers-4";
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, PmcDeptID, PmcID, appendUserId);
+        }
         //公司別J07且需求類別勾選水產品(chkAquaProd=1)時,取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-4(副總經理級
+        if (formData.FRM216.AquaProd.Equals("1") && formData.FRM216.ProdCompanyID.Equals("J07") && formData.FRM216.ProdDeptID.Equals("1"))
+        {
+            var pmcInfo = GetMidoAquaProdJ07Pmc();
+            var PmcID = pmcInfo.PmcID;
+            var PmcDeptID = pmcInfo.PmcDeptID;
+            bpChainId = "supers-4";
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, PmcDeptID, PmcID, appendUserId);
+        }
         //公司別J07且需求類別勾選調理品(PrepFood=1)時,取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-4(副總經理級)」
-        List<int> pmcIds = new List<int>();
-        if (formData.FRM216.PrepFood.Equals("1"))
+        if (formData.FRM216.PrepFood.Equals("1") && formData.FRM216.ProdCompanyID.Equals("J07"))
         {
-            //pmcIds = GetR2_PmcIDsInStation(ee);
-            bpChainId = "supers-6";//公司別J17只會有B1央廚產線(R2表)
-
+            var pmcInfo = GetMidoPrepFoodJ07Pmc();
+            var PmcID = pmcInfo.PmcID;
+            var PmcDeptID = pmcInfo.PmcDeptID;
+            bpChainId = "supers-4";
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, PmcDeptID, PmcID, appendUserId);
         }
 
-        if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z") || formData.APP_EFORM_COMMON.Cocode.StartsWith("P"))
-        {
-            //if (formData.FRM001.AreaId.Equals("1"))
-            //{
-            //    bpChainId = "supers-3";
-            //}
-            //else if (formData.FRM001.AreaId.Equals("2"))
-            //{
-            //    bpChainId = "supers-1";
-            //}
-        }
-        else if (formData.APP_EFORM_COMMON.Cocode.StartsWith("M"))
-        {
-            bpChainId = "supers-3";
-        }
-        else
-        {
-            bpChainId = "supers-1";
-        }
-
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
+   
+
+
+        //List<int> pmcIds = new List<int>();
+        //if (formData.FRM216.PrepFood.Equals("1"))
+        //{
+        //    //pmcIds = GetR2_PmcIDsInStation(ee);
+        //    bpChainId = "supers-6";//公司別J17只會有B1央廚產線(R2表)
+
+        //}
+
+       
+
+
     }
     //B1央廚產線-調理品
-    public string GetR2_PmcIDInStation(IExecutionEngine ee)
+    public B1PrepFoodJ17Info GetB1PrepFoodJ17Pmc()
     {
-        var sql = string.Format(@"
-                SELECT PmcID
-                FROM FRM216_R2
-                WHERE (Location ='B1央廚產線') AND (Status = 'Y') AND (ProdLine ='PrepFood') AND (CoCode ='J17')
- ");
-        var dataTable = ee.ExecuteDataTable(sql);
 
-        if (dataTable.Rows.Count > 0)
+        try
         {
-            var row = dataTable.Rows[0];
-            if (row["PmcID"] != DBNull.Value)
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
-                return row["PmcID"].ToString();
+                string sql = @"
+                SELECT PmcID, PmcDeptID
+                FROM FRM216_R2
+                WHERE (Location = @Location) AND (Status = @Status) AND (ProdLine = @ProdLine) AND (CoCode = @CoCode)";
+
+            var parameters = new Dictionary<string, object>
+            {
+                { "@Location", "B1央廚產線" },
+                { "@Status", "Y" },
+                { "@ProdLine", "PrepFood" },
+                { "@CoCode", "J17" }
+            };
+
+                var dataTable = ee.ExecuteDataTable(sql, parameters);
+
+                if (dataTable.Rows.Count > 0)
+                {
+                    var row = dataTable.Rows[0];
+                    if (row["PmcID"] != DBNull.Value && row["PmcDeptID"] != DBNull.Value)
+                    {
+                        return new B1PrepFoodJ17Info
+                        {
+                            PmcID = row["PmcID"].ToString(),
+                            PmcDeptID = row["PmcDeptID"].ToString()
+                        };
+                    }
+                }
             }
         }
+        catch (Exception ex)
+        {
+            // 处理异常，例如记录日志或报告错误
+        }
 
-        // 如果没有匹配的数据，您可以选择返回一个默认字符串，或者根据您的需求进行处理
-        return string.Empty; // 或者其他适当的默认字符串
+        return new B1PrepFoodJ17Info
+        {
+            PmcID = string.Empty,
+            PmcDeptID = string.Empty
+        }; // 如果没有匹配的数据或发生异常，返回默认值
     }
 
+    public class B1PrepFoodJ17Info
+    {
+        public string PmcID { get; set; }
+        public string PmcDeptID { get; set; }
+    }
+
+
+
+    //龍德廠-水產品
+    public LongAquaProdJ07Info GetLongAquaProdJ07Pmc()
+    {
+
+        try
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                string sql = @"
+                SELECT PmcID, PmcDeptID
+                FROM FRM216_R2
+                WHERE (Location = @Location) AND (Status = @Status) AND (ProdLine = @ProdLine) AND (CoCode = @CoCode)";
+
+                var parameters = new Dictionary<string, object>
+            {
+                { "@Location", "龍德廠" },
+                { "@Status", "Y" },
+                { "@ProdLine", "AquaProd" },
+                { "@CoCode", "J07" }
+            };
+
+                var dataTable = ee.ExecuteDataTable(sql, parameters);
+
+                if (dataTable.Rows.Count > 0)
+                {
+                    var row = dataTable.Rows[0];
+                    if (row["PmcID"] != DBNull.Value && row["PmcDeptID"] != DBNull.Value)
+                    {
+                        return new LongAquaProdJ07Info
+                        {
+                            PmcID = row["PmcID"].ToString(),
+                            PmcDeptID = row["PmcDeptID"].ToString()
+                        };
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // 处理异常，例如记录日志或报告错误
+        }
+
+        return new LongAquaProdJ07Info
+        {
+            PmcID = string.Empty,
+            PmcDeptID = string.Empty
+        }; // 如果没有匹配的数据或发生异常，返回默认值
+    }
+
+    public class LongAquaProdJ07Info
+    {
+        public string PmcID { get; set; }
+        public string PmcDeptID { get; set; }
+    }
+
+
+    //彌陀廠-水產品
+    public MidoAquaProdJ07Info GetMidoAquaProdJ07Pmc()
+    {
+
+        try
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                string sql = @"
+                SELECT PmcID, PmcDeptID
+                FROM FRM216_R2
+                WHERE (Location = @Location) AND (Status = @Status) AND (ProdLine = @ProdLine) AND (CoCode = @CoCode)";
+
+                var parameters = new Dictionary<string, object>
+            {
+                { "@Location", "彌陀廠" },
+                { "@Status", "Y" },
+                { "@ProdLine", "AquaProd" },
+                { "@CoCode", "J07" }
+            };
+
+                var dataTable = ee.ExecuteDataTable(sql, parameters);
+
+                if (dataTable.Rows.Count > 0)
+                {
+                    var row = dataTable.Rows[0];
+                    if (row["PmcID"] != DBNull.Value && row["PmcDeptID"] != DBNull.Value)
+                    {
+                        return new MidoAquaProdJ07Info
+                        {
+                            PmcID = row["PmcID"].ToString(),
+                            PmcDeptID = row["PmcDeptID"].ToString()
+                        };
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // 处理异常，例如记录日志或报告错误
+        }
+
+        return new MidoAquaProdJ07Info
+        {
+            PmcID = string.Empty,
+            PmcDeptID = string.Empty
+        }; // 如果没有匹配的数据或发生异常，返回默认值
+    }
+
+    public class MidoAquaProdJ07Info
+    {
+        public string PmcID { get; set; }
+        public string PmcDeptID { get; set; }
+    }
+
+
+    //彌陀廠-調理品
+    public MidoPrepFoodJ07Info GetMidoPrepFoodJ07Pmc()
+    {
+
+        try
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                string sql = @"
+                SELECT PmcID, PmcDeptID
+                FROM FRM216_R2
+                WHERE (Location = @Location) AND (Status = @Status) AND (ProdLine = @ProdLine) AND (CoCode = @CoCode)";
+
+                var parameters = new Dictionary<string, object>
+            {
+                { "@Location", "彌陀廠" },
+                { "@Status", "Y" },
+                { "@ProdLine", "PrepFood" },
+                { "@CoCode", "J07" }
+            };
+
+                var dataTable = ee.ExecuteDataTable(sql, parameters);
+
+                if (dataTable.Rows.Count > 0)
+                {
+                    var row = dataTable.Rows[0];
+                    if (row["PmcID"] != DBNull.Value && row["PmcDeptID"] != DBNull.Value)
+                    {
+                        return new MidoPrepFoodJ07Info
+                        {
+                            PmcID = row["PmcID"].ToString(),
+                            PmcDeptID = row["PmcDeptID"].ToString()
+                        };
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // 处理异常，例如记录日志或报告错误
+        }
+
+        return new MidoPrepFoodJ07Info
+        {
+            PmcID = string.Empty,
+            PmcDeptID = string.Empty
+        }; // 如果没有匹配的数据或发生异常，返回默认值
+    }
+
+    public class MidoPrepFoodJ07Info
+    {
+        public string PmcID { get; set; }
+        public string PmcDeptID { get; set; }
+    }
 
     /// <summary>
     /// 取得相關會簽人員的簽核資訊

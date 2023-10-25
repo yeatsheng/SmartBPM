@@ -99,7 +99,8 @@
 
         chkPrepProdBased.XDataBind = chkPrepProdBased.GetBPMBindingString(masterTable);
         chkPrepProdClickDesc.XDataBind = chkPrepProdClickDesc.GetBPMBindingString(masterTable);
-       
+        lblPrepProdDesc.XDataBind = lblPrepProdDesc.GetBPMBindingString(masterTable);
+        lblPrepProdRemark.XDataBind = lblPrepProdRemark.GetBPMBindingString(masterTable);
 
         lblInnerBagSize.XDataBind = lblInnerBagSize.GetBPMBindingString(masterTable);//內袋大小
         lblInnerBagColor.XDataBind = lblInnerBagColor.GetBPMBindingString(masterTable);//內袋顏色
@@ -269,7 +270,7 @@
                             <aspxform:XLabel ID="lblReqCompanyID" runat=server text=""></aspxform:XLabel>  
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "最晚交期日")%>
+                            <%=PageLangs.Get("EForm216_LastDelivDate", "最晚交期日")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XDateTimePicker ID="dtpLastDelivDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
@@ -291,7 +292,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm216_VisitCompany", "需求類別")%>
+                            <%=PageLangs.Get("EForm216_category", "需求類別")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XCheckBox ID="chkAquaProd" runat="server" checkedValue="1" class="form-check-input" Enabled="false"/>
@@ -301,7 +302,7 @@
 
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "需求類型")%>
+                            <%=PageLangs.Get("EForm216_type", "需求類型")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XCheckBox ID="chkOEM" runat="server" checkedValue="1" class="form-check-input" Enabled="false"/>
@@ -336,7 +337,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm216_VisitCompany", "CAS需求")%>
+                            <%=PageLangs.Get("EForm216_CASneed", "CAS需求")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblAquaProdCASReq" runat="server" HiddenInput="true"></aspxform:XLabel>                      
@@ -416,7 +417,7 @@
                             <aspxform:XCheckBox ID="chkPrepProdBased" runat="server" checkedValue="1" class="form-check-input" Enabled="false"/>
                              <aspxform:XCheckBox ID="chkPrepProdClickDesc" runat="server" checkedValue="1" class="form-check-input" Enabled="false"/>
                         <div class="w200-btn">
-                            <aspxform:XLabel ID="lblPrepProdDesc" runat="server" HiddenInput="true" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XLabel> 
+                            <uc3:ucHtmlText ID="lblPrepProdDesc" runat="server" />
                             </div>
                         </div>
                     </div>
@@ -425,7 +426,7 @@
                             <%=PageLangs.Get("EForm216_Remark", "備註")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblPrepProdRemark" runat="server" HiddenInput="true"></aspxform:XLabel> 
+                            <uc3:ucHtmlText ID="lblPrepProdRemark" runat="server" />
                         </div>
                     </div>
                 </div>

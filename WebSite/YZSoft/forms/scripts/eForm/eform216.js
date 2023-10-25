@@ -1,5 +1,5 @@
 ﻿var formId = "FRM216";
-$(document).ready(function () { 
+$(document).ready(function () {
 
 });
 
@@ -10,10 +10,10 @@ function DoTransaction(data) {
     //var bpStation = $("#hidBpStation").val();
 
     if (!validation(data)) return false;
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM216', 'DestinationUserD', resultData.DestinationUserD);
 
-    //var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);
-    //TOPCO.setFormValue('FRM216', 'DestinationUserD', resultData.DestinationUserD);
-    
 
     //if (bpStation === "") {
     //    TOPCO.setFormValue('FRM216', 'DestinationUserB', resultData.cosignusers);
@@ -31,7 +31,7 @@ function validation(data) {
     var msgTRUE = '';
     var frm216 = data['FormData']['FRM216'];
 
-    if (frm216['AquaProd'] == '0' ) {
+    if (frm216['AquaProd'] == '0') {
         if (frm216['PrepFood'] == '0') {
             msg += (validateMsg['CheckPrepFoodValue'] + '\n');
             result = false;
@@ -88,11 +88,11 @@ function validation(data) {
             result = false;
         }
 
-        
+
 
     }
     else if (frm216['PrepFood'] == '1' && frm216['processing'] == '1') {//PrepFood調理+加工processing
-        
+
         if (frm216['FinProdName'] == '') {
             msg += (validateMsg['txtFinProdNameValue'] + '\n');
             result = false;
@@ -109,28 +109,28 @@ function validation(data) {
             msg += (validateMsg['chooseCASValue'] + '\n');
             result = false;
         }
-        
+
     }
     else {
 
     }
 
     //其餘必填欄位
-    
+
     if (frm216['AquaProdClickDesc'] == '1') {
         if (frm216['AquaProdDesc'] == '') {
             msg += (validateMsg['txtAquaProdDescValue'] + '\n');
             result = false;
         }
     }
-    
+
     if (frm216['PrepProdClickDesc'] == '1') {
         if (frm216['PrepProdDesc'] == '') {
             msg += (validateMsg['txtAquaProdDescValue'] + '\n');
             result = false;
         }
     }
-    
+
     if (frm216['PrepOEMProdClickDesc'] == '1') {
         if (frm216['PrepOEMProdDesc'] == '') {
             msg += (validateMsg['txtAquaProdDescValue'] + '\n');
@@ -201,7 +201,7 @@ function validation(data) {
 
     if (msg != '') alert(msg + msgTRUE);
 
-    return msg == '' ;
+    return msg == '';
 }
 
 
@@ -372,7 +372,7 @@ function PrepFoodValueChange(val, e, target) {//調理
         var checkboxalert = valueText["checkboxalert"];
         chkPrepFood.checked = false;
         alert(checkboxalert);
-        
+
         return false;
     }
 
@@ -446,7 +446,7 @@ function OEMValueChange(val, e, target) {//代工
         document.getElementById("div_change21").style.display = "none";
 
     }
-    else { 
+    else {
     }
 
     if (chkPrepFood.checked && val == "" && chkprocessing.checked) {//調理 + 代工val=空 檢查加工=1

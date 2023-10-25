@@ -9,6 +9,7 @@ public class Form216Data : BaseFormData
     public List<FRM216_D2> FRM216_D2 { get; set; }
     public List<FRM216_D3> FRM216_D3 { get; set; }
     public List<FRM216_D4> FRM216_D4 { get; set; }
+    public List<FRM216_D5> FRM216_D5 { get; set; }
 
 
 }

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+﻿ <%@ Page Language="C#" Inherits="BaseForm" %>
 
 <%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
@@ -359,7 +359,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform216.js?20231024001"></script>
+     <script src="../../scripts/eForm/eform216.js?20231025002"></script>
 <style>
 .pink-background {
         background-color: #f8d7da;
@@ -414,7 +414,7 @@
                             <aspxform:XLabel ID="lblReqCompanyID" runat=server text=""></aspxform:XLabel>  
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "最晚交期日")%>
+                            <%=PageLangs.Get("EForm216_LastDelivDate", "最晚交期日")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XDateTimePicker ID="dtpLastDelivDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -438,7 +438,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm216_VisitCompany", "需求類別")%>
+                            <%=PageLangs.Get("EForm216_category", "需求類別")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XCheckBox ID="chkAquaProd" runat="server" checkedValue="1" class="form-check-input" />
@@ -448,7 +448,7 @@
 
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "需求類型")%>
+                            <%=PageLangs.Get("EForm216_type", "需求類型")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XCheckBox ID="chkOEM" runat="server" checkedValue="1" class="form-check-input" />
@@ -484,7 +484,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm216_VisitCompany", "CAS需求")%>
+                            <%=PageLangs.Get("EForm216_CASneed", "CAS需求")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                                 <aspxform:XDropDownList ID="ddlAquaProdCASReqID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
