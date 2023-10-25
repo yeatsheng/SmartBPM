@@ -466,7 +466,7 @@
                                                 <aspxform:XLabel ID="lblB2BNameTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <div id="divAtcB2BNameData" class="w-100 d-flex align-items-center">
+                                                <div id="divAtcB2BNameData" class="w-100 d-flex align-items-center select-tb">
                                                     <uc3:UcAtcB2BNameInfo runat="server" ID="UcAtcB2BNameInfo" />
                                                 </div>
                                                 <aspxform:XTextBox ID="atcB2BName" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -548,7 +548,7 @@
                                         <%--異動前窗口人員、異動前窗口Email--%>
                                         <div class="row TBborder" runat="server" id="dviContactEmpName">
                                             <%--異動前-異動前窗口人員--%>
-                                            <div class="col-2 Title bg-gray  d-flex align-items-center">
+                                            <div class="col-2 Title bg-gray d-flex align-items-center">
                                                 <span id="lblContactEmpNameTitle2" class="fw-bold">
                                                     <font id="lblContactEmpNameTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblContactEmpNameTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblContactEmpNameTitle2", "窗口人員")%>
                                                 </span>
@@ -576,7 +576,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <div id="divAtcChangeContact" class="w-100 d-flex align-items-center">
+                                                <div id="divAtcChangeContact" class="w-100 d-flex align-items-center select-tb">
                                                     <uc3:UcAtcChangeContact runat="server" ID="UcAtcChangeContact" />
                                                 </div>
                                                 <aspxform:XTextBox ID="hidChangeContactEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>

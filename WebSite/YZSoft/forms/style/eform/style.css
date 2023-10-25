@@ -948,9 +948,13 @@ body {
     padding: 20px;
 }
 
+.select-tb table{
+    padding-left: 8px !important;
+}
+
 /*控件對應*/
 .ac-DropDownSpanStyle-Normal {
-    display: block;
+    /*    display: block;
     width: 18px;
     height: 18px;
     cursor: pointer;
@@ -958,7 +962,7 @@ body {
     background-repeat: no-repeat;
     background-position: center center;
     cursor: pointer;
-    position: relative;
+    position: relative;*/
     background-image: none !important;
     /*background-image: url(WebResource.axd?d=NpnQtV00Co_qM5cKMW9KSznyOx78p0GFfCr0RPKNFuBPpZItFN4QsGzltGyb2A22H3cXqSd5xPCtQa3zMJ5bDY6JyK1eqACrMDZpoX8OY7QUUT_3KT60KaRCvm6mnumSHpyW4W7yBXRNPwJUJ7r9PoZ4ettPkB1VQ9Tc0n1iKNrT5xws0&t=637850240104193983);*/
 }
@@ -967,12 +971,13 @@ body {
         content: "\f078";
         font-family: "Font Awesome 5 Free";
         font-weight: 900;
-        font-size: 14px;
-        position: absolute;
+        font-size: 12px;
+        margin-right: 4px;
+/*        position: absolute;
         right: 6px;
         top: 50%;
         -webkit-transform: translateY(-50%);
-        transform: translateY(-50%);
+        transform: translateY(-50%);*/
     }
 
 .yz-xform-field-cnt .yz-xform-field-wrap {
