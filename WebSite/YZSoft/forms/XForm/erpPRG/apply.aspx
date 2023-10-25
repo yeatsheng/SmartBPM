@@ -62,6 +62,7 @@
             <div>
             </div>
         </div>
+        <uc3:loading ID="Loading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnsReady.push(function () {
 
@@ -78,6 +79,7 @@
                     docType: data.DocType,
                 };
                 TOPCO.showLoading(true);
+              
                 $.ajax({
                     type: 'Get',
                     url: '../../Handlers/erpPRG.ashx?DateFormat=text&method=View',
