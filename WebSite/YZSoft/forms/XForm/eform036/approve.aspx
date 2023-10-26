@@ -105,6 +105,12 @@
             }
         }
 
+        //先呼叫一次假的API，避免後面確認異動資料過久
+        if (bpStation.Equals("D") && formData.FRM036.SystemId.Equals("3"))
+        {
+            srv.ChangeReportDate(LoginUser, LoginUser.CoCode, "", "");
+        }
+
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {

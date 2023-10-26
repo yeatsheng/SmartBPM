@@ -1399,7 +1399,7 @@ public class FRM036Service
 
     #region 日報、建越工程日誌、蘇州工程日誌異動資料API
     //異動日期API
-    private string ChangeReportDate(UserInfoModel loginUser,string cocode, string reportno, string changedate)
+    public string ChangeReportDate(UserInfoModel loginUser,string cocode, string reportno, string changedate)
     {
         var result = string.Empty;
         var _commonSrv = new CommonService();
