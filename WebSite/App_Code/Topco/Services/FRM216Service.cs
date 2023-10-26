@@ -34,6 +34,7 @@ public class FRM216Service
 
 
         var PrepFood = formData.FRM216.PrepFood;
+        var ProdDeptID = formData.FRM216.ProdDeptID;//生產單位
         //把ApplyDeptNO替換成生管部門(PmcDeptID)、APP_EFORM_COMMON.ApplyEmpNoc換成生管角色(PmcID)
         // 生產公司別ddlProdCompanyID、生產單位產線ddlProdDeptID(ProdDeptID=1,彌陀)(ProdDeptID=龍德)
 

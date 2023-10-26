@@ -7,13 +7,21 @@ function DoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
 
-    //var bpStation = $("#hidBpStation").val();
+    var bpStation = $("#hidBpStation").val();
 
     if (!validation(data)) return false;
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);
+
     TOPCO.setFormValue('FRM216', 'DestinationUserD', resultData.DestinationUserD);
 
+    if (bpStation === "") {
+        TOPCO.setFormValue('FRM216', 'DestinationUserB', resultData.cosignusers);
+    }
+    //TOPCO.setFormValue('FRM216', 'ContactLeaderBPRoleID', PhotographyLeader);
+
+    //TOPCO.setFormValue('FRM216', 'ReqDept', LoginUser.CoAbbv);
+    //TOPCO.setFormValue('FRM216', 'ReqDeptID', LoginUser.Cocode);
 
     //if (bpStation === "") {
     //    TOPCO.setFormValue('FRM216', 'DestinationUserB', resultData.cosignusers);
@@ -116,7 +124,10 @@ function validation(data) {
     }
 
     //其餘必填欄位
-
+    if (frm216['ExpCompleteDate'] == '') {
+        msg += (validateMsg['dtpExpCompleteDateValue'] + '\n');
+        result = false;
+    }
     if (frm216['AquaProdClickDesc'] == '1') {
         if (frm216['AquaProdDesc'] == '') {
             msg += (validateMsg['txtAquaProdDescValue'] + '\n');

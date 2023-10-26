@@ -32,7 +32,7 @@
         var CoAbbv = LoginUser.CoAbbv;
         var CoCode = LoginUser.CoCode;
         lblReqDept.Text = CoAbbv;
-        lblReqCompanyID.Text = CoAbbv;
+        lblReqCompanyID.Text = CoCode;
 
         // 多國語處理
         InitializeLang();
@@ -52,8 +52,10 @@
         chkPrepOEMProdClickDesc.Text = PageLangs.Get("EForm216_ProdClickDesc", "說明：");
         
         #region BPM綁定主表資料欄位
-        lblProdCompany.XDataBind = lblProdCompany.GetBPMBindingString(masterTable);;
+        lblProdCompany.XDataBind = lblProdCompany.GetBPMBindingString(masterTable);
+        hidProdCompanyID.XDataBind = hidProdCompanyID.GetBPMBindingString(masterTable);
         lblProdDept.XDataBind = lblProdDept.GetBPMBindingString(masterTable);
+        hidProdDeptID.XDataBind = hidProdDeptID.GetBPMBindingString(masterTable);
         lblMatSource.XDataBind = lblMatSource.GetBPMBindingString(masterTable);
         lblAquaProdCASReq.XDataBind = lblAquaProdCASReq.GetBPMBindingString(masterTable);
         lblPriceUnit.XDataBind = lblPriceUnit.GetBPMBindingString(masterTable);
@@ -216,7 +218,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform216.js?20231024001"></script>
+    <script src="../../scripts/eForm/eform216.js?20231026001"></script>
     <style>
         .pink-background {
                 background-color: #f8d7da;
@@ -282,12 +284,16 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblProdCompany" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidProdCompanyID" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
+
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm216_ProdDept", "生產單位")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblProdDept" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidProdDeptID" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
+
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -964,10 +970,12 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return DoTransaction(data);
 		};
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return DoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
@@ -982,7 +990,7 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
 		};
-    </script>
+        </script>
     </form>
 </body>
 </html>

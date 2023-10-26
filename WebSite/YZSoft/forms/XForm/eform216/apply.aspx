@@ -31,7 +31,7 @@
         var CoAbbv = LoginUser.CoAbbv;
         var CoCode = LoginUser.CoCode;
         lblReqDept.Text = CoAbbv;
-        lblReqCompanyID.Text = CoAbbv;
+        lblReqCompanyID.Text = CoCode;
 
         // 多國語處理
         InitializeLang();
@@ -64,8 +64,8 @@
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
         {
             //lblReqDeptID.XDataBind = lblReqDeptID.GetBPMBindingString(masterTable);
-            //lblReqDept.XDataBind = lblReqDept.GetBPMBindingString(masterTable);
-            //lblReqCompanyID.XDataBind = lblReqCompanyID.GetBPMBindingString(masterTable);
+            lblReqDept.XDataBind = lblReqDept.GetBPMBindingString(masterTable);
+            lblReqCompanyID.XDataBind = lblReqCompanyID.GetBPMBindingString(masterTable);
             //生產公司別
             ddlProdCompanyID.XDataBind = ddlProdCompanyID.GetBPMBindingString(masterTable);
             hidProdCompany.XDataBind = hidProdCompany.GetBPMBindingString(masterTable);
@@ -264,7 +264,7 @@
 
         hidAquaProd.HiddenExpress = string.Format("javascript('AquaProdValueChange',{0})", chkAquaProd.XDataBind);//水產品
         hidPrepFood.HiddenExpress = string.Format("javascript('PrepFoodValueChange',{0})", chkPrepFood.XDataBind);//調理品
-        
+
         hidOEM.HiddenExpress = string.Format("javascript('OEMValueChange',{0})", chkOEM.XDataBind);//代工
         hidprocessing.HiddenExpress = string.Format("javascript('processingValueChange',{0})", chkprocessing.XDataBind);//加工
 
@@ -285,7 +285,7 @@
         tableD1.SetGridAttr(d1Table);
         txtReqFinProdName.XDataBind = txtReqFinProdName.GetBPMBindingString(d1Table);
         txtReqSpec.XDataBind = txtReqSpec.GetBPMBindingString(d1Table);
-        
+
         txtReqFinQty.XDataBind = txtReqFinQty.GetBPMBindingString(d1Table);
         txtReqAccRange.XDataBind = txtReqAccRange.GetBPMBindingString(d1Table);
         txtReqSalesTarget.XDataBind = txtReqSalesTarget.GetBPMBindingString(d1Table);
@@ -359,7 +359,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform216.js?20231025002"></script>
+     <script src="../../scripts/eForm/eform216.js?20231026002"></script>
 <style>
 .pink-background {
         background-color: #f8d7da;
@@ -1334,6 +1334,7 @@
             ddlCustLabelIDValue: '<%= PageLangs.Get("eform216_CustLabelIDValue", "客供標籤必填")%>',
             ddlEightNutriIDValue: '<%= PageLangs.Get("eform216_EightNutriIDValue", "八大營養標示代送檢驗必填必填")%>',
             chkPrepOEMProdBasedValue: '<%= PageLangs.Get("eform216_PrepOEMProdBasedValue", "期望加工與生產方式(含主產出與副產品)必填")%>',
+            dtpExpCompleteDateValue: '<%= PageLangs.Get("eform216_ExpCompleteDateValue", "期望完成日必填")%>',
             txtAquaProdDescValue: '<%= PageLangs.Get("eform216_AquaProdDescValue", "請填寫:期望加工與生產方式-說明")%>',
 
             txtReqSalesTargetValue: '<%= PageLangs.Get("eform216_ReqSalesTargetValue", "銷售對象必填")%>',
