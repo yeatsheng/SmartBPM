@@ -1130,6 +1130,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
             else
                 $(labelsource).find('span').text(sourcedata);
             $(target).find('select').append($('<option>').val(resultmemojob.values().next().value.serino).text(resultmemojob.values().next().value.workmemojobdata).attr('serino', resultmemojob.values().next().value.serino));
+            $(target).parent().find('#hidReportSeriNo input').val(resultmemojob.values().next().value.serino);
         }
     }
     if (val == '7') {
@@ -1167,6 +1168,7 @@ function GetWorkItemData(val, sourcedata, oldjobtype, oldworktype, reportserino,
                 else
                     $(labelsource).find('span').text(sourcedata);
                 $(target).find('select').append($('<option>').val(resultmemomate.values().next().value.serino).text(resultmemomate.values().next().value.workmemomatedata).attr('serino', resultmemomate.values().next().value.serino));
+                $(target).parent().find('#hidReportSeriNo input').val(resultmemomate.values().next().value.serino);
             }
         }        
     }   
