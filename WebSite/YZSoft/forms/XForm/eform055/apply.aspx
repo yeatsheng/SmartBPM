@@ -23,7 +23,7 @@
         var d1Table = "FRM055_D1";
         var srv = new FRM055Service(_dbSrv);
 
-        uceFormHeader.FormName = PageLangs.Get("eform055_FormName", "績效主管調整表");
+        uceFormHeader.FormName = PageLangs.Get("eform055_FormName", "績效考核調整表");
 
         txtYear.XDataBind = txtYear.GetBPMBindingString(masterTable);
         txtHelf.XDataBind = txtHelf.GetBPMBindingString(masterTable);
@@ -306,7 +306,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform055.js?20230905001"></script>
+    <script src="../../scripts/eForm/eform055.js?20231026001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -738,6 +738,9 @@
                     diffDistribu(groups[i].id.replace('deptlist_', ''));
                 }
             });
+            Common = {
+                FormTitle: '<%= PageLangs.Get("eform055_FormName","績效考核調整表") %>'
+            };
             resultMsg = {
                 DMB005Success:'<%= PageLangs.Get("eform055_update_dmb005_success","儲存成功!") %>',
                 DMB005Failed:'<%= PageLangs.Get("eform055_update_dmb005_failed","儲存失敗!") %>',

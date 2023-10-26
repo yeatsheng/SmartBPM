@@ -23,7 +23,7 @@
         var d1Table = "FRM055_D1";
         var srv = new FRM055Service(_dbSrv);
 
-        uceFormHeader.FormName = PageLangs.Get("eform055_FormName", "績效主管調整表");
+        uceFormHeader.FormName = PageLangs.Get("eform055_FormName", "績效考核調整表");
 
         PageInit(srv);
     }
@@ -281,7 +281,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform055.js?20230905001"></script>
+    <script src="../../scripts/eForm/eform055.js?20231026001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -619,6 +619,9 @@
                     diffDistribu(groups[i].id.replace('deptlist_', ''));
                 }
             });
+            Common = {
+                FormTitle: '<%= PageLangs.Get("eform055_FormName","績效考核調整表") %>'
+            };
             grade_langs = {
                 grade_A_double_plus: '<%= PageLangs.Get("eform_evaluation_A_double_plus","優") %>',
                 grade_A_plus: '<%= PageLangs.Get("eform_evaluation_A_plus","甲上") %>',
