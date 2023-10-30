@@ -224,16 +224,16 @@
                                     </thead>
                                     <tbody>
                                         <tr class="">
-                                            <td class="align-middle text-left">
+                                            <td class="align-middle text-left text-break">
                                                 <aspxform:XLabel ID="hidB2BName" runat="server"></aspxform:XLabel>
                                             </td>
-                                            <td class="align-middle text-left">
+                                            <td class="align-middle text-left text-break">
                                                 <aspxform:XLabel ID="hidB2BUrl" runat="server"></aspxform:XLabel>
                                             </td>
-                                            <td class="align-middle text-center">
+                                            <td class="align-middle text-center text-break">
                                                 <aspxform:XLabel ID="hidAccountName" runat="server"></aspxform:XLabel>
                                             </td>
-                                            <td class="align-middle text-center">
+                                            <td class="align-middle text-center text-break">
                                                 <aspxform:XLabel ID="hidSubAccountName" runat="server"></aspxform:XLabel>
                                             </td>
                                         </tr>
