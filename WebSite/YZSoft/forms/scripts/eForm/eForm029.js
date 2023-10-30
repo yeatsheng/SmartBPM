@@ -50,6 +50,7 @@ $(document).ready(function () {
             var loadedData = Ext.decode(tempData);
             loadedData.FRM029.HasReceiver = "N";
             loadedData.FRM029.AssignReceivers = "";
+            loadedData.FRM029.ReceiverAttachFiles = data.FormData.FRM029.ReceiverAttachFiles;
 
             if (bpStation == "B" || bpStation == "G") {
                 var assignReceivers = [];
@@ -1111,7 +1112,7 @@ function showCoCodeColumns() {
 function showExpDateRow() {
     var systemId = $("#ddlSystemId").val();
     var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
-    var showExpDateTitleKey = $("#ddlSystemId").find("option:selected").attr("expdatetitlekey");
+    var showExpDateTitleText = $("#ddlSystemId").find("option:selected").attr("expdatetitletext");
     var defaultmonth = parseInt($("#ddlSystemId").find("option:selected").attr("defaultexpmonths"), 10);
     var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
 
@@ -1129,11 +1130,12 @@ function showExpDateRow() {
         setExpDate(defaultmonth);
         $("#divExpDate").show();
 
-        if (showExpDateTitleKey == "0") {
+        if (showExpDateTitleText == "") {
             $("#pExpDataTip").hide();
         }
         else {
             $("#pExpDataTip").show();
+            $("#pExpDataTip").html(showExpDateTitleText);
         }
 
         if (showExpDateType == "2") {
