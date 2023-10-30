@@ -57,7 +57,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform057.js?20231018002"></script>
+    <script src="../../scripts/eForm/eform057.js?20231026001"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -224,6 +224,9 @@
                     }
                 }
             });
+            Common = {
+                FormTitle: '<%= PageLangs.Get("eform057_FormName", "績效主管評分表") %>'
+            };
             validateMsg = {
                 txtScoreValue: '<%= PageLangs.Get("eform057_validate_score","考核評分未填寫！") %>',
                 CommentRequired: '<%= PageLangs.Get("eform057_validate_comment","考核評等為甲以上需要填寫說明！") %>',

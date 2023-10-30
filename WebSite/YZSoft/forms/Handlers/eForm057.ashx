@@ -123,7 +123,7 @@ public class eForm057 : YZServiceHandler
     }
     private void UpdateFormStatus(IExecutionEngine ee, Form057Data formData, string status)
     {
-        var sql = @"update EVALUATION_FORMID_MAPPING set Status = :status, FormInstID = @FormInstID where BatchName = 'eform057Batch' and Cocode = @Cocode and EmpNo = @EmpNo  and Obj_year = @Obj_year and Obj_ver = @Obj_ver";
+        var sql = @"update EVALUATION_FORMID_MAPPING set Status = @status, FormInstID = @FormInstID where BatchName = 'eform057Batch' and Cocode = @Cocode and EmpNo = @EmpNo  and Obj_year = @Obj_year and Obj_ver = @Obj_ver";
         var sqlParams = new
         {
             Cocode = formData.FRM057.CoCode,
