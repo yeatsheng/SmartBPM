@@ -1,7 +1,4 @@
 ﻿var formId = "FRM216";
-$(document).ready(function () {
-
-});
 
 function DoTransaction(data) {
     debugger;
@@ -18,15 +15,6 @@ function DoTransaction(data) {
     if (bpStation === "") {
         TOPCO.setFormValue('FRM216', 'DestinationUserB', resultData.cosignusers);
     }
-    //TOPCO.setFormValue('FRM216', 'ContactLeaderBPRoleID', PhotographyLeader);
-
-    //TOPCO.setFormValue('FRM216', 'ReqDept', LoginUser.CoAbbv);
-    //TOPCO.setFormValue('FRM216', 'ReqDeptID', LoginUser.Cocode);
-
-    //if (bpStation === "") {
-    //    TOPCO.setFormValue('FRM216', 'DestinationUserB', resultData.cosignusers);
-    //}
-
 
     return true;
 }
@@ -215,33 +203,6 @@ function validation(data) {
     return msg == '';
 }
 
-
-//function formatTripDate(dateValue) {
-//    var date = new Date(dateValue);
-//    var year = date.getFullYear();
-//    var month = String(date.getMonth() + 1).padStart(2, '0');
-//    var day = String(date.getDate()).padStart(2, '0');
-//    return year + '/' + month + '/' + day;
-//}
-
-////格式化日期字串為yyyy-MM-dd
-//function formatInputDate(date) {
-//    var year = date.getFullYear();
-//    var mon = date.getMonth() + 1;
-//    var day = date.getDate();
-
-//    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
-//}
-//function GetFormatDate(val, stre, el) {
-//    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
-//    return false;
-//}
-////ex
-//function SystemValueChange(val, e, target) {
-//    $(target).find('input').val($(target).parent().find('select option:selected').text());
-//    return true;
-//}
-
 function ProdCompanyIDValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
@@ -330,7 +291,6 @@ function CustTempZoneIDValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
-//測試chhk傳值AquaProd
 function AquaProdValueChange(val, e, target) {//水產
     debugger;
     const chkOEM = document.getElementById("ext-26");//代工
@@ -356,7 +316,8 @@ function AquaProdValueChange(val, e, target) {//水產
         document.getElementById("div_change33").style.display = "none";
 
     }
-    else if (chkprocessing.checked && val == "1") {//水產 加工
+    if (chkprocessing.checked && val == "1") {//水產 加工
+        //不使用else if 可以在上面條件先全部隱藏，這個判斷加工有勾選在開啟一個div
         document.getElementById("div_change1").style.display = "block";
         document.getElementById("div_change2").style.display = "none";
         document.getElementById("div_change3").style.display = "none";
@@ -365,9 +326,7 @@ function AquaProdValueChange(val, e, target) {//水產
         document.getElementById("div_change32").style.display = "none";
         document.getElementById("div_change33").style.display = "none";
     }
-    else {
-
-    }
+    
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;

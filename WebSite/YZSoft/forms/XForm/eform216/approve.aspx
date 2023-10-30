@@ -29,10 +29,10 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         hidBpStation.Value = bpStation;
-        var CoAbbv = LoginUser.CoAbbv;
-        var CoCode = LoginUser.CoCode;
-        lblReqDept.Text = CoAbbv;
-        lblReqCompanyID.Text = CoCode;
+        //var CoAbbv = LoginUser.CoAbbv;
+        //var CoCode = LoginUser.CoCode;
+        //lblReqDept.Text = CoAbbv;
+        //lblReqCompanyID.Text = CoCode;
 
         // 多國語處理
         InitializeLang();
@@ -50,8 +50,10 @@
         //調理品代工
         chkPrepOEMProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");
         chkPrepOEMProdClickDesc.Text = PageLangs.Get("EForm216_ProdClickDesc", "說明：");
-        
+
         #region BPM綁定主表資料欄位
+        lblReqDept.XDataBind = lblReqDept.GetBPMBindingString(masterTable);//需求單位
+        lblReqCompany.XDataBind = lblReqCompany.GetBPMBindingString(masterTable);//需求公司別
         lblProdCompany.XDataBind = lblProdCompany.GetBPMBindingString(masterTable);
         hidProdCompanyID.XDataBind = hidProdCompanyID.GetBPMBindingString(masterTable);
         lblProdDept.XDataBind = lblProdDept.GetBPMBindingString(masterTable);
@@ -96,7 +98,7 @@
         chkAquaProdBased.XDataBind = chkAquaProdBased.GetBPMBindingString(masterTable);
         chkAquaProdClickDesc.XDataBind = chkAquaProdClickDesc.GetBPMBindingString(masterTable);
 
-        
+
 
 
         chkPrepProdBased.XDataBind = chkPrepProdBased.GetBPMBindingString(masterTable);
@@ -127,7 +129,7 @@
 
         hidAquaProd.HiddenExpress = string.Format("javascript('AquaProdValueChange',{0})", chkAquaProd.XDataBind);//水產品
         hidPrepFood.HiddenExpress = string.Format("javascript('PrepFoodValueChange',{0})", chkPrepFood.XDataBind);//調理品
-        
+
         hidOEM.HiddenExpress = string.Format("javascript('OEMValueChange',{0})", chkOEM.XDataBind);//代工
         hidprocessing.HiddenExpress = string.Format("javascript('processingValueChange',{0})", chkprocessing.XDataBind);//加工
         #endregion
@@ -247,7 +249,7 @@
             </HEADER>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR1" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR1" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
 
                     <div class="row TBborder">
@@ -269,7 +271,7 @@
                             <%=PageLangs.Get("EForm216_ReqCompany", "需求公司別")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XLabel ID="lblReqCompanyID" runat=server text=""></aspxform:XLabel>  
+                            <aspxform:XLabel ID="lblReqCompany" runat=server text=""></aspxform:XLabel>  
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm216_LastDelivDate", "最晚交期日")%>
@@ -318,7 +320,14 @@
 
                         </div>
                     </div>
-
+                    <div style="display:none">
+                        <aspxform:XCheckBox ID="XCheckBox3" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox4" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox5" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox6" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox7" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox8" runat="server" />
+                        </div>
 
                     <div class="table-responsive-sm" id="div_change1" style="display:none;">
                       <div class="row TBborder">
@@ -379,7 +388,7 @@
                     <div class="table-responsive-sm" id="div_change2" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title green-background text-center">
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "調理品加工-需求資料")%>
+                            <%=PageLangs.Get("EForm216_PPRI", "調理品加工-需求資料")%>
                         </div>
                       </div>
 
@@ -409,7 +418,7 @@
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_PrepFoodCASReq", "CAS需求")%>
+                            <%=PageLangs.Get("EForm216_CASneed", "CAS需求")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblPrepFoodCASReq" runat="server" HiddenInput="true"></aspxform:XLabel> 
@@ -440,7 +449,7 @@
                     <div class="table-responsive-sm" id="div_change3" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title pink-background text-center">
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "調理品代工-需求資料")%>
+                            <%=PageLangs.Get("EForm216_CPORI", "調理品代工-需求資料")%>
                         </div>
                       </div>
                     <div class="row TBborder">
@@ -502,7 +511,6 @@
                         <div class="col-6 ContentA AlignL">
                             <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm216_label1", "詳如下方【客供原物料】說明")%>
-                            備註:檢驗費用為5000元(未稅)，檢驗單位收貨後7-10個工作天。
                         </div>
                         
                     </div>

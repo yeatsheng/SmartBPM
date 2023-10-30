@@ -28,10 +28,13 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         hidBpStation.Value = bpStation;
-        var CoAbbv = LoginUser.CoAbbv;
-        var CoCode = LoginUser.CoCode;
-        lblReqDept.Text = CoAbbv;
-        lblReqCompanyID.Text = CoCode;
+
+        lblReqDept.Text = LoginUser.UserDeptName;
+        hidReqDeptID.Text = LoginUser.UserDeptNo;
+        lblReqCompany.Text = LoginUser.CoAbbv;
+        hidReqCompanyID.Text = LoginUser.CoCode;
+
+
 
         // 多國語處理
         InitializeLang();
@@ -63,9 +66,13 @@
         #region BPM綁定主表資料欄位
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
         {
-            //lblReqDeptID.XDataBind = lblReqDeptID.GetBPMBindingString(masterTable);
+            //需求單位
             lblReqDept.XDataBind = lblReqDept.GetBPMBindingString(masterTable);
-            lblReqCompanyID.XDataBind = lblReqCompanyID.GetBPMBindingString(masterTable);
+            hidReqDeptID.XDataBind = hidReqDeptID.GetBPMBindingString(masterTable);
+            //需求公司別
+            lblReqCompany.XDataBind = lblReqCompany.GetBPMBindingString(masterTable);
+            hidReqCompanyID.XDataBind = hidReqCompanyID.GetBPMBindingString(masterTable);
+
             //生產公司別
             ddlProdCompanyID.XDataBind = ddlProdCompanyID.GetBPMBindingString(masterTable);
             hidProdCompany.XDataBind = hidProdCompany.GetBPMBindingString(masterTable);
@@ -359,7 +366,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform216.js?20231026002"></script>
+     <script src="../../scripts/eForm/eform216.js?20231027001"></script>
 <style>
 .pink-background {
         background-color: #f8d7da;
@@ -398,6 +405,7 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                        <aspxform:XLabel ID="lblReqDept" runat=server text=""></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidReqDeptID" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm216_ExpCompleteDate", "期望完成日")%>
@@ -411,7 +419,8 @@
                             <%=PageLangs.Get("EForm216_ReqCompany", "需求公司別")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XLabel ID="lblReqCompanyID" runat=server text=""></aspxform:XLabel>  
+                            <aspxform:XLabel ID="lblReqCompany" runat=server text=""></aspxform:XLabel>  
+                            <aspxform:XTextBox ID="hidReqCompanyID" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm216_LastDelivDate", "最晚交期日")%>
@@ -458,7 +467,14 @@
 
                         </div>
                     </div>
-
+                    <div style="display:none">
+                        <aspxform:XCheckBox ID="XCheckBox3" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox4" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox5" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox6" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox7" runat="server" />
+                        <aspxform:XCheckBox ID="XCheckBox8" runat="server" />
+                        </div>
 
                     <div class="table-responsive-sm" id="div_change1" style="display:none;">
                       <div class="row TBborder">
@@ -522,7 +538,7 @@
                     <div class="table-responsive-sm" id="div_change2" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title green-background text-center">
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "調理品加工-需求資料")%>
+                            <%=PageLangs.Get("EForm216_PPRI", "調理品加工-需求資料")%>
                         </div>
                       </div>
 
@@ -553,7 +569,7 @@
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_PrepFoodCASReq", "CAS需求")%>
+                            <%=PageLangs.Get("EForm216_CASneed", "CAS需求")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XDropDownList ID="ddlPrepFoodCASReqID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
@@ -585,7 +601,7 @@
                     <div class="table-responsive-sm" id="div_change3" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title pink-background text-center">
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "調理品代工-需求資料")%>
+                            <%=PageLangs.Get("EForm216_CPORI", "調理品代工-需求資料")%>
                         </div>
                       </div>
                     <div class="row TBborder">
@@ -650,8 +666,7 @@
                         </div>
                         <div class="col-6 ContentA AlignL">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_VisitCustomer", "詳如下方【客供原物料】說明")%>
-                            備註:檢驗費用為5000元(未稅)，檢驗單位收貨後7-10個工作天。
+                            <%=PageLangs.Get("EForm216_Details1", "詳如下方【客供原物料】說明")%>                    
                         </div>
                         
                     </div>
@@ -816,7 +831,7 @@
                         </tbody>
                     </table>
                         <div class="col-2 tr-box" id ="divAdd_change21" >
-                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD2" type="button" onclick="addD2Row();"><%= PageLangs.Get("eform216_AddedRevisions","新增") %></button>
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD2" type="button" onclick="addD2Row();"><%= PageLangs.Get("Add","新增") %></button>
                             </div>
                     </div> 
             
@@ -879,7 +894,7 @@
                         </tbody>
                     </table>
                         <div class="col-2 tr-box" id ="divAdd_change31">
-                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD3" type="button" onclick="addD3Row();"><%= PageLangs.Get("eform216_AddedRevisions","新增") %></button>
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD3" type="button" onclick="addD3Row();"><%= PageLangs.Get("Add","新增") %></button>
                             </div>
                     </div> 
 
@@ -934,7 +949,7 @@
                         </tbody>
                     </table>
                         <div class="col-2 tr-box" id ="divAdd_change32">
-                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD4" type="button" onclick="addD4Row();"><%= PageLangs.Get("eform216_AddedRevisions","新增") %></button>
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD4" type="button" onclick="addD4Row();"><%= PageLangs.Get("Add","新增") %></button>
                             </div>
                     </div> 
 
@@ -990,7 +1005,7 @@
                         </tbody>
                     </table>
                         <div class="col-2 tr-box" id ="divAdd_change33">
-                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD5" type="button" onclick="addD5Row();"><%= PageLangs.Get("eform216_AddedRevisions","新增") %></button>
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD5" type="button" onclick="addD5Row();"><%= PageLangs.Get("Add","新增") %></button>
                             </div>
                     </div> 
 
@@ -1314,7 +1329,7 @@
             return DoTransaction(data);
         }
         TOPCO.FnsReady.push(function () {
-
+            TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
         });
 
         //必填欄位
