@@ -172,7 +172,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230614001"></script>
+    <script src="../../scripts/eForm/eform205.js?20231026001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -574,6 +574,9 @@
 
             }
         });
+        Common = {
+            FormTitle: '<%= PageLangs.Get("eform205_FormName", "新人報到通知單") %>'
+        };
         validateMsg = {
             txtTopicValue: '<%= PageLangs.Get("eform205_validate_txtTopic","請填寫主旨") %>',
             txtDescContentValue: '<%= PageLangs.Get("eform205_validate_txtDescContent","請填寫意見") %>',
