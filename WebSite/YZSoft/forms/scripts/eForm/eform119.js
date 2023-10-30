@@ -32,7 +32,7 @@
 
 
                 var ContactEmpNoArray = $.map(frm119_D1, function (item) { return item.ContactEmpNo; })//取得物件的每個陣列值
-             
+
                 var resultDistinctArray = Array.from(new Set(ContactEmpNoArray));//排除重複的值
                 var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
                 //resultNullArray.push('04936');//離職測試
@@ -96,6 +96,8 @@
                         }
 
                     }
+
+                    frm119_D3[i]['B2BUrl'] = (frm119_D3[i]['B2BUrl']).replace('amp;', '');//解決url會被加入多於字串(&=>amp;)
                 }
 
             }
