@@ -480,7 +480,7 @@
                                                     <font id="lblContactEmailTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblContactEmailTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblContactEmailTitle2", "窗口Email")%>
                                                 </span>
                                             </div>
-                                            <div class="col-4 ContentB p-0">
+                                            <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblContactEmail" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
@@ -507,7 +507,7 @@
                                                     <font id="lblChangeContactEmailTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblChangeContactEmailTitle1", "異動後")%></font><%=PageLangs.Get("eform119_lblChangeContactEmailTitle2", "窗口Email")%>
                                                 </span>
                                             </div>
-                                            <div class="col-4 ContentB p-0">
+                                            <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblChangeContactEmail" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             </div>
                                         </div>
