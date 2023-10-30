@@ -14,6 +14,7 @@
             return false;
         }
     }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.APP_EFORM_COMMON.ApplyEmpName + ' : ' + Common['FormTitle']);
     return true;
 }
 function validation(data) {
@@ -64,6 +65,7 @@ function doTemporarySave(data) {
             alert(resultMsg["DMB005Failed"]);
         }
     }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.APP_EFORM_COMMON.ApplyEmpName + ' : ' + Common['FormTitle']);
     return true;
 }
 function checkDecimal(trigger) {
