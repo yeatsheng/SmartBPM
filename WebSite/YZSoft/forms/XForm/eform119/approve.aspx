@@ -210,7 +210,7 @@
                             <div class="col-2 Title bg-gray p-0">
                                 <aspxform:XLabel ID="lblB2BTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB table-responsive ">
+                            <div class="col-10 ContentB">
                                 <%--B2B帳號(可複選)明細表--%>
                                 <table class="table table-bordered B2BNameTable" id="tableD1" runat="server" style="width: 100%">
                                     <thead>
