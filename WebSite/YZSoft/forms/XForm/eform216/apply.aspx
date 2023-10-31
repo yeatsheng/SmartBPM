@@ -725,7 +725,7 @@
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqAccRange","允收範圍") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqSalesTarget","銷售對象") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqSalesSchedule","預計銷售日程") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqRemark","備註") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("EForm216_Remark","備註") %></th>
                             </tr>
 
                         </thead>
