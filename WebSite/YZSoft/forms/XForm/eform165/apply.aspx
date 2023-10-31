@@ -112,14 +112,14 @@
                                     <div class="Title RowStyle">
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div>
                                 </td>
-                                <td class="pt-0 pl-0 pb-0 pr-0">
+                                <td class="pt-0 pl-0 pb-0 pr-0" style="border-top:1px solid rgb(182, 182, 182);">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
                                             <span class="font-red">*</span>
                                             <%=PageLangs.Get("eform165_Nation", "國別")%>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <aspxform:XDropDownList ID="ddlPT_NationID" runat="server"></aspxform:XDropDownList>
+                                            <aspxform:XDropDownList ID="ddlPT_NationID" runat="server" CssClass="w-25"></aspxform:XDropDownList>
                                             <aspxform:XTextBox ID="hidPT_NationName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
@@ -155,7 +155,7 @@
                                             <span class="font-red">*</span>
                                             <%=PageLangs.Get("eform165_ManualName", "專利說明書")%>
                                         </div>
-                                        <div class="col-10 ContentB BrText">
+                                        <div class="col-10 ContentB BrText" style="display: block;">
                                             <aspxform:XTextBox ID="txtPT_ManualName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                             <p class="TableText font-red" style="margin-top: 9px;"><%=PageLangs.Get("eform165_Manual_Tip", "注意:此欄位填寫專利說明書的檔名，檔名需與附加檔案一致，檔案一律在附加檔案上傳")%></p>
                                         </div>

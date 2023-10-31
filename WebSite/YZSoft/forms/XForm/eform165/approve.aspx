@@ -100,7 +100,7 @@
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </div>
                                 </td>
-                                <td class="pt-0 pl-0 pb-0 pr-0">
+                                <td class="pt-0 pl-0 pb-0 pr-0" style="border-top:1px solid rgb(182, 182, 182);">
                                     <div class="row TBborder">
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("eform165_Nation", "國別")%>
@@ -137,7 +137,7 @@
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("eform165_ManualName", "專利說明書")%>
                                         </div>
-                                        <div class="col-10 ContentB BrText">
+                                        <div class="col-10 ContentB BrText" style="display: block;">
                                             <aspxform:XLabel ID="lblPT_ManualName" runat="server"></aspxform:XLabel>
                                         </div>
                                     </div>
