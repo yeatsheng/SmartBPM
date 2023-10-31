@@ -15,31 +15,56 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-     var masterTable = "FRM166";
-    uceFormHeader.FormName = PageLangs.Get("eform166_FormName", "專利核駁處理單");
-    lblAttachTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "新案申請單");
-    lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "申請人");
-    lblNationNameTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "國別");
-    lblNameTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "專利名稱");
-    lblInventorTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "發明人");
-    lblOwnerTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "所有權人");
-    lblManualNameTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "專利說明書");
-    lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "申請案號");
-    lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "官方意見書");
-    lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "意見");
-    lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項幣別");
-    //lblNoticeImportantTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項");
+        var masterTable = "FRM166";
+        var srv = new FRM166Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform166_FormName", "專利核駁處理單");
+        lblAttachTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "新案申請單");
+        lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "申請人");
+        lblNationNameTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "國別");
+        lblNameTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "專利名稱");
+        lblInventorTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "發明人");
+        lblOwnerTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "所有權人");
+        lblManualNameTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "專利說明書");
+        lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "申請案號");
+        lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "官方意見書");
+        lblOfficalDocNameNote.Text= PageLangs.Get("eform166_NoticeImportant", "注意：此欄位填寫官方意見書的檔名，檔名需與附加檔案一致，檔案一律在附加檔案上傳");
+        lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "意見");
+        lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項幣別");
+        //lblNoticeImportantTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項");
+        var CoCode = "";
+        var IPR_ID = "";
+        if (Request["CoCode"] != null)
+        {
+            CoCode = Request["CoCode"].ToString();
+        }
+        if (Request["IPR_ID"] != null)
+        {
+            IPR_ID= Request["IPR_ID"].ToString();
+        }
+        System.Data.DataTable DB165=srv.GetAttach(CoCode,IPR_ID);
+        if(DB165.Rows.Count>0)
+        {
+            lblAttach.InnerText = DB165.Rows[0]["FormName"].ToString();
+            lblNationName.InnerText = DB165.Rows[0]["PT_NationName"].ToString();
+            lblName.InnerText = DB165.Rows[0]["PT_Name"].ToString();
+            lblInventor.InnerText = DB165.Rows[0]["PT_Inventor"].ToString();
+            lblOwner.InnerText = DB165.Rows[0]["PT_Owner"].ToString();
+            lblManualName.InnerText = DB165.Rows[0]["PT_ManualName"].ToString();
 
+        }
+        var Clause = srv.GetROCurrency();
+
+
+
+        Bind(srv);
     }
-     /// <summary>
+    /// <summary>
     /// 資料繫結
     /// </summary>
     private void Bind(FRM166Service srv)
     {
-        atcAuditEmpno.DataSource = srv.GetAuditEmpno(LoginUser.CoCode);
-        atcAuditEmpno.DataBind();
-        atcAccompany.DataSource = srv.GetAccompany(LoginUser.CoCode);
-        atcAccompany.DataBind();
+        atcApplyEmpno.DataSource = srv.GetApplyEmpno();
+        atcApplyEmpno.DataBind();
     }
 
 </script>
@@ -86,9 +111,13 @@
                                      <label id="lblApplyEmpnoTitle" runat="server" />
                                  </td>
                                  <td class="col-10 TBborder text-left">
-                                     <aspxform:XDropDownList ID="ddlApplyEmpno" runat="server">
-                                             
-                                         </aspxform:XDropDownList>
+                                      <div class="col-2 text-left">
+                                     <cc1:AutoComplete ID="atcApplyEmpno" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec" >
+                                        <Columns>
+                                            <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="100px" />
+                                        </Columns>                                   
+                                    </cc1:AutoComplete>
+                                          </div>
                                          <aspxform:XTextBox ID="hidApplyEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
                                  </td>
@@ -156,6 +185,7 @@
                                     </td>
                                     <td class="col-10 TBborder text-left">
                                          <aspxform:XTextBox ID="txtOfficalDocName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" ></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblOfficalDocNameNote" runat="server" CssClass="TableText font-red"></aspxform:XLabel>
                                     </td>
                                 </tr>
                                    <tr class="bg-white text-center">
@@ -173,9 +203,11 @@
                                         <label id="lblROCurrencyTitle" runat="server" />
                                     </td>
                                     <td class="col-10 TBborder text-left">
+                                        <div class="col-3 text-left">
                                            <aspxform:XDropDownList ID="ddlROCurrency" runat="server">
            
                                            </aspxform:XDropDownList>
+                                            </div>
                                            <aspxform:XTextBox ID="hidROCurrency" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                        
                                     </td>

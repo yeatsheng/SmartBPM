@@ -32,5 +32,84 @@ public class FRM166Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-   
+    /// <summary>
+    /// 取得 資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetAttach(string cocode,string ipr_id)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                          with BPM as (
+                            SELECT d.FormInstID + ' '+ Folio as FormName,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl
+                            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+                            inner join [TOPCO_BPM].[dbo].FRM165 m on e.TaskID = m.TaskID
+                            inner join [TOPCO_BPM].[dbo].FRM165_D1 d on m.TaskID = d.TaskID
+                            WHERE d.Cocode = '{0}'  and IPR_ID = '{1}'
+                            ),
+                            K2 as (
+                            select d.FormInstID + ' '+ Folio as FormName,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl
+                            from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
+                            inner join [TOPCO_EFORM].[dbo].FRM165 m
+                            on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
+                            inner join [TOPCO_EFORM].[dbo].FRM165_D1 d
+                            on m.CoCode=d.CoCode and m.FormInstID=d.FormInstID
+                            WHERE eFormAction = N'START'  and eFormStatus = N'FILED' and d.Cocode = '{0}'  and IPR_ID = '{1}'
+                            )
+                            select * from BPM
+                            union
+                            select * from K2
+                                ", cocode, ipr_id);
+            dt = ee.ExecuteDataTable(sql);
+        }
+
+        return dt;
+    }
+    /// <summary>
+    /// 取得申請人 資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetApplyEmpno()
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+          
+
+            var sql = string.Format(@"SELECT a.empno, a.empnamec, a.cocode
+                            FROM dcd003$master a , dcd001$master b
+                            WHERE LENGTH (a.empno)>0 AND a.quitdate IS NULL AND a.estatus IN ('1','2')
+	                        AND a.CoCode = b.CoCode AND b.eip_active = 'Y'
+                            ORDER BY a.cocode,a.empno ASC
+                            ");
+            dt = ee.ExecuteDataTable(sql);
+        }
+
+        return dt;
+    }
+
+    /// <summary>
+    /// 取得幣別 資料
+    /// </summary>
+    /// <param name=""></param>
+    /// <returns></returns>
+    public DataTable GetROCurrency()
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+
+
+            var sql = string.Format(@"SELECT SID, CurrencyName
+                                    FROM [TOPCO_CONTRACT].[dbo].[IPR_CURRENCY]
+                            ");
+            dt = ee.ExecuteDataTable(sql);
+        }
+
+        return dt;
+    }
 }
