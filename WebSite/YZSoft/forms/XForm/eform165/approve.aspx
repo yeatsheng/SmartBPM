@@ -137,7 +137,7 @@
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("eform165_ManualName", "專利說明書")%>
                                         </div>
-                                        <div class="col-10 ContentB BrText" style="display: block;">
+                                        <div class="col-10 ContentB BrText">
                                             <aspxform:XLabel ID="lblPT_ManualName" runat="server"></aspxform:XLabel>
                                         </div>
                                     </div>
