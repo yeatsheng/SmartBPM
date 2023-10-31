@@ -29,7 +29,6 @@
         ddlPT_NationID.XDataBind = ddlPT_NationID.GetBPMBindingString(d1Table);
         hidPT_NationName.XDataBind = hidPT_NationName.GetBPMBindingString(d1Table);
         txtPT_Name.XDataBind = txtPT_Name.GetBPMBindingString(d1Table);
-        hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(d1Table);
         txtPT_Inventor.XDataBind = txtPT_Inventor.GetBPMBindingString(d1Table);
         txtPT_Owner.XDataBind = txtPT_Owner.GetBPMBindingString(d1Table);
         txtPT_ManualName.XDataBind = txtPT_ManualName.GetBPMBindingString(d1Table);
@@ -131,7 +130,6 @@
                                         </div>
                                         <div class="col-10 ContentB">
                                             <aspxform:XTextBox ID="txtPT_Name" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                            <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
