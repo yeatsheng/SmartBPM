@@ -375,7 +375,7 @@ public class FRM036Service
     public List<string> GetERPHistoryUsers(string cocode, string doctype,string docnos)
     {
         var dt = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
         {
             var sql = string.Format(@"with s as (select distinct s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = :cocode and doc_type = :doctype and s.eFormInstID = :docnos
             and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=s.cocode and doc_type=s.doc_type and eFormInstID=s.eFormInstID and eFormAction in('START','RESTART')))
@@ -600,7 +600,7 @@ public class FRM036Service
         }
         else if (systemid.Equals("1"))
         {
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
             {
                 sql = string.Format(@"select distinct a.doc_type || ' ' || b.doc_desc as doc_type_desc,a.doc_type, b.doc_desc
                       from APP_EFORM_HISTORY a, dcd802 b
@@ -685,7 +685,7 @@ public class FRM036Service
         }
         else if (type.Equals("1"))
         {
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
             {
                 sqlParams.StartDate = start.ToString("yyyyMMdd");
                 sqlParams.EndDate = end.ToString("yyyyMMdd");
@@ -751,7 +751,7 @@ public class FRM036Service
     /// <returns></returns>
     public DataTable GetCostCentre(string cocode)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
         {
             var sql = string.Format(@"select deptno,deptabbv,deptno||' '||deptabbv deptno_deptabbv,deptnamec,deptnamee
                       from dcd002 where cocode=:cocode and status='1' order by deptno");
