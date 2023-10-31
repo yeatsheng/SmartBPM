@@ -31,6 +31,16 @@
     //lblNoticeImportantTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項");
 
     }
+     /// <summary>
+    /// 資料繫結
+    /// </summary>
+    private void Bind(FRM166Service srv)
+    {
+        atcAuditEmpno.DataSource = srv.GetAuditEmpno(LoginUser.CoCode);
+        atcAuditEmpno.DataBind();
+        atcAccompany.DataSource = srv.GetAccompany(LoginUser.CoCode);
+        atcAccompany.DataBind();
+    }
 
 </script>
 <!DOCTYPE html>
