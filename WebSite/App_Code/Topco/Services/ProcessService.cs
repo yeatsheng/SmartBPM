@@ -228,7 +228,7 @@ public class ProcessService
         return GetNextUserId(users, initialUserId, currentUserId);
     }
     /// <summary>
-    /// 依照成本中心取得簽核流程資料
+    /// 依照成本中心取得簽核流程資料(WebERP)
     /// </summary>
     /// <param name="formid"></param>
     /// <param name="cocode">公司別</param>
@@ -239,7 +239,7 @@ public class ProcessService
         var initialUserId = GetLeader(cocode, cDeptno);
         var initialDeptno = GetDeptno(cocode, initialUserId);
 
-        return GetFoodChainAllUsers(formid: formid, cocode: cocode, bpChainId: bpChainId, initialDeptno: initialDeptno, initialUserId: initialUserId);
+        return GetFoodChainAllUsers(formid: formid, cocode: cocode, bpChainId: bpChainId, initialDeptno: initialDeptno, initialUserId: initialUserId, modeType: FoodChainModeType.WebERP);
     }
     /// <summary>
     /// 取得該申請人簽核流程資料
@@ -350,7 +350,9 @@ public class ProcessService
                 bpChainId: bpChainId,
                 initialDeptno: initialDeptno,
                 initialUserId: initialUserId,
-                currentUserId: currentUserId, appendUserId: appendUserId
+                currentUserId: currentUserId, 
+                appendUserId: appendUserId,
+                modeType: modeType
             );
 
             if (!string.IsNullOrEmpty(nextUser)) users.Add(nextUser);
