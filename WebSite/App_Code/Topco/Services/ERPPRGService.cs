@@ -1,7 +1,9 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
+using System.Security;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
@@ -22,7 +24,7 @@ public class ERPPRGService : TriggerEvent
     {
         _logSrv = new LogService();
         _dbSrv = new DbService();
-        _procSrv = new ProcessService();        
+        _procSrv = new ProcessService();
     }
     public ERPPRGService(IDbService dbSrv)
     {
@@ -137,7 +139,7 @@ public class ERPPRGService : TriggerEvent
     /// <returns></returns>
     public string GetAllUsersInStationM(DPU151 master)
     {
-        var isGetM = GetSetting(master.COCODE, "ASSET_MEMBER");
+        var isGetM = GetSetting(master.COCODE, "IS_TO_ASSET");
 
         if (isGetM == "Y") return GetSetting(master.COCODE, "ASSET_MEMBER");
 
@@ -159,14 +161,21 @@ public class ERPPRGService : TriggerEvent
     /// <returns></returns>
     public string GetAllUsersInStationC(DPU151 master)
     {
-        var bpChainId = GetBPChainID(master);
-        var cochairs = GetSetting(master.COCODE, "COCHAIR");
+        var result = GetSetting(master.COCODE, "CEO");
+        var isAppendUsers = false;
 
-        if (bpChainId == "WebERP1") return cochairs;
+        //TODO 寫死要改
+        if (!isAppendUsers && master.COCODE == "A" && master.ADD_CAUSE == "A00") isAppendUsers = true;
+        if (!isAppendUsers && master.PROJNO == "GROPU_PJ") isAppendUsers = true;
 
-        if (master.COCODE == "A" && master.ADD_CAUSE == "A00") return bpChainId;
+        if (isAppendUsers)
+        {
+            var appendUsers = GetSetting(master.COCODE, "COCHAIR");
+            result += string.Format(";{0}", appendUsers);
+            result = result.Replace(";;", ";");
+        }
 
-        return string.Empty;
+        return result;
     }
     /// <summary>
     /// 取得採購主管
@@ -177,7 +186,7 @@ public class ERPPRGService : TriggerEvent
     {
         return GetSetting(master.COCODE, "PO_ADMIN");
     }
-    public PRGMasterModel GetMasterData(string cocode, string docType, string forminstid)
+    public DPU151 GetMasterData(string cocode, string docType, string forminstid)
     {
         var sql = " select * from dpu151 where cocode=:cocode and req_serino =:forminstid and doc_type =:docType ";
         var sqlParams = new
@@ -189,12 +198,57 @@ public class ERPPRGService : TriggerEvent
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
-            var result = ee.Query<PRGMasterModel>(sql, sqlParams);
+            var result = ee.Query<DPU151>(sql, sqlParams);
 
             if (result.Any()) return result.FirstOrDefault();
         }
-        return new PRGMasterModel();
+        return new DPU151();
     }
+    /// <summary>
+    /// 取得指派採購人員選項資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetOptionsForStationE(string cocode)
+    {
+        var sql = @"
+            Select m3.empno as value,m3.empnamec||'('||m3.empno||')' as text
+            from dcd218 d
+            inner join dcd003 m3 on m3.cocode = d.cocode and m3.empno = d.sign_empno
+            where d.cocode=:cocode and d.src_type='POG' 
+            order by d.sign_empno
+        ";
+        var sqlParams = new
+        {
+            cocode = cocode
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+    /// <summary>
+    /// 更新ERP採購人員
+    /// </summary>
+    /// <param name="model"></param>
+    /// <returns></returns>
+    public bool UpdateSignEmpno(ERPPRG model)
+    {
+        var sql = "update DPU151 set sign_empno=:sign_empno where cocode=:cocode and doc_no=:doc_no and doc_type=:doc_type";
+        var sqlParams = new
+        {
+            cocode = model.Cocode,
+            doc_no = model.FormInstID,
+            doc_type = model.DocType,
+            sign_empno = model.DestinationUserE
+        };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, model.Cocode))
+        {
+            return ee.Execute(sql, sqlParams) > 0;
+        }
+    }
+
     /// <summary>
     /// 依照資料取得對應的BPChainID
     /// </summary>

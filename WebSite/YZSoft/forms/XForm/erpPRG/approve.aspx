@@ -12,13 +12,33 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-<script runat="server">
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/erpPRG/MasterView.ascx" TagPrefix="uc3" TagName="MasterView" %>
 
+<script runat="server">
+    const string masterTable = "ERPPRG";
     protected void Page_Load(object sender, EventArgs e)
     {
         uceFormHeader.FormName = PageLangs.Get("eformRGP_FormName", "庶務請購單");
 
         uceFormApply.Visible = string.IsNullOrEmpty(this.did);
+
+        hidCocode.XDataBind = hidCocode.GetBPMBindingString(masterTable);
+        hidFormInstID.XDataBind = hidFormInstID.GetBPMBindingString(masterTable);
+        hidDocType.XDataBind = hidDocType.GetBPMBindingString(masterTable);
+        ddlDestinationUserE.XDataBind = ddlDestinationUserE.GetBPMBindingString(masterTable);
+
+        MasterView.CoCode = erpCoCode;
+        MasterView.DocType = erpDocType;
+        MasterView.FormInstID = erpFormInstID;
+        MasterView.DataBind();
+
+        divAssignEmpNo.Visible = (GetBPstation() == "P");
+        if (divAssignEmpNo.Visible)
+        {
+            var frmSrv = new ERPPRGService();
+            ddlDestinationUserE.DataSource = frmSrv.GetOptionsForStationE(erpCoCode);
+            ddlDestinationUserE.DataBind();
+        }
     }
 
 </script>
@@ -35,10 +55,13 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.js"></script>
-    <script src="../../scripts/eForm/erpPRG.js"></script>
+    <script src="../../scripts/erp/erpPRG.js?20231031"></script>
 </head>
 <body>
     <form runat="server">
+        <aspxform:XTextBox ID="hidCocode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+        <aspxform:XTextBox ID="hidFormInstID" runat="server" HiddenInput="true"></aspxform:XTextBox>
+        <aspxform:XTextBox ID="hidDocType" runat="server" HiddenInput="true"></aspxform:XTextBox>
         <div class="bpm-form" runat="server">
             <header class="header">
                 <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
@@ -48,7 +71,15 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <br />
                     <!-- 各表單內容 -->
-                    <div id="divResult"></div>
+                    <uc3:MasterView runat="server" ID="MasterView" />
+                    <div class="row TBborder mt-4" runat="server" id="divAssignEmpNo">
+                        <div class="col-2 Title bg-gray">
+                            <span class="TableText font-red">*</span><%=PageLangs.Get("AssignEmpNo", "指派採購人員")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDropDownList ID="ddlDestinationUserE" runat="server" DataTextField="text" DataValueField="value"></aspxform:XDropDownList>
+                        </div>
+                    </div>
                     <br />
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
@@ -65,41 +96,27 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
-        <script type="text/javascript">            
+        <script type="text/javascript">      
+
+            var validateMsg01 = '<%= PageLangs.Get("RPG_Validate_Msg01","請選擇指派採購人員") %>';
+
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                var data = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0];
-                var params = {
-                    cocode: data.Cocode,
-                    forminstid: data.FormInstID,
-                    docType: data.DocType,
-                };
-                TOPCO.showLoading(true);
-                $.ajax({
-                    type: 'Get',
-                    url: '../../Handlers/erpPRG.ashx?DateFormat=text&method=View',
-                    async: true,
-                    data: params,
-                    success: function (data) {
-                        var $target = $('div#divResult');
-                        $target.html('');
-                        $target.html($(TOPCO.convertToHTML(data)));
-                        TOPCO.showLoading(false);
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        console.log(errorThrown);
-                        TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
-                        TOPCO.showLoading(false);
-                    }
-                });
             });
+
+            TOPCO.FnBeforeSubmit = function (data) {
+                return DoTransaction(data);
+            }
 
             //送件提交後事件              
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return;
 
-                if (agent.StepName.split('-')[0] === 'E') {
-                    return FinishHandle(data.TaskID);
+                switch (TOPCO.getBPStation()) {
+                    case 'E':
+                        return FinishHandle(data.TaskID);
+                    default:
+                        break;
                 }
             };
             //退件給申請人事件

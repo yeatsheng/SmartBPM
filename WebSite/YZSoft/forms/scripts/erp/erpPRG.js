@@ -1,6 +1,20 @@
 ﻿function DoTransaction(data) {
-    debugger;
-    return false;
+
+    if ($('#ddlDestinationUserE').length === 1) {
+        var frm = data['FormData']['ERPPRG'];
+
+        if (frm.DestinationUserE == '') {
+            alert(validateMsg01);
+            return false;
+        }
+    }
+
+    return TOPCO.doTransaction("erpPRG", "DoTransaction", data, function (result) {
+
+        for (const [key, value] of Object.entries(result)) {
+            if (!TOPCO.IsNullOrEmpty(value)) TOPCO.setFormValue('ERPPRG', key, value);
+        }
+    });
 }
 function RecedeTXN(isToApply) {
     isToApply = isToApply === false ? false : true;
@@ -11,7 +25,7 @@ function RecedeTXN(isToApply) {
         IsToApply: isToApply
     };
     var data = TOPCO.ajax(url, postData);
-   
+
     return data.success === true;
 }
 

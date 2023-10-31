@@ -15,27 +15,6 @@ public class erpPRG : YZServiceHandler
         _frmSrv = new ERPPRGService(_dbSrv, _logSrv);
     }
     /// <summary>
-    /// 回應ERP資訊預覽頁面
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    public object View(HttpContext context)
-    {
-        var request = new YZRequest(context);
-        var cocode = request.GetString("cocode", string.Empty);
-        var forminstid = request.GetString("forminstid", string.Empty);
-        var docType = request.GetString("docType", string.Empty);
-
-        var html = _shareSrv.ConvertUserCtrlToHtml("/erpPRG/MasterView.ascx", new
-        {
-            CoCode = cocode,
-            FormInstID = forminstid,
-            DocType = docType
-        });
-
-        return html;
-    }
-    /// <summary>
     /// 退件erp資料異動處置
     /// </summary>
     /// <param name="context"></param>
@@ -82,6 +61,43 @@ public class erpPRG : YZServiceHandler
             DestinationUserR = _frmSrv.GetAllUsersInStationR(postData.DPU151),
             DestinationUserS = _frmSrv.GetAllUsersInStationS(postData.DPU151),
         };
+
+        return result;
+    }
+    public object DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<ERPPRGData>();
+        var bpStation = GetBPstation();
+        var masterData = _frmSrv.GetMasterData(formData.ERPPRG.Cocode, formData.ERPPRG.DocType, formData.ERPPRG.FormInstID);
+        var result = formData.ERPPRG;
+
+        switch (GetBPstation())
+        {
+            case "R":
+            case "B":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(masterData);
+                break;
+            case "A":
+                result.DestinationUserS = _frmSrv.GetAllUsersInStationS(masterData);
+                result.DestinationUserM = _frmSrv.GetAllUsersInStationM(masterData);
+                break;
+            case "M":
+                result.DestinationUserS = _frmSrv.GetAllUsersInStationS(masterData);
+                break;
+            case "S":
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(masterData);
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(masterData);
+                break;
+            case "C":
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(masterData);
+                break;
+            case "P":
+                _frmSrv.UpdateSignEmpno(formData.ERPPRG);
+                break;
+            default:
+                break;
+        }
 
         return result;
     }

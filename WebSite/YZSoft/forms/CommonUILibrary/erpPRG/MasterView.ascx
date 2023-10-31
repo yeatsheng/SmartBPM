@@ -9,6 +9,7 @@
     </div>
 </div>
 <br />
+
 <div class="row TBborder">
     <div class="col-12 Title bg-gray LineR"><%= PageLangs.Get("RequisitionInfo", "請購單資訊") %></div>
 </div>
@@ -169,7 +170,7 @@
     </tbody>
 </table>
 <br />
-<div class="row TBborder">
+<div class="row TBborder" id="divRequisitionerDetails">
     <div class="col-12 Title bg-gray LineR"><%= PageLangs.Get("RequisitionerDetails", "請購人詳細資訊") %></div>
 </div>
 <table class="table table-bordered">

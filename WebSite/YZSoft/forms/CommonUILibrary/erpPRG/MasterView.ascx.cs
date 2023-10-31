@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Web;
@@ -26,7 +27,7 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
 
     protected void Page_Load(object sender, EventArgs e)
     {
-
+      
     }
 
     public override void DataBind()

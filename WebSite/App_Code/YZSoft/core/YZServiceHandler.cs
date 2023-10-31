@@ -330,7 +330,11 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
         if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
 
-        return result.Split('-').FirstOrDefault();
+        result = result.Split('-').FirstOrDefault();
+
+        if(string.IsNullOrEmpty(result)) return string.Empty;
+
+        return result.Trim();
     }
 }
 

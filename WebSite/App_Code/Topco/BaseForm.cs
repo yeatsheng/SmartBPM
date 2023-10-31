@@ -5,6 +5,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Web;
 using System.Web.Caching;
@@ -149,6 +150,10 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     public string tid { get; set; }
 
+    public string erpCoCode { get; set; }
+    public string erpDocType { get; set; }
+    public string erpFormInstID { get; set; }
+
     public BaseForm()
     {
         _tamSrv = new TAMService(Context);
@@ -165,6 +170,16 @@ public class BaseForm : System.Web.UI.Page
 
         PermissionMsg = _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限");
 
+        var yzReq = new YZRequest(Context);
+        var erpSn = yzReq.GetString("FormInstSN", string.Empty);
+
+        if (!string.IsNullOrEmpty(erpSn) && erpSn.Count(x => x == '.') == 2)
+        {
+            var spiltSn = erpSn.Split('.');
+            erpCoCode = spiltSn.FirstOrDefault();
+            erpFormInstID = spiltSn.LastOrDefault();
+            erpDocType = spiltSn[1];
+        }
     }
 
     protected override void OnPreRenderComplete(EventArgs e)
@@ -268,7 +283,7 @@ public class BaseForm : System.Web.UI.Page
             }
 
             var request = new YZRequest(Context);
-            var reqCoCode = request.GetString("cocode", string.Empty);            
+            var reqCoCode = request.GetString("cocode", string.Empty);
 
             if (string.IsNullOrEmpty(reqCoCode) || reqCoCode == _tamSrv.LoginUser.CoCode)
             {
@@ -385,7 +400,7 @@ public class BaseForm : System.Web.UI.Page
 
         if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
 
-        return result.Split('-').FirstOrDefault();
+        return result.Trim().Split('-').FirstOrDefault();
     }
 
     private string GetFileHashCode(string targetFile)

@@ -556,8 +556,47 @@ TOPCO = {
         $target.hide();
     },//隱藏或顯示指定檔案編號的刪除按鈕
     getBPStation: function () {
-        return agent.StepName.split('-')[0];
-    }//取得當前關卡編號
+        return agent.StepName.split('-')[0].trim();
+    },//取得當前關卡編號
+    IsNullOrEmpty: function (val) {
+        if (val === null || val === undefined) return true;
+
+        if ((val + '').length === 0) return true;
+
+        return false;
+    },//判斷是否為無用屬性或空值
+    doTransaction: function (handlerName, methodName, data, handFunc) {
+
+        var urlParams = TOPCO.getUrlParams();
+        var url = '../../Handlers/' + handlerName + '.ashx?method=' + methodName;
+
+        if (!isNaN(urlParams.tid)) url += '&tid=' + urlParams.tid;
+        if (!isNaN(urlParams.pid)) url += '&pid=' + urlParams.pid;
+
+        TOPCO.tempData = data;
+        TOPCO.showLoading();
+        $.ajax({
+            type: 'Post',
+            url: url,
+            async: false,
+            data: JSON.stringify(data['FormData']),
+            success: function (result) {
+                try {
+                    TOPCO.showLoading(false);
+                    var data = JSON.parse(result);
+                    handFunc(data);
+                    return true;
+                } catch (e) {
+                    TOPCO.log(TOPCO.LogLevel.Information, e.stack);
+                    return false;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                TOPCO.showLoading(false);
+                return false;
+            }
+        });
+    }//送件前呼叫Handler
 };
 
 try {
