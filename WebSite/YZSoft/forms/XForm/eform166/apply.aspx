@@ -41,22 +41,29 @@
         {
             IPR_ID= Request["IPR_ID"].ToString();
         }
+        Bind(srv);
         System.Data.DataTable DB165=srv.GetAttach(CoCode,IPR_ID);
         if(DB165.Rows.Count>0)
         {
-            lblAttach.InnerText = DB165.Rows[0]["FormName"].ToString();
+            lblAttach.NavigateUrl= DB165.Rows[0]["FormUrl"].ToString();
+            lblAttach.Text = DB165.Rows[0]["FormName"].ToString();
+
             lblNationName.InnerText = DB165.Rows[0]["PT_NationName"].ToString();
             lblName.InnerText = DB165.Rows[0]["PT_Name"].ToString();
             lblInventor.InnerText = DB165.Rows[0]["PT_Inventor"].ToString();
             lblOwner.InnerText = DB165.Rows[0]["PT_Owner"].ToString();
             lblManualName.InnerText = DB165.Rows[0]["PT_ManualName"].ToString();
-
+         //   atcApplyEmpno.Text=DB165.Rows[0]["ApplyEmpName"].ToString();
+         //   atcApplyEmpno.Value=DB165.Rows[0]["ApplyEmpNo"].ToString();
         }
-        var Clause = srv.GetROCurrency();
+        var ROCurrency = srv.GetROCurrency();
+        for (int i = 0; i < ROCurrency.Rows.Count; i++)
+            {
+             ListItem listitem = new ListItem(ROCurrency.Rows[i]["CurrencyName"].ToString(), ROCurrency.Rows[i]["SID"].ToString());            
+             ddlROCurrency.Items.Add(listitem);
+            }
 
-
-
-        Bind(srv);
+        
     }
     /// <summary>
     /// 資料繫結
@@ -98,11 +105,12 @@
                         <table class="table table-bordered ">
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                   
+                                  
                                     <label id="lblAttachTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <label id="lblAttach" runat="server" />
+                                     
+                                   <aspxform:XHyperLink id="lblAttach" runat="server" href="" target="_blank"></aspxform:XHyperLink>
                                 </td>
                             </tr>
                              <tr class="bg-white text-center">
