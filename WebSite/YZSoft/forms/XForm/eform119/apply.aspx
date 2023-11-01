@@ -485,7 +485,7 @@
                                                     <font id="lblB2BUrlTitle1" class="fw-bold text-danger"><%=PageLangs.Get("eform119_lblB2BUrlTitle1", "異動前")%></font><%=PageLangs.Get("eform119_lblB2BUrlTitle2", "B2B網址")%>
                                                 </span>
                                             </div>
-                                            <div class="col-9 ContentB">
+                                            <div class="col-10 ContentB">
                                                 <aspxform:XLabel ID="lblB2BUrl" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>

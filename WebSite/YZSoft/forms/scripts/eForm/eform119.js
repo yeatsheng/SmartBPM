@@ -106,7 +106,7 @@
 
     //使用者帳號申請-顯示提示訊息
     if ($('#hidBpStation').val() == 'FINISH') {
-        var checkType;
+        var checkType = true;
         if (frm119.ApplyType == '1') {
             //{ B2B網址 } || { 帳號總號 } || { 個別帳號 } 已更新申請執行之作業範圍!
             var msg = '';
@@ -134,10 +134,7 @@
             //    }
             //} else {
             //    return false;
-            //}
-
-
-
+            //} 
         }
     }
 
@@ -551,15 +548,15 @@ function atcB2BNameValueChange(e, row, text) {//UcAtcChangeContact擴充套件�
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
         $($this).parent().parent().find('#atcB2BName input').val(row.B2BNAME);
-        $($this).parent().parent().find('#lblB2BUrl span').text(row.B2BURL);
-        $($this).parent().parent().find('#lblAccountName span').text(row.ACCOUNTNAME);
-        $($this).parent().parent().find('#lblSubAccountName span').text(row.SUBACCOUNTNAME);
-        $($this).find('#hidContactEmpNo input').val(row.CONTACTEMPNO);
+        $($this).parent().parent().find('#lblB2BUrl span').text(row.B2BURL).addClass('text-break');
+        $($this).parent().parent().find('#lblAccountName span').text(row.ACCOUNTNAME).addClass('text-break');
+        $($this).parent().parent().find('#lblSubAccountName span').text(row.SUBACCOUNTNAME).addClass('text-break');
+          $($this).find('#hidContactEmpNo input').val(row.CONTACTEMPNO);
         $($this).find('#hidContactEmpName input').val(row.CONTACTEMPNAME);//窗口人員
         if ($($this).parent().parent().find('#ddlChangeType option:selected').val() == '1') {
 
-            $($this).parent().parent().find('#lblContactEmpName span').text(row.CONTACTEMPNAME);// 異動前窗口人員
-            $($this).parent().parent().find('#lblContactEmail span').text(row.CONTACTEMAIL);
+            $($this).parent().parent().find('#lblContactEmpName span').text(row.CONTACTEMPNAME).addClass('text-break');// 異動前窗口人員
+            $($this).parent().parent().find('#lblContactEmail span').text(row.CONTACTEMAIL).addClass('text-break');
 
             $($this).find('#hidContactCoCode input').val(row.CONTACTCOCODE);
             $($this).find('#hidContactDeptNo input').val(row.CONTACTDEPTNO);
