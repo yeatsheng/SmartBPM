@@ -165,6 +165,7 @@ function applyDoTransaction(data) {
     if (resultData == null) {
         return false;
     }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM207.DeptName + ' ' + Common['FormTitle']);
     return true;
 }
 function approveDoTransaction(data) {
@@ -176,6 +177,7 @@ function approveDoTransaction(data) {
         return false;
     }
 
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM207.DeptName + ' ' + Common['FormTitle']);
     return true;
 }
 function validation(data) {
