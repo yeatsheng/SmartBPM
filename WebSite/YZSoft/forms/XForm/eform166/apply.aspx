@@ -30,6 +30,7 @@
         lblOfficalDocNameNote.Text= PageLangs.Get("eform166_NoticeImportant", "注意：此欄位填寫官方意見書的檔名，檔名需與附加檔案一致，檔案一律在附加檔案上傳");
         lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "意見");
         lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項幣別");
+        lblPT_ROTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項");
         //lblNoticeImportantTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項");
         var CoCode = "";
         var IPR_ID = "";
@@ -220,7 +221,197 @@
                                        
                                     </td>
                                 </tr>
+                             
+                                <tr class="bg-white text-center">
+                                 <td class="table-secondary TBborder text-center align-middle col-2">
+                                     <span class="font-red">*</span>
+                                     <label id="lblPT_ROTitle" runat="server" />
+                                 </td>
+                                 <td class="col-10 TBborder text-left">
+                                             <table class="table table-bordered">
+                                                    <tr class="bg-white text-center">
+         
+                                                        <td class="text-center align-middle col-2 bg-LYellow" rowspan="6">
+                                                           <label id="Label1" runat="server">放棄答辯，本申請案結案</label>
+                                                        </td>
+                                                         <td class="col-6 bg-min-gray text-left">
+                                                             <label id="Label4" runat="server">總費用</label>
+                                                        </td>
+                                                         <td class="col-2 text-left">
+                                                            <label id="Label5" runat="server">約0元</label>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="bg-white text-center">
+           
+                                                       <td class="col-6 bg-min-gray text-left">
+                                                             <label id="Label3" runat="server">依事務所日後所寄帳單及憑證為準，含官方規費</label>
+                                                        </td>
+                                                         <td class="col-2 text-left">
+                                                            <label id="Label6" runat="server">約0元</label>
+                                                        </td>
+                                                    </tr>
+                                                  <tr class="bg-white text-center">
+    
+                                                        <td class="col-6 bg-min-gray text-left">
+                                                              <label id="Label7" runat="server">代理人費用</label>
+                                                         </td>
+                                                          <td class="col-2 text-left">
+                                                             <label id="Label8" runat="server">約0元</label>
+                                                         </td>
+                                                     </tr>
+                                                  <tr class="bg-white text-center">
+    
+                                                       <td class="col-6 bg-min-gray text-left">
+                                                             <label id="Label9" runat="server">事務所費用</label>
+                                                        </td>
+                                                         <td class="col-2 text-left">
+                                                            <label id="Label10" runat="server">約0元</label>
+                                                        </td>
+                                                    </tr>
+                                                  <tr class="bg-white text-center">
+    
+                                                      <td class="col-6 bg-min-gray text-left">
+                                                            <label id="Label11" runat="server">其他費用</label>
+                                                       </td>
+                                                        <td class="col-2 text-left">
+                                                           <label id="Label12" runat="server">約0元</label>
+                                                       </td>
+                                                   </tr>
+                                                  <tr class="bg-white text-center">
+    
+                                                         <td class="col-8 bg-min-gray text-left" >
+                                                               <label id="Label13" runat="server">其他說明</label>
+                                                          </td>
+                                                          <td class="col-2">
+                                                                   <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" ></aspxform:XTextBox>
+                                                             </td>
+                                                   </tr>
+                                               
+                                                 <!-------------------------->
+                                                   <tr class="bg-white text-center">
+                                                       
+                                                          <td class="text-center align-middle col-2 bg-LYellow" rowspan="6">
+                                                             <label id="Label15" runat="server">同意答辯</label>
+                                                          </td>
+                                                           <td class="col-6 bg-min-gray">
+                                                               <label id="Label16" runat="server">總費用</label>
+                                                          </td>
+                                                           <td class="col-2">
+                                                              <label id="Label17" runat="server">約0元</label>
+                                                          </td>
+                                                      </tr>
+                                                      <tr class="bg-white text-center">
+     
+                                                         <td class="col-6 bg-min-gray">
+                                                               <label id="Label18" runat="server">依事務所日後所寄帳單及憑證為準，含官方規費</label>
+                                                          </td>
+                                                           <td class="col-2">
+                                                              <label id="Label19" runat="server">約0元</label>
+                                                          </td>
+                                                      </tr>
+                                                    <tr class="bg-white text-center">
+    
+                                                          <td class="col-6 bg-min-gray">
+                                                                <label id="Label20" runat="server">代理人費用</label>
+                                                           </td>
+                                                            <td class="col-2">
+                                                               <label id="Label21" runat="server">約0元</label>
+                                                           </td>
+                                                       </tr>
+                                                    <tr class="bg-white text-center">
+    
+                                                         <td class="col-6 bg-min-gray">
+                                                               <label id="Label22" runat="server">事務所費用</label>
+                                                          </td>
+                                                           <td class="col-2">
+                                                              <label id="Label23" runat="server">約0元</label>
+                                                          </td>
+                                                      </tr>
+                                                    <tr class="bg-white text-center">
+    
+                                                        <td class="col-6 bg-min-gray">
+                                                              <label id="Label24" runat="server">其他費用</label>
+                                                         </td>
+                                                          <td class="col-2">
+                                                             <label id="Label25" runat="server">約0元</label>
+                                                         </td>
+                                                     </tr>
+                                                    <tr class="bg-white text-center">
+    
+                                                         <td class="col-8 bg-min-gray">
+                                                               <label id="Label26" runat="server">其他說明</label>
+                                                          </td>
+                                                          <td class="col-2" >
+                                                                   <aspxform:XTextBox ID="XTextBox2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
+                                                             </td>
+                                                   </tr>
+                                                  
+                                                   <!-------------------------->
+
+                                                       <tr class="bg-white text-center">
+     
+                                                            <td class="text-center align-middle col-2 bg-LYellow" rowspan="6">
+                                                               <label id="Label2" runat="server">由事務所提供進一步意見</label>
+                                                            </td>
+                                                             <td class="col-6 bg-min-gray">
+                                                                 <label id="Label14" runat="server">總費用</label>
+                                                            </td>
+                                                             <td class="col-2">
+                                                                <label id="Label27" runat="server">約0元</label>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="bg-white text-center">
+     
+                                                           <td class="col-6 bg-min-gray">
+                                                                 <label id="Label28" runat="server">依事務所日後所寄帳單及憑證為準，含官方規費</label>
+                                                            </td>
+                                                             <td class="col-2">
+                                                                <label id="Label29" runat="server">約0元</label>
+                                                            </td>
+                                                        </tr>
+                                                      <tr class="bg-white text-center">
+    
+                                                            <td class="col-6 bg-min-gray">
+                                                                  <label id="Label30" runat="server">代理人費用</label>
+                                                             </td>
+                                                              <td class="col-2">
+                                                                 <label id="Label31" runat="server">約0元</label>
+                                                             </td>
+                                                         </tr>
+                                                      <tr class="bg-white text-center">
+    
+                                                           <td class="col-6 bg-min-gray">
+                                                                 <label id="Label32" runat="server">事務所費用</label>
+                                                            </td>
+                                                             <td class="col-2">
+                                                                <label id="Label33" runat="server">約0元</label>
+                                                            </td>
+                                                        </tr>
+                                                      <tr class="bg-white text-center">
+    
+                                                          <td class="col-6 bg-min-gray">
+                                                                <label id="Label34" runat="server">其他費用</label>
+                                                           </td>
+                                                            <td class="col-2">
+                                                               <label id="Label35" runat="server">約0元</label>
+                                                           </td>
+                                                       </tr>
+                                                       <tr class="bg-white text-center">
+    
+                                                             <td class="col-8 bg-min-gray" >
+                                                                   <label id="Label36" runat="server">其他說明</label>
+                                                              </td>
+                                                              <td class="col-2" >
+                                                                       <aspxform:XTextBox ID="XTextBox3" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"   TextMode="MultiLine"  ></aspxform:XTextBox>
+                                                                 </td>
+                                                       </tr>
+                                                    
+                                                 </table>
+        
+                                 </td>
+                             </tr>
                         </table>
+                        
                     </div>
 
 
