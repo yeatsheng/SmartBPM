@@ -138,6 +138,17 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform010_SealUseMethod_{0}", listItem.Value), listItem.Text);
         }
+
+        foreach (ListItem listItem in ddlSealTypeId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform010_SealType_{0}", listItem.Value), listItem.Text);
+        }
+        
+        foreach (ListItem listItem in ddlDocumentTypeId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform010_DocumentType_{0}", listItem.Value), listItem.Text);
+        }
+        
         chkROCIdItem1.Text = PageLangs.Get("EForm010_ReturnOriginalContract_1", "掃描檔上傳本表單");
         chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
     }
@@ -196,7 +207,7 @@
                          <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text=" "/>
-                                <%= PageLangs.Get("eform010_chkAddInvoiceSeal","集團專案") %>
+                                <%= PageLangs.Get("EForm010_chkAddInvoiceSeal","集團專案") %>
                              
                             </div>
                         </div>                                     
@@ -219,7 +230,7 @@
                     <div class="row TBborder" id="divSealType_OtherDesc" >
                         <div class="col-2 Title bg-gray">
                            
-                            <%= PageLangs.Get("eform010_SealType_OtherDesc","其它用印種類說明") %>
+                            <%= PageLangs.Get("EForm010_SealType_OtherDesc","其它用印種類說明") %>
                         </div>
                         <div class="col-10 ContentB">                            
                             <aspxform:XTextBox ID="txtSealType_OtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -237,7 +248,7 @@
                              </div>
                              <div class="col-10 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkIsAddOtherSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text=" "/>
-                                 <%= PageLangs.Get("eform010_chkIsAddInvoiceSeal_2","加簽其他章(請說明)") %>
+                                 <%= PageLangs.Get("EForm010_chkIsAddInvoiceSeal_2","加簽其他章(請說明)") %>
                             </div>
                         </div>                                     
                     </div>
@@ -331,7 +342,7 @@
                      <div class="row TBborder">
   <div class="col-2 Title bg-gray">
                                                      
-                            <%= PageLangs.Get("eform010_SealUseMethod","用印方式") %>
+                            <%= PageLangs.Get("EForm010_SealUseMethod","用印方式") %>
                         </div>
                     <div class="col-4 ContentB BrText bg_yellw AlignL">
                             <div class="col-12 tr-box">                                                                                                 
@@ -386,7 +397,7 @@
                       <div class="row TBborder" id="divCustomerName">
                         <div class="col-2 Title bg-gray">
                            
-                            <%= PageLangs.Get("eform010_CustomerName","客戶名稱") %>
+                            <%= PageLangs.Get("EForm010_CustomerName","客戶名稱") %>
                         </div>
                         <div class="col-10 ContentB">                            
                             <aspxform:XTextBox ID="txtCustomerName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -408,7 +419,7 @@
                     <div class="row TBborder" id="divInvoiceNo" style="display:none">
                         <div class="col-2 Title bg-gray">
                            
-                            <%= PageLangs.Get("eform010_InvoiceNo","發票號碼") %>
+                            <%= PageLangs.Get("EForm010_InvoiceNo","發票號碼") %>
                         </div>
                         <div class="col-10 ContentB">                            
                             <aspxform:XTextBox ID="txtInvoiceNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -418,7 +429,7 @@
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                            
-                            <%= PageLangs.Get("eform010_Gist","主旨") %>
+                            <%= PageLangs.Get("EForm010_Gist","主旨") %>
                         </div>
                         <div class="col-10 ContentB">                            
                             <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -427,7 +438,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("eform010_Description", "說明")%>
+                            <%=PageLangs.Get("EForm010_Description", "說明")%>
                         </div>
                         <div class="col-10 ContentB">
                            <aspxform:XTextBox ID="txtDescription" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -436,7 +447,7 @@
 
                     <div class="row TBborder" id="divLegalEmpNo" style="display:none">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform010_LegalEmpNo", "法務承辦")%>
+                            <%=PageLangs.Get("EForm010_LegalEmpNo", "法務承辦")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidLegalEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -445,7 +456,7 @@
 
                     <div class="row TBborder" id="divSalesmanEmpNo" style="display:none">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform010_SalesmanEmpNo", "業務承辦")%>
+                            <%=PageLangs.Get("EForm010_SalesmanEmpNo", "業務承辦")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidSalesmanEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
