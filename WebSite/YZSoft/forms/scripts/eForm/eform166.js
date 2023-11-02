@@ -211,3 +211,17 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
+function ApplyShowUI() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM166_D1');//取得BPM明細物件
+   // if (grid.rows.length <= 1) {
+   //     grid.appendBlock(0);//增加三行明細
+   // }
+    let about = $("label[name=about]");
+    let dollar = $("label[name=dollar]");
+    for (var i = 0; i < about.length; i++) {
+        about[i].innerText = validateMsg['AboutValue'];
+        dollar[i].innerText = validateMsg['DollarValue'];
+    }
+    
+}
