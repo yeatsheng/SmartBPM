@@ -77,8 +77,8 @@ public class FRM010Service
             {
                 bpChainId = "supers-1";
 
-                //文件信質為: 發票章(11)簽核至「supers -6(部經理級)」
-                if (formData.FRM010.DocumentTypeId == "11")
+                //發票章(11)簽核至「supers -6(部經理級)」
+                if (formData.FRM010.SealTypeId == "11")
                 {
                     bpChainId = "supers-6";
                 }

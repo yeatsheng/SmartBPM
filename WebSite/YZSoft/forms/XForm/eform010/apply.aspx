@@ -167,7 +167,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202309273"></script>
+    <script src="../../scripts/eForm/eform010.js?20231103"></script>
 </head>
 <body>
     <form runat="server">
@@ -244,11 +244,11 @@
                          <div class="col-10 ContentB BrText AlignL">
                             <div class="col-10 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkIsAddInvoiceSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text=" "/>
-                                <%= PageLangs.Get("eform010_chkIsAddInvoiceSeal_1","加簽發票章") %>
+                                <%= PageLangs.Get("eform010_chkIsAddInvoiceSeal_1","加蓋發票章") %>
                              </div>
                              <div class="col-10 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkIsAddOtherSeal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text=" "/>
-                                 <%= PageLangs.Get("EForm010_chkIsAddInvoiceSeal_2","加簽其他章(請說明)") %>
+                                 <%= PageLangs.Get("EForm010_chkIsAddInvoiceSeal_2","加蓋其他章(請說明)") %>
                             </div>
                         </div>                                     
                     </div>
@@ -256,12 +256,10 @@
                     <div class="row TBborder" id="divAddOtherSealDesc" style="display:none">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_AddOtherSealDesc", "加蓋其他章種類說明")%>
-                        </div>
-                         <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-10 tr-box AlignL">                              
-                                <aspxform:XTextBox ID="txtAddOtherSealDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                             </div>                     
-                        </div>                                     
+                        </div>                       
+                        <div class="col-10 ContentB">                            
+                            <aspxform:XTextBox ID="txtAddOtherSealDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>                        
                     </div>
 
                      <div class="row TBborder">
@@ -302,11 +300,10 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_DocumentType_OtherDesc", "其他文件性質說明")%>
                         </div>
-                         <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-10 tr-box AlignL">                              
-                                <aspxform:XTextBox ID="txtDocumentType_OtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                             </div>                     
-                        </div>                                     
+                        
+                        <div class="col-10 ContentB">                            
+                            <aspxform:XTextBox ID="txtDocumentType_OtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
                     </div>
 
                     <div class="row TBborder" id="divContractCode">
@@ -573,6 +570,10 @@
                 ConFirmContractValue: '<%= PageLangs.Get("eform010_validate_ConFirmContract","若您申請用途為合約、登錄或財務印鑑，文件性質請選擇合約簽訂、非合約文件-董事長核准、銀行往來或背書保證合約!") %>',
                 SelectCoSignValue: '<%= PageLangs.Get("eform010_validate_SelectCoSign","請選擇會簽人員！") %>',
                 FormNameValue: '<%= PageLangs.Get("eform010_validate_FormName","用印申請單") %>',
+                DocumentTypeIdValue: '<%= PageLangs.Get("eform010_validate_DocumentTypeId","請選擇用印種類！") %>',
+                SealTypeIdValue: '<%= PageLangs.Get("eform010_validate_SealTypeId","請選擇文件性質！") %>',
+                DescriptionValue: '<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>',
+                
             };
                    
             function GetPreSiteURL() {

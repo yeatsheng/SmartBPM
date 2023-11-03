@@ -37,7 +37,7 @@
         chkIsAddInvoiceSeal.XDataBind = chkIsAddInvoiceSeal.GetBPMBindingString(masterTable);
         chkIsAddOtherSeal.XDataBind = chkIsAddOtherSeal.GetBPMBindingString(masterTable);
         lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
-        lblDocumentType_OtherDesc.XDataBind = lblDocumentType_OtherDesc.GetBPMBindingString(masterTable);
+        uctDocumentType_OtherDesc.XDataBind = uctDocumentType_OtherDesc.GetBPMBindingString(masterTable);
         lblDocumentTypeId.XDataBind = lblDocumentTypeId.GetBPMBindingString(masterTable);
         linkContractCode.XDataBind = linkContractCode.GetBPMBindingString(masterTable);
         hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
@@ -53,16 +53,16 @@
         lblInvoiceNo.XDataBind = lblInvoiceNo.GetBPMBindingString(masterTable);
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         lblSealType_OtherDesc.XDataBind = lblSealType_OtherDesc.GetBPMBindingString(masterTable);
-        lblAddOtherSealDesc.XDataBind = lblAddOtherSealDesc.GetBPMBindingString(masterTable);
-        uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);     
+        uctAddOtherSealDesc.XDataBind = uctAddOtherSealDesc.GetBPMBindingString(masterTable);
+        uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
         uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable, colName: "BothScanDoc");
         hidLegalEmpNo.XDataBind = hidLegalEmpNo.GetBPMBindingString(masterTable);
         hidSalesmanEmpNo.XDataBind = hidSalesmanEmpNo.GetBPMBindingString(masterTable);
-        
+
         #endregion
 
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
-        lblDocumentType_OtherDesc.HiddenExpress = string.Format("javascript('DocumentType_OtherDesc',{0})", lblDocumentType_OtherDesc.XDataBind);
+        //uctDocumentType_OtherDesc.HiddenExpress = string.Format("javascript('DocumentType_OtherDesc',{0})", uctDocumentType_OtherDesc.XDataBind);
         lblBorrowDate.HiddenExpress = string.Format("javascript('BorrowDateformat',{0})", lblBorrowDate.XDataBind);
         lblExpectedReturnDate.HiddenExpress = string.Format("javascript('ExpectedReturnDateformat',{0})", lblExpectedReturnDate.XDataBind);
         lblReturnDate.HiddenExpress = string.Format("javascript('ReturnDateformat',{0})", lblReturnDate.XDataBind);
@@ -70,10 +70,10 @@
         lblInvoiceDate.HiddenExpress = string.Format("javascript('InvoiceDateformat',{0})", lblInvoiceDate.XDataBind);
         lblInvoiceNo.HiddenExpress = string.Format("javascript('InvoiceNo',{0})", lblInvoiceNo.XDataBind);
         lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);
-        lblAddOtherSealDesc.HiddenExpress = string.Format("javascript('AddOtherSealDesc',{0})", lblAddOtherSealDesc.XDataBind);
+        //uctAddOtherSealDesc.HiddenExpress = string.Format("javascript('AddOtherSealDesc',{0})", uctAddOtherSealDesc.XDataBind);
         hidReturnOriginalContractId.HiddenExpress = string.Format("javascript('ReturnOriginalContractId',{0})", hidReturnOriginalContractId.XDataBind);
         hidContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", hidContractCode.XDataBind);
-       
+
         hidBpStation.Value = bpStation;
 
 
@@ -87,6 +87,8 @@
         divchkROCId.Visible = false;
         chkROCIdItem1.Enabled = false;
         chkROCIdItem2.Enabled = false;
+        divOtherDesc.Visible = false;
+        divAddOtherSealDesc.Visible = false;
 
         if (bpStation == "B" || bpStation == "C")
         {
@@ -129,10 +131,21 @@
                 lblReminder.Visible = true;
             }
         }
+
+        if (!string.IsNullOrEmpty(formData.FRM010.DocumentType_OtherDesc))
+        {
+            divOtherDesc.Visible = true;
+        }
+
+        if (!string.IsNullOrEmpty(formData.FRM010.AddOtherSealDesc))
+        {
+            divAddOtherSealDesc.Visible = true;
+        }
+
         hfTempData.Value = GetJsonFormData<Form010Data>();
         hidGroupChairman.Value = groupChairman;
         hidDestinationUserD.Value = formData.FRM010.DestinationUserD;
-        
+
 
         InitializeLang();
     }
@@ -149,7 +162,7 @@
         chkROCIdItem1.Text = PageLangs.Get("EForm010_ReturnOriginalContract_1", "掃描檔上傳本表單");
         chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
         chkIsAddInvoiceSeal.Text = PageLangs.Get("EForm010_chkIsAddInvoiceSeal", "加簽其他章(請說明)");
-        chkIsAddOtherSeal.Text = PageLangs.Get("chkIsAddOtherSeal", "加簽發票章");      
+        chkIsAddOtherSeal.Text = PageLangs.Get("chkIsAddOtherSeal", "加簽發票章");
         uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
         lblReminder.Text = PageLangs.Get("EForm010_Reminder", "（正本稽催）");
     }
@@ -167,7 +180,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20231017"></script>
+    <script src="../../scripts/eForm/eform010.js?20231103"></script>
 </head>
 <body>
     <form runat="server">
@@ -217,7 +230,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm010_IsGroupProject", "加蓋章")%>
+                            <%=PageLangs.Get("EForm010_IsAddInvoiceSeal", "加蓋章")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
@@ -229,14 +242,13 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder" id="divAddOtherSealDesc" style="display: none">
+                    <div class="row TBborder" id="divAddOtherSealDesc" style="display: none" runat="server">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_AddOtherSealDesc", "加蓋其他章種類說明")%>
                         </div>
-                        <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-10 tr-box AlignL">
-                                <aspxform:XLabel ID="lblAddOtherSealDesc" runat="server"></aspxform:XLabel>
-                            </div>
+                       
+                         <div class="col-10 ContentB">
+                            <uc3:ucHtmlText ID="uctAddOtherSealDesc" runat="server" />
                         </div>
                     </div>
 
@@ -254,14 +266,13 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder" id="divOtherDesc">
+                    <div class="row TBborder" id="divOtherDesc" runat="server">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_DocumentType_OtherDesc", "其他文件性質說明")%>
                         </div>
-                        <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-10 tr-box AlignL">
-                                <aspxform:XLabel ID="lblDocumentType_OtherDesc" runat="server"></aspxform:XLabel>
-                            </div>
+                      
+                         <div class="col-10 ContentB">
+                            <uc3:ucHtmlText ID="uctDocumentType_OtherDesc" runat="server" />
                         </div>
                     </div>
 

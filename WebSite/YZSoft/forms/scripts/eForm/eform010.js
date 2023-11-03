@@ -179,6 +179,7 @@ function validation(data) {
         }
     }
 
+
     if ($('#ddlSealTypeId select').val() == '7') {
 
         if ($('#txtSealType_OtherDesc input').val() == '') {
@@ -192,6 +193,24 @@ function validation(data) {
             msg += (validateMsg['SelectCoSignValue'] + '\n');
             result = false;
         }
+    }
+
+    if ($('#ddlSealTypeId select').val() == '') {
+
+        msg += (validateMsg['SealTypeIdValue'] + '\n');
+        result = false;
+    }
+
+    if ($('#ddlDocumentTypeId select').val() == '') {
+
+        msg += (validateMsg['DocumentTypeIdValue'] + '\n');
+        result = false;
+    }
+
+    if ($('#txtDescription textarea').val() == '') {
+
+        msg += (validateMsg['DescriptionValue'] + '\n');
+        result = false;
     }
 
     if ($('#txtGist input').val() == '') {
@@ -503,6 +522,17 @@ function SealTypeChange(val, e, target) {
             if (val == '12' || val == '13') {
 
                 chkchkIsGroupProjectJS.setAttribute('disabled', 'disabled');
+
+                if (chkIsAddInvoiceSealJS) {
+                    chkIsAddInvoiceSealJS.checked = false;
+                }
+                if (chkIsAddOtherSealJS) {
+                    chkIsAddOtherSealJS.checked = false;
+                    $('#divAddOtherSealDesc').hide();
+                }
+                if (chkchkIsGroupProjectJS) {
+                    chkchkIsGroupProjectJS.checked = false;
+                }
             }
             else {
                 chkchkIsGroupProjectJS.removeAttribute('disabled');
@@ -513,7 +543,19 @@ function SealTypeChange(val, e, target) {
 
             chkIsAddOtherSealJS.setAttribute('disabled', 'disabled');
             chkchkIsGroupProjectJS.setAttribute('disabled', 'disabled');
+
+            if (chkIsAddInvoiceSealJS) {
+                chkIsAddInvoiceSealJS.checked = false;
+            }
+            if (chkIsAddOtherSealJS) {
+                chkIsAddOtherSealJS.checked = false;
+                $('#divAddOtherSealDesc').hide();
+            }
+            if (chkchkIsGroupProjectJS) {
+                chkchkIsGroupProjectJS.checked = false;
+            }
         }
+
 
         if (val == '7') {
 
@@ -704,7 +746,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
     if (ContractCode == '') {
 
         isShowOptionFiles = false;
-        alert(validateMsg['NoContractNumValue']);
+      //  alert(validateMsg['NoContractNumValue']);
     }
     else {
         isShowOptionFiles = true;
@@ -971,19 +1013,7 @@ function ReturnDateformat(val, e, target) {
     }
 
 }
-function DocumentType_OtherDesc(val, e, target) {
-    
-    if (val != '') {
 
-        $('#divOtherDesc').show();
-    }
-    else {
-
-        $('#divOtherDesc').hide();
-    }
-
-    $('#lblDocumentTypeId span').hide();
-}
 function CustomerName(val, e, target) {
     
     if (val != '') {
@@ -1053,18 +1083,7 @@ function SealType_OtherDesc(val, e, target) {
     
 }
 
-function AddOtherSealDesc(val, e, target) {
 
-    if (val != '') {
-
-        $('#divAddOtherSealDesc').show();
-    }
-    else {
-
-        $('#divAddOtherSealDesc').hide();
-    }
-    
-}
 
 function IsAddOtherSeal(val, e, target) {
 
