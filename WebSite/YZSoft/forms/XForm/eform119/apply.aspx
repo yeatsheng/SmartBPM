@@ -68,6 +68,7 @@
         hidWorkScopeName.XDataBind = hidWorkScopeName.GetBPMBindingString(d2Table);
         hidWorkScopeItemID.XDataBind = hidWorkScopeItemID.GetBPMBindingString(d2Table);
         hidWorkScopeItemName.XDataBind = hidWorkScopeItemName.GetBPMBindingString(d2Table);
+        hidWorkScopeItemKey.XDataBind = hidWorkScopeItemKey.GetBPMBindingString(d2Table);
         ////使用者帳號區塊 End ////
 
 
@@ -326,7 +327,7 @@
                                                                     <div class="form-check form-check-inline d-flex align-items-center ">
                                                                         <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
                                                                             name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-WorkScopeItemKey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                                     </div>
                                                                 </td>
                                                             </tr>
@@ -426,6 +427,9 @@
                                 </td>
                                 <td class="BorderedA text-right">
                                     <aspxform:XLabel ID="hidWorkScopeItemName" runat="server"></aspxform:XLabel>
+                                </td>
+                                  <td class="BorderedA text-right">
+                                    <aspxform:XLabel ID="hidWorkScopeItemKey" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                         </tbody>
