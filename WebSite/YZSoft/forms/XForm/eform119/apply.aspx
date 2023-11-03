@@ -161,11 +161,21 @@
 
         ///取得窗口申請執行之作業範圍
         string workScopeID1 = hidWorkScopeID1.Text;
-        rptWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
+        System.Data.DataTable dtWorkScope1 = srv.GetWorkScope(workScopeID1, eformID);
+        foreach (System.Data.DataRow row in dtWorkScope1.Rows)
+        {
+            row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
+        }
+        rptWorkScope1.DataSource = dtWorkScope1;
         rptWorkScope1.DataBind();
 
         string workScopeID2 = hidWorkScopeID2.Text;
-        rptWorkScope2.DataSource = srv.GetWorkScope(workScopeID2, eformID);
+        System.Data.DataTable dtWorkScope2 = srv.GetWorkScope(workScopeID2, eformID);
+        foreach (System.Data.DataRow row in dtWorkScope2.Rows)
+        {
+            row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
+        }
+        rptWorkScope2.DataSource = dtWorkScope2;
         rptWorkScope2.DataBind();
 
     }
@@ -327,7 +337,7 @@
                                                                     <div class="form-check form-check-inline d-flex align-items-center ">
                                                                         <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
                                                                             name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-WorkScopeItemKey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
+                                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                                     </div>
                                                                 </td>
                                                             </tr>
@@ -353,7 +363,7 @@
                                                                 <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
                                                                     <div class="form-check form-check-inline  d-flex align-items-center">
                                                                         <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope2_" + Container.ItemIndex %>' name='<%# "cbxWorkScope2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                                     </div>
                                                                 </td>
                                                             </tr>
@@ -428,7 +438,7 @@
                                 <td class="BorderedA text-right">
                                     <aspxform:XLabel ID="hidWorkScopeItemName" runat="server"></aspxform:XLabel>
                                 </td>
-                                  <td class="BorderedA text-right">
+                                <td class="BorderedA text-right">
                                     <aspxform:XLabel ID="hidWorkScopeItemKey" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>

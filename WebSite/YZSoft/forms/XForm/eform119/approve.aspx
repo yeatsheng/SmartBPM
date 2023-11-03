@@ -63,7 +63,7 @@
         hidWorkScopeName.XDataBind = hidWorkScopeName.GetBPMBindingString(d2Table);
         hidWorkScopeItemID.XDataBind = hidWorkScopeItemID.GetBPMBindingString(d2Table);
         hidWorkScopeItemName.XDataBind = hidWorkScopeItemName.GetBPMBindingString(d2Table);
-
+        hidWorkScopeItemKey.XDataBind = hidWorkScopeItemKey.GetBPMBindingString(d2Table);
         ////使用者帳號區塊 End ////
 
 
@@ -92,7 +92,7 @@
         hidContactEmpNo.XDataBind = hidContactEmpNo.GetBPMBindingString(d3Table);
         lblContactEmail.XDataBind = lblContactEmail.GetBPMBindingString(d3Table);
 
-   
+
         // //異動前窗口人員
         lblContactEmpName.XDataBind = lblContactEmpName.GetBPMBindingString(d3Table);
 
@@ -103,7 +103,7 @@
         hidChangeContactEmpNo.XDataBind = hidChangeContactEmpNo.GetBPMBindingString(d3Table);
         hidChangeContactDeptNo.XDataBind = hidChangeContactDeptNo.GetBPMBindingString(d3Table);
         hidChangeContactDeptName.XDataBind = hidChangeContactDeptName.GetBPMBindingString(d3Table);
-        lblChangeContactEmail.XDataBind = lblChangeContactEmail.GetBPMBindingString(d3Table); 
+        lblChangeContactEmail.XDataBind = lblChangeContactEmail.GetBPMBindingString(d3Table);
         lblChangeB2BUrl.XDataBind = lblChangeB2BUrl.GetBPMBindingString(d3Table);
 
 
@@ -148,11 +148,21 @@
 
         ///取得窗口申請執行之作業範圍
         string workScopeID1 = hidWorkScopeID1.Text;
-        rptWorkScope1.DataSource = srv.GetWorkScope(workScopeID1, eformID);
+        System.Data.DataTable dtWorkScope1 = srv.GetWorkScope(workScopeID1, eformID);
+        foreach (System.Data.DataRow row in dtWorkScope1.Rows)
+        {
+            row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
+        }
+        rptWorkScope1.DataSource = dtWorkScope1;
         rptWorkScope1.DataBind();
 
         string workScopeID2 = hidWorkScopeID2.Text;
-        rptWorkScope2.DataSource = srv.GetWorkScope(workScopeID2, eformID);
+        System.Data.DataTable dtWorkScope2 = srv.GetWorkScope(workScopeID2, eformID);
+        foreach (System.Data.DataRow row in dtWorkScope2.Rows)
+        {
+            row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
+        }
+        rptWorkScope2.DataSource = dtWorkScope2;
         rptWorkScope2.DataBind();
 
     }
@@ -282,7 +292,7 @@
                                                     <div class="form-check form-check-inline d-flex align-items-center ">
                                                         <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
                                                             name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -308,7 +318,7 @@
                                                 <td class="align-middle text-left" style="padding-left: 5px">
                                                     <div class="form-check form-check-inline  d-flex align-items-center">
                                                         <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope2_" + Container.ItemIndex %>' name='<%# "cbxWorkScope2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -351,6 +361,9 @@
                                 </td>
                                 <td class="BorderedA text-right">
                                     <aspxform:XLabel ID="hidWorkScopeItemName" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="BorderedA text-right">
+                                    <aspxform:XLabel ID="hidWorkScopeItemKey" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                         </tbody>
@@ -592,9 +605,9 @@
             //送件提交後事件  
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return;
-                if (agent.StepName.split('-')[0] === 'FINISH') { 
-                    var dResult = FinishHandle(data, TOPCO.tempData); 
-                    return dResult; 
+                if (agent.StepName.split('-')[0] === 'FINISH') {
+                    var dResult = FinishHandle(data, TOPCO.tempData);
+                    return dResult;
                 }
             };
             TOPCO.FnsReady.push(function () {
