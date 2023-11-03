@@ -69,26 +69,48 @@ public class FRM022Service
     #region UI Data
 
     /// <summary>
-    ///取得B2B帳號資訊SQL語法
+    ///取得公司申請類別的SQL
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public DataTable GetB2BAcountInfo(string cocode)
+    public IElement<FRM022_R1> GetApplyType(string cocode)
     {
-        DataTable dtResult = new DataTable();
+        List<FRM022_R1> listResult = new List<FRM022_R1>();
+
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sqlParams = new { cocode = cocode };
-            var sql = string.Format(@"
-                                    SELECT B2BName, AccountName, SubAccountName, B2BUrl, ContactEmpNo,ContactEmpName
-                                    FROM FRM118_R1 
-                                    WHERE COCODE = @cocode AND PERSONALUSE in ('A','B') 
-                                    ORDER BY B2BName
+            var sqlParamsByFormCocode = new { cocode = cocode };
+            var sqlByFormCocode = string.Format(@"
+                                SELECT ApplyType, ApplyTypeName, TitleKey
+                                FROM FRM022_R1 
+                                WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                                OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                                OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                                OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                                AND CoCode = @cocode
+                                ORDER BY OrderNo
                                     ");
-            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+            listResult = ee.Query<FRM022_R1>(sqlByFormCocode, sqlParamsByFormCocode).ToList();
+            //若撈取出的資料筆數為0，改撈取一般公司的申請類別
+            if (listResult.Count == 0)
+            {
+                var sqlParams = new { cocode = cocode };
+                var sql = string.Format(@"
+                                SELECT ApplyType, ApplyTypeName, TitleKey
+                                FROM FRM022_R1 
+                                WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                                  AND CoCode = '*'
+                                ORDER BY OrderNo
+                                    ");
+                listResult = ee.Query<FRM022_R1>(sqlByFormCocode, sqlParamsByFormCocode).ToList();
+            }
+
         }
 
-        return dtResult;
+        return listResult;
     }
 
     /// <summary>

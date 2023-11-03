@@ -23,6 +23,12 @@
         //hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
 
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
+        var dtApplyType = srv.GetApplyType(LoginUser.CoCode);
+        foreach (var item in dtApplyType.Rows)
+        {
+            ListItem listItem = new ListItem(item.ApplyTypeName,item.ApplyType);
+
+        }
 
         lblTopicTitle.Text = PageLangs.Get("eform022_lblTopicTitle", "主旨");
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
@@ -180,7 +186,7 @@
                                                 <aspxform:XLabel ID="lblAsTypeTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <aspxform:XDropDownList ID="ddlAsType" runat="server" CssClass="w-25">
+                                                <aspxform:XDropDownList ID="ddlAsType" runat="server" CssClass="w-100">
                                                 </aspxform:XDropDownList>
                                                 <aspxform:XTextBox ID="hidAsTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
