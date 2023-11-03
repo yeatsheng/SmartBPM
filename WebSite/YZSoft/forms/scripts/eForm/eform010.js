@@ -182,7 +182,7 @@ function validation(data) {
 
     if ($('#ddlSealTypeId select').val() == '7') {
 
-        if ($('#txtSealType_OtherDesc input').val() == '') {
+        if ($('#txtSealType_OtherDesc input').val().trim() == '') {
 
             msg += (validateMsg['SealType_OtherDescValue'] + '\n');
             result = false;
@@ -207,13 +207,13 @@ function validation(data) {
         result = false;
     }
 
-    if ($('#txtDescription textarea').val() == '') {
+    if ($('#txtDescription textarea').val().trim() == '') {
 
         msg += (validateMsg['DescriptionValue'] + '\n');
         result = false;
     }
 
-    if ($('#txtGist input').val() == '') {
+    if ($('#txtGist input').val().trim() == '') {
 
         msg += (validateMsg['GistValue'] + '\n');
         result = false;
@@ -224,7 +224,7 @@ function validation(data) {
 
     if (ischkIsAddOtherSealChecked) {
 
-        if ($('#txtAddOtherSealDesc input').val() == '') {
+        if ($('#txtAddOtherSealDesc input').val().trim() == '') {
 
             msg += (validateMsg['AddOtherSealDescValue'] + '\n');
             result = false;
