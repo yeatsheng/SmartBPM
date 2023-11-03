@@ -214,11 +214,26 @@ function GetFormatDate(val, stre, el) {
 function ApplyShowUI() {
     debugger;
     var grid = agent.findGridFromTableName('', 'FRM166_D1');//取得BPM明細物件
-   // if (grid.rows.length <= 1) {
-   //     grid.appendBlock(0);//增加三行明細
-   // }
+    if (grid.getBlockCountDom() <= 1) {
+        grid.appendBlock(2);//增加2行明細
+    }
+    let ROtotalcost = $("label[name=lblPT_ROtotalcostTitle]");
+    let ROofficialfeeValue = $("label[name=lblPT_ROofficialfeeTitle]");
+    let ROagentfeeValue = $("label[name=lblPT_ROagentfeeTitle]");
+    let ROofficefeeValue = $("label[name=lblPT_ROofficefeeTitle]");
+    let ROotherfeeValue = $("label[name=lblPT_ROotherfeeTitle]");
+    let ROotherValue = $("label[name=lblPT_ROotherTitle]");
     let about = $("label[name=about]");
     let dollar = $("label[name=dollar]");
+    for (var i = 0; i < ROtotalcost.length; i++) {
+        ROtotalcost[i].innerText = validateMsg['ROtotalcostValue'];
+        ROofficialfeeValue[i].innerText = validateMsg['ROofficialfeeValue'];
+        ROagentfeeValue[i].innerText = validateMsg['ROagentfeeValue'];
+        ROofficefeeValue[i].innerText = validateMsg['ROofficefeeValue'];
+        ROotherfeeValue[i].innerText = validateMsg['ROotherfeeValue'];
+        ROotherValue[i].innerText = validateMsg['ROotherValue'];
+    }
+    
     for (var i = 0; i < about.length; i++) {
         about[i].innerText = validateMsg['AboutValue'];
         dollar[i].innerText = validateMsg['DollarValue'];
