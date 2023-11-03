@@ -111,21 +111,21 @@ function validation(data) {
 
 
                 //統一判斷hidSourceData1和hidChangeData1(異動工時例外(工時在ddlChangeData3))是否為空
-                if (($source.val() == '' && changecolumntype !== '7') || ($change.val() == '' && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null))) {
+                if ((($source.val() == '' || $source.val().replace(/(^\s*)|(\s*$)/g, "").length == 0) && changecolumntype !== '7') || (($change.val() == '' || $change.val().replace(/(^\s*)|(\s*$)/g, "").length == 0) && $worktype.val() == '' && ($changedata3.val() == '' || $changedata3.val() == null || $changedata3.val() == '0'))) {
                     msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
                     result = false;
                     if (msg != '') alert(msg);
                     return false;
                 }
 
-                if (changecolumntype === '0' && $changename.val() === '') {
+                if (changecolumntype === '0' && ($changename.val() === '' || $changename.val().replace(/(^\s*)|(\s*$)/g, "").length == 0)) {
                     msg += (validateMsg['NoChangeName'] + '\n');
                     result = false;
                     if (msg != '') alert(msg);
                     return false;
                 }
 
-                if ($source.val() !== '' || $change.val() !== '') {
+                if (($source.val() !== '' && $source.val().replace(/(^\s*)|(\s*$)/g, "").length != 0) || ($change.val() !== '' && $change.val().replace(/(^\s*)|(\s*$)/g, "").length != 0)) {
                     if ((systemsubid === '3' && changecolumntype === '3') || (systemsubid === '4' && changecolumntype === '2')) {
                         if (($.trim($source.val()) === $.trim($change.val()) || $.trim($sourcedata.val()) === $.trim($changedata.val())) && ($.trim($oldworktype.val()) === $.trim($newworktype.val())) && ($.trim($sourcedata3.val()) === $.trim($changedata3.val()))) {
                             msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['SameValue'] + '\n');
@@ -169,7 +169,7 @@ function validation(data) {
                 }
 
                 if (systemid === '3' && (systemsubid === '3' || systemsubid === '4') && changecolumntype === '7') {
-                    if ($change.val() === '') {
+                    if (($change.val() === '' || $change.val().replace(/(^\s*)|(\s*$)/g, "").length == 0)) {
                         msg += (validateMsg['the'] + rowd1Num + validateMsg['Number'] + rowd2Num + validateMsg['CompletedValue'] + '\n');
                         result = false;
                         if (msg != '') alert(msg);
