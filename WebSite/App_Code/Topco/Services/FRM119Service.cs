@@ -46,7 +46,7 @@ public class FRM119Service
     /// <returns></returns>
     public string GetAllUsersInStationA(Form119Data formData)
     {
- 
+
         var bpChainId = "supers-5";//supers-5 簽到協理等級
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
 
@@ -187,6 +187,7 @@ public class FRM119Service
     /// <returns></returns>
     public Boolean insertSQLApplyType1(Form119Data formData)
     {
+
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -195,6 +196,7 @@ public class FRM119Service
             {
                 for (int i = 0; i < formData.FRM119_D1.Count; i++)
                 {
+                    formData.FRM119_D1[i].B2BUrl = System.Net.WebUtility.HtmlDecode(formData.FRM119_D1[i].B2BUrl);
                     //判斷是否有核准人員資料 
                     var sqlParams_CheckDataCount = new
                     {
@@ -331,6 +333,7 @@ public class FRM119Service
             {
                 for (int i = 0; i < formData.FRM119_D3.Count; i++)
                 {
+                    formData.FRM119_D3[i].B2BUrl = System.Net.WebUtility.HtmlDecode(formData.FRM119_D3[i].B2BUrl);
                     if (formData.FRM119_D3[i].ChangeType == "1")//異動窗口人員
                     {
                         //判斷是否有核准人員資料 
@@ -639,7 +642,7 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl 
+                                ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
                             };
                             var sql_Update_FRM118_R2 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R2]
@@ -735,8 +738,8 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName, 
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName 
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
                             };
                             var sql_Update_FRM118_R1 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R1]
@@ -765,8 +768,8 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName, 
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName 
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
                             };
                             var sql_Update_FRM118_R2 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R2]
@@ -795,8 +798,8 @@ public class FRM119Service
                                 B2BUrl = formData.FRM119_D3[i].B2BUrl,
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName, 
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName 
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
                             };
                             var sql_Update_FRM118_R2_D1 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R2_D1]
@@ -826,8 +829,8 @@ public class FRM119Service
                                 AccountName = formData.FRM119_D3[i].AccountName,
                                 SubAccountName = formData.FRM119_D3[i].SubAccountName,
                                 Status = "Y",
-                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName, 
-                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName 
+                                ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
+                                ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
                             };
                             var sql_Update_FRM118_R4 = string.Format(@"
                                     UPDATE [TOPCO_BPM].[dbo].[FRM118_R4]
@@ -839,7 +842,7 @@ public class FRM119Service
                     }
                 }
 
-                ee.Commit(); 
+                ee.Commit();
                 return true;
             }
             catch (Exception ex)

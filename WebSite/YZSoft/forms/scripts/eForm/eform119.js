@@ -97,7 +97,7 @@
 
                     }
 
-                    frm119_D3[i]['B2BUrl'] = (frm119_D3[i]['B2BUrl']).replace('amp;', '');//解決url會被加入多於字串(&=>amp;)
+                    //frm119_D3[i]['B2BUrl'] = (frm119_D3[i]['B2BUrl']).replace('amp;', '');//解決url會被加入多於字串(&=>amp;)
                 }
 
             }
