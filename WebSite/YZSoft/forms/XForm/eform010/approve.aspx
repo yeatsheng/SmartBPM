@@ -89,7 +89,7 @@
         chkROCIdItem2.Enabled = false;
         divOtherDesc.Visible = false;
         divAddOtherSealDesc.Visible = false;
-
+        lblDocumentTypeId.Visible = false;
         if (bpStation == "B" || bpStation == "C")
         {
             if (srv.Checklegal(LoginUser.CoCode, LoginUser.UserID))
@@ -180,7 +180,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20231103"></script>
+    <script src="../../scripts/eForm/eform010.js?202311031"></script>
 </head>
 <body>
     <form runat="server">
