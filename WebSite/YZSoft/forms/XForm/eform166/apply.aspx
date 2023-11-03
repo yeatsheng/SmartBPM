@@ -72,11 +72,8 @@
             ListItem listitem = new ListItem(ROCurrency.Rows[i]["CurrencyName"].ToString(), ROCurrency.Rows[i]["SID"].ToString());
             ddlROCurrency.Items.Add(listitem);
         }
+        hidPT_ROofficialfee.Express = string.Format("javascript('txtcaltotalcost',{0})", hidPT_ROofficialfee.XDataBind);
 
-    //    lblPT_RONOTitle1.InnerText=PageLangs.Get("eform166_NoticeImportant", "放棄答辯，本申請案結案");
-    //    lblPT_RONOTitle2.InnerText=PageLangs.Get("eform166_NoticeImportant", "同意答辯");
-    //    lblPT_RONOTitle3.InnerText=PageLangs.Get("eform166_NoticeImportant", "由事務所提供進一步意見\r\n");
-       // lblPT_ROtotalcostTitle1.InnerText=lblPT_ROtotalcostTitle2.InnerText=lblPT_ROtotalcostTitle3.InnerText=PageLangs.Get("eform166_NoticeImportant", "總費用");
     }
     /// <summary>
     /// 資料繫結
@@ -101,7 +98,8 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?202309122231"></script>
+    <script src="../../scripts/eForm/eform166.js?20230912223221"></script>
+     <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -258,7 +256,7 @@
                                              <tr class="bg-white text-center">
 
                                                  <td class="text-center align-middle col-2 bg-LYellow">
-                                                     <label>放棄答辯，本申請案結案</label>
+                                                     <label name="lblPT_RONOTitle"></label>
                                                  </td>
                                                  <td class="col-6 bg-min-gray text-left align-middle" style="padding: 0px;">
                                                      <table>
@@ -271,7 +269,7 @@
                                                                  </td>
                                                                  <td class="col-3 text-left align-middle">
                                                                      <label name="about"></label>
-                                                                     <aspxform:XTextBox ID="hidPT_ROtotalcost" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                     <aspxform:XTextBox ID="hidPT_ROtotalcost" runat="server"  TextAlign="Center" Enabled="false"></aspxform:XTextBox>
                                                                      <label name="dollar"></label>
                                                                  </td>
                                                              </tr>
@@ -386,6 +384,9 @@
             TOPCO.lockRejectForm();
         });
             validateMsg = {
+                RONO1Value: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","放棄答辯，本申請案結案") %>',
+                RONO2Value: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","同意答辯") %>',
+                RONO3Value: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","由事務所提供進一步意見") %>',
                 ROtotalcostValue: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","總費用") %>',
                 AboutValue: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","約") %>',
                 DollarValue: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","元") %>',

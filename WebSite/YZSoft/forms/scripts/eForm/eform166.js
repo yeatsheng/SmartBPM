@@ -217,6 +217,7 @@ function ApplyShowUI() {
     if (grid.getBlockCountDom() <= 1) {
         grid.appendBlock(2);//增加2行明細
     }
+    let RONO = $("label[name=lblPT_RONOTitle]");
     let ROtotalcost = $("label[name=lblPT_ROtotalcostTitle]");
     let ROofficialfeeValue = $("label[name=lblPT_ROofficialfeeTitle]");
     let ROagentfeeValue = $("label[name=lblPT_ROagentfeeTitle]");
@@ -225,6 +226,11 @@ function ApplyShowUI() {
     let ROotherValue = $("label[name=lblPT_ROotherTitle]");
     let about = $("label[name=about]");
     let dollar = $("label[name=dollar]");
+    
+    RONO[0].innerText = validateMsg['RONO1Value'];
+    RONO[1].innerText = validateMsg['RONO2Value'];
+    RONO[2].innerText = validateMsg['RONO3Value'];
+    
     for (var i = 0; i < ROtotalcost.length; i++) {
         ROtotalcost[i].innerText = validateMsg['ROtotalcostValue'];
         ROofficialfeeValue[i].innerText = validateMsg['ROofficialfeeValue'];
@@ -239,4 +245,28 @@ function ApplyShowUI() {
         dollar[i].innerText = validateMsg['DollarValue'];
     }
     
+}
+function txtcaltotalcost(val, str, el) {
+    debugger;
+    var realval = Number($(el).find('input').val());
+    //var caseidx = Number($("#hidStation input").val()) - 1;
+
+    //var realval = Number(val);
+    //if (val != '') {
+    //    if (isNaN(realval) == true) {
+    //        val = "";
+    //        $("div[id=txtGObj_score]").eq(caseidx).find('input').val(val);
+    //        return val;
+    //    }
+    //}
+
+    //var finishscore = Math.round(Number(val) * 100) / 100;
+    //if (finishscore > 100) {
+    //    finishscore = 100;
+    //    val = 100;
+    //    $("div[id=txtGObj_score]").eq(caseidx).find('input').val(finishscore);
+    //}
+
+    //$("div[id=lblObj_class]").eq(caseidx).find('span')[0].innerText = CalClass(finishscore);
+    return val;
 }
