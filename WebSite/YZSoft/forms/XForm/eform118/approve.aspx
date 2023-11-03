@@ -95,29 +95,21 @@
 
         ///取得窗口申請執行之作業範圍
         string workScopeID1 = hidWorkScopeID1.Text;
-        System.Data.DataTable dtWorkScopeSource_1 = new System.Data.DataTable();
-        dtWorkScopeSource_1 = srv.GetWorkScope(workScopeID1, eformID);
-        if (dtWorkScopeSource_1.Rows.Count > 0)
+        System.Data.DataTable dtWorkScope1 = srv.GetWorkScope(workScopeID1, eformID);
+        foreach (System.Data.DataRow row in dtWorkScope1.Rows)
         {
-            for (int i = 0; i < dtWorkScopeSource_1.Rows.Count; i++)
-            {
-                dtWorkScopeSource_1.Rows[i]["WorkScopeItemName"] = PageLangs.Get(string.Format("eform118_WorkScopeItemID1_{0}", i + 1), dtWorkScopeSource_1.Rows[i]["WorkScopeItemName"].ToString());
-            }
+            row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
         }
-        rptWorkScope1.DataSource = dtWorkScopeSource_1;
+        rptWorkScope1.DataSource = dtWorkScope1;
         rptWorkScope1.DataBind();
 
         string workScopeID2 = hidWorkScopeID2.Text;
-        System.Data.DataTable dtWorkScopeSource_2 = new System.Data.DataTable();
-        dtWorkScopeSource_2 = srv.GetWorkScope(workScopeID2, eformID);
-        if (dtWorkScopeSource_2.Rows.Count > 0)
+        System.Data.DataTable dtWorkScope2 = srv.GetWorkScope(workScopeID2, eformID);
+        foreach (System.Data.DataRow row in dtWorkScope2.Rows)
         {
-            for (int i = 0; i < dtWorkScopeSource_2.Rows.Count; i++)
-            {
-                dtWorkScopeSource_2.Rows[i]["WorkScopeItemName"] = PageLangs.Get(string.Format("eform118_WorkScopeItemID2_{0}", i + 1), dtWorkScopeSource_2.Rows[i]["WorkScopeItemName"].ToString());
-            }
+            row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
         }
-        rptWorkScope2.DataSource = dtWorkScopeSource_2;
+        rptWorkScope2.DataSource = dtWorkScope2;
         rptWorkScope2.DataBind();
 
     }
@@ -279,7 +271,7 @@
                                                     <div class="form-check form-check-inline d-flex align-items-center ">
                                                         <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
                                                             name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                          <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -304,7 +296,7 @@
                                                 <td class="align-middle text-left" style="padding-left: 5px">
                                                     <div class="form-check form-check-inline  d-flex align-items-center">
                                                         <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope2_" + Container.ItemIndex %>' name='<%# "cbxWorkScope2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>'><%# Eval("WorkScopeItemName") %></label>
+                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                     </div>
                                                 </td>
                                             </tr>

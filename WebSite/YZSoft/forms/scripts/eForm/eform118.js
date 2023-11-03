@@ -310,12 +310,13 @@ function GetCheckBoxListInput() {
         var WorkScopeNameValue = $('#lblWorkScopeName1 span').text();
         var WorkScopeItemIDValue = this.value;
         var WorkScopeItemNameValue = $(this).siblings().text();
+        var WorkScopeItemKeyValue = $(this).siblings().data('workscopeitemkey');
         var temp = '';
         if (this.value == '10') {//選項為其他時,需取得後放的textBox的值
             $('#txtWorkScopeItemName1').prop('disabled', false);
             WorkScopeItemNameValue = $('#txtWorkScopeItemName1').val();
         }
-        temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue }
+        temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue, 'WorkScopeItemKey': WorkScopeItemKeyValue }
         return temp;
     })
     var dt2 = $("input:checkbox[name^='cbxWorkScope2']:checked").map(function () {
@@ -323,11 +324,12 @@ function GetCheckBoxListInput() {
         var WorkScopeNameValue = $('#lblWorkScopeName2 span').text();
         var WorkScopeItemIDValue = this.value;
         var WorkScopeItemNameValue = $(this).siblings().text();
+        var WorkScopeItemKeyValue = $(this).siblings().data('workscopeitemkey');
         if (this.value == '10') {
             $('#txtWorkScopeItemName2').prop('disabled', false);
             WorkScopeItemNameValue = $('#txtWorkScopeItemName2').val();
         }
-        temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue }
+        temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue, 'WorkScopeItemKey': WorkScopeItemKeyValue }
         return temp;
     })
     dt = $.merge(dt1, dt2);
@@ -343,6 +345,7 @@ function GetCheckBoxListInput() {
                 agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[2].setValue(dt[i].WorkScopeName);
                 agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[3].setValue(dt[i].WorkScopeItemID);
                 agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[4].setValue(dt[i].WorkScopeItemName);
+                agent.findGridFromTableName('', 'FRM118_D1').Blocks[i].Eles[5].setValue(dt[i].WorkScopeItemKey);
             }
         }
     }
