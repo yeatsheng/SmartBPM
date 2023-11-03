@@ -508,7 +508,7 @@ function ReportClassValueChange(val, e, target) {
     return true;
 }
 //取得原資料(查詢鈕事件觸發)
-function GetFormData(doctype,status,temp) {
+function GetFormData(doctype, status, temp) {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
     var type = $('#ddlSystemId select').val();
@@ -517,7 +517,7 @@ function GetFormData(doctype,status,temp) {
     var formid = "0";
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     if (type !== '3') {
-        formid = doctype != undefined ? doctype : $('#hidDocType input').val() != undefined && $('#hidDocType input').val() != '' ? $('#hidDocType input').val() : $('input[id*=atcDocType_txt_Value]').val() != '' ? $('input[id*=atcDocType_txt_Value]').val() : '0';
+        formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val() != '' ? $('input[id*=atcDocType_txt_Value]').val() : '0';
         systemsubid = '0';
     }
     var start = $('#dtpStartDate').val();
