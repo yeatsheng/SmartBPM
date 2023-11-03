@@ -202,6 +202,24 @@ public class ProcessService
     {
         return GetBPCoSignAllUsers(cosigns, IsCosignByAdd.HasValue ? IsCosignByAdd.Value : false);
     }
+    /// <summary>
+    /// 依照組織階層層級進行人員排序
+    /// </summary>
+    /// <param name="empnos">工號分號隔開</param>
+    /// <returns></returns>
+    public string SortByBP(string empnos)
+    {
+        var sign = ';';
+
+        if (!empnos.Contains(sign)) return empnos;
+
+        var data = empnos.Split(sign).Select(empno => new APP_EFORM_COSIGN
+        {
+            CosignUser = empno
+        });
+
+        return GetBPCoSignAllUsers(data);
+    }
     #endregion
 
     #region 階層主管
