@@ -705,7 +705,6 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                 //退件後WEB-ERP表單類別鎖定
                 if (systemid === '1' && isReject) {
                     $divAtcDocType.find('table input[id *= _txt_Text]').attr('disabled', true);
-                    $divAtcDocType.find('table').css('background-color', '#e9ecef');
                 }
 
                 $('#divD1').removeClass('d-none');
