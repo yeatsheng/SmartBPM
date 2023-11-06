@@ -73,7 +73,7 @@ public class FRM022Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public IElement<FRM022_R1> GetApplyType(string cocode)
+    public IEnumerable<FRM022_R1> GetApplyType(string cocode)
     {
         List<FRM022_R1> listResult = new List<FRM022_R1>();
 
@@ -105,7 +105,7 @@ public class FRM022Service
 	                                  AND CoCode = '*'
                                 ORDER BY OrderNo
                                     ");
-                listResult = ee.Query<FRM022_R1>(sqlByFormCocode, sqlParamsByFormCocode).ToList();
+                listResult = ee.Query<FRM022_R1>(sql, sqlParams).ToList();
             }
 
         }

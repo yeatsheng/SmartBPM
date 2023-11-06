@@ -24,11 +24,21 @@
 
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
         var dtApplyType = srv.GetApplyType(LoginUser.CoCode);
-        foreach (var item in dtApplyType.Rows)
+        ddlApplyType.Items.Add(new ListItem("", ""));
+        foreach (var item in dtApplyType)
         {
-            ListItem listItem = new ListItem(item.ApplyTypeName,item.ApplyType);
-
+            ListItem listItem = new ListItem(item.ApplyTypeName.ToString(), item.ApplyType.ToString());
+            ddlApplyType.Items.Add(listItem);
         }
+        //    ddlDocNo.Items.Add(new ListItem("",""));
+        //foreach(var item in doc)
+        //{
+        //    ListItem listitem = new ListItem(item.DocName, item.DocNo);
+        //    listitem.Attributes.Add("doctype", item.DocType);
+        //    listitem.Attributes.Add("ispersonal", item.IsPersonal);
+        //    listitem.Attributes.Add("titlekey", item.TitleKey);
+        //    ddlDocNo.Items.Add(listitem);
+        //}
 
         lblTopicTitle.Text = PageLangs.Get("eform022_lblTopicTitle", "主旨");
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
@@ -302,9 +312,9 @@
                 TOPCO.lockRejectForm();
                 validateMsg = {
                     //FRM119,FRM119_D1,FRM119_D2
-                    lblB2BTitleValue: '<%= PageLangs.Get("eform119_validate_lblB2BTitle","B2B帳號(可複選)為必填！") %>',
-                    cb1WorkScopeIDValue: '<%= PageLangs.Get("eform119_validate_cblWorkScopeID","窗口申請執行之作業範圍(可複選)為必填！") %>',
-                    cb1WorkScopeNameValue: '<%= PageLangs.Get("eform119_validate_cb1WorkScopeNameValue","請填寫其他選項欄位") %>',
+                    lblB2BTitleValue: '<%= PageLangs.Get("eform119_validate_lblB2BTitle", "B2B帳號(可複選)為必填！") %>',
+                    cb1WorkScopeIDValue: '<%= PageLangs.Get("eform119_validate_cblWorkScopeID", "窗口申請執行之作業範圍(可複選)為必填！") %>',
+                    cb1WorkScopeNameValue: '<%= PageLangs.Get("eform119_validate_cb1WorkScopeNameValue", "請填寫其他選項欄位") %>',
                 };
             });
         </script>
