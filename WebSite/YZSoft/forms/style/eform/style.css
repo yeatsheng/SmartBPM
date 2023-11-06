@@ -1947,6 +1947,38 @@ input[type=date]::-webkit-clear-button {
         -webkit-print-color-adjust: exact;
     }
 
+    #divSignHistory table TR.HeaderRow {
+        background-color: #32404e;
+        color: #fff;
+    }
+
+    #divSignHistory table TD {
+        border-top: white 0px solid;
+        border-left: white 0px solid;
+        border-right: black 1px solid;
+        border-bottom: black 1px solid;
+    }
+
+    #divSignHistory table TR.DataRow {
+        background-color: #fff;
+    }
+
+    #divSignHistory table TR.Running TD.NoCell {
+        background-color: #e95266;
+    }
+
+    #divSignHistory table TR.HeaderRow TD {
+        height: 0px;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    #divSignHistory table TR.DataRow TD {
+        height: 0px;
+        text-align: center;
+        padding: 10px 0;
+    }
+
     @page {
         size: A4 portrait;
     }
