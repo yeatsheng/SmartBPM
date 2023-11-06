@@ -1231,17 +1231,17 @@ public class FRM036Service
                             switch (d2.ChangeColumnType)
                             {
                                 case "1":
-                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
+                                    editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
                                     statisticResult = ChangeReportStatisticDate(formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
                                     break;
                                 case "2":
-                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
+                                    editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
                                     break;
                                 case "6":
-                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
+                                    editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
                                     break;
                                 case "7":
-                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
+                                    editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
                                     break;
                             }
                         }
@@ -1250,20 +1250,20 @@ public class FRM036Service
                             switch (d2.ChangeColumnType)
                             {
                                 case "1":
-                                    editResult = ChangeReportDate(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, Convert.ToDateTime(changedata1).ToString("yyyyMMdd"));
+                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newjobtype, newworktype, changedata3, "", forminstid, d2.DocSeq.ToString());
                                     statisticResult = ChangeReportStatisticDate(formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
                                     break;
                                 case "2":
-                                    editResult = ChangeReportProject(loginUser, formData.APP_EFORM_COMMON.Cocode, reportno, newprojno);
+                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newjobtype, newworktype, changedata3, "", forminstid, d2.DocSeq.ToString());
                                     break;
                                 case "3":
-                                    editResult = ChangeReportItem(loginUser, formData.APP_EFORM_COMMON.Cocode, docdate, serino, seq, newjobtype, newworktype, changedata3, "");
+                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newjobtype, newworktype, changedata3, "", forminstid, d2.DocSeq.ToString());
                                     break;
                                 case "6":
-                                    editResult = ChangeReportContent(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
+                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newjobtype, newworktype, changedata3, "", forminstid, d2.DocSeq.ToString());
                                     break;
                                 case "7":
-                                    editResult = ChangeReportSuggest(loginUser, serino, formData.APP_EFORM_COMMON.Cocode, forminstid, d2.DocSeq.ToString());
+                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newjobtype, newworktype, changedata3, "", forminstid, d2.DocSeq.ToString());
                                     break;
                             }
                         }                       
@@ -1369,19 +1369,99 @@ public class FRM036Service
     }
 
     #region 日報、建越工程日誌、蘇州工程日誌異動資料API
-    public string ChangeReportMerge(string changecolumntype = "", string cocode = "", string reportno = "", string changedate = "", string projno = "", string serino = "", string seq = "", string worktype = "", string workhour = "", string setno = "", string forminstid = "", string docseq = "")
+    public string ChangeReportMerge(string changecolumntype = "", string cocode = "", string reportno = "", string changedate = "", string projno = "", string serino = "", string seq = "", string workitem = "", string worktype = "", string workhour = "", string setno = "", string forminstid = "", string docseq = "")
     {
         var result = string.Empty;
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("Z") ? "ChangeZReportMerge" : "ChangeReportMerge";
+        var ChangeReportDate = changecolumntype.Equals("1") ? new { DailyNo = reportno, ChangedDate = changedate } : new { DailyNo = "", ChangedDate = "" };
+        var ChangeReportProject = changecolumntype.Equals("2") ? new { DailyNo = reportno, ChangedProjectNo = projno } : new { DailyNo = "", ChangedProjectNo = "" };
+        var ChangeReportItem = changecolumntype.Equals("3") ? new { DocDate = changedate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedSetNo = "", ChangedWorkType = worktype, ChangedWorkHour = workhour } : new { DocDate = "", SeriNo = "", Seq = "", ChangedWorkItem = "", ChangedSetNo = "", ChangedWorkType = "", ChangedWorkHour = "" };
+        var ChangeReportContent = changecolumntype.Equals("6") ? new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename = "FRM036_D2" } : new { SeriNo = "", CoCode = "", FormInstId = "", DocSeq = "", Tablename = "" };
+        var ChangeReportSuggest = changecolumntype.Equals("7") ? new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename = "FRM036_D2" } : new { SeriNo = "", CoCode = "", FormInstId = "", DocSeq = "", Tablename = "" };
+
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportMerge");
+        object postdata = new { ChangeReportDate = ChangeReportDate, ChangeReportProject = ChangeReportProject, ChangeReportItem = ChangeReportItem, ChangeReportContent = ChangeReportContent, ChangeReportSuggest = ChangeReportSuggest };
+        try
+        {
+            var postapi = _commonSrv.PostAPI("", "", url, JsonConvert.SerializeObject(postdata), out result);
+            if (postapi)
+            {
+                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+                jsonTextReader.SupportMultipleContent = true;
+                if (jsonTextReader.Read())
+                {
+                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+                    var ChangeReportDateOutput = JsonConvert.DeserializeObject<Dictionary<string, object>>(data["ChangeReportDateOutput"].ToString());
+                    var ChangeReportProjectOutput = JsonConvert.DeserializeObject<Dictionary<string, object>>(data["ChangeReportProjectOutput"].ToString());
+                    var ChangeReportItemOutput = JsonConvert.DeserializeObject<Dictionary<string, object>>(data["ChangeReportItemOutput"].ToString());
+                    var ChangeReportContentOutput = JsonConvert.DeserializeObject<Dictionary<string, object>>(data["ChangeReportContentOutput"].ToString());
+                    var ChangeReportSuggestOutput = JsonConvert.DeserializeObject<Dictionary<string, object>>(data["ChangeReportSuggestOutput"].ToString());
+                    if (!string.IsNullOrEmpty(changecolumntype))
+                    {
+                        if (changecolumntype.Equals("1"))
+                        {
+                            if (ChangeReportDateOutput["ResponseNo"].Equals("0000"))
+                                result = "Y";
+                            else
+                                result = string.Format(@"異動日期出錯原因：" + ChangeReportDateOutput["ResponseNa"].ToString());
+                        }
+                        if (changecolumntype.Equals("2"))
+                        {
+                            if (ChangeReportProjectOutput["ResponseNo"].Equals("0000"))
+                                result = "Y";
+                            else
+                                result = string.Format(@"異動專案編號出錯原因：" + ChangeReportProjectOutput["ResponseNa"].ToString());
+                        }
+                        if (changecolumntype.Equals("3"))
+                        {
+                            if(ChangeReportItemOutput["ResponseNo"].Equals("0000"))
+                                result = "Y";
+                            else
+                                result = string.Format(@"異動工作項目出錯原因：" + ChangeReportItemOutput["ResponseNa"].ToString());
+                        }
+                        if (changecolumntype.Equals("6"))
+                        {
+                            if (ChangeReportContentOutput["ResponseNo"].Equals("0000"))
+                                result = "Y";
+                            else
+                                result = string.Format(@"異動工作內容說明出錯原因：" + ChangeReportContentOutput["ResponseNa"].ToString());
+                        }
+                        if (changecolumntype.Equals("7"))
+                        {
+                            if (ChangeReportSuggestOutput["ResponseNo"].Equals("0000"))
+                                result = "Y";
+                            else
+                                result = string.Format(@"異動建議或改善事項說明出錯原因：" + ChangeReportSuggestOutput["ResponseNa"].ToString());
+                        }
+                    }
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Information, result);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+
+        return result;
+    }
+    public string ChangeZReportMerge(string changecolumntype = "", string cocode = "", string reportno = "", string changedate = "", string projno = "", string serino = "", string seq = "", string worktype = "", string workhour = "", string setno = "", string forminstid = "", string docseq = "")
+    {
+        var result = string.Empty;
+        var _commonSrv = new CommonService();
+        var _configSrv = new ConfigService();
         var ChangeReportDate = changecolumntype.Equals("1") ? new { DailyNo = reportno, ChangedDate = changedate } : new { DailyNo = "", ChangedDate = "" };
         var ChangeReportProject = changecolumntype.Equals("2") ? new { DailyNo = reportno, ChangedProjectNo = projno } : new { DailyNo = "", ChangedProjectNo = "" };
         var ChangeReportItem = changecolumntype.Equals("2") ? new { DocDate = changedate, SeriNo = serino, Seq = seq, ChangedWorkItem = "", ChangedSetNo = setno, ChangedWorkType = worktype, ChangedWorkHour = workhour } : new { DocDate = "", SeriNo = "", Seq = "", ChangedWorkItem = "", ChangedSetNo = "", ChangedWorkType = "", ChangedWorkHour = "" };
         var ChangeReportContent = changecolumntype.Equals("6") ? new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename = "FRM036_D2" } : new { SeriNo = "", CoCode = "", FormInstId = "", DocSeq = "", Tablename = "" };
         var ChangeReportSuggest = changecolumntype.Equals("7") ? new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename = "FRM036_D2" } : new { SeriNo = "", CoCode = "", FormInstId = "", DocSeq = "", Tablename = "" };
 
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeZReportMerge");
         object postdata = new { ChangeReportDate = ChangeReportDate, ChangeReportProject = ChangeReportProject, ChangeReportItem = ChangeReportItem, ChangeReportContent = ChangeReportContent, ChangeReportSuggest = ChangeReportSuggest };
         try
         {

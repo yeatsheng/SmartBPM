@@ -108,7 +108,10 @@
         //先呼叫一次假的API，避免後面確認異動資料過久
         if (bpStation.Equals("D") && formData.FRM036.SystemId.Equals("3"))
         {
-            srv.ChangeReportMerge();
+            if (formData.APP_EFORM_COMMON.Cocode.Equals("Z"))
+                srv.ChangeZReportMerge();
+            else
+                srv.ChangeReportMerge();
         }
 
         //除了收件匣，其他匣開啟表單隱藏意見欄
