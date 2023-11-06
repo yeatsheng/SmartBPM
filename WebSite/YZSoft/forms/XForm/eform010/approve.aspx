@@ -526,6 +526,7 @@
                 SealCustodianValue: '<%= PageLangs.Get("eform010_validate_SealCustodian","實際歸還日為必填!") %>',
                 CompareDatesValue2: '<%= PageLangs.Get("eform010_validate_CompareDates_2","實際歸還日不能早於借出日期！") %>',
                 NoAttachedValue: '<%= PageLangs.Get("eform010_validate_NoAttached","請上傳附加檔案！") %>',
+                DescriptionValue: '<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>',
             };
 
             $('input[name=rdoSealUseMethodId]').attr("disabled", true);                    

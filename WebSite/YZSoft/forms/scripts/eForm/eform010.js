@@ -207,13 +207,13 @@ function validation(data) {
         result = false;
     }
 
-    if ($('#txtDescription textarea').val().trim() == '') {
+    if ($('#txtDescription textarea').length > 0 && $('#txtDescription textarea').val().trim() == '') {
 
         msg += (validateMsg['DescriptionValue'] + '\n');
         result = false;
     }
 
-    if ($('#txtGist input').val().trim() == '') {
+    if ($('#txtGist input').length > 0 && $('#txtGist input').val().trim() == '') {
 
         msg += (validateMsg['GistValue'] + '\n');
         result = false;
@@ -224,7 +224,7 @@ function validation(data) {
 
     if (ischkIsAddOtherSealChecked) {
 
-        if ($('#txtAddOtherSealDesc input').val().trim() == '') {
+        if ($('#txtAddOtherSealDesc input').length > 0 && $('#txtAddOtherSealDesc input').val().trim() == '') {
 
             msg += (validateMsg['AddOtherSealDescValue'] + '\n');
             result = false;
