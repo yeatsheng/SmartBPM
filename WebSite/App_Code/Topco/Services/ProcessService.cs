@@ -178,7 +178,7 @@ public class ProcessService
             with t as (
               select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel
               from dcd003$master
-              where length(empno) > 0 and instr('1,2',estatus) > 0 and empno in ({0})
+              where quitdate is null and length(empno) > 0 and instr('1,2',estatus) > 0 and empno in ({0})
             ),
             a as (
               select empno,empnamec,cocode,xdatetime,adm_rank,dclass,dlevel
