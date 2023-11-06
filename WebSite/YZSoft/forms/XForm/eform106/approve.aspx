@@ -32,6 +32,9 @@
         CaseNumber.HRef = url;
         Legal_div.Visible = false;
 
+        //會簽隱藏
+        ucSelectCoSign.Visible = false;
+
         var formData = GetFormData<Form106Data>();
         var ContractRequirementId = formData.FRM106.ContractRequirementId;
         if (ContractRequirementId != null && ContractRequirementId == "2")
@@ -2816,7 +2819,7 @@
                     <div class="mt-4">
                         <!-- 各表單內容 -->
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true"/>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                     <uc3:uceFormComment ID="uceFormComment" runat="server" />

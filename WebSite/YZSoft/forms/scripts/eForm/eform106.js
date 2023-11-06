@@ -176,12 +176,16 @@ function applyDoTransaction(data) {
         //寫入筆數
         //targetTextElement.value = value;
         TOPCO.setFormValue('FRM106', 'ContractUseTimes', targetNumber);
+
+        //申請人非負責業務送單時將負責業務加入第一位會簽人員
+        debugger;
+        //var applyEmpno = YZSoft.LoginUser.Account;
+        if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+            TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
+        }
     }
     
-    //申請人非負責業務送單時將負責業務加入第一位會簽人員
-    if (frm106['ApplyEmpNo'] != frm106['SalesmanEmpNo']) {
-        TOPCO.setFormValue('FRM106', 'DestinationUserL', frm106['SalesmanEmpNo']);
-    }
+    
 
     $.ajax({
         type: 'Post',
@@ -193,8 +197,8 @@ function applyDoTransaction(data) {
             try {
                 var data = JSON.parse(result);
                 //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM106', 'DestinationUserA', data.DestinationUserA);
-                //TOPCO.setFormValue('FRM106', 'DestinationUserL', data.DestinationUserL);
+                //TOPCO.setFormValue('FRM106', 'DestinationUserA', data.DestinationUserA);
+                TOPCO.setFormValue('FRM106', 'DestinationUserL', data.DestinationUserL);
                 //TOPCO.setFormValue('FRM106', 'AfterInsertContractCode', data.AfterInsertContractCode);
                 
                 

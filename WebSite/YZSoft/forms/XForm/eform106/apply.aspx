@@ -457,7 +457,7 @@
         //XTextBox1.Text = cocodeName;
         lblCoCodeName.Text = cocodeName;
 
-
+        
 
 
 
@@ -484,6 +484,8 @@
             ucSelectCoSign.Visible = false;
             if (Request["tid"] != null) // 退件要在bpstation=空的地方
             {
+                ucSelectCoSign.Visible = true;
+                //ucSelectCoSign.Enabled = true;
 
             }
             lblSalesmanEmpName.Visible = false;
@@ -2932,7 +2934,7 @@
                     <div class="mt-4">
                         <!-- 各表單內容 -->
                         <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" HasOption="true"></uc3:ucSelectCoSign>--%>
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
@@ -3188,6 +3190,14 @@
                 atcSelectEmpnoOnChange();
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 //atcSalesmanEmpNoOnChange();
+                var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");
+                macCoSignText.disabled = false;
+                var fileInput = document.getElementById("ext-element-193");
+                fileInput.disabled = false;
+                //var frm106 = data['FormData']['FRM106'];
+                //if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+                //    TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
+                //}
             });
         </script>
 </body>
