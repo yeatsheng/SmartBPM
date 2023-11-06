@@ -1810,7 +1810,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_ProductOriginalFactoryOrMfr", "產品原廠製造商（如簽約對象非原廠")%>
+                                <%=PageLangs.Get("EForm106_ProductOriginalFactoryOrMfr", "產品原廠/製造商（如簽約對象非原廠")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="w-100"></aspxform:XTextBox>
@@ -2858,6 +2858,10 @@
                     AttachFilesValue_2C2: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C2","「有填寫「計畫名稱」：請上傳計畫書!」") %>',
                     AttachFilesValue_2C3: '<%= PageLangs.Get("EForm106_AttachFilesValue_2C3","選擇其他發包內容：上傳報價單、採購單和我方採購單!") %>',
                     AttachFilesValue_3D: '<%= PageLangs.Get("EForm106_AttachFilesValue_3D","「租賃標的物」選擇不動產：請上傳謄本、產權證明!」") %>',
+                    rblLeasePurposeIdValue: '<%= PageLangs.Get("EForm106_LeasePurposeIdValue","請選擇不動產承租目的") %>',
+                    txtLeasePurpose_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
+
+
                     AttachFilesValue_5A: '<%= PageLangs.Get("EForm106_AttachFilesValue_5A","「請上傳 報價單/商品提報單!」") %>',
                     atcLegalEmpNoValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","請選擇法務承辦") %>',
                     Notice2Value: '<%= PageLangs.Get("EForm106_Notice2","「其他人仍有上傳附檔，按同意後申請人可能忽視意見，直接歸檔，確定要按同意?」") %>',
@@ -2902,7 +2906,14 @@
                     txtPricingModel_OtherDesc: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
                     rblIsHasOwnerPaymentItemValue: '<%= PageLangs.Get("EForm106_IsHasOwnerPaymentItemValue","請選擇業主付款項目") %>',
                     txtOwnerPaymentItemDescValue: '<%= PageLangs.Get("EForm106_IsHasOwnerPaymentItem1Value","選擇否，請說明業主付款項目") %>',
-
+                    chkPerfBondIdValue: '<%= PageLangs.Get("EForm106_PerfBondIdValueValue","請選擇履約擔保") %>',
+                    txtPerfBondProjectPeriodQuotaValue: '<%= PageLangs.Get("EForm106_PerfBondProjectPeriodQuotaValue","請填寫工程期間額度") %>',
+                    txtPerfBondWarrantyQuotaValue: '<%= PageLangs.Get("EForm106_PerfBondWarrantyQuotaValue","請填寫保固額度") %>',
+                    txtPerfBond_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
+                    chkPerfBondProjectPeriodValue: '<%= PageLangs.Get("EForm106_PerfBondProjectPeriodValueValue","請選擇工程期間方式") %>',
+                    chkPerfBondWarrantyValue: '<%= PageLangs.Get("EForm106_chkPerfBondWarrantyValue","請選擇保固方式") %>',
+                    txtPerfBondProjectPeriod_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
+                    txtPerfBondWarranty_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
 
                     rblIsAgreeLiquidatedDamagesValue: '<%= PageLangs.Get("EForm106_IsAgreeLiquidatedDamagesValue","請選擇是否同意逾期違約金") %>',
                     txtAgreeLiquidatedDamagesDaysValue: '<%= PageLangs.Get("EForm106_AgreeLiquidatedDamagesDaysValue","同意逾期違約金，請填寫天數") %>',
@@ -2917,8 +2928,7 @@
                     txtOurWorkContentCaseFullName: '<%= PageLangs.Get("EForm106_OurWorkContentCaseFullName","請填寫案場全名") %>',
                     txtOurWorkContentCapacity: '<%= PageLangs.Get("EForm106_OurWorkContentCapacity","請填寫容量或廠址") %>',
                     txtOurWorkContentCorTreatmentPlant: '<%= PageLangs.Get("EForm106_OurWorkContentCorTreatmentPlant","請填寫對應處理場") %>',
-
-                    txtOurWorkContent_OtherDesc: '<%= PageLangs.Get("EForm106_OurWorkContent_OtherDesc","請填寫其他說明") %>',
+                    txtOurWorkContent_OtherDescValue: '<%= PageLangs.Get("EForm106_allOtherDescValue","請填寫其他說明") %>',
                     dtpStartDate1CValue: '<%= PageLangs.Get("EForm106_StartDate1CValue","請選擇日期") %>',
                     txtExtaxTotalPrice1CValue: '<%= PageLangs.Get("EForm106_ExtaxTotalPrice1CValue","請填寫總價（未稅）") %>',
                     allPaymentTermsValue: '<%= PageLangs.Get("EForm106_allPaymentTermsValue","請填寫付款條件") %>',
@@ -2944,6 +2954,7 @@
                     rblIsCommAgencyOperateCompetitiveProdValue: '<%= PageLangs.Get("EForm106_DescValue","請選擇我方可否經營競爭性商品") %>',
                     rblCommAgencyTaxCommIdValue: '<%= PageLangs.Get("EForm106_CommAgencyTaxCommIdValue","請選擇含稅未稅") %>',
                     CommAgencyExtaxOrderAmountValue: '<%= PageLangs.Get("EForm106_CommAgencyExtaxOrderAmountValue","請填寫未稅訂單金額%") %>',
+                    CommAgencyTaxOrderAmountValue: '<%= PageLangs.Get("EForm106_CommAgencyTaxOrderAmountValue","請填寫含稅訂單金額%") %>',
                     rblCommAgencyPaymentTermId2AValue: '<%= PageLangs.Get("EForm106_PaymentTerms2AValue","請選擇付款條件") %>',
                     txtCommAgencyPaymentTerm2A_OtherDescValue: '<%= PageLangs.Get("EForm106_CommAgencyPaymentTerm2A_OtherDescValue","佣金代理付款條件請填寫其他") %>',
                     txtCommAgencyEffectValue: '<%= PageLangs.Get("EForm106_CommAgencyEffectValue","如對方隱匿客戶訂單，效果") %>',

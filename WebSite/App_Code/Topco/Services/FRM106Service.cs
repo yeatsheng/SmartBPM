@@ -65,16 +65,16 @@ public class FRM106Service
     }
 
    
-    public string GetExtNo(string empno)
+    public string GetExtNo(string empno, string cocode)
     {
         var sql = string.Format(@"
-                    select d003.ext_no from dcd003$master d003 where d003.empno='{0}'
-", empno);
+                    select d003.ext_no from dcd003$master d003 where d003.empno='{0}' and cocode='{1}'
+", empno, cocode);
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var result = ee.ExecuteScalar(sql);
-            return result != null ? result.ToString() : "0000";
+            return result != null ? result.ToString() : "";
         }
     }
 
