@@ -693,6 +693,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
 
             //暫存後顯示資料
             if (ChangeColumnType != undefined) {
+                var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
                 var $divAtcDocType = $('#divAtcDocType');
                 if (systemid === '2' || systemid === '4') {
                     if (temp === true) {
@@ -700,6 +701,11 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         $divAtcDocType.find('table input[id *= _txt_Text]').attr('disabled', true);
                         $divAtcDocType.find('table').css('background-color', '#e9ecef');
                     }
+                }
+                //退件後WEB-ERP表單類別鎖定
+                if (systemid === '1' && isReject) {
+                    $divAtcDocType.find('table input[id *= _txt_Text]').attr('disabled', true);
+                    $divAtcDocType.find('table').css('background-color', '#e9ecef');
                 }
 
                 $('#divD1').removeClass('d-none');
