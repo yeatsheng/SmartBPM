@@ -34,7 +34,7 @@ function validation(data) {
 
     if (frm166['PT_ApplyEmpno'] == '' || frm166['PT_ApplyEmpno'].trim().length == 0) {
         result = false;
-        msg += validateMsg['NoNoticeDateValue'] + '\n';
+        msg += validateMsg['NoApplyEmpnoValue'] + '\n';
         $("label[id=lblApplyEmpnoTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
@@ -42,7 +42,7 @@ function validation(data) {
     }
     if (frm166['PT_ApplyCaseNo'] == '' || frm166['PT_ApplyCaseNo'].trim().length == 0) {
         result = false;
-        msg += validateMsg['NoTopicValue'] + '\n';
+        msg += validateMsg['NoApplyCaseNoValue'] + '\n';
         $("label[id=lblApplyCaseNoTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
@@ -50,7 +50,7 @@ function validation(data) {
     }
     if (frm166['PT_OfficalDocName'] == '' || frm166['PT_OfficalDocName'].trim().length == 0) {
         result = false;
-        msg += validateMsg['NoPlatNameValue'] + '\n';
+        msg += validateMsg['NoOfficalDocNameValue'] + '\n';
         $("label[id=lblOfficalDocNameTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
@@ -58,7 +58,7 @@ function validation(data) {
     }
     if (frm166['PT_AdminMemo'] == '' || frm166['PT_AdminMemo'].trim().length == 0) {
         result = false;
-        msg += validateMsg['NoPlatNameValue'] + '\n';
+        msg += validateMsg['NoAdminMemoValue'] + '\n';
         $("label[id=lblAdminMemoTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
@@ -66,7 +66,7 @@ function validation(data) {
     }
     if (frm166['PT_ROCurrencyID'] == '-1') {
         result = false;
-        msg += validateMsg['NoNoticeImportantValue'] + '\n';
+        msg += validateMsg['NoROCurrencyIDValue'] + '\n';
         $("label[id=lblROCurrencyTitle]").addClass('font-red');
         if (msg != '') alert(msg);
         return false;

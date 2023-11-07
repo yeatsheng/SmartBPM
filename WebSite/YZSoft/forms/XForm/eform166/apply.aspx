@@ -72,8 +72,8 @@
             lblInventor.InnerText = DB165.Rows[0]["PT_Inventor"].ToString();
             lblOwner.InnerText = DB165.Rows[0]["PT_Owner"].ToString();
             lblManualName.InnerText = DB165.Rows[0]["PT_ManualName"].ToString();
-          //  atcApplyEmpno.XDataBindText=DB165.Rows[0]["ApplyEmpName"].ToString();
-          //  atcApplyEmpno.XDataBindValue=DB165.Rows[0]["ApplyEmpNo"].ToString();
+            atcApplyEmpno.Text=DB165.Rows[0]["ApplyEmpName"].ToString();
+            atcApplyEmpno.Value=DB165.Rows[0]["ApplyEmpNo"].ToString();
             
            // atcApplyEmpno.Text=DB165.Rows[0]["ApplyEmpName"].ToString();
            // atcApplyEmpno.Value=DB165.Rows[0]["ApplyEmpName"].ToString();
@@ -123,7 +123,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?202309122232222233412332343232231332222233322222212"></script>
+    <script src="../../scripts/eForm/eform166.js?20230912223222223341233234323223133223222233322222212"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -430,6 +430,12 @@
                 ROofficefeeValue: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","事務所費用") %>',
                 ROotherfeeValue: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","其他費用") %>',
                 ROotherValue: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","其他說明") %>',
+
+                NoApplyEmpnoValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","申請人為必填！") %>',
+                NoApplyCaseNoValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","申請案號為必填！") %>',
+                NoOfficalDocNameValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","官方意見書為必填！") %>',
+                NoAdminMemoValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","意見為必填！") %>',
+                NoROCurrencyIDValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","答辯選項幣別為必填！") %>',
 
                 NoROofficialfeeValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","含官方規費為必填！") %>',
                 NoROagentfeeValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","代理人費用為必填！") %>',
