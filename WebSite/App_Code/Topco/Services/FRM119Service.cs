@@ -21,6 +21,7 @@ public class FRM119Service
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
     private const string FORM_ID = "119";
+    private const string FORM_Name = "FRM119";
     public FRM119Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
@@ -310,7 +311,7 @@ public class FRM119Service
             catch (Exception ex)
             {
                 ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex.ToString());
+                _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
                 return false;
             }
 
@@ -848,7 +849,7 @@ public class FRM119Service
             catch (Exception ex)
             {
                 ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex.ToString());
+                _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
                 return false;
             }
 

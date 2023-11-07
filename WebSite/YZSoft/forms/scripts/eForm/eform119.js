@@ -1,8 +1,13 @@
 ﻿function applyDoTransaction(data, action) {
 
     var frm119 = data['FormData']['FRM119'];
-
+    for (var i = 0; i < data['FormData']['FRM119_D3'].length; i++) {
+        data['FormData']['FRM119_D3'][i].ChangeB2BUrl = data['FormData']['FRM119_D3'][i].ChangeB2BUrl.trim();
+        data['FormData']['FRM119_D3'][i].ChangeAccountName = data['FormData']['FRM119_D3'][i].ChangeAccountName.trim();
+        data['FormData']['FRM119_D3'][i].ChangeSubAccountName = data['FormData']['FRM119_D3'][i].ChangeSubAccountName.trim();
+    }
     TOPCO.tempData = data;
+
 
     //取得會簽人員
     var cosignusers = TOPCO.getCosignUsers().map(function (cos) {
